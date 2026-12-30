@@ -407,7 +407,7 @@ def main():
     srv.stop()
     os.remove(os.path.join(PROJ, "tick.py"))
 
-    # ---- the packing's stream, written the first way: endless, and get_conn as in 15강 ----
+    # ---- the packing stream, written the first way: endless, and get_conn as in 15강 ----
     old_auth = {f: step_file("s205", f) for f in ("auth.py", "products.py")}
     put("s206", ("db.py", "models.py", "main.py", "chat.py", "packing.html", "chat.html"))
     RES["code"]["o/patch"] = step_file("s206", "orders.py").replace(', scope="function"', "")
@@ -542,7 +542,7 @@ CREATE CONSTRAINT TRIGGER stop_save AFTER INSERT ON orders DEFERRABLE INITIALLY 
     srv.stop()
     write("echo.py", ECHO)
     srv = Server("uv run fastapi dev echo.py")
-    x = Talk("ws://localhost:8000/echo"); x.say("안녕하세요"); x.say("여기 와이파이 있어요?")
+    x = Talk("ws://localhost:8000/echo"); x.say("안녕하세요"); x.say("볼펜 언제 다시 들어와요?")
     RES["scenes"]["echo"] = [{"cmd": "uv run websockets ws://localhost:8000/echo", "out": show(x.stop()), "server": srv.new_lines()}]
     srv.stop()
     os.remove(os.path.join(PROJ, "echo.py"))

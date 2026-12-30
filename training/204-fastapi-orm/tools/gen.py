@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "표 변경 기록과 ORM" (FastAPI 14강) and slides/deck.json.
+"""Generates every slide of the deck "테이블 변경 기록과 ORM" (FastAPI 14강) and slides/deck.json.
 
 Story: the shop wants a memo on each order, shop.sql is loaded again to add the column, and every order is gone. Part 1: that scene, a
 hand-typed ALTER TABLE that reaches one database only, and the plan. Part 2: a copy of the project, tables as Python classes, the
@@ -39,10 +39,8 @@ CW = "#F6F5F1"
 V = RES["versions"]
 PK = V["packages"]
 MIG = PUR   # the color of a migration file
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, SQLAlchemy {PK['sqlalchemy']}으로 리눅스에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-ALEMN = f" 출력은 Alembic {PK['alembic']}, SQLAlchemy {PK['sqlalchemy']}, PostgreSQL 18.7로 리눅스에서 실제로 실행한 결과예요."
-PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.7)에서 실제로 실행한 결과예요."
-TESTN = f" 출력은 pytest {PK['pytest']}으로 실제로 돌린 결과예요."
+RUNN = (f" 이 덱의 터미널 출력은 리눅스에서 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, SQLAlchemy {PK['sqlalchemy']}, Alembic {PK['alembic']}, pytest {PK['pytest']}, "
+        "PostgreSQL 18.7(postgres:18 컨테이너)로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요.")   # said once, on slide 3
 
 exec(open(os.path.join(HERE, "base.py")).read())
 

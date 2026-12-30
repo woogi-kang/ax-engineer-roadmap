@@ -41,9 +41,9 @@ V = RES["versions"]
 PK = V["packages"]
 WAITC, QUEUE, CALC = CLI, "#9AA3B2", MAG
 RDS, WK, MAIL = DB, MAG, OR   # the line in Redis, the worker, the mail company
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}으로 Linux에서 실제로 돌린 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}로 Linux에서 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
 TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 컴퓨터마다 조금씩 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+TESTN = f" 출력은 pytest {PK['pytest']}로 실행한 결과예요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PYRE = re.compile(PYRE.pattern.replace(r"|\d+|", r"|\d[\d_]*|"))   # 20_000_000 is one number

@@ -28,6 +28,6 @@ def test_ordered_product_cannot_be_deleted(client, customer, admin):
 
 
 def test_order_memo(client, customer):
-    body = {"productId": 1, "memo": "얼음 빼 주세요"}
+    body = {"productId": 1, "memo": "문 앞에 놓아 주세요"}
     res = client.post("/orders", json=body, headers=customer)
-    assert res.json()["memo"] == "얼음 빼 주세요"
+    assert res.json()["memo"] == "문 앞에 놓아 주세요"

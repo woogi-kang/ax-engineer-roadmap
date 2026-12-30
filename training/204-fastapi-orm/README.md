@@ -1,6 +1,6 @@
-# FastAPI 14강 · 표 변경 기록과 ORM
+# FastAPI 14강 · 테이블 변경 기록과 ORM
 
-> `shop.sql`을 다시 넣어 표를 바꾸면 고객의 주문이 모두 사라져요. 쇼핑몰 API의 복사본에서 표를 파이썬 클래스(SQLAlchemy)로 옮기고, 표를 바꾸는 순서를 파일(Alembic)로 남겨서 주문을 지우지 않고 요청 사항 열을 더해요. 앞 강의의 SQL과 나란히 놓고 보면서 ORM이 나은 자리와 SQL이 나은 자리도 나눠요. `~/shop-api`는 고치지 않아요.
+> "문 앞에 놓아 주세요" 같은 배송 요청 사항을 주문마다 저장하려면 `orders` 테이블에 열이 하나 더 필요해요. 이미 받은 주문 3개를 지우지 않고 `memo` 열을 추가하면서 SQLAlchemy와 Alembic을 써요. SQLAlchemy로 테이블을 파이썬 클래스로 옮기고, Alembic으로 테이블을 바꾸는 순서를 파일에 남겨요. 앞 강의의 `~/shop-api`는 그대로 두고 복사본에서 작업해요.
 
 <!-- curriculum:top -->
 
@@ -12,69 +12,110 @@
 
 ## 학습 목표
 
-- 표 하나를 SQLAlchemy 클래스로 적고, `CREATE TABLE`의 어느 줄과 같은지 짚고, `select`와 `commit`이 보내는 SQL을 읽어요.
-- `alembic revision --autogenerate`로 변경 파일을 만들고, 실행하기 전에 읽고 고쳐요.
-- 빈 데이터베이스에는 `upgrade head`, 이미 표가 있는 데이터베이스에는 `stamp head`를 골라 써요.
-- 주문이 들어 있는 표에 비워 둘 수 없는 열을 더할 때 `server_default`가 필요한 까닭을 설명해요.
-- 열 이름을 바꿀 때 내용이 사라지는 파일을 알아보고 `alter_column`으로 고쳐요.
+- 테이블을 SQLAlchemy 클래스로 옮기고, `select`와 `commit`을 실행할 때 데이터베이스로 보내는 SQL을 읽어요.
+- `alembic revision --autogenerate`로 변경 파일을 만들고, 실행하기 전에 내용을 확인해서 고쳐요.
+- 빈 데이터베이스에는 `upgrade head`, 이미 테이블이 있는 데이터베이스에는 `stamp head`를 골라 써요.
+- 주문이 있는 테이블에 NULL을 허용하지 않는 열을 추가하고, `server_default`가 필요한 이유를 설명해요.
+- 열 이름을 바꿀 때 데이터가 지워지는 변경 파일을 찾아서 `alter_column`으로 고쳐요.
 
 ## 시작하기 전에
 
-- [FastAPI 13강](../191-fastapi-auth) 끝의 `~/shop-api`가 있어야 해요. 이 폴더를 복사해서 써요.
-- `CREATE TABLE`과 `ALTER TABLE`은 SQL 과목, `Depends`와 `get_conn`은 [8강](../136-fastapi-postgres), `.env`와 환경 변수는 [11강](../189-fastapi-structure), `conftest.py`는 [12강](../190-fastapi-testing)에서 배웠어요.
-- `my-pg` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg`를 쳐요. Windows는 Git Bash에서 쳐요. 이 교안의 화면은 리눅스에서 실행한 결과이고 경로만 `/Users/haneul`로 바꿔 적었어요. Mac과 Windows에서는 돌려 보지 못했어요. 비밀번호는 앞 강의와 같은 `cafe1234`로 적었어요. 다르게 정했다면 주소의 그 자리를 바꿔요.
+- [FastAPI 13강](../191-fastapi-auth)을 마친 `~/shop-api`가 있어야 해요. 이 폴더를 복사해서 써요.
+- SQL 과목에서 배운 `CREATE TABLE`과 `ALTER TABLE`, [8강](../136-fastapi-postgres)의 `Depends`와 `get_conn`, [11강](../189-fastapi-structure)의 `.env`와 환경 변수, [12강](../190-fastapi-testing)의 `conftest.py`를 다시 써요.
+- `my-pg` 컨테이너가 꺼져 있으면 `docker start my-pg`로 켜요. 비밀번호는 앞 강의와 같은 `cafe1234`로 적었으니, 다르게 정했다면 접속 주소에서 그 부분을 바꿔요. Windows에서는 명령을 Git Bash에서 실행해요.
+- 화면은 리눅스에서 실행한 결과이고 경로만 `/Users/haneul`로 바꿔 적었어요. Mac과 Windows에서는 실행해 보지 못했어요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 표를 다시 만들면 주문이 사라져요 | 3~5 | `shop.sql`을 다시 넣은 장면, 한 곳에만 친 `ALTER TABLE`, 변경 파일이라는 답 |
-| 2 · 표를 파이썬 클래스로 적기 | 6~11 | 복사본과 새 데이터베이스, `.venv` 다시 만들기, `ProductRow`, `tables.py`, `engine`과 `Session` |
-| 3 · SQL과 나란히 보기 | 12~17 | 읽기, 한 줄 찾기, 넣기, 고치기, 지우기, ORM과 SQL 고르기 |
-| 4 · 표를 만드는 파일 | 18~22 | `alembic init`, 첫 변경 파일, `upgrade head`, `stamp head` |
-| 5 · 주문에 요청 사항 더하기 | 23~27 | `memo` 열, 주문이 있는 표에서 막히기, `server_default`, `history`와 `current` |
-| 6 · 이름을 바꿀 때 | 28~30 | 더하고 지우는 파일, 사라진 요청 사항, `alter_column`, 파일에서 볼 것 |
-| 7 · 자주 나는 오류 | 31~34 | 옛 표와 새 코드, 어긋난 번호, 빼먹은 `commit`, 복사한 `.venv` |
-| 8 · 함께 쓰고 배포할 때 | 35~36 | 새 동료의 빈 데이터베이스, 배포 순서 |
-| 정리 | 37~38 | 막힐 때 보는 표, 13강과 바뀐 곳 |
+| 1 · 변경 파일이 필요한 이유 | 3~5 | `shop.sql`을 다시 실행한 결과, DB 한 곳에서만 실행한 `ALTER TABLE`, SQLAlchemy와 Alembic이 하는 일 |
+| 2 · 테이블을 파이썬 클래스로 적기 | 6~11 | 복사본과 새 데이터베이스, `.venv` 다시 만들기, `ProductRow`, `tables.py`, `engine`과 `Session` |
+| 3 · SQL과 ORM 비교하기 | 12~17 | 목록 조회, 하나 조회, 저장, 수정, 삭제, ORM과 SQL의 선택 기준 |
+| 4 · 테이블을 만드는 변경 파일 | 18~22 | `alembic init`, 첫 변경 파일, `upgrade head`, `stamp head` |
+| 5 · 주문에 요청 사항 추가하기 | 23~27 | `memo` 열, `NotNullViolation` 오류, `server_default`, `history`와 `current` |
+| 6 · 열 이름 바꾸기 | 28~30 | 추가와 삭제로 나온 변경 파일, 지워진 요청 사항, `alter_column`, 직접 적어야 하는 내용 |
+| 7 · 자주 나는 오류 | 31~34 | 바꾸지 않은 테이블, 맞지 않는 번호, 빠뜨린 `commit`, 복사한 `.venv` |
+| 8 · 함께 개발하고 배포하기 | 35~36 | 새 동료의 빈 데이터베이스, 배포 순서 |
+| 정리 | 37~38 | 오류 해결 표, 13강과 달라진 점 |
 
 ## 핵심 개념
 
-### 표를 바꾸는데 왜 파일이 필요한가요? (3~5쪽)
+### 실무 상황 (3~4쪽)
 
-`shop.sql`은 `DROP TABLE`로 시작해서, 다시 넣으면 안에 든 주문까지 지워요. `ALTER TABLE`을 손으로 치면 주문은 남지만, 서버용 DB와 테스트용 DB와 동료의 DB 가운데 어디에 쳤는지 기록이 없어요. 그래서 바꾸는 순서를 파일로 적어 Git에 넣고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션이라고 불러요.
+배송 요청 사항을 저장하려고 `orders`에 열을 추가할 때, 13강까지 하던 대로라면 `shop.sql`을 고쳐서 다시 실행하면 돼요. 그런데 `shop.sql`은 `DROP TABLE`로 시작해요. 주문 3개가 있는 연습용 DB에서 `shop.sql`을 다시 실행하고 `orders`를 조회했더니 0행이 나왔어요.
 
-### SQLAlchemy와 Alembic은 무엇을 하나요? (6~11쪽)
+`ALTER TABLE`로 열만 추가하면 주문 3개가 그대로 남아요. 하지만 바뀐 것은 명령을 실행한 DB 하나뿐이에요. 테스트용 DB에서 같은 열을 조회하면 `column "memo" does not exist` 오류가 나요. 동료의 컴퓨터와 운영 서버에도 DB가 따로 있는데, 터미널에 입력한 명령은 Git에 남지 않아서 어느 DB까지 바꿨는지 알기 어려워요.
 
-SQLAlchemy는 표의 한 줄을 파이썬 객체 하나로 다루게 해 주는 ORM이에요. 파이썬에서 가장 많이 쓰는 ORM이라 회사 코드에서도 자주 만나요. FastAPI 공식 문서에는 SQLModel이 나오는데, SQLAlchemy 위에 Pydantic을 얹은 도구라 표를 적는 모양 말고는 거의 같은 방법으로 써요. `Base`를 물려받은 클래스 하나가 표 하나이고, `price: Mapped[int]` 한 줄이 열 하나예요. 기본 키나 외래 키처럼 더 적을 것이 있으면 `mapped_column(...)`을 붙여요.
+### 배우는 내용 (5쪽)
 
-`models.py`의 `Product`와 `tables.py`의 `ProductRow`는 하는 일이 달라요. `Product`는 고객과 주고받는 JSON의 모양이고 값을 검사해요. `ProductRow`는 표의 모양이고 값을 검사하지 않아요. 경로 함수가 `ProductRow`를 돌려주면 FastAPI가 반환 타입 `Product`에 있는 칸만 골라 내보내요. 반환 타입을 빼면 `password_hash` 같은 열까지 그대로 나가니 꼭 적어요.
+테이블을 바꾸는 명령을 파일로 적어 Git에 남기고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션 파일이라고 하고, 이 강의에서는 짧게 변경 파일이라고 적어요.
 
-Alembic은 그 클래스와 실제 표를 비교해 변경 파일을 만들고, DB마다 어느 파일까지 실행했는지 `alembic_version` 표에 적어 둬요. `engine`은 앱에 하나이고, `Session`은 요청마다 하나예요. 세션은 꺼낸 객체를 지켜보다가 `commit()` 때 달라진 것만 SQL로 보내요. 부르지 않으면 저장되지 않아요.
+도구는 두 가지를 써요. SQLAlchemy는 테이블의 한 행을 파이썬 객체 하나로 다루는 ORM(Object-Relational Mapping)이에요. Alembic은 SQLAlchemy 클래스와 실제 테이블을 비교해서 변경 파일을 만들고, DB마다 어느 파일까지 실행했는지 기록해요. 파일은 Alembic이 만들지만, 실행하기 전에 ③에서 사람이 내용을 확인해요.
 
-### ORM을 쓰면 SQL은 몰라도 되나요? (12~17쪽)
+```mermaid
+flowchart TB
+    T["① tables.py<br/>클래스 고치기"] --> R["② revision<br/>DB와 비교"] --> V["③ versions/<br/>변경 파일 읽고 고치기"]:::hot
+    V --> A["④ upgrade head<br/>테스트용 DB"]
+    A -->|"테스트 통과"| B["⑤ upgrade head<br/>다른 DB"]
+```
 
-아니에요. 데이터베이스가 받는 것은 여전히 SQL이고, 느리거나 이상할 때는 `create_engine(..., echo=True)`로 보낸 SQL을 읽어야 해요. 한 줄씩 다루는 일과 조건이 붙었다 빠지는 목록은 ORM이 편하고, 합계 같은 집계나 많은 줄을 한꺼번에 고치는 일은 SQL이 나아요. 한 앱에서 섞어 써도 돼요.
+### 필요한 이유 (26, 35쪽)
 
-### `upgrade head`와 `stamp head`는 언제 쓰나요? (18~22쪽)
+| | `shop.sql` 다시 실행 | `ALTER TABLE` 직접 실행 | 변경 파일 실행 |
+| --- | --- | --- | --- |
+| 저장된 주문 3개 | 모두 지워져요 | 남아요 | 남아요 |
+| 바꾼 기록 | `shop.sql`의 마지막 모양만 남아요 | 남지 않아요 | 바꾼 순서가 Git에 남아요 |
+| 다른 DB에 적용 | 그 DB의 데이터도 지워져요 | 빠뜨린 명령을 찾아서 실행해요 | `upgrade head`가 남은 파일만 실행해요 |
 
-표가 하나도 없는 DB에는 `alembic upgrade head`를 써요. 파일을 차례로 실행하고 번호를 적어요. 표가 이미 있고 클래스와 같은 DB에는 `alembic stamp head`를 써요. 실행하지 않고 번호만 적어요. `stamp`는 표를 확인하지 않아요. 먼저 `alembic check`로 클래스와 표가 같은지 봐요.
+### 테이블을 클래스로 옮기기 (8~11쪽)
 
-### `default`와 `server_default`는 무엇이 다른가요? (23~27쪽)
+`Base`를 상속한 클래스 하나가 테이블 하나이고, `price: Mapped[int]` 한 줄이 열 하나예요. 기본 키나 외래 키처럼 설정을 더 적을 열에는 `mapped_column(...)`을 써요. FastAPI 공식 문서에 나오는 SQLModel은 SQLAlchemy 위에 Pydantic을 더한 도구라서, 테이블을 적는 모양을 빼면 거의 같은 방법으로 써요.
 
-`default`는 SQLAlchemy가 새 줄을 INSERT할 때 넣는 값이라 데이터베이스는 몰라요. `server_default`는 데이터베이스가 가진 기본값이에요. 비워 둘 수 없는 열을 더하면 있던 줄에도 값이 필요한데, 이때 데이터베이스가 쓸 수 있는 것은 `server_default`뿐이에요. 표가 비어 있으면 없어도 통과하니, 테스트용 DB만 보고 안심하면 안 돼요.
+`models.py`의 `Product`와 `tables.py`의 `ProductRow`는 이름이 비슷하지만 역할이 달라요. `Product`는 고객에게 보내는 JSON의 모양을 정하고 값을 검사해요. `ProductRow`는 테이블의 모양만 정하고 값을 검사하지 않아요. 경로 함수가 `ProductRow`를 반환하면 FastAPI는 반환 타입인 `Product`에 있는 필드만 응답에 넣어요. 반환 타입을 빠뜨리면 `UserRow`의 `password_hash`까지 응답에 나가니 꼭 적어야 해요.
 
-### 만들어진 파일을 왜 읽나요? (28~30쪽)
+`engine`은 데이터베이스 연결을 관리하는 객체로 앱에 하나만 만들어요. `Session`은 요청마다 새로 만들고, 조회한 객체에서 달라진 속성을 찾아 `commit()` 때 SQL로 보내요. 8강의 `get_conn`은 함수가 끝나면 자동으로 저장했지만 세션은 `commit()`을 호출해야 저장해요.
 
-Alembic은 앞뒤 모양만 비교해요. 열 이름을 바꾸면 새 열을 더하고 옛 열을 지우는 두 줄이 나오고, 그대로 실행하면 오류 없이 내용이 사라져요. `op.alter_column` 한 줄로 고쳐야 해요. 기본값과 CHECK 조건이 바뀐 것은 알아채지 못해요.
-서비스에 올릴 때는 백업하고, `alembic upgrade head`를 한 번 실행하고, 새 코드로 서버를 켜요. 열이 하나 늘어난 표에서는 옛 코드도 돌지만, 열이 없는 표에서 새 코드는 500을 내요(35~36쪽).
+### ORM이 보내는 SQL 읽기 (12~16쪽)
+
+ORM을 써도 데이터베이스는 SQL을 받아요. `create_engine(settings.dsn, echo=True)`로 바꾸면 보낸 SQL이 서버 터미널에 나와요. `select(ProductRow)`는 `SELECT`로, `.where(...)`는 `WHERE`로 바뀌고 `session.scalars(...)`에 넘길 때 데이터베이스로 보내요.
+
+저장, 수정, 삭제는 `session.commit()`에서 실행돼요. 수정 요청에 이름, 가격, 품절 여부를 모두 담아 보내도 `UPDATE`에는 달라진 `price`만 있어요. 상품을 삭제할 때 나는 외래 키 오류도 `commit()`에서 나므로 이 줄을 `try`로 감싸요.
+
+### 변경 파일을 실행하거나 번호만 저장하기 (18~22쪽)
+
+Alembic은 마지막으로 실행한 변경 파일의 번호를 DB의 `alembic_version` 테이블에 저장해요. 테이블이 없는 DB에서 `alembic upgrade head`를 실행하면 변경 파일을 차례로 실행하고 번호를 저장해요.
+
+이미 테이블이 있는 DB에서 처음부터 실행하면 `DuplicateTable` 오류가 나요. 이때는 `alembic stamp head`로 번호만 저장해요. `stamp`는 테이블이 클래스와 같은지 확인하지 않으니 `alembic check`를 먼저 실행해요.
+
+### 이미 있는 행에 값 넣기 (23~26쪽)
+
+`memo`를 NOT NULL 열로 추가하는 파일은 주문이 없는 `orm_test`에서 통과했지만, 주문 3개가 있는 `orm_demo`에서는 `NotNullViolation`으로 실패했어요. 이미 있는 주문의 `memo`에 무엇을 넣을지 정하지 않았기 때문이에요. `tables.py`에 `default=""`를 적었는데도 실패한 것은 이 값을 SQLAlchemy가 새 행을 INSERT할 때만 쓰기 때문이에요. `server_default=""`로 적으면 데이터베이스가 기본값을 저장해 두고 이미 있는 행에도 넣어요. 비어 있는 테스트용 DB에서 통과했다고 바로 배포하면 운영 DB에서 같은 오류가 나요.
+
+### 만들어진 파일 확인하기 (28~30쪽)
+
+클래스에서 `memo`를 `request`로 바꾸면 Alembic은 `request` 열을 추가하고 `memo` 열을 지우는 파일을 만들어요. 이 파일을 실행하면 오류 없이 끝나고 주문도 4개 그대로지만, 고객이 적은 요청 사항은 모두 빈 문자열이 돼요. 두 줄을 `op.alter_column` 한 줄로 바꾸면 이름만 바뀌고 내용은 남아요. 기본값과 CHECK 조건을 바꾼 것은 기본 설정에서 찾지 못하니 변경 파일에 직접 적어요.
+
+### 장단점 (17쪽)
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| ORM으로 읽고 쓰기 | 조건에 따라 `where`를 추가하기 쉽고, 클래스와 비교해 변경 파일을 만들어요 | SQL도 읽을 줄 알아야 하고, 많은 행을 하나씩 수정하면 SQL도 그만큼 많이 보내요 |
+| SQL 직접 쓰기 | `GROUP BY` 집계나 여러 행을 한꺼번에 고치는 일을 문장 하나로 끝내요 | 열 이름과 `%s`를 매번 맞춰 적고, 테이블을 바꾸는 SQL도 직접 적어요 |
+| Alembic 자동 생성 | 테이블과 열이 늘거나 준 것을 찾아 `upgrade`와 `downgrade`를 함께 적어요 | 이름 변경을 추가와 삭제로 적어서, 확인하지 않고 실행하면 데이터가 지워져요 |
+
+### 선택 기준 (17, 36쪽)
+
+- 상품 하나를 조회하거나 고치는 코드, 검색 조건이 여러 개인 목록은 ORM으로 적어요. 상품별 매출 합계나 한 번에 많은 행을 바꾸는 코드는 `session.execute(text("SELECT …"))`로 SQL을 보내요. 한 앱에서 둘을 함께 써도 돼요.
+- 지워도 되는 데이터로 혼자 연습할 때는 `shop.sql`로도 충분해요. 데이터를 남겨야 하거나 DB가 두 개 이상이면 변경 파일을 써요.
+- 배포할 때 열을 추가한다면 테이블을 먼저 바꾸고 새 코드를 켜요. 열을 지울 때는 그 열을 쓰지 않는 코드를 먼저 켜요.
 
 ## 실습
 
 ### 1. 복사본 만들기
 
-`~/shop-api`의 서버가 켜져 있으면 `Ctrl+C`로 꺼요. 복사한 `.venv`는 옛 폴더를 가리키니 지우고 다시 만들어요.
+`~/shop-api`의 서버가 실행 중이면 `Ctrl+C`로 종료해요. 폴더를 복사하면 `.venv`의 명령은 옛 폴더를 가리키니 지우고 다시 만들어요. `rm -rf`는 확인을 묻지 않고 지우니, 실행하기 전에 `pwd`로 현재 폴더가 `shop-orm`인지 확인하세요.
 
 ```bash
 cp -r ~/shop-api ~/shop-orm
@@ -82,49 +123,40 @@ cd ~/shop-orm
 rm -rf .venv
 uv sync
 uv add sqlalchemy alembic
-```
-
-`rm -rf`는 되묻지 않고 지워요. 치기 전에 `pwd`로 `shop-orm` 안인지 봐요. `shop-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소를 가리켜요. 이 폴더에서는 커밋만 하고 올리지 않아요.
-파일 일곱 개를 받아요. 중괄호 안의 이름을 차례로 받는 명령이라 한 줄로 쳐요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 데이터베이스에 접속하는 자리를 SQLAlchemy로 바꾼 파일이에요.
-
-```bash
 curl -O "https://axroadmap.com/decks/204-fastapi-orm/{orm.sql,products.sql,tables.py,auth.py,conftest.py,test_auth.py,try_orm.py}"
 ```
 
-### 2. 주문이 사라지는 장면 보기
+마지막 명령은 중괄호 안의 파일 일곱 개를 차례로 내려받아요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 데이터베이스에 접속하는 코드만 SQLAlchemy로 바뀌었어요. `shop-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소와 연결돼 있으니, 이 폴더에서는 커밋만 하고 push하지 마세요.
 
-새 데이터베이스 두 개를 만들어요. `orm_demo`에는 주문 3개가 든 `orm.sql`을 넣고, `orm_test`는 비워 둬요.
+### 2. 주문이 지워지는지 확인하기
+
+새 데이터베이스 두 개를 만들어요. `orm_demo`에서는 주문 3개가 든 `orm.sql`을 실행하고, `orm_test`는 비워 둬요. 그다음 `shop.sql`을 다시 실행하기 전과 후의 주문을 조회해요.
 
 ```bash
 docker exec -it my-pg psql -U postgres -c "CREATE DATABASE orm_demo"
 docker exec -it my-pg psql -U postgres -c "CREATE DATABASE orm_test"
 docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql
 docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
-```
-
-3줄이 보여요. `shop.sql`을 다시 넣고 세어 봐요.
-
-```bash
 docker exec -i my-pg psql -U postgres -d orm_demo < shop.sql
 docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
 docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql
 ```
 
-가운데 명령에서 0줄이 나와요. 마지막 줄은 `orm.sql`을 다시 넣어 주문을 되살려요.
+주문을 조회한 결과가 3행에서 0행으로 줄어요. 마지막 명령은 `orm.sql`을 다시 실행해서 주문을 되살려요.
 
-### 3. 가장 작은 ORM 돌려 보기
+### 3. 상품 하나를 ORM으로 조회하기
 
-`.env`의 `DSN` 줄을 이렇게 바꿔요. 이번에는 큰따옴표가 없어요. `.env.example`의 `DSN`도 비밀번호 자리만 가리고 같은 모양으로 고쳐요.
+`.env`의 `DSN` 줄을 아래처럼 바꿔요. 앞 강의와 달리 큰따옴표가 없어요. `.env.example`의 `DSN`도 비밀번호만 가리고 같은 모양으로 고쳐요.
 
 ```dotenv
 DSN=postgresql+psycopg://postgres:cafe1234@localhost:5432/orm_demo
 ```
 
-받은 `try_orm.py`를 읽고 `uv run try_orm.py`로 돌려요. `SELECT` 아래에 `스프링노트 4500`이 나오면 `rm try_orm.py`로 지워요.
+내려받은 `try_orm.py`를 읽고 `uv run try_orm.py`로 실행해요. `SELECT` 아래에 `스프링노트 4500`이 나오면 `rm try_orm.py`로 지워요.
 
 ### 4. 상품과 주문을 ORM으로 바꾸기
 
-받은 `tables.py`를 열어 `shop.sql`과 한 줄씩 견줘 봐요. 그다음 `db.py`를 모두 지우고 이렇게 적어요.
+내려받은 `tables.py`를 열어 `shop.sql`과 한 줄씩 비교해 봐요. 그다음 `db.py`의 내용을 모두 지우고 아래 코드를 적어요.
 
 ```python
 from sqlalchemy import create_engine
@@ -140,7 +172,7 @@ def get_session():
         yield session
 ```
 
-`products.py`도 전부 바꿔요. 주소와 응답은 그대로이고 함수의 안쪽이 달라져요.
+`products.py`도 전부 바꿔요. 주소와 응답은 그대로이고 함수 안쪽만 달라져요.
 
 ```python
 from fastapi import APIRouter, Depends, HTTPException
@@ -207,7 +239,7 @@ def delete_product(product_id: int, session=Depends(get_session)):
         )
 ```
 
-`orders.py`예요. `user["id"]`가 `user.id`로 바뀐 것도 봐요.
+`orders.py`도 바꿔요. `user["id"]`로 읽던 값이 `user.id`로 바뀌었어요.
 
 ```python
 from fastapi import APIRouter, Depends, HTTPException
@@ -245,7 +277,7 @@ def create_order(
     return row
 ```
 
-`uv run fastapi dev`로 서버를 켜고 다른 터미널에서 확인해요. `haneul`의 비밀번호는 `shop-pass-1`이고, 주문 3개가 나오면 돼요.
+`uv run fastapi dev`로 서버를 실행하고 다른 터미널에서 주문을 조회해요. `haneul`의 비밀번호는 `shop-pass-1`이고, 주문 3개가 나오면 성공이에요.
 
 ```bash
 curl -X POST localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
@@ -255,51 +287,32 @@ curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
 
 ### 5. 첫 변경 파일 만들기
 
-`~/shop-orm`의 터미널에서 해요. `env.py`는 받은 것으로 덮어쓰고 18쪽과 견줘 읽어요. `alembic.ini`는 그대로 둬요.
+`~/shop-orm` 폴더의 터미널에서 실행해요. `env.py`는 내려받은 파일로 덮어쓰고 18쪽을 보면서 읽어요. `alembic.ini`는 고치지 않아요. `check`에서 `No new upgrade operations detected.`가 나오면 클래스와 `orm_demo`의 테이블이 같아요. 첫 변경 파일은 비어 있는 `orm_test`와 비교해서 만들어요. 명령 앞에 `DSN=$TEST_DSN`을 적으면 그 명령만 `orm_test`에 접속해요.
 
 ```bash
 uv run alembic init migrations
 curl -o migrations/env.py https://axroadmap.com/decks/204-fastapi-orm/env.py
-```
-
-`check`가 `No new upgrade operations detected.`라고 하면 클래스와 `orm_demo`의 표가 같은 거예요. 첫 파일은 빈 `orm_test`와 비교해서 만들어요. `TEST_DSN`은 이 터미널에서만 쓰는 이름이라, 새로 열면 다시 적어요.
-
-```bash
 uv run alembic check
 TEST_DSN=postgresql+psycopg://postgres:cafe1234@localhost:5432/orm_test
 DSN=$TEST_DSN uv run alembic revision --autogenerate -m "create tables"
 ```
 
-`migrations/versions/`에 생긴 파일을 열어 표 3개가 다 있는지 읽어요. 파일 이름 앞의 번호는 사람마다 달라요. 이제 `orm_test`에 실행하고, 테스트가 쓰는 상품을 넣고, 테스트를 돌려요.
+`TEST_DSN`은 이 터미널에서만 쓰는 변수라 터미널을 새로 열면 다시 적어요. `migrations/versions/`에 생긴 파일을 열어 테이블 3개가 모두 있는지 확인해요. 파일 이름 앞의 번호는 사람마다 달라요.
+
+이제 `orm_test`에서 이 파일을 실행하고, 테스트에 필요한 상품을 넣은 다음 테스트해요. `orm_demo`에는 테이블이 이미 있어서 네 번째 명령인 `upgrade head`가 `DuplicateTable`로 실패해요. 오류를 확인하고 `stamp head`로 번호만 저장해요. 테스트 결과가 `23 passed`이고 `current`에 첫 파일의 번호가 나오면 성공이에요. `products.sql`은 한 번만 실행해요.
 
 ```bash
 DSN=$TEST_DSN uv run alembic upgrade head
 docker exec -i my-pg psql -U postgres -d orm_test < products.sql
 uv run pytest
-```
-
-`23 passed`가 나와요. `products.sql`은 한 번만 넣어요. `orm_demo`에는 표가 이미 있어서 `upgrade head`가 `DuplicateTable`로 실패해요. 직접 보고 나서 번호만 적어요.
-
-```bash
 uv run alembic upgrade head
 uv run alembic stamp head
 uv run alembic current
 ```
 
-### 6. 요청 사항 열 더하기
+### 6. 요청 사항 열 추가하기
 
-`tables.py`의 `OrderRow` 맨 아래에 `memo: Mapped[str] = mapped_column(Text, default="")`를 더해요. 일부러 `server_default`를 뺀 모양이에요.
-
-`models.py`의 `OrderIn` 맨 아래에 첫 줄을, `Order` 맨 아래에 둘째 줄을 더해요.
-
-```python
-    memo: str = Field(default="", max_length=100)
-    memo: str
-```
-
-`orders.py`에서 `row`를 만드는 줄은 끝에 `memo=order.memo`를 더해 `qty=order.qty, memo=order.memo)`로 끝나게 해요.
-
-파일을 만들고, 열어서 읽고, 두 DB에 올려 봐요.
+`tables.py`의 `OrderRow` 맨 아래에 `memo: Mapped[str] = mapped_column(Text, default="")`를 추가해요. 오류를 확인하려고 일부러 `server_default`를 뺐어요. `models.py`에서는 `OrderIn` 맨 아래에 `memo: str = Field(default="", max_length=100)`을, `Order` 맨 아래에 `memo: str`을 추가해요. `orders.py`에서 `row`를 만드는 줄에는 `memo=order.memo`를 추가해서 `qty=order.qty, memo=order.memo)`로 끝나게 고쳐요. 변경 파일을 만들어 내용을 읽고, 두 DB에서 실행해요.
 
 ```bash
 uv run alembic revision --autogenerate -m "add memo"
@@ -308,74 +321,60 @@ uv run alembic upgrade head
 uv run alembic current
 ```
 
-`orm_test`는 되고 `orm_demo`는 `NotNullViolation`이에요. `current`는 첫 파일의 번호 그대로예요. `DSN=$TEST_DSN uv run alembic downgrade -1`로 `orm_test`를 한 칸 내린 다음, `add_memo.py`의 `add_column` 줄에서 `sa.Text(), ` 뒤에 `server_default='', `를 끼워 넣어요. `tables.py`의 `memo` 줄에서는 `default`를 `server_default`로 바꿔요. `memo: Mapped[str] = mapped_column(Text, server_default="")`가 되면 돼요.
-
-`test_orders.py` 맨 아래에 두 줄을 비우고 테스트를 더해요.
+`orm_test`에서는 통과하고 `orm_demo`에서는 `NotNullViolation` 오류가 나요. `current`에는 여전히 첫 파일의 번호가 나와요. 먼저 `DSN=$TEST_DSN uv run alembic downgrade -1`로 `orm_test`를 이전 상태로 되돌려요. 이름이 `add_memo.py`로 끝나는 변경 파일에서는 `add_column` 줄의 `sa.Text(), ` 뒤에 `server_default='', `를 넣어요. `tables.py`에서는 `memo` 줄의 `default`를 `server_default`로 바꿔서 `memo: Mapped[str] = mapped_column(Text, server_default="")`로 고쳐요. 마지막으로 `test_orders.py` 맨 아래에 두 줄을 비우고 테스트를 추가해요.
 
 ```python
 def test_order_memo(client, customer):
-    body = {"productId": 1, "memo": "얼음 빼 주세요"}
+    body = {"productId": 1, "memo": "문 앞에 놓아 주세요"}
     res = client.post("/orders", json=body, headers=customer)
-    assert res.json()["memo"] == "얼음 빼 주세요"
+    assert res.json()["memo"] == "문 앞에 놓아 주세요"
 ```
 
-두 DB에 다시 올리고 확인해요. `24 passed`가 나오고 주문 3개가 그대로 있으면 돼요.
+두 DB에서 다시 실행하고 확인해요. `24 passed`가 나오고 주문 3개가 그대로 있으면 성공이에요. 마지막 `curl`은 `TOKEN`을 적은 터미널에서 실행하고, 로그인한 지 30분이 지났으면 토큰을 새로 받아요.
 
 ```bash
 DSN=$TEST_DSN uv run alembic upgrade head
 uv run alembic upgrade head
 uv run pytest
 docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
-curl -X POST localhost:8000/orders -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"productId": 1, "memo": "얼음 빼 주세요"}'
+curl -X POST localhost:8000/orders -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"productId": 1, "memo": "문 앞에 놓아 주세요"}'
 ```
 
-`curl`은 `TOKEN`을 적은 터미널에서 쳐요. 로그인한 지 30분이 지났으면 토큰을 새로 받아요.
+### 7. 이름을 바꾸는 변경 파일 읽기
 
-### 7. 이름 바꾸기 함정 읽기
+`tables.py`에서 `memo`라는 이름만 `request`로 고치고 `uv run alembic revision --autogenerate -m "rename memo"`를 실행해요. 만들어진 파일은 읽기만 하고 `upgrade`하지 마세요. 파일에 `add_column`과 `drop_column` 두 줄이 있어요. 이름만 바꾸려면 두 줄을 `op.alter_column('orders', 'memo', new_column_name='request')` 한 줄로 고쳐야 해요. 확인했으면 `rm migrations/versions/*_rename_memo.py`로 파일을 지우고 `tables.py`의 이름을 `memo`로 되돌려요. `uv run alembic check`에서 `No new upgrade operations detected.`가 나오면 끝이에요.
 
-`tables.py`에서 `memo`라는 이름만 `request`로 고치고 `uv run alembic revision --autogenerate -m "rename memo"`를 쳐요. 실행하지 않고 읽기만 해요.
+### 변형: NULL을 허용하는 열 추가하기
 
-`add_column`과 `drop_column` 두 줄이 있어요. 이름만 바꾸려면 두 줄을 `op.alter_column('orders', 'memo', new_column_name='request')` 한 줄로 고쳐야 해요. 읽었으면 파일을 지우고 `tables.py`의 이름을 `memo`로 되돌려요. `check`가 다른 곳이 없다고 하면 끝이에요.
-
-```bash
-rm migrations/versions/*_rename_memo.py
-uv run alembic check
-```
-
-### 변형: 비워도 되는 열 더하기
-
-`UserRow` 맨 아래에 `phone: Mapped[str | None] = mapped_column(Text)`를 더해요. `orm_demo`에는 고객이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. `orm_test`에는 올리지 않았으니 이 상태로 `uv run pytest`를 돌리면 실패해요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
+`UserRow` 맨 아래에 `phone: Mapped[str | None] = mapped_column(Text)`를 추가해요. `orm_demo`에는 사용자가 두 명 있어요. `server_default` 없이 실행하면 실패할지 먼저 적어 보고 `revision`과 `upgrade head`를 실행해요. 이번에는 통과하고, 두 사용자의 `phone`에는 NULL이 들어가요. `orm_test`에서는 실행하지 않았으니 이 상태로 `uv run pytest`를 실행하면 실패해요. 원래대로 되돌리려면 `uv run alembic downgrade -1`을 먼저 실행하고 변경 파일과 `phone` 줄을 지워요. 파일부터 지우면 32쪽의 `Can't locate revision` 오류가 나요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `session.scalars(select(ProductRow)).all()` | 표의 줄을 객체 목록으로 읽기 |
-| `uv run alembic init migrations` | 설정과 변경 파일 폴더 만들기 |
-| `uv run alembic revision --autogenerate -m "add memo"` | 클래스와 표를 비교해 변경 파일 만들기 |
-| `uv run alembic upgrade head` | 실행 안 한 파일을 끝까지 실행하기 |
-| `uv run alembic downgrade -1` | 한 칸 되돌리기 |
-| `uv run alembic stamp head` | 실행하지 않고 끝까지 했다고 적기 |
-| `uv run alembic current` | 이 DB가 어디까지 왔는지 보기. `history`는 파일의 순서 |
-| `uv run alembic check` | 클래스에 파일로 안 만든 변경이 있는지 보기 |
+| `session.scalars(select(ProductRow)).all()` | 테이블의 행을 객체 목록으로 조회하기 |
+| `uv run alembic revision --autogenerate -m "add memo"` | 클래스와 테이블을 비교해 변경 파일 만들기 |
+| `uv run alembic upgrade head` | 아직 실행하지 않은 변경 파일을 모두 실행하기 |
+| `uv run alembic downgrade -1` | 마지막 변경 파일 하나를 되돌리기 |
+| `uv run alembic stamp head` | 파일을 실행하지 않고 마지막 번호만 저장하기 |
+| `uv run alembic current` | 이 DB에서 마지막으로 실행한 파일 확인하기. 파일의 순서는 `history` |
+| `uv run alembic check` | 클래스와 테이블에 다른 점이 있는지 확인하기 |
 
 ## 문제 해결
 
 | 보이는 것 | 원인 | 해결 |
 | --- | --- | --- |
-| `UndefinedColumn … does not exist` | 새 코드인데 표를 안 올렸어요 | `uv run alembic upgrade head` |
-| `DuplicateTable … already exists` | 이미 표가 있는 DB에 처음 파일을 실행했어요 | `check`로 같은지 보고 `stamp head` |
-| `NotNullViolation … contains null values` | 있던 줄에 넣을 값이 없어요 | `server_default`를 파일과 클래스에 적기 |
-| `Target database is not up to date` | 실행하지 않은 파일이 있어요 | `upgrade head`를 먼저 하기 |
+| `UndefinedColumn … does not exist` | 코드만 바꾸고 테이블을 바꾸지 않았어요 | `uv run alembic upgrade head` |
+| `DuplicateTable … already exists` | 테이블이 이미 있는 DB에서 첫 변경 파일을 실행했어요 | `check`로 같은지 확인하고 `stamp head` |
+| `NotNullViolation … contains null values` | 이미 있는 행에 넣을 값이 없어요 | `server_default`를 변경 파일과 클래스에 적기 |
+| `Target database is not up to date` | 실행하지 않은 변경 파일이 있어요 | `upgrade head`를 먼저 실행하기 |
 | `Can't locate revision identified by` | 실행한 파일이 `versions/`에 없어요 | Git에서 되살리기. 다음부터는 `downgrade`한 뒤 지우기 |
-| `200`인데 다시 읽으면 옛 값이에요 | `session.commit()`이 없어요 | `return` 앞에 넣기 |
+| `200`인데 다시 조회하면 옛 값이에요 | `session.commit()`을 빠뜨렸어요 | `return` 앞에 넣기 |
 | `No module named 'sqlalchemy'` | 복사한 `.venv`가 옛 폴더를 가리켜요 | `rm -rf .venv` 다음 `uv sync` |
-| 테스트가 `relation "products" does not exist` | `orm_test`에 표가 없어요 | `DSN=$TEST_DSN uv run alembic upgrade head` |
+| 테스트에서 `relation "products" does not exist` | `orm_test`에 테이블이 없어요 | `DSN=$TEST_DSN uv run alembic upgrade head` |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
-
-끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s204`에 있어요. 나눠 주는 `tables.py`는 끝 코드에서 `memo` 한 줄을 뺀 파일이에요.
 
 ```bash
 docker run --name fastapi-lab-204 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55494:5432 -d postgres:18
@@ -384,8 +383,8 @@ API_PORT=8054 PG_PORT=55494 PG_CONTAINER=fastapi-lab-204 python3 tools/demo.py
 python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify.py
 ```
 
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 30일에 리눅스에서 실행했어요. 실제 포트는 API 8054, PostgreSQL 55494이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
-- `demo.py`는 `orm_`으로 시작하는 데이터베이스를 지우고 다시 만들어요. 수업에 쓰는 컨테이너에는 돌리지 않아요. 변경 파일의 번호는 `--rev-id`로 끝 코드와 맞췄고, 화면에는 그 옵션을 적지 않았어요. 29쪽은 `orm_demo`의 복사본 두 개, 33쪽은 두 줄을 지운 코드, 34쪽은 `.venv`를 지우지 않은 폴더에서 돌린 결과예요. 36쪽은 설명용 그림이에요.
+- 끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s204`에 있어요. 나눠 주는 `tables.py`는 끝 코드에서 `memo` 한 줄을 뺀 파일이에요. 버전은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, PostgreSQL 18.7이고, 2026년 12월 30일에 리눅스에서 실행했어요. 실제 포트는 API 8054, PostgreSQL 55494이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
+- `demo.py`는 `orm_`으로 시작하는 데이터베이스를 지우고 다시 만드니, 수업에 쓰는 컨테이너에서는 실행하지 마세요. 변경 파일의 번호는 `--rev-id`로 끝 코드와 맞췄고 화면에는 이 옵션을 적지 않았어요. 29쪽은 `orm_demo`의 복사본 두 개, 33쪽은 두 줄을 지운 코드, 34쪽은 `.venv`를 지우지 않은 폴더에서 실행한 결과예요. 36쪽은 설명용 그림이에요.
 - 기준은 [SQLAlchemy의 ORM 빠른 시작](https://docs.sqlalchemy.org/en/21/orm/quickstart.html), [FastAPI의 SQL 데이터베이스 문서](https://fastapi.tiangolo.com/tutorial/sql-databases/), [Alembic의 자동 생성 문서](https://alembic.sqlalchemy.org/en/latest/autogenerate.html), [SQLAlchemy의 테스트용 세션 문서](https://docs.sqlalchemy.org/en/21/orm/session_transaction.html)이고 2026년 12월 30일에 확인했어요. FastAPI 문서는 `SessionDep`이라는 이름을 만들어 쓰지만, 앞 강의와 맞추려고 `Depends`를 그대로 썼어요.
 
 </details>

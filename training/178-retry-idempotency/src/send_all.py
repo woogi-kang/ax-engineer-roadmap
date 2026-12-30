@@ -8,7 +8,7 @@ DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234
 
 
 def keep(key, order, reason, tries):
-    """끝까지 안 된 주문을 dead_letter 표에 남겨요. 같은 키가 이미 있으면 이유와 횟수만 고쳐요."""
+    """201을 받지 못한 주문을 dead_letter 테이블에 남겨요. 같은 키가 이미 있으면 이유와 횟수만 고쳐요."""
     with psycopg.connect(DSN) as conn:
         conn.execute(
             """

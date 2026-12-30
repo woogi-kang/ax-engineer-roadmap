@@ -7,7 +7,7 @@ from send_order import send
 DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 
 
-# 해설 6단계에서 여기에 keep을 적어요
+# 실습 6번에서 여기에 keep을 적어요
 
 
 if __name__ == "__main__":

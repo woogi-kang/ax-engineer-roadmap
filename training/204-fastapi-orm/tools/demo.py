@@ -1,4 +1,4 @@
-"""Runs every command of FastAPI 14강 (표 변경 기록과 ORM) for real and saves the outputs to tools/out/res.json.
+"""Runs every command of FastAPI 14강 (테이블 변경 기록과 ORM) for real and saves the outputs to tools/out/res.json.
 
 - The project starts in a scratch folder as ~/shop-api stands at the end of 13강 (s191 of 131's shop-api-steps, uv.lock too), is copied to
   ~/shop-orm as the README says, and ends as s204. Paths are rewritten to /Users/haneul.
@@ -384,7 +384,7 @@ def main():
     alembic("history", "check")
     pyt("t24")
     srv = Server()
-    steps("memo", ["curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"productId": 1, "memo": "얼음 빼 주세요"}'), "curl localhost:8000/orders " + AUTH()], srv)
+    steps("memo", ["curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"productId": 1, "memo": "문 앞에 놓아 주세요"}'), "curl localhost:8000/orders " + AUTH()], srv)
     srv.stop()
 
     # ---- a new teammate: an empty database, one line ----
@@ -393,7 +393,7 @@ def main():
     steps("fresh_dt", [("orm_new", "-c '\\dt'")])
 
     # ---- renaming a column: the made file drops the old one ----
-    quiet("orm_demo", "UPDATE orders SET memo = '포장해 주세요' WHERE id = 2")
+    quiet("orm_demo", "UPDATE orders SET memo = '경비실에 맡겨 주세요' WHERE id = 2")
     new_db("orm_copy", "orm_demo")
     new_db("orm_copy2", "orm_demo")
     write("tables.py", variant(end["tables.py"], ("    memo: Mapped", "    request: Mapped")))

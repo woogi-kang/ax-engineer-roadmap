@@ -1,6 +1,6 @@
 # FastAPI 12강 · API 테스트
 
-> 코드를 고칠 때마다 `curl`을 다시 치고 눈으로 읽던 일을 `uv run pytest` 한 줄로 바꿔요. 11강에서 파일을 나눈 `~/shop-api`에 테스트 파일 세 개를 더하고, API 코드는 고치지 않아요. 진짜 데이터베이스에 대고 테스트를 두 번 돌리면 실패하는 장면에서 시작해, 막힐 때마다 연습용 데이터베이스, 바꿔 끼우기, ROLLBACK, fixture를 하나씩 더해요.
+> 11강까지는 코드를 고칠 때마다 curl을 다시 보내고 응답을 눈으로 확인했어요. `~/shop-api`에 테스트 파일 세 개를 추가해서 이 확인을 `uv run pytest` 한 번으로 바꿔요. 처음 만든 테스트는 두 번째 실행부터 실패해요. 원인을 찾으면서 테스트용 데이터베이스, `dependency_overrides`, ROLLBACK, fixture를 차례로 추가하고, 완성한 테스트 14개로 고장 난 API를 찾아요. API 코드는 바꾸지 않아요.
 
 <!-- curriculum:top -->
 
@@ -12,76 +12,110 @@
 
 ## 학습 목표
 
-- `TestClient`로 서버를 켜지 않고 요청을 보내, 상태 코드와 JSON을 `assert`로 확인해요.
-- 테스트를 두 번 돌리면 깨지는 까닭을 COMMIT으로 설명해요.
-- 연습용 데이터베이스 `shop_test`를 만들고, `app.dependency_overrides`로 테스트할 때만 그쪽에 연결해요.
-- 준비와 정리를 `@pytest.fixture`의 `yield` 위아래에 두고, `conftest.py`로 여러 파일이 함께 써요.
-- 고장 난 API를 테스트 결과로 찾아 고치고, 이 테스트가 확인하지 못하는 것을 말해요.
+- `TestClient`로 서버를 켜지 않고 요청을 보내고, 상태 코드와 JSON을 `assert`로 확인해요.
+- 등록 테스트를 두 번 실행하면 실패하는 이유를 COMMIT으로 설명해요.
+- 테스트용 데이터베이스 `shop_test`를 만들고, 테스트할 때만 `app.dependency_overrides`로 연결을 바꿔요.
+- `@pytest.fixture`의 `yield` 위에 준비 코드, 아래에 정리 코드를 적고, `conftest.py`에 모아 여러 테스트 파일에서 써요.
+- 테스트 결과를 보고 고장 난 API를 고치고, 이 테스트로 확인할 수 없는 것을 설명해요.
 
 ## 시작하기 전에
 
-- [FastAPI 11강](../189-fastapi-structure) 끝의 `~/shop-api`에서 이어 해요. 파일 여섯 개(`main.py`, `products.py`, `orders.py`, `models.py`, `db.py`, `settings.py`)와 `.env`, `shop.sql`이 있어야 해요.
-- `test_` 이름, `assert`, 실패 화면 읽기, `parametrize`는 [파이썬 프로그래밍 19강](../176-pytest)에서 배웠어요. 여기서는 다시 설명하지 않아요.
-- `get_conn`의 `yield`와 `Depends`, ROLLBACK해도 번호는 돌아오지 않는 것은 [FastAPI 8강](../136-fastapi-postgres)에서 봤어요.
-- `my-pg` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg`를 쳐요. Windows는 Git Bash에서 쳐요.
+- [FastAPI 11강](../189-fastapi-structure)을 마친 `~/shop-api`에서 이어서 해요. 파이썬 파일 여섯 개(`main.py`, `products.py`, `orders.py`, `models.py`, `db.py`, `settings.py`)와 `.env`, `shop.sql`이 있어야 해요.
+- [파이썬 프로그래밍 19강](../176-pytest)의 `assert`, 실패 화면 읽기, `parametrize`와 [FastAPI 8강](../136-fastapi-postgres)의 `get_conn`, `Depends`, ROLLBACK을 배운 상태에서 시작해요.
+- `my-pg` 컨테이너를 켜 둬요. 꺼져 있으면 `docker start my-pg`를 실행해요. Windows에서는 Git Bash를 써요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 두 번 돌리면 깨지는 테스트 | 3~6 | 눈으로 읽던 curl, 테스트 두 개, 두 번째 실행의 `5 == 4`, 표에 남은 지우개 |
-| 2 · TestClient로 요청 보내기 | 7~9 | 서버를 건너뛰는 길, `status_code`와 `json()`, 404가 맞는 요청 |
-| 3 · 연습용 데이터베이스로 바꿔 끼우기 | 10~13 | `shop_test` 만들기, `dependency_overrides`, 그래도 실패하는 두 번째 |
-| 4 · 끝나면 ROLLBACK | 14~16 | COMMIT되는 순간, 테스트가 들고 있는 연결, 이 연결에서만 보이는 줄 |
-| 5 · fixture로 준비와 정리 묶기 | 17~22 | 되풀이되는 줄, `@pytest.fixture`, 두 `yield` 비교, `client`, 정리 순서, `conftest.py` |
-| 6 · 테스트 14개로 늘리기 | 23~26 | 상품 7개, 주문 7개, `14 passed`, 번호를 숫자로 적은 함정 |
-| 7 · 자주 나는 오류 | 27~30 | NameError, `fixture not found`, `shop_test` 없음, 빼먹은 `clear()` |
-| 8 · 실제 상황 | 31~36 | 동료가 고친 두 곳 찾기, 테스트가 없던 PUT, 진짜 `get_conn`, 확인하지 못하는 것 |
-| 정리 | 37~38 | 막힐 때 보는 표, 하나씩 더한 까닭 |
+| 1 · 두 번째 실행부터 실패하는 테스트 | 3~6 | 눈으로 확인하던 curl, 테스트 두 개, 두 번째 실행의 `5 == 4`, `shop_demo`에 남은 지우개 |
+| 2 · TestClient로 요청 보내기 | 7~9 | 서버 없이 요청하는 과정, `status_code`와 `json()`, 404가 와야 통과하는 테스트 |
+| 3 · 테스트용 데이터베이스에 연결하기 | 10~13 | `shop_test` 만들기, `dependency_overrides`, 다시 실패하는 두 번째 실행 |
+| 4 · 테스트가 끝나면 ROLLBACK하기 | 14~16 | COMMIT되는 시점, 테스트에서 여는 연결, COMMIT하지 않은 상품이 보이는 범위 |
+| 5 · fixture로 준비와 정리 묶기 | 17~22 | 반복되는 준비 코드, `@pytest.fixture`, `get_conn`과 비교, `client`, 정리 순서, `conftest.py` |
+| 6 · 테스트 14개로 늘리기 | 23~26 | 상품 7개, 주문 7개, `14 passed`, `id`를 숫자로 적었을 때의 실패 |
+| 7 · 자주 나는 오류 | 27~30 | NameError, `fixture not found`, 만들지 않은 `shop_test`, 빠뜨린 `clear()` |
+| 8 · 실제 상황 | 31~36 | 동료가 고친 코드의 고장 두 곳, 테스트가 없던 PUT, COMMIT하지 않는 `get_conn`, 확인할 수 없는 것 |
+| 정리 | 37~38 | 오류 해결 표, 추가한 코드와 필요한 이유 |
 
 ## 핵심 개념
 
-### 어제 통과한 테스트가 왜 오늘 실패하나요? (3~6쪽)
+### 실무 상황 (3, 31~32쪽)
 
-테스트가 보낸 POST도 진짜 요청이에요. `get_conn`은 요청이 끝나면 COMMIT하니까 지우개가 `shop_demo`에 저장돼요. 첫 실행은 상품 네 개에서 시작했지만 두 번째 실행은 다섯 개에서 시작해요. 그래서 코드를 안 고쳤는데 `assert 5 == 4`가 나와요. 조회만 하는 테스트는 몇 번을 돌려도 같아요. 표에 쓰는 테스트가 있으면, 끝난 뒤 처음 상태로 돌려놓는 일까지 테스트의 몫이에요.
+동료가 `products.py`와 `orders.py`를 정리한 뒤 curl을 두 번 보내 확인했어요. 4,900원 이하 상품으로 스프링노트와 가위가 나왔고, 스프링노트 주문도 저장됐어요. 이상이 없어 보여서 그대로 배포했어요.
 
-### 서버를 안 켰는데 어떻게 답이 오나요? (7~9쪽)
+배포한 뒤 4,800원 이하로 검색한 고객에게는 4,800원인 가위가 나오지 않았어요. 정리하면서 `<=`를 `<`로 잘못 적었기 때문이에요. 품절된 볼펜을 주문하면 "볼펜 상품은 품절이에요" 대신 "2번 상품은 없어요"라는 안내가 나왔어요. 두 요청 모두 배포하기 전에는 보내 보지 않았어요.
 
-`curl`은 8000번에서 기다리는 서버로 요청을 보내고, 서버가 그 요청을 `app`에 넘겨요. `TestClient(app)`은 서버를 건너뛰고 `app`에 바로 넘겨요. 경로 함수, 422 검사, `get_conn`, SQL은 똑같이 돌아요.
+### 배우는 내용 (4, 7~8쪽)
 
-메서드는 `client.post`처럼 이름으로, `-d`의 본문은 `json=`에 딕셔너리로 적어요. 답의 `201`은 `res.status_code`, 본문은 `res.json()`으로 꺼내요. 목록이면 리스트, 하나면 딕셔너리예요.
+요청을 보내고 응답이 맞는지 확인하는 일을 코드로 적어요. FastAPI의 `TestClient`는 실행 중인 서버 없이 `app`에 바로 요청을 보내는 클라이언트예요. 서버만 건너뛰기 때문에 경로 함수, 422 검사, `get_conn`, SQL은 curl로 요청했을 때와 똑같이 실행돼요.
 
-### 연습용 데이터베이스만 있으면 되지 않나요? (10~13쪽)
+curl의 `-X POST`와 주소는 `client.post("/products", …)`로 적고, `-d`로 보내던 본문은 `json=`에 딕셔너리로 적어요. 응답의 상태 코드는 `res.status_code`에서 숫자로 읽고, 본문은 `res.json()`을 호출해 딕셔너리나 리스트로 받아요. 그다음 `assert res.status_code == 201`처럼 와야 하는 값과 비교해요.
 
-`shop_test`를 만들어도 API는 `.env`에 적힌 `shop_demo`에 연결해요. `.env`를 고쳤다 되돌리는 방법은 한 번만 잊어도 서버가 연습용을 봐요. 그래서 `app.dependency_overrides[get_conn] = get_test_conn`을 적어요. FastAPI는 `Depends`에 적힌 함수를 부르기 전에 이 딕셔너리를 먼저 보고, 짝이 있으면 그 함수를 대신 불러요. 이제 진짜 상품은 안전해요. 그런데 두 번째 실행은 여전히 실패해요. 지우개가 쌓이는 장소가 `shop_test`로 바뀌었을 뿐이에요.
+### 필요한 이유 (25, 32~33쪽)
 
-### ROLLBACK은 누가 언제 하나요? (14~16쪽)
+실무 상황의 고장을 테스트 14개로 확인한 결과예요.
 
-ROLLBACK은 COMMIT 전에만 돼요. 요청이 연결을 열고 닫으면 테스트가 끼어들 틈 없이 COMMIT돼요. 그래서 연결을 여는 쪽을 테스트로 옮겨요. 테스트가 연결을 열고, `get_test_conn`은 그 연결을 `return`만 해요. 확인이 끝나면 테스트가 `conn.rollback()`을 불러요. 8강에서는 `return conn`이 닫힌 연결을 넘겼지만, 여기서는 `with` 블록이 함수 바깥에 있어서 연결이 열려 있어요.
-
-### fixture의 yield는 get_conn의 yield와 무엇이 다른가요? (17~22쪽)
-
-모양은 같아요. 연결을 열고 `yield`로 빌려준 채 기다렸다가, 빌려 간 쪽이 끝나면 나머지를 돌려요. `get_conn`은 FastAPI가 요청마다 부르고, fixture는 pytest가 테스트마다 불러요. 정말 다른 곳은 `yield` 다음이에요. `get_conn`은 블록이 끝나며 COMMIT하고, fixture는 `conn.rollback()`부터 불러서 표에 남는 것이 없어요.
-
-테스트의 매개변수에 `client`라고 적으면 pytest가 같은 이름의 fixture를 찾아 실행하고 값을 넣어 줘요. `client`가 `conn`을 받으니 `conn`부터 준비해요. 정리는 반대로 `client`가 먼저예요. 테스트가 실패해도 `yield` 다음 줄은 돌아요.
-
-### 14개가 통과하면 안심해도 되나요? (31~36쪽)
-
-적어 둔 것만 맞다는 뜻이에요. `replace_product`에서 `WHERE`가 빠져 상품이 모두 필통으로 바뀌어도, PUT 테스트가 없으면 14개는 초록이에요(34쪽). 바꿔 끼운 것도 확인할 수 없어요. 진짜 `get_conn`이 COMMIT을 빠뜨려도 테스트는 그 함수를 부르지 않아서 모두 통과해요(35쪽).
-
-| 확인하지 못하는 것 | 까닭 | 이렇게 봐요 |
+| | curl로 확인 | 테스트 14개 |
 | --- | --- | --- |
-| 진짜 `get_conn`의 연결과 COMMIT | 테스트용 연결로 바꿔 끼웠어요 | 서버를 켜고 등록한 뒤 다시 조회해요 |
-| 9강의 CORS | 브라우저가 막는 일이고, 적은 테스트도 없어요 | 화면을 열고 Console을 봐요 |
-| 여러 고객이 동시에 보내는 요청 | 요청을 하나씩, 한 연결로 보내요 | 오늘 방법으로는 못 봐요 |
-| 데이터베이스 오류 뒤의 다음 요청 | 한 연결이라 실패한 트랜잭션이 이어져요 | 다음 요청은 새 테스트로 나눠요 |
+| 결과 판단 | 사람이 응답을 읽어요 | `assert`로 비교해요 |
+| 고장 두 곳 | 보낸 요청 두 번이 모두 정상이었어요 | 0.30초 만에 `2 failed, 12 passed` |
+| 고친 뒤 다시 확인할 때 | 요청을 처음부터 다시 보내요 | `uv run pytest -q`를 다시 실행해요 |
+
+한 곳을 고치고 다시 실행하면 `1 failed`, 두 곳을 모두 고치면 `14 passed`로 바뀌어요. 테스트에 적어 둔 요청은 급할 때도 빠지지 않고 매번 확인돼요.
+
+### 두 번째 실행부터 실패하는 이유 (5~6쪽)
+
+상품이 네 개인지 확인하는 테스트와 지우개를 등록하는 테스트를 만들어 실행하면 `2 passed`가 나와요. 코드를 그대로 두고 다시 실행하면 목록 테스트가 `assert 5 == 4`로 실패해요.
+
+테스트가 보낸 POST도 `get_conn`을 거쳐 COMMIT되기 때문이에요. 첫 번째 실행에서 등록한 지우개가 `shop_demo`에 남아서 두 번째 실행은 상품 다섯 개에서 시작해요. 데이터를 저장하는 테스트는 끝난 뒤 처음 상태로 되돌려야 몇 번을 실행해도 결과가 같아요.
+
+### 테스트할 때만 다른 데이터베이스에 연결하기 (10~13쪽)
+
+먼저 `shop_test`를 만들어 테스트가 `shop_demo`를 바꾸지 않게 해요. 데이터베이스를 만들어도 API는 `.env`에 적힌 `shop_demo`에 연결하므로, 테스트할 때는 `get_conn` 대신 `get_test_conn`을 쓰도록 `app.dependency_overrides[get_conn] = get_test_conn`을 적어요.
+
+`app.dependency_overrides`는 `Depends`에 적은 함수를 다른 함수로 교체할 때 쓰는 딕셔너리예요. FastAPI는 `get_conn`을 호출하기 전에 이 딕셔너리를 확인하고, 키에 `get_conn`이 있으면 값에 적은 함수를 호출해요. `.env`를 고쳤다가 되돌릴 필요가 없고 API 코드도 바꾸지 않아요.
+
+데이터베이스를 바꾼 뒤에도 두 번째 실행은 실패해요. `shop_demo`의 상품은 네 개 그대로지만, 이번에는 `shop_test`에 지우개가 남아요.
+
+### 테스트가 끝나면 ROLLBACK하기 (14~16쪽)
+
+등록한 상품을 취소하려면 COMMIT하기 전에 ROLLBACK해야 해요. 요청마다 연결을 열고 닫으면 응답을 받았을 때 이미 COMMIT된 뒤예요. 그래서 테스트가 연결을 열고, `get_test_conn`은 그 연결을 반환하기만 하게 바꿔요. 확인을 모두 마친 뒤 테스트가 `conn.rollback()`을 실행하면 등록이 취소돼요.
+
+COMMIT하지 않은 상품은 저장한 연결에서만 보여요. 테스트에서 목록을 조회하면 지우개까지 다섯 개가 나오지만, 같은 순간에 psql로 `shop_test`를 조회하면 네 개만 나와요.
+
+ROLLBACK해도 IDENTITY 번호는 되돌아가지 않아요. 새 상품의 `id`를 5로 적은 테스트는 다음 실행에서 `assert 6 == 5`로 실패하므로, 응답에서 받은 `id`를 변수에 저장해서 써요(26쪽).
+
+### 준비와 정리 코드를 fixture로 묶기 (17~22쪽)
+
+테스트마다 연결을 열고 되돌리는 코드를 적으면 14번 반복해야 하고, `assert`가 실패했을 때 그 아래의 정리 코드가 실행되지 않아요. pytest의 fixture는 테스트에 필요한 값을 준비하고 정리하는 함수예요. `yield` 위에는 준비 코드를, 아래에는 정리 코드를 적어요.
+
+테스트의 매개변수에 `client`라고 적으면 pytest가 이름이 같은 fixture를 실행하고 `yield`로 넘긴 값을 전달해요. `client`는 `conn`을 매개변수로 받기 때문에 `conn`이 먼저 준비되고, 정리할 때는 `client`가 먼저예요. 테스트가 실패해도 정리 코드는 실행돼요.
+
+8강의 `get_conn`과 구조는 같지만 `yield` 다음에 하는 일이 달라요. `get_conn`은 `with` 블록이 끝나며 COMMIT하고, `conn` fixture는 그 전에 `conn.rollback()`을 실행해요. 이 fixture들을 `conftest.py`에 두면 같은 폴더의 테스트 파일에서 `import` 없이 써요.
+
+### 장단점 (34~36쪽)
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| `TestClient`와 ROLLBACK | 서버 없이 14개를 0.20초에 실행하고, 끝나면 데이터가 처음 상태로 돌아가요 | 교체한 `get_conn`의 고장은 찾지 못해요. COMMIT을 빠뜨린 `get_conn`으로 바꿔도 `14 passed`가 나와요 |
+| 테스트마다 `shop.sql` 다시 실행 | COMMIT까지 그대로 실행하고, `id`도 매번 같은 번호에서 시작해요 | 테스트마다 테이블을 지우고 새로 만드는 시간이 들어요 |
+| 서버를 켜고 curl로 확인 | 원래 `get_conn`으로 저장되는 것까지 확인해요 | 응답을 사람이 읽어야 하고, 코드를 고칠 때마다 다시 보내야 해요 |
+
+테스트가 모두 통과해도 적지 않은 요청은 확인되지 않아요. `replace_product`의 SQL에서 `WHERE`를 빠뜨려 상품이 모두 필통으로 바뀌어도, PUT 테스트가 없으면 14개는 통과해요. 브라우저가 검사하는 9강의 CORS와 여러 고객이 동시에 보내는 요청도 이 방식으로는 확인할 수 없어요. 한 테스트에서 데이터베이스 오류가 나면 같은 연결에 실패한 트랜잭션이 남으니, 그다음 요청은 새 테스트로 나눠 적어요.
+
+### 선택 기준
+
+- 상태 코드와 응답 본문이 정해진 API에는 `TestClient` 테스트를 적어요. 정상 요청뿐 아니라 404, 400, 422가 와야 하는 요청도 적어요.
+- 고장을 발견하면 고치기 전에 그 고장을 재현하는 테스트부터 적어요. 같은 고장이 다시 생기면 테스트가 실패해요.
+- `db.py`나 `.env`를 바꿨다면 테스트가 통과한 뒤에도 서버를 켜서 등록하고 조회해요.
 
 ## 실습
 
-### 1. 진짜 데이터베이스에 두 번 돌려 보기
+### 1. 첫 테스트를 두 번 실행하기
 
-화면과 숫자를 맞추려고 `shop.sql`을 다시 넣어 상품 네 개로 시작해요. 앞에서 만든 상품과 주문은 지워져요.
+강의와 같은 결과가 나오도록 `shop.sql`을 다시 실행해 상품 네 개로 시작해요. 지금까지 `shop_demo`에 저장한 상품과 주문은 지워져요.
 
 ```bash
 cd ~/shop-api
@@ -109,23 +143,11 @@ def test_create_product():
     assert res.status_code == 201
 ```
 
-같은 명령을 두 번 쳐요. 두 번째 결과를 먼저 예상해 봐요.
+`uv run pytest -q`를 두 번 실행해요. 두 번째 결과가 어떨지 먼저 예상해 보세요. 첫 번째는 `2 passed`가 나오고, 두 번째는 `test_read_products`가 `assert 5 == 4`로 실패해 `1 failed, 1 passed`로 끝나요.
 
-```bash
-uv run pytest -q
-uv run pytest -q
-```
+`docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM products"`를 실행하면 지우개가 두 행 나와요. 확인한 뒤 위에서 `shop.sql`을 실행한 명령을 다시 실행해 상품 네 개로 되돌려요.
 
-첫 번째는 `2 passed`, 두 번째는 이렇게 끝나요.
-
-```
-FAILED test_first.py::test_read_products - AssertionError: assert 5 == 4
-1 failed, 1 passed in 0.77s
-```
-
-`docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM products"`를 치면 지우개가 두 줄 보여요. 1단계의 `shop.sql` 넣는 명령을 다시 쳐서 되돌려요.
-
-### 2. 연습용 데이터베이스 만들기
+### 2. 테스트용 데이터베이스 만들기
 
 ```bash
 docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_test"
@@ -133,11 +155,11 @@ docker exec -i my-pg psql -U postgres -d shop_test < shop.sql
 docker exec -it my-pg psql -U postgres -d shop_test -c "SELECT count(*) FROM products"
 ```
 
-마지막에 `4`가 나오면 돼요. 한 번 만들면 다시 만들지 않아요.
+마지막 명령의 결과가 `4`이면 준비가 끝났어요. 데이터베이스는 한 번만 만들면 돼요.
 
-### 3. get_conn 자리에 바꿔 끼우기
+### 3. get_conn을 get_test_conn으로 교체하기
 
-`test_first.py`에서 `def test_read_products` 위를 모두 지우고 이렇게 바꿔요. 테스트 함수 두 개는 그대로 둬요.
+`test_first.py`에서 `def test_read_products` 위의 코드를 모두 지우고 아래 코드로 바꿔요. 테스트 함수 두 개는 그대로 둬요.
 
 ```python
 import psycopg
@@ -160,17 +182,13 @@ def get_test_conn():
 app.dependency_overrides[get_conn] = get_test_conn
 ```
 
-`TEST_DSN`은 `.env`의 DSN에서 `dbname=shop_demo`만 바꾼 글자예요. `.env`에 다른 이름을 적었다면 아무것도 바뀌지 않아 진짜 데이터베이스를 보니, 먼저 확인해요. `uv run pytest -q`를 두 번 치면 두 번째는 아직 실패해요. 두 데이터베이스의 상품을 세어 보면 `shop_demo`는 4, `shop_test`는 6이에요.
+`TEST_DSN`은 `.env`의 DSN에서 `dbname=shop_demo`를 `dbname=shop_test`로 바꾼 문자열이에요. `.env`에 다른 데이터베이스 이름을 적었다면 바뀌는 글자가 없어서 그 데이터베이스에 그대로 연결돼요. 실행하기 전에 `.env`를 확인하세요.
 
-### 4. 테스트가 연결을 들고 있다가 되돌리기
+`uv run pytest -q`를 두 번 실행하면 두 번째는 여전히 실패해요. 두 데이터베이스의 상품을 세어 보면 `shop_demo`는 4개, `shop_test`는 6개예요.
 
-`shop_test`를 처음 상태로 되돌려요.
+### 4. 테스트에서 연결을 열고 ROLLBACK하기
 
-```bash
-docker exec -i my-pg psql -U postgres -d shop_test < shop.sql
-```
-
-`test_first.py`에서 `client = TestClient(app)` 아래를 모두 지우고 테스트 하나만 이렇게 적어요. 덱에서는 `test_read_products`도 같은 모양으로 바꿨어요.
+`docker exec -i my-pg psql -U postgres -d shop_test < shop.sql`을 실행해 `shop_test`를 처음 상태로 되돌려요. `test_first.py`에서 `client = TestClient(app)` 아래를 모두 지우고 등록 테스트 하나만 적어요. 슬라이드에서는 `test_read_products`도 같은 구조로 바꿨어요(17쪽).
 
 ```python
 def test_create_product():
@@ -187,11 +205,11 @@ def test_create_product():
     app.dependency_overrides.clear()
 ```
 
-세 번을 돌려도 `1 passed`예요. 확인하는 줄은 가운데 세 줄이고, 준비 여섯 줄과 정리 두 줄은 테스트마다 또 적어야 해요.
+`uv run pytest -q`를 세 번 실행해도 모두 `1 passed`가 나와요. 그런데 요청을 보내고 확인하는 코드는 가운데 세 줄뿐이고, 나머지 준비와 정리 코드는 테스트를 추가할 때마다 다시 적어야 해요.
 
 ### 5. fixture로 옮기기
 
-준비와 정리를 `conftest.py`로 옮겨요. 파일 이름은 이대로 적어요.
+준비와 정리 코드를 `conftest.py`로 옮겨요. pytest가 이 이름의 파일을 찾아 읽으므로 이름을 바꾸면 안 돼요.
 
 ```python
 import psycopg
@@ -222,7 +240,7 @@ def client(conn):
     app.dependency_overrides.clear()
 ```
 
-`rm test_first.py`로 연습하던 파일을 지우고, `test_products.py`(첫 번째 칸)와 `test_orders.py`(두 번째 칸)를 만들어요.
+연습하던 파일은 `rm test_first.py`로 지워요. 그다음 아래의 첫 번째 코드를 `test_products.py`에, 두 번째 코드를 `test_orders.py`에 적어요.
 
 ```python
 import pytest
@@ -289,37 +307,33 @@ def test_ordered_product_cannot_be_deleted(client):
     assert res.status_code == 400
 ```
 
-```bash
-uv run pytest -v
-```
-
-`14 passed`가 나오면 한 번 더 돌려요. 그래도 14개가 통과하고, 두 데이터베이스의 상품은 네 줄 그대로예요.
+`uv run pytest -v`를 실행해 `14 passed`가 나오면 한 번 더 실행해요. 두 번째도 14개가 모두 통과하고, 두 데이터베이스의 상품은 네 개 그대로예요.
 
 ### 6. 고장 난 코드를 테스트로 찾기
 
-동료가 정리했다고 생각하고 두 곳을 일부러 고쳐요. `products.py`에서는 `WHERE price <= %s`를 `WHERE price < %s`로 바꿔요. `orders.py`에서는 `if product is None:`부터 품절을 알리는 `raise`까지 네 줄을 아래 두 줄로 바꿔요.
+실무 상황에서 본 고장을 직접 만들어요. `products.py`에서는 `WHERE price <= %s`를 `WHERE price < %s`로 바꿔요. `orders.py`에서는 `if product is None:`부터 품절을 알리는 `raise`까지 네 줄을 아래 두 줄로 바꿔요.
 
 ```python
     if product is None or product["soldOut"]:
         raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
 ```
 
-`uv run pytest -q`를 치면 `2 failed, 12 passed`예요. `E` 줄에서 빠진 상품과 달라진 문장을 찾아요. 한 곳을 되돌릴 때마다 다시 돌려서 실패가 2, 1, 0으로 줄어드는지 봐요.
+`uv run pytest -q`를 실행하면 `2 failed, 12 passed`가 나와요. `E`로 시작하는 줄에서 빠진 상품과 달라진 안내 문장을 찾아보세요. 한 곳을 되돌릴 때마다 다시 실행해서 실패가 2개에서 1개, 0개로 줄어드는지 확인해요.
 
-### 7. 서버도 한 번 켜 보기
+### 7. 서버를 켜고 저장되는지 확인하기
 
-테스트는 진짜 `get_conn`을 부르지 않아요. 그래서 서버를 켜고 등록한 상품을 다시 조회해 봐요. `uv run fastapi dev`를 켠 채 다른 터미널에서 쳐요.
+테스트에서는 원래 `get_conn`을 호출하지 않으니, 서버를 켜고 상품이 저장되는지 따로 확인해요. `uv run fastapi dev`를 실행해 두고 다른 터미널에서 요청을 보내요.
 
 ```bash
 curl -X POST localhost:8000/products -H "Content-Type: application/json" -d '{"name": "지우개", "price": 5200}'
 curl localhost:8000/products
 ```
 
-목록에 지우개가 있으면 COMMIT까지 됐어요. 확인한 뒤 1단계의 `shop.sql` 넣는 명령으로 되돌려요.
+목록에 지우개가 있으면 COMMIT까지 된 거예요. 확인한 뒤 실습 1번의 `shop.sql` 실행 명령으로 되돌려요.
 
-### 변형: 적지 않은 고장 잡기
+### 변형: 테스트가 없던 PUT의 고장 찾기
 
-`products.py`의 `replace_product`에서 ` WHERE id = %s`와 `values`의 `, product_id`를 지워요. 14개는 모두 통과해요. `test_put.py`를 만들어 이 고장을 잡아 보세요.
+`products.py`의 `replace_product`에서 ` WHERE id = %s`와 `values`의 `, product_id`를 지워요. 상품 하나를 고치면 모든 상품이 바뀌는 고장이지만 테스트 14개는 모두 통과해요. `test_put.py`를 만들어 이 고장을 재현해 보세요.
 
 ```python
 def test_put_changes_one_product(client):
@@ -328,58 +342,44 @@ def test_put_changes_one_product(client):
     assert [p["name"] for p in products] == ["스프링노트", "볼펜", "필통", "가위"]
 ```
 
-`['필통', '필통', '필통', '필통']`로 실패하는 것을 본 다음, 지운 두 곳을 되돌려 `15 passed`를 확인해요. 13강은 14개에서 시작해요. 개수까지 똑같이 맞추려면 `test_put.py`를 지우고, 남겨 두면 13강에서 나오는 개수에 하나를 더해 읽어요.
+상품 이름이 `['필통', '필통', '필통', '필통']`로 나와 실패하는 것을 확인한 다음, 지운 두 곳을 되돌리면 `15 passed`가 나와요. 13강은 테스트 14개에서 시작해요. 강의와 개수를 맞추려면 `test_put.py`를 지워요. 남겨 둬도 되지만 13강에 나오는 테스트 개수보다 하나 많게 나와요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `uv add --dev pytest` | pytest를 개발용 패키지로 넣기 |
-| `uv run pytest -q` | 테스트를 모두 돌리고 짧게 보기 |
-| `uv run pytest -v` | 테스트 이름을 한 줄씩 보기 |
-| `uv run pytest -q --setup-show` | fixture가 준비되고 정리되는 순서 보기 |
-| `docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_test"` | 연습용 데이터베이스 만들기 |
-| `app.dependency_overrides[get_conn] = get_test_conn` | `Depends(get_conn)` 자리에 다른 함수 끼우기 |
-| `app.dependency_overrides.clear()` | 바꿔 끼운 것 모두 빼기 |
+| `uv add --dev pytest` | pytest를 개발용 패키지로 설치하기 |
+| `uv run pytest -q`, `uv run pytest -v` | 모든 테스트를 실행하고 결과를 짧게(`-q`), 또는 테스트 이름까지(`-v`) 출력하기 |
+| `uv run pytest -q --setup-show` | fixture가 준비되고 정리되는 순서 출력하기 |
+| `docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_test"` | 테스트용 데이터베이스 만들기 |
+| `app.dependency_overrides[get_conn] = get_test_conn` | `Depends(get_conn)`이 `get_conn` 대신 `get_test_conn`을 호출하게 하기 |
+| `app.dependency_overrides.clear()` | 교체한 함수를 모두 지우고 원래 함수로 돌아가기 |
 
 ## 문제 해결
 
-맨 아래 요약 줄부터 봐요. `failed`는 확인한 값이 틀린 것이고, `error`는 fixture가 준비하다가 막힌 거예요.
+출력의 맨 아래 요약 줄부터 확인해요. `failed`는 테스트에서 확인한 값이 다르다는 뜻이고, `error`는 fixture를 준비하다가 오류가 났다는 뜻이에요.
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| 두 번째부터 `assert 5 == 4` | 테스트가 넣은 줄이 표에 남았어요 | `conn` fixture의 `conn.rollback()`을 확인하고, `shop.sql`을 `shop_test`에 다시 넣어요 |
-| `assert 6 == 5` (`id`를 숫자로 적었을 때) | ROLLBACK해도 써 버린 번호는 돌아오지 않아요 | 답에서 받은 `new_id`를 써요 |
-| `NameError: name 'client' is not defined` | 테스트의 매개변수에 `client`를 안 적었어요 | `def test_read_products(client):`로 고쳐요 |
-| `fixture 'clinet' not found` | 매개변수나 `conftest.py` 파일 이름의 철자가 틀려요 | `available fixtures` 줄에서 맞는 이름을 찾아요 |
-| `database "shop_test" does not exist` (`14 errors`) | 연습용 데이터베이스가 없어요 | 실습 2단계의 명령을 쳐요 |
-| `psycopg.errors.UndefinedTable: relation "products" does not exist` | `shop_test`에 `shop.sql`을 안 넣었어요 | `-d shop_test < shop.sql`로 넣어요 |
-| `psycopg.OperationalError: the connection is closed` | 앞 테스트가 끼운 함수가 남아 닫힌 연결을 건네요 | `yield TestClient(app)` 다음에 `app.dependency_overrides.clear()`를 적어요 |
-| `psycopg.errors.InFailedSqlTransaction: current transaction is aborted` | 한 테스트에서 데이터베이스 오류가 난 뒤 요청을 또 보냈어요 | 뒤의 요청을 다른 테스트로 나눠요 |
-| `[\ube44\uc2f8\uc694]` 같은 테스트 이름 | pytest가 `parametrize`의 한글 값을 이렇게 바꿔 적어요 | 고장이 아니에요. 그대로 둬요 |
+| 두 번째부터 `assert 5 == 4` | 테스트가 등록한 상품이 데이터베이스에 남았어요 | `conn` fixture에 `conn.rollback()`이 있는지 확인하고, `shop_test`에 `shop.sql`을 다시 실행해요 |
+| `assert 6 == 5` (`id`를 숫자로 적었을 때) | ROLLBACK해도 IDENTITY가 이미 쓴 번호는 다시 나오지 않아요 | 응답에서 받은 `new_id`를 써요 |
+| `NameError: name 'client' is not defined` | 테스트의 매개변수에 `client`를 적지 않았어요 | `def test_read_products(client):`로 고쳐요 |
+| `fixture 'clinet' not found` | 매개변수나 `conftest.py` 파일 이름의 철자가 틀렸어요 | `available fixtures` 줄에서 맞는 이름을 찾아 고쳐요 |
+| `database "shop_test" does not exist` (`14 errors`) | 테스트용 데이터베이스가 없어요 | 실습 2번의 명령을 실행해요 |
+| `psycopg.errors.UndefinedTable: relation "products" does not exist` | `shop_test`에 `shop.sql`을 실행하지 않았어요 | 실습 2번의 두 번째 명령을 실행해요 |
+| `psycopg.OperationalError: the connection is closed` | 앞 테스트에서 교체한 함수가 남아 닫힌 연결을 반환해요 | `yield TestClient(app)` 다음에 `app.dependency_overrides.clear()`를 적어요 |
+| `psycopg.errors.InFailedSqlTransaction: current transaction is aborted` | 데이터베이스 오류가 난 뒤 같은 테스트에서 요청을 또 보냈어요 | 뒤의 요청을 다른 테스트로 나눠요 |
+| `[\ube44\uc2f8\uc694]`가 붙은 테스트 이름 | pytest가 `parametrize`에 넣은 한글 "비싸요"를 이 형식으로 출력해요 | 오류가 아니니 그대로 둬요 |
 
 ## 강사용
 
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-slides/                   한 장에 한 파일, 순서와 파트는 deck.json
-tools/
-  stages.py               단계마다 바뀌는 코드와 일부러 고장 낸 코드
-  demo.py                 pytest, 서버, curl, psql을 실제로 실행해 out/res.json에 모아요
-  gen.py                  장 생성(base.py, slides1.py, slides2.py를 읽어요)
-  practice.py             out/res.json에서 practice.json 만들기
-  verify.py               구성 표, README 코드, 문제와 실습 칸의 쪽 번호 대조
-```
-
-- 기준 버전: pytest 9.2.0, FastAPI 0.168.3, fastapi-cli 0.0.34, Starlette 1.11.2, Pydantic 2.14.4, pydantic-settings 2.16.4, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 실행했어요.
-- 시작 코드는 131강 `tools/shop-api-steps`의 `s189`, 끝 코드는 `s190`이에요.
-- 실제 포트는 서버 8042, PostgreSQL 55481, 컨테이너는 `fastapi-lab-190`이었어요. 덱에는 8000, 5432, `my-pg`, `/Users/haneul/shop-api`로 바꿔 적었어요.
-- `demo.py`는 `shop_demo`와 `shop_test`의 표를 여러 번 지우고 `shop_test`를 지웠다 다시 만들어요. 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요. 두 데이터베이스는 미리 만들어 둬요.
-- 덱의 pytest 화면은 볼 줄만 옮겼어요. 점 줄, 라이브러리 안쪽 줄, 긴 이름 목록은 뺐고 노트에 적었어요. 전체 화면은 `out/res.json`에 있어요.
-- 설명 그림(실행 결과가 아닌 것): 7, 11, 14, 16, 20, 22쪽과 6쪽 오른쪽 그림.
-- Windows에서는 실행해 보지 않았어요.
+- `tools/demo.py`가 pytest, 서버, curl, psql을 실제로 실행해 `tools/out/res.json`에 저장해요. 단계마다 바뀌는 코드와 고장을 재현하는 코드는 `tools/stages.py`에 있어요. `tools/gen.py`는 `base.py`, `slides1.py`, `slides2.py`를 읽어 슬라이드를 만들고, `tools/practice.py`는 `practice.json`을 만들어요. `tools/verify.py`는 구성 표, README 코드, 확인 문제와 직접 해 보기의 쪽 번호를 대조해요.
+- 기준 버전: pytest 9.2.0, FastAPI 0.168.3, fastapi-cli 0.0.34, Starlette 1.11.2, Pydantic 2.14.4, pydantic-settings 2.16.4, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 실행했어요. Windows에서는 실행해 보지 않았어요.
+- 시작 코드는 FastAPI 3강 폴더(`131-fastapi-first`)에 있는 `tools/shop-api-steps`의 `s189`, 끝 코드는 `s190`이에요. 실행할 때는 서버 8042, PostgreSQL 55481, 컨테이너 `fastapi-lab-190`을 썼고, 슬라이드에는 8000, 5432, `my-pg`, `/Users/haneul/shop-api`로 바꿔 적었어요. `demo.py`를 실행하기 전에 `shop_demo`와 `shop_test`를 만들어 둬요. 실행하는 동안 두 데이터베이스의 테이블을 여러 번 지우고 `shop_test`는 삭제했다가 다시 만들어요. 수업용 데이터가 든 데이터베이스에서는 실행하지 마세요.
+- 슬라이드의 pytest 화면에서는 점 줄, 라이브러리 안쪽 코드, 긴 이름 목록을 뺐어요. 전체 출력은 `out/res.json`에 있어요. 7, 11, 14, 16, 20, 22쪽과 6쪽 오른쪽은 설명용 그림이고 실행 결과가 아니에요.
 
 ```bash
 UV="uvx uv@0.14.0" API_PORT=8042 PG_PORT=55481 PG_CONTAINER=fastapi-lab-190 python3 tools/demo.py

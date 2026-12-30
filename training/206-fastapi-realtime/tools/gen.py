@@ -1,9 +1,9 @@
 """Generates every slide of the deck "실시간으로 주고받기" (FastAPI 16강) and slides/deck.json.
 
-Story: a new order comes in and the packing's screen does not change. Part 1: that scene, and why asking every second piles up
-requests. Part 2: the server keeps sending (SSE): the smallest stream, what goes over the wire, then the packing's orders. Part 3: the
+Story: a new order comes in and the packing screen does not change. Part 1: that scene, and why asking every second piles up
+requests. Part 2: the server keeps sending (SSE): the smallest stream, what goes over the wire, then the orders for packing. Part 3: the
 page that reads the stream with fetch, 완료 with PATCH, picking up after a break. Part 4: what an open screen holds on to: a database
-connection, the server's restart, the threads. Part 5: customer and shop talk over a WebSocket. Part 6: errors, one of them a 200.
+connection, the server's restart, the threads. Part 5: a customer and a support agent talk over a WebSocket. Part 6: errors, one of them a 200.
 Part 7: which one to pick, tests, what is left. Then trouble and recap.
 
 Every terminal line and every number is real: tools/demo.py ran it and saved tools/out/res.json. A timed value is the median of three
@@ -41,9 +41,9 @@ V = RES["versions"]
 PK = V["packages"]
 QUEUE = "#9AA3B2"
 SSE, WS = TEAL, MAG   # the two ways of this deck
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, uvicorn {PK['uvicorn']}로 Linux에서 실제로 돌린 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 컴퓨터마다 조금씩 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+# said once, on slide 3
+REALN = (f" 이 덱의 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, uvicorn {PK['uvicorn']}, pytest {PK['pytest']}으로 Linux에서 실제로 실행한 결과예요."
+         " 경로는 /Users/haneul로 바꿔 적었어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PYRE = re.compile(PYRE.pattern.replace(r"|\d+|", r"|\d[\d_]*|"))   # 20_000_000 is one number
@@ -202,7 +202,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1

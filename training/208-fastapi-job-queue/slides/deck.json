@@ -47,27 +47,27 @@
   ],
   "sections": {
     "p1": {
-      "description": "고객이 영수증을 기다려요",
+      "description": "응답이 3초 걸리는 주문",
       "start": "wait"
     },
     "p2": {
-      "description": "답부터 하고 나중에 보내기",
+      "description": "응답한 뒤에 메일 보내기",
       "start": "bg"
     },
     "p3": {
-      "description": "할 일을 Redis에 적어 두기",
+      "description": "Redis에 작업 저장하기",
       "start": "idea"
     },
     "p4": {
-      "description": "작업자가 하나씩 처리하기",
+      "description": "작업자로 하나씩 처리하기",
       "start": "worker"
     },
     "p5": {
-      "description": "접수하고 나중에 알려 주기",
+      "description": "202로 접수하고 상태 알려 주기",
       "start": "accept"
     },
     "p6": {
-      "description": "작업자가 갑자기 꺼지면",
+      "description": "작업자가 강제 종료됐을 때",
       "start": "die"
     },
     "p7": {

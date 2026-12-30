@@ -1,13 +1,13 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "208-fastapi-job-queue/tools/practice.py. 출력은 tools/demo.py가 Linux에서 FastAPI 서버, 작업자, Redis를 실제로 돌린 결과예요.",
+ "source": "208-fastapi-job-queue/tools/practice.py. 출력은 tools/demo.py가 Linux에서 FastAPI 서버, 작업자, Redis를 실제로 실행한 결과예요.",
  "cells": [
   {
    "id": "wait",
    "page": 3,
-   "part": "고객이 영수증을 기다려요",
-   "title": "메일까지 보내고 답하는 주문",
+   "part": "응답이 3초 걸리는 주문",
+   "title": "메일을 보낸 뒤 응답하는 주문",
    "steps": [
     {
      "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
@@ -16,15 +16,15 @@
       "3.038080초"
      ],
      "cwd": "~/shop-api",
-     "note": "메일 서버의 답까지 기다려서 3초예요."
+     "note": "메일 서버가 응답할 때까지 기다려서 3초가 걸려요."
     }
    ]
   },
   {
    "id": "bg",
    "page": 6,
-   "part": "답부터 하고 나중에 보내기",
-   "title": "답부터 보내는 주문",
+   "part": "응답한 뒤에 메일 보내기",
+   "title": "먼저 응답하고 메일을 보내는 주문",
    "steps": [
     {
      "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
@@ -33,15 +33,15 @@
       "0.020028초"
      ],
      "cwd": "~/shop-api",
-     "note": "같은 주문인데 0.1초도 안 걸려요."
+     "note": "같은 주문인데 0.1초 안에 응답이 와요."
     }
    ]
   },
   {
    "id": "lost",
    "page": 7,
-   "part": "답부터 하고 나중에 보내기",
-   "title": "주문 세 건을 넣고 서버를 갑자기 끄기",
+   "part": "응답한 뒤에 메일 보내기",
+   "title": "주문 세 건을 넣고 서버 강제 종료하기",
    "steps": [
     {
      "cmd": "for i in 1 2 3; do curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"; echo; done",
@@ -58,28 +58,28 @@
       "fastapi를 갑자기 껐어요"
      ],
      "cwd": "~/shop-api",
-     "note": "메일을 만드는 2초 안에 껐어요."
+     "note": "메일을 만드는 2초 안에 종료했어요."
     },
     {
      "cmd": "docker exec my-pg psql -U postgres -d shop_demo -c \"SELECT id, product_id, qty FROM orders ORDER BY id DESC LIMIT 3\"",
      "out": [
       " id | product_id | qty",
-      "----+---------+-----",
-      " 10 |       1 |   2",
-      "  9 |       1 |   2",
-      "  8 |       1 |   2",
+      "----+------------+-----",
+      " 10 |          1 |   2",
+      "  9 |          1 |   2",
+      "  8 |          1 |   2",
       "(3 rows)"
      ],
      "cwd": "~/shop-api",
-     "note": "주문은 세 건 모두 저장됐어요. 메일은 한 통도 안 갔어요."
+     "note": "주문은 세 건 모두 저장됐지만 메일은 한 통도 나가지 않았어요."
     }
    ]
   },
   {
    "id": "hand",
    "page": 12,
-   "part": "할 일을 Redis에 적어 두기",
-   "title": "redis-cli로 줄 만들어 보기",
+   "part": "Redis에 작업 저장하기",
+   "title": "redis-cli로 큐 만들어 보기",
    "steps": [
     {
      "cmd": "docker exec my-redis redis-cli LPUSH todo A",
@@ -102,7 +102,7 @@
       "A"
      ],
      "cwd": "~/shop-api",
-     "note": "나중에 넣은 B가 왼쪽이에요."
+     "note": "나중에 넣은 B가 왼쪽에 있어요."
     },
     {
      "cmd": "docker exec my-redis redis-cli BLMOVE todo doing RIGHT LEFT 1",
@@ -110,7 +110,7 @@
       "A"
      ],
      "cwd": "~/shop-api",
-     "note": "오른쪽 끝의 A를 옮기고 알려 줘요."
+     "note": "오른쪽 끝의 A를 doing으로 옮기고, 옮긴 값을 출력해요."
     },
     {
      "cmd": "docker exec my-redis redis-cli LRANGE doing 0 -1",
@@ -124,8 +124,8 @@
   {
    "id": "peek",
    "page": 15,
-   "part": "할 일을 Redis에 적어 두기",
-   "title": "작업자를 켜기 전의 줄",
+   "part": "Redis에 작업 저장하기",
+   "title": "작업자를 실행하기 전의 큐",
    "steps": [
     {
      "cmd": "docker exec my-redis redis-cli LRANGE jobs:waiting 0 -1",
@@ -148,15 +148,15 @@
       "기다리는 중"
      ],
      "cwd": "~/shop-api",
-     "note": "칸 이름과 값이 한 줄씩 번갈아 나와요."
+     "note": "필드 이름과 값이 한 줄씩 번갈아 나와요."
     }
    ]
   },
   {
    "id": "work",
    "page": 18,
-   "part": "작업자가 하나씩 처리하기",
-   "title": "작업자를 켜고 다시 보기",
+   "part": "작업자로 하나씩 처리하기",
+   "title": "작업자를 실행하고 다시 조회하기",
    "steps": [
     {
      "cmd": "uv run worker.py",
@@ -166,7 +166,7 @@
       "2번 작업 끝: 14번 주문 스프링노트 2개 9000원"
      ],
      "cwd": "~/shop-api",
-     "note": "쌓여 있던 두 건을 차례로 처리해요."
+     "note": "큐에 있던 두 건을 차례로 처리해요."
     },
     {
      "cmd": "docker exec my-redis redis-cli HGETALL job:1",
@@ -183,15 +183,15 @@
       "13번 주문 스프링노트 2개 9000원"
      ],
      "cwd": "~/shop-api",
-     "note": "상태가 끝이 되고 result가 생겼어요."
+     "note": "상태가 끝으로 바뀌고 result가 생겼어요."
     }
    ]
   },
   {
    "id": "report",
    "page": 23,
-   "part": "접수하고 나중에 알려 주기",
-   "title": "보고서를 부탁하고 상태 물어보기",
+   "part": "202로 접수하고 상태 알려 주기",
+   "title": "보고서를 요청하고 상태 조회하기",
    "steps": [
     {
      "cmd": "curl -i -X POST localhost:8000/reports -H \"$AUTH\"",
@@ -207,7 +207,7 @@
       "{\"id\":8,\"kind\":\"report\",\"status\":\"기다리는 중\",\"result\":null}"
      ],
      "cwd": "~/shop-api",
-     "note": "202와 확인할 주소가 와요."
+     "note": "202와 상태를 확인할 주소가 와요."
     },
     {
      "cmd": "curl localhost:8000/jobs/8 -H \"$AUTH\"",
@@ -215,7 +215,7 @@
       "{\"id\":8,\"kind\":\"report\",\"status\":\"기다리는 중\",\"result\":null}"
      ],
      "cwd": "~/shop-api",
-     "note": "작업자를 켜기 전이에요."
+     "note": "작업자를 실행하기 전이에요."
     },
     {
      "cmd": "curl localhost:8000/jobs/8 -H \"$AUTH\"",
@@ -223,7 +223,7 @@
       "{\"id\":8,\"kind\":\"report\",\"status\":\"하는 중\",\"result\":null}"
      ],
      "cwd": "~/shop-api",
-     "note": "작업자를 켜고 바로 물었어요."
+     "note": "작업자를 실행하고 바로 조회했어요."
     },
     {
      "cmd": "curl localhost:8000/jobs/8 -H \"$AUTH\"",
@@ -231,15 +231,15 @@
       "{\"id\":8,\"kind\":\"report\",\"status\":\"끝\",\"result\":\"[99000000000, 99000000000, 99000000000, 99000000000]\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "몇 초 뒤예요."
+     "note": "몇 초 뒤에 조회한 결과예요."
     }
    ]
   },
   {
    "id": "die",
    "page": 25,
-   "part": "작업자가 갑자기 꺼지면",
-   "title": "일하던 작업자를 갑자기 끄기",
+   "part": "작업자가 강제 종료됐을 때",
+   "title": "처리 중인 작업자 강제 종료하기",
    "steps": [
     {
      "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
@@ -261,7 +261,7 @@
       "12"
      ],
      "cwd": "~/shop-api",
-     "note": "하는 중인 줄에 번호가 남았어요."
+     "note": "처리 중 목록에 번호가 남았어요."
     },
     {
      "cmd": "curl localhost:8000/jobs/12 -H \"$AUTH\"",
@@ -269,15 +269,15 @@
       "{\"id\":12,\"kind\":\"receipt\",\"status\":\"하는 중\",\"result\":null}"
      ],
      "cwd": "~/shop-api",
-     "note": "상태도 하는 중에 멈췄어요."
+     "note": "상태도 하는 중에서 바뀌지 않아요."
     }
    ]
   },
   {
    "id": "back",
    "page": 26,
-   "part": "작업자가 갑자기 꺼지면",
-   "title": "되돌리는 함수를 더한 작업자 켜기",
+   "part": "작업자가 강제 종료됐을 때",
+   "title": "bring_back을 추가한 작업자 실행하기",
    "steps": [
     {
      "cmd": "uv run worker.py",
@@ -287,7 +287,7 @@
       "12번 작업 끝: 20번 주문 스프링노트 2개 9000원"
      ],
      "cwd": "~/shop-api",
-     "note": "하다 만 작업부터 다시 줄에 세워요."
+     "note": "중단된 작업부터 대기 큐로 되돌려요."
     },
     {
      "cmd": "curl localhost:8000/jobs/12 -H \"$AUTH\"",
@@ -295,7 +295,7 @@
       "{\"id\":12,\"kind\":\"receipt\",\"status\":\"끝\",\"result\":\"20번 주문 스프링노트 2개 9000원\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "멈춰 있던 작업이 끝났어요."
+     "note": "중단됐던 작업이 끝났어요."
     }
    ]
   }

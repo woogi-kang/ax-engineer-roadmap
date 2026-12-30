@@ -7,8 +7,8 @@
       "id": "twice",
       "kind": "replay",
       "page": 5,
-      "part": "두 번 돌리면 깨지는 테스트",
-      "title": "같은 테스트를 두 번 돌리기",
+      "part": "두 번째 실행부터 실패하는 테스트",
+      "title": "같은 테스트를 두 번 실행하기",
       "steps": [
         {
           "cmd": "uv run pytest -q",
@@ -17,7 +17,7 @@
             "2 passed in 0.72s"
           ],
           "cwd": "~/shop-api",
-          "note": "둘 다 통과했어요. 코드를 그대로 두고 한 번 더 돌려요."
+          "note": "둘 다 통과했어요. 코드를 그대로 두고 한 번 더 실행해요."
         },
         {
           "cmd": "uv run pytest -q",
@@ -30,7 +30,7 @@
             "1 failed, 1 passed in 0.73s"
           ],
           "cwd": "~/shop-api",
-          "note": "목록 테스트가 다섯 개를 받았어요. 실패 화면은 E 줄과 요약만 옮겼어요."
+          "note": "목록 테스트가 상품 다섯 개를 받아 실패했어요. 실패 화면은 E 줄과 요약만 옮겼어요."
         },
         {
           "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM products\"",
@@ -46,7 +46,7 @@
             "(6 rows)"
           ],
           "cwd": "~/shop-api",
-          "note": "테스트가 넣은 지우개가 진짜 상품 표에 남아 있어요."
+          "note": "테스트가 등록한 지우개 두 개가 shop_demo에 남아 있어요."
         }
       ]
     },
@@ -54,8 +54,8 @@
       "id": "swap",
       "kind": "replay",
       "page": 13,
-      "part": "연습용 데이터베이스로 바꿔 끼우기",
-      "title": "연습용으로 바꾼 뒤 두 번 돌리기",
+      "part": "테스트용 데이터베이스에 연결하기",
+      "title": "shop_test에 연결하고 두 번 실행하기",
       "steps": [
         {
           "cmd": "docker exec -it my-pg psql -U postgres -c \"CREATE DATABASE shop_test\"",
@@ -76,7 +76,7 @@
             "INSERT 0 4"
           ],
           "cwd": "~/shop-api",
-          "note": "CREATE TABLE 앞의 NOTICE는 처음이라 지울 표가 없다는 말이에요."
+          "note": "NOTICE 두 줄은 지울 테이블이 아직 없다는 알림이에요. 그대로 두면 돼요."
         },
         {
           "cmd": "uv run pytest -q",
@@ -85,7 +85,7 @@
             "2 passed in 0.72s"
           ],
           "cwd": "~/shop-api",
-          "note": "get_conn 자리에 shop_test로 연결하는 함수를 끼웠어요."
+          "note": "get_conn을 shop_test에 연결하는 함수로 교체하고 실행했어요."
         },
         {
           "cmd": "uv run pytest -q",
@@ -98,7 +98,7 @@
             "1 failed, 1 passed in 0.74s"
           ],
           "cwd": "~/shop-api",
-          "note": "두 번째는 아직 실패해요."
+          "note": "두 번째 실행은 아직 실패해요."
         },
         {
           "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT count(*) FROM products\"",
@@ -109,7 +109,7 @@
             "(1 row)"
           ],
           "cwd": "~/shop-api",
-          "note": "진짜 상품은 그대로예요."
+          "note": "shop_demo의 상품은 네 개 그대로예요."
         },
         {
           "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM products\"",
@@ -120,7 +120,7 @@
             "(1 row)"
           ],
           "cwd": "~/shop-api",
-          "note": "지우개 두 줄은 여기에 쌓였어요."
+          "note": "지우개 두 개는 shop_test에 저장됐어요."
         }
       ]
     },
@@ -128,8 +128,8 @@
       "id": "rollback",
       "kind": "replay",
       "page": 16,
-      "part": "끝나면 ROLLBACK",
-      "title": "되돌리는 테스트를 세 번 돌리기",
+      "part": "테스트가 끝나면 ROLLBACK하기",
+      "title": "ROLLBACK하는 테스트를 세 번 실행하기",
       "steps": [
         {
           "cmd": "uv run pytest -q",
@@ -165,7 +165,7 @@
             "(1 row)"
           ],
           "cwd": "~/shop-api",
-          "note": "등록 테스트를 세 번 돌렸는데 네 줄이에요."
+          "note": "등록 테스트를 세 번 실행해도 상품은 네 개예요."
         }
       ]
     },
@@ -174,7 +174,7 @@
       "kind": "replay",
       "page": 21,
       "part": "fixture로 준비와 정리 묶기",
-      "title": "준비와 정리가 도는 순서 보기",
+      "title": "준비와 정리가 실행되는 순서 보기",
       "steps": [
         {
           "cmd": "uv run pytest -q --setup-show test_products.py::test_create_product",
@@ -187,7 +187,7 @@
             "1 passed in 0.04s"
           ],
           "cwd": "~/shop-api",
-          "note": "conn, client 순서로 준비하고 반대로 정리해요."
+          "note": "conn, client 순서로 준비하고 반대 순서로 정리해요."
         },
         {
           "cmd": "uv run pytest -q --setup-show test_products.py::test_create_product",
@@ -201,7 +201,7 @@
             "1 failed in 0.05s"
           ],
           "cwd": "~/shop-api",
-          "note": "기대값을 200으로 틀리게 적었어요. 실패해도 TEARDOWN 두 줄이 있어요. 필요한 줄만 옮겼어요."
+          "note": "기대값을 일부러 200으로 잘못 적고 실행했어요. 테스트가 실패해도 TEARDOWN 두 줄이 나와요. 필요한 줄만 옮겼어요."
         }
       ]
     },
@@ -210,7 +210,7 @@
       "kind": "replay",
       "page": 25,
       "part": "테스트 14개로 늘리기",
-      "title": "14개를 모두 돌리고 표 세어 보기",
+      "title": "14개를 모두 실행하고 상품 수 확인하기",
       "steps": [
         {
           "cmd": "uv run pytest -q test_products.py",
@@ -264,7 +264,7 @@
             "(1 row)"
           ],
           "cwd": "~/shop-api",
-          "note": "두 데이터베이스가 모두 네 줄이에요."
+          "note": "두 데이터베이스 모두 상품이 네 개예요."
         }
       ]
     },
@@ -281,7 +281,7 @@
             "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
           ],
           "cwd": "~/shop-api",
-          "note": "4900원 이하는 멀쩡해 보여요."
+          "note": "4,900원 이하 상품은 제대로 나와요."
         },
         {
           "cmd": "uv run pytest -q",
@@ -297,7 +297,7 @@
             "2 failed, 12 passed in 0.30s"
           ],
           "cwd": "~/shop-api",
-          "note": "가위가 빠졌고, 품절 문구가 달라졌어요. E 줄과 요약만 옮겼어요."
+          "note": "가위가 빠졌고 품절 안내가 달라졌어요. E 줄과 요약만 옮겼어요."
         },
         {
           "cmd": "uv run pytest -q",
@@ -309,7 +309,7 @@
             "1 failed, 13 passed in 0.25s"
           ],
           "cwd": "~/shop-api",
-          "note": "products.py의 <를 <=로 되돌리고 다시 돌렸어요."
+          "note": "products.py의 <를 <=로 되돌리고 다시 실행했어요."
         },
         {
           "cmd": "uv run pytest -q",
@@ -318,7 +318,7 @@
             "14 passed in 0.27s"
           ],
           "cwd": "~/shop-api",
-          "note": "orders.py의 if를 둘로 나눴어요."
+          "note": "orders.py의 if도 다시 둘로 나눴어요."
         }
       ]
     },
@@ -327,7 +327,7 @@
       "kind": "replay",
       "page": 35,
       "part": "실제 상황",
-      "title": "테스트는 통과하는데 저장이 안 되는 서버",
+      "title": "테스트는 통과하는데 상품이 저장되지 않는 서버",
       "steps": [
         {
           "cmd": "uv run pytest -q",
@@ -336,7 +336,7 @@
             "14 passed in 0.24s"
           ],
           "cwd": "~/shop-api",
-          "note": "get_conn이 COMMIT하지 않게 바뀌었는데 14개가 통과해요."
+          "note": "get_conn에서 COMMIT이 빠졌는데도 14개가 통과해요."
         },
         {
           "cmd": "curl -X POST localhost:8000/products -H \"Content-Type: application/json\" -d '{\"name\": \"지우개\", \"price\": 5200}'",
@@ -344,7 +344,7 @@
             "{\"id\":5,\"name\":\"지우개\",\"price\":5200,\"soldOut\":false}"
           ],
           "cwd": "~/shop-api",
-          "note": "등록됐다고 5번을 돌려줘요."
+          "note": "서버를 켜고 등록하면 id 5번을 응답해요."
         },
         {
           "cmd": "curl localhost:8000/products/5",
@@ -352,7 +352,7 @@
             "{\"detail\":\"5번 상품은 없어요\"}"
           ],
           "cwd": "~/shop-api",
-          "note": "바로 물었는데 없어요. 저장되지 않았어요."
+          "note": "바로 조회하면 없는 상품이에요. COMMIT하지 않아 저장되지 않았어요."
         }
       ]
     }

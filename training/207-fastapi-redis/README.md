@@ -1,6 +1,6 @@
 # FastAPI 17강 · Redis로 캐시와 요청 제한
 
-> 상품은 하루에 한두 번 바뀌는데 고객이 상품 목록을 열 때마다 데이터베이스에 새로 접속해요. 답을 Redis에 60초만 담아 두면 100번이 1번이 돼요. 대신 가격을 고쳤는데 옛 가격이 다시 담기는 문제가 생겨요. 크게 만들어 놓고 고쳐요. 로그인은 1분에 다섯 번까지만 받고, 서버를 두 개 켜면 갈라지는 문의 대화방도 Redis로 다시 이어요.
+> 상품 목록을 Redis에 60초 동안 저장해서 데이터베이스 접속 100번을 1번으로 줄여요. 가격을 바꾼 뒤 옛 가격이 캐시에 다시 저장되는 문제를 일부러 만들어 보고, 커밋한 다음에 지우도록 고쳐요. 로그인 시도는 1분에 다섯 번으로 제한하고, 서버 두 개에 나뉜 문의 대화방도 Redis로 연결해요.
 
 <!-- curriculum:top -->
 
@@ -12,66 +12,114 @@
 
 ## 학습 목표
 
-- Redis를 컨테이너로 켜고 `redis-cli`로 값을 적고, 읽고, 수명을 정해요.
-- 상품 목록을 60초 담아 두고, 데이터베이스 접속이 몇 번으로 줄었는지 세요.
-- 저장이 끝난 다음에 캐시를 지우고, 너무 일찍 지우면 왜 옛 가격이 남는지 말해요.
-- 같은 이름의 로그인을 1분에 다섯 번으로 막고, 이 방법이 못 막는 것도 말해요.
-- Redis가 꺼졌을 때 기능마다 어떻게 할지 정해요.
-- 서버 두 개에 나뉜 대화방을 pub/sub로 이어요.
+- Redis를 컨테이너로 실행하고, `redis-cli`로 값을 저장하고 읽고 만료 시간을 정해요.
+- 상품 목록을 60초 동안 저장하고, 데이터베이스 접속이 몇 번으로 줄었는지 세어 확인해요.
+- 커밋한 다음에 캐시를 지우고, 커밋하기 전에 지우면 옛 가격이 남는 이유를 설명해요.
+- 같은 아이디의 로그인 시도를 1분에 다섯 번으로 제한하고, 이 방법으로 막지 못하는 시도를 말해요.
+- Redis가 꺼졌을 때 기능마다 어떻게 응답할지 정해요.
+- 서버 두 개에 나뉜 대화방을 pub/sub로 연결해요.
 
 ## 시작하기 전에
 
-- FastAPI 16강 끝의 `~/shop-api`에서 이어 해요. 테스트 36개가 통과하는 상태면 돼요.
-- `my-pg` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg`를 쳐요.
-- [13강](../191-fastapi-auth)에서 만든 `haneul`과 관리자 `boss`로 로그인해요. 비밀번호는 둘 다 `shop-pass-1`이에요.
-- [8강](../136-fastapi-postgres)의 `with`와 `yield`, [15강](../205-fastapi-concurrency)의 `async`와 `await`를 써요.
-- Windows는 Git Bash에서 쳐요. 이 교안의 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요.
+- FastAPI 16강까지 만든 `~/shop-api`에서 이어서 해요. `uv run pytest`를 실행해 테스트 36개가 통과하는지 확인하세요.
+- `my-pg` 컨테이너가 실행 중이어야 해요. 꺼져 있으면 `docker start my-pg`로 켜요.
+- [13강](../191-fastapi-auth)에서 만든 고객 `haneul`과 관리자 `boss`로 로그인해요. 비밀번호는 둘 다 `shop-pass-1`이에요.
+- [8강](../136-fastapi-postgres)의 `with`와 `yield`, [15강](../205-fastapi-concurrency)의 `async`와 `await`를 다시 써요.
+- Windows에서는 Git Bash를 써요. 화면은 Linux에서 실행한 결과이고, Mac과 Windows에서는 실행해 보지 못했어요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 같은 답을 매번 물어봐요 | 3~5 | 상품 목록 100번에 접속 100번, 담아 둘 만한 답, 파이썬 변수의 한계 |
-| 2 · Redis와 인사하기 | 6~11 | 컨테이너, `set`과 `get`, 수명, `incr`, 파이썬에서 부르기, JSON |
-| 3 · 상품을 60초 담아 두기 | 12~16 | 순서, `cache.py`, `read_products`, 접속 1번, 남겨 두면 안 되는 `Depends` |
-| 4 · 고친 가격이 안 보여요 | 17~21 | 옛 가격, 너무 일찍 지우기, 의존성이 끝나는 순서, 남는 틈 |
-| 5 · 로그인 횟수 세기 | 22~26 | 끝없는 시도, `count_up`, 429와 `Retry-After`, 못 막는 것 |
-| 6 · Redis가 꺼졌을 때와 흔한 실수 | 27~31 | 500을 막는 `except`, 7초에서 8초 기다림, 옛 모양의 목록, 담으면 안 되는 것 |
-| 7 · 서버가 두 개일 때 | 32~38 | 갈라진 대화방, pub/sub, `create_task`, 테스트, 남은 일 |
-| 정리 | 39~40 | 막힐 때 보는 표, 오늘 쓴 명령 |
+| 1 · 캐시가 필요한 이유 | 3~5 | 조회 100번에 접속 100번, 캐시에 알맞은 데이터, 파이썬 변수에 저장할 때의 문제 |
+| 2 · Redis 명령어 익히기 | 6~11 | 컨테이너, `set`과 `get`, 만료 시간, `incr`, 파이썬에서 호출하기, JSON |
+| 3 · 상품 목록 60초 저장하기 | 12~16 | cache-aside, `cache.py`, `read_products`, 접속 1번, 지워야 하는 `Depends` |
+| 4 · 가격을 바꾼 뒤 캐시 지우기 | 17~21 | 옛 가격, 커밋 전에 지울 때의 문제, 의존성이 끝나는 순서, 60초 만료 |
+| 5 · 로그인 시도 제한하기 | 22~26 | 제한 없는 로그인, `count_up`, 429와 `Retry-After`, 막지 못하는 시도 |
+| 6 · Redis 장애와 자주 하는 실수 | 27~31 | 500을 막는 `except`, 7초에서 8초 걸린 응답, 옛 모델의 목록, 저장하면 안 되는 데이터 |
+| 7 · 서버 두 개를 실행할 때 | 32~38 | 나뉜 대화방, pub/sub, `create_task`, 테스트, 남은 일 |
+| 정리 | 39~40 | 오류 해결 표, Redis를 쓴 기능 네 가지 |
 
 ## 핵심 개념
 
-### 캐시에는 무엇을 담나요? (4쪽, 31쪽)
+### 실무 상황 (3쪽, 22쪽)
 
-모두에게 같은 답이고, 잠깐 옛 답이어도 되고, 자주 묻는 것이요. 상품 목록은 셋 다 맞아요. 내 주문 목록은 사람마다 달라서 담지 않아요. 이름 하나에 담으면 먼저 연 고객의 주문이 다른 고객에게 보여요. 주문을 받는 순간의 가격과 재고도 데이터베이스에서 읽어요.
-진짜 값은 늘 데이터베이스에 있어요. Redis에는 사라져도 다시 만들 수 있는 것만 두고, 언제나 수명을 정해요.
+관리자가 상품을 고치는 일은 하루에 한두 번인데 고객은 온종일 상품 목록을 조회해요. 조회 100번을 보내 보니 데이터베이스 접속도 100번이었고, 응답은 100번 모두 같았어요. PostgreSQL은 기본 설정에서 동시에 100개까지만 접속을 받아요. 할인 행사로 조회가 몰리면 주문을 저장할 접속까지 모자랄 수 있어요.
 
-### 왜 저장한 다음에 지우나요? (17~21쪽)
+로그인 API도 문제예요. 틀린 비밀번호를 10번 보내도 401이 10번 돌아올 뿐이라, 프로그램으로 비밀번호를 밤새 넣어 보는 사람을 막지 못해요.
 
-데이터베이스는 저장(commit)되지 않은 값을 다른 접속에 보여 주지 않아요. 저장하기 전에 캐시를 지우면, 그 사이에 온 고객이 옛 가격을 읽어서 다시 담아요.
-FastAPI에서 `yield`가 있는 의존성은 나중에 시작한 것부터 끝나요. `clear_products`를 맨 앞에 적으면 가장 먼저 시작해서, 저장하는 `get_conn`보다 늦게 끝나요. 두 의존성의 순서를 바꾸면 문제가 되살아나요.
-아주 좁은 틈은 남아요. 저장 직전에 옛 가격을 읽은 고객이 지운 다음에야 담는 경우예요. 그때도 60초 뒤에는 사라져요.
+### 배우는 내용 (6쪽, 12쪽)
 
-### 로그인 제한은 무엇을 못 막나요? (26쪽)
+캐시는 자주 읽는 데이터를 잠깐 저장해 둔 사본이에요. 이 강의에서는 키와 값을 메모리에 저장하는 서버인 Redis를 캐시로 써요. 상품 목록을 요청하면 아래 순서로 처리하고, 이 방식을 cache-aside라고 해요.
 
-이름마다 세니, 이름을 바꿔 가며 한두 번씩 넣는 시도는 못 막아요. 이름을 아는 사람이 일부러 틀리면 진짜 주인도 1분 동안 못 들어와요. 완전히 막는 방법이 아니라 많이 느리게 만드는 방법이에요.
+```mermaid
+flowchart TB
+    A["GET /products"] --> B["Redis에서<br/>products 조회"]:::hot
+    B -->|"있으면"| C["저장한 목록으로<br/>바로 응답"]
+    B -->|"없으면"| D[("PostgreSQL에서<br/>SELECT")]
+    D --> E["Redis에 60초 동안<br/>저장하고 응답"]
+```
 
-### Redis가 꺼지면 어떻게 하나요? (27~29쪽)
+원본은 PostgreSQL에 두고 Redis에는 사라져도 다시 만들 수 있는 값만 저장해요. 로그인 횟수는 Redis의 `incr`로 세고, 대화방 메시지는 pub/sub로 전달해요.
 
-상품 목록은 데이터베이스에서 읽고, 로그인은 횟수 제한 없이 받아요. 문의 대화방은 말을 전할 길이 없어서 열리지 않아요.
-`redis.Redis(host=…)`로 연결하면 실패했을 때 10번 더 시도하느라 상품 목록 하나에 7초에서 8초가 걸렸어요. 우리가 쓰는 `from_url`은 redis 8.2.1에서 다시 시도하지 않지만, 어느 판에서나 같도록 `retry=None`을 적어요.
+### 필요한 이유 (5쪽, 15~16쪽)
 
-### pub/sub와 create_task는 무엇인가요? (33~35쪽)
+| 상품 목록 100번 조회 | 걸린 시간 | 데이터베이스 접속 |
+| --- | --- | --- |
+| 캐시 없음 | 1.23초 | 100번 |
+| Redis에 60초 저장 | 0.29초 | 1번 |
+| Redis에 저장하고 `Depends(get_conn)`을 남겨 둠 | 1.17초 | 100번 |
 
-`subscribe`는 이름 하나를 듣는 일이고 `publish`는 그 이름으로 말하는 일이에요. 말은 그 순간 듣는 모두에게 가고 어디에도 남지 않아요. `asyncio.create_task`는 일을 시작만 해 두고 다음 줄로 가요. Redis를 듣는 일은 끝나지 않으니 이렇게 옆에서 돌리고, 고객이 나가면 `cancel()`로 멈춰요.
+상품이 네 개뿐이라 요청 하나의 차이는 100분의 1초쯤이에요. 그보다 조회가 열 배로 늘어도 접속은 60초에 한 번쯤으로 유지되는 효과가 커요. 마지막 줄은 의존성이 경로 함수보다 먼저 실행돼서, 캐시에 있는데도 데이터베이스에 접속한 결과예요.
+
+파이썬 변수에 저장하면 서버마다 응답이 달라져요. 8000번 서버에서 가격을 4,900원으로 바꾸고 변수를 비웠는데, 8001번 서버는 자기 변수에 남은 4,500원을 응답했어요. Redis는 서버 밖에 있어서 모든 서버가 같은 값을 읽어요.
+
+### 캐시에 저장할 데이터 고르기 (4쪽, 30~31쪽)
+
+모두에게 같은 응답이고, 조금 전 값이어도 괜찮고, 자주 조회하는 데이터를 저장해요. 상품 목록은 세 조건에 모두 맞아요. 내 주문 목록은 회원마다 달라서 `orders`라는 키 하나에 저장하면 먼저 조회한 고객의 주문이 다른 고객에게 보여요. 주문을 받을 때의 가격과 재고는 조금만 늦어도 금액이 틀리므로 데이터베이스에서 읽어요.
+
+지우는 코드가 빠져도 옛 값이 오래 남지 않도록 캐시에는 항상 만료 시간을 정해요. 모델에 필드를 추가해 배포할 때는 키도 `products:2`처럼 바꿔요. 캐시에 남은 옛 목록에는 새 필드가 없어서, 키를 그대로 두면 만료될 때까지 500이 나요.
+
+### 커밋한 다음에 캐시 지우기 (17~21쪽)
+
+가격을 바꾸면 캐시의 옛 목록을 지워야 해요. 그런데 데이터베이스는 커밋하지 않은 값을 다른 접속에 보여 주지 않아요. `UPDATE` 바로 다음 줄에서 캐시를 지우면, 커밋하기 전에 들어온 조회가 옛 가격을 읽어 캐시에 다시 저장해요. 커밋을 1초 늦추고 가격을 다섯 번 바꾸니 다섯 번 모두 옛 가격이 남았어요.
+
+`yield`가 있는 의존성은 나중에 시작한 것부터 끝나요. 캐시를 지우는 `clear_products`를 맨 앞에 적으면 가장 먼저 시작해서, 커밋하는 `get_conn`보다 나중에 끝나요. 이렇게 고치자 같은 실험에서 옛 가격이 한 번도 남지 않았어요. 커밋 직전에 옛 가격을 읽은 요청이 캐시를 지운 뒤에 저장하면 옛 가격이 남을 수는 있어요. 드문 경우이고, 이때도 60초가 지나면 만료돼요.
+
+### 로그인 시도 제한하기 (22~26쪽)
+
+`login:haneul`처럼 아이디마다 키를 만들어 시도할 때마다 1씩 늘려요. 만료 시간은 첫 시도에서 60초로 정해요. 횟수가 다섯 번을 넘으면 비밀번호를 확인하지 않고 429(Too Many Requests)를 보내고, 로그인에 성공하면 키를 지워요. 한 아이디에 비밀번호를 계속 넣는 시도는 하루에 7,200번까지로 줄어요. 아이디를 바꿔 가며 한두 번씩 넣는 시도는 막지 못해요. 또 아이디를 아는 사람이 일부러 틀리면 주인도 1분 동안 로그인하지 못해요.
+
+### Redis가 꺼졌을 때 응답하기 (27~29쪽)
+
+상품 목록은 데이터베이스에서 읽어 응답하고, 로그인은 횟수를 셀 수 없으니 제한 없이 받아요. 문의 대화방은 메시지를 전달할 다른 방법이 없어서 연결을 끊어요. `redis.Redis(host=…)`는 연결에 실패하면 10번 다시 시도하는 것이 기본값이라, 상품 목록 한 번에 7초에서 8초가 걸렸어요. 우리가 쓰는 `from_url`은 redis 8.2.1에서 다시 시도하지 않지만, 버전이 바뀌어도 똑같이 동작하도록 `retry=None`을 적어요.
+
+### 서버 두 개의 대화방 연결하기 (32~36쪽)
+
+16강의 `rooms`는 파이썬 딕셔너리라서 서버마다 따로 있어요. 고객이 8000번, 관리자(고객센터 상담원)가 8001번 서버에 접속하면 같은 대화방인데도 메시지가 전달되지 않아요. 그래서 서버마다 대화방 이름의 채널을 구독(`subscribe`)하고, 고객의 메시지를 받은 서버가 그 채널로 발행(`publish`)해요. 구독 중인 모든 서버가 메시지를 받아 자기에게 연결된 소켓으로 보내요. 발행한 메시지는 저장되지 않아서 나중에 구독하면 받지 못해요.
+
+채널을 구독하는 `pass_on` 함수는 스스로 끝나지 않아요. `await`로 호출하면 다음 줄로 넘어가지 못해 고객의 메시지를 받을 수 없으므로 `asyncio.create_task`로 시작해요. 작업을 이벤트 루프에 등록하고 바로 다음 줄을 실행하는 함수예요. 고객이 연결을 끊으면 `cancel()`로 작업을 취소해요.
+
+### 장단점
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| 캐시 없이 조회 | 항상 지금 값을 응답해요 | 조회 수만큼 데이터베이스 접속이 늘어요 |
+| 파이썬 변수에 저장 | 서버를 더 실행하지 않아도 돼요 | 서버마다 값이 달라지고, 다시 시작하면 사라져요 |
+| Redis에 저장 | 여러 서버가 같은 값을 읽고, 만료된 값은 Redis가 지워요 | Redis를 따로 운영해야 하고, 옛 값을 지우는 코드와 Redis가 꺼졌을 때의 처리가 필요해요 |
+
+### 선택 기준
+
+- 상품 목록, 공지, 고객센터 운영 시간처럼 모두에게 같고 자주 조회하는 데이터는 Redis에 저장해요. 로그인 횟수처럼 여러 서버가 함께 세는 값도 Redis에 둬요.
+- 내 주문 목록, 주문 금액, 재고처럼 사람마다 다르거나 늦으면 안 되는 데이터는 데이터베이스에서 읽어요.
+- 조회가 적고 데이터베이스에서 이미 빨리 읽는다면 캐시를 넣지 않아요. 옛 값이 나올 수 있는 곳만 늘어요.
 
 ## 실습
 
-### 1. 몇 번 접속하는지 세어 보기
+### 1. 데이터베이스 접속 횟수 세기
 
-연습용 파일 세 개를 받아요. 첫 번째 터미널에는 `uv run fastapi dev`로 서버를 켜 둬요.
+첫 번째 터미널에서 `uv run fastapi dev`로 서버를 실행해요. 두 번째 터미널에서 실습 파일 세 개를 받고 `count.py`를 실행하면 `데이터베이스 접속 100번`이 나와요.
 
 ```bash
 cd ~/shop-api
@@ -79,18 +127,16 @@ curl -O "https://axroadmap.com/decks/207-fastapi-redis/{count.py,race.py,two_roo
 uv run count.py 100
 ```
 
-`데이터베이스 접속 100번`이 나와요. 이 숫자를 줄여요.
+### 2. Redis 실행하고 명령 보내기
 
-### 2. Redis 켜고 말 걸기
+`uv add redis`로 파이썬 패키지를 설치하고, Redis 컨테이너를 실행해 `redis-cli`로 접속해요. 컴퓨터를 다시 켠 뒤에는 `docker start my-redis`로 실행해요.
 
 ```bash
 docker run --name my-redis -p 6379:6379 -d redis:8
 docker exec -it my-redis redis-cli
 ```
 
-이 Redis에는 비밀번호가 없어요. 쇼핑몰 와이파이처럼 남과 함께 쓰는 곳이라면 `-p 127.0.0.1:6379:6379`로 켜요. 컴퓨터를 껐다 켰으면 `docker start my-redis`를 쳐요.
-
-`127.0.0.1:6379>`가 보이면 한 줄씩 쳐요. 5초 뒤에 `(nil)`이 되는지 봐요.
+이 Redis에는 비밀번호가 없어요. 회사나 학교 와이파이처럼 여러 사람이 쓰는 네트워크에서는 `-p 127.0.0.1:6379:6379`로 실행하세요. `127.0.0.1:6379>`가 보이면 한 줄씩 입력해요. `set`을 실행하고 5초가 지난 뒤 `get`을 입력하면 `(nil)`이 나와요.
 
 ```text
 set note 4500 ex 5
@@ -100,17 +146,9 @@ incr visits
 exit
 ```
 
-`uv add redis`로 파이썬 패키지도 넣어요.
+### 3. 상품 목록 60초 저장하기
 
-### 3. 상품을 60초 담아 두기
-
-`settings.py`의 `fee_url` 아래에 한 줄을 더해요. `.env.example`에도 `REDIS_URL=redis://localhost:6379/0`을 적어 둬요. `.env`에는 안 적어도 돼요.
-
-```python
-    redis_url: str = "redis://localhost:6379/0"
-```
-
-`cache.py`를 만들어요.
+`settings.py`의 `fee_url` 아래에 `redis_url: str = "redis://localhost:6379/0"`을 추가해요. `.env.example`에도 `REDIS_URL=redis://localhost:6379/0`을 적어요. `.env`에는 적지 않아도 이 기본값을 써요. 이어서 `cache.py`를 새로 만들어요.
 
 ```python
 import json
@@ -135,7 +173,7 @@ def forget(key):
     store.delete(key)
 ```
 
-`products.py`를 고쳐요. `from auth import get_admin` 아래에 `from cache import load, save`를 더하고, 그 아래 줄은 `from db import PRODUCT_COLS, connect, get_conn`으로 바꿔요. `read_products`는 이렇게 바꿔요.
+`products.py`에서 `from auth import get_admin` 아래에 `from cache import load, save`를 추가하고, 그다음 줄은 `from db import PRODUCT_COLS, connect, get_conn`으로 바꿔요. `read_products`는 아래 코드로 바꿔요.
 
 ```python
 @router.get("")
@@ -152,7 +190,7 @@ def read_products(maxPrice: int | None = None) -> list[Product]:
     return products
 ```
 
-상품 목록을 한 번 열고 Redis를 들여다본 다음, 다시 세요.
+상품 목록을 한 번 조회해 캐시의 남은 시간을 확인하고, 접속 횟수를 다시 세요.
 
 ```bash
 curl localhost:8000/products
@@ -160,11 +198,11 @@ docker exec my-redis redis-cli ttl products
 uv run count.py 100
 ```
 
-앞의 `curl`이 담아 둔 목록이 아직 살아 있어서 `접속 0번`이에요. 60초가 지난 다음에 세면 1번이에요.
+앞의 `curl` 요청에서 저장한 목록이 남아 있어서 `접속 0번`이 나와요. 60초가 지난 다음에 실행하면 1번이에요.
 
-### 4. 너무 일찍 지워 보고 고치기
+### 4. 커밋 전에 지워 보고 고치기
 
-관리자 토큰이 필요해요. `BOSS=` 뒤에 응답의 `access_token` 글자를 붙여요. 토큰은 30분 동안 써요.
+관리자로 로그인하고, 응답에서 `access_token` 값을 복사해 `BOSS=` 뒤에 붙여 넣어요. 토큰은 30분 뒤에 만료돼요.
 
 ```bash
 curl -X POST localhost:8000/token -d "username=boss" -d "password=shop-pass-1"
@@ -174,16 +212,9 @@ curl -X PUT localhost:8000/products/1 -H "Authorization: Bearer $BOSS" -H "Conte
 curl localhost:8000/products
 ```
 
-마지막 답이 아직 4,500원이에요. 먼저 틀린 자리에서 지워 봐요. import를 `from cache import forget, load, save`로 바꾸고, `replace_product`의 `product = conn.execute(sql, values).fetchone()` 아래에 `forget("products")`를 넣어요.
+가격을 바꿨는데 마지막 응답은 아직 4,500원이에요. 먼저 틀린 위치에서 지워 봐요. import를 `from cache import forget, load, save`로 바꾸고, `replace_product`의 `product = conn.execute(sql, values).fetchone()` 아래에 `forget("products")`를 추가해요.
 
-저장이 늦는 날을 흉내 내려고 `db.py` 맨 위에 `import time`을 적고, `get_conn`의 `yield conn` 아래에 `time.sleep(1)`을 `yield`와 같은 들여쓰기로 넣어요.
-
-```bash
-export TOKEN=$BOSS
-uv run race.py 5
-```
-
-`옛 가격이 남은 횟수  5번`이에요. 이제 `replace_product`에서 `forget("products")`를 지우고, `router = …` 줄 아래에 이것을 넣어요.
+문제가 잘 나타나도록 커밋을 1초 늦춰요. `db.py` 맨 위에 `import time`을 적고, `get_conn`의 `yield conn` 아래에 `time.sleep(1)`을 `yield`와 같은 들여쓰기로 추가해요. `export TOKEN=$BOSS`를 실행한 다음 `uv run race.py 5`를 실행하면 `옛 가격이 남은 횟수  5번`이 나와요. 이제 `replace_product`에서 `forget("products")`를 지우고, `router = …` 줄 아래에 다음 코드를 추가해요.
 
 ```python
 def clear_products():
@@ -194,13 +225,11 @@ def clear_products():
 change = [Depends(clear_products, scope="function"), Depends(get_admin)]
 ```
 
-`@router.post`, `@router.put`, `@router.delete`의 `dependencies=[Depends(get_admin)]`를 모두 `dependencies=change`로 바꿔요. `uv run race.py 5`를 다시 돌리면 0번이에요. `change`의 두 항목을 바꿔 적으면 다시 5번이 되는 것도 봐요.
+`@router.post`, `@router.put`, `@router.delete`의 `dependencies=[Depends(get_admin)]`를 모두 `dependencies=change`로 바꿔요. `uv run race.py 5`를 다시 실행하면 0번이에요. `change`의 두 항목을 서로 바꾸면 다시 5번이 나와요. 확인한 뒤에는 `change`의 순서를 되돌리고, `db.py`에서 `import time`과 `time.sleep(1)`을 지워요.
 
-확인했으면 `change`의 순서를 되돌리고, `db.py`에서 `import time`과 `time.sleep(1)`을 지워요.
+### 5. 로그인 시도 제한하기
 
-### 5. 로그인 횟수 막기
-
-`cache.py` 맨 아래에 더해요.
+`cache.py` 맨 아래에 횟수를 세는 함수를 추가해요.
 
 ```python
 def count_up(key, seconds):
@@ -213,7 +242,7 @@ def count_up(key, seconds):
         return 0
 ```
 
-`auth.py`의 `from db import` 줄 위에 `from cache import count_up, forget`을 더해요. `login` 함수의 첫 줄에 이것을 넣고, 마지막 `return` 바로 위에 `    forget(tries)`를 적어요.
+`auth.py`의 `from db import` 줄 위에 `from cache import count_up, forget`을 추가해요. 아래 코드는 `login` 함수의 맨 앞에 넣고, 마지막 `return` 바로 위에는 `forget(tries)`를 같은 들여쓰기로 적어요.
 
 ```python
     tries = f"login:{form.username}"
@@ -225,26 +254,18 @@ def count_up(key, seconds):
         )
 ```
 
-틀린 비밀번호를 일곱 번 보내요. `401`이 다섯 번, `429`가 두 번이에요.
+틀린 비밀번호를 일곱 번 보내면 `401`이 다섯 번, `429`가 두 번 나와요. 이어서 맞는 비밀번호를 보내도 `429`예요. 1분 뒤에는 로그인돼요.
 
 ```bash
 for n in $(seq 7); do curl -s -o /dev/null -w "%{http_code}\n" -X POST localhost:8000/token -d "username=haneul" -d "password=wrong"; done
-docker exec my-redis redis-cli get login:haneul
 curl -i -X POST localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
 ```
 
-맞는 비밀번호도 `429`예요. 1분 뒤에는 들어가져요.
+### 6. Redis가 꺼져도 응답하기
 
-### 6. Redis가 꺼져도 답하기
-
-`docker stop my-redis`로 끄고 `curl -i localhost:8000/products`를 쳐요. 상품 목록이 `500`이에요. 로그인도 횟수를 세는 줄은 지나가는데 `forget`에서 멈춰 `500`이에요. `cache.py`의 `store`와 `load`를 바꿔요.
+`docker stop my-redis`로 Redis를 종료하고 `curl -i localhost:8000/products`를 실행하면 `500`이 나와요. 로그인은 `count_up`에 `except`가 있어서 횟수를 세는 줄은 지나가지만, `forget`에서 오류가 나 `500`이에요. `cache.py`에서 `store`를 만드는 줄의 `decode_responses=True` 뒤에 `, socket_timeout=1, retry=None`을 추가하고, `load`는 아래 코드로 바꿔요.
 
 ```python
-store = redis.Redis.from_url(
-    settings.redis_url, decode_responses=True, socket_timeout=1, retry=None
-)
-
-
 def load(key):
     try:
         saved = store.get(key)
@@ -253,20 +274,11 @@ def load(key):
     return None if saved is None else json.loads(saved)
 ```
 
-`save`와 `forget`의 한 줄도 `try:` 안에 넣고, `except redis.RedisError:` 아래에는 `pass`만 적어요.
+`save`와 `forget`의 코드도 `try:` 안에 넣고, `except redis.RedisError:` 아래에는 `pass`만 적어요. 상품 목록을 다시 조회하면 `200`이 나와요. 확인한 뒤 `docker start my-redis`로 다시 실행해요.
 
-상품 목록을 다시 열면 `200`이에요. 확인했으면 `docker start my-redis`로 켜요.
+### 7. 서버 두 개의 대화방 연결하기
 
-### 7. 두 서버의 대화방 잇기
-
-세 번째 터미널에서 서버를 하나 더 켜요.
-
-```bash
-cd ~/shop-api
-uv run fastapi dev --port 8001
-```
-
-두 번째 터미널에서 고객 토큰도 받아 돌려요. 관리자는 아무 말도 듣지 못해요.
+세 번째 터미널을 열고 `~/shop-api`에서 `uv run fastapi dev --port 8001`로 서버를 하나 더 실행해요. 두 번째 터미널에서는 고객 토큰을 받고 `two_rooms.py`를 실행해요. 고객이 보낸 메시지를 관리자는 받지 못해요.
 
 ```bash
 curl -X POST localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
@@ -274,22 +286,13 @@ CUSTOMER=복사한_토큰
 uv run two_rooms.py $CUSTOMER $BOSS
 ```
 
-`chat.py`를 고쳐요. 맨 위부터 `router`까지를 아래처럼 바꾸고 `rooms`를 지워요. `find_user`는 그대로 두고, `send_all` 자리에 `pass_on`을 적어요.
+`chat.py`의 import에 네 줄을 추가하고 `rooms = {}`를 지워요. `json`은 `asyncio` 아래에, `redis` 두 줄은 `fastapi.responses` 아래에, `settings`는 `db` 아래에 적어요. `find_user`는 그대로 두고, `send_all`은 지운 뒤 같은 자리에 `pass_on`을 적어요.
 
 ```python
-import asyncio
 import json
-
-from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
-
-from auth import get_user
-from db import connect
 from settings import settings
-
-router = APIRouter(prefix="/chat", tags=["문의"])
 
 
 async def pass_on(channel, socket):
@@ -301,7 +304,7 @@ async def pass_on(channel, socket):
         await socket.close(1011, "잠시 뒤에 다시 들어와 주세요")
 ```
 
-`talk` 함수의 안쪽은 이렇게 바꿔요.
+`talk` 함수의 본문은 모두 아래 코드로 바꿔요.
 
 ```python
     await socket.accept()
@@ -331,51 +334,47 @@ async def pass_on(channel, socket):
                 hearing.cancel()
 ```
 
-같은 `two_rooms.py` 명령을 다시 돌리면 이번에는 둘 다 들어요.
+`two_rooms.py`를 다시 실행하면 고객과 관리자가 모두 메시지를 받아요.
 
 ### 8. 테스트하기
 
-`conftest.py`는 새 파일로 덮어써요.
+`conftest.py`를 새 파일로 덮어쓰고 `test_cache.py`를 받아 실행하면 `41 passed`가 나와요. 테스트는 Redis의 1번 데이터베이스를 써서 앱이 쓰는 0번에는 영향을 주지 않아요.
 
 ```bash
 curl -O "https://axroadmap.com/decks/207-fastapi-redis/{conftest.py,test_cache.py}"
 uv run pytest
 ```
 
-`41 passed`가 나와요. 테스트는 Redis의 1번 칸을 써서 앱이 쓰는 0번 칸을 건드리지 않아요.
-
-### 변형: 배송비 30초 담아 두기
-`clear_products`에서 `forget("products")`를 지우면 어떤 테스트가 실패할지 먼저 적고 `uv run pytest`를 돌려요. `test_change_clears_cache` 하나가 실패해요. 되돌려요.
-더 해 보려면 `GET /delivery-fees`를 30초 담아요. 세 곳이 모두 답했을 때만 담고, `async def` 안이니 `await asyncio.to_thread(load, "fees")`처럼 불러요.
+### 변형: 배송비 30초 저장하기
+`clear_products`에서 `forget("products")`를 지우면 어떤 테스트가 실패할지 먼저 적고 `uv run pytest`를 실행해요. `test_change_clears_cache` 하나가 실패해요. 확인한 뒤 되돌려요. 더 해 보려면 `GET /delivery-fees`의 응답을 30초 동안 저장해요. 택배사 세 곳이 모두 응답했을 때만 저장하고, `async def` 안이므로 `await asyncio.to_thread(load, "fees")`처럼 호출해요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `docker exec -it my-redis redis-cli` | Redis에 직접 말 걸기 |
-| `set products … ex 60` | 60초 뒤에 지워지게 적기 |
-| `ttl products` | 남은 수명 보기. -2는 없음, -1은 수명 없음 |
-| `incr login:haneul` | 1 늘리고 늘어난 값 받기 |
-| `subscribe chat:1` / `publish chat:1 hello` | 이름 하나를 듣기, 그 이름으로 말하기 |
-| `uv run race.py 5` | 가격을 5번 바꾸며 옛 가격이 남는지 세기 |
-| `uv run fastapi dev --port 8001` | 두 번째 서버 켜기 |
+| `docker exec -it my-redis redis-cli` | Redis에 명령을 직접 보내는 프로그램 실행하기 |
+| `set products … ex 60` | 값을 저장하고 60초 뒤에 만료시키기 |
+| `ttl products` | 남은 시간 확인하기. -2는 없는 키, -1은 만료 시간이 없는 키 |
+| `incr login:haneul` | 값을 1 늘리고 늘어난 값 받기 |
+| `subscribe chat:1` / `publish chat:1 hello` | 채널 구독하기 / 채널에 메시지 보내기 |
+| `uv run fastapi dev --port 8001` | 두 번째 서버 실행하기 |
 
 ## 문제 해결
 
-| 보이는 것 | 원인 | 해결 |
+| 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `redis.exceptions.ConnectionError`, `The container name "/my-redis" is already in use` | Redis가 꺼져 있거나, 이미 만든 컨테이너가 있어요 | `docker start my-redis` |
-| `redis_url`과 `Extra inputs are not permitted` | `.env`에 적었는데 `settings.py`에 칸이 없어요 | `settings.py`부터 고치기 |
-| 바꾼 가격이 안 보여요 | 안 지웠거나 저장보다 먼저 지웠어요 | `clear_products`를 맨 앞에 적기 |
-| 담았는데 접속이 100번이에요 | `Depends(get_conn)`이 남아 있어요 | 함수 안에서 `with connect() as conn:` |
-| `DataError: Invalid input of type: 'list'` | 목록을 그대로 넣었어요 | `json.dumps(products)` |
-| `race.py`가 `HTTP Error 401`, `two_rooms.py`가 `1008`이에요 | 토큰이 비었거나 30분이 지났어요 | 다시 로그인해 `BOSS`와 `CUSTOMER`를 받고 `export TOKEN=$BOSS` |
-| 로그인과 주문이 1초씩 느려졌어요 | `db.py`에 `time.sleep(1)`이 남아 있어요 | 확인한 뒤 지우기 |
+| `redis.exceptions.ConnectionError`, `The container name "/my-redis" is already in use` | Redis가 꺼져 있거나, 같은 이름의 컨테이너가 이미 있어요 | `docker start my-redis`로 실행해요 |
+| `redis_url`과 `Extra inputs are not permitted` | `.env`에만 적고 `settings.py`에는 추가하지 않았어요 | `settings.py`부터 고쳐요 |
+| 바꾼 가격이 안 보여요 | 캐시를 지우지 않았거나 커밋하기 전에 지웠어요 | `clear_products`를 `change`의 맨 앞에 적어요 |
+| 캐시를 써도 접속이 100번이에요 | `Depends(get_conn)`이 남아 있어요 | 함수 안에서 `with connect() as conn:`으로 접속해요 |
+| `DataError: Invalid input of type: 'list'` | 리스트를 그대로 저장했어요 | `json.dumps(products)`로 바꿔 저장해요 |
+| `race.py`의 `HTTP Error 401`, `two_rooms.py`의 `1008` | 토큰이 비어 있거나 30분이 지났어요 | 다시 로그인해 `BOSS`와 `CUSTOMER`를 받고 `export TOKEN=$BOSS`를 실행해요 |
+| 로그인과 주문이 1초씩 느려졌어요 | `db.py`에 `time.sleep(1)`이 남아 있어요 | 그 줄과 `import time`을 지워요 |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s207`에 있어요. `demo.py`는 같은 폴더의 `s206`에서 시작해요. Redis를 비우고 껐다 켜니 연습용 컨테이너를 따로 써요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s207`에 있어요. `demo.py`는 같은 폴더의 `s206`에서 시작해요. Redis를 비우고 껐다 켜므로 실습용과 다른 컨테이너를 써요.
 
 ```bash
 docker run --name fastapi-lab-207 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55497:5432 -d postgres:18
@@ -386,7 +385,7 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 node ../tools/build_player.js slides fastapi-redis-slides.html
 ```
 
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, redis(파이썬) 8.2.1, Redis 8.12.2, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 8001, 5432, 6379와 `my-pg`, `my-redis`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 29쪽의 다시 시도하는 시간은 쉬는 시간이 매번 달라서 다섯 번 재고 모두 그렸어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 18쪽과 21쪽은 `db.py`에서 저장을 1초 늦추고 돌렸어요. 늦추지 않으면 600번에 0번이거나 1번이었어요. 4쪽과 34쪽의 그림은 설명용이에요. 근거: [FastAPI의 yield 의존성](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [EXPIRE](https://redis.io/docs/latest/commands/expire/)와 [Pub/Sub](https://redis.io/docs/latest/develop/pubsub/), 파이썬의 [create_task](https://docs.python.org/3/library/asyncio-task.html)를 공식 GitHub 저장소의 원문으로 2026년 12월 28일에 확인했어요. 서로 기대지 않는 두 의존성이 끝나는 순서는 문서에 따로 적혀 있지 않아서 직접 찍어 봤어요.
+- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, redis(파이썬) 8.2.1, Redis 8.12.2, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 8001, 5432, 6379와 `my-pg`, `my-redis`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 29쪽의 다시 시도하는 시간은 매번 달라서 다섯 번 잰 값을 모두 그렸어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 18쪽과 21쪽은 `db.py`에서 커밋을 1초 늦추고 실행했어요. 늦추지 않으면 600번에 0번이거나 1번이었어요. 4쪽과 34쪽의 그림은 설명용이에요. 근거: [FastAPI의 yield 의존성](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [EXPIRE](https://redis.io/docs/latest/commands/expire/)와 [Pub/Sub](https://redis.io/docs/latest/develop/pubsub/), 파이썬의 [create_task](https://docs.python.org/3/library/asyncio-task.html)를 공식 GitHub 저장소의 원문으로 2026년 12월 28일에 확인했어요. 서로 의존하지 않는 두 의존성이 끝나는 순서는 문서에 따로 적혀 있지 않아서 `print`로 확인했어요.
 
 </details>
 

@@ -1,5 +1,5 @@
 def save_order(conn, key, product_id, qty):
-    """주문을 저장하고 (상태 코드, 돌려줄 내용)을 돌려줘요. 같은 키는 한 번만 저장해요."""
+    """주문을 저장하고 (상태 코드, 응답 본문)을 반환해요. 같은 키는 한 번만 저장해요."""
     if not key:
         return 400, {"error": "Idempotency-Key가 빠졌어요"}
     row = conn.execute(

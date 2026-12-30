@@ -48,11 +48,11 @@
   ],
   "sections": {
     "p1": {
-      "description": "왜 파일을 나누나요",
+      "description": "파일을 나누는 이유",
       "start": "onefile"
     },
     "p2": {
-      "description": "큰 그림",
+      "description": "나눌 구조와 확인 방법",
       "start": "six"
     },
     "p3": {
@@ -64,7 +64,7 @@
       "start": "router"
     },
     "p5": {
-      "description": "비밀번호를 .env로",
+      "description": "비밀번호를 .env로 옮기기",
       "start": "secret"
     },
     "p6": {

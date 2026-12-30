@@ -1,7 +1,7 @@
-"""고객 여러 명이 동시에 요청을 보내는 흉내를 내고, 답이 온 시각을 재요. 코드는 읽지 않아도 돼요.
+"""요청 여러 개를 동시에 보내고, 응답이 오기까지 걸린 시간을 재요. 코드는 읽지 않아도 돼요.
 
-쓰기: uv run ask.py 3 /delivery-fees            고객 3명이 동시에
-      uv run ask.py 3 /delivery-fees /products     0.1초 뒤에 다른 고객이 /products도 물어요
+사용법: uv run ask.py 3 /delivery-fees            요청 3개를 동시에 보내요
+        uv run ask.py 3 /delivery-fees /products     0.1초 뒤에 /products도 요청해요
 로그인이 필요한 주소는 앞에 토큰을 붙여요: TOKEN=$BOSS uv run ask.py 1 /reports/sales
 """
 

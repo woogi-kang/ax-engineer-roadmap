@@ -47,7 +47,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "누구나 상품을 지워요",
+      "description": "로그인이 필요한 이유",
       "start": "open"
     },
     "p2": {
@@ -55,19 +55,19 @@
       "start": "tables"
     },
     "p3": {
-      "description": "로그인하면 토큰 주기",
+      "description": "로그인하고 토큰 발급하기",
       "start": "secret"
     },
     "p4": {
-      "description": "토큰으로 고객 찾기",
+      "description": "토큰으로 사용자 찾기",
       "start": "get_user"
     },
     "p5": {
-      "description": "관리자만, 내 주문만",
+      "description": "관리자와 고객의 권한 나누기",
       "start": "get_admin"
     },
     "p6": {
-      "description": "깨진 테스트 고치기",
+      "description": "실패한 테스트 고치기",
       "start": "broken"
     },
     "p7": {
@@ -75,7 +75,7 @@
       "start": "e_key"
     },
     "p8": {
-      "description": "운영에 쓰기 전에",
+      "description": "운영하기 전에 필요한 것",
       "start": "brute"
     },
     "wrap": {

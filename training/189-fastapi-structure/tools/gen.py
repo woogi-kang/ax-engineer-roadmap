@@ -1,6 +1,6 @@
 """Generates every slide of the deck "파일 나누기와 설정" (FastAPI 11강) and slides/deck.json.
 
-Story: 9강 ended with a shop API in one 119-line main.py. Moving the product functions out as they are fails twice: `app` is not
+Story: 9강 ended with a shop API in one 126-line main.py. Moving the product functions out as they are fails twice: `app` is not
 defined, and importing it back from main.py is a circle. APIRouter breaks the circle. The student then moves the code one file at
 a time (models, db, products, orders, settings) with the server running, and sends the same three curl lines after every step.
 Parts: 1 why it does not just move, 2 the six files and the check, 3 models and db, 4 routers, 5 settings and .env, 6 errors,
@@ -44,9 +44,9 @@ CONN, DB = "#56657A", "#8C5A2B"                               # new in this deck
 CW = "#F6F5F1"
 V = RES["versions"]
 FC = {"main.py": SLATE, "models.py": MAG, "db.py": DB, "products.py": GR, "orders.py": OR, "settings.py": PUR, ".env": PUR}   # one color per file
-REALN = (" 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pydantic-settings 2.16.4와 postgres:18 컨테이너(PostgreSQL 18.6)로 실제로 실행한 결과예요."
-         " 경로는 /Users/haneul로 바꿔 적었어요.")
-GITN = " Git 출력은 연습용 저장소에서 실제로 실행한 결과예요."
+REALN = (" 이 강의의 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pydantic-settings 2.16.4와 postgres:18 컨테이너(PostgreSQL 18.6)로 실제로 실행한 결과예요."
+         " 경로는 /Users/haneul로 바꿔 적었어요.")   # only on the first slide with output
+GITN = " Git 출력은 연습용 저장소에서 실행한 결과예요."      # only on the first slide with Git output
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -202,7 +202,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · curl", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -235,7 +235,7 @@ def err_tail(lines, n):
     one gray line that says how many were left out."""
     k = max(i for i, l in enumerate(lines) if l.startswith("psycopg."))
     rest = len(lines) - k - n
-    return lines[k:k + n] + ([f"(아래 {rest}줄은 줄였어요)"] if rest > 0 else [])
+    return lines[k:k + n] + ([f"(아래 {rest}줄 생략)"] if rest > 0 else [])
 
 
 def tb(lines, tail):
@@ -243,7 +243,7 @@ def tb(lines, tail):
     if len(lines) <= tail + 3:
         return lines, 0
     cut = len(lines) - 3 - tail
-    return lines[:3] + [f"(중간 {cut}줄은 줄였어요)"] + lines[-tail:], cut
+    return lines[:3] + [f"(중간 {cut}줄 생략)"] + lines[-tail:], cut
 
 
 def S_(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, min_fs=16):

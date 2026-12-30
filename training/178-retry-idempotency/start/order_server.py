@@ -2,9 +2,9 @@
 
 주문을 저장하는 방법은 save.py에 있고, 수업에서는 save.py를 고쳐요.
 
-켜기  uv run order_server.py            바로 답해요
-      uv run order_server.py slow 1     처음 1번은 저장한 뒤 3초 늦게 답해요
-      uv run order_server.py busy 2     처음 2번은 저장하지 않고 503으로 답해요
+켜기  uv run order_server.py            바로 응답해요
+      uv run order_server.py slow 1     처음 1번은 저장한 뒤 3초 늦게 응답해요
+      uv run order_server.py busy 2     처음 2번은 저장하지 않고 503으로 응답해요
 멈추기  Ctrl+C
 """
 
@@ -27,7 +27,7 @@ LOCK = threading.Lock()
 
 
 def take(mode):
-    """slow나 busy로 켰고 아직 횟수가 남았으면 하나 쓰고 True예요."""
+    """slow나 busy로 켰고 아직 횟수가 남았으면 하나 쓰고 True를 반환해요."""
     with LOCK:
         if MODE != mode or LEFT[0] <= 0:
             return False
@@ -36,7 +36,7 @@ def take(mode):
 
 
 def problem(order):
-    """주문에 잘못이 있으면 이유를, 없으면 None을 돌려줘요."""
+    """주문에 잘못이 있으면 이유를, 없으면 None을 반환해요."""
     if not isinstance(order, dict):
         return "본문은 { }로 감싼 객체여야 해요"
     for name in ("productId", "qty"):
@@ -64,7 +64,7 @@ class Orders(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def client_left(self):
-        """답을 기다리던 고객이 연결을 끊었으면 True예요."""
+        """응답을 기다리던 클라이언트가 연결을 끊었으면 True를 반환해요."""
         self.connection.settimeout(0.05)
         try:
             return self.connection.recv(1, socket.MSG_PEEK) == b""
@@ -101,7 +101,7 @@ class Orders(BaseHTTPRequestHandler):
         if take("slow"):
             time.sleep(3)
             if self.client_left():
-                return say("    3초 뒤에 답하려고 보니 고객이 이미 끊었어요")
+                return say("    3초 뒤에 응답하려고 보니 클라이언트가 이미 연결을 끊었어요")
         self.reply(status, data)
 
     def do_GET(self):

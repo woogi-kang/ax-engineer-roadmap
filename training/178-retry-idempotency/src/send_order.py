@@ -9,7 +9,7 @@ URL = "http://127.0.0.1:8000/orders"
 
 
 def post_order(key, order):
-    """주문을 한 번 보내고 (상태 코드, 답의 글자)를 돌려줘요. 답을 못 받으면 상태 코드 자리는 None이에요."""
+    """주문을 한 번 보내고 (상태 코드, 응답 본문)을 반환해요. 응답이 없으면 상태 코드 자리에 None을 넣어요."""
     req = Request(
         URL,
         data=json.dumps(order).encode("utf-8"),
@@ -26,12 +26,12 @@ def post_order(key, order):
 
 
 def worth_retry(status):
-    """다시 보내 볼 만하면 True예요."""
+    """다시 보내 볼 만한 결과면 True를 반환해요."""
     return status is None or status >= 500 or status in (408, 429)
 
 
 def send(key, order, tries=4):
-    """될 때까지 다시 보내고 (상태 코드, 답의 글자, 보낸 횟수)를 돌려줘요. tries번까지만 보내요."""
+    """성공할 때까지 다시 보내고 (상태 코드, 응답 본문, 보낸 횟수)를 반환해요. tries번까지만 보내요."""
     wait = 1
     for n in range(1, tries + 1):
         status, text = post_order(key, order)

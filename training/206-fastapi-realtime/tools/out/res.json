@@ -628,7 +628,7 @@
   "echo": [
    {
     "cmd": "uv run websockets ws://localhost:8000/echo",
-    "out": "Connected to ws://localhost:8000/echo.\n> 안녕하세요\n> \u001b7\n\u001b[A\u001b[L< 안녕하세요 잘 들었어요\n\u001b8\u001b[B여기 와이파이 있어요?\n> \u001b7\n\u001b[A\u001b[L< 여기 와이파이 있어요? 잘 들었어요\n\u001b8\u001b[B\r\u001b[KConnection closed: 1000 (OK).\n",
+    "out": "Connected to ws://localhost:8000/echo.\n> 안녕하세요\n> \u001b7\n\u001b[A\u001b[L< 안녕하세요 잘 들었어요\n\u001b8\u001b[B볼펜 언제 다시 들어와요?\n> \u001b7\n\u001b[A\u001b[L< 볼펜 언제 다시 들어와요? 잘 들었어요\n\u001b8\u001b[B\r\u001b[KConnection closed: 1000 (OK).\n",
     "server": [
      " ▕  127.0.0.1:45804 - \"WebSocket /echo\"",
      " ▕  connection open",

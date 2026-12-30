@@ -29,7 +29,7 @@
     "fx_client",
     "setup_show",
     "conftest",
-    "t_products",
+    "t_menus",
     "t_orders",
     "all14",
     "id_trap",
@@ -48,7 +48,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "두 번 돌리면 깨지는 테스트",
+      "description": "두 번째 실행부터 실패하는 테스트",
       "start": "curls"
     },
     "p2": {
@@ -56,11 +56,11 @@
       "start": "tc_big"
     },
     "p3": {
-      "description": "연습용 데이터베이스로 바꿔 끼우기",
+      "description": "테스트용 데이터베이스에 연결하기",
       "start": "mkdb"
     },
     "p4": {
-      "description": "끝나면 ROLLBACK",
+      "description": "테스트가 끝나면 ROLLBACK하기",
       "start": "commit_when"
     },
     "p5": {
@@ -69,7 +69,7 @@
     },
     "p6": {
       "description": "테스트 14개로 늘리기",
-      "start": "t_products"
+      "start": "t_menus"
     },
     "p7": {
       "description": "자주 나는 오류",

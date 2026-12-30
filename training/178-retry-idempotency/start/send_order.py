@@ -9,7 +9,7 @@ URL = "http://127.0.0.1:8000/orders"
 
 
 def post_order(key, order):
-    """주문을 한 번 보내고 (상태 코드, 답의 글자)를 돌려줘요. 답을 못 받으면 상태 코드 자리는 None이에요."""
+    """주문을 한 번 보내고 (상태 코드, 응답 본문)을 반환해요. 응답이 없으면 상태 코드 자리에 None을 넣어요."""
     req = Request(
         URL,
         data=json.dumps(order).encode("utf-8"),

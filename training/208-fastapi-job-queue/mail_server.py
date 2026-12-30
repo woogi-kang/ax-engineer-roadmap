@@ -1,8 +1,8 @@
-"""영수증 메일을 보내 주는 회사를 흉내 내요. 코드는 읽지 않아도 돼요.
+"""수업에서 메일 회사 역할을 하는 연습용 서버예요. 코드는 읽지 않아도 돼요.
 
-쓰기: uv run mail_server.py       2초 동안 메일을 만들어 보내고, 1초 뒤에 답해요
-      uv run mail_server.py 8     보낸 뒤 6초가 더 지나야 답해요
-메일을 만드는 2초 사이에 연결이 끊기면 보내지 않아요. Idempotency-Key가 같은 요청은 한 번만 보내요.
+사용법: uv run mail_server.py       2초 동안 메일을 만들어 보내고, 1초 뒤에 응답해요
+        uv run mail_server.py 8     메일을 보낸 뒤 6초가 더 지나야 응답해요
+메일을 만드는 2초 사이에 연결이 끊기면 보내지 않아요. Idempotency-Key가 같은 요청은 메일을 한 번만 보내요.
 """
 
 import json
@@ -13,7 +13,7 @@ from select import select
 
 
 def show(line):
-    # 한 번에 써서, 여러 통이 겹쳐도 줄이 섞이지 않아요
+    # 줄바꿈까지 한 번에 써서, 메일 여러 통을 함께 처리해도 출력이 섞이지 않아요
     sys.stdout.write(line + "\n")
     sys.stdout.flush()
 

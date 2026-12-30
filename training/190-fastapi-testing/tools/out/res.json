@@ -42,7 +42,7 @@
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 2}'",
-    "out": "HTTP/1.1 400 Bad Request\ndate: Wed, 23 Dec 2026 06:30:36 GMT\nserver: uvicorn\ncontent-length: 38\ncontent-type: application/json\nvary: Origin\n\n{\"detail\":\"볼펜 상품은 품절이에요\"}",
+    "out": "HTTP/1.1 400 Bad Request\ndate: Wed, 23 Dec 2026 06:30:36 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nvary: Origin\n\n{\"detail\":\"볼펜 상품은 품절이에요\"}",
     "server": [
      " ▕  127.0.0.1:64687 - \"POST /orders HTTP/1.1\" 400"
     ]

@@ -1,6 +1,6 @@
 shop_demo=# SELECT * FROM shop_order;
  id | product_id | qty
-----+---------+-----
-  1 |       1 |   2
-  2 |       1 |   2
+----+------------+-----
+  1 |          1 |   2
+  2 |          1 |   2
 (2 rows)

@@ -40,9 +40,8 @@ V = RES["versions"]
 PK = V["packages"]
 RDC = PUR           # Redis
 OLDC, CLEARC = RED, OR
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}로 Linux에서 실제로 돌린 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 컴퓨터마다 조금씩 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+REALN = (f" 이 강의의 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}, pytest {PK['pytest']}로 Linux에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+         " 시간은 따로 적은 곳을 빼면 세 번 재서 가운데 값을 썼고, 컴퓨터마다 조금씩 달라요.")   # said once, on page 3
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PY_KW.add("async")

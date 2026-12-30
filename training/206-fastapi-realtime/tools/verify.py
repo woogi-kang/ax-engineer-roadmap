@@ -57,9 +57,12 @@ lines = {l for f in os.listdir(S206) if f.endswith(".py") for l in read(f).split
 for b, n in zip(blocks, names):
     if n is None and any(l not in lines for l in b.split("\n")):
         bad.append("README python block is neither a step nor lines of s206: " + b.split("\n")[0])
-for n in ("tick.py", "echo.py", "k/forever", "s206/chat.py"):
+for n in ("k/forever", "s206/chat.py"):
     if n not in names:
         bad.append(f"README has no whole {n}")
+for sid, f in (("tiny", "tick.py"), ("echo", "echo.py")):   # the README sends the reader to the slide that shows the whole file
+    if f"[슬라이드 {page[sid]}쪽]" not in practice or f not in practice:
+        bad.append(f"README does not point to slide {page[sid]} for {f}")
 for f in ("packing.py", "chat.py", "db.py", "models.py", "orders.py", "main.py", "conftest.py"):
     if whole["s206/" + f] != read(f):
         bad.append(f"res.json was made with another {f}: run demo.py again")

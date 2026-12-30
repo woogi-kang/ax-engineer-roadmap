@@ -34,7 +34,7 @@ async def main():
             await mine.send(customer)
             await shop.send(boss)
             await asyncio.sleep(1)
-            await mine.send("지금 가도 돼요?")
+            await mine.send("언제 배송돼요?")
             await hear("8000번 고객이", mine)
             await hear("8001번 관리자가", shop)
 
