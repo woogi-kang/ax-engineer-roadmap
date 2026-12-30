@@ -46,6 +46,11 @@ function themeVariables() {
   };
 }
 
+/** 가로 도해를 세로로 바꾼 원본. 바꿀 것이 없으면 그대로예요. 휴대폰처럼 좁은 칸에서만 써요. */
+function upright(source: string) {
+  return source.replace(/^(\s*(?:flowchart|graph)\s+)(?:LR|RL)\b/, "$1TB").replace(/^(\s*direction\s+)(?:LR|RL)\b/gm, "$1TB");
+}
+
 /** 화면에 있는 Mermaid 도해를 그려요. 어느 화면에 도해가 들어와도 빠지지 않게 app/layout.tsx에서 한 번만 불러요. */
 export default function MermaidRenderer() {
   const dep = usePathname();
@@ -83,8 +88,16 @@ export default function MermaidRenderer() {
         if (!source) continue;
         try {
           const id = `ax-mmd-${dep.replace(/[^a-z0-9]/gi, "")}-${i}-${Date.now()}`;
-          const { svg } = await mermaid.render(id, source);
+          let { svg } = await mermaid.render(id, source);
           if (cancelled) return;
+          // 글자를 75%로 줄여도 칸을 넘는 가로 도해는 세로로 세워요. 접힌 칸은 폭이 0이라 화면 폭으로 어림해요
+          const room = (el.clientWidth || window.innerWidth - 40) - 28;
+          const wide = (drawing: string) => Number(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+)/.exec(drawing)?.[1] ?? 0);
+          if (wide(svg) * 0.75 > room && upright(source) !== source) {
+            const stood = await mermaid.render(`${id}-v`, upright(source));
+            if (cancelled) return;
+            if (wide(stood.svg) < wide(svg)) svg = stood.svg;
+          }
           el.innerHTML = svg;
           const drawn = el.querySelector("svg");
           drawn?.style.setProperty("--natural", `${Math.round(drawn.viewBox.baseVal.width)}px`);
