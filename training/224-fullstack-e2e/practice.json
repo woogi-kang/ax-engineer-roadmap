@@ -108,7 +108,7 @@
    "title": "주문에 토큰 실어 보내기",
    "chain": "header",
    "kind": "js",
-   "code": "let token = \"\";\n\nfunction saveToken(value) {\n  token = value;\n}\n\n// 토큰이 있을 때만 머리글을 줘요\nfunction authHeader() {\n  return token ? { Authorization: `Bearer ${token}` } : {};\n}\n\n// 서버예요. 여기는 고치지 않아요\nfunction order(headers) {\n  return headers.Authorization ? \"201 1번 주문을 받았어요\" : \"401 Not authenticated\";\n}\n\nsaveToken(\"haneul의-토큰\");\nconst headers = { \"Content-Type\": \"application/json\" };\nconsole.log(order(headers));\n",
+   "code": "let token = \"\";\n\nfunction saveToken(value) {\n  token = value;\n}\n\n// 토큰이 있을 때만 헤더을 줘요\nfunction authHeader() {\n  return token ? { Authorization: `Bearer ${token}` } : {};\n}\n\n// 서버예요. 여기는 고치지 않아요\nfunction order(headers) {\n  return headers.Authorization ? \"201 1번 주문을 받았어요\" : \"401 Not authenticated\";\n}\n\nsaveToken(\"haneul의-토큰\");\nconst headers = { \"Content-Type\": \"application/json\" };\nconsole.log(order(headers));\n",
    "expect": [
     "201 1번 주문을 받았어요"
    ],
@@ -165,7 +165,7 @@
      "out": [
       "   ✓ 주문하면 주문 번호가 나와요 21ms",
       "   × 조건 지우기를 누르면 처음 목록으로 돌아가요 19ms",
-      "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯"
+      "      Tests  1 failed | 7 passed (8)"
      ],
      "cwd": "~/my-cafe",
      "note": "가짜 답에서 분류를 지운 뒤예요. 볼 줄만 옮겼어요."
@@ -184,6 +184,7 @@
       "Running 4 tests using 1 worker",
       "  ✓  1 e2e/order.spec.ts:23:1 › 데이터베이스의 메뉴 네 개가 보여요 (865ms)",
       "  ✓  2 e2e/order.spec.ts:30:1 › 로그인하지 않고 주문하면 안내가 나와요 (822ms)",
+      "[WebServer] WARNING rolling back returned connection: …",
       "[WebServer] INFO … POST /orders 201 5ms",
       "  ✘  3 e2e/order.spec.ts:36:1 › 손님의 주문이 주방에 뜨고, 완료하면 사라져요 (6.3s)",
       "  ✘  4 e2e/order.spec.ts:58:1 › 보는 사이에 품절되면 까닭을 알려 줘요 (6.4s)",

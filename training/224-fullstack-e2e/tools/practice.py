@@ -18,7 +18,8 @@ def step(scene, note, keep=None, cwd="~/my-cafe", i=0):
         got, at = [], 0
         for k in keep:
             j = next(j for j in range(at, len(ls)) if k in ls[j])
-            got.append(re.sub(r"^\[WebServer\] \S+ \S+ INFO \w+ [\d.]+ ", "[WebServer] INFO … ", re.sub(r" ─{3,}$", "", ls[j])))
+            l = re.sub(r"^\[WebServer\] \S+ \S+ (WARNING .+?): <.*", r"[WebServer] \1: …", re.sub(r" ─{3,}$", "", ls[j]))
+            got.append(re.sub(r"^\[WebServer\] \S+ \S+ INFO \w+ [\d.]+ ", "[WebServer] INFO … ", l))
             at = j + 1
         ls = got
     return {"cmd": r["cmd"], "out": ls, "cwd": cwd, "note": note}
@@ -35,7 +36,7 @@ function saveToken(value) {
   token = value;
 }
 
-// 토큰이 있을 때만 머리글을 줘요
+// 토큰이 있을 때만 헤더을 줘요
 function authHeader() {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
@@ -60,8 +61,8 @@ CELLS = [
     cell("forgot", "forgot", "토큰 보내기를 빼먹었을 때", [step("no_header", "LoginBox만 붙인 뒤예요." + CUT, ["POST /token 200", "POST /orders 401", "✘", "Locator:", "Error: element(s) not found", "1 failed"]),
                                                 step("order_ok", "MenuCard까지 고친 뒤예요." + CUT, ["POST /token 200", "POST /orders 201", "✓", "1 passed"])]),
     cell("fake", "fakereal", "진짜 답을 받아 보기", [step("menus", "category가 없어요. 이 모양을 테스트의 가짜 답에 붙여 넣어요.", None, API),
-                                            step("unit_real", "가짜 답에서 분류를 지운 뒤예요. 볼 줄만 옮겼어요.", ["✓ 주문하면", "× 조건 지우기", "Tests"])]),
-    cell("lost", "lost", "사라진 주문 찾기", [step("e2e_commit", "db.py에서 COMMIT이 빠진 코드예요. 주문은 201인데 주방에 안 떠요." + CUT, ["Running", "✓", "✓", "POST /orders 201", "✘", "✘", "Locator:", "2 failed", "2 passed"]),
+                                            step("unit_real", "가짜 답에서 분류를 지운 뒤예요. 볼 줄만 옮겼어요.", ["✓ 주문하면", "× 조건 지우기", "Tests  1 failed"])]),
+    cell("lost", "lost", "사라진 주문 찾기", [step("e2e_commit", "db.py에서 COMMIT이 빠진 코드예요. 주문은 201인데 주방에 안 떠요." + CUT, ["Running", "✓", "✓", "rolling back returned connection", "POST /orders 201", "✘", "✘", "Locator:", "2 failed", "2 passed"]),
                                          step("api_commit", "같은 코드인데 API 테스트는 모두 통과해요.", None, API)]),
 ]
 json.dump({"v": 1, "kind": "replay", "source": "224-fullstack-e2e/tools/practice.py. 터미널 칸은 tools/demo.py가 Linux에서 실제로 돌린 출력이에요. 자바스크립트 칸은 이 실습을 위해 줄여 쓴 코드예요.", "cells": CELLS},

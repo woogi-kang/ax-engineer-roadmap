@@ -44,6 +44,7 @@ def lines(scene, *want):
             continue
         i = next(i for i in range(at, len(ls)) if n in ls[i])
         l = re.sub(r"^\[WebServer\] \S+ \S+ INFO \w+ [\d.]+ ", "[WebServer] INFO … ", ls[i])
+        l = re.sub(r"^\[WebServer\] \S+ \S+ (WARNING .+?): <.*", r"[WebServer] \1: …", l)
         o.append((k, re.sub(r" ─{3,}$", "", l)))
         at = i + 1
     return o
@@ -81,7 +82,7 @@ yy = t2.top + t2.h + 60
 o.append(note_box(96, yy, 830, "화면 테스트에는 " + b("“주문하면 주문 번호가 나와요”", UI) + "도 있어요.", UI, 2, 36))
 o.append(note_box(990, yy, 834, "API 테스트에는 " + b("로그인, 주문, 품절", API) + "이 다 있어요.", API, 2, 36))
 o.append(caption(yy + 180, "그럼 이제 손님이 주문할 수 있을까요?", 3, size=42))
-d.save("allgreen", o, "두 폴더에서 테스트를 돌렸어요. 화면 쪽은 React 15강에서 쓴 테스트를 9강의 주문 버튼에 맞춰 고치고, 주문 번호가 나오는지 보는 테스트를 하나 더해서 여덟 개예요. 서버 쪽은 11강부터 써 온 예순여섯 개예요. 둘 다 초록이에요. 주문에 관한 테스트도 양쪽에 다 있어요. 이만하면 배포해도 될 것 같지요?" + RUN, part=("p1", "따로는 모두 통과하는데"))
+d.save("allgreen", o, "두 폴더에서 테스트를 돌렸어요. 화면 쪽은 React 15강에서 쓴 테스트를 9강의 주문 버튼에 맞춰 고치고, 주문 번호가 나오는지 보는 테스트를 하나 더해서 여덟 개예요. 서버 쪽은 12강부터 써 온 예순여섯 개예요. 둘 다 초록이에요. 주문에 관한 테스트도 양쪽에 다 있어요. 이만하면 배포해도 될 것 같지요? 시작 파일을 받은 다음의 화면이에요. 받는 법은 7쪽에 있어요." + RUN, part=("p1", "따로는 모두 통과하는데"))
 
 o = d.page("refused", P1, "함께 켜면 아무도 주문을 못 해요")
 s_, h_ = shot("refused", 96, 200, 760, url="localhost:5173")
@@ -108,7 +109,7 @@ yy = max(c1.top + c1.h, c2.top + c2.h) + 44
 o.append(note_box(96, yy, 844, "화면 테스트에서는 " + b("서버가 늘 받아 줘요", UI) + ". 토큰이 있는지 묻지 않아요.", UI, 1, 35))
 o.append(note_box(980, yy, 844, "API 테스트에서는 " + b("손님이 늘 토큰을 들고 와요", API) + ". 진짜 화면이 그러는지는 몰라요.", API, 2, 35))
 o.append(caption(yy + 190, "가짜로 둔 상대가 진짜와 다르면, 둘 다 통과하고 함께 고장 나요", 3, size=40))
-d.save("faked", o, "왜 못 잡았는지 테스트 코드를 봐요. 왼쪽은 화면 테스트예요. fetch를 가짜로 바꿔서 메뉴가 아니면 무엇을 보내도 201을 줘요. 토큰을 안 보내도 받아 줘요. 오른쪽은 API 테스트예요. guest는 가입하고 로그인까지 마친 손님의 머리글이에요. 주문을 보낼 때 그 머리글을 테스트가 직접 넣어 줘요. 그래서 API 테스트의 손님은 처음부터 로그인한 손님이에요. 틀린 테스트는 아니에요. 자기 쪽만 빠르게 보려고 상대를 가짜로 둔 거예요. 대신 가짜가 진짜와 같은지는 누가 봐 줘야 해요.")
+d.save("faked", o, "왜 못 잡았는지 테스트 코드를 봐요. 왼쪽은 화면 테스트예요. fetch를 가짜로 바꿔서 메뉴가 아니면 무엇을 보내도 201을 줘요. 토큰을 안 보내도 받아 줘요. 오른쪽은 API 테스트예요. guest는 가입하고 로그인까지 마친 손님의 헤더이에요. 주문을 보낼 때 그 헤더을 테스트가 직접 넣어 줘요. 그래서 API 테스트의 손님은 처음부터 로그인한 손님이에요. 틀린 테스트는 아니에요. 자기 쪽만 빠르게 보려고 상대를 가짜로 둔 거예요. 대신 가짜가 진짜와 같은지는 누가 봐 줘야 해요.")
 
 o = d.page("path", P1, "주문 하나가 지나는 칸을 전부 켜 봐요")
 ST = [("브라우저", "버튼, 로그인", UI), ("Vite", "/api를 떼요", UI), ("FastAPI", "토큰, 품절", API), ("PostgreSQL", "저장", DB)]
@@ -121,17 +122,17 @@ for k, (n_, a, z, c_, od) in enumerate((("화면 테스트 8개", 96, 396, UI, 1
     o.append(block(a, 460 + k * 116, z, 86, n_, c_, od, 34))
 o.append(say(540, 482, "서버의 답은 우리가 적어 줘요", INK, 30, order=1)); o.append(say(96, 598, "손님은 테스트가 대신해요", INK, 30, 860, 2, align="right"))
 o.append(note_box(96, 850, 1728, "끝에서 끝까지 지나가는 테스트를 " + b("E2E", OR) + "(End to End) 테스트라고 해요. 여기서는 " + b("아무것도 가짜로 두지 않아요", OR) + ".", OR, 4, 37))
-d.save("path", o, "주문 버튼을 누르면 요청이 네 칸을 지나가요. 브라우저가 Vite 개발 서버로 보내고, Vite가 /api를 떼어 FastAPI로 넘기고, FastAPI가 데이터베이스에 적어요. 화면 테스트는 첫 칸만 봐요. API 테스트는 뒤의 두 칸을 봐요. 칸과 칸 사이의 약속은 아무도 안 봤어요. 오늘 만드는 E2E 테스트는 네 칸을 모두 진짜로 켜고 지나가요. Next.js 21강에서는 파일에 주문을 적는 앱으로 해 봤고, 오늘은 데이터베이스가 있는 서버를 함께 켜요. Redis도 진짜를 써요.")
+d.save("path", o, "주문 버튼을 누르면 요청이 네 칸을 지나가요. 브라우저가 Vite 개발 서버로 보내고, Vite가 /api를 떼어 FastAPI로 넘기고, FastAPI가 데이터베이스에 적어요. 화면 테스트는 첫 칸만 봐요. 그것도 진짜 브라우저가 아니라 jsdom이라는 흉내 낸 브라우저에서요. API 테스트는 뒤의 두 칸을 봐요. 칸과 칸 사이의 약속은 아무도 안 봤어요. 오늘 만드는 E2E 테스트는 네 칸을 모두 진짜로 켜고 지나가요. Next.js 21강에서는 파일에 주문을 적는 앱으로 해 봤고, 오늘은 데이터베이스가 있는 서버를 함께 켜요. Redis도 진짜를 써요.")
 
 # ================================================================ part 2
 o = d.page("files", P2, "시작 파일을 받고 Playwright를 깔아요")
-t1 = T(96, 200, 1100, [("cmd", "cd ~/my-cafe"), ("cmd", "npm install -D @playwright/test"), ("cmd", "npx playwright install chromium")], 30, lh=1.8)
-o.append(t1.html()); o.append(t1.under(1, 2, "chromium", OR))
+t1 = T(96, 200, 1100, [("cmd", "cd ~/my-cafe"), ("cmd", "npm install -D vitest jsdom @testing-library/react \\"), ("out", "    @testing-library/user-event @testing-library/jest-dom \\"), ("out", "    @playwright/test"), ("cmd", "npx playwright install chromium")], 28, lh=1.55)
+o.append(t1.html()); o.append(t1.under(1, 4, "chromium", OR))
 o.append(note_box(1250, 230, 574, "마지막 줄은 테스트가 열 " + b("브라우저", OR) + "를 받아요. 처음 한 번이면 돼요.", OR, 1, 34))
-o.append(table(96, 500, 1728, [("시작 파일", 760), ("무엇", 968)],
+o.append(table(96, 540, 1728, [("시작 파일", 760), ("무엇", 968)],
                [["my-cafe/src", "9강 끝의 화면과, 주문 버튼에 맞춘 테스트 8개"], ["my-cafe/src/components/LoginBox.tsx", "로그인하는 칸. 3파트에서 붙여요"], ["my-cafe/src/token.ts", "받은 토큰을 들고 있는 곳. 3파트에서 써요"], ["cafe-api/e2e_reset.py", "테스트용 데이터베이스를 처음 모양으로 되돌려요"]],
-               30, 92, attrs=STAGGER(2, 80), mono_cols=(0,), colors={(0, 0): UI, (1, 0): UI, (2, 0): UI, (3, 0): API}))
-d.save("files", o, "두 폴더가 나란히 있어야 해요. 홈 아래에 my-cafe와 cafe-api예요. 시작 파일을 풀면 두 폴더에 파일이 들어가요. 화면 쪽은 9강 끝 모양과 같은데, React 15강의 테스트가 함께 들어 있어요. 9강에서 담기 버튼이 주문 버튼으로 바뀌었으니 테스트의 글자도 거기에 맞췄어요. LoginBox와 token은 미리 넣어 두었지만 아직 아무 데서도 부르지 않아요. Playwright는 코드로 브라우저를 여는 도구예요. Next.js 21강에서 브라우저를 이미 받았어도 이 폴더에 맞는 판이 필요할 수 있으니 한 번 더 쳐요.", part=("p2", "서버 둘을 켜고 한 번에"))
+               30, 88, attrs=STAGGER(2, 80), mono_cols=(0,), colors={(0, 0): UI, (1, 0): UI, (2, 0): UI, (3, 0): API}))
+d.save("files", o, "두 폴더가 나란히 있어야 해요. 홈 아래에 my-cafe와 cafe-api예요. 시작 파일을 풀면 두 폴더에 파일이 들어가요. 화면 쪽은 9강 끝 모양과 같은데, React 15강의 테스트가 함께 들어 있어요. 9강에서 담기 버튼이 주문 버튼으로 바뀌었으니 테스트의 글자도 거기에 맞췄어요. LoginBox와 token은 미리 넣어 두었지만 아직 아무 데서도 부르지 않아요. 가운데 명령은 React 15강의 화면 테스트 도구와 Playwright를 함께 깔아요. 이미 깐 것은 그대로 둬요. Playwright는 코드로 브라우저를 여는 도구예요. Next.js 21강에서 브라우저를 이미 받았어도 이 폴더에 맞는 판이 필요할 수 있으니 한 번 더 쳐요.", part=("p2", "서버 둘을 켜고 한 번에"))
 
 o = d.page("twoservers", P2, "설정 파일에 서버 두 대를 적어요")
 WS = CONF[CONF.index("export default"):].rstrip()
@@ -146,7 +147,7 @@ o.append(caption(850, "다 돌면 두 서버를 알아서 꺼요.<br>터미널�
 d.save("twoservers", o, "playwright.config.ts의 아래쪽이에요. webServer에 서버 두 대를 적었어요. cwd는 명령을 칠 폴더예요. 옆 폴더의 cafe-api로 가서, 표를 새로 만들고 서버를 켜요. 준비가 됐는지는 19강에서 만든 /health로 봐요. 이 주소는 데이터베이스까지 닿아야 200을 줘요. 화면은 평소처럼 npm run dev로 켜요. 9강의 proxy 설정이 개발 서버에 있으니까요. workers가 1이면 테스트를 하나씩 차례로 돌려요. 나란히 돌리면 한 테스트가 표를 비우는 동안 다른 테스트가 주문을 넣어요.")
 
 o = d.page("threedb", P2, "데이터베이스를 하나 더 만들어요")
-for k, (n_, s1, s2, c_) in enumerate((("shop_demo", "내가 연습하는 곳", "넣어 둔 주문이 남아 있어요", CLI), ("shop_test", "API 테스트", "끝나면 되돌려서 늘 비어 있어요", SRV), ("shop_e2e", "오늘의 테스트", "테스트마다 표를 새로 만들어요", OR))):
+for k, (n_, s1, s2, c_) in enumerate((("shop_demo", "내가 연습하는 곳", "넣어 둔 주문이 남아 있어요", CLI), ("shop_test", "API 테스트", "끝나면 되돌려서 늘 처음 그대로예요", SRV), ("shop_e2e", "오늘의 테스트", "테스트마다 표를 새로 만들어요", OR))):
     x = 96 + k * 594
     o.append(cyl(x + 60, 200, 420, 190, n_, c_, s1, fs=36, attrs=rise(1) if k == 2 else ""))
     o.append(say(x, 410, s2, INK, 30, 540, 1 if k == 2 else None, align="center"))
@@ -193,7 +194,7 @@ c1 = ts(96, t1.top + t1.h + 36, 1100, VC[VC.index("  test: {"):VC.index("\n});")
 o += [t1.html(), c1.html(), t1.box(1, None, "e2e/order.spec.ts", RED), c1.box(2, None, 'include: ["src/**/*.test.tsx"]', SRV)]
 o.append(note_box(1250, c1.top + 40, 574, "Vitest는 이름에 " + m(".spec", RED) + "이나 " + m(".test", RED) + "가 든 파일을 모두 돌려요.", RED, 1, 33))
 o.append(note_box(1250, c1.top + 220, 574, "화면 테스트는 " + m("src", UI) + " 안에서만 찾으라고 적어요.", SRV, 2, 33))
-o.append(caption(c1.top + c1.h + 50, "npm test는 화면만, npx playwright test는 전부 켜고", 3, size=40))
+o.append(caption(c1.top + c1.h + 50, "npx vitest run은 화면만, npx playwright test는 전부 켜고 봐요", 3, size=40))
 d.save("vitestpick", o, "e2e 폴더를 만들고 나서 화면 테스트를 돌리면 갑자기 실패해요. Vitest가 이름만 보고 Playwright의 파일까지 가져갔어요. 두 도구 모두 test라는 함수를 쓰지만 서로 다른 함수예요. vite.config.ts의 test 칸에 include 한 줄을 더해서 src 안의 .test.tsx만 보게 해요. 그러면 다시 여덟 개가 통과해요. Next.js 21강에서는 Vitest를 안 깔았으니 이 문제가 없었어요." + RUN + CUT)
 
 # ================================================================ part 3
@@ -204,18 +205,18 @@ for k, (n_, t_, c_) in enumerate((('login(page, "haneul")', "이름과 비밀번
     o.append(c2.box(k + 1, None, n_, c_))
     o.append(note_box(96 + k * 594, c2.top + c2.h + 60, 540, b(t_, c_), c_, k + 1, 34))
 o.append(caption(c2.top + c2.h + 210, "화면은 아직 안 고쳤어요. 지금은 실패해야 맞아요", 4, size=42))
-d.save("testfirst", o, "화면을 고치기 전에 테스트부터 써요. 손님이 하는 일을 그대로 적어요. 첫 화면을 열고, 로그인하고, 모카의 주문 버튼을 누르고, 1번 주문을 받았어요라는 글을 기다려요. login과 menuCard는 다음 장에서 만드는 도우미 함수예요. 아직 화면에는 로그인하는 칸이 없으니 이 테스트는 실패해야 해요. 되어야 하는 일을 먼저 적어 두면, 이 테스트가 통과할 때까지가 오늘 할 일이 돼요. 11강부터 API에 기능을 더할 때도 이렇게 했어요.", part=("p3", "테스트가 시키는 대로 로그인 붙이기"))
+d.save("testfirst", o, "화면을 고치기 전에 테스트부터 써요. 손님이 하는 일을 그대로 적어요. 첫 화면을 열고, 로그인하고, 모카의 주문 버튼을 누르고, 1번 주문을 받았어요라는 글을 기다려요. login과 menuCard는 다음 장에서 만드는 도우미 함수예요. 아직 화면에는 로그인하는 칸이 없으니 이 테스트는 실패해야 해요. 되어야 하는 일을 먼저 적어 두면, 이 테스트가 통과할 때까지가 오늘 할 일이 돼요. 지금까지는 기능을 만든 다음에 테스트를 붙였어요. 오늘은 순서를 바꿔 봐요.", part=("p3", "테스트가 시키는 대로 로그인 붙이기"))
 
 o = d.page("helpers", P3, "되돌리기와 로그인을 함수로 묶어요")
-LG = SPEC[SPEC.index("test.beforeEach"):SPEC.index('test("데이터베이스')].rstrip()
-c1 = ts(96, 190, 1100, LG, "e2e/order.spec.ts", 25, lh=1.5)
+LG = SPEC[:SPEC.index('test("데이터베이스')].rstrip()
+c1 = ts(96, 186, 1100, LG, "e2e/order.spec.ts", 24, lh=1.42)
 o.append(c1.html())
 sp, last_ = lspots(c1, [("test.beforeEach", 3, DB), ("async function login", 6, UI), ("function menuCard", 4, TEST)])
 o += sp
 o.append(note_box(1250, 220, 574, "테스트마다 먼저 " + b("표를 되돌려요", DB) + ". 파이썬 파일을 옆 폴더에서 불러요.", DB, 1, 33))
 o.append(note_box(1250, 420, 574, "라벨이 " + b("이름", UI) + "과 " + b("비밀번호", UI) + "인 칸을 찾아 적어요.", UI, 2, 33))
 o.append(note_box(1250, 610, 574, "주문 버튼이 메뉴마다 있어요. " + b("어느 카드", TEST) + "인지 먼저 골라요.", TEST, 3, 33))
-o.append(caption(c1.top + c1.h + 40, "로그인은 여러 테스트가 하니 한 번만 적어 둬요", last_, size=40))
+o.append(note_box(1250, 800, 574, "맨 위 네 줄은 아래에서 쓸 " + b("도구와 값", INK) + "이에요. 첫 테스트의 import 줄을 이걸로 바꿔요.", SUB, last_, 33))
 d.save("helpers", o, "테스트에서 부른 두 함수와 준비 코드예요. beforeEach는 테스트마다 먼저 도는 함수예요. execSync는 터미널 명령을 치고 끝날 때까지 기다리는 Node의 함수예요. cwd로 옆 폴더의 cafe-api에서 치게 해요. login은 라벨의 글자로 칸을 찾아 적고, 어서 오세요라는 인사가 뜰 때까지 기다려요. 기다리지 않으면 토큰을 받기 전에 주문 버튼을 누를 수 있어요. menuCard는 이름이 모카인 제목을 품은 div를 찾아요. 카드를 감싼 div가 여러 겹이라 가장 안쪽인 마지막 것을 골라요. 이렇게 안 하면 주문 버튼이 세 개라서 어느 것을 누를지 모른다고 실패해요. Next.js 21강에서 본 strict mode예요.")
 
 o = d.page("nofield", P3, "돌려 보면 이름 칸이 없대요")
@@ -224,8 +225,8 @@ o += [t1.html(), t1.box(1, None, "waiting for getByLabel('이름')", RED), t1.bo
 yy = t1.top + t1.h + 54
 o.append(note_box(96, yy, 830, "브라우저가 이름을 적을 칸을 " + b("30초 동안", OR) + " 찾다가 멈췄어요.", OR, 2, 36))
 o.append(note_box(990, yy, 834, "맞는 실패예요. 화면에 " + b("로그인하는 칸이 아직 없으니까요", UI) + ".", UI, 3, 36))
-o.append(caption(yy + 180, "실패한 글이 다음에 할 일을 알려 줘요", 4, size=42))
-d.save("nofield", o, "테스트를 돌리면 이름이라는 라벨이 붙은 칸을 기다리다가 멈춰요. 손님도 똑같이 로그인할 곳을 찾다가 나갈 거예요. fill처럼 누르거나 적는 동작은 테스트에 주어진 30초를 다 쓸 때까지 기다려요. expect는 5초예요. 실패부터 보는 데는 까닭이 있어요. 이 테스트가 정말로 로그인이 없다는 것을 알아채는지 확인한 거예요. 처음부터 통과하는 테스트는 무엇을 보고 있는지 알 수 없어요." + RUN + CUT)
+o.append(caption(yy + 180, "실패 메시지가 다음에 할 일을 알려 줘요", 4, size=42))
+d.save("nofield", o, "테스트를 돌리면 이름이라는 라벨이 붙은 칸을 기다리다가 멈춰요. 손님도 똑같이 로그인할 곳을 찾다가 나갈 거예요. fill처럼 누르거나 적는 동작은 테스트에 주어진 30초를 다 쓸 때까지 기다려요. expect는 5초예요. 실패부터 보는 데는 까닭이 있어요. 이 테스트가 정말로 로그인이 없다는 것을 알아채는지 확인한 거예요. 처음부터 통과하는 테스트는 무엇을 보고 있는지 알 수 없어요. 첫 테스트는 빼고 이 테스트만 돌린 화면이에요." + RUN + CUT)
 
 o = d.page("loginbox", P3, "로그인 칸을 화면에 붙여요")
 LB = CODE["end/src/components/LoginBox.tsx"] if "end/src/components/LoginBox.tsx" in CODE else CODE["start/src/components/LoginBox.tsx"]
@@ -247,7 +248,7 @@ MC = CODE["end/src/components/MenuCard.tsx"]
 FE = MC[MC.index('      const res = await fetch("/api/orders"'):MC.index("        body: JSON")] + "        // …\n      });\n      // …\n" + MC[MC.index("      if (!res.ok) {"):MC.index("      setMessage(`")].rstrip()
 c2 = ts(96, c1.top + c1.h + 30, 1728, "\n".join(l[6:] for l in FE.split("\n")), "MenuCard.tsx", 24, "my-cafe › src › components", lh=1.3)
 o += [c1.html(), c2.html(), c1.box(1, None, "Authorization: `Bearer ${token}`", SRV), c2.box(2, None, "...authHeader()", SRV), c2.box(3, None, "로그인하고 주문해 주세요", UI)]
-d.save("header", o, "token.ts는 토큰을 변수 하나에 들고 있어요. authHeader를 부르면 토큰이 있을 때는 Authorization 머리글을, 없을 때는 빈 객체를 줘요. MenuCard에서는 머리글 자리에 점 세 개를 붙여 펼쳐 넣어요. 객체를 펼쳐서 합치는 문법은 React 10강에서 장바구니를 고칠 때 썼어요. 그리고 401일 때는 Not authenticated라는 영어 대신 우리말로 무엇을 하면 되는지 알려 줘요. 나머지 오류는 서버가 적어 준 글을 그대로 보여 줘요. 품절이에요 같은 글이에요.")
+d.save("header", o, "token.ts는 토큰을 변수 하나에 들고 있어요. authHeader를 부르면 토큰이 있을 때는 Authorization 헤더을, 없을 때는 빈 객체를 줘요. MenuCard에서는 헤더 자리에 점 세 개를 붙여 펼쳐 넣어요. 객체를 펼쳐서 합치는 문법은 React 10강에서 장바구니를 고칠 때 썼어요. 그리고 401일 때는 Not authenticated라는 영어 대신 우리말로 무엇을 하면 되는지 알려 줘요. 나머지 오류는 서버가 적어 준 글을 그대로 보여 줘요. 품절이에요 같은 글이에요.")
 
 o = d.page("forgot", P3, "토큰 보내기를 빼먹으면 바로 알려 줘요")
 t1 = T(96, 200, 1728, lines("no_header", ("out", "POST /token 200"), ("err", "POST /orders 401"), ("err", "✘"), ("dim", "…"), ("out", "Locator:"), ("err", "element(s) not found"), ("dim", "…"), ("err", "1 failed")), 27, "LoginBox만 붙이고 MenuCard는 그대로", lh=1.62)
@@ -256,7 +257,7 @@ yy = t1.top + t1.h + 50
 o.append(note_box(96, yy, 830, "로그인은 됐어요. " + b("토큰도 받았어요", SRV) + ".", SRV, 1, 36))
 o.append(note_box(990, yy, 834, "주문은 거절됐어요. 받은 토큰을 " + b("안 보냈어요", RED) + ".", RED, 2, 36))
 o.append(caption(yy + 150, "서버 기록 두 줄이면 어디서 끊겼는지 보여요", 3, size=42))
-d.save("forgot", o, "로그인 칸만 붙이고 MenuCard 고치는 것을 잊었다고 해 봐요. 정말 자주 있는 일이에요. 화면에는 haneul 님, 어서 오세요가 잘 떠요. 그래서 눈으로 보면 다 된 것 같아요. 테스트는 주문 번호를 기다리다가 실패해요. 테스트 사이에 끼어 나오는 [WebServer] 줄을 봐요. 토큰을 받는 것까지는 200이고 주문에서 401이에요. 그러면 고칠 곳은 주문을 보내는 코드예요." + RUN + CUT)
+d.save("forgot", o, "로그인 칸만 붙이고 MenuCard 고치는 것을 잊었다고 해 봐요. 정말 자주 있는 일이에요. 화면에는 haneul 님, 어서 오세요가 잘 떠요. 그래서 눈으로 보면 다 된 것 같아요. 테스트는 주문 번호를 기다리다가 실패해요. 테스트 사이에 끼어 나오는 [WebServer] 줄을 봐요. 토큰을 받는 것까지는 200이고 주문에서 401이에요. 그러면 고칠 곳은 주문을 보내는 코드예요. 첫 테스트는 빼고 이 테스트만 돌린 화면이에요." + RUN + CUT)
 
 o = d.page("orderok", P3, "이제 진짜로 주문이 돼요")
 t1 = T(96, 200, 1040, lines("order_ok", ("out", "POST /token 200"), ("ok", "POST /orders 201"), ("ok", "✓"), ("ok", "1 passed")), 26, lh=1.75)
@@ -265,8 +266,8 @@ o += [t1.html(), s_, t1.box(1, None, "201", SRV)]
 yy = max(t1.top + t1.h, 200 + h_) + 60
 o.append(note_box(96, yy, 830, "화면, Vite, FastAPI, PostgreSQL을 " + b("전부 지나갔어요", SRV) + ".", SRV, 1, 36))
 o.append(note_box(990, yy, 834, "표를 새로 만들었으니 몇 번을 돌려도 " + b("1번 주문", TEST) + "이에요.", TEST, 2, 36))
-o.append(caption(yy + 180, "빨간 테스트가 초록이 될 때까지가 할 일의 크기예요", 3, size=42))
-d.save("orderok", o, "MenuCard까지 고치고 다시 돌리면 통과해요. 주문이 201로 저장됐고 화면에 1번 주문을 받았어요가 떴어요. 시작할 때 막혀 있던 그 주문이에요. beforeEach가 표를 새로 만드니 주문 번호는 늘 1번부터예요. 표를 안 비우면 두 번째로 돌릴 때 2번이 되어 실패해요. Next.js 21강에서 파일로 겪은 일과 같아요. 화면은 같은 코드를 켜고 찍은 거예요." + RUN + CUT)
+o.append(caption(yy + 180, "빨간 테스트가 초록이 되면 할 일이 끝난 거예요", 3, size=42))
+d.save("orderok", o, "MenuCard까지 고치고 다시 돌리면 통과해요. 주문이 201로 저장됐고 화면에 1번 주문을 받았어요가 떴어요. 시작할 때 막혀 있던 그 주문이에요. beforeEach가 표를 새로 만드니 주문 번호는 늘 1번부터예요. 표를 안 비우면 앞 테스트가 넣은 주문이 남아서, 다음 테스트의 주문은 2번이 되고 실패해요. Next.js 21강에서 파일로 겪은 일과 같아요. 화면은 같은 코드를 켜고 찍은 거예요. 첫 테스트는 빼고 이 테스트만 돌린 화면이에요." + RUN + CUT)
 
 o = d.page("reload", P3, "새로고침하면 로그인이 풀려요")
 RL = [("await login(page, \"haneul\");", ""), ("await page.reload();", ""), ("await expect(page.getByText(\"haneul 님, 어서 오세요\")).toBeVisible();", "")]
@@ -276,7 +277,7 @@ o += [c1.html(), t1.html(), c1.box(1, 1, "page.reload()", OR), t1.box(1, None, "
 yy = t1.top + t1.h + 46
 o.append(note_box(96, yy, 830, "토큰이 " + b("자바스크립트 변수", UI) + "에 있어요. 화면을 다시 열면 변수도 처음부터예요.", UI, 2, 35))
 o.append(note_box(990, yy, 834, "오늘은 이대로 둬요. " + b("다시 로그인하면 되고", SRV) + ", 토큰이 브라우저에 남지 않아요.", SRV, 3, 35))
-o.append(caption(yy + 180, "고장이 아니라 고른 거예요. 고른 것도 알고 있어야 해요", 4, size=40))
+o.append(caption(yy + 180, "고장이 아니라 일부러 이렇게 뒀어요", 4, size=40))
 d.save("reload", o, "새로고침한 다음에도 로그인이 남는지 물어보는 테스트를 써 봤어요. 실패해요. 토큰을 변수에만 들고 있어서 화면을 다시 열면 사라져요. localStorage에 넣으면 남지만, 그러면 화면에 끼어든 나쁜 스크립트가 토큰을 읽어 갈 수 있어요. 제대로 남기려면 서버가 쿠키에 담아 주는 방법을 많이 써요. Next.js 20강에서 그렇게 했어요. 우리 카페는 주문할 때 한 번 로그인하면 되니 변수로 충분해요. 이 테스트는 지금 맞는 동작이 아니니 해 보고 지워요." + RUN + CUT)
 
 # ================================================================ part 4
@@ -306,7 +307,7 @@ o = d.page("sequence", P4, "2초 동안 두 화면이 주고받은 것이에요"
 XS = {"주방": 260, "손님": 700, "FastAPI": 1180, "DB": 1640}
 for n_, x in XS.items():
     o.append(lane(x, 186, 250, "PostgreSQL" if n_ == "DB" else n_, {"주방": SRV, "손님": UI, "FastAPI": API, "DB": DB}[n_])); o.append(vline(x, 264, 800))
-o.append(step_on(260, 1172, 330, "GET /kitchen/orders · 끊지 않고 기다려요", SRV, 1))
+o.append(step_on(260, 1172, 330, "GET /kitchen/orders · 이어 둔 채 기다려요", SRV, 1))
 o.append(step_on(700, 1172, 420, "POST /orders", UI, 2)); o.append(step_on(1180, 1632, 420, "INSERT", DB, 2))
 o.append(step_on(1172, 708, 510, "201 · 1번", UI, 2))
 o.append(step_on(1180, 1632, 600, "1초마다 새 주문 찾기", DB, 3)); o.append(step_on(1172, 268, 600, "1번 주문 · 메뉴 3번", SRV, 3))
@@ -314,7 +315,7 @@ o.append(step_on(260, 1172, 700, "PATCH /orders/1 · 완료", SRV, 4)); o.append
 r_ = lines("kitchen", ("ok", "✓"), ("ok", "1 passed"))
 t1 = T(96, 826, 1728, r_, 26, lh=1.5)
 o.append(f'<div{rise(5)} style="position:absolute;left:0;top:0">{t1.html()}</div>')
-d.save("sequence", o, "방금 테스트가 도는 동안 오간 것을 그렸어요. 주방은 먼저 연결해 두고 끊지 않아요. 16강에서 배운 SSE예요. 손님이 주문하면 데이터베이스에 저장되고 손님은 바로 번호를 받아요. 서버는 1초마다 새 주문을 찾아서 주방에 흘려보내요. 그래서 주방에는 최대 1초쯤 뒤에 떠요. 테스트에 1초를 쉬라고 적지 않았어요. toBeVisible이 나타날 때까지 기다리니까요. 마지막으로 주방에서 완료를 누르면 상태가 바뀌고 줄이 사라져요. 두 화면이 데이터베이스를 거쳐 이어져 있어서, 진짜로 저장되지 않으면 이 테스트는 통과할 수 없어요." + RUN + CUT)
+d.save("sequence", o, "방금 테스트가 도는 동안 오간 것을 그렸어요. 주방은 먼저 연결해 두고 기다려요. 16강에서 배운 SSE예요. 서버가 10초마다 답을 마치면 화면이 바로 다시 이어요. 손님이 주문하면 데이터베이스에 저장되고 손님은 바로 번호를 받아요. 서버는 1초마다 새 주문을 찾아서 주방에 흘려보내요. 그래서 주방에는 최대 1초쯤 뒤에 떠요. 테스트에 1초를 쉬라고 적지 않았어요. toBeVisible이 나타날 때까지 기다리니까요. 마지막으로 주방에서 완료를 누르면 상태가 바뀌고 줄이 사라져요. 두 화면이 데이터베이스를 거쳐 이어져 있어서, 진짜로 저장되지 않으면 이 테스트는 통과할 수 없어요." + RUN + CUT)
 
 # ================================================================ part 5
 o = d.page("coffee", P5, "커피 버튼을 누르면 아무것도 없어요")
@@ -357,8 +358,8 @@ i_ = next(k for k, l in enumerate(ML) if "hasCategory && (" in l)
 c1 = ts(96, 196, 1100, "\n".join([next(l for l in ML if "const hasCategory" in l).strip(), "// …"] + [l[6:] for l in ML[i_:i_ + 13]]), "MenuList.tsx", 24, "my-cafe › src › components", lh=1.36)
 o += [c1.html(), c1.box(1, 0, "menus.some((m) => m.category)", SRV), c1.box(2, 2, "hasCategory", SRV)]
 o.append(note_box(1250, 220, 574, "분류가 적힌 메뉴가 " + b("하나라도", SRV) + " 있는지 봐요.", SRV, 1, 34))
-o.append(note_box(1250, 390, 574, "없으면 버튼 줄을 " + b("통째로", SRV) + " 안 그려요.", SRV, 2, 34))
-o.append(note_box(1250, 560, 574, m("Menu", UI) + "의 " + m("category", UI) + "에도 물음표를 붙여요. 없을 수 있다는 뜻이에요.", UI, 3, 34))
+o.append(note_box(1250, 390, 574, "없으면 버튼 줄을 " + b("통째로", SRV) + " 안 그려요. 테스트도 분류 대신 " + b("품절 빼기", TEST) + "로 바꿔요.", SRV, 2, 34))
+o.append(note_box(1250, 600, 574, m("Menu", UI) + "의 " + m("category", UI) + "에도 물음표를 붙여요. 없을 수 있다는 뜻이에요.", UI, 3, 34))
 t1 = T(96, c1.top + c1.h + 34, 1728, [("cmd", "npx vitest run"), ("ok", next(l for l in out("unit_end").split("\n") if "Tests  " in l))], 28, lh=1.55)
 o.append(f'<div{rise(4)} style="position:absolute;left:0;top:0">{t1.html()}</div>')
 d.save("fixui", o, "고치는 길은 둘이에요. 데이터베이스에 분류 칸을 만들거나, 분류가 없을 때 버튼을 감추거나예요. 오늘은 화면만 고쳐요. some은 하나라도 맞는 것이 있으면 true를 주는 배열 함수예요. 분류가 적힌 메뉴가 하나도 없으면 버튼 줄을 그리지 않아요. 나중에 서버가 분류를 주기 시작하면 버튼이 저절로 다시 나와요. 조건 지우기 테스트는 이제 분류 버튼 대신 품절 빼기를 켰다가 지우는 것으로 바꿔요. 그리고 첫 E2E 테스트에 커피 버튼이 없다는 한 줄을 더해요. " + RUN)
@@ -378,14 +379,14 @@ d.save("soldout", o, "사람이 많은 가게에서는 메뉴판을 보는 사�
 
 # ================================================================ part 6
 o = d.page("lost", P6, "번호는 받았는데 주방에는 안 떠요")
-t1 = T(96, 196, 1728, lines("e2e_commit", ("ok", "✓  2"), ("out", "POST /orders 201"), ("err", "✘  3"), ("dim", "…"), ("out", '> 49 |' if '> 49 |' in out("e2e_commit") else "> 5"), ("dim", "…")), 27, "동료가 db.py를 다듬은 다음", lh=1.5)
+t1 = T(96, 196, 1728, lines("e2e_commit", ("ok", "✓  2"), ("dim", "rolling back returned connection"), ("out", "POST /orders 201"), ("err", "✘  3"), ("dim", "…"), ("out", '> 49 |' if '> 49 |' in out("e2e_commit") else "> 5"), ("dim", "…")), 27, "동료가 db.py를 다듬은 다음", lh=1.5)
 t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", "uv run pytest -q"), ("ok", out("api_commit").split("\n")[-1])], 27, "~/cafe-api", lh=1.5)
 o += [t1.html(), t2.html(), t1.box(1, None, "201", OR), t1.box(1, None, "kitchen.getByText", RED), t2.box(2, None, "66 passed", SRV)]
 yy = t2.top + t2.h + 46
 o.append(note_box(96, yy, 830, "손님은 " + b("201과 1번", OR) + "을 받았어요. 주방은 5초를 기다려도 비어 있어요.", RED, 1, 35))
 o.append(note_box(990, yy, 834, "그런데 API 테스트 66개는 " + b("모두 통과", SRV) + "해요.", SRV, 2, 35))
 o.append(caption(yy + 150, "주문은 어디로 갔을까요?", 3, size=42))
-d.save("lost", o, "동료가 데이터베이스 연결 코드를 다듬었어요. E2E를 돌리니 손님의 주문이 주방에 안 떠요. 서버 기록을 보면 주문은 201이에요. 손님은 1번 주문을 받았어요라는 글까지 봤어요. 가게에서 이런 일이 생기면 손님은 기다리고 주방은 놀아요. API 테스트를 돌려 보면 예순여섯 개가 모두 통과해요. 그러니 23강의 자동 검사도 초록이고 병합도 돼요. 일부러 고장 낸 코드로 실제로 돌린 결과예요." + CUT, part=("p6", "어디가 고장인지 찾기"))
+d.save("lost", o, "동료가 데이터베이스 연결 코드를 다듬었어요. E2E를 돌리니 손님의 주문이 주방에 안 떠요. 서버 기록을 보면 주문은 201이에요. 그 바로 위에 WARNING이 한 줄 있어요. 돌려받은 연결을 되돌렸다는 말인데, 뜻은 다음 장에서 봐요. 손님은 1번 주문을 받았어요라는 글까지 봤어요. 가게에서 이런 일이 생기면 손님은 기다리고 주방은 놀아요. API 테스트를 돌려 보면 예순여섯 개가 모두 통과해요. 그러니 23강의 자동 검사도 초록이고 병합도 돼요. 일부러 고장 낸 코드로 실제로 돌린 결과예요." + CUT, part=("p6", "어디가 고장인지 찾기"))
 
 o = d.page("commit", P6, "저장하지 않고 연결을 돌려줬어요")
 BADDB = part_of(CODE["fault/commit"], "def get_conn")
@@ -399,24 +400,25 @@ o.append(note_box(980, yy, 844, "돌려주기만 하면 저장한 적이 없으�
 c3 = C(96, yy + 150, 844, "app.dependency_overrides[get_conn] = get_test_conn", "conftest.py", 27)
 o.append(f'<div{rise(3)} style="position:absolute;left:0;top:0">{c3.html()}</div>')
 o.append(note_box(980, yy + 180, 844, "API 테스트는 " + m("get_conn", OR) + "을 " + b("다른 함수로 바꿔 두고", OR) + " 돌아요. 고장 난 함수를 한 번도 안 불렀어요.", OR, 3, 34))
-d.save("commit", o, "원인은 db.py예요. 원래는 with로 연결을 빌렸어요. with는 끝날 때 COMMIT을 하고 풀에 돌려줘요. 동료는 빌리고 돌려주는 것을 눈에 보이게 적었는데, COMMIT이 빠졌어요. 저장하지 않고 돌려주면 풀이 하던 일을 취소하고 받아요. 그래서 INSERT가 번호까지 받아 놓고 사라져요. API 테스트는 왜 몰랐을까요? 12강에서 테스트용 연결을 끼우려고 get_conn을 다른 함수로 바꿔 뒀어요. 게다가 테스트는 연결 하나로 넣고 읽으니, 저장 안 한 것도 보여요. 바꿔 끼운 자리는 API 테스트가 못 보는 자리예요. E2E는 아무것도 안 바꾸니 여기서 걸려요.")
+d.save("commit", o, "원인은 db.py예요. 원래는 with로 연결을 빌렸어요. with는 끝날 때 COMMIT을 하고 풀에 돌려줘요. 동료는 빌리고 돌려주는 것을 눈에 보이게 적었는데, COMMIT이 빠졌어요. 저장하지 않고 돌려주면 풀이 하던 일을 취소하고 받아요. 앞 장의 WARNING이 그 말이었어요. 그래서 INSERT가 번호까지 받아 놓고 사라져요. API 테스트는 왜 몰랐을까요? 12강에서 테스트용 연결을 끼우려고 get_conn을 다른 함수로 바꿔 뒀어요. 게다가 테스트는 연결 하나로 넣고 읽으니, 저장 안 한 것도 보여요. 바꿔 끼운 자리는 API 테스트가 못 보는 자리예요. E2E는 아무것도 안 바꾸니 여기서 걸려요.")
 
 o = d.page("trace", P6, "실패한 순간을 열어 상태 코드를 봐요")
-s_, h_ = shot("trace", 96, 190, 1180, (0, 330, 3000, 1720))
-o.append(s_)
-k_ = 1180 / 3000
-o.append(box(1, round(96), round(190 + (1640 - 330) * k_), round(3000 * k_), round(56 * k_) + 6, RED, 4, 4))
-o.append(note_box(1320, 210, 504, "실패하면 " + b("그 순간의 화면", UI) + "과 요청 목록이 파일로 남아요.", UI, None, 32))
-o.append(note_box(1320, 420, 504, b("Network", RED) + "에서 빨간 줄을 찾아요. orders가 401이에요.", RED, 1, 32))
-yy = 190 + h_ + 40
+s_, h_ = shot("trace", 96, 190, 960, (0, 330, 3000, 1720))
+z_, zh = shot("trace", 96, 190 + h_ + 30, 1180, (0, 1512, 1000, 1692))
+o += [s_, z_]
+k_ = 1180 / 1000
+o.append(box(1, 96, round(190 + h_ + 30 + (1630 - 1512) * k_) - 2, 1180, round(56 * k_) + 4, RED, 4, 4))
+o.append(note_box(1110, 210, 714, "실패하면 " + b("그 순간의 화면", UI) + "과 요청 목록이 파일로 남아요.", UI, None, 34))
+o.append(note_box(1110, 400, 714, "맨 아래 " + b("Network", RED) + "를 키워 보면 orders가 " + b("401", RED) + "이에요.", RED, 1, 34))
+yy = 190 + h_ + 30 + zh + 26
 t1 = T(96, yy, 1728, [("cmd", "npx playwright show-trace test-results/…/trace.zip")], 28, lh=1.6)
 o.append(t1.html())
-o.append(caption(yy + t1.h + 30, "명령은 실패한 글 끝에 적혀 있어요. 그대로 복사해서 쳐요", 2, size=38))
-d.save("trace", o, "토큰 보내기를 빼먹었던 코드로 돌린 테스트의 기록이에요. 설정의 trace에 retain-on-failure라고 적어서 실패한 테스트만 남아요. 실패한 글의 끝에 나오는 명령을 치면 이 화면이 열려요. 왼쪽은 테스트가 한 일을 순서대로 적은 거예요. 가운데는 그 순간의 화면이고, 모카 카드에 로그인하고 주문해 주세요가 떠 있어요. 아래의 Network에서 Fetch만 골라 보면 서버에 보낸 요청이 나와요. orders가 401로 빨갛게 표시돼요. 화면만 보지 말고 이 상태 코드부터 봐요. 다음 장에서 숫자로 고칠 곳을 좁혀요. 연습용 비밀번호도 기록에 남으니 이 파일은 공개하지 않아요. 실제 화면이에요.")
+o.append(note_box(1320, 190 + h_ + 40, 504, "이 화면을 여는 명령은 " + b("실패 메시지 끝", OR) + "에 있어요. 그대로 복사해서 쳐요.", OR, 2, 32))
+d.save("trace", o, "토큰 보내기를 빼먹었던 코드로 돌린 테스트의 기록이에요. 설정의 trace에 retain-on-failure라고 적어서 실패한 테스트만 남아요. 실패 메시지의 끝에 나오는 명령을 치면 이 화면이 열려요. 왼쪽은 테스트가 한 일을 순서대로 적은 거예요. 가운데는 그 순간의 화면이고, 모카 카드에 로그인하고 주문해 주세요가 떠 있어요. 아래의 Network에서 Fetch만 골라 보면 서버에 보낸 요청이 나와요. orders가 401로 빨갛게 표시돼요. 화면만 보지 말고 이 상태 코드부터 봐요. 다음 장에서 숫자로 고칠 곳을 좁혀요. 연습용 비밀번호도 기록에 남으니 이 파일은 공개하지 않아요. 실제 화면이에요.")
 
 o = d.page("status", P6, "상태 코드로 고칠 곳을 좁혀요")
 o.append(table(96, 196, 1728, [("주문이 안 될 때 orders의 답", 560), ("어디까지 갔나요", 520), ("먼저 볼 곳", 648)],
-               [["요청이 없어요", "브라우저에서 멈췄어요", "버튼, Console의 빨간 글"], ["404", "서버에는 닿았어요", "fetch에 적은 주소, vite.config.ts"], ["401", "토큰 앞에서 멈췄어요", "보내는 머리글, 로그인"], ["400, 422", "값을 보고 거절했어요", "응답의 detail, 보낸 본문"], ["500, 502", "서버 안의 오류, 꺼진 서버", "[WebServer] 기록"], ["201인데 화면이 이상해요", "받은 것까지는 됐어요", "저장, 화면에 그리는 코드"]], 31, 104, attrs=STAGGER(1, 80), mono_cols=(),
+               [["요청이 없어요", "브라우저에서 멈췄어요", "버튼, Console의 빨간 글"], ["404", "서버에는 닿았어요", "fetch에 적은 주소, vite.config.ts"], ["401", "토큰 앞에서 멈췄어요", "보내는 헤더, 로그인"], ["400, 422", "값을 보고 거절했어요", "응답의 detail, 보낸 본문"], ["500, 502", "서버 안의 오류, 꺼진 서버", "[WebServer] 기록"], ["201인데 화면이 이상해요", "받은 것까지는 됐어요", "[WebServer]의 WARNING, 그리는 코드"]], 31, 104, attrs=STAGGER(1, 80), mono_cols=(),
                colors={(0, 0): UI, (1, 0): OR, (2, 0): RED, (3, 0): OR, (4, 0): RED, (5, 0): SRV}))
 o.append(caption(960, "E2E는 고장 났다고만 알려 줘요. 어디인지는 숫자가 좁혀 줘요", 2, size=40))
 d.save("status", o, "E2E 테스트의 약점은 실패해도 원인이 어디인지 바로 안 나온다는 거예요. 칸이 네 개나 되니까요. 그래서 요청의 상태 코드부터 봐요. 요청 자체가 없으면 브라우저 안의 일이에요. 404면 주소를 잘못 적었거나 proxy에서 /api가 안 떼어진 거예요. 401이면 토큰이 안 갔거나 오래됐어요. 400이나 422는 서버가 값을 읽고 거절한 것이라 응답의 detail에 까닭이 있어요. 500은 파이썬 안에서 난 오류라 서버 기록을 봐요. 502는 FastAPI가 꺼져 있을 때 Vite가 주는 답이에요. 201인데 이상하면 방금처럼 저장이 빠졌거나 화면이 잘못 그린 거예요.")
@@ -433,7 +435,7 @@ FN = [("주문에 토큰을 안 보내요", "header"), ("주문 주소를 잘못
 rr, col = [], {}
 for k, (t, f) in enumerate(FN):
     g = G[f]
-    row_ = [t] + [cell_(g[w]) if w in g else "상관없어요" for w in ("unit", "api", "e2e")]
+    row_ = [t] + [cell_(g[w]) if w in g else "안 돌렸어요" for w in ("unit", "api", "e2e")]
     for j, w in enumerate(("unit", "api", "e2e")):
         if w in g:
             col[(k, j + 1)] = SRV if g[w][1] else SUB
@@ -441,7 +443,7 @@ for k, (t, f) in enumerate(FN):
 o.append(table(96, 196, 1728, [("일부러 낸 고장", 620), (f"화면 8개 · {UNIT_S:.0f}초", 369), (f"API 66개 · {API_S:.0f}초", 369), (f"E2E 4개 · {E2E_S:.0f}초", 370)], rr, 33, 106, attrs=STAGGER(1, 90), colors=col))
 o.append(note_box(96, 880, 830, "이어진 자리의 고장 셋은 " + b("E2E만", OR) + " 알려 줬어요.", OR, 2, 36))
 o.append(note_box(990, 880, 834, "나머지 둘은 E2E가 " + b("통과했어요", RED) + ". 거기까지 안 봤으니까요.", RED, 3, 36))
-d.save("matrix", o, "코드를 한 군데씩 일부러 고장 내고 테스트를 모두 돌렸어요. 초록 글자가 알아챈 거예요. 위의 세 줄은 화면과 서버, 서버와 데이터베이스를 잇는 자리예요. 화면 테스트와 API 테스트는 통과했고 E2E만 실패했어요. 아래 두 줄은 반대예요. 남의 주문이 보이는 것은 23강에서 본 고장인데, E2E에는 주문 목록을 보는 테스트가 없어서 몰라요. 합계도 마찬가지예요. E2E에 다 넣으면 되지 않느냐고 할 수 있지만, 그러면 느려져서 아무도 안 돌려요. 셋 가운데 하나를 고르는 일이 아니에요. 고친 폴더와 상관없는 테스트는 돌리지 않았어요. 로컬에서 실행한 결과예요.")
+d.save("matrix", o, "코드를 한 군데씩 일부러 고장 내고, 고친 쪽의 테스트와 E2E를 돌렸어요. 초록 글자가 알아챈 거예요. 위의 세 줄은 화면과 서버, 서버와 데이터베이스를 잇는 자리예요. 고친 쪽의 테스트는 모두 통과했고 E2E만 실패했어요. 아래 두 줄은 반대예요. 남의 주문이 보이는 것은 23강에서 본 고장인데, E2E에는 주문 목록을 보는 테스트가 없어서 몰라요. 합계도 마찬가지예요. E2E에 다 넣으면 되지 않느냐고 할 수 있지만, 그러면 느려져서 아무도 안 돌려요. 셋 가운데 하나를 고르는 일이 아니에요. 다른 폴더의 코드는 그대로라서 그쪽 테스트는 안 돌렸어요. 로컬에서 실행한 결과예요.")
 
 o = d.page("howmany", P6, "E2E는 멈추면 안 되는 길만 몇 개 써요")
 for k, (h1, n_, t_, z_, c_, w) in enumerate((("E2E", "몇 개", "로그인해서 주문하고 주방에 뜨기, 품절", "느려요. 대신 전부 진짜예요", OR, 620), ("API", "많이", "권한, 저장, 거절하는 까닭 하나하나", "화면은 몰라요", SRV, 1100), ("화면", "많이", "계산, 조건, 오류 안내", "서버의 답은 우리가 적어요", UI, 1580))):
@@ -449,8 +451,8 @@ for k, (h1, n_, t_, z_, c_, w) in enumerate((("E2E", "몇 개", "로그인해서
     o.append(f'<div{rise(1)}{DELAY(k * 90)} style="position:absolute;left:96px;top:{y}px;width:360px;height:150px;border-radius:16px;background:{c_};display:flex;flex-direction:column;align-items:center;justify-content:center">' + p("font-size:40px;font-weight:900;color:#FFFFFF", h1) + p("font-size:28px;color:#FFFFFF", n_) + "</div>")
     o.append(say(500, y + 22, t_, INK, 36, 1320, 1)); o.append(say(500, y + 84, z_, SUB, 30, 1320, 1, 400))
 o.append(note_box(96, 760, 1728, "PR마다 돌리려면 GitHub의 컴퓨터가 " + b("레포 두 개", PUR) + "를 함께 받아야 해요. 두 폴더를 한 레포에 두는 모노레포(24강)가 여기서 편해요.", PUR, 2, 36))
-o.append(caption(930, "내보내기 전에 네 개만 돌려도 가게가 멈추는 일은 막아요", 3, size=42))
-d.save("howmany", o, f"어떤 것을 E2E로 쓸지 정하는 법이에요. 멈추면 손님이 주문을 못 하거나 주방이 모르는 길을 골라요. 우리 카페는 네 개면 돼요. 거절하는 까닭 하나하나, 조건 하나하나는 빠른 테스트에 맡겨요. 오늘 E2E 네 개는 {E2E_S:.0f}초쯤 걸렸어요. 23강의 자동 검사에 넣으려면 GitHub의 빈 컴퓨터가 cafe-api와 my-cafe를 둘 다 받아야 해요. 지금은 폴더가 따로라 워크플로가 조금 길어져요. 오늘은 내 컴퓨터에서 내보내기 전에 돌리는 데까지만 해요.")
+o.append(caption(930, "네 개만 돌려도 주문이 막히는 고장을 미리 알아요", 3, size=42))
+d.save("howmany", o, f"어떤 것을 E2E로 쓸지 정하는 법이에요. 멈추면 손님이 주문을 못 하거나 주방이 모르는 길을 골라요. 우리 카페는 네 개면 돼요. 거절하는 까닭 하나하나, 조건 하나하나는 빠른 테스트에 맡겨요. 오늘 E2E 네 개는 {E2E_S:.0f}초쯤 걸렸어요. 23강의 자동 검사에 넣으려면 GitHub의 빈 컴퓨터가 cafe-api와 my-cafe를 둘 다 받아야 해요. 지금은 폴더가 따로라 워크플로가 조금 길어져요. 오늘은 내 컴퓨터에서 돌리는 데까지만 해요. 그리고 이 테스트는 개발 서버로 돌아요. 배포한 뒤의 주소나 CORS는 배포한 화면에서 따로 봐야 해요.")
 
 d.trouble([("8000/health is already used", "켜 둔 서버가 있어요", "fastapi dev와 npm run dev를 끄기"), ("Executable doesn't exist at …", "브라우저를 안 받았어요", "npx playwright install chromium"), ("ENOENT … ../cafe-api/.env", "폴더 두 개가 나란히 없어요", "~/cafe-api와 ~/my-cafe로 두기"),
            ('database "shop_e2e" does not exist', "데이터베이스를 안 만들었어요", "createdb로 shop_e2e 만들기"), ("테스트용 저장소가 아니라서 …", "그냥 쳤거나 .env의 이름이 달라요", ".env의 dbname이 shop_demo인지 보기"), ("did not expect test() to be called", "Vitest가 e2e 폴더를 돌렸어요", "vite.config.ts에 include 적기"),
@@ -462,7 +464,7 @@ d.recap([("화면과 서버를 함께 볼 때", "webServer 두 칸", 'cwd: "../c
          ("때를 맞춰야 할 때", "API로 준비하기", "await request.put(…, { data })", OR),
          ("어디인지 모를 때", "상태 코드부터", "show-trace의 Network, [WebServer] 줄", RED)],
         "26강에서는 손님이 한 명이 아니라 쉰 명일 때를 봐요. 모두 통과하는 서버가 점심시간에 느려져요.",
-        "오늘 배운 것을 언제 쓰는지 모았어요. 로그인처럼 화면과 서버에 걸친 기능을 만들 때는 E2E를 먼저 써 봐요. 실패한 글이 다음에 할 일을 알려 줘요. 해 보기로는 완료된 주문이 주방을 새로 열어도 안 나오는지 테스트로 써 봐요. 다음 강의에서는 손님을 늘려요. 기능은 다 맞는데 느린 서버를 만나요.")
+        "오늘 배운 것을 언제 쓰는지 모았어요. 로그인처럼 화면과 서버에 걸친 기능을 만들 때는 E2E를 먼저 써 봐요. 실패 메시지가 다음에 할 일을 알려 줘요. 해 보기로는 완료된 주문이 주방을 새로 열어도 안 나오는지 테스트로 써 봐요. 다음 강의에서는 손님을 늘려요. 기능은 다 맞는데 느린 서버를 만나요.")
 d.cheatsheet("화면과 API를 함께 보기", ("Playwright", OR, [("webServer: [ … ]", "켤 서버와 기다릴 주소"), ("test.beforeEach", "테스트마다 먼저 할 일"), ("browser.newPage()", "다른 사람의 브라우저"), ("request.put(주소, …)", "화면 없이 API만 부르기"), ("toHaveCount(0)", "사라질 때까지 기다리기"), ("show-trace 파일", "실패한 순간 열기")]),
              ("약속", SRV, [("shop_e2e", "지워도 되는 데이터베이스"), ("이름 확인하고 지우기", "연습용 표를 지키는 if"), ("가짜 답은 복사해서", "curl로 받은 모양 그대로"), ("이어진 자리는 E2E", "토큰, 주소, 저장"), ("규칙은 API 테스트", "권한, 거절하는 까닭"), ("계산은 화면 테스트", "합계, 조건")]),
              "왼쪽은 오늘 쓴 Playwright의 기능이고 오른쪽은 지킬 약속이에요. 셋만 외운다면 webServer에 서버를 모두 적는 것, 지워도 되는 데이터베이스를 따로 두는 것, 실패하면 상태 코드부터 보는 것이에요.", kw=(340, 330))
