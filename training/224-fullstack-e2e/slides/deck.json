@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T14:00:00Z"
+  },
+  "lists": "js",
+  "title": "화면과 API를 함께 보기",
+  "order": [
+    "cover",
+    "toc",
+    "allgreen",
+    "refused",
+    "faked",
+    "path",
+    "files",
+    "twoservers",
+    "threedb",
+    "resetpy",
+    "guard",
+    "first",
+    "vitestpick",
+    "testfirst",
+    "helpers",
+    "nofield",
+    "loginbox",
+    "header",
+    "forgot",
+    "orderok",
+    "reload",
+    "twopeople",
+    "kitchencode",
+    "sequence",
+    "coffee",
+    "fakereal",
+    "realunit",
+    "fixui",
+    "soldout",
+    "lost",
+    "commit",
+    "trace",
+    "status",
+    "matrix",
+    "howmany",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "따로는 모두 통과하는데",
+      "start": "allgreen"
+    },
+    "p2": {
+      "description": "서버 둘을 켜고 한 번에",
+      "start": "files"
+    },
+    "p3": {
+      "description": "테스트가 시키는 대로 로그인 붙이기",
+      "start": "testfirst"
+    },
+    "p4": {
+      "description": "손님과 주방을 함께 열기",
+      "start": "twopeople"
+    },
+    "p5": {
+      "description": "가짜 답이 가린 것",
+      "start": "coffee"
+    },
+    "p6": {
+      "description": "어디가 고장인지 찾기",
+      "start": "lost"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

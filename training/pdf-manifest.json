@@ -685,5 +685,11 @@
   },
   "219-fastapi-layers/fastapi-layers-slides.pdf": {
     "htmlSha256": "3b3df0b0eabd120013117d34a785c6eccfe98cb48cdb64f3caadbfe6892372f1"
+  },
+  "224-fullstack-e2e/fullstack-e2e-slides.pdf": {
+    "htmlSha256": "3c20128c1bb0d5d870c95c6a4f2a0ddc4112b863951f668a12acdf576ace1580"
+  },
+  "225-fastapi-load-test/fastapi-load-test-slides.pdf": {
+    "htmlSha256": "f12edfb06051efe2daa487d457443c393f98668c7b4dcd4a6a335bd77aeb41a8"
   }
 }
