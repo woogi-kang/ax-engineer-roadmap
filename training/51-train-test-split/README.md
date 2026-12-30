@@ -51,8 +51,8 @@
 ## 핵심 개념
 
 ```mermaid
-flowchart LR
-    X["X, y (학생 10명)<br/>train_test_split<br/>test_size=0.3<br/>random_state=42"] -->|"학습용 7명<br/>X_train, y_train"| F["scaler.fit_transform<br/>자를 만들고 맞추기"]:::hot --> L["sgd.fit<br/>학습"]
+flowchart TB
+    X["X, y (학생 10명)<br/>train_test_split<br/>test_size=0.3, random_state=42"] -->|"학습용 7명<br/>X_train, y_train"| F["scaler.fit_transform<br/>자를 만들고 맞추기"]:::hot --> L["sgd.fit<br/>학습"]
     X -->|"채점용 3명<br/>X_test, y_test"| G["scaler.transform<br/>같은 자로 맞추기"]:::hot --> P["sgd.predict<br/>예측"] --> R["r2_score<br/>채점"]
     F -.->|"평균과 표준편차"| G
     L -.->|"학습한 모델"| P

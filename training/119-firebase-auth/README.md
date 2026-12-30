@@ -62,7 +62,7 @@ sequenceDiagram
 로그인한 뒤 주문을 읽는 길과 넣는 길은 달라요.
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["브라우저"] -->|"웹 SDK<br/>로그인 정보 실어 보냄"| R["보안 규칙"]:::hot
     R -->|"내 주문 읽기"| O[("Firestore<br/>orders")]
     B -->|"폼"| S["Server Action<br/>getUser()"] --> A["Admin SDK"]

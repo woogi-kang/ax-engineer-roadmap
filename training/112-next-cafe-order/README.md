@@ -50,30 +50,27 @@
 ## 핵심 개념
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph B["브라우저"]
         M["/menu?q=카<br/>주소에 검색어 (15강)"]
-        Z["2잔 담기<br/>Zustand cart (16강)"]
-        C["/cart 주문하기<br/>sendOrder"]
+        C["/cart 주문하기<br/>Zustand cart (16강)<br/>sendOrder"]
         O["/orders<br/>useQuery 5초마다"]
         A["/admin/orders<br/>useMutation"]
     end
     subgraph S["Next 서버"]
         P["menu/page.tsx<br/>getMenus()로 읽고<br/>q로 거르기"]
-        T["cart/actions.ts<br/>JSON.parse, zod, addOrder"]
+        T["cart/actions.ts<br/>JSON.parse, zod,<br/>addOrder"]
         G["/api/orders<br/>getOrders() (17강)"]
-        U["/api/orders/1<br/>updateOrderStatus() (18강)"]
+        U["/api/orders/1<br/>updateOrderStatus()<br/>(18강)"]
     end
-    D[("data/<br/>orders.json")]
-    M --> P
-    Z --> C
-    C -->|"placeOrder(FormData)"| T
-    T -->|"message, orderId를<br/>받으면 clear()"| C
+    D[("data/orders.json")]
+    M -->|"q=카"| P
+    C -->|"placeOrder<br/>(FormData)"| T
     O -->|"GET"| G
     A -->|"PATCH"| U
     T -->|"한 줄 더하기"| D
-    G --> D
-    U --> D
+    G -->|"읽기"| D
+    U -->|"상태 고치기"| D
     class C,T hot
 ```
 

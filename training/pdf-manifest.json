@@ -673,5 +673,17 @@
   },
   "218-fastapi-msa/fastapi-msa-slides.pdf": {
     "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
+  },
+  "220-next-layers/next-layers-slides.pdf": {
+    "htmlSha256": "c975e7176448e9de3a8483b0539508e392ade5e6b7162def2f8f7c72ac0dafca"
+  },
+  "221-agent-layers/agent-layers-slides.pdf": {
+    "htmlSha256": "39cd9ad9692862230ea8a59d0ab9ceca2aeb757f6e0ef0fc362c8fef67a8af63"
+  },
+  "226-official-skills/official-skills-slides.pdf": {
+    "htmlSha256": "1f370955d6628d7aaa89016a5b0d33b041a3ec86f078165d68dd9ded2703197c"
+  },
+  "219-fastapi-layers/fastapi-layers-slides.pdf": {
+    "htmlSha256": "3b3df0b0eabd120013117d34a785c6eccfe98cb48cdb64f3caadbfe6892372f1"
   }
 }

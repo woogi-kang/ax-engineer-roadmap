@@ -65,8 +65,8 @@
 ```mermaid
 flowchart LR
     Q["요청 본문<br/>JSON"] --> O["OrderIn이 칸, 타입,<br/>범위를 검사해요<br/>#quot;2#quot;는 2로 바꿔요"]:::hot
-    O -->|"통과"| C["create_order(order)<br/>new = {id: 1, ...}"] --> A["orders<br/>.append(new)"] --> R["응답 JSON"]
-    O -->|"막히면 함수 없이 바로"| E["422"]
+    O -->|"통과"| C["create_order(order)<br/>new = {id: 1, ...}<br/>orders.append(new)"] --> R["응답 JSON"]
+    O -->|"막히면 함수<br/>없이 바로"| E["422"]
 ```
 
 ### 2 · 본문은 어떻게 받나요?

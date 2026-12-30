@@ -47,7 +47,7 @@
 ## 핵심 개념
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["관리자 화면"] -->|"완료로 바꾸기, PATCH"| N["Next 서버"]
     N -->|"문서 고치기<br/>(Admin SDK)"| O[("Firestore<br/>orders 컬렉션")]:::hot
     O -.->|"onSnapshot<br/>(모든 주문)"| A

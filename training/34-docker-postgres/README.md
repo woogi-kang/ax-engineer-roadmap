@@ -52,14 +52,14 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 ### 그림 한 장
 
 ```mermaid
-flowchart LR
-    T["내 터미널"] -->|"docker exec -it pg psql"| S
+flowchart TB
+    T["내 터미널"] -->|"docker exec -it<br/>pg psql"| S
     O["밖의 프로그램"] -->|"5432번 포트"| S
     subgraph C["컨테이너 pg (postgres:18)"]
         S["PostgreSQL 서버"]:::hot --> A["postgres<br/>처음부터 있는 DB"]
         S --> B["shop<br/>오늘 만드는 DB<br/>(orders 표)"]
     end
-    C -->|"/var/lib/<br/>postgresql"| V[("pg-data 볼륨<br/>붕어빵 밖 보관함")]
+    C -->|"/var/lib/postgresql"| V[("pg-data 볼륨<br/>붕어빵 밖 보관함")]
 ```
 
 ### psql에 치는 두 가지

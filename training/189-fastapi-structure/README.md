@@ -43,7 +43,7 @@
 ## 핵심 개념
 
 ```mermaid
-flowchart LR
+flowchart TB
     M["main.py"]:::hot --> N["menus.py"] --> D["models.py"]
     M --> O["orders.py"] --> D
     N --> B["db.py"]

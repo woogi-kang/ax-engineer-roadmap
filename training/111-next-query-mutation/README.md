@@ -45,13 +45,11 @@
 
 ## 핵심 개념
 
-```
-읽기      useQuery({ queryKey: ["orders"] })        캐시 칸 ["orders"]를 읽어요
-쓰기      mutate(1) → PATCH /api/orders/1
-          onSuccess → invalidateQueries(["orders"])  같은 칸을 다시 받아요
-
-서버      prefetchQuery(getOrders) → dehydrate → <HydrationBoundary>
-브라우저  ["orders"] 칸이 처음부터 차 있어요 (staleTime 60초 동안 다시 안 받아요)
+```mermaid
+flowchart TB
+    S["서버<br/>prefetchQuery(getOrders)<br/>dehydrate"] -->|"HydrationBoundary로<br/>처음부터 차 있어요"| C["캐시 칸 [#quot;orders#quot;]<br/>staleTime 60초 동안<br/>다시 안 받아요"]:::hot
+    C -->|"읽기"| Q["useQuery<br/>queryKey: [#quot;orders#quot;]"]
+    M["쓰기<br/>mutate(1)"] -->|"PATCH"| A["/api/orders/1"] -->|"onSuccess, invalidateQueries<br/>같은 칸을 다시 받아요"| C
 ```
 
 - 받기는 `useQuery`, 바꾸기는 `useMutation`이에요. `useMutation`은 버튼을 누를 때(`mutate`)만 `mutationFn`을 불러요.

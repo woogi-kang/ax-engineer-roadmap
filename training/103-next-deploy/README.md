@@ -55,10 +55,17 @@ cp .env.example .env.local
 
 ## 핵심 개념
 
-```
-내 컴퓨터:  app/ · components/  →  npm run build  →  .next/  →  npm start (localhost:3000)
-                 │ git push origin main
-인터넷:     GitHub 레포  →  Vercel (npm install · npm run build · 실행)  →  https://….vercel.app
+```mermaid
+flowchart TB
+    subgraph P["내 컴퓨터"]
+        direction LR
+        A["app/, components/"] -->|"npm run build"| N[".next/"] -->|"npm start"| L["localhost:3000"]
+    end
+    subgraph I["인터넷"]
+        direction LR
+        G["GitHub 레포"] --> V["Vercel<br/>npm install,<br/>npm run build, 실행"]:::hot --> U["https://….vercel.app"]
+    end
+    P -->|"git push origin main"| I
 ```
 
 - `npm run build`는 코드를 손님용으로 묶고, 타입 검사를 하고, 미리 만들 수 있는 페이지를 HTML로 만들어 `.next`에 둬요. 이때 7강의 `use cache`가 붙은 메뉴와 공지를 파이썬 서버에 물어요.

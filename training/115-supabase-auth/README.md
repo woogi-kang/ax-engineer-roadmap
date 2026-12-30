@@ -53,14 +53,14 @@ sequenceDiagram
     participant N as Next 서버
     participant A as Supabase Auth
     participant D as orders 표
-    B->>N: 이메일과 비밀번호 (Server Action)
+    B->>N: 이메일과 비밀번호<br/>(Server Action)
     N->>A: 로그인
     A-->>N: 토큰
     N-->>B: 쿠키 (토큰)
     Note over B,N: 다음 요청마다 쿠키가 따라가요
     B->>N: 쿠키와 함께 page 요청
-    N->>A: proxy.ts: getClaims, 토큰 새로 고침
-    N->>D: page, Server Action: data/orders.ts와 pg로 읽고 쓰기
+    N->>A: proxy.ts: getClaims,<br/>토큰 새로 고침
+    N->>D: page, Server Action:<br/>data/orders.ts와<br/>pg로 읽고 쓰기
 ```
 
 역할은 이렇게 나눠요.

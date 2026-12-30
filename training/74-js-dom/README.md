@@ -43,10 +43,11 @@
 
 ## 핵심 개념
 
-```
-index.html -- 읽어서 만들어요 -->  DOM (document) -- 그려요 -->  화면
-main.js    -- 찾고, 바꾸고, 붙여요 -->  DOM
-style.css  -- 모양을 입혀요 ------------------------------->  화면
+```mermaid
+flowchart LR
+    H["index.html"] -->|"읽어서 만들어요"| D["DOM<br/>(document)"]:::hot -->|"그려요"| S["화면"]
+    J["main.js"] -->|"찾고, 바꾸고,<br/>붙여요"| D
+    C["style.css"] -->|"모양을 입혀요"| S
 ```
 
 - 브라우저는 `index.html`을 위에서부터 읽어서 태그마다 칸(요소)을 만들고 나무 모양으로 이어 둬요. 이 나무가 DOM이고, JS에서는 `document`로 꺼내요.

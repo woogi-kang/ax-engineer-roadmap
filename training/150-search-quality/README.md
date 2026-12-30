@@ -49,10 +49,10 @@
 ## 핵심 개념
 
 ```mermaid
-flowchart LR
-    Q["질문"] --> V["뜻으로 찾기<br/>pgvector #lt;=#gt;"] -->|"후보 5개"| R["RRF로<br/>섞기"]:::hot
+flowchart TB
+    Q["질문"] --> V["뜻으로 찾기<br/>pgvector #lt;=#gt;"] -->|"후보 5개"| R["RRF로 섞기"]:::hot
     Q --> T["글자로 찾기<br/>pg_trgm"] -->|"후보 5개"| R
-    R -->|"후보 5개"| S["모델이<br/>0~3점"] --> K["3개"]
+    R -->|"후보 5개"| S["모델이 0~3점"] --> K["3개"]
 ```
 
 `WHERE source = …`로 범위를 먼저 줄일 수도 있어요.
