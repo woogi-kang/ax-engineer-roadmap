@@ -72,7 +72,7 @@ for k, (t, c_, ok) in enumerate((("테스트", GR, True), ("이미지", GR, True
     art.append(f'<div{rise(2 + k)} style="position:absolute;left:1040px;top:{300 + k * 170}px;width:640px;height:130px;box-sizing:border-box;border-radius:16px;background:#2A3342;border:2px solid #475164"></div>')
     art.append(dot(1076, 300 + k * 170 + 38, ok, 2 + k, 27)); art.append(say(1160, 300 + k * 170 + 40, t, "#F6F5F1", 40, order=2 + k))
 d.cover(["테스트부터", "배포까지 자동으로"], ["PR마다 GitHub이 테스트를 돌리고", "통과한 코드만 이미지로 만들어요"], art,
-        "카페 API에 테스트가 66개 있어요. 그런데 아무도 안 돌리면 없는 것과 같아요. 오늘은 GitHub에 파일 하나를 넣어서, PR을 올릴 때마다 GitHub이 대신 테스트를 돌리게 해요. 실패하면 병합을 막고, 통과해서 병합되면 어디서나 켤 수 있는 이미지까지 만들어요. 22강 끝의 ~/cafe-api에서 이어 해요.")
+        "쇼핑몰 API에 테스트가 66개 있어요. 그런데 아무도 안 돌리면 없는 것과 같아요. 오늘은 GitHub에 파일 하나를 넣어서, PR을 올릴 때마다 GitHub이 대신 테스트를 돌리게 해요. 실패하면 병합을 막고, 통과해서 병합되면 어디서나 켤 수 있는 이미지까지 만들어요. 22강 끝의 ~/shop-api에서 이어 해요.")
 
 # ================================================================ part 1
 o = d.page("tidy", P1, "동료가 겹치는 코드를 정리해서 PR을 올렸어요")
@@ -85,22 +85,22 @@ o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height
 o.append(say(130, 216, "주문 목록의 겹치는 코드 정리", GH, 36, weight=900)); o.append(say(700, 222, "orders.py   +2 −5", SUB, 27, mono=True, weight=400))
 for k, (l, c_, bg, od) in enumerate([(l, "#82071E", "#FFEBE9", 1) for l in OLDL] + [(l, "#116329", "#DAFBE1", 2) for l in NEWL]):
     o.append(f'<div{fade(od)} style="position:absolute;left:99px;top:{292 + k * 51}px;width:1722px;height:51px;background:{bg};display:flex;align-items:center;padding:0 28px;box-sizing:border-box">' + p(f"font-family:{MONO};font-size:24px;color:{c_};white-space:pre", e(("− " if od == 1 else "+ ") + l)) + "</div>")
-o.append(note_box(96, 710, 830, "“사장님 조회와 손님 조회가 비슷해서 하나로 합쳤어요. " + b("돌려 봤어요", CLI) + ".”", CLI, 3, 36))
+o.append(note_box(96, 710, 830, "“관리자 조회와 고객 조회가 비슷해서 하나로 합쳤어요. " + b("돌려 봤어요", CLI) + ".”", CLI, 3, 36))
 o.append(note_box(990, 710, 834, "다섯 줄이 두 줄이 됐어요. 짧고 깔끔해서 " + b("바로 병합했어요", SRV) + ".", SRV, 3, 36))
 o.append(caption(880, "빠진 것이 하나 있어요. 찾을 수 있나요?", 4, size=42))
-d.save("tidy", o, "동료가 올린 PR이에요. 빨간 줄이 지운 것, 초록 줄이 새로 쓴 것이에요. 사장님은 모든 주문을, 손님은 자기 주문만 보던 코드인데, 비슷해 보여서 하나로 합쳤어요. 동료는 사장님으로 로그인해서 목록이 잘 나오는 것을 봤어요. 거짓말을 한 게 아니에요. 코드 리뷰를 한 사람도 짧아진 것만 보고 승인했어요. 답은 WHERE orders.user_id가 사라진 것이에요." + DRAWN, part=("p1", "테스트를 안 돌린 병합 하나"))
+d.save("tidy", o, "동료가 올린 PR이에요. 빨간 줄이 지운 것, 초록 줄이 새로 쓴 것이에요. 관리자는 모든 주문을, 고객은 자기 주문만 보던 코드인데, 비슷해 보여서 하나로 합쳤어요. 동료는 관리자로 로그인해서 목록이 잘 나오는 것을 봤어요. 거짓말을 한 게 아니에요. 코드 리뷰를 한 사람도 짧아진 것만 보고 승인했어요. 답은 WHERE orders.user_id가 사라진 것이에요." + DRAWN, part=("p1", "테스트를 안 돌린 병합 하나"))
 
-o = d.page("leak", P1, "손님에게 남의 주문이 보여요")
+o = d.page("leak", P1, "고객에게 남의 주문이 보여요")
 import json as _j
 got = _j.loads(out("leak"))
-t1 = T(96, 196, 1728, [("cmd", 'curl localhost:8000/orders -H "Authorization: Bearer $GUEST"')] + [("ok" if g["id"] == 1 else "err", " " + _j.dumps(g, ensure_ascii=False)) for g in got], 29, "손님 haneul이 내 주문 보기", lh=1.8)
+t1 = T(96, 196, 1728, [("cmd", 'curl localhost:8000/orders -H "Authorization: Bearer $CUSTOMER"')] + [("ok" if g["id"] == 1 else "err", " " + _j.dumps(g, ensure_ascii=False)) for g in got], 29, "고객 haneul이 내 주문 보기", lh=1.8)
 o.append(t1.html())
 o.append(t1.box(1, 1, f'"id": {got[0]["id"]}', RED)); o.append(t1.box(1, 2, f'"id": {got[1]["id"]}', RED))
 yy = t1.top + t1.h + 60
 o.append(note_box(96, yy, 830, "haneul이 시킨 것은 " + b("1번", SRV) + " 하나예요. 2번과 3번은 " + b("다른 사람", RED) + "의 주문이에요.", RED, 1, 37))
 o.append(note_box(990, yy, 834, "오류도 없고 200이에요. 서버 기록만 봐서는 " + b("아무 일도 없어 보여요", OR) + ".", OR, 2, 37))
-o.append(caption(yy + 230, "손님이 전화해서 알려 줄 때까지 모르고 지나가요", 3, size=42))
-d.save("leak", o, "병합된 코드를 켜고 손님으로 로그인해서 주문 목록을 봤어요. 다른 사람의 주문까지 나와요. 실제 서비스라면 이름과 주소가 새어 나간 사고예요. 서버는 정상으로 답했으니 오류 알림도 안 와요. 이런 문제는 화면을 눈으로 한 번 보는 것으로는 놓치기 쉬워요. 결과는 한 줄에 하나씩 보이게 나눠 적었어요. 로컬에서 실행한 결과예요.")
+o.append(caption(yy + 230, "고객이 전화해서 알려 줄 때까지 모르고 지나가요", 3, size=42))
+d.save("leak", o, "병합된 코드를 켜고 고객으로 로그인해서 주문 목록을 봤어요. 다른 사람의 주문까지 나와요. 실제 서비스라면 이름과 주소가 새어 나간 사고예요. 서버는 정상으로 답했으니 오류 알림도 안 와요. 이런 문제는 화면을 눈으로 한 번 보는 것으로는 놓치기 쉬워요. 결과는 한 줄에 하나씩 보이게 나눠 적었어요. 로컬에서 실행한 결과예요.")
 
 o = d.page("knew", P1, "테스트는 있었는데 아무도 안 돌렸어요")
 fl = [l for l in out("local_bad").split("\n") if l.startswith("FAILED")]
@@ -111,7 +111,7 @@ yy = t1.top + t1.h + 60
 o.append(note_box(96, yy, 830, "13강과 20강에서 쓴 테스트 두 개가 " + b("바로 잡아요", SRV) + ". 15초면 알 수 있었어요.", SRV, 1, 37))
 o.append(note_box(990, yy, 834, "“돌려 봤어요”는 " + b("무엇을 돌렸는지", RED) + " 말해 주지 않아요. 바쁘면 누구나 빼먹어요.", RED, 2, 37))
 o.append(caption(yy + 230, "사람이 기억해야 하는 일은 언젠가 빠져요. 기계에게 맡겨요", 3, size=42))
-d.save("knew", o, "같은 코드로 테스트를 돌리면 두 개가 실패해요. 12강에서 테스트를 배운 뒤로 내 주문만 보이는지 확인하는 테스트를 계속 써 왔어요. 테스트가 모자란 게 아니라 돌리는 걸 잊은 거예요. 동료를 탓할 일도 아니에요. 규칙을 문서에 적어도 급하면 잊어요. 그래서 PR을 올리면 저절로 돌아가게 해요. 로컬에서 실행한 결과예요.")
+d.save("knew", o, "같은 코드로 테스트를 돌리면 두 개가 실패해요. 12강에서 테스트를 배운 뒤로 내 주문만 보이는지 확인하는 테스트를 계속 써 왔어요. 테스트가 모자란 게 아니라 돌리는 걸 잊은 거예요. 동료를 탓할 일도 아니에요. 규칙을 문서에 적어도 급하면 잊어요. 그래서 PR을 올리면 저절로 돌아쇼핑몰 해요. 로컬에서 실행한 결과예요.")
 
 o = d.page("map", P1, "PR을 올리면 GitHub이 이 순서로 일해요")
 BX = [("PR 올리기", CLI, "사람"), ("테스트", SRV, "GitHub"), ("병합", CLI, "사람"), ("이미지 만들기", SRV, "GitHub"), ("받아서 켜기", PUR, "사람")]
@@ -165,7 +165,7 @@ d.save("first", o, "왼쪽은 PR에서 볼 수 있는 단계 목록이고, 오�
 
 o = d.page("missing", P2, "내 컴퓨터에만 있던 것이 네 가지예요")
 o.append(table(96, 196, 1728, [("테스트에 필요한 것", 460), ("내 컴퓨터", 560), ("빈 컴퓨터", 330), ("채우는 방법", 378)],
-               [["접속 주소, 비밀 키", ".env 파일", "없어요", "env와 명령 한 줄"], ["PostgreSQL", "my-pg 컨테이너", "없어요", "services"], ["Redis", "my-redis 컨테이너", "없어요", "services"], ["표와 메뉴 네 개", "강의마다 넣은 SQL 파일", "없어요", "psql 명령"]], 35, 124, attrs=STAGGER(1, 110),
+               [["접속 주소, 비밀 키", ".env 파일", "없어요", "env와 명령 한 줄"], ["PostgreSQL", "my-pg 컨테이너", "없어요", "services"], ["Redis", "my-redis 컨테이너", "없어요", "services"], ["표와 상품 네 개", "강의마다 넣은 SQL 파일", "없어요", "psql 명령"]], 35, 124, attrs=STAGGER(1, 110),
                colors={**{(k, 2): RED for k in range(4)}, **{(k, 3): SRV for k in range(4)}}))
 o.append(note_box(96, 850, 1728, "이 목록은 새 동료가 처음 온 날 물어볼 것과 같아요. 파일에 적어 두면 " + b("사람도 컴퓨터도", SRV) + " 그대로 따라 해요.", SRV, 2, 37))
 d.save("missing", o, "강의를 따라오며 하나씩 켜고 넣어 둔 것들이에요. 내 컴퓨터에는 늘 있어서 필요하다는 것을 잊고 있었어요. 3파트에서 위에서부터가 아니라 급한 것부터 채워요. PostgreSQL과 Redis를 켜고, 표를 만들고, 마지막에 비밀 키를 만들어요. 다 채운 워크플로 파일은 우리 앱을 켜는 방법을 적은 설명서이기도 해요. 게다가 PR마다 돌려 보니 틀린 채로 남아 있을 수가 없어요.")
@@ -205,7 +205,7 @@ o.append(t1.box(1, 1, 'relation "users" does not exist', RED))
 c1 = C(96, t1.top + t1.h + 36, 1130, seg("      - name: 표 만들기", "      - run: echo"), "test.yml, uv sync 다음", 27, lh=1.65, lang="yml", attrs=fade(2))
 o.append(c1.html())
 o.append(c1.box(3, 3, "ON_ERROR_STOP=1", OR))
-o.append(note_box(1280, c1.top + 10, 544, "지금까지 넣은 파일 넷을 " + b("배운 차례대로", DB) + " 넣어요. photos는 menus 다음이에요.", DB, 2, 32))
+o.append(note_box(1280, c1.top + 10, 544, "지금까지 넣은 파일 넷을 " + b("배운 차례대로", DB) + " 넣어요. photos는 products 다음이에요.", DB, 2, 32))
 o.append(note_box(1280, c1.top + 220, 544, "psql은 오류가 나도 계속 가요. 이 옵션이 있어야 " + b("거기서 멈춰요", OR) + ".", OR, 3, 32))
 o.append(caption(960, "실패가 쏟아지면 맨 처음 오류부터 봐요. 나머지는 대개 따라 넘어진 거예요", 4, size=36))
 d.save("sql", o, "데이터베이스는 켜졌는데 안이 비어 있어요. users 표가 없어서 회원 가입이 안 되고, 로그인이 안 되니 거의 모든 테스트가 오류가 났어요. 까닭은 하나예요. for로 파일 네 개를 차례로 넣어요. 20강의 인덱스, 21강과 22강의 사진 표까지예요. 이 컴퓨터에는 psql이 이미 깔려 있어서 docker exec 없이 바로 써요. psql은 기본으로 오류가 나도 다음 줄을 이어 가고 성공했다고 말해요. ON_ERROR_STOP을 켜야 실패한 자리에서 빨간 X가 떠요. SQL 파일을 새로 만들면 여기에도 한 줄 더해요. 14강의 Alembic을 쓰는 팀은 이 자리에 alembic upgrade head를 적어요." + REALN)
@@ -218,7 +218,7 @@ yy = c1.top + c1.h + 50
 o.append(table(96, yy, 1728, [("값", 420), ("파일에 적어도 되나요", 420), ("까닭", 888)],
                [["테스트용 DB 비밀번호", "괜찮아요", "잠깐 켰다 사라지고, 밖에서 못 들어가요"], ["테스트용 비밀 키", "만들어 써요", "매번 새로 만들어도 테스트에는 차이가 없어요"], ["실제 서비스의 비밀번호", "절대 안 돼요", "레포에 한 번 올라가면 지워도 기록에 남아요"], ["외부 서비스의 API 키", "절대 안 돼요", "Settings의 Secrets에 넣고 이름으로만 불러요"]], 32, 108, attrs=STAGGER(3, 110), colors={(0, 1): SRV, (1, 1): SRV, (2, 1): RED, (3, 1): RED}))
 o.append(caption(950, "테스트에 진짜 비밀 값이 필요 없게 만들어 두면 샐 것도 없어요", 4, size=38))
-d.save("key", o, "토큰을 만들 때 쓰는 SECRET_KEY가 필요해요. 13강에서 치던 openssl로 매번 새로 만들어요. GITHUB_ENV는 다음 단계에 넘겨줄 환경 변수를 적는 파일이에요. 단계마다 터미널을 새로 여는 셈이라, 그냥 export 하면 다음 단계에서는 사라져요. 아래 표는 무엇을 적어도 되는지예요. 우리 테스트는 배달 회사와 메일 회사를 가짜로 바꿔 두어서 진짜 키가 하나도 필요 없어요. 정말 필요하면 GitHub 설정의 Secrets에 넣고 secrets.이름으로 불러요. 그 값은 기록에 별표로 가려져요.")
+d.save("key", o, "토큰을 만들 때 쓰는 SECRET_KEY가 필요해요. 13강에서 치던 openssl로 매번 새로 만들어요. GITHUB_ENV는 다음 단계에 넘겨줄 환경 변수를 적는 파일이에요. 단계마다 터미널을 새로 여는 셈이라, 그냥 export 하면 다음 단계에서는 사라져요. 아래 표는 무엇을 적어도 되는지예요. 우리 테스트는 배송 회사와 메일 회사를 가짜로 바꿔 두어서 진짜 키가 하나도 필요 없어요. 정말 필요하면 GitHub 설정의 Secrets에 넣고 secrets.이름으로 불러요. 그 값은 기록에 별표로 가려져요.")
 
 o = d.page("green", P3, "다 채우면 초록 체크가 떠요")
 o.append(window(96, 196, 900, 620, "PR › Checks › test"))
@@ -233,7 +233,7 @@ d.save("green", o, "네 가지를 다 채우니 모든 단계가 초록이에요
 
 # ================================================================ part 4
 o = d.page("red", P4, "같은 PR을 다시 올리면 X가 떠요")
-o.append(window(96, 196, 1000, 640, "github.com/haneul/cafe-api/pull/12"))
+o.append(window(96, 196, 1000, 640, "github.com/haneul/shop-api/pull/12"))
 o.append(say(140, 286, "주문 목록의 겹치는 코드 정리", GH, 38, weight=900)); o.append(say(140, 346, "minsu가 main에 병합하려고 해요", SUB, 27, weight=400))
 o.append(f'<div style="position:absolute;left:140px;top:410px;width:912px;height:380px;border:2px solid {LINE};border-radius:12px;box-sizing:border-box"></div>')
 o += [dot(172, 442, False, 1, 24), say(240, 444, "Some checks were not successful", RED, 32, order=1), say(240, 494, "1 failing check", SUB, 26, order=1, weight=400),
@@ -318,7 +318,7 @@ d.save("dockerfile", o, "Docker 과목에서는 남이 만든 이미지를 받�
 
 o = d.page("tags", P5, "이름표를 두 개 붙여요")
 yy = 210
-for k, (t, n, c_, s_) in enumerate(((f"cafe-api:latest", "가장 새것", SRV, "병합할 때마다 새 이미지로 옮겨 가요"), (f"cafe-api:{S7}…", "그 커밋 하나", PUR, "한번 붙으면 옮기지 않아요"))):
+for k, (t, n, c_, s_) in enumerate(((f"shop-api:latest", "가장 새것", SRV, "병합할 때마다 새 이미지로 옮겨 가요"), (f"shop-api:{S7}…", "그 커밋 하나", PUR, "한번 붙으면 옮기지 않아요"))):
     x = 96 + k * 894
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x}px;top:{yy}px;width:834px;height:230px;box-sizing:border-box;border:4px solid {c_};border-radius:18px;background:#FFFFFF"></div>')
     o += [say(x + 40, yy + 30, t, INK, 42, order=1 + k, mono=True), say(x + 40, yy + 104, n, c_, 34, order=1 + k), say(x + 40, yy + 162, s_, SUB, 27, order=1 + k, weight=400)]
@@ -336,11 +336,11 @@ yy = c2.top + c2.h + 56
 o.append(note_box(96, yy, 830, b("GITHUB_TOKEN", CLI) + "은 GitHub이 일마다 만들어 주는 열쇠예요. 일이 끝나면 못 써요. 우리가 넣을 비밀 값은 없어요.", CLI, 3, 34))
 o.append(note_box(990, yy, 834, "테스트에는 남의 PR 코드도 들어와요. 읽기만 되는 열쇠라면 " + b("나쁜 코드가 돌아도", RED) + " 우리 창고를 못 바꿔요.", RED, 4, 34))
 o.append(table(96, yy + 230, 1728, [("권한을 넓게 주면", 864), ("좁게 주면", 864)], [["테스트 도구 하나가 해킹돼도 이미지가 바뀌어요", "바꿀 수 있는 것은 이미지 만드는 일 하나뿐이에요"]], 33, 110, attrs=fade(5), colors={(0, 0): RED, (0, 1): SRV}))
-d.save("perm", o, "워크플로에는 GITHUB_TOKEN이라는 열쇠가 저절로 들어와요. permissions는 이 열쇠로 무엇을 할 수 있는지예요. 맨 위에 읽기만 된다고 적고, 이미지를 올리는 일에만 packages 쓰기를 더해요. packages가 이미지 창고예요. 안쪽에 적으면 위에 적은 것을 대신하니 contents 읽기도 다시 적어요. 13강에서 손님과 사장님의 권한을 나눈 것과 같은 생각이에요. uses로 가져온 액션도 이 열쇠를 볼 수 있으니, 필요 없는 권한은 처음부터 안 줘요.")
+d.save("perm", o, "워크플로에는 GITHUB_TOKEN이라는 열쇠가 저절로 들어와요. permissions는 이 열쇠로 무엇을 할 수 있는지예요. 맨 위에 읽기만 된다고 적고, 이미지를 올리는 일에만 packages 쓰기를 더해요. packages가 이미지 창고예요. 안쪽에 적으면 위에 적은 것을 대신하니 contents 읽기도 다시 적어요. 13강에서 고객과 관리자의 권한을 나눈 것과 같은 생각이에요. uses로 가져온 액션도 이 열쇠를 볼 수 있으니, 필요 없는 권한은 처음부터 안 줘요.")
 
 o = d.page("public", P5, "처음 올린 이미지는 나만 볼 수 있어요")
-o.append(window(96, 196, 1000, 560, "내 프로필 › Packages › cafe-api › Package settings"))
-o += [say(140, 292, "cafe-api", GH, 40, weight=900, mono=True), btn(400, 296, 130, "Private", "#E8E5DC", INK, None, 48),
+o.append(window(96, 196, 1000, 560, "내 프로필 › Packages › shop-api › Package settings"))
+o += [say(140, 292, "shop-api", GH, 40, weight=900, mono=True), btn(400, 296, 130, "Private", "#E8E5DC", INK, None, 48),
       f'<div style="position:absolute;left:140px;top:400px;width:912px;height:300px;border:3px solid {RED};border-radius:12px;box-sizing:border-box"></div>', say(176, 430, "Danger Zone", RED, 32), say(176, 500, "Change package visibility", INK, 30, order=1), say(176, 546, "누구나 받을 수 있게 바꿔요", SUB, 26, order=1, weight=400), btn(720, 510, 290, "Change visibility", "#F6F8FA", RED, 1)]
 o.append(note_box(1150, 210, 674, "레포가 공개여도 이미지는 " + b("비공개로 시작", OR) + "해요. 그래서 받을 때 거절당해요.", OR, 1, 34))
 o.append(note_box(1150, 400, 674, "공개로 바꾸면 " + b("로그인 없이", SRV) + " 받아요. 안에 든 것은 어차피 공개 레포의 코드예요.", SRV, 2, 34))
@@ -364,7 +364,7 @@ o = d.page("up", P6, "새 코드가 두 명령으로 켜져요")
 t1 = T(96, 196, 1728, [("cmd", "docker compose pull"), ("dim", "… (받는 과정은 줄였어요)"), ("ok", out("pull").split("\n")[-1].strip()), ("cmd", "docker compose up -d"), ("dim", "… (줄였어요)")]
        + [("ok", l.strip()) for l in out("up", 0).split("\n") if l.endswith("Started")] + [("cmd", "curl localhost:8000/health"), ("ok", out("up", 2)), ("cmd", "curl localhost:8000/"), ("ok", out("up", 3))], 28, "내 컴퓨터에서", lh=1.6)
 o.append(t1.html())
-o.append(t1.box(2, [i for i, r in enumerate(t1.rows) if "2판" in r[1]][0], "카페 메뉴판 2판이에요", PUR))
+o.append(t1.box(2, [i for i, r in enumerate(t1.rows) if "2판" in r[1]][0], "쇼핑몰 상품 목록 2판이에요", PUR))
 yy = t1.top + t1.h + 50
 o.append(note_box(96, yy, 830, "git pull도 uv sync도 안 했어요. " + b("테스트를 지난 코드", SRV) + "로 만든 이미지를 켰어요.", SRV, 1, 36))
 o.append(note_box(990, yy, 834, "실제 서버에서도 " + b("똑같은 두 줄", PUR) + "이에요. 서버를 빌리는 법은 AWS와 GCP 과목에 있어요.", PUR, 2, 36))
@@ -382,7 +382,7 @@ for k, (n, c_) in enumerate((("되돌리기", PUR), ("까닭 찾기", OR), ("고
     o.append(nbox(96 + k * 446, yy, 380, 110, n, c_, None, 3, fs=36, mono=False))
     if k < 3:
         o.append(arrow(96 + k * 446 + 384, yy + 55, 96 + k * 446 + 442, yy + 55, SUB, 3, 6, 18))
-o.append(caption(yy + 170, "먼저 되돌려 손님을 쉬게 하고, 까닭은 그다음에 찾아요", 4, size=40))
+o.append(caption(yy + 170, "먼저 되돌려 고객을 쉬게 하고, 까닭은 그다음에 찾아요", 4, size=40))
 d.save("back", o, "새 판이 이상할 때 가장 빠른 방법은 앞의 이미지를 켜는 거예요. TAG에 커밋 번호를 적으면 compose.yml이 그 이미지를 써요. 명령 앞에 이름=값을 적으면 그 명령에만 쓰는 환경 변수가 돼요. 5초쯤 기다렸다가 물어보니 1판의 글자가 다시 나왔어요. 이런 일을 롤백이라고 불러요. 되돌린 다음에 코드를 고쳐 PR을 올리고, 새 이미지가 나오면 그걸로 켜요. main을 그대로 두면 다음 병합 때 문제가 다시 나가니 고치거나 git revert로 되돌리는 PR도 올려요. 결과는 로컬에서 실행한 거예요.")
 
 o = d.page("tables", P6, "코드는 되돌려도 표는 안 돌아가요")
@@ -405,7 +405,7 @@ d.save("more", o, "오늘 만든 것만으로도 가장 큰 문제는 막았어�
 
 d.trouble([("Actions 탭에 아무것도 안 떠요", "폴더 이름이 달라요", ".github/workflows/ 안에 두기"), ("Field required (dsn, secret_key)", "빈 컴퓨터에는 .env가 없어요", "env와 비밀 키 만드는 줄 더하기"), ("Connection refused, 5432", "services나 --health 줄이 없어요", "postgres의 options 확인하기"), ('relation "photos" does not exist', "SQL 파일을 빼먹었어요", "표 만들기 단계에 파일 이름 더하기"),
            ("repository name must be lowercase", "아이디나 레포 이름에 대문자가 있어요", "tags에 소문자로 직접 적기"), ("denied (docker compose pull)", "이미지가 비공개예요", "Change visibility 또는 docker login"), ("병합 규칙 목록에 test가 없어요", "아직 초록인 적이 없어요", "워크플로를 먼저 한 번 통과시키기")],
-          "오늘 자주 만나는 화면이에요. Actions 탭에 아무것도 없으면 파일 자리부터 봐요. 점으로 시작하는 .github이고, workflows는 끝에 s가 있어요. yml의 띄어쓰기가 틀리면 Actions 탭에 파일이 잘못됐다는 오류가 떠요. 이미지 이름에 대문자가 있으면 만드는 단계에서 멈춰요. 이때는 github.repository 자리에 소문자로 아이디/cafe-api를 직접 적어요. pull에서 denied가 나오면 이미지가 아직 비공개이거나 이름이 틀린 거예요.")
+          "오늘 자주 만나는 화면이에요. Actions 탭에 아무것도 없으면 파일 자리부터 봐요. 점으로 시작하는 .github이고, workflows는 끝에 s가 있어요. yml의 띄어쓰기가 틀리면 Actions 탭에 파일이 잘못됐다는 오류가 떠요. 이미지 이름에 대문자가 있으면 만드는 단계에서 멈춰요. 이때는 github.repository 자리에 소문자로 아이디/shop-api를 직접 적어요. pull에서 denied가 나오면 이미지가 아직 비공개이거나 이름이 틀린 거예요.")
 d.recap([("PR마다 저절로 확인할 때", "on: pull_request", ".github/workflows/test.yml", CLI),
          ("테스트에 데이터베이스가 필요할 때", "services", "postgres:18 + --health-cmd pg_isready", DB),
          ("실패한 코드를 막을 때", "main 보호", "Require status checks → test", RED),
@@ -421,4 +421,4 @@ ORDER = ["cover", "toc", "tidy", "leak", "knew", "map", "file", "steps", "first"
          "compose", "up", "back", "tables", "more", "trouble", "recap", "cheatsheet"]
 d.finish(ORDER, [("Warning", RED, "테스트를 안 돌린 병합 하나", "tidy", "map"), ("Code", CLI, "빈 컴퓨터에 시킬 일 적기", "file", "missing"), ("Archive", DB, "빈 컴퓨터에 없는 것 채우기", "services", "green"),
                  ("Lock", RED, "실패하면 병합하지 못하게", "red", "loop"), ("Link", SRV, "통과한 코드만 이미지로", "job", "public"), ("Clock", PUR, "받아서 켜고, 되돌리기", "compose", "more")],
-         "동료의 병합 하나로 손님에게 남의 주문이 보이는 장면에서 시작해요. 2파트와 3파트에서 GitHub의 빈 컴퓨터가 우리 테스트를 돌리게 만들어요. 빠진 것을 하나씩 채워요. 4파트에서 실패한 PR의 병합을 막아요. 5파트는 통과한 코드로 이미지를 만드는 일이고, 6파트에서 그 이미지를 받아 켜고 앞의 판으로 되돌려 봐요. 끝에는 막힐 때 보는 표와 한 장 요약이 있어요.")
+         "동료의 병합 하나로 고객에게 남의 주문이 보이는 장면에서 시작해요. 2파트와 3파트에서 GitHub의 빈 컴퓨터가 우리 테스트를 돌리게 만들어요. 빠진 것을 하나씩 채워요. 4파트에서 실패한 PR의 병합을 막아요. 5파트는 통과한 코드로 이미지를 만드는 일이고, 6파트에서 그 이미지를 받아 켜고 앞의 판으로 되돌려 봐요. 끝에는 막힐 때 보는 표와 한 장 요약이 있어요.")

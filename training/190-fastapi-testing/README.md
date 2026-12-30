@@ -1,6 +1,6 @@
 # FastAPI 12강 · API 테스트
 
-> 코드를 고칠 때마다 `curl`을 다시 치고 눈으로 읽던 일을 `uv run pytest` 한 줄로 바꿔요. 11강에서 파일을 나눈 `~/cafe-api`에 테스트 파일 세 개를 더하고, API 코드는 고치지 않아요. 진짜 데이터베이스에 대고 테스트를 두 번 돌리면 실패하는 장면에서 시작해, 막힐 때마다 연습용 데이터베이스, 바꿔 끼우기, ROLLBACK, fixture를 하나씩 더해요.
+> 코드를 고칠 때마다 `curl`을 다시 치고 눈으로 읽던 일을 `uv run pytest` 한 줄로 바꿔요. 11강에서 파일을 나눈 `~/shop-api`에 테스트 파일 세 개를 더하고, API 코드는 고치지 않아요. 진짜 데이터베이스에 대고 테스트를 두 번 돌리면 실패하는 장면에서 시작해, 막힐 때마다 연습용 데이터베이스, 바꿔 끼우기, ROLLBACK, fixture를 하나씩 더해요.
 
 <!-- curriculum:top -->
 
@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- [FastAPI 11강](../189-fastapi-structure) 끝의 `~/cafe-api`에서 이어 해요. 파일 여섯 개(`main.py`, `menus.py`, `orders.py`, `models.py`, `db.py`, `settings.py`)와 `.env`, `cafe.sql`이 있어야 해요.
+- [FastAPI 11강](../189-fastapi-structure) 끝의 `~/shop-api`에서 이어 해요. 파일 여섯 개(`main.py`, `products.py`, `orders.py`, `models.py`, `db.py`, `settings.py`)와 `.env`, `shop.sql`이 있어야 해요.
 - `test_` 이름, `assert`, 실패 화면 읽기, `parametrize`는 [파이썬 프로그래밍 19강](../176-pytest)에서 배웠어요. 여기서는 다시 설명하지 않아요.
 - `get_conn`의 `yield`와 `Depends`, ROLLBACK해도 번호는 돌아오지 않는 것은 [FastAPI 8강](../136-fastapi-postgres)에서 봤어요.
 - `my-pg` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg`를 쳐요. Windows는 Git Bash에서 쳐요.
@@ -30,12 +30,12 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 두 번 돌리면 깨지는 테스트 | 3~6 | 눈으로 읽던 curl, 테스트 두 개, 두 번째 실행의 `5 == 4`, 표에 남은 유자차 |
+| 1 · 두 번 돌리면 깨지는 테스트 | 3~6 | 눈으로 읽던 curl, 테스트 두 개, 두 번째 실행의 `5 == 4`, 표에 남은 지우개 |
 | 2 · TestClient로 요청 보내기 | 7~9 | 서버를 건너뛰는 길, `status_code`와 `json()`, 404가 맞는 요청 |
 | 3 · 연습용 데이터베이스로 바꿔 끼우기 | 10~13 | `shop_test` 만들기, `dependency_overrides`, 그래도 실패하는 두 번째 |
 | 4 · 끝나면 ROLLBACK | 14~16 | COMMIT되는 순간, 테스트가 들고 있는 연결, 이 연결에서만 보이는 줄 |
 | 5 · fixture로 준비와 정리 묶기 | 17~22 | 되풀이되는 줄, `@pytest.fixture`, 두 `yield` 비교, `client`, 정리 순서, `conftest.py` |
-| 6 · 테스트 14개로 늘리기 | 23~26 | 메뉴 7개, 주문 7개, `14 passed`, 번호를 숫자로 적은 함정 |
+| 6 · 테스트 14개로 늘리기 | 23~26 | 상품 7개, 주문 7개, `14 passed`, 번호를 숫자로 적은 함정 |
 | 7 · 자주 나는 오류 | 27~30 | NameError, `fixture not found`, `shop_test` 없음, 빼먹은 `clear()` |
 | 8 · 실제 상황 | 31~36 | 동료가 고친 두 곳 찾기, 테스트가 없던 PUT, 진짜 `get_conn`, 확인하지 못하는 것 |
 | 정리 | 37~38 | 막힐 때 보는 표, 하나씩 더한 까닭 |
@@ -44,7 +44,7 @@
 
 ### 어제 통과한 테스트가 왜 오늘 실패하나요? (3~6쪽)
 
-테스트가 보낸 POST도 진짜 요청이에요. `get_conn`은 요청이 끝나면 COMMIT하니까 유자차가 `shop_demo`에 저장돼요. 첫 실행은 메뉴 네 개에서 시작했지만 두 번째 실행은 다섯 개에서 시작해요. 그래서 코드를 안 고쳤는데 `assert 5 == 4`가 나와요. 조회만 하는 테스트는 몇 번을 돌려도 같아요. 표에 쓰는 테스트가 있으면, 끝난 뒤 처음 상태로 돌려놓는 일까지 테스트의 몫이에요.
+테스트가 보낸 POST도 진짜 요청이에요. `get_conn`은 요청이 끝나면 COMMIT하니까 지우개가 `shop_demo`에 저장돼요. 첫 실행은 상품 네 개에서 시작했지만 두 번째 실행은 다섯 개에서 시작해요. 그래서 코드를 안 고쳤는데 `assert 5 == 4`가 나와요. 조회만 하는 테스트는 몇 번을 돌려도 같아요. 표에 쓰는 테스트가 있으면, 끝난 뒤 처음 상태로 돌려놓는 일까지 테스트의 몫이에요.
 
 ### 서버를 안 켰는데 어떻게 답이 오나요? (7~9쪽)
 
@@ -54,7 +54,7 @@
 
 ### 연습용 데이터베이스만 있으면 되지 않나요? (10~13쪽)
 
-`shop_test`를 만들어도 API는 `.env`에 적힌 `shop_demo`에 연결해요. `.env`를 고쳤다 되돌리는 방법은 한 번만 잊어도 서버가 연습용을 봐요. 그래서 `app.dependency_overrides[get_conn] = get_test_conn`을 적어요. FastAPI는 `Depends`에 적힌 함수를 부르기 전에 이 딕셔너리를 먼저 보고, 짝이 있으면 그 함수를 대신 불러요. 이제 진짜 메뉴는 안전해요. 그런데 두 번째 실행은 여전히 실패해요. 유자차가 쌓이는 장소가 `shop_test`로 바뀌었을 뿐이에요.
+`shop_test`를 만들어도 API는 `.env`에 적힌 `shop_demo`에 연결해요. `.env`를 고쳤다 되돌리는 방법은 한 번만 잊어도 서버가 연습용을 봐요. 그래서 `app.dependency_overrides[get_conn] = get_test_conn`을 적어요. FastAPI는 `Depends`에 적힌 함수를 부르기 전에 이 딕셔너리를 먼저 보고, 짝이 있으면 그 함수를 대신 불러요. 이제 진짜 상품은 안전해요. 그런데 두 번째 실행은 여전히 실패해요. 지우개가 쌓이는 장소가 `shop_test`로 바뀌었을 뿐이에요.
 
 ### ROLLBACK은 누가 언제 하나요? (14~16쪽)
 
@@ -68,24 +68,24 @@ ROLLBACK은 COMMIT 전에만 돼요. 요청이 연결을 열고 닫으면 테스
 
 ### 14개가 통과하면 안심해도 되나요? (31~36쪽)
 
-적어 둔 것만 맞다는 뜻이에요. `replace_menu`에서 `WHERE`가 빠져 메뉴가 모두 모카로 바뀌어도, PUT 테스트가 없으면 14개는 초록이에요(34쪽). 바꿔 끼운 것도 확인할 수 없어요. 진짜 `get_conn`이 COMMIT을 빠뜨려도 테스트는 그 함수를 부르지 않아서 모두 통과해요(35쪽).
+적어 둔 것만 맞다는 뜻이에요. `replace_product`에서 `WHERE`가 빠져 상품이 모두 필통으로 바뀌어도, PUT 테스트가 없으면 14개는 초록이에요(34쪽). 바꿔 끼운 것도 확인할 수 없어요. 진짜 `get_conn`이 COMMIT을 빠뜨려도 테스트는 그 함수를 부르지 않아서 모두 통과해요(35쪽).
 
 | 확인하지 못하는 것 | 까닭 | 이렇게 봐요 |
 | --- | --- | --- |
 | 진짜 `get_conn`의 연결과 COMMIT | 테스트용 연결로 바꿔 끼웠어요 | 서버를 켜고 등록한 뒤 다시 조회해요 |
 | 9강의 CORS | 브라우저가 막는 일이고, 적은 테스트도 없어요 | 화면을 열고 Console을 봐요 |
-| 여러 손님이 동시에 보내는 요청 | 요청을 하나씩, 한 연결로 보내요 | 오늘 방법으로는 못 봐요 |
+| 여러 고객이 동시에 보내는 요청 | 요청을 하나씩, 한 연결로 보내요 | 오늘 방법으로는 못 봐요 |
 | 데이터베이스 오류 뒤의 다음 요청 | 한 연결이라 실패한 트랜잭션이 이어져요 | 다음 요청은 새 테스트로 나눠요 |
 
 ## 실습
 
 ### 1. 진짜 데이터베이스에 두 번 돌려 보기
 
-화면과 숫자를 맞추려고 `cafe.sql`을 다시 넣어 메뉴 네 개로 시작해요. 앞에서 만든 메뉴와 주문은 지워져요.
+화면과 숫자를 맞추려고 `shop.sql`을 다시 넣어 상품 네 개로 시작해요. 앞에서 만든 상품과 주문은 지워져요.
 
 ```bash
-cd ~/cafe-api
-docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql
+cd ~/shop-api
+docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql
 uv add --dev pytest
 ```
 
@@ -99,13 +99,13 @@ from main import app
 client = TestClient(app)
 
 
-def test_read_menus():
-    res = client.get("/menus")
+def test_read_products():
+    res = client.get("/products")
     assert len(res.json()) == 4
 
 
-def test_create_menu():
-    res = client.post("/menus", json={"name": "유자차", "price": 5200})
+def test_create_product():
+    res = client.post("/products", json={"name": "지우개", "price": 5200})
     assert res.status_code == 201
 ```
 
@@ -119,25 +119,25 @@ uv run pytest -q
 첫 번째는 `2 passed`, 두 번째는 이렇게 끝나요.
 
 ```
-FAILED test_first.py::test_read_menus - AssertionError: assert 5 == 4
+FAILED test_first.py::test_read_products - AssertionError: assert 5 == 4
 1 failed, 1 passed in 0.77s
 ```
 
-`docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM menus"`를 치면 유자차가 두 줄 보여요. 1단계의 `cafe.sql` 넣는 명령을 다시 쳐서 되돌려요.
+`docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM products"`를 치면 지우개가 두 줄 보여요. 1단계의 `shop.sql` 넣는 명령을 다시 쳐서 되돌려요.
 
 ### 2. 연습용 데이터베이스 만들기
 
 ```bash
 docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_test"
-docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql
-docker exec -it my-pg psql -U postgres -d shop_test -c "SELECT count(*) FROM menus"
+docker exec -i my-pg psql -U postgres -d shop_test < shop.sql
+docker exec -it my-pg psql -U postgres -d shop_test -c "SELECT count(*) FROM products"
 ```
 
 마지막에 `4`가 나오면 돼요. 한 번 만들면 다시 만들지 않아요.
 
 ### 3. get_conn 자리에 바꿔 끼우기
 
-`test_first.py`에서 `def test_read_menus` 위를 모두 지우고 이렇게 바꿔요. 테스트 함수 두 개는 그대로 둬요.
+`test_first.py`에서 `def test_read_products` 위를 모두 지우고 이렇게 바꿔요. 테스트 함수 두 개는 그대로 둬요.
 
 ```python
 import psycopg
@@ -160,29 +160,29 @@ def get_test_conn():
 app.dependency_overrides[get_conn] = get_test_conn
 ```
 
-`TEST_DSN`은 `.env`의 DSN에서 `dbname=shop_demo`만 바꾼 글자예요. `.env`에 다른 이름을 적었다면 아무것도 바뀌지 않아 진짜 데이터베이스를 보니, 먼저 확인해요. `uv run pytest -q`를 두 번 치면 두 번째는 아직 실패해요. 두 데이터베이스의 메뉴를 세어 보면 `shop_demo`는 4, `shop_test`는 6이에요.
+`TEST_DSN`은 `.env`의 DSN에서 `dbname=shop_demo`만 바꾼 글자예요. `.env`에 다른 이름을 적었다면 아무것도 바뀌지 않아 진짜 데이터베이스를 보니, 먼저 확인해요. `uv run pytest -q`를 두 번 치면 두 번째는 아직 실패해요. 두 데이터베이스의 상품을 세어 보면 `shop_demo`는 4, `shop_test`는 6이에요.
 
 ### 4. 테스트가 연결을 들고 있다가 되돌리기
 
 `shop_test`를 처음 상태로 되돌려요.
 
 ```bash
-docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql
+docker exec -i my-pg psql -U postgres -d shop_test < shop.sql
 ```
 
-`test_first.py`에서 `client = TestClient(app)` 아래를 모두 지우고 테스트 하나만 이렇게 적어요. 덱에서는 `test_read_menus`도 같은 모양으로 바꿨어요.
+`test_first.py`에서 `client = TestClient(app)` 아래를 모두 지우고 테스트 하나만 이렇게 적어요. 덱에서는 `test_read_products`도 같은 모양으로 바꿨어요.
 
 ```python
-def test_create_menu():
+def test_create_product():
     with psycopg.connect(TEST_DSN, row_factory=dict_row) as conn:
 
         def get_test_conn():
             return conn
 
         app.dependency_overrides[get_conn] = get_test_conn
-        res = client.post("/menus", json={"name": "유자차", "price": 5200})
+        res = client.post("/products", json={"name": "지우개", "price": 5200})
         assert res.status_code == 201
-        assert len(client.get("/menus").json()) == 5
+        assert len(client.get("/products").json()) == 5
         conn.rollback()
     app.dependency_overrides.clear()
 ```
@@ -222,40 +222,40 @@ def client(conn):
     app.dependency_overrides.clear()
 ```
 
-`rm test_first.py`로 연습하던 파일을 지우고, `test_menus.py`(첫 번째 칸)와 `test_orders.py`(두 번째 칸)를 만들어요.
+`rm test_first.py`로 연습하던 파일을 지우고, `test_products.py`(첫 번째 칸)와 `test_orders.py`(두 번째 칸)를 만들어요.
 
 ```python
 import pytest
 
 
-def test_read_menus(client):
-    res = client.get("/menus")
+def test_read_products(client):
+    res = client.get("/products")
     assert res.status_code == 200
     assert len(res.json()) == 4
 
 
-def test_read_menus_max_price(client):
-    res = client.get("/menus?maxPrice=4800")
+def test_read_products_max_price(client):
+    res = client.get("/products?maxPrice=4800")
     names = [m["name"] for m in res.json()]
-    assert names == ["아메리카노", "녹차"]
+    assert names == ["스프링노트", "가위"]
 
 
-def test_missing_menu_is_404(client):
-    res = client.get("/menus/999")
+def test_missing_product_is_404(client):
+    res = client.get("/products/999")
     assert res.status_code == 404
-    assert res.json()["detail"] == "999번 메뉴는 없어요"
+    assert res.json()["detail"] == "999번 상품은 없어요"
 
 
-def test_create_menu(client):
-    res = client.post("/menus", json={"name": "유자차", "price": 5200})
+def test_create_product(client):
+    res = client.post("/products", json={"name": "지우개", "price": 5200})
     assert res.status_code == 201
     new_id = res.json()["id"]
-    assert client.get(f"/menus/{new_id}").json()["name"] == "유자차"
+    assert client.get(f"/products/{new_id}").json()["name"] == "지우개"
 
 
 @pytest.mark.parametrize("price", [0, -100, "비싸요"])
 def test_bad_price_is_422(client, price):
-    res = client.post("/menus", json={"name": "유자차", "price": price})
+    res = client.post("/products", json={"name": "지우개", "price": price})
     assert res.status_code == 422
 ```
 
@@ -264,28 +264,28 @@ import pytest
 
 
 def test_create_order(client):
-    res = client.post("/orders", json={"menuId": 1, "qty": 2})
+    res = client.post("/orders", json={"productId": 1, "qty": 2})
     assert res.status_code == 201
     assert res.json()["qty"] == 2
     assert res.json()["status"] == "접수"
 
 
 def test_sold_out_is_400(client):
-    res = client.post("/orders", json={"menuId": 2})
+    res = client.post("/orders", json={"productId": 2})
     assert res.status_code == 400
-    assert res.json()["detail"] == "라떼는 품절이에요"
+    assert res.json()["detail"] == "볼펜 상품은 품절이에요"
     assert client.get("/orders").json() == []
 
 
 @pytest.mark.parametrize("qty, status", [(0, 422), (1, 201), (10, 201), (11, 422)])
 def test_qty_limits(client, qty, status):
-    res = client.post("/orders", json={"menuId": 1, "qty": qty})
+    res = client.post("/orders", json={"productId": 1, "qty": qty})
     assert res.status_code == status
 
 
-def test_ordered_menu_cannot_be_deleted(client):
-    client.post("/orders", json={"menuId": 1})
-    res = client.delete("/menus/1")
+def test_ordered_product_cannot_be_deleted(client):
+    client.post("/orders", json={"productId": 1})
+    res = client.delete("/products/1")
     assert res.status_code == 400
 ```
 
@@ -293,42 +293,42 @@ def test_ordered_menu_cannot_be_deleted(client):
 uv run pytest -v
 ```
 
-`14 passed`가 나오면 한 번 더 돌려요. 그래도 14개가 통과하고, 두 데이터베이스의 메뉴는 네 줄 그대로예요.
+`14 passed`가 나오면 한 번 더 돌려요. 그래도 14개가 통과하고, 두 데이터베이스의 상품은 네 줄 그대로예요.
 
 ### 6. 고장 난 코드를 테스트로 찾기
 
-동료가 정리했다고 생각하고 두 곳을 일부러 고쳐요. `menus.py`에서는 `WHERE price <= %s`를 `WHERE price < %s`로 바꿔요. `orders.py`에서는 `if menu is None:`부터 품절을 알리는 `raise`까지 네 줄을 아래 두 줄로 바꿔요.
+동료가 정리했다고 생각하고 두 곳을 일부러 고쳐요. `products.py`에서는 `WHERE price <= %s`를 `WHERE price < %s`로 바꿔요. `orders.py`에서는 `if product is None:`부터 품절을 알리는 `raise`까지 네 줄을 아래 두 줄로 바꿔요.
 
 ```python
-    if menu is None or menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
+    if product is None or product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
 ```
 
-`uv run pytest -q`를 치면 `2 failed, 12 passed`예요. `E` 줄에서 빠진 메뉴와 달라진 문장을 찾아요. 한 곳을 되돌릴 때마다 다시 돌려서 실패가 2, 1, 0으로 줄어드는지 봐요.
+`uv run pytest -q`를 치면 `2 failed, 12 passed`예요. `E` 줄에서 빠진 상품과 달라진 문장을 찾아요. 한 곳을 되돌릴 때마다 다시 돌려서 실패가 2, 1, 0으로 줄어드는지 봐요.
 
 ### 7. 서버도 한 번 켜 보기
 
-테스트는 진짜 `get_conn`을 부르지 않아요. 그래서 서버를 켜고 등록한 메뉴를 다시 조회해 봐요. `uv run fastapi dev`를 켠 채 다른 터미널에서 쳐요.
+테스트는 진짜 `get_conn`을 부르지 않아요. 그래서 서버를 켜고 등록한 상품을 다시 조회해 봐요. `uv run fastapi dev`를 켠 채 다른 터미널에서 쳐요.
 
 ```bash
-curl -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"name": "유자차", "price": 5200}'
-curl localhost:8000/menus
+curl -X POST localhost:8000/products -H "Content-Type: application/json" -d '{"name": "지우개", "price": 5200}'
+curl localhost:8000/products
 ```
 
-목록에 유자차가 있으면 COMMIT까지 됐어요. 확인한 뒤 1단계의 `cafe.sql` 넣는 명령으로 되돌려요.
+목록에 지우개가 있으면 COMMIT까지 됐어요. 확인한 뒤 1단계의 `shop.sql` 넣는 명령으로 되돌려요.
 
 ### 변형: 적지 않은 고장 잡기
 
-`menus.py`의 `replace_menu`에서 ` WHERE id = %s`와 `values`의 `, menu_id`를 지워요. 14개는 모두 통과해요. `test_put.py`를 만들어 이 고장을 잡아 보세요.
+`products.py`의 `replace_product`에서 ` WHERE id = %s`와 `values`의 `, product_id`를 지워요. 14개는 모두 통과해요. `test_put.py`를 만들어 이 고장을 잡아 보세요.
 
 ```python
-def test_put_changes_one_menu(client):
-    client.put("/menus/3", json={"name": "모카", "price": 5800})
-    menus = client.get("/menus").json()
-    assert [m["name"] for m in menus] == ["아메리카노", "라떼", "모카", "녹차"]
+def test_put_changes_one_product(client):
+    client.put("/products/3", json={"name": "필통", "price": 5800})
+    products = client.get("/products").json()
+    assert [m["name"] for m in products] == ["스프링노트", "볼펜", "필통", "가위"]
 ```
 
-`['모카', '모카', '모카', '모카']`로 실패하는 것을 본 다음, 지운 두 곳을 되돌려 `15 passed`를 확인해요. 13강은 14개에서 시작해요. 개수까지 똑같이 맞추려면 `test_put.py`를 지우고, 남겨 두면 13강에서 나오는 개수에 하나를 더해 읽어요.
+`['필통', '필통', '필통', '필통']`로 실패하는 것을 본 다음, 지운 두 곳을 되돌려 `15 passed`를 확인해요. 13강은 14개에서 시작해요. 개수까지 똑같이 맞추려면 `test_put.py`를 지우고, 남겨 두면 13강에서 나오는 개수에 하나를 더해 읽어요.
 
 ## 명령어 요약
 
@@ -348,12 +348,12 @@ def test_put_changes_one_menu(client):
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| 두 번째부터 `assert 5 == 4` | 테스트가 넣은 줄이 표에 남았어요 | `conn` fixture의 `conn.rollback()`을 확인하고, `cafe.sql`을 `shop_test`에 다시 넣어요 |
+| 두 번째부터 `assert 5 == 4` | 테스트가 넣은 줄이 표에 남았어요 | `conn` fixture의 `conn.rollback()`을 확인하고, `shop.sql`을 `shop_test`에 다시 넣어요 |
 | `assert 6 == 5` (`id`를 숫자로 적었을 때) | ROLLBACK해도 써 버린 번호는 돌아오지 않아요 | 답에서 받은 `new_id`를 써요 |
-| `NameError: name 'client' is not defined` | 테스트의 매개변수에 `client`를 안 적었어요 | `def test_read_menus(client):`로 고쳐요 |
+| `NameError: name 'client' is not defined` | 테스트의 매개변수에 `client`를 안 적었어요 | `def test_read_products(client):`로 고쳐요 |
 | `fixture 'clinet' not found` | 매개변수나 `conftest.py` 파일 이름의 철자가 틀려요 | `available fixtures` 줄에서 맞는 이름을 찾아요 |
 | `database "shop_test" does not exist` (`14 errors`) | 연습용 데이터베이스가 없어요 | 실습 2단계의 명령을 쳐요 |
-| `psycopg.errors.UndefinedTable: relation "menus" does not exist` | `shop_test`에 `cafe.sql`을 안 넣었어요 | `-d shop_test < cafe.sql`로 넣어요 |
+| `psycopg.errors.UndefinedTable: relation "products" does not exist` | `shop_test`에 `shop.sql`을 안 넣었어요 | `-d shop_test < shop.sql`로 넣어요 |
 | `psycopg.OperationalError: the connection is closed` | 앞 테스트가 끼운 함수가 남아 닫힌 연결을 건네요 | `yield TestClient(app)` 다음에 `app.dependency_overrides.clear()`를 적어요 |
 | `psycopg.errors.InFailedSqlTransaction: current transaction is aborted` | 한 테스트에서 데이터베이스 오류가 난 뒤 요청을 또 보냈어요 | 뒤의 요청을 다른 테스트로 나눠요 |
 | `[\ube44\uc2f8\uc694]` 같은 테스트 이름 | pytest가 `parametrize`의 한글 값을 이렇게 바꿔 적어요 | 고장이 아니에요. 그대로 둬요 |
@@ -374,8 +374,8 @@ tools/
 ```
 
 - 기준 버전: pytest 9.2.0, FastAPI 0.168.3, fastapi-cli 0.0.34, Starlette 1.11.2, Pydantic 2.14.4, pydantic-settings 2.16.4, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 실행했어요.
-- 시작 코드는 131강 `tools/cafe-api-steps`의 `s189`, 끝 코드는 `s190`이에요.
-- 실제 포트는 서버 8042, PostgreSQL 55481, 컨테이너는 `fastapi-lab-190`이었어요. 덱에는 8000, 5432, `my-pg`, `/Users/haneul/cafe-api`로 바꿔 적었어요.
+- 시작 코드는 131강 `tools/shop-api-steps`의 `s189`, 끝 코드는 `s190`이에요.
+- 실제 포트는 서버 8042, PostgreSQL 55481, 컨테이너는 `fastapi-lab-190`이었어요. 덱에는 8000, 5432, `my-pg`, `/Users/haneul/shop-api`로 바꿔 적었어요.
 - `demo.py`는 `shop_demo`와 `shop_test`의 표를 여러 번 지우고 `shop_test`를 지웠다 다시 만들어요. 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요. 두 데이터베이스는 미리 만들어 둬요.
 - 덱의 pytest 화면은 볼 줄만 옮겼어요. 점 줄, 라이브러리 안쪽 줄, 긴 이름 목록은 뺐고 노트에 적었어요. 전체 화면은 `out/res.json`에 있어요.
 - 설명 그림(실행 결과가 아닌 것): 7, 11, 14, 16, 20, 22쪽과 6쪽 오른쪽 그림.

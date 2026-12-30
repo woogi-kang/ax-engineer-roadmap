@@ -5,7 +5,7 @@
    "questions": [
     {
      "id": "next-id-after-save",
-     "q": "7강 서버에 유자차와 레몬차를 차례로 등록했어요. `main.py`를 저장한 뒤 생강차를 등록하면 몇 번이 되나요?",
+     "q": "7강 서버에 지우개와 레몬차를 차례로 등록했어요. `main.py`를 저장한 뒤 생강차를 등록하면 몇 번이 되나요?",
      "choices": [
       "5번",
       "7번",
@@ -15,9 +15,9 @@
      "notes": [
       "",
       "앞에 등록한 둘이 리스트에 남아 있어야 나오는 번호예요.",
-      "새 서버도 코드에 적힌 메뉴 네 개로 시작해요."
+      "새 서버도 코드에 적힌 상품 네 개로 시작해요."
      ],
-     "explain": "저장하면 새 프로세스가 켜지고, 리스트는 메뉴 네 개로 돌아가요. 그래서 다음 번호는 다시 5예요.",
+     "explain": "저장하면 새 프로세스가 켜지고, 리스트는 상품 네 개로 돌아가요. 그래서 다음 번호는 다시 5예요.",
      "page": 4
     },
     {
@@ -44,16 +44,16 @@
    "questions": [
     {
      "id": "what-reaches-db",
-     "q": "손님이 `curl -X DELETE localhost:8000/menus/4`를 보냈어요. PostgreSQL에 도착하는 것은 무엇인가요?",
+     "q": "고객이 `curl -X DELETE localhost:8000/products/4`를 보냈어요. PostgreSQL에 도착하는 것은 무엇인가요?",
      "choices": [
-      "`DELETE /menus/4` 요청",
+      "`DELETE /products/4` 요청",
       "`{\"id\": 4}` JSON 본문",
-      "`DELETE FROM menus …` 문장"
+      "`DELETE FROM products …` 문장"
      ],
      "answer": 2,
      "notes": [
       "이 요청은 FastAPI가 받아요. PostgreSQL은 HTTP 주소를 읽지 않아요.",
-      "JSON은 손님과 FastAPI 사이에서 써요.",
+      "JSON은 고객과 FastAPI 사이에서 써요.",
       ""
      ],
      "explain": "FastAPI가 요청을 받아 경로 함수를 부르고, 함수 안의 psycopg가 SQL을 데이터베이스에 보내요.",
@@ -61,7 +61,7 @@
     },
     {
      "id": "connection-count",
-     "q": "손님 세 명이 `GET /menus`를 두 번씩 보냈어요. 8강 서버는 데이터베이스 연결을 몇 번 여나요?",
+     "q": "고객 세 명이 `GET /products`를 두 번씩 보냈어요. 8강 서버는 데이터베이스 연결을 몇 번 여나요?",
      "choices": [
       "1번",
       "6번",
@@ -71,7 +71,7 @@
      "notes": [
       "서버가 연결 하나를 계속 붙잡고 있지 않아요.",
       "",
-      "손님마다가 아니라 요청마다 열어요."
+      "고객마다가 아니라 요청마다 열어요."
      ],
      "explain": "요청 하나가 연결 하나를 빌려 쓰고 돌려줘요. 요청이 여섯 번이니 연결도 여섯 번 열어요.",
      "page": 7
@@ -83,7 +83,7 @@
    "questions": [
     {
      "id": "reload-sql",
-     "q": "메뉴를 등록해 6번까지 생겼어요. `cafe.sql`을 다시 넣고 메뉴를 하나 등록하면 몇 번이 되나요?",
+     "q": "상품을 등록해 6번까지 생겼어요. `shop.sql`을 다시 넣고 상품을 하나 등록하면 몇 번이 되나요?",
      "choices": [
       "7번",
       "1번",
@@ -92,27 +92,27 @@
      "answer": 2,
      "notes": [
       "표를 지우고 새로 만들어서 번호도 처음부터 다시 세요.",
-      "`cafe.sql`이 메뉴 네 줄을 넣으면서 1번부터 4번까지 써요.",
+      "`shop.sql`이 상품 네 줄을 넣으면서 1번부터 4번까지 써요.",
       ""
      ],
      "explain": "표를 새로 만들고 네 줄을 넣은 상태로 돌아가요. 그다음 번호는 5예요.",
      "page": 8
     },
     {
-     "id": "missing-menu",
-     "q": "psql에서 `INSERT INTO orders (menu_id, qty) VALUES (9, 1)`을 쳤어요. 메뉴는 4번까지 있어요. 어떻게 되나요?",
+     "id": "missing-product",
+     "q": "psql에서 `INSERT INTO orders (product_id, qty) VALUES (9, 1)`을 쳤어요. 상품은 4번까지 있어요. 어떻게 되나요?",
      "choices": [
       "외래 키 오류로 안 들어가요",
-      "`menu_id`가 비어서 들어가요",
+      "`product_id`가 비어서 들어가요",
       "9번 주문이 생겨요"
      ],
      "answer": 0,
      "notes": [
       "",
       "`REFERENCES`는 값을 비워 주지 않고 문장을 거절해요.",
-      "9는 주문 번호가 아니라 메뉴 번호이고, 그 메뉴가 없어요."
+      "9는 주문 번호가 아니라 상품 번호이고, 그 상품이 없어요."
      ],
-     "explain": "`menu_id`는 `REFERENCES menus (id)`라서 `menus`에 있는 번호만 받아요.",
+     "explain": "`product_id`는 `REFERENCES products (id)`라서 `products`에 있는 번호만 받아요.",
      "page": 9
     },
     {
@@ -139,8 +139,8 @@
    "questions": [
     {
      "id": "print-order",
-     "q": "`GET /menus`를 한 번 보내면 서버 터미널에 어떤 순서로 찍히나요?",
-     "code": "def get_conn():\n    with psycopg.connect(DSN, row_factory=dict_row) as conn:\n        print(\"A\")\n        yield conn\n        print(\"C\")\n\n\n@app.get(\"/menus\")\ndef read_menus(conn=Depends(get_conn)):\n    print(\"B\")\n    return conn.execute(\"SELECT * FROM menus\").fetchall()",
+     "q": "`GET /products`를 한 번 보내면 서버 터미널에 어떤 순서로 찍히나요?",
+     "code": "def get_conn():\n    with psycopg.connect(DSN, row_factory=dict_row) as conn:\n        print(\"A\")\n        yield conn\n        print(\"C\")\n\n\n@app.get(\"/products\")\ndef read_products(conn=Depends(get_conn)):\n    print(\"B\")\n    return conn.execute(\"SELECT * FROM products\").fetchall()",
      "choices": [
       "`A` `C` `B`",
       "`B` `A` `C`",
@@ -157,7 +157,7 @@
     },
     {
      "id": "return-mistake",
-     "q": "`get_conn`의 `yield conn`을 실수로 `return conn`으로 적었어요. 서버를 켜고 `GET /`와 `GET /menus`를 보내면 어떻게 되나요?",
+     "q": "`get_conn`의 `yield conn`을 실수로 `return conn`으로 적었어요. 서버를 켜고 `GET /`와 `GET /products`를 보내면 어떻게 되나요?",
      "choices": [
       "`/`만 200이에요",
       "둘 다 500이에요",
@@ -179,7 +179,7 @@
    "questions": [
     {
      "id": "no-match",
-     "q": "8강 서버에 `GET /menus?maxPrice=1000`을 보내요. 1000원 이하 메뉴는 없어요. 무엇이 오나요?",
+     "q": "8강 서버에 `GET /products?maxPrice=1000`을 보내요. 1000원 이하 상품은 없어요. 무엇이 오나요?",
      "choices": [
       "404와 `detail`",
       "200과 `[]`",
@@ -187,7 +187,7 @@
      ],
      "answer": 1,
      "notes": [
-      "404는 `read_menu`처럼 코드에 적은 곳에서만 보내요.",
+      "404는 `read_product`처럼 코드에 적은 곳에서만 보내요.",
       "",
       "`fetchall()`은 줄이 없으면 None이 아니라 빈 리스트를 줘요."
      ],
@@ -196,7 +196,7 @@
     },
     {
      "id": "no-none-check",
-     "q": "`read_menu`에서 `if menu is None:`과 그 아래 `raise` 줄을 지웠어요. `GET /menus/9`를 보내면 상태 코드는 몇 번인가요?",
+     "q": "`read_product`에서 `if product is None:`과 그 아래 `raise` 줄을 지웠어요. `GET /products/9`를 보내면 상태 코드는 몇 번인가요?",
      "choices": [
       "200",
       "404",
@@ -204,20 +204,20 @@
      ],
      "answer": 2,
      "notes": [
-      "반환 타입이 `Menu`라서 None은 응답 검사를 통과하지 못해요.",
+      "반환 타입이 `Product`라서 None은 응답 검사를 통과하지 못해요.",
       "404를 보내던 줄을 지웠어요. FastAPI가 대신 만들어 주지 않아요.",
       ""
      ],
-     "explain": "`fetchone()`이 None을 주고, None은 응답 모델 `Menu`에 맞지 않아 `ResponseValidationError`로 500이 나요.",
+     "explain": "`fetchone()`이 None을 주고, None은 응답 모델 `Product`에 맞지 않아 `ResponseValidationError`로 500이 나요.",
      "page": 19
     },
     {
      "id": "tuple-comma",
-     "q": "`conn.execute(sql, (menu_id,))`에서 쉼표를 빼고 `(menu_id)`라고 적었어요. `GET /menus/2`는 어떻게 되나요?",
+     "q": "`conn.execute(sql, (product_id,))`에서 쉼표를 빼고 `(product_id)`라고 적었어요. `GET /products/2`는 어떻게 되나요?",
      "choices": [
       "500이 나요",
-      "라떼가 와요",
-      "메뉴 전체가 와요"
+      "볼펜이 와요",
+      "상품 전체가 와요"
      ],
      "answer": 0,
      "notes": [
@@ -269,7 +269,7 @@
     },
     {
      "id": "other-error",
-     "q": "8강 끝 코드로 `DELETE /menus/4`를 보냈는데 `menus` 표가 없는 데이터베이스예요. 손님은 몇 번을 받나요?",
+     "q": "8강 끝 코드로 `DELETE /products/4`를 보냈는데 `products` 표가 없는 데이터베이스예요. 고객은 몇 번을 받나요?",
      "choices": [
       "500",
       "400",
@@ -309,19 +309,19 @@
     },
     {
      "id": "one-alias",
-     "q": "`MENU_COLS`에서만 `AS \"soldOut\"`의 큰따옴표가 빠졌어요. 다음 중 200이 오는 요청은 무엇인가요?",
+     "q": "`PRODUCT_COLS`에서만 `AS \"soldOut\"`의 큰따옴표가 빠졌어요. 다음 중 200이 오는 요청은 무엇인가요?",
      "choices": [
-      "`GET /menus/1`",
+      "`GET /products/1`",
       "`GET /orders`",
-      "`GET /menus`"
+      "`GET /products`"
      ],
      "answer": 1,
      "notes": [
-      "한 줄만 받아도 이름이 `soldout`이라 `Menu`와 맞지 않아요.",
+      "한 줄만 받아도 이름이 `soldout`이라 `Product`와 맞지 않아요.",
       "",
       "네 줄 모두 `soldOut` 칸이 없어서 500이에요."
      ],
-     "explain": "`GET /orders`는 `ORDER_COLS`를 써요. 이름이 어긋난 `MENU_COLS`와 상관이 없어요.",
+     "explain": "`GET /orders`는 `ORDER_COLS`를 써요. 이름이 어긋난 `PRODUCT_COLS`와 상관이 없어요.",
      "page": 32
     }
    ]
@@ -331,7 +331,7 @@
    "questions": [
     {
      "id": "id-after-restart",
-     "q": "유자차 주문이 1번으로 저장된 상태에서 서버를 껐다 켰어요. 새로 주문하면 몇 번인가요?",
+     "q": "지우개 주문이 1번으로 저장된 상태에서 서버를 껐다 켰어요. 새로 주문하면 몇 번인가요?",
      "choices": [
       "2번",
       "1번",
@@ -341,14 +341,14 @@
      "notes": [
       "",
       "주문 표는 데이터베이스에 있어서 서버를 꺼도 비지 않아요.",
-      "5는 유자차의 메뉴 번호예요. 주문 번호는 `orders` 표가 따로 붙여요."
+      "5는 지우개의 상품 번호예요. 주문 번호는 `orders` 표가 따로 붙여요."
      ],
      "explain": "줄도, 다음 번호도 데이터베이스가 기억해요.",
      "page": 33
     },
     {
      "id": "uncommitted",
-     "q": "psql에서 `BEGIN`을 치고 모카 값을 6000으로 `UPDATE`했어요. 아직 `COMMIT`은 안 쳤어요. 이때 `GET /menus/3`의 `price`는 얼마인가요?",
+     "q": "psql에서 `BEGIN`을 치고 필통 값을 6000으로 `UPDATE`했어요. 아직 `COMMIT`은 안 쳤어요. 이때 `GET /products/3`의 `price`는 얼마인가요?",
      "choices": [
       "`6000`",
       "`null`",

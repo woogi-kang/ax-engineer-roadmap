@@ -1,9 +1,9 @@
-// The Locust web page for the deck: tools/out/ui.png. Needs shop_e2e, a cafe-api folder that has .env.load, and locust in it.
-// Runs the s224 login code (slow) with the locustfile of the lesson. Usage: CAFE_API=~/cafe-api node tools/shots.js   (8000 and 8089 must be free)
+// The Locust web page for the deck: tools/out/ui.png. Needs shop_e2e, a shop-api folder that has .env.load, and locust in it.
+// Runs the s224 login code (slow) with the locustfile of the lesson. Usage: SHOP_API=~/shop-api node tools/shots.js   (8000 and 8089 must be free)
 const { chromium } = require("playwright");
 const { spawn, execSync } = require("child_process");
 const path = require("path");
-const API = process.env.CAFE_API || path.join(process.env.HOME, "cafe-api");
+const API = process.env.SHOP_API || path.join(process.env.HOME, "shop-api");
 const env = { ...process.env, NODE_OPTIONS: "" };
 const kids = [];
 const start = (cmd) => kids.push(spawn("bash", ["-c", cmd], { cwd: API, stdio: "ignore", detached: true, env }));

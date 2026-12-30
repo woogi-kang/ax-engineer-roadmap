@@ -1,18 +1,18 @@
-"""Generates every slide of the deck "메뉴 CRUD와 REST" (FastAPI 7강) and slides/deck.json.
+"""Generates every slide of the deck "상품 CRUD와 REST" (FastAPI 7강) and slides/deck.json.
 
-Story: 6강 ended with a menu API that can only be read (GET /menus, GET /menus/{menu_id}) and orders that check the
-menu. The owner wants to add 유자차, take 라떼 off sold out and drop 녹차: today that means editing the menus list in
-main.py and saving (fastapi dev reloads). The owner cannot touch code, so the admin screen needs addresses to call.
-Part 1: why, the picture, CRUD = method = SQL on /menus and /menus/{menu_id} (2강's table again).
-Part 2: MenuIn and Menu, POST /menus 201, model_dump() (what print shows, and the 500 without it), an id sent by the
+Story: 6강 ended with a product API that can only be read (GET /products, GET /products/{product_id}) and orders that check the
+product. The admin wants to add 지우개, take 볼펜 off sold out and drop 가위: today that means editing the products list in
+main.py and saving (fastapi dev reloads). The admin cannot touch code, so the admin screen needs addresses to call.
+Part 1: why, the picture, CRUD = method = SQL on /products and /products/{product_id} (2강's table again).
+Part 2: ProductIn and Product, POST /products 201, model_dump() (what print shows, and the 500 without it), an id sent by the
 client is dropped. Part 3: PUT replaces all fields (dict update), 422 missing, PATCH not built (405). Part 4: DELETE 204,
-404 the second time, the number clash of len(menus) + 1, next_menu_id. Part 5: the same three lines in read, replace and
-delete, and /docs (a redrawing from the real openapi.json). Part 6: errors. Part 7: the owner's day, an order for the
-dropped menu (400 from 6강's code), and the restart that brings the old list back (8강 PostgreSQL next). Wrap-up.
+404 the second time, the number clash of len(products) + 1, next_product_id. Part 5: the same three lines in read, replace and
+delete, and /docs (a redrawing from the real openapi.json). Part 6: errors. Part 7: the admin's day, an order for the
+dropped product (400 from 6강's code), and the restart that brings the old list back (8강 PostgreSQL next). Wrap-up.
 
 Every terminal line is real: tools/demo.py ran FastAPI 0.168.3 (fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2,
 Uvicorn 0.58.0) with `uv run fastapi dev` on uv 0.14.0 and Python 3.15.3, and curl 8.5.0, and saved tools/out/res.json.
-The Date header is the time of that run. Paths show /Users/haneul. Long JSON lines are broken after each menu (notes say so).
+The Date header is the time of that run. Paths show /Users/haneul. Long JSON lines are broken after each product (notes say so).
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, fetched 2026-12-21: SKILL.md, references/craft.md and
 annotations.md read in full, framing.md and teaching.md skimmed; motion, verify and review were not read for this deck):
@@ -20,9 +20,9 @@ annotations.md read in full, framing.md and teaching.md skimmed; motion, verify 
 2. terms are labelled with leader tags and pen marks, not in cards
 3. say it once: notes carry the explanation, the slide keeps one line
 4. one color per role on every slide (same as 2강): client blue, server green, request orange, response teal,
-   headers purple, body magenta, errors red. In code: MenuIn (what the client sends) magenta, Menu (what goes back) teal,
+   headers purple, body magenta, errors red. In code: ProductIn (what the client sends) magenta, Product (what goes back) teal,
    the id the server picks green
-5. a comparison changes one thing (len(menus) + 1 and next_menu_id, PUT and PATCH, a 204 with and without a body)
+5. a comparison changes one thing (len(products) + 1 and next_product_id, PUT and PATCH, a 204 with and without a body)
 6. direction shows transfer: requests go right as solid lines, responses come back as dashed lines
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 New syntax gets the "왜 이렇게 쓰나요?" line at the bottom left (CLAUDE.md 2-3).
@@ -47,12 +47,12 @@ BL, GR, OR, PUR, RED, TEAL, GRAY = "#2459C9", "#1F8A4C", "#B26A00", "#5A3BB8", "
 MAG, SLATE = "#A23B72", "#3F5873"
 RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per role on every slide
-MIN, MOUT, MID = BODY, RESP, SRV                              # MenuIn, Menu, the id the server picks
+MIN, MOUT, MID = BODY, RESP, SRV                              # ProductIn, Product, the id the server picks
 CW = "#F6F5F1"
 VER = (f"FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, {V['python']}, "
        f"{V['uv'].split(' (')[0]}, {V['curl'].split(' (')[0]}")
 REALN = f" 출력은 {VER}로 실제로 실행한 결과예요. 서버는 uv run fastapi dev로 켰고, 경로는 /Users/haneul로 맞췄어요."
-SPLITN = " 한 줄로 오는 JSON은 메뉴마다 줄을 나눠 보여 줬어요. 실제 터미널에서는 한 줄로 길게 나와요."
+SPLITN = " 한 줄로 오는 JSON은 상품마다 줄을 나눠 보여 줬어요. 실제 터미널에서는 한 줄로 길게 나와요."
 CUTN = " 응답 헤더 줄은 줄여서 보여 줬어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
@@ -239,7 +239,7 @@ def fit(lines, w, fs, min_fs=15):
     return fs
 
 
-CLIENT = "터미널 · 손님"
+CLIENT = "터미널 · 고객"
 SERVER = "서버 터미널 · uv run fastapi dev"
 
 
@@ -336,7 +336,7 @@ def block(key, first, last_marker=None, n=None):
 
 def PyEd(left, top, w, key, first, n=None, fs=28, fname="main.py", **kw):
     start, ls = block(key, first, n=n)
-    return Ed(left, top, w, ls, fname=fname, fs=fs, start=start, lang="PY", folder="cafe-api", **kw)
+    return Ed(left, top, w, ls, fname=fname, fs=fs, start=start, lang="PY", folder="shop-api", **kw)
 
 
 def why(text, order=None):

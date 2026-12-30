@@ -21,9 +21,9 @@
 ## 시작하기 전에
 
 - **부하는 내 컴퓨터에서 켠 서버에만 보내요.** 허락 없이 남의 서버에 요청을 몰아 보내면 공격이에요. 배포한 우리 서버에도 이 강의에서는 보내지 않아요.
-- 실습 앱은 앞 강의부터 이어 온 주문 앱이에요. 실습과 슬라이드에서는 사용자를 손님(`Guest`), 목록 조회(`GET /menus`)를 메뉴판이라고 불러요.
-- [FastAPI 25강](../224-fullstack-e2e) 끝의 `~/cafe-api`에서 이어서 해요. 화면 폴더 `~/my-cafe`는 실습 6번에서 E2E 테스트를 돌릴 때만 써요.
-- 25강을 안 했으면 23강 끝의 `~/cafe-api`에 [`e2e_reset.py`](../224-fullstack-e2e/start/cafe-api/e2e_reset.py)를 넣고 `docker exec my-pg createdb -U postgres shop_e2e`를 쳐요. 이때는 실습 6번의 `npx playwright test`를 건너뛰어요.
+- 실습 앱은 앞 강의부터 이어 온 주문 앱이에요. 실습과 슬라이드에서는 사용자를 고객(`Customer`), 목록 조회(`GET /products`)를 상품 목록이라고 불러요.
+- [FastAPI 25강](../224-fullstack-e2e) 끝의 `~/shop-api`에서 이어서 해요. 화면 폴더 `~/my-shop`는 실습 6번에서 E2E 테스트를 돌릴 때만 써요.
+- 25강을 안 했으면 23강 끝의 `~/shop-api`에 [`e2e_reset.py`](../224-fullstack-e2e/start/shop-api/e2e_reset.py)를 넣고 `docker exec my-pg createdb -U postgres shop_e2e`를 쳐요. 이때는 실습 6번의 `npx playwright test`를 건너뛰어요.
 - `my-pg`와 `my-redis` 컨테이너를 켜요. 브라우저 탭, 화상 회의처럼 CPU를 쓰는 프로그램은 닫아요.
 - Windows는 Git Bash에서 쳐요.
 - 다루지 않아요: 컴퓨터 여러 대로 나눠 보내기, 배포한 서버에 보내기, 화면이 그려지는 빠르기 재기.
@@ -33,10 +33,10 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 점심시간에만 느린 메뉴판 | 3~6 | 모두 통과, 50명일 때의 목록, `load.py`가 못 본 것, 진짜 사용 모습 |
-| 2 · 손님을 코드로 적기 | 7~13 | `.env.load`, `HttpUser`, `on_start`, `@task`, 명령, 웹 화면 |
+| 1 · 점심시간에만 느린 상품 목록 | 3~6 | 모두 통과, 50명일 때의 목록, `load.py`가 못 본 것, 진짜 사용 모습 |
+| 2 · 고객을 코드로 적기 | 7~13 | `.env.load`, `HttpUser`, `on_start`, `@task`, 명령, 웹 화면 |
 | 3 · 숫자를 읽고 기준 정하기 | 14~17 | 표 읽기, 느린 5%, 재는 시간, 기준과 종료 코드 |
-| 4 · 메뉴판이 왜 기다릴까 | 18~24 | 비밀번호 해시, 번호표 열 장, 늘려 보기, 줄 나누기, 다시 재기 |
+| 4 · 상품 목록이 왜 기다릴까 | 18~24 | 비밀번호 해시, 번호표 열 장, 늘려 보기, 줄 나누기, 다시 재기 |
 | 5 · 부하의 네 가지 모양 | 25~30 | 네 가지 이름, 0ms로 통과, `Viewer`, 200명, 늘려 가기, 5분 |
 | 6 · 언제 무엇을 돌릴까 | 31~32 | 돌리는 때, 고장과 테스트 짝짓기 |
 | 정리 | 33~35 | 막힐 때 보는 표, 한 장 요약 |
@@ -101,14 +101,14 @@ PR마다 돌리기에는 준비할 것이 많으니, 큰 변경이나 행사를 
 
 ## 실습
 
-완성한 코드는 [s225 폴더](../131-fastapi-first/tools/cafe-api-steps/s225)의 `locustfile.py`와 `auth.py`예요. 시간은 컴퓨터마다 다르게 나오니, 고친 뒤에 줄어드는지를 봐요.
+완성한 코드는 [s225 폴더](../131-fastapi-first/tools/shop-api-steps/s225)의 `locustfile.py`와 `auth.py`예요. 시간은 컴퓨터마다 다르게 나오니, 고친 뒤에 줄어드는지를 봐요.
 
 ### 1. 준비하기 (7~8쪽)
 
 테스트용 데이터베이스에 연결하는 설정 파일을 만들어요. 비밀번호가 들어 있으니 `.gitignore`와 `.dockerignore`에 적어서, 커밋하거나 이미지에 넣지 않게 해요.
 
 ```bash
-cd ~/cafe-api
+cd ~/shop-api
 sed 's/shop_demo/shop_e2e/; /REDIS_URL/d' .env > .env.load
 echo 'REDIS_URL=redis://localhost:6379/2' >> .env.load
 echo .env.load >> .gitignore
@@ -123,15 +123,15 @@ uv run --env-file .env.load e2e_reset.py
 uv run --env-file .env.load fastapi run --host 127.0.0.1
 ```
 
-두 번째 터미널에서 메뉴판과 로그인에 걸리는 시간을 한 번씩 재요.
+두 번째 터미널에서 상품 목록과 로그인에 걸리는 시간을 한 번씩 재요.
 
 ```bash
-cd ~/cafe-api
-curl -s -o /dev/null -w "%{time_total}초\n" localhost:8000/menus
-curl -s -o /dev/null -w "%{time_total}초\n" localhost:8000/token -d "username=haneul" -d "password=cafe-pass-1"
+cd ~/shop-api
+curl -s -o /dev/null -w "%{time_total}초\n" localhost:8000/products
+curl -s -o /dev/null -w "%{time_total}초\n" localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
 ```
 
-### 2. 메뉴판만 보는 손님 (9쪽)
+### 2. 상품 목록만 보는 고객 (9쪽)
 
 `locustfile.py`를 만들어요.
 
@@ -139,13 +139,13 @@ curl -s -o /dev/null -w "%{time_total}초\n" localhost:8000/token -d "username=h
 from locust import HttpUser, between, task
 
 
-class Guest(HttpUser):
+class Customer(HttpUser):
     host = "http://127.0.0.1:8000"
     wait_time = between(1, 3)
 
     @task(6)
-    def read_menus(self):
-        self.client.get("/menus")
+    def read_products(self):
+        self.client.get("/products")
 ```
 
 한 명만 보내서 오류가 없는지 봐요.
@@ -154,9 +154,9 @@ class Guest(HttpUser):
 uv run locust --headless -u 1 -r 1 -t 5s --only-summary
 ```
 
-`/menus` 줄의 `# fails`가 0이면 돼요. 서버가 `--env-file` 없이 켜졌으면 연습용 `shop_demo`에 사용자가 쌓이니, 첫 번째 터미널의 명령을 한 번 더 봐요.
+`/products` 줄의 `# fails`가 0이면 돼요. 서버가 `--env-file` 없이 켜졌으면 연습용 `shop_demo`에 사용자가 쌓이니, 첫 번째 터미널의 명령을 한 번 더 봐요.
 
-### 3. 로그인하고 주문하는 손님 (10~14쪽)
+### 3. 로그인하고 주문하는 고객 (10~14쪽)
 
 맨 위 한 줄을 이렇게 바꿔요.
 
@@ -166,10 +166,10 @@ from uuid import uuid4
 
 from locust import HttpUser, between, task
 
-PASSWORD = "cafe-pass-1"
+PASSWORD = "shop-pass-1"
 ```
 
-`wait_time` 아래에 손님마다 처음에 한 번 할 일을 적어요.
+`wait_time` 아래에 고객마다 처음에 한 번 할 일을 적어요.
 
 ```python
     def on_start(self):
@@ -184,16 +184,16 @@ PASSWORD = "cafe-pass-1"
 
 ```python
     @task(3)
-    def read_menu(self):
-        self.client.get(f"/menus/{randint(1, 4)}", name="/menus/{id}")
+    def read_product(self):
+        self.client.get(f"/products/{randint(1, 4)}", name="/products/{id}")
 
     @task(1)
     def order(self):
-        self.client.post("/orders", json={"menuId": 1, "qty": 1})
+        self.client.post("/orders", json={"productId": 1, "qty": 1})
         self.client.get("/orders")
 ```
 
-손님 50명이 한꺼번에 들어오게 해요.
+고객 50명이 한꺼번에 들어오게 해요.
 
 ```bash
 uv run locust --headless -u 50 -r 50 -t 15s --only-summary
@@ -205,7 +205,7 @@ uv run locust --headless -u 50 -r 50 -t 15s --only-summary
 docker exec my-pg psql -U postgres -d shop_demo -tc "SELECT count(*) FROM users WHERE name LIKE 'load-%'"
 ```
 
-`GET /menus` 줄에서 50% 칸과 95% 칸을 비교해 봐요. 그래프로 보고 싶으면 `uv run locust --web-host 127.0.0.1`을 치고 `http://127.0.0.1:8089`를 열어요.
+`GET /products` 줄에서 50% 칸과 95% 칸을 비교해 봐요. 그래프로 보고 싶으면 `uv run locust --web-host 127.0.0.1`을 치고 `http://127.0.0.1:8089`를 열어요.
 
 ### 4. 기준 적기 (17쪽)
 
@@ -214,10 +214,10 @@ docker exec my-pg psql -U postgres -d shop_demo -tc "SELECT count(*) FROM users 
 ```python
 @events.quitting.add_listener
 def check(environment, **kwargs):
-    menus = environment.stats.get("/menus", "GET")
-    slow = menus.get_response_time_percentile(0.95)
+    products = environment.stats.get("/products", "GET")
+    slow = products.get_response_time_percentile(0.95)
     failed = environment.stats.total.fail_ratio
-    print(f"메뉴판 느린 5% {slow:.0f}ms, 실패 {failed:.1%}")
+    print(f"상품 목록 느린 5% {slow:.0f}ms, 실패 {failed:.1%}")
     if slow > 500:
         environment.process_exit_code = 1
 ```
@@ -250,7 +250,7 @@ slow = [Depends(wait_login, scope="function")]
 @router.post("/token", dependencies=slow)
 ```
 
-서버를 새로 켜고 똑같은 명령을 쳐요. 메뉴판의 느린 5%가 크게 줄고 `echo $?`가 `0`이에요. 로그인 시간은 거의 그대로예요.
+서버를 새로 켜고 똑같은 명령을 쳐요. 상품 목록의 느린 5%가 크게 줄고 `echo $?`가 `0`이에요. 로그인 시간은 거의 그대로예요.
 
 ### 6. 기능 테스트 다시 돌리기 (24쪽)
 
@@ -258,21 +258,21 @@ slow = [Depends(wait_login, scope="function")]
 
 ```bash
 uv run pytest -q
-cd ~/my-cafe && npx playwright test
+cd ~/my-shop && npx playwright test
 ```
 
-`66 passed`와 `4 passed`가 나오면 `~/cafe-api`를 커밋해요. `locustfile.py`도 함께 넣어요.
+`66 passed`와 `4 passed`가 나오면 `~/shop-api`를 커밋해요. `locustfile.py`도 함께 넣어요.
 
 ### 7. 200명 보내기 (26~28쪽)
 
 `auth.py`의 `dependencies=slow` 두 곳을 잠깐 지우고 서버를 새로 켜요. 짧게 200명을 보내요.
 
 ```bash
-cd ~/cafe-api
+cd ~/shop-api
 uv run locust --headless -u 200 -r 200 -t 8s --only-summary
 ```
 
-느린 5%가 `0ms`이고 `/menus` 줄의 `# reqs`가 0이면, 로그인을 기다리느라 메뉴판을 한 번도 요청하지 못했다는 뜻이에요. 0이 아니면 `-t 4s`로 줄여 봐요. `spawn rate is very high`라는 경고는 200명을 한꺼번에 보내서 나오는 것이라 무시해도 돼요. `@events.quitting.add_listener` 줄 위에 메뉴판만 보는 손님을 더해요.
+느린 5%가 `0ms`이고 `/products` 줄의 `# reqs`가 0이면, 로그인을 기다리느라 상품 목록을 한 번도 요청하지 못했다는 뜻이에요. 0이 아니면 `-t 4s`로 줄여 봐요. `spawn rate is very high`라는 경고는 200명을 한꺼번에 보내서 나오는 것이라 무시해도 돼요. `@events.quitting.add_listener` 줄 위에 상품 목록만 보는 고객을 더해요.
 
 ```python
 class Viewer(HttpUser):
@@ -281,8 +281,8 @@ class Viewer(HttpUser):
     fixed_count = 10
 
     @task
-    def read_menus(self):
-        self.client.get("/menus")
+    def read_products(self):
+        self.client.get("/products")
 ```
 
 서버를 새로 켜고 `-t 20s`로 다시 보내 봐요. 이번에는 느린 5%가 몇 초로 나와요. `dependencies=slow` 두 곳을 되돌리고 한 번 더 보내서 비교해요. 끝나면 `locustfile.py`를 다시 커밋해요.
@@ -295,9 +295,9 @@ class Viewer(HttpUser):
 docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHERE datname = 'shop_e2e'"
 ```
 
-### 변형: 사장님도 들어와요
+### 변형: 관리자도 들어와요
 
-사장님 한 명이 가게를 보고 있어요. `Boss` 클래스를 만들어 `boss`로 로그인하고, 3~5초마다 `/orders`를 보게 해요. 200명이 몰릴 때 사장님의 주문 목록은 얼마나 걸리나요? 힌트: `boss` 계정은 `e2e_reset.py`가 이미 만들어 둬서 가입하지 않아도 돼요. `fixed_count`는 1이고, `name`으로 손님의 `/orders`와 따로 세요.
+관리자 한 명이 쇼핑몰을 보고 있어요. `Boss` 클래스를 만들어 `boss`로 로그인하고, 3~5초마다 `/orders`를 보게 해요. 200명이 몰릴 때 관리자의 주문 목록은 얼마나 걸리나요? 힌트: `boss` 계정은 `e2e_reset.py`가 이미 만들어 둬서 가입하지 않아도 돼요. `fixed_count`는 1이고, `name`으로 고객의 `/orders`와 따로 세요.
 
 ## 명령어 요약
 
@@ -314,22 +314,22 @@ docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHE
 | 보이는 것 | 원인 | 해결 |
 | --- | --- | --- |
 | `ConnectionRefusedError` | 서버가 안 켜졌어요 | 첫 번째 터미널에서 `fastapi run`을 켜요 |
-| `KeyError: 'access_token'` | 로그인이 거절됐어요 | `uv run locust Guest --headless -u 1 -r 1 -t 5s --only-summary`로 한 명만 보내 `# fails`를 봐요 |
+| `KeyError: 'access_token'` | 로그인이 거절됐어요 | `uv run locust Customer --headless -u 1 -r 1 -t 5s --only-summary`로 한 명만 보내 `# fails`를 봐요 |
 | 연습용 앱에 `load-`로 시작하는 사용자가 생겼어요 | 서버를 `--env-file` 없이 켰어요 | 서버를 끄고 `uv run --env-file .env.load fastapi run --host 127.0.0.1`로 다시 켜요 |
 | `테스트용 저장소가 아니라서 지우지 않았어요` | `--env-file`을 빼먹었어요 | `uv run --env-file .env.load e2e_reset.py` |
 | `database "shop_e2e" does not exist` | 25강의 데이터베이스가 없어요 | `docker exec my-pg createdb -U postgres shop_e2e` |
-| 느린 5%가 `0ms`인데 통과해요 | 메뉴판을 한 번도 못 쟀어요 | `# reqs`를 보고 `Viewer`를 넣어요 |
+| 느린 5%가 `0ms`인데 통과해요 | 상품 목록을 한 번도 못 쟀어요 | `# reqs`를 보고 `Viewer`를 넣어요 |
 | 돌릴 때마다 숫자가 많이 달라요 | 다른 프로그램도 CPU를 써요 | 프로그램을 닫고 세 번 재서 가운데 값을 써요 |
 | `429`가 나와요 | 한 이름으로 여러 번 로그인했어요 | 이름에 `uuid4`를 넣어요 |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s225`예요. 25강 끝(`s224`)에 `locustfile.py`를 더하고 `auth.py`를 고쳤어요. `demo.py`는 25분쯤 걸리고 8000번을 써요. 5분짜리 테스트가 들어 있어요. 재는 동안 다른 프로그램을 돌리지 않아요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s225`예요. 25강 끝(`s224`)에 `locustfile.py`를 더하고 `auth.py`를 고쳤어요. `demo.py`는 25분쯤 걸리고 8000번을 써요. 5분짜리 테스트가 들어 있어요. 재는 동안 다른 프로그램을 돌리지 않아요.
 
 ```bash
-PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis APP=~/my-cafe python3 tools/demo.py
-CAFE_API=~/cafe-api node tools/shots.js && python3 tools/gen.py slides && python3 tools/practice.py
+PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis APP=~/my-shop python3 tools/demo.py
+SHOP_API=~/shop-api node tools/shots.js && python3 tools/gen.py slides && python3 tools/practice.py
 ```
 
 - 버전: Locust 2.49.0, uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, PostgreSQL 18.7, Redis 8. 2026년 12월 30일에 코어 네 개짜리 Linux에서 실행했어요.

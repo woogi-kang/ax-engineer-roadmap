@@ -1,11 +1,11 @@
 """Generates every slide of the deck "PostgreSQL에 저장하기" (FastAPI 8강) and slides/deck.json.
 
-Story: 7강 ended with a full menu CRUD kept in two Python lists. Saving main.py makes `fastapi dev` restart the server
-process, and the 유자차 just registered and its order are gone. The lists live only in that process's memory; 1강's
+Story: 7강 ended with a full product CRUD kept in two Python lists. Saving main.py makes `fastapi dev` restart the server
+process, and the 지우개 just registered and its order are gone. The lists live only in that process's memory; 1강's
 orders.json file is not a fix once many requests write at once. Docker와 데이터베이스 4강 gave the reason for a database.
 Part 1: the lost data. Part 2: the big picture (curl, FastAPI, psycopg, PostgreSQL) and one connection per request.
-Part 3: my-pg, cafe.sql (two tables, IDENTITY, REFERENCES), `uv add "psycopg[binary]"`, the DSN. Part 4: get_conn with
-`yield` and `conn=Depends(get_conn)`. Part 5: every route function turned into SQL (MENU_COLS with AS "soldOut", %s,
+Part 3: my-pg, shop.sql (two tables, IDENTITY, REFERENCES), `uv add "psycopg[binary]"`, the DSN. Part 4: get_conn with
+`yield` and `conn=Depends(get_conn)`. Part 5: every route function turned into SQL (PRODUCT_COLS with AS "soldOut", %s,
 RETURNING, fetchone/fetchall) and %s against an f-string. Part 6: one request = one with block = one transaction, and the
 foreign key error caught with 1강's try/except. Part 7: errors. Part 8: real situations. Then trouble and recap.
 
@@ -210,7 +210,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -348,7 +348,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="main.py", lh=1.5):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang="PY", min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang="PY", min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

@@ -6,29 +6,29 @@
   {
    "id": "crowd",
    "page": 3,
-   "part": "손님 150명이 오자 500이 나가요",
-   "title": "손님 50명과 150명 보내기",
+   "part": "고객 150명이 오자 500이 나가요",
+   "title": "고객 50명과 150명 보내기",
    "steps": [
     {
-     "cmd": "uv run load.py 50 1500 /menus/1",
+     "cmd": "uv run load.py 50 1500 /products/1",
      "out": [
       "받은 답      200 1500번",
       "걸린 시간    7.2초, 1초에 209번",
-      "가운데 손님  233ms",
+      "가운데 고객  233ms",
       "느린 5%      303ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "50명까지는 모두 200이에요."
     },
     {
-     "cmd": "uv run load.py 150 1500 /menus/1",
+     "cmd": "uv run load.py 150 1500 /products/1",
      "out": [
       "받은 답      200 1019번, 500 250번, ReadError 231번",
       "걸린 시간    6.7초, 1초에 224번",
-      "가운데 손님  798ms",
+      "가운데 고객  798ms",
       "느린 5%      1046ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "150명이면 셋 중 하나가 답을 못 받아요. 내 컴퓨터에서 켠 서버에만 해요."
     }
    ]
@@ -36,7 +36,7 @@
   {
    "id": "limit",
    "page": 5,
-   "part": "손님 150명이 오자 500이 나가요",
+   "part": "고객 150명이 오자 500이 나가요",
    "title": "데이터베이스가 받는 연결 수 보기",
    "steps": [
     {
@@ -47,7 +47,7 @@
       " 100",
       "(1 row)"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "한꺼번에 100개까지예요."
     }
    ]
@@ -59,25 +59,25 @@
    "title": "풀만 넣고 40명과 60명 보내기",
    "steps": [
     {
-     "cmd": "uv run load.py 40 40 /menus/1",
+     "cmd": "uv run load.py 40 40 /products/1",
      "out": [
       "받은 답      200 40번",
       "걸린 시간    0.1초, 1초에 280번",
-      "가운데 손님  91ms",
+      "가운데 고객  91ms",
       "느린 5%      123ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "40명은 괜찮아요."
     },
     {
-     "cmd": "uv run load.py 60 60 /menus/1",
+     "cmd": "uv run load.py 60 60 /products/1",
      "out": [
       "받은 답      500 40번, 200 20번",
       "걸린 시간    5.2초, 1초에 11번",
-      "가운데 손님  5140ms",
+      "가운데 고객  5140ms",
       "느린 5%      5211ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "60명이면 5초를 멈췄다가 500이에요."
     }
    ]
@@ -89,25 +89,25 @@
    "title": "번호표를 세운 뒤 다시 보내기",
    "steps": [
     {
-     "cmd": "uv run load.py 60 60 /menus/1",
+     "cmd": "uv run load.py 60 60 /products/1",
      "out": [
       "받은 답      200 60번",
       "걸린 시간    0.2초, 1초에 269번",
-      "가운데 손님  141ms",
+      "가운데 고객  141ms",
       "느린 5%      198ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "앞에서 멈췄던 60명이에요."
     },
     {
-     "cmd": "uv run load.py 150 1500 /menus/1",
+     "cmd": "uv run load.py 150 1500 /products/1",
      "out": [
       "받은 답      200 1500번",
       "걸린 시간    4.5초, 1초에 330번",
-      "가운데 손님  445ms",
+      "가운데 고객  445ms",
       "느린 5%      486ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "1,500번이 모두 200이에요."
     }
    ]
@@ -124,7 +124,7 @@
       "가장 빠른 답  200  1.0초",
       "가장 늦은 답  200  3.1초"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "하나를 같이 쓰고 자리가 100개일 때예요."
     },
     {
@@ -133,7 +133,7 @@
       "가장 빠른 답  200  1.0초",
       "가장 늦은 답  200  1.2초"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "자리를 300개로 맞춘 뒤예요."
     }
    ]
@@ -157,7 +157,7 @@
       "",
       "{\"status\":\"ok\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "켜져 있을 때예요."
     },
     {
@@ -173,7 +173,7 @@
       "",
       "{\"detail\":\"데이터베이스에 닿지 않아요\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "docker stop my-pg로 끈 뒤예요."
     },
     {
@@ -189,7 +189,7 @@
       "",
       "{\"status\":\"ok\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "docker start my-pg로 켜고 몇 초 뒤예요."
     }
    ]
@@ -201,33 +201,33 @@
    "title": "프록시가 붙이는 헤더 흉내 내기",
    "steps": [
     {
-     "cmd": "curl -i localhost:8000/menus/",
+     "cmd": "curl -i localhost:8000/products/",
      "out": [
       "HTTP/1.1 307 Temporary Redirect",
       "date: Mon, 28 Dec 2026 07:30:34 GMT",
       "server: uvicorn",
       "content-length: 0",
-      "location: http://localhost:8000/menus",
+      "location: http://localhost:8000/products",
       "x-request-id: e2baea0d",
       "vary: Origin",
       ""
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "location이 http로 시작해요."
     },
     {
-     "cmd": "curl -i localhost:8000/menus/ -H 'X-Forwarded-For: 203.0.113.7' -H 'X-Forwarded-Proto: https'",
+     "cmd": "curl -i localhost:8000/products/ -H 'X-Forwarded-For: 203.0.113.7' -H 'X-Forwarded-Proto: https'",
      "out": [
       "HTTP/1.1 307 Temporary Redirect",
       "date: Mon, 28 Dec 2026 07:30:35 GMT",
       "server: uvicorn",
       "content-length: 0",
-      "location: https://localhost:8000/menus",
+      "location: https://localhost:8000/products",
       "x-request-id: e6e18217",
       "vary: Origin",
       ""
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "https로 바뀌었어요."
     }
    ]
@@ -239,14 +239,14 @@
    "title": "서버 네 개로 같은 시험 하기",
    "steps": [
     {
-     "cmd": "uv run load.py 150 1500 /menus/1",
+     "cmd": "uv run load.py 150 1500 /products/1",
      "out": [
       "받은 답      200 1500번",
       "걸린 시간    1.6초, 1초에 910번",
-      "가운데 손님  107ms",
+      "가운데 고객  107ms",
       "느린 5%      424ms부터"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "uv run fastapi run --workers 4로 켰어요."
     },
     {
@@ -257,7 +257,7 @@
       "    40",
       "(1 row)"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "서버 네 개에 연결 열 개씩이에요."
     }
    ]

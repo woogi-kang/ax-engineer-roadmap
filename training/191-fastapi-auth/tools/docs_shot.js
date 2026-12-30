@@ -12,7 +12,7 @@ const [port, out] = process.argv.slice(2);
   await page.waitForSelector('.modal-ux input');
   const inputs = page.locator('.modal-ux input[type=text]');
   await inputs.nth(0).fill('haneul');
-  await page.locator('.modal-ux input[type=password]').first().fill('cafe-pass-1');
+  await page.locator('.modal-ux input[type=password]').first().fill('shop-pass-1');
   await page.screenshot({ path: `${out}/authorize.png` });
   await page.locator('.modal-ux button.authorize').click();
   await page.waitForSelector('.modal-ux button:has-text("Logout")');

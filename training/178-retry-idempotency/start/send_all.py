@@ -14,7 +14,7 @@ if __name__ == "__main__":
     with open("orders.json", encoding="utf-8") as f:
         orders = json.load(f)
     for row in orders:
-        order = {"menuId": row["menuId"], "qty": row["qty"]}
+        order = {"productId": row["productId"], "qty": row["qty"]}
         print(row["key"], order)
         status, text, tries = send(row["key"], order)
         if status != 201:

@@ -6,7 +6,7 @@ tools/verify.py of a lesson:     from lessoncheck import *; verify(__file__, end
 import json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-STEPS = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps")
 ANSI = re.compile(r"\x1b\][^\x1b\x07]*(?:\x1b\\|\x07)|\x1b\[[0-9;?]*[A-Za-z]")
 
 
@@ -15,7 +15,7 @@ def _read(*p):
         return f.read()
 
 
-def step(scene, i=0, note=None, cwd="~/cafe-api", cut=None):
+def step(scene, i=0, note=None, cwd="~/shop-api", cut=None):
     """Step i of a scene in res.json. SQL typed in psql gets psql's prompt. cut keeps only the first lines (say so in the note)."""
     return (scene, i, note, cwd, cut)
 
@@ -63,7 +63,7 @@ def practice(here, cells):
 def verify(here, end, files=(), ports=(), whole=(), extra_code=()):
     """Every slide exists, README's 구성 matches the deck, README's code is the lesson's own code, handed-out files equal the end code,
     quiz and practice pages lie in their part, and nothing made on this machine is left in the results. With a project folder as
-    argument (a student's ~/cafe-api after the README) it also compares that project with the end code."""
+    argument (a student's ~/shop-api after the README) it also compares that project with the end code."""
     here = os.path.dirname(os.path.abspath(here))
     ch = os.path.dirname(here)
     endp = os.path.join(STEPS, end)
@@ -133,7 +133,7 @@ def verify(here, end, files=(), ports=(), whole=(), extra_code=()):
     made = [os.path.join(ch, "slides", f) for f in os.listdir(os.path.join(ch, "slides"))] + [os.path.join(here, "out", "res.json")] + [os.path.join(ch, f) for f in ("quiz.json", "practice.json", "README.md")]
     for f in made:
         t = re.sub(r"base64,[A-Za-z0-9+/=]+", "", _read(f))
-        for m in set(re.findall(rf"/private/\S{{0,40}}|scratchpad|cafelab-|/Users/(?!haneul)\w+|/tmp/(?!pytest)\w+|/home/\w+|\b{home}@", t)):
+        for m in set(re.findall(rf"/private/\S{{0,40}}|scratchpad|shoplab-|/Users/(?!haneul)\w+|/tmp/(?!pytest)\w+|/home/\w+|\b{home}@", t)):
             bad.append(f"{os.path.basename(f)}: local path or name {m}")
         if not f.endswith("README.md"):
             for n in ports:

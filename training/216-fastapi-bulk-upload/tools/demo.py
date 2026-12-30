@@ -1,12 +1,12 @@
 """Runs every command of FastAPI 22강 (여러 장을 나눠 처리하기) for real and saves the outputs to tools/out/res.json.
 
-The project starts as ~/cafe-api stands at the end of 21강 (s215) and ends as s216. First twenty photos go in one request, then one by one,
+The project starts as ~/shop-api stands at the end of 21강 (s215) and ends as s216. First twenty photos go in one request, then one by one,
 then the shrinking moves to worker.py, one worker and more. Memory is the most one process of the server used (VmHWM).
 Usage: PG_CONTAINER=lab-pg PG_PORT=55414 REDIS_CONTAINER=lab-rd REDIS_PORT=56414 API_PORT=8066 UV=… python3 tools/demo.py
 """
 import os, re, statistics, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from cafelab import Lab, Server, edit, step_file
+from shoplab import Lab, Server, edit, step_file
 
 lab = Lab(__file__, start="s215", end="s216", api=8066)
 for f in ("send_photos.py", "compare_shrink.py", "make_photos.py"):
@@ -14,27 +14,27 @@ for f in ("send_photos.py", "compare_shrink.py", "make_photos.py"):
 OLD = step_file("s215", "photos.py")
 ALL = '''
 
-@router.post("/menus/{menu_id}/photos/all", status_code=201, dependencies=[Depends(get_admin)])
+@router.post("/products/{product_id}/photos/all", status_code=201, dependencies=[Depends(get_admin)])
 def upload_all(
-    menu_id: int, files: list[UploadFile], conn=Depends(get_conn, scope="function")
+    product_id: int, files: list[UploadFile], conn=Depends(get_conn, scope="function")
 ) -> list[Photo]:
-    return [upload_photo(menu_id, file, conn) for file in files]
+    return [upload_photo(product_id, file, conn) for file in files]
 '''
-BIG = ALL.replace('''@router.post("/menus/{menu_id}/photos/all", status_code=201, dependencies=[Depends(get_admin)])
+BIG = ALL.replace('''@router.post("/products/{product_id}/photos/all", status_code=201, dependencies=[Depends(get_admin)])
 ''', '''@router.post(
-    "/menus/{menu_id}/photos/all",
+    "/products/{product_id}/photos/all",
     status_code=201,
     dependencies=[Depends(get_admin)],
     max_body_size=100 * 1024 * 1024,
 )
 ''')
 EACH = BIG.replace(''' -> list[Photo]:
-    return [upload_photo(menu_id, file, conn) for file in files]
+    return [upload_photo(product_id, file, conn) for file in files]
 ''', ''':
     results = []
     for file in files:
         try:
-            photo = upload_photo(menu_id, file, conn)
+            photo = upload_photo(product_id, file, conn)
             results.append({"name": file.filename, "id": photo["id"]})
         except HTTPException as error:
             results.append({"name": file.filename, "error": error.detail})
@@ -95,7 +95,7 @@ def waited(name, cmd, times=3, code=None):
 
 lab.project()
 lab.sql_file("DROP TABLE IF EXISTS photos;")
-lab.sql_file(step_file("s215", "cafe.sql") + step_file("s215", "photos.sql"))
+lab.sql_file(step_file("s215", "shop.sql") + step_file("s215", "photos.sql"))
 for f in ("send_photos.py", "compare_shrink.py", "make_photos.py"):
     lab.write(f, lab.code[f])
 lab.sh("uv run make_photos.py")
@@ -104,12 +104,12 @@ lab.steps("samples", ["uv run make_photos.py 20 | tail -4"])
 import base64, io
 from PIL import Image, ImageOps
 for k in range(1, 9):
-    im = ImageOps.exif_transpose(Image.open(os.path.join(lab.proj, "samples", f"menu{k:02d}.jpg"))).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(os.path.join(lab.proj, "samples", f"product{k:02d}.jpg"))).convert("RGB")
     im.thumbnail((360, 360))
     box = io.BytesIO()
     im.save(box, "JPEG", quality=80)
     lab.facts.setdefault("pics", {})[f"m{k}"] = [im.width, im.height, base64.b64encode(box.getvalue()).decode()]
-lab.facts["bytes"] = sum(os.path.getsize(os.path.join(lab.proj, "samples", f"menu{n:02d}.jpg")) for n in range(1, 21))
+lab.facts["bytes"] = sum(os.path.getsize(os.path.join(lab.proj, "samples", f"product{n:02d}.jpg")) for n in range(1, 21))
 lab.versions("pillow")
 
 # ---- part 1: many in one request ----
@@ -142,11 +142,11 @@ empty()
 srv = lab.server()
 lab.tokens()
 AUTH = ' -H "Authorization: Bearer $BOSS"'
-lab.steps("accept", ["curl -i -F file=@samples/latte.jpg localhost:8000/menus/1/photos" + AUTH, "curl localhost:8000/menus/1/photos", "ls inbox files"], srv)
+lab.steps("accept", ["curl -i -F file=@samples/pen.jpg localhost:8000/products/1/photos" + AUTH, "curl localhost:8000/products/1/photos", "ls inbox files"], srv)
 work = lab.server("uv run worker.py", port=1, ready="작업을 기다려요")
 time.sleep(2)
 lab.keep("worker1", "uv run worker.py", "\n".join(work.first + work.new_lines(0.5)))
-lab.steps("ready", ["curl localhost:8000/menus/1/photos", "ls inbox files"])
+lab.steps("ready", ["curl localhost:8000/products/1/photos", "ls inbox files"])
 lab.steps("mixed", [SEND + "4 10 samples/note.png samples/cut.jpg"])
 work.new_lines()
 

@@ -2,7 +2,7 @@
 and writes tools/out.json. tools/gen.py reads the same texts, so the code on a slide and the code that
 produced its output are one text.
 
-Each scene starts from a fresh copy of an empty uv project (cafe-orders, made by uv init), writes its
+Each scene starts from a fresh copy of an empty uv project (shop-orders, made by uv init), writes its
 files, runs its commands in order and records each output. "after" lists files whose contents are saved
 after the last command (to draw the file in the editor).
 """
@@ -22,13 +22,13 @@ RUN = "uv run main.py"
 
 # ---------- 1. why ----------
 W_LOST = '''orders = []
-orders.append("아메리카노 2")
+orders.append("스프링노트 2")
 print("오늘 주문:", len(orders), "건")
 print(orders)
 '''
 S("w-lost", M(W_LOST), [RUN, RUN])
 
-W_CRASH = '''qtys = ["2", "두 잔", "1"]
+W_CRASH = '''qtys = ["2", "두 개", "1"]
 for q in qtys:
     print(int(q), "잔 접수")
 print("오늘 주문 끝")
@@ -45,7 +45,7 @@ print(total("4500", 2))
 S("w-type", M(W_TYPE), [RUN])
 
 # ---------- 2. try / except ----------
-T_MIN = '''qtys = ["2", "두 잔", "1"]
+T_MIN = '''qtys = ["2", "두 개", "1"]
 for q in qtys:
     try:
         print(int(q), "잔 접수")
@@ -63,46 +63,46 @@ except ValueError:
     print("3. except 안")
 print("4. 다음 줄")
 '''
-S("t-flow-bad", M(T_FLOW.replace("{v}", "두 잔")), [RUN])
+S("t-flow-bad", M(T_FLOW.replace("{v}", "두 개")), [RUN])
 S("t-flow-ok", M(T_FLOW.replace("{v}", "2")), [RUN])
 
-T_KIND = '''menu = {"아메리카노": 4500, "라떼": 5000}
+T_KIND = '''product = {"스프링노트": 4500, "볼펜": 5000}
 try:
     qty = int("2")
-    price = menu["모카"]
+    price = product["필통"]
 except ValueError:
     print("숫자가 아니에요")
 print("다음 줄")
 '''
 S("t-kind", M(T_KIND), [RUN])
 
-T_MANY = '''menu = {"아메리카노": 4500, "라떼": 5000}
-orders = [("라떼", "2"), ("라떼", "두 잔"), ("모카", "1")]
+T_MANY = '''product = {"스프링노트": 4500, "볼펜": 5000}
+orders = [("볼펜", "2"), ("볼펜", "두 개"), ("필통", "1")]
 for name, q in orders:
     try:
-        print(name, menu[name] * int(q), "원")
+        print(name, product[name] * int(q), "원")
     except ValueError as e:
         print("수량 오류:", e)
     except KeyError as e:
-        print("없는 메뉴:", e)
+        print("없는 상품:", e)
 '''
 S("t-many", M(T_MANY), [RUN])
 
-T_FINALLY = '''menu = {"라떼": 5000}
+T_FINALLY = '''product = {"볼펜": 5000}
 
 
 def take(name, q):
     try:
-        print(menu[name] * int(q), "원")
+        print(product[name] * int(q), "원")
     except ValueError:
         print("다시 적어 주세요:", q)
     finally:
         print("진동벨을 드려요")
 
 
-take("라떼", "2")
-take("라떼", "두 잔")
-take("모카", "1")
+take("볼펜", "2")
+take("볼펜", "두 개")
+take("필통", "1")
 '''
 S("t-finally", M(T_FINALLY), [RUN])
 # the same print without finally, right after the try box: the last call stops before it
@@ -111,7 +111,7 @@ S("t-finally-off", M(T_FINALLY_OFF), [RUN])
 
 T_RAISE = '''def check_qty(qty):
     if qty < 1:
-        raise ValueError("수량은 1잔 이상이에요")
+        raise ValueError("수량은 1개 이상이에요")
     return qty
 
 
@@ -124,7 +124,7 @@ for qty in [2, 0, -3]:
 S("t-raise", M(T_RAISE), [RUN])
 T_RAISE_BARE = '''def check_qty(qty):
     if qty < 1:
-        raise ValueError("수량은 1잔 이상이에요")
+        raise ValueError("수량은 1개 이상이에요")
     return qty
 
 
@@ -134,21 +134,21 @@ S("t-raise-bare", M(T_RAISE_BARE), [RUN])
 
 # ---------- 3. files ----------
 F_WRITE = '''with open("orders.txt", "w", encoding="utf-8") as f:
-    f.write("아메리카노 2\\n")
-    f.write("라떼 1\\n")
+    f.write("스프링노트 2\\n")
+    f.write("볼펜 1\\n")
 print("저장했어요")
 '''
 S("f-write", M(F_WRITE), [RUN, "cat orders.txt"], after=["orders.txt"])
 
 F_APPEND = '''with open("orders.txt", "a", encoding="utf-8") as f:
-    f.write("아메리카노 2\\n")
+    f.write("스프링노트 2\\n")
 print("한 줄 더했어요")
 '''
 S("f-append", M(F_APPEND), [RUN, RUN, "cat orders.txt"], after=["orders.txt"])
 F_W2 = F_APPEND.replace('"a"', '"w"').replace("한 줄 더했어요", "한 줄 적었어요")
 S("f-w2", M(F_W2), [RUN, RUN, "cat orders.txt"], after=["orders.txt"])
 
-ORD_TXT = "아메리카노 2\n라떼 1\n모카 3\n"
+ORD_TXT = "스프링노트 2\n볼펜 1\n필통 3\n"
 F_READ = '''with open("orders.txt", encoding="utf-8") as f:
     text = f.read()
 print(text)
@@ -161,8 +161,8 @@ F_LINES_RAW = '''with open("orders.txt", encoding="utf-8") as f:
 S("f-lines-raw", {"main.py": F_LINES_RAW, "orders.txt": ORD_TXT}, [RUN])
 F_LINES = '''with open("orders.txt", encoding="utf-8") as f:
     for line in f:
-        menu, qty = line.strip().split()
-        print(f"{menu}: {int(qty)}잔")
+        product, qty = line.strip().split()
+        print(f"{product}: {int(qty)}개")
 '''
 S("f-lines", {"main.py": F_LINES, "orders.txt": ORD_TXT}, [RUN])
 
@@ -182,20 +182,20 @@ print("읽은 글자 수:", len(text))
 S("f-notfound-bare", M(F_NOTFOUND_BARE), [RUN])
 
 # ---------- 4. JSON ----------
-J_WHY = '''order = {"menu": "라떼", "qty": 2}
+J_WHY = '''order = {"product": "볼펜", "qty": 2}
 with open("order.txt", "w", encoding="utf-8") as f:
     f.write(str(order))
 
 with open("order.txt", encoding="utf-8") as f:
     back = f.read()
 print(back)
-print(back["menu"])
+print(back["product"])
 '''
 S("j-why", M(J_WHY), [RUN])
 
 J_DUMP = '''import json
 
-orders = [{"menu": "아메리카노", "qty": 2}, {"menu": "라떼", "qty": 1}]
+orders = [{"product": "스프링노트", "qty": 2}, {"product": "볼펜", "qty": 1}]
 with open("orders.json", "w", encoding="utf-8") as f:
     json.dump(orders, f, ensure_ascii=False, indent=2)
 print("저장했어요")
@@ -205,11 +205,11 @@ S("j-dump-plain", M(J_DUMP.replace(", ensure_ascii=False, indent=2", "")), [RUN]
 
 ORD_JSON = '''[
   {
-    "menu": "아메리카노",
+    "product": "스프링노트",
     "qty": 2
   },
   {
-    "menu": "라떼",
+    "product": "볼펜",
     "qty": 1
   }
 ]'''
@@ -218,18 +218,18 @@ J_LOAD = '''import json
 with open("orders.json", encoding="utf-8") as f:
     orders = json.load(f)
 print(type(orders))
-print(orders[1]["menu"], orders[1]["qty"], "잔")
+print(orders[1]["product"], orders[1]["qty"], "잔")
 print("모두", sum([o["qty"] for o in orders]), "잔")
 '''
 S("j-load", {"main.py": J_LOAD, "orders.json": ORD_JSON}, [RUN])
 
 J_DUMPS = '''import json
 
-order = {"menu": "라떼", "qty": 2}
+order = {"product": "볼펜", "qty": 2}
 text = json.dumps(order, ensure_ascii=False)
 print(text, type(text))
 back = json.loads(text)
-print(back["menu"], type(back))
+print(back["product"], type(back))
 '''
 S("j-dumps", M(J_DUMPS), [RUN])
 
@@ -241,7 +241,7 @@ try:
 except FileNotFoundError:
     orders = []
 
-orders.append({"menu": "아메리카노", "qty": 2})
+orders.append({"product": "스프링노트", "qty": 2})
 
 with open("orders.json", "w", encoding="utf-8") as f:
     json.dump(orders, f, ensure_ascii=False, indent=2)
@@ -259,63 +259,63 @@ print(total("4500", 2))
 '''
 S("h-min", M(H_MIN), [RUN])
 
-H_TYPES = '''name: str = "라떼"
+H_TYPES = '''name: str = "볼펜"
 price: int = 5000
 hot: bool = True
-menus: list[str] = ["아메리카노", "라떼"]
-stock: dict[str, int] = {"아메리카노": 30, "라떼": 12}
+products: list[str] = ["스프링노트", "볼펜"]
+stock: dict[str, int] = {"스프링노트": 30, "볼펜": 12}
 print(name, price, hot)
-print(menus, stock)
+print(products, stock)
 '''
 S("h-types", M(H_TYPES), [RUN])
 
-H_NONE = '''MENU: dict[str, int] = {"아메리카노": 4500, "라떼": 5000}
+H_NONE = '''PRODUCT: dict[str, int] = {"스프링노트": 4500, "볼펜": 5000}
 
 
 def find_price(name: str) -> int | None:
-    return MENU.get(name)
+    return PRODUCT.get(name)
 
 
-def order_line(menu: str, qty: int = 1, memo: str | None = None) -> str:
-    line = f"{menu} {qty}잔"
+def order_line(product: str, qty: int = 1, memo: str | None = None) -> str:
+    line = f"{product} {qty}개"
     if memo:
         line = line + f" ({memo})"
     return line
 
 
-print(find_price("라떼"), find_price("모카"))
-print(order_line("라떼"))
-print(order_line("라떼", 2, "얼음 적게"))
+print(find_price("볼펜"), find_price("필통"))
+print(order_line("볼펜"))
+print(order_line("볼펜", 2, "얼음 적게"))
 '''
 S("h-none", M(H_NONE), [RUN])
 
 H_CLASS = '''class Order:
-    def __init__(self, menu: str, qty: int = 1) -> None:
-        self.menu = menu
+    def __init__(self, product: str, qty: int = 1) -> None:
+        self.product = product
         self.qty = qty
 
     def total(self, price: int) -> int:
         return price * self.qty
 
 
-o = Order("라떼", 2)
-print(o.menu, o.total(5000))
+o = Order("볼펜", 2)
+print(o.product, o.total(5000))
 '''
 S("h-class", M(H_CLASS), [RUN])
 
 # ---------- 6. errors ----------
 E_OVER = '''with open("orders.txt", "w", encoding="utf-8") as f:
-    f.write("모카 1\\n")
+    f.write("필통 1\\n")
 '''
-S("e-over", {"main.py": E_OVER, "orders.txt": "아메리카노 2\n라떼 1\n"}, ["cat orders.txt", RUN, "cat orders.txt"])
+S("e-over", {"main.py": E_OVER, "orders.txt": "스프링노트 2\n볼펜 1\n"}, ["cat orders.txt", RUN, "cat orders.txt"])
 
 E_NOTW = '''with open("orders.txt", encoding="utf-8") as f:
-    f.write("모카 1\\n")
+    f.write("필통 1\\n")
 '''
-S("e-notw", {"main.py": E_NOTW, "orders.txt": "아메리카노 2\n"}, [RUN])
+S("e-notw", {"main.py": E_NOTW, "orders.txt": "스프링노트 2\n"}, [RUN])
 E_CLOSED = '''with open("orders.txt", "w", encoding="utf-8") as f:
-    f.write("아메리카노 2\\n")
-f.write("라떼 1\\n")
+    f.write("스프링노트 2\\n")
+f.write("볼펜 1\\n")
 '''
 S("e-closed", M(E_CLOSED), [RUN])
 E_INT = '''qty = 2
@@ -332,8 +332,8 @@ with open("orders.json", encoding="utf-8") as f:
     orders = json.load(f)
 print(orders)
 '''
-S("e-comma", {"main.py": E_JSON_LOAD, "orders.json": '[{"menu": "라떼", "qty": 2},]'}, [RUN])
-S("e-quote", {"main.py": E_JSON_LOAD, "orders.json": "[{'menu': '라떼', 'qty': 2}]"}, [RUN])
+S("e-comma", {"main.py": E_JSON_LOAD, "orders.json": '[{"product": "볼펜", "qty": 2},]'}, [RUN])
+S("e-quote", {"main.py": E_JSON_LOAD, "orders.json": "[{'product': '볼펜', 'qty': 2}]"}, [RUN])
 
 E_BROAD = '''import json
 
@@ -369,21 +369,21 @@ def save_orders(orders: list[dict]) -> None:
 X_MAIN = '''from store import load_orders, save_orders
 
 
-def add_order(menu: str, qty: int) -> int:
+def add_order(product: str, qty: int) -> int:
     if qty < 1:
-        raise ValueError("수량은 1잔 이상이에요")
+        raise ValueError("수량은 1개 이상이에요")
     orders = load_orders()
-    orders.append({"menu": menu, "qty": qty})
+    orders.append({"product": product, "qty": qty})
     save_orders(orders)
     return len(orders)
 
 
-for menu, qty in [("아메리카노", 2), ("라떼", 0), ("모카", 1)]:
+for product, qty in [("스프링노트", 2), ("볼펜", 0), ("필통", 1)]:
     try:
-        count = add_order(menu, qty)
-        print(f"{menu} 접수, 지금까지 {count}건")
+        count = add_order(product, qty)
+        print(f"{product} 접수, 지금까지 {count}건")
     except ValueError as e:
-        print(f"{menu} 접수 안 함: {e}")
+        print(f"{product} 접수 안 함: {e}")
 '''
 S("x-orders", {"store.py": STORE, "main.py": X_MAIN}, [RUN, RUN], after=["orders.json"])
 
@@ -392,23 +392,23 @@ X_SUM = '''import json
 from store import load_orders
 
 
-def count_by_menu(orders: list[dict]) -> dict[str, int]:
+def count_by_product(orders: list[dict]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for o in orders:
-        counts[o["menu"]] = counts.get(o["menu"], 0) + o["qty"]
+        counts[o["product"]] = counts.get(o["product"], 0) + o["qty"]
     return counts
 
 
 try:
-    print(count_by_menu(load_orders()))
+    print(count_by_product(load_orders()))
 except json.JSONDecodeError as e:
     print("orders.json이 깨졌어요:", e)
 '''
 X_JSON_OK = '''[
-  {"menu": "아메리카노", "qty": 2},
-  {"menu": "모카", "qty": 1},
-  {"menu": "아메리카노", "qty": 2},
-  {"menu": "모카", "qty": 1}
+  {"product": "스프링노트", "qty": 2},
+  {"product": "필통", "qty": 1},
+  {"product": "스프링노트", "qty": 2},
+  {"product": "필통", "qty": 1}
 ]'''
 X_JSON_BAD = X_JSON_OK.replace('"qty": 1}\n]', '"qty": 1},\n]')
 S("x-sum", {"store.py": STORE, "summary.py": X_SUM, "orders.json": X_JSON_OK}, ["uv run summary.py"])

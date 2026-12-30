@@ -60,7 +60,7 @@
       "start": "testfirst"
     },
     "p4": {
-      "description": "손님과 주방을 함께 열기",
+      "description": "고객과 출고를 함께 열기",
       "start": "twopeople"
     },
     "p5": {

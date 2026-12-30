@@ -6,32 +6,32 @@
   {
    "id": "loadpy",
    "page": 5,
-   "part": "점심시간에만 느린 메뉴판",
-   "title": "메뉴판 하나만 쉬지 않고 부르기",
+   "part": "점심시간에만 느린 상품 목록",
+   "title": "상품 목록 하나만 쉬지 않고 부르기",
    "steps": [
     {
-     "cmd": "uv run load.py 50 1500 /menus",
+     "cmd": "uv run load.py 50 1500 /products",
      "out": [
       "받은 답      200 1500번",
       "걸린 시간    2.2초, 1초에 678번",
-      "가운데 손님  72ms",
+      "가운데 고객  72ms",
       "느린 5%      79ms부터"
      ],
-     "cwd": "~/cafe-api",
-     "note": "모두 200이고 빨라요. 로그인하는 손님이 없어요."
+     "cwd": "~/shop-api",
+     "note": "모두 200이고 빨라요. 로그인하는 고객이 없어요."
     }
    ]
   },
   {
    "id": "env",
    "page": 7,
-   "part": "손님을 코드로 적기",
+   "part": "고객을 코드로 적기",
    "title": "테스트용 설정 파일 만들기",
    "steps": [
     {
      "cmd": "sed 's/shop_demo/shop_e2e/; /REDIS_URL/d' .env > .env.load\necho 'REDIS_URL=redis://localhost:6379/2' >> .env.load",
      "out": [],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "데이터베이스 이름과 Redis 칸만 바꾼 파일이에요."
     },
     {
@@ -41,7 +41,7 @@
       "ALLOW_ORIGIN=http://localhost:5173",
       "REDIS_URL=redis://localhost:6379/2"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "비밀번호는 가리고 봤어요."
     }
    ]
@@ -49,23 +49,23 @@
   {
    "id": "alone",
    "page": 18,
-   "part": "메뉴판이 왜 기다릴까",
+   "part": "상품 목록이 왜 기다릴까",
    "title": "아무도 없을 때 한 번씩 재기",
    "steps": [
     {
-     "cmd": "curl -s -o /dev/null -w \"%{time_total}초\\n\" localhost:8000/menus",
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초\\n\" localhost:8000/products",
      "out": [
       "0.001846초"
      ],
-     "cwd": "~/cafe-api",
-     "note": "메뉴판이에요."
+     "cwd": "~/shop-api",
+     "note": "상품 목록이에요."
     },
     {
-     "cmd": "curl -s -o /dev/null -w \"%{time_total}초\\n\" localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초\\n\" localhost:8000/token -d \"username=haneul\" -d \"password=shop-pass-1\"",
      "out": [
       "0.042769초"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "로그인이에요. 비밀번호를 계산하느라 오래 걸려요."
     }
    ]
@@ -76,7 +76,7 @@
    "part": "숫자를 읽고 기준 정하기",
    "title": "느린 5% 직접 구하기",
    "kind": "python",
-   "code": "# 메뉴판을 연 손님 스무 명이 기다린 시간이에요 (ms)\ntimes = [3, 4, 2, 3, 900, 3, 5, 2, 3, 4, 3, 1400, 2, 3, 3, 4, 2, 3, 5, 3]\n\n\ndef percentile(times, percent):\n    ordered = times\n    return ordered[len(ordered) * percent // 100 - 1]\n\n\nprint(\"평균\", sum(times) // len(times))\nprint(\"50%\", percentile(times, 50))\nprint(\"95%\", percentile(times, 95))\n",
+   "code": "# 상품 목록을 연 고객 스무 명이 기다린 시간이에요 (ms)\ntimes = [3, 4, 2, 3, 900, 3, 5, 2, 3, 4, 3, 1400, 2, 3, 3, 4, 2, 3, 5, 3]\n\n\ndef percentile(times, percent):\n    ordered = times\n    return ordered[len(ordered) * percent // 100 - 1]\n\n\nprint(\"평균\", sum(times) // len(times))\nprint(\"50%\", percentile(times, 50))\nprint(\"95%\", percentile(times, 95))\n",
    "expect": [
     "평균 117",
     "50% 3",
@@ -93,24 +93,24 @@
     {
      "cmd": "uv run locust --headless -u 50 -r 50 -t 15s --only-summary",
      "out": [
-      "메뉴판 느린 5% 1000ms, 실패 0.0%",
+      "상품 목록 느린 5% 1000ms, 실패 0.0%",
       "Type  Name        # reqs  # fails     Med",
-      "GET   /menus         182        0       3",
+      "GET   /products         182        0       3",
       "POST  /token          50        0    2000",
       "",
       "Type  Name           50%     90%     95%    100%",
-      "GET   /menus           3     370    1000    1600",
+      "GET   /products           3     370    1000    1600",
       "POST  /token        2000    2100    2100    2189"
      ],
-     "cwd": "~/cafe-api",
-     "note": "고치기 전이에요. 메뉴판의 50% 칸과 95% 칸을 견줘 봐요. Locust가 앞에 붙이는 시각과 컴퓨터 이름은 뺐고, 표의 뒤쪽 칸은 줄였어요."
+     "cwd": "~/shop-api",
+     "note": "고치기 전이에요. 상품 목록의 50% 칸과 95% 칸을 견줘 봐요. Locust가 앞에 붙이는 시각과 컴퓨터 이름은 뺐고, 표의 뒤쪽 칸은 줄였어요."
     },
     {
      "cmd": "echo $?",
      "out": [
       "1"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "0이면 기준 안, 1이면 기준을 넘었어요."
     }
    ]
@@ -118,44 +118,44 @@
   {
    "id": "turns",
    "page": 21,
-   "part": "메뉴판이 왜 기다릴까",
+   "part": "상품 목록이 왜 기다릴까",
    "title": "로그인만 따로 줄 세우기",
    "kind": "python",
-   "code": "TURNS = 10  # 연결 번호표\nLOGIN_MS = 45  # 로그인 하나가 비밀번호를 계산하는 시간\n\n\ndef menu_wait(logins):\n    holding = min(logins, TURNS)  # 로그인이 쥐고 있는 번호표\n    if holding < TURNS:\n        return 0  # 남은 표가 있으면 메뉴판은 바로 떠요\n    return logins // TURNS * LOGIN_MS  # 앞의 로그인이 다 지나가야 해요\n\n\nfor logins in (1, 50, 200):\n    print(f\"로그인 {logins}명일 때 메뉴판이 기다리는 시간 {menu_wait(logins)}ms\")\n",
+   "code": "TURNS = 10  # 연결 번호표\nLOGIN_MS = 45  # 로그인 하나가 비밀번호를 계산하는 시간\n\n\ndef product_wait(logins):\n    holding = min(logins, TURNS)  # 로그인이 쥐고 있는 번호표\n    if holding < TURNS:\n        return 0  # 남은 표가 있으면 상품 목록은 바로 떠요\n    return logins // TURNS * LOGIN_MS  # 앞의 로그인이 다 지나가야 해요\n\n\nfor logins in (1, 50, 200):\n    print(f\"로그인 {logins}명일 때 상품 목록이 기다리는 시간 {product_wait(logins)}ms\")\n",
    "expect": [
-    "로그인 1명일 때 메뉴판이 기다리는 시간 0ms",
-    "로그인 50명일 때 메뉴판이 기다리는 시간 0ms",
-    "로그인 200명일 때 메뉴판이 기다리는 시간 0ms"
+    "로그인 1명일 때 상품 목록이 기다리는 시간 0ms",
+    "로그인 50명일 때 상품 목록이 기다리는 시간 0ms",
+    "로그인 200명일 때 상품 목록이 기다리는 시간 0ms"
    ],
-   "diff": "로그인이 연결 번호표 열 장을 다 쥐어서 메뉴판이 기다려요. 로그인용 번호표 `LOGIN_TURNS = 2`를 만들고, `holding`이 그보다 커지지 않게 `min`에 넣어요. 계산을 간단하게 줄인 그림이라 실제 시간과는 달라요."
+   "diff": "로그인이 연결 번호표 열 장을 다 쥐어서 상품 목록이 기다려요. 로그인용 번호표 `LOGIN_TURNS = 2`를 만들고, `holding`이 그보다 커지지 않게 `min`에 넣어요. 계산을 간단하게 줄인 그림이라 실제 시간과는 달라요."
   },
   {
    "id": "after",
    "page": 23,
-   "part": "메뉴판이 왜 기다릴까",
+   "part": "상품 목록이 왜 기다릴까",
    "title": "고친 다음 똑같이 보내기",
    "steps": [
     {
      "cmd": "uv run locust --headless -u 50 -r 50 -t 15s --only-summary",
      "out": [
-      "메뉴판 느린 5% 6ms, 실패 0.0%",
+      "상품 목록 느린 5% 6ms, 실패 0.0%",
       "Type  Name        # reqs  # fails     Med",
-      "GET   /menus         196        0       3",
+      "GET   /products         196        0       3",
       "POST  /token          50        0    1900",
       "",
       "Type  Name           50%     90%     95%    100%",
-      "GET   /menus           3       5       6       8",
+      "GET   /products           3       5       6       8",
       "POST  /token        1900    1900    1900    1900"
      ],
-     "cwd": "~/cafe-api",
-     "note": "로그인 시간은 거의 그대로인데 메뉴판이 빨라졌어요. Locust가 앞에 붙이는 시각과 컴퓨터 이름은 뺐고, 표의 뒤쪽 칸은 줄였어요."
+     "cwd": "~/shop-api",
+     "note": "로그인 시간은 거의 그대로인데 상품 목록이 빨라졌어요. Locust가 앞에 붙이는 시각과 컴퓨터 이름은 뺐고, 표의 뒤쪽 칸은 줄였어요."
     },
     {
      "cmd": "echo $?",
      "out": [
       "0"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "0이면 기준 안, 1이면 기준을 넘었어요."
     }
    ]
@@ -169,9 +169,9 @@
     {
      "cmd": "uv run locust --headless -u 200 -r 200 -t 8s --only-summary",
      "out": [
-      "메뉴판 느린 5% 0ms, 실패 0.0%",
+      "상품 목록 느린 5% 0ms, 실패 0.0%",
       "Type  Name        # reqs  # fails     Med",
-      "GET   /menus           0        0       0",
+      "GET   /products           0        0       0",
       "POST  /token           5        0    6200",
       "POST  /users         187        0    4100",
       "",
@@ -179,15 +179,15 @@
       "POST  /token        6200    6450    6450    6450",
       "POST  /users        4100    7200    7600    7900"
      ],
-     "cwd": "~/cafe-api",
-     "note": "메뉴판을 잰 횟수가 0번이에요. 아무도 메뉴판까지 못 갔어요. Locust가 앞에 붙이는 시각과 컴퓨터 이름은 뺐고, 표의 뒤쪽 칸은 줄였어요."
+     "cwd": "~/shop-api",
+     "note": "상품 목록을 잰 횟수가 0번이에요. 아무도 상품 목록까지 못 갔어요. Locust가 앞에 붙이는 시각과 컴퓨터 이름은 뺐고, 표의 뒤쪽 칸은 줄였어요."
     },
     {
      "cmd": "echo $?",
      "out": [
       "0"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "0이면 기준 안, 1이면 기준을 넘었어요."
     }
    ]

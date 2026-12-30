@@ -26,7 +26,7 @@ def with_pool(pool, paths):
 
 
 if __name__ == "__main__":
-    paths = sorted(Path("samples").glob("menu*.jpg"))
+    paths = sorted(Path("samples").glob("product*.jpg"))
     measure("한 장씩 차례로 ", lambda: [shrink(path) for path in paths])
     measure("스레드 네 개   ", lambda: with_pool(ThreadPoolExecutor, paths))
     measure("프로세스 네 개 ", lambda: with_pool(ProcessPoolExecutor, paths))

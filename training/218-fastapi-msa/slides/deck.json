@@ -44,7 +44,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "사진 때문에 꺼진 메뉴판",
+      "description": "사진 때문에 꺼진 상품 목록",
       "start": "crash"
     },
     "p2": {

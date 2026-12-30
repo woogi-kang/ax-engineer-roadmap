@@ -1,6 +1,6 @@
 # FastAPI 14강 · 표 변경 기록과 ORM
 
-> `cafe.sql`을 다시 넣어 표를 바꾸면 손님의 주문이 모두 사라져요. 카페 API의 복사본에서 표를 파이썬 클래스(SQLAlchemy)로 옮기고, 표를 바꾸는 순서를 파일(Alembic)로 남겨서 주문을 지우지 않고 요청 사항 열을 더해요. 앞 강의의 SQL과 나란히 놓고 보면서 ORM이 나은 자리와 SQL이 나은 자리도 나눠요. `~/cafe-api`는 고치지 않아요.
+> `shop.sql`을 다시 넣어 표를 바꾸면 고객의 주문이 모두 사라져요. 쇼핑몰 API의 복사본에서 표를 파이썬 클래스(SQLAlchemy)로 옮기고, 표를 바꾸는 순서를 파일(Alembic)로 남겨서 주문을 지우지 않고 요청 사항 열을 더해요. 앞 강의의 SQL과 나란히 놓고 보면서 ORM이 나은 자리와 SQL이 나은 자리도 나눠요. `~/shop-api`는 고치지 않아요.
 
 <!-- curriculum:top -->
 
@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- [FastAPI 13강](../191-fastapi-auth) 끝의 `~/cafe-api`가 있어야 해요. 이 폴더를 복사해서 써요.
+- [FastAPI 13강](../191-fastapi-auth) 끝의 `~/shop-api`가 있어야 해요. 이 폴더를 복사해서 써요.
 - `CREATE TABLE`과 `ALTER TABLE`은 SQL 과목, `Depends`와 `get_conn`은 [8강](../136-fastapi-postgres), `.env`와 환경 변수는 [11강](../189-fastapi-structure), `conftest.py`는 [12강](../190-fastapi-testing)에서 배웠어요.
 - `my-pg` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg`를 쳐요. Windows는 Git Bash에서 쳐요. 이 교안의 화면은 리눅스에서 실행한 결과이고 경로만 `/Users/haneul`로 바꿔 적었어요. Mac과 Windows에서는 돌려 보지 못했어요. 비밀번호는 앞 강의와 같은 `cafe1234`로 적었어요. 다르게 정했다면 주소의 그 자리를 바꿔요.
 
@@ -29,8 +29,8 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 표를 다시 만들면 주문이 사라져요 | 3~5 | `cafe.sql`을 다시 넣은 장면, 한 곳에만 친 `ALTER TABLE`, 변경 파일이라는 답 |
-| 2 · 표를 파이썬 클래스로 적기 | 6~11 | 복사본과 새 데이터베이스, `.venv` 다시 만들기, `MenuRow`, `tables.py`, `engine`과 `Session` |
+| 1 · 표를 다시 만들면 주문이 사라져요 | 3~5 | `shop.sql`을 다시 넣은 장면, 한 곳에만 친 `ALTER TABLE`, 변경 파일이라는 답 |
+| 2 · 표를 파이썬 클래스로 적기 | 6~11 | 복사본과 새 데이터베이스, `.venv` 다시 만들기, `ProductRow`, `tables.py`, `engine`과 `Session` |
 | 3 · SQL과 나란히 보기 | 12~17 | 읽기, 한 줄 찾기, 넣기, 고치기, 지우기, ORM과 SQL 고르기 |
 | 4 · 표를 만드는 파일 | 18~22 | `alembic init`, 첫 변경 파일, `upgrade head`, `stamp head` |
 | 5 · 주문에 요청 사항 더하기 | 23~27 | `memo` 열, 주문이 있는 표에서 막히기, `server_default`, `history`와 `current` |
@@ -43,13 +43,13 @@
 
 ### 표를 바꾸는데 왜 파일이 필요한가요? (3~5쪽)
 
-`cafe.sql`은 `DROP TABLE`로 시작해서, 다시 넣으면 안에 든 주문까지 지워요. `ALTER TABLE`을 손으로 치면 주문은 남지만, 서버용 DB와 테스트용 DB와 동료의 DB 가운데 어디에 쳤는지 기록이 없어요. 그래서 바꾸는 순서를 파일로 적어 Git에 넣고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션이라고 불러요.
+`shop.sql`은 `DROP TABLE`로 시작해서, 다시 넣으면 안에 든 주문까지 지워요. `ALTER TABLE`을 손으로 치면 주문은 남지만, 서버용 DB와 테스트용 DB와 동료의 DB 가운데 어디에 쳤는지 기록이 없어요. 그래서 바꾸는 순서를 파일로 적어 Git에 넣고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션이라고 불러요.
 
 ### SQLAlchemy와 Alembic은 무엇을 하나요? (6~11쪽)
 
 SQLAlchemy는 표의 한 줄을 파이썬 객체 하나로 다루게 해 주는 ORM이에요. 파이썬에서 가장 많이 쓰는 ORM이라 회사 코드에서도 자주 만나요. FastAPI 공식 문서에는 SQLModel이 나오는데, SQLAlchemy 위에 Pydantic을 얹은 도구라 표를 적는 모양 말고는 거의 같은 방법으로 써요. `Base`를 물려받은 클래스 하나가 표 하나이고, `price: Mapped[int]` 한 줄이 열 하나예요. 기본 키나 외래 키처럼 더 적을 것이 있으면 `mapped_column(...)`을 붙여요.
 
-`models.py`의 `Menu`와 `tables.py`의 `MenuRow`는 하는 일이 달라요. `Menu`는 손님과 주고받는 JSON의 모양이고 값을 검사해요. `MenuRow`는 표의 모양이고 값을 검사하지 않아요. 경로 함수가 `MenuRow`를 돌려주면 FastAPI가 반환 타입 `Menu`에 있는 칸만 골라 내보내요. 반환 타입을 빼면 `password_hash` 같은 열까지 그대로 나가니 꼭 적어요.
+`models.py`의 `Product`와 `tables.py`의 `ProductRow`는 하는 일이 달라요. `Product`는 고객과 주고받는 JSON의 모양이고 값을 검사해요. `ProductRow`는 표의 모양이고 값을 검사하지 않아요. 경로 함수가 `ProductRow`를 돌려주면 FastAPI가 반환 타입 `Product`에 있는 칸만 골라 내보내요. 반환 타입을 빼면 `password_hash` 같은 열까지 그대로 나가니 꼭 적어요.
 
 Alembic은 그 클래스와 실제 표를 비교해 변경 파일을 만들고, DB마다 어느 파일까지 실행했는지 `alembic_version` 표에 적어 둬요. `engine`은 앱에 하나이고, `Session`은 요청마다 하나예요. 세션은 꺼낸 객체를 지켜보다가 `commit()` 때 달라진 것만 SQL로 보내요. 부르지 않으면 저장되지 않아요.
 
@@ -74,21 +74,21 @@ Alembic은 앞뒤 모양만 비교해요. 열 이름을 바꾸면 새 열을 더
 
 ### 1. 복사본 만들기
 
-`~/cafe-api`의 서버가 켜져 있으면 `Ctrl+C`로 꺼요. 복사한 `.venv`는 옛 폴더를 가리키니 지우고 다시 만들어요.
+`~/shop-api`의 서버가 켜져 있으면 `Ctrl+C`로 꺼요. 복사한 `.venv`는 옛 폴더를 가리키니 지우고 다시 만들어요.
 
 ```bash
-cp -r ~/cafe-api ~/cafe-orm
-cd ~/cafe-orm
+cp -r ~/shop-api ~/shop-orm
+cd ~/shop-orm
 rm -rf .venv
 uv sync
 uv add sqlalchemy alembic
 ```
 
-`rm -rf`는 되묻지 않고 지워요. 치기 전에 `pwd`로 `cafe-orm` 안인지 봐요. `cafe-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소를 가리켜요. 이 폴더에서는 커밋만 하고 올리지 않아요.
+`rm -rf`는 되묻지 않고 지워요. 치기 전에 `pwd`로 `shop-orm` 안인지 봐요. `shop-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소를 가리켜요. 이 폴더에서는 커밋만 하고 올리지 않아요.
 파일 일곱 개를 받아요. 중괄호 안의 이름을 차례로 받는 명령이라 한 줄로 쳐요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 데이터베이스에 접속하는 자리를 SQLAlchemy로 바꾼 파일이에요.
 
 ```bash
-curl -O "https://axroadmap.com/decks/204-fastapi-orm/{orm.sql,menus.sql,tables.py,auth.py,conftest.py,test_auth.py,try_orm.py}"
+curl -O "https://axroadmap.com/decks/204-fastapi-orm/{orm.sql,products.sql,tables.py,auth.py,conftest.py,test_auth.py,try_orm.py}"
 ```
 
 ### 2. 주문이 사라지는 장면 보기
@@ -102,10 +102,10 @@ docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql
 docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
 ```
 
-3줄이 보여요. `cafe.sql`을 다시 넣고 세어 봐요.
+3줄이 보여요. `shop.sql`을 다시 넣고 세어 봐요.
 
 ```bash
-docker exec -i my-pg psql -U postgres -d orm_demo < cafe.sql
+docker exec -i my-pg psql -U postgres -d orm_demo < shop.sql
 docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
 docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql
 ```
@@ -120,11 +120,11 @@ docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql
 DSN=postgresql+psycopg://postgres:cafe1234@localhost:5432/orm_demo
 ```
 
-받은 `try_orm.py`를 읽고 `uv run try_orm.py`로 돌려요. `SELECT` 아래에 `아메리카노 4500`이 나오면 `rm try_orm.py`로 지워요.
+받은 `try_orm.py`를 읽고 `uv run try_orm.py`로 돌려요. `SELECT` 아래에 `스프링노트 4500`이 나오면 `rm try_orm.py`로 지워요.
 
-### 4. 메뉴와 주문을 ORM으로 바꾸기
+### 4. 상품과 주문을 ORM으로 바꾸기
 
-받은 `tables.py`를 열어 `cafe.sql`과 한 줄씩 견줘 봐요. 그다음 `db.py`를 모두 지우고 이렇게 적어요.
+받은 `tables.py`를 열어 `shop.sql`과 한 줄씩 견줘 봐요. 그다음 `db.py`를 모두 지우고 이렇게 적어요.
 
 ```python
 from sqlalchemy import create_engine
@@ -140,7 +140,7 @@ def get_session():
         yield session
 ```
 
-`menus.py`도 전부 바꿔요. 주소와 응답은 그대로이고 함수의 안쪽이 달라져요.
+`products.py`도 전부 바꿔요. 주소와 응답은 그대로이고 함수의 안쪽이 달라져요.
 
 ```python
 from fastapi import APIRouter, Depends, HTTPException
@@ -149,61 +149,61 @@ from sqlalchemy.exc import IntegrityError
 
 from auth import get_admin
 from db import get_session
-from models import Menu, MenuIn
-from tables import MenuRow
+from models import Product, ProductIn
+from tables import ProductRow
 
-router = APIRouter(prefix="/menus", tags=["메뉴"])
+router = APIRouter(prefix="/products", tags=["상품"])
 
 
-def find_menu(menu_id, session):
-    menu = session.get(MenuRow, menu_id)
-    if menu is None:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
-    return menu
+def find_product(product_id, session):
+    product = session.get(ProductRow, product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
+    return product
 
 
 @router.get("")
-def read_menus(maxPrice: int | None = None, session=Depends(get_session)) -> list[Menu]:
-    query = select(MenuRow).order_by(MenuRow.id)
+def read_products(maxPrice: int | None = None, session=Depends(get_session)) -> list[Product]:
+    query = select(ProductRow).order_by(ProductRow.id)
     if maxPrice is not None:
-        query = query.where(MenuRow.price <= maxPrice)
+        query = query.where(ProductRow.price <= maxPrice)
     return session.scalars(query).all()
 
 
-@router.get("/{menu_id}")
-def read_menu(menu_id: int, session=Depends(get_session)) -> Menu:
-    return find_menu(menu_id, session)
+@router.get("/{product_id}")
+def read_product(product_id: int, session=Depends(get_session)) -> Product:
+    return find_product(product_id, session)
 
 
 @router.post("", status_code=201, dependencies=[Depends(get_admin)])
-def create_menu(body: MenuIn, session=Depends(get_session)) -> Menu:
-    menu = MenuRow(name=body.name, price=body.price, soldOut=body.soldOut)
-    session.add(menu)
+def create_product(body: ProductIn, session=Depends(get_session)) -> Product:
+    product = ProductRow(name=body.name, price=body.price, soldOut=body.soldOut)
+    session.add(product)
     session.commit()
-    session.refresh(menu)
-    return menu
+    session.refresh(product)
+    return product
 
 
-@router.put("/{menu_id}", dependencies=[Depends(get_admin)])
-def replace_menu(menu_id: int, body: MenuIn, session=Depends(get_session)) -> Menu:
-    menu = find_menu(menu_id, session)
-    menu.name = body.name
-    menu.price = body.price
-    menu.soldOut = body.soldOut
+@router.put("/{product_id}", dependencies=[Depends(get_admin)])
+def replace_product(product_id: int, body: ProductIn, session=Depends(get_session)) -> Product:
+    product = find_product(product_id, session)
+    product.name = body.name
+    product.price = body.price
+    product.soldOut = body.soldOut
     session.commit()
-    session.refresh(menu)
-    return menu
+    session.refresh(product)
+    return product
 
 
-@router.delete("/{menu_id}", status_code=204, dependencies=[Depends(get_admin)])
-def delete_menu(menu_id: int, session=Depends(get_session)):
-    menu = find_menu(menu_id, session)
-    session.delete(menu)
+@router.delete("/{product_id}", status_code=204, dependencies=[Depends(get_admin)])
+def delete_product(product_id: int, session=Depends(get_session)):
+    product = find_product(product_id, session)
+    session.delete(product)
     try:
         session.commit()
     except IntegrityError:
         raise HTTPException(
-            status_code=400, detail="주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요"
+            status_code=400, detail="주문이 있는 상품은 지울 수 없어요. 품절로 바꿔 주세요"
         )
 ```
 
@@ -216,7 +216,7 @@ from sqlalchemy import select
 from auth import get_user
 from db import get_session
 from models import Order, OrderIn
-from tables import MenuRow, OrderRow
+from tables import ProductRow, OrderRow
 
 router = APIRouter(prefix="/orders", tags=["주문"])
 
@@ -233,29 +233,29 @@ def read_orders(user=Depends(get_user), session=Depends(get_session)) -> list[Or
 def create_order(
     order: OrderIn, user=Depends(get_user), session=Depends(get_session)
 ) -> Order:
-    menu = session.get(MenuRow, order.menuId)
-    if menu is None:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
-    if menu.soldOut:
-        raise HTTPException(status_code=400, detail=f"{menu.name}는 품절이에요")
-    row = OrderRow(menuId=order.menuId, userId=user.id, qty=order.qty)
+    product = session.get(ProductRow, order.productId)
+    if product is None:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
+    if product.soldOut:
+        raise HTTPException(status_code=400, detail=f"{product.name} 상품은 품절이에요")
+    row = OrderRow(productId=order.productId, userId=user.id, qty=order.qty)
     session.add(row)
     session.commit()
     session.refresh(row)
     return row
 ```
 
-`uv run fastapi dev`로 서버를 켜고 다른 터미널에서 확인해요. `haneul`의 비밀번호는 `cafe-pass-1`이고, 주문 3개가 나오면 돼요.
+`uv run fastapi dev`로 서버를 켜고 다른 터미널에서 확인해요. `haneul`의 비밀번호는 `shop-pass-1`이고, 주문 3개가 나오면 돼요.
 
 ```bash
-curl -X POST localhost:8000/token -d "username=haneul" -d "password=cafe-pass-1"
+curl -X POST localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
 TOKEN=복사한_토큰
 curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
 ```
 
 ### 5. 첫 변경 파일 만들기
 
-`~/cafe-orm`의 터미널에서 해요. `env.py`는 받은 것으로 덮어쓰고 18쪽과 견줘 읽어요. `alembic.ini`는 그대로 둬요.
+`~/shop-orm`의 터미널에서 해요. `env.py`는 받은 것으로 덮어쓰고 18쪽과 견줘 읽어요. `alembic.ini`는 그대로 둬요.
 
 ```bash
 uv run alembic init migrations
@@ -270,15 +270,15 @@ TEST_DSN=postgresql+psycopg://postgres:cafe1234@localhost:5432/orm_test
 DSN=$TEST_DSN uv run alembic revision --autogenerate -m "create tables"
 ```
 
-`migrations/versions/`에 생긴 파일을 열어 표 3개가 다 있는지 읽어요. 파일 이름 앞의 번호는 사람마다 달라요. 이제 `orm_test`에 실행하고, 테스트가 쓰는 메뉴를 넣고, 테스트를 돌려요.
+`migrations/versions/`에 생긴 파일을 열어 표 3개가 다 있는지 읽어요. 파일 이름 앞의 번호는 사람마다 달라요. 이제 `orm_test`에 실행하고, 테스트가 쓰는 상품을 넣고, 테스트를 돌려요.
 
 ```bash
 DSN=$TEST_DSN uv run alembic upgrade head
-docker exec -i my-pg psql -U postgres -d orm_test < menus.sql
+docker exec -i my-pg psql -U postgres -d orm_test < products.sql
 uv run pytest
 ```
 
-`23 passed`가 나와요. `menus.sql`은 한 번만 넣어요. `orm_demo`에는 표가 이미 있어서 `upgrade head`가 `DuplicateTable`로 실패해요. 직접 보고 나서 번호만 적어요.
+`23 passed`가 나와요. `products.sql`은 한 번만 넣어요. `orm_demo`에는 표가 이미 있어서 `upgrade head`가 `DuplicateTable`로 실패해요. 직접 보고 나서 번호만 적어요.
 
 ```bash
 uv run alembic upgrade head
@@ -313,9 +313,9 @@ uv run alembic current
 `test_orders.py` 맨 아래에 두 줄을 비우고 테스트를 더해요.
 
 ```python
-def test_order_memo(client, guest):
-    body = {"menuId": 1, "memo": "얼음 빼 주세요"}
-    res = client.post("/orders", json=body, headers=guest)
+def test_order_memo(client, customer):
+    body = {"productId": 1, "memo": "얼음 빼 주세요"}
+    res = client.post("/orders", json=body, headers=customer)
     assert res.json()["memo"] == "얼음 빼 주세요"
 ```
 
@@ -326,7 +326,7 @@ DSN=$TEST_DSN uv run alembic upgrade head
 uv run alembic upgrade head
 uv run pytest
 docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
-curl -X POST localhost:8000/orders -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"menuId": 1, "memo": "얼음 빼 주세요"}'
+curl -X POST localhost:8000/orders -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"productId": 1, "memo": "얼음 빼 주세요"}'
 ```
 
 `curl`은 `TOKEN`을 적은 터미널에서 쳐요. 로그인한 지 30분이 지났으면 토큰을 새로 받아요.
@@ -344,13 +344,13 @@ uv run alembic check
 
 ### 변형: 비워도 되는 열 더하기
 
-`UserRow` 맨 아래에 `phone: Mapped[str | None] = mapped_column(Text)`를 더해요. `orm_demo`에는 손님이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. `orm_test`에는 올리지 않았으니 이 상태로 `uv run pytest`를 돌리면 실패해요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
+`UserRow` 맨 아래에 `phone: Mapped[str | None] = mapped_column(Text)`를 더해요. `orm_demo`에는 고객이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. `orm_test`에는 올리지 않았으니 이 상태로 `uv run pytest`를 돌리면 실패해요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `session.scalars(select(MenuRow)).all()` | 표의 줄을 객체 목록으로 읽기 |
+| `session.scalars(select(ProductRow)).all()` | 표의 줄을 객체 목록으로 읽기 |
 | `uv run alembic init migrations` | 설정과 변경 파일 폴더 만들기 |
 | `uv run alembic revision --autogenerate -m "add memo"` | 클래스와 표를 비교해 변경 파일 만들기 |
 | `uv run alembic upgrade head` | 실행 안 한 파일을 끝까지 실행하기 |
@@ -370,12 +370,12 @@ uv run alembic check
 | `Can't locate revision identified by` | 실행한 파일이 `versions/`에 없어요 | Git에서 되살리기. 다음부터는 `downgrade`한 뒤 지우기 |
 | `200`인데 다시 읽으면 옛 값이에요 | `session.commit()`이 없어요 | `return` 앞에 넣기 |
 | `No module named 'sqlalchemy'` | 복사한 `.venv`가 옛 폴더를 가리켜요 | `rm -rf .venv` 다음 `uv sync` |
-| 테스트가 `relation "menus" does not exist` | `orm_test`에 표가 없어요 | `DSN=$TEST_DSN uv run alembic upgrade head` |
+| 테스트가 `relation "products" does not exist` | `orm_test`에 표가 없어요 | `DSN=$TEST_DSN uv run alembic upgrade head` |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s204`에 있어요. 나눠 주는 `tables.py`는 끝 코드에서 `memo` 한 줄을 뺀 파일이에요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s204`에 있어요. 나눠 주는 `tables.py`는 끝 코드에서 `memo` 한 줄을 뺀 파일이에요.
 
 ```bash
 docker run --name fastapi-lab-204 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55494:5432 -d postgres:18

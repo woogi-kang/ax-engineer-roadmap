@@ -1,9 +1,9 @@
 """Runs every command of FastAPI 19강 (배포 준비) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 18강 (s208 of 131's cafe-api-steps, uv.lock too).
+- The project starts in a scratch folder as ~/shop-api stands at the end of 18강 (s208 of 131's shop-api-steps, uv.lock too).
   19강's files (s209) and the versions of db.py the lesson passes through come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234) with the databases
-  shop_demo and shop_test. cafe.sql is loaded first (it DROPS the tables). The container is stopped and started for the /health scenes.
+  shop_demo and shop_test. shop.sql is loaded first (it DROPS the tables). The container is stopped and started for the /health scenes.
 - Redis is a running redis:8 container on REDIS_PORT. Numbers 0 and 1 of it are used (the tests empty number 1).
 - The server is `uv run fastapi run` in a pseudo terminal. fee_server.py and ask.py are 15강's files.
 - With API_PORT, PG_PORT, REDIS_PORT or FEE_PORT set, those ports are used for real and written as 8000, 5432, 6379 and 9000.
@@ -16,7 +16,7 @@ import fcntl, json, os, pty, re, select, shutil, signal, statistics, struct, sub
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
@@ -24,7 +24,7 @@ FEE_PORT = os.environ.get("FEE_PORT", "9000")
 REDIS_PORT = os.environ.get("REDIS_PORT", "6379")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l209-"))
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOW = "/Users/haneul"
 TIMES = 3
 ENV = {**os.environ, "NO_COLOR": "1", "TZ": "Asia/Seoul", "TERM": "xterm-256color"}
@@ -39,7 +39,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}, "facts": {"runs": {}, "lines": 
 def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = t.replace(UV, "uv").replace(os.path.expanduser("~"), HOME_SHOW)
@@ -108,7 +108,7 @@ def put(step, names):
 
 def load_sql():
     for db in ("shop_demo", "shop_test"):
-        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s209", "cafe.sql"))
+        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s209", "shop.sql"))
         assert r.returncode == 0, r.stderr
 
 
@@ -248,7 +248,7 @@ D["main_outside"] = MAIN9.replace('app.middleware("http")(write_log)\n\n', "").r
 D["delivery_default"] = step_file("s209", "delivery.py").replace("    limits = httpx2.Limits(max_connections=300)\n", "").replace(
     "httpx2.AsyncClient(\n        base_url=settings.fee_url, timeout=2, limits=limits\n    ) as client", "httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client")
 D["delivery_old"] = D["delivery_default"].replace('Depends(get_client, scope="lifespan")', "Depends(get_client)")
-CHANGED = ("cache.py", "conftest.py", "db.py", "delivery.py", "health.py", "logs.py", "main.py", "menus.py", "test_delivery.py", "test_health.py", "worker.py")
+CHANGED = ("cache.py", "conftest.py", "db.py", "delivery.py", "health.py", "logs.py", "main.py", "products.py", "test_delivery.py", "test_health.py", "worker.py")
 COUNT = "docker exec my-pg psql -U postgres -c 'SHOW max_connections'"
 
 
@@ -271,7 +271,7 @@ def main():
     write("load.py", RES["code"]["load.py"])
     for f in CHANGED:
         RES["code"]["s209/" + f] = step_file("s209", f)
-    for f in ("cache.py", "db.py", "main.py", "conftest.py", "menus.py", "worker.py"):
+    for f in ("cache.py", "db.py", "main.py", "conftest.py", "products.py", "worker.py"):
         RES["code"]["s208/" + f] = step_file("s208", f)
     RES["code"].update({"d/" + k: v for k, v in D.items()})
     load_sql()
@@ -279,15 +279,15 @@ def main():
         subprocess.run([UV, "add", "psycopg[binary,pool]"], cwd=PROJ, env=ENV, capture_output=True, check=True)
 
     if want("load"):
-        # ---- part 1: many guests, a connection for each ----
+        # ---- part 1: many customers, a connection for each ----
         srv = Server("uv run fastapi dev")
         RES["scenes"]["dev_on"] = [{"cmd": "uv run fastapi dev", "out": "\n".join(srv.first), "server": []}]
         srv.stop()
         srv = Server()
         RES["scenes"]["run_on"] = [{"cmd": "uv run fastapi run", "out": "\n".join(srv.first), "server": []}]
-        load("before", ["uv run load.py 1 10 /menus/1", "uv run load.py 50 1500 /menus/1"])
+        load("before", ["uv run load.py 1 10 /products/1", "uv run load.py 50 1500 /products/1"])
         srv.new_lines()
-        load("before", ["uv run load.py 150 1500 /menus/1"])
+        load("before", ["uv run load.py 150 1500 /products/1"])
         RES["facts"]["many_log"] = errors(srv)
         steps("max", [COUNT])
         srv.stop()
@@ -302,17 +302,17 @@ def main():
         out = sh(PY_POOL)
         RES["facts"]["pool_ms"] = float(out.split()[-1])
         srv = Server()
-        load("pool_only", ["uv run load.py 10 10 /menus/1", "uv run load.py 40 40 /menus/1", "uv run load.py 60 60 /menus/1"])
+        load("pool_only", ["uv run load.py 10 10 /products/1", "uv run load.py 40 40 /products/1", "uv run load.py 60 60 /products/1"])
         RES["facts"]["stuck_log"] = errors(srv)
         srv.stop()
         write("db.py", DB)
-        write("menus.py", step_file("s209", "menus.py"))
+        write("products.py", step_file("s209", "products.py"))
         srv = Server()
-        load("turn", ["uv run load.py 60 60 /menus/1", "uv run load.py 50 1500 /menus/1", "uv run load.py 150 1500 /menus/1"])
+        load("turn", ["uv run load.py 60 60 /products/1", "uv run load.py 50 1500 /products/1", "uv run load.py 150 1500 /products/1"])
         RES["facts"]["used_one"] = used()
         srv.stop()
     write("db.py", DB)
-    write("menus.py", step_file("s209", "menus.py"))
+    write("products.py", step_file("s209", "products.py"))
     write("logs.py", step_file("s209", "logs.py"))
     write("main.py", D["main_log"])
 
@@ -330,16 +330,16 @@ def main():
     if want("logs"):
         # ---- part 4: what stays on the server ----
         srv = Server()
-        steps("log", ["curl localhost:8000/menus/1", "curl -i localhost:8000/menus/99", "curl localhost:8000/delivery-fees"], srv)
+        steps("log", ["curl localhost:8000/products/1", "curl -i localhost:8000/products/99", "curl localhost:8000/delivery-fees"], srv)
         pg("stop")
-        steps("e500", ["curl -i localhost:8000/menus/1 -H 'Origin: http://localhost:5173'"], srv)
+        steps("e500", ["curl -i localhost:8000/products/1 -H 'Origin: http://localhost:5173'"], srv)
         pg("start")
         srv.stop()
         write("main.py", D["main_outside"])
         put("s209", ("health.py",))
         srv = Server()
         pg("stop")
-        steps("e_outside", ["curl -i localhost:8000/menus/1 -H 'Origin: http://localhost:5173'"], srv)
+        steps("e_outside", ["curl -i localhost:8000/products/1 -H 'Origin: http://localhost:5173'"], srv)
         pg("start")
         srv.stop()
 
@@ -357,9 +357,9 @@ def main():
         for name, code in (("no_check", D["no_check"]), ("check", DB)):
             write("db.py", code)
             srv = Server()
-            sh("uv run load.py 20 200 /menus/1")
+            sh("uv run load.py 20 200 /products/1")
             pg("restart")
-            steps("back_" + name, ["uv run load.py 20 200 /menus/1"])
+            steps("back_" + name, ["uv run load.py 20 200 /products/1"])
             RES["facts"]["back_" + name] = errors(srv)
             srv.stop()
         write("db.py", DB)
@@ -368,10 +368,10 @@ def main():
         # ---- part 6: behind a proxy, being turned off, several workers ----
         srv = Server()
         PX = " -H 'X-Forwarded-For: 203.0.113.7' -H 'X-Forwarded-Proto: https'"
-        steps("proxy", ["curl -i localhost:8000/menus/", "curl -i localhost:8000/menus/" + PX], srv)
+        steps("proxy", ["curl -i localhost:8000/products/", "curl -i localhost:8000/products/" + PX], srv)
         srv.stop()
         srv = Server("uv run fastapi run --forwarded-allow-ips 10.0.0.9")
-        steps("proxy_no", ["curl -i localhost:8000/menus/" + PX], srv)
+        steps("proxy_no", ["curl -i localhost:8000/products/" + PX], srv)
         srv.stop()
         fee = Server("uv run fee_server.py 10", FEE_PORT)
         for name, sig in (("off_int", signal.SIGINT), ("off_term", signal.SIGTERM), ("off_kill", signal.SIGKILL)):
@@ -391,7 +391,7 @@ def main():
         srv = Server("uv run fastapi run --workers 4")
         time.sleep(2)
         RES["scenes"]["workers_on"] = [{"cmd": "uv run fastapi run --workers 4", "out": "\n".join(srv.first + srv.new_lines()), "server": []}]
-        load("workers", ["uv run load.py 150 1500 /menus/1"])
+        load("workers", ["uv run load.py 150 1500 /products/1"])
         RES["facts"]["used_four"] = used()
         steps("workers_used", ["docker exec my-pg psql -U postgres -c \"SELECT count(*) FROM pg_stat_activity WHERE datname = 'shop_demo'\""])
         srv.stop()
@@ -401,9 +401,9 @@ def main():
         for name in ("main_no_scope", "main_no_open"):
             write("main.py", D[name])
             srv = Server()
-            sh("curl -s localhost:8000/menus/1")
+            sh("curl -s localhost:8000/products/1")
             srv.new_lines()
-            steps("e_" + name[5:], ["curl localhost:8000/menus/1"], srv)
+            steps("e_" + name[5:], ["curl localhost:8000/products/1"], srv)
             srv.stop()
         put("s209", ("main.py",))
 
@@ -440,7 +440,7 @@ def ms(f):
         a = time.perf_counter(); f(); t.append((time.perf_counter() - a) * 1000)
     return round(statistics.median(t), 1)
 c = psycopg.connect(settings.dsn)
-print(ms(lambda: psycopg.connect(settings.dsn).close()), ms(lambda: c.execute("SELECT * FROM menus WHERE id = 1").fetchone()))'"""
+print(ms(lambda: psycopg.connect(settings.dsn).close()), ms(lambda: c.execute("SELECT * FROM products WHERE id = 1").fetchone()))'"""
 PY_POOL = """uv run python -c 'import statistics, time
 from db import pool
 t = []
@@ -448,7 +448,7 @@ with pool:
     pool.wait()
     for _ in range(50):
         a = time.perf_counter()
-        with pool.connection() as c: c.execute("SELECT * FROM menus WHERE id = 1").fetchone()
+        with pool.connection() as c: c.execute("SELECT * FROM products WHERE id = 1").fetchone()
         t.append((time.perf_counter() - a) * 1000)
 print(round(statistics.median(t), 1))'"""
 

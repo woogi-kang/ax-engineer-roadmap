@@ -1,14 +1,14 @@
 """Checks the lesson without a browser: every slide in deck.json exists, the README's 구성 table matches the deck's parts,
 the README's code is code demo.py ran or s206's, the handed-out files are the right ones, quiz and practice pages lie in their part,
 and nothing made on this machine (paths, ports, user name) is left in the results. With a project folder as argument (a student's
-~/cafe-api after the README) it also compares that project with s206.
-Usage: python3 tools/verify.py [~/cafe-api]"""
+~/shop-api after the README) it also compares that project with s206.
+Usage: python3 tools/verify.py [~/shop-api]"""
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
-S206 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s206")
+S206 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s206")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -60,16 +60,16 @@ for b, n in zip(blocks, names):
 for n in ("tick.py", "echo.py", "k/forever", "s206/chat.py"):
     if n not in names:
         bad.append(f"README has no whole {n}")
-for f in ("kitchen.py", "chat.py", "db.py", "models.py", "orders.py", "main.py", "conftest.py"):
+for f in ("packing.py", "chat.py", "db.py", "models.py", "orders.py", "main.py", "conftest.py"):
     if whole["s206/" + f] != read(f):
         bad.append(f"res.json was made with another {f}: run demo.py again")
-for f in ("kitchen.html", "chat.html", "conftest.py", "test_kitchen.py", "test_chat.py"):
+for f in ("packing.html", "chat.html", "conftest.py", "test_packing.py", "test_chat.py"):
     if open(os.path.join(CH, f)).read() != read(f):
         bad.append(f"{f} differs from s206:{f}")
-if re.search(r"eyJ[\w-]{10,}", json.dumps(RES)) or "손님_토큰" not in json.dumps(RES, ensure_ascii=False):
+if re.search(r"eyJ[\w-]{10,}", json.dumps(RES)) or "고객_토큰" not in json.dumps(RES, ensure_ascii=False):
     bad.append("res.json: a real token, or the tokens were not renamed")
 
-# a project made by following the README (python3 tools/verify.py ~/cafe-api): its files equal s206
+# a project made by following the README (python3 tools/verify.py ~/shop-api): its files equal s206
 if len(sys.argv) > 1:
     for f in sorted(os.listdir(S206)):
         if f in ("uv.lock", ".env.example") or f.startswith("__"):

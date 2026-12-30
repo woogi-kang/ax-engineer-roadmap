@@ -8,8 +8,8 @@ class Base(DeclarativeBase):
     pass
 
 
-class MenuRow(Base):
-    __tablename__ = "menus"
+class ProductRow(Base):
+    __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str]
@@ -19,5 +19,5 @@ class MenuRow(Base):
 engine = create_engine(settings.dsn, echo=True)
 
 with Session(engine) as session:
-    menu = session.get(MenuRow, 1)
-    print(menu.name, menu.price)
+    product = session.get(ProductRow, 1)
+    print(product.name, product.price)

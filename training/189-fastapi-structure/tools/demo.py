@@ -1,33 +1,33 @@
 """Runs every command of FastAPI 11강 (파일 나누기와 설정) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 9강 (s137 of 131's cafe-api-steps, uv.lock too) and is
-  split one file at a time while one `uv run fastapi dev` keeps running: models, db, menus, orders, settings. After every step the
+- The project starts in a scratch folder as ~/shop-api stands at the end of 9강 (s137 of 131's shop-api-steps, uv.lock too) and is
+  split one file at a time while one `uv run fastapi dev` keeps running: models, db, products, orders, settings. After every step the
   same three curl lines are sent and must answer exactly what they answered before the split. The last step must equal s189.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234, database shop_demo).
-  Every scene loads 136's cafe.sql first (it DROPS the tables menus and orders). One scene changes the password of the user
+  Every scene loads 136's shop.sql first (it DROPS the tables products and orders). One scene changes the password of the user
   postgres and puts cafe1234 back at the end. Never point it at a database whose data you need.
 - The server is `uv run fastapi dev` in a pseudo terminal, so its log has fastapi dev's level bar (▕).
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432. Paths become /Users/haneul.
 - tools/docs.cjs (playwright) takes the two pictures of /docs: out/docs137.png and out/docs189.png. SKIP_DOCS=1 leaves them alone.
 Usage: python3 tools/demo.py
-  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, CAFE_REPO (a repo made by make_repo.sh), NODE_PATH, SKIP_DOCS
+  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, SHOP_REPO (a repo made by make_repo.sh), NODE_PATH, SKIP_DOCS
 """
 import fcntl, json, os, pty, re, select, shutil, signal, struct, subprocess, tempfile, termios, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-CAFE_SQL = os.path.join(CH, "..", "136-fastapi-postgres", "cafe.sql")
+SHOP_SQL = os.path.join(CH, "..", "136-fastapi-postgres", "shop.sql")
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l189-"))
-PROJ = os.path.join(WORK, "cafe-api")
-LEE = os.path.join(WORK, "lee", "cafe-api")     # a teammate's copy
-GIT_SRC = os.environ.get("CAFE_REPO")
+PROJ = os.path.join(WORK, "shop-api")
+LEE = os.path.join(WORK, "lee", "shop-api")     # a teammate's copy
+GIT_SRC = os.environ.get("SHOP_REPO")
 if not GIT_SRC:
     GIT_SRC = os.path.join(WORK, "steps")
-    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
+    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
 HOME_SHOW = "/Users/haneul"
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
 ENV.pop("UV_NATIVE_TLS", None)
@@ -42,7 +42,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}}
 
 def show(t):
     """Paths as a student on a Mac sees them."""
-    t = t.replace(LEE, "/Users/lee/cafe-api").replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(LEE, "/Users/lee/shop-api").replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File "|│ )/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = t.replace(os.path.expanduser("~"), HOME_SHOW)
     t = t.replace(f"port={PG_PORT[:4]}...", "port=5432...")     # pydantic shows a long value with its middle cut out
@@ -93,7 +93,7 @@ def sh(cmd, cwd=None):
 
 
 def load_sql():
-    r = subprocess.run(f"{PSQL} -q < '{CAFE_SQL}'", shell=True, env=ENV, capture_output=True, text=True)
+    r = subprocess.run(f"{PSQL} -q < '{SHOP_SQL}'", shell=True, env=ENV, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
 
 
@@ -222,9 +222,9 @@ def between(text, a, b):
 
 
 J = lambda d: "-H \"Content-Type: application/json\" -d '" + d + "'"
-CHECK = ["curl localhost:8000/menus", "curl localhost:8000/menus/9",
-         "curl -X POST localhost:8000/orders " + J('{"menuId": 2, "qty": 1}')]
-CORS_CHECK = "curl -i localhost:8000/menus/1 -H 'Origin: http://localhost:%s'"
+CHECK = ["curl localhost:8000/products", "curl localhost:8000/products/9",
+         "curl -X POST localhost:8000/orders " + J('{"productId": 2, "qty": 1}')]
+CORS_CHECK = "curl -i localhost:8000/products/1 -H 'Origin: http://localhost:%s'"
 
 
 def ask(srv, cmds):
@@ -254,7 +254,7 @@ def fails(files, cmd="uv run fastapi dev", cwd=None):
 
 
 def scene(name, files, cmds):
-    """Loads cafe.sql, writes the files, starts the server, sends cmds."""
+    """Loads shop.sql, writes the files, starts the server, sends cmds."""
     print(name)
     load_sql()
     write(files)
@@ -272,30 +272,30 @@ def docs(name):
 
 def main():
     s137 = git_show("s137:main.py")
-    END = {f: git_show("s189:" + f) for f in ("main.py", "menus.py", "orders.py", "models.py", "db.py", "settings.py", ".env.example")}
+    END = {f: git_show("s189:" + f) for f in ("main.py", "products.py", "orders.py", "models.py", "db.py", "settings.py", ".env.example")}
     ENVF = END[".env.example"].replace("여기에_비밀번호", "cafe1234")
 
     # ---- the code between the steps, cut out of the s137 and s189 files ----
-    MODELS = between(s137, "class MenuIn(BaseModel):", '@app.get("/")')
-    m1 = swap(s137, (MODELS, ""), ("from pydantic import BaseModel, Field\n", "\nfrom models import Menu, MenuIn, Order, OrderIn\n"))
+    MODELS = between(s137, "class ProductIn(BaseModel):", '@app.get("/")')
+    m1 = swap(s137, (MODELS, ""), ("from pydantic import BaseModel, Field\n", "\nfrom models import Product, ProductIn, Order, OrderIn\n"))
     CONN = between(m1, "def get_conn():", '@app.get("/")')
     m2 = swap(m1, (between(m1, "DSN = ", "app = FastAPI()"), ""), (CONN, ""), ("from psycopg.rows import dict_row\n", ""),
-              ("from models import Menu, MenuIn", "from db import MENU_COLS, ORDER_COLS, get_conn\nfrom models import Menu, MenuIn"))
-    db1 = swap(END["db.py"], ("from settings import settings\n", between(s137, "DSN = ", "\nMENU_COLS")), ("settings.dsn", "DSN"))
-    m3 = swap(m2, (between(m2, '@app.get("/menus")', '@app.get("/orders")'), ""), ("import psycopg\n", ""),
-              ("from db import", "import menus\nfrom db import"), ("import Menu, MenuIn, Order, OrderIn", "import Order, OrderIn"),
-              ('    allow_headers=["*"],\n)\n', '    allow_headers=["*"],\n)\n\napp.include_router(menus.router)\n'))
+              ("from models import Product, ProductIn", "from db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom models import Product, ProductIn"))
+    db1 = swap(END["db.py"], ("from settings import settings\n", between(s137, "DSN = ", "\nPRODUCT_COLS")), ("settings.dsn", "DSN"))
+    m3 = swap(m2, (between(m2, '@app.get("/products")', '@app.get("/orders")'), ""), ("import psycopg\n", ""),
+              ("from db import", "import products\nfrom db import"), ("import Product, ProductIn, Order, OrderIn", "import Order, OrderIn"),
+              ('    allow_headers=["*"],\n)\n', '    allow_headers=["*"],\n)\n\napp.include_router(products.router)\n'))
     m4 = swap(END["main.py"], ("from settings import settings\n", ""), ("settings.allow_origin", '"http://localhost:5173"'))
     assert m3.split("@app.get(\"/orders\")")[0].endswith("\n\n\n")
-    # a first try with what 17강 taught: the five menu functions, moved as they are
-    asis = between(s137, '@app.get("/menus")', '@app.get("/orders")').rstrip("\n") + "\n"
-    try_menus = "import psycopg\nfrom fastapi import Depends, HTTPException\n\n\n" + asis
-    try_main = swap(s137, (between(s137, '@app.get("/menus")', '@app.get("/orders")'), ""), ("from pydantic import BaseModel, Field\n", "from pydantic import BaseModel, Field\n\nimport menus\n"))
-    circ_menus = swap(try_menus, ("HTTPException\n\n\n", "HTTPException\n\nfrom main import MENU_COLS, Menu, MenuIn, app, get_conn\n\n\n"))
+    # a first try with what 17강 taught: the five product functions, moved as they are
+    asis = between(s137, '@app.get("/products")', '@app.get("/orders")').rstrip("\n") + "\n"
+    try_products = "import psycopg\nfrom fastapi import Depends, HTTPException\n\n\n" + asis
+    try_main = swap(s137, (between(s137, '@app.get("/products")', '@app.get("/orders")'), ""), ("from pydantic import BaseModel, Field\n", "from pydantic import BaseModel, Field\n\nimport products\n"))
+    circ_products = swap(try_products, ("HTTPException\n\n\n", "HTTPException\n\nfrom main import PRODUCT_COLS, Product, ProductIn, app, get_conn\n\n\n"))
     STEPS = [("models", {"models.py": END["models.py"], "main.py": m1}), ("db", {"db.py": db1, "main.py": m2}),
-             ("menus", {"menus.py": END["menus.py"], "main.py": m3}), ("orders", {"orders.py": END["orders.py"], "main.py": m4}),
+             ("products", {"products.py": END["products.py"], "main.py": m3}), ("orders", {"orders.py": END["orders.py"], "main.py": m4}),
              ("settings", {".env": ENVF, "settings.py": END["settings.py"], "db.py": END["db.py"], "main.py": END["main.py"]})]
-    RES["code"] = {"s137": s137, "end": END, "env": ENVF, "try_menus": try_menus, "try_main": try_main, "circ_menus": circ_menus,
+    RES["code"] = {"s137": s137, "end": END, "env": ENVF, "try_products": try_products, "try_main": try_main, "circ_products": circ_products,
                    "steps": {k: f for k, f in STEPS}}
 
     # ---- project as 9강 left it ----
@@ -313,23 +313,23 @@ def main():
                        "packages": {m.group(1): m.group(2) for m in re.finditer(r"^(fastapi|fastapi-cli|pydantic|pydantic-settings|python-dotenv|psycopg|starlette|uvicorn)\s+(\S+)", pk, re.M)}}
     print(RES["versions"])
 
-    # ---- the first try: the menu functions moved as they are, while the server runs ----
+    # ---- the first try: the product functions moved as they are, while the server runs ----
     load_sql()
     srv = Server()
-    write({"menus.py": try_menus, "main.py": try_main})
+    write({"products.py": try_products, "main.py": try_main})
     srv.failed()
-    r1 = {"server": srv.new_lines(), "cmd": "curl --max-time 3 localhost:8000/menus", "out": sh("curl --max-time 3 localhost:8000/menus")}
+    r1 = {"server": srv.new_lines(), "cmd": "curl --max-time 3 localhost:8000/products", "out": sh("curl --max-time 3 localhost:8000/products")}
     srv.stop()
     RES["scenes"]["try_name"] = [r1]
-    write({"menus.py": None, "main.py": s137})
+    write({"products.py": None, "main.py": s137})
     srv = Server()
-    write({"menus.py": circ_menus, "main.py": try_main})
+    write({"products.py": circ_products, "main.py": try_main})
     srv.failed()
     RES["scenes"]["try_circular"] = [{"server": srv.new_lines()}]
     srv.stop()
     RES["scenes"]["try_circular"].append({"server": fails({})})     # the same files, but the server is started again: Python words it differently
     print(r1["server"][-1], "|", RES["scenes"]["try_circular"][0]["server"][-1])
-    write({"menus.py": None, "main.py": s137})
+    write({"products.py": None, "main.py": s137})
     # main.py saved before models.py exists, then models.py: the reloader waits and starts again
     srv = Server()
     write({"main.py": m1})
@@ -374,7 +374,7 @@ def main():
             assert open(os.path.join(PROJ, f)).read() == real(text), f
     assert open(os.path.join(PROJ, "pyproject.toml")).read() == git_show("s189:pyproject.toml")
     write({".env.example": END[".env.example"], ".gitignore": git_show("s189:.gitignore")})
-    ORDER2 = "curl -i -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}')
+    ORDER2 = "curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}')
 
     # ---- the smallest router, in a file of its own ----
     tiny = """from fastapi import APIRouter, FastAPI
@@ -382,9 +382,9 @@ def main():
 router = APIRouter()
 
 
-@router.get("/menus")
-def read_menus():
-    return ["아메리카노", "라떼"]
+@router.get("/products")
+def read_products():
+    return ["스프링노트", "볼펜"]
 
 
 app = FastAPI()
@@ -395,28 +395,28 @@ app.include_router(router)
     for name, text in (("tiny", tiny), ("tiny_off", swap(tiny, ("\napp.include_router(router)\n", "")))):
         write({"hello_router.py": text})
         srv = Server("uv run fastapi dev hello_router.py")
-        RES["scenes"][name] = ask(srv, ["curl -i localhost:8000/menus"])
+        RES["scenes"][name] = ask(srv, ["curl -i localhost:8000/products"])
         srv.stop()
     write({"hello_router.py": None})
 
     # ---- "" and "/" ----
-    scene("slash", {"menus.py": swap(END["menus.py"], ('@router.get("")', '@router.get("/")'), ('@router.post("",', '@router.post("/",'))}, ["curl -i localhost:8000/menus"])
+    scene("slash", {"products.py": swap(END["products.py"], ('@router.get("")', '@router.get("/")'), ('@router.post("",', '@router.post("/",'))}, ["curl -i localhost:8000/products"])
     # ---- errors ----
-    scene("e_include", {"menus.py": END["menus.py"], "main.py": swap(END["main.py"], ("app.include_router(orders.router)\n", ""))},
-          ["curl localhost:8000/menus/1", "curl -i localhost:8000/orders"])
-    twice = END["menus.py"].replace('("",', '("/menus",').replace('("")', '("/menus")').replace('("/{menu_id}"', '("/menus/{menu_id}"')
+    scene("e_include", {"products.py": END["products.py"], "main.py": swap(END["main.py"], ("app.include_router(orders.router)\n", ""))},
+          ["curl localhost:8000/products/1", "curl -i localhost:8000/orders"])
+    twice = END["products.py"].replace('("",', '("/products",').replace('("")', '("/products")').replace('("/{product_id}"', '("/products/{product_id}"')
     RES["code"]["twice"] = twice
-    scene("e_prefix", {"main.py": END["main.py"], "menus.py": twice}, ["curl -i localhost:8000/menus", "curl localhost:8000/menus/menus"])
-    write({"menus.py": END["menus.py"]})
+    scene("e_prefix", {"main.py": END["main.py"], "products.py": twice}, ["curl -i localhost:8000/products", "curl localhost:8000/products/products"])
+    write({"products.py": END["products.py"]})
 
     # ---- settings ----
     one = 'uv run python -c "from settings import settings; print(settings.allow_origin)"'
     RES["scenes"]["override"] = [{"cmd": c, "out": sh(c)} for c in (one, "ALLOW_ORIGIN=http://localhost:3000 " + one)]
     RES["scenes"]["e_missing"] = [{"server": fails({".env": None})}]
     RES["scenes"]["e_name"] = [{"server": fails({".env": ENVF.replace("DSN=", "DB_DSN=")})}]
-    RES["scenes"]["e_extra"] = [{"server": fails({".env": ENVF + "CAFE_NAME=우리 카페\n"})}]
+    RES["scenes"]["e_extra"] = [{"server": fails({".env": ENVF + "SHOP_NAME=우리 문구\n"})}]
     write({".env": ENVF})
-    up = "source cafe-api/.venv/bin/activate && fastapi dev cafe-api/main.py"
+    up = "source shop-api/.venv/bin/activate && fastapi dev shop-api/main.py"
     RES["scenes"]["e_folder"] = [{"server": fails({}, up, WORK)}]
     for k in ("e_missing", "e_name", "e_extra", "e_folder"):
         print(k, "|", RES["scenes"][k][0]["server"][-6:])
@@ -440,7 +440,7 @@ app.include_router(router)
 
     # ---- Git: the password stays in the first commit; .env does not show up; a teammate's copy ----
     git = "git -c user.name=kim -c user.email=kim@example.com "
-    s189_files = {f: open(os.path.join(PROJ, f)).read() for f in ("main.py", "menus.py", "orders.py", "models.py", "db.py", "settings.py", ".gitignore", ".env.example", "pyproject.toml", "uv.lock")}
+    s189_files = {f: open(os.path.join(PROJ, f)).read() for f in ("main.py", "products.py", "orders.py", "models.py", "db.py", "settings.py", ".gitignore", ".env.example", "pyproject.toml", "uv.lock")}
     hist = os.path.join(WORK, "hist")
     os.makedirs(hist)
     os.rename(PROJ, PROJ + "-keep")
@@ -449,7 +449,7 @@ app.include_router(router)
     for f in ("pyproject.toml", "uv.lock", ".python-version"):
         open(os.path.join(PROJ, f), "w").write(git_show("s137:" + f))
     write({"main.py": s137, ".gitignore": "__pycache__/\n.venv/\n"})
-    sh("git init -q -b main && git add . && " + git + "commit -q -m 'feat: 메뉴와 주문 API'")
+    sh("git init -q -b main && git add . && " + git + "commit -q -m 'feat: 상품과 주문 API'")
     write({**END, ".env": ENVF})
     open(os.path.join(PROJ, "pyproject.toml"), "w").write(s189_files["pyproject.toml"])
     open(os.path.join(PROJ, "uv.lock"), "w").write(s189_files["uv.lock"])
@@ -471,11 +471,11 @@ app.include_router(router)
     write({".env": END[".env.example"]}, LEE)
     load_sql()
     srv = Server(cwd=LEE)
-    G["lee_nopw"] = ask(srv, ["curl -i localhost:8000/menus/1"])
+    G["lee_nopw"] = ask(srv, ["curl -i localhost:8000/products/1"])
     srv.stop()
     write({".env": ENVF}, LEE)
     srv = Server(cwd=LEE)
-    G["lee_ok"] = ask(srv, ["curl localhost:8000/menus/1"])
+    G["lee_ok"] = ask(srv, ["curl localhost:8000/products/1"])
     srv.stop()
     RES["scenes"]["git"] = G
     print({k: v.get("out", "")[:200] for k, v in G.items() if isinstance(v, dict)})
@@ -487,11 +487,11 @@ app.include_router(router)
     try:
         rows = [psql(f"-c \"ALTER USER postgres PASSWORD '{NEW}'\"")]
         srv = Server()
-        rows += ask(srv, ["curl -i localhost:8000/menus/1"])
+        rows += ask(srv, ["curl -i localhost:8000/products/1"])
         srv.stop()
         write({".env": ENVF.replace("cafe1234", NEW)})
         srv = Server()
-        rows += ask(srv, ["curl -i localhost:8000/menus/1"])
+        rows += ask(srv, ["curl -i localhost:8000/products/1"])
         srv.stop()
     finally:
         psql("-c \"ALTER USER postgres PASSWORD 'cafe1234'\"")
@@ -499,7 +499,7 @@ app.include_router(router)
     RES["scenes"]["rotate"] = rows
 
     scene("order", END, [ORDER2, "curl localhost:8000/orders"])
-    load_sql()  # leave the database as cafe.sql makes it
+    load_sql()  # leave the database as shop.sql makes it
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     text = json.dumps(RES, ensure_ascii=False, indent=1)
     assert os.path.basename(os.path.expanduser("~")) not in text and WORK not in text

@@ -1,7 +1,7 @@
-"""사장님이 아메리카노 가격을 여러 번 바꾸는 동안 손님 셋이 메뉴판을 계속 열어요. 코드는 읽지 않아도 돼요.
+"""관리자가 스프링노트 가격을 여러 번 바꾸는 동안 고객 셋이 상품 목록을 계속 열어요. 코드는 읽지 않아도 돼요.
 
 쓰기: TOKEN=$BOSS uv run race.py 5
-가격을 바꾼 다음 메뉴판을 다시 열어서 옛 가격이 나오면 세요. 끝나면 4500원으로 돌려놔요.
+가격을 바꾼 다음 상품 목록을 다시 열어서 옛 가격이 나오면 세요. 끝나면 4500원으로 돌려놔요.
 """
 
 import json
@@ -10,7 +10,7 @@ import sys
 import threading
 import urllib.request
 
-URL = "http://127.0.0.1:8000/menus"
+URL = "http://127.0.0.1:8000/products"
 HEADERS = {"Authorization": "Bearer " + os.environ["TOKEN"], "Content-Type": "application/json"}
 
 
@@ -19,7 +19,7 @@ def read_price():
 
 
 def change_price(price):
-    body = json.dumps({"name": "아메리카노", "price": price}).encode()
+    body = json.dumps({"name": "스프링노트", "price": price}).encode()
     urllib.request.urlopen(urllib.request.Request(URL + "/1", body, HEADERS, method="PUT")).read()
 
 
@@ -32,13 +32,13 @@ times = int(sys.argv[1])
 old = 0
 for number in range(times):
     stop = threading.Event()
-    guests = [threading.Thread(target=keep_reading, args=(stop,)) for _ in range(3)]
-    for guest in guests:
-        guest.start()
+    customers = [threading.Thread(target=keep_reading, args=(stop,)) for _ in range(3)]
+    for customer in customers:
+        customer.start()
     change_price(4600 + number)
     stop.set()
-    for guest in guests:
-        guest.join()
+    for customer in customers:
+        customer.join()
     if read_price() != 4600 + number:
         old += 1
 change_price(4500)

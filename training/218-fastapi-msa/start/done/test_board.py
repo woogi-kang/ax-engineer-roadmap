@@ -14,8 +14,8 @@ def pretend(client, monkeypatch):
     return use
 
 
-def test_photos_go_next_to_their_menu(pretend):
-    photos = [{"id": 7, "menuId": 1}, {"id": 9, "menuId": 1}, {"id": 8, "menuId": 3}]
+def test_photos_go_next_to_their_product(pretend):
+    photos = [{"id": 7, "productId": 1}, {"id": 9, "productId": 1}, {"id": 8, "productId": 3}]
     lines = pretend(lambda request: httpx2.Response(200, json=photos)).get("/board").json()
     assert [(line["id"], line["photoIds"]) for line in lines] == [(1, [7, 9]), (2, []), (3, [8]), (4, [])]
 
@@ -24,7 +24,7 @@ def test_asks_only_once(pretend):
     asked = []
 
     def answer(request):
-        asked.append(request.url.params.get_list("menuId"))
+        asked.append(request.url.params.get_list("productId"))
         return httpx2.Response(200, json=[])
 
     pretend(answer).get("/board")

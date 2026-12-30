@@ -1,4 +1,4 @@
-$ curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'
+$ curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'
 HTTP/1.1 308 Permanent Redirect
 date: Wed, 30 Dec 2026 05:41:40 GMT
 server: uvicorn
@@ -15,4 +15,4 @@ content-type: application/json
 x-request-id: bb78ca32
 vary: Origin
 
-{"id":4,"menuId":1,"qty":1,"status":"접수"}
+{"id":4,"productId":1,"qty":1,"status":"접수"}

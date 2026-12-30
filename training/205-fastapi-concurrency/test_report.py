@@ -1,8 +1,8 @@
 from sales import total_sales
 
 
-def test_guest_cannot_read_sales(client, guest):
-    assert client.get("/reports/sales", headers=guest).status_code == 403
+def test_customer_cannot_read_sales(client, customer):
+    assert client.get("/reports/sales", headers=customer).status_code == 403
 
 
 def test_total_sales_counts_every_order():

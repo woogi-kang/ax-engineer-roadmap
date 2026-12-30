@@ -7,7 +7,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
-S204 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s204")
+S204 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s204")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -42,14 +42,14 @@ if got != ranges:
 if got and (got[0][1] != 1 or got[-1][2] != len(order)):
     bad.append("README 구성 does not run from the cover to the last slide")
 
-# README code equals s204: db.py and menus.py whole, orders.py without the memo, every other python line is a line of s204
+# README code equals s204: db.py and products.py whole, orders.py without the memo, every other python line is a line of s204
 def read(name):
     return open(os.path.join(S204, name)).read()
 
 
 practice = readme.split("## 실습")[1].split("## 명령어 요약")[0]
 blocks = re.findall(r"```python\n(.*?)```", practice, re.S)
-for name, want in (("db.py", read("db.py")), ("menus.py", read("menus.py")), ("orders.py", read("orders.py").replace(", memo=order.memo", ""))):
+for name, want in (("db.py", read("db.py")), ("products.py", read("products.py")), ("orders.py", read("orders.py").replace(", memo=order.memo", ""))):
     if want not in blocks:
         bad.append(f"README has no block equal to s204:{name}")
 lines = {l for f in os.listdir(S204) if f.endswith(".py") for l in read(f).split("\n")}
@@ -58,7 +58,7 @@ for b in blocks:
         if l not in lines and l.replace("qty=order.qty)", "qty=order.qty, memo=order.memo)") not in lines:
             bad.append(f"README python line not in s204: {l}")
 # files students download: the s204 files; tables.py lacks the memo line; try_orm.py is the one demo.py ran
-for f, src in (("orm.sql", "orm.sql"), ("menus.sql", "menus.sql"), ("auth.py", "auth.py"), ("conftest.py", "conftest.py"), ("test_auth.py", "test_auth.py"), ("env.py", "migrations/env.py")):
+for f, src in (("orm.sql", "orm.sql"), ("products.sql", "products.sql"), ("auth.py", "auth.py"), ("conftest.py", "conftest.py"), ("test_auth.py", "test_auth.py"), ("env.py", "migrations/env.py")):
     if open(os.path.join(CH, f)).read() != read(src):
         bad.append(f"{f} differs from s204:{src}")
 if open(os.path.join(CH, "tables.py")).read() != "".join(l for l in read("tables.py").splitlines(True) if not l.startswith("    memo:")):

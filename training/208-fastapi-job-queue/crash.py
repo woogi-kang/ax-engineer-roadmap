@@ -1,6 +1,6 @@
 """정전처럼 프로그램을 갑자기 꺼요. 코드는 읽지 않아도 돼요.
 
-쓰기: uv run crash.py fastapi       카페 서버를 꺼요
+쓰기: uv run crash.py fastapi       쇼핑몰 서버를 꺼요
       uv run crash.py worker.py     작업자를 꺼요
 Ctrl+C는 하던 일을 정리할 틈을 주지만, 이 파일은 틈을 주지 않아요. 이 폴더에서 켠 프로그램만 찾아요.
 """

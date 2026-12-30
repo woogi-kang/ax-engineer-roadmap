@@ -1,6 +1,6 @@
 # 204 표 변경 기록과 ORM 범위
 
-204 `fastapi-orm`(표 변경 기록과 ORM, FastAPI 14강)은 `cafe.sql`을 다시 넣어 표를 바꾸면 주문이 모두 사라지는 장면에서 시작해요. 13강 끝의 `~/cafe-api`를 `~/cafe-orm`으로 복사해서, 표를 SQLAlchemy 클래스로 옮기고 Alembic으로 표를 바꾸는 파일을 만들어요. `~/cafe-api`와 `shop_demo`, `shop_test`는 건드리지 않아요. 15강부터는 다시 `~/cafe-api`에서 이어 가요.
+204 `fastapi-orm`(표 변경 기록과 ORM, FastAPI 14강)은 `shop.sql`을 다시 넣어 표를 바꾸면 주문이 모두 사라지는 장면에서 시작해요. 13강 끝의 `~/shop-api`를 `~/shop-orm`으로 복사해서, 표를 SQLAlchemy 클래스로 옮기고 Alembic으로 표를 바꾸는 파일을 만들어요. `~/shop-api`와 `shop_demo`, `shop_test`는 건드리지 않아요. 15강부터는 다시 `~/shop-api`에서 이어 가요.
 
 ## 끝나면 할 수 있는 일
 
@@ -21,8 +21,8 @@
 - 도구는 SQLAlchemy예요. 처음에는 SQLModel로 만들었다가, 회사 코드에서 더 자주 만나는 SQLAlchemy로 2026-12-30에 바꿨어요. SQLModel은 FastAPI 공식 문서에 나오는 이름이라 노트와 해설에 관계만 적어요.
 - `models.py`(JSON의 모양, 값 검사)와 `tables.py`(표의 모양, 검사 없음)의 차이, 반환 타입이 없으면 `password_hash`까지 나가는 것.
 - 복사한 `.venv`가 옛 폴더를 가리키는 문제.
-- `menus.py`와 `orders.py`는 직접 고치고, 나머지(`tables.py`, `auth.py`, `conftest.py`, `test_auth.py`, `env.py`, `try_orm.py`, SQL 두 개)는 받아서 읽어요.
-- `Text`, `Identity`, `CheckConstraint`로 `cafe.sql`과 똑같은 표를 만드는 것. 두 DB의 정의를 `pg_dump`로 비교해 같은 것을 확인했어요.
+- `products.py`와 `orders.py`는 직접 고치고, 나머지(`tables.py`, `auth.py`, `conftest.py`, `test_auth.py`, `env.py`, `try_orm.py`, SQL 두 개)는 받아서 읽어요.
+- `Text`, `Identity`, `CheckConstraint`로 `shop.sql`과 똑같은 표를 만드는 것. 두 DB의 정의를 `pg_dump`로 비교해 같은 것을 확인했어요.
 - 접속 주소는 `alembic.ini`에 적지 않고 `env.py`가 `db.py`의 `engine`을 써요. 비밀번호가 Git에 올라가지 않고 `%` 기호 처리도 필요 없어요.
 - `commit`을 경로 함수 안에서 불러 응답보다 먼저 저장하는 것(8강의 방식과 다른 점).
 
@@ -32,7 +32,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s204`이고 테스트는 24개예요. 15강은 이 코드가 아니라 `s191`에서 이어져요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s204`이고 테스트는 24개예요. 15강은 이 코드가 아니라 `s191`에서 이어져요.
 
 ## 근거
 

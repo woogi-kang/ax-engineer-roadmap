@@ -1,28 +1,28 @@
 """Runs every command of FastAPI 15강 (동시 처리와 병렬 처리) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 13강 (s191 of 131's cafe-api-steps, uv.lock too).
+- The project starts in a scratch folder as ~/shop-api stands at the end of 13강 (s191 of 131's shop-api-steps, uv.lock too).
   15강's files (s205) and the versions of delivery.py and report.py the lesson passes through come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234) with the databases
-  shop_demo and shop_test. cafe.sql is loaded first (it DROPS the tables).
+  shop_demo and shop_test. shop.sql is loaded first (it DROPS the tables).
 - The server is `uv run fastapi dev` in a pseudo terminal, as in 13강's demo.py. The fee server is the handed-out fee_server.py.
 - With API_PORT, PG_PORT or FEE_PORT set, those ports are used for real and written as 8000, 5432 and 9000.
 - Timings: a timed command runs TIMES times (3) and the run with the median time is kept; all times go to facts.runs.
 - The bars of the timelines are measured by a copy of fee_server.py that also writes when each answer started and ended (facts.lines).
 Usage: python3 tools/demo.py
-  env: API_PORT (8000), PG_PORT (5432), FEE_PORT (9000), PG_CONTAINER (my-pg), UV, UV_PYTHON, CAFE_REPO (a repo made by make_repo.sh)
+  env: API_PORT (8000), PG_PORT (5432), FEE_PORT (9000), PG_CONTAINER (my-pg), UV, UV_PYTHON, SHOP_REPO (a repo made by make_repo.sh)
 """
 import fcntl, json, os, pty, re, select, shutil, signal, statistics, struct, subprocess, tempfile, termios, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 FEE_PORT = os.environ.get("FEE_PORT", "9000")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l205-"))
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOW = "/Users/haneul"
 TIMES = 3
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
@@ -37,7 +37,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}, "facts": {"runs": {}, "lines": 
 def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = t.replace(UV, "uv").replace(os.path.expanduser("~"), HOME_SHOW)
@@ -104,7 +104,7 @@ def put(step, names):
 
 def load_sql():
     for db in ("shop_demo", "shop_test"):
-        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s205", "cafe.sql"))
+        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s205", "shop.sql"))
         assert r.returncode == 0, r.stderr
 
 
@@ -216,11 +216,11 @@ def swap(srv, name, text):
     srv.new_lines(wait=0)
 
 
-HEAD = 'router = APIRouter(prefix="/delivery-fees", tags=["배달"])\n\n\n@router.get("")\n'
+HEAD = 'router = APIRouter(prefix="/delivery-fees", tags=["배송"])\n\n\n@router.get("")\n'
 D = {}
 D["sleep_async"] = "import time\n\nfrom fastapi import APIRouter\n\n" + HEAD + '''async def read_fees():
     time.sleep(1)
-    return [{"company": "빠른배달", "fee": 3500}]
+    return [{"company": "빠른배송", "fee": 3500}]
 '''
 D["sleep_def"] = D["sleep_async"].replace("async def", "def")
 D["seq_def"] = "import httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\n" + HEAD + '''def read_fees():
@@ -316,9 +316,9 @@ def main():
     write("delivery.py", D["sleep_async"])
     write("main.py", MAIN1)
     srv = Server()
-    timed("sleep_async", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees", "uv run ask.py 3 /delivery-fees /menus"])
+    timed("sleep_async", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees", "uv run ask.py 3 /delivery-fees /products"])
     swap(srv, "delivery.py", D["sleep_def"])
-    timed("sleep_def", ["uv run ask.py 3 /delivery-fees", "uv run ask.py 3 /delivery-fees /menus", "uv run ask.py 40 /delivery-fees", "uv run ask.py 50 /delivery-fees"])
+    timed("sleep_def", ["uv run ask.py 3 /delivery-fees", "uv run ask.py 3 /delivery-fees /products", "uv run ask.py 40 /delivery-fees", "uv run ask.py 50 /delivery-fees"])
 
     # ---- part 3 and 4: three companies, one after another, then together ----
     fee = Server("uv run fee_server.py", FEE_PORT)
@@ -327,9 +327,9 @@ def main():
     swap(srv, "delivery.py", D["seq_def"])
     timed("seq_def", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 50 /delivery-fees"])
     swap(srv, "delivery.py", D["seq_async"])
-    timed("seq_async", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees /menus"])
+    timed("seq_async", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees /products"])
     swap(srv, "delivery.py", D["sync_in_async"])
-    timed("sync_in_async", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees /menus"])
+    timed("sync_in_async", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees /products"])
     swap(srv, "delivery.py", D["gather"])
     timed("gather", ["uv run ask.py 1 /delivery-fees", "uv run ask.py 3 /delivery-fees"])
     steps("gather", ["curl localhost:8000/delivery-fees"], srv)
@@ -392,10 +392,10 @@ print(round(statistics.median(t), 1))'""")
     put("s205", ("main.py",))
     srv = Server()
     J = "-H 'Content-Type: application/json' -d "
-    sh("curl -s -X POST localhost:8000/users " + J + """'{"name": "boss", "password": "cafe-pass-1"}'""")
+    sh("curl -s -X POST localhost:8000/users " + J + """'{"name": "boss", "password": "shop-pass-1"}'""")
     subprocess.run(PSQL + " -c \"UPDATE users SET is_admin = true WHERE name = 'boss'\"", shell=True, check=True, capture_output=True)
-    ENV["BOSS"] = json.loads(sh('curl -s -X POST localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"'))["access_token"]
-    ASK = "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus"
+    ENV["BOSS"] = json.loads(sh('curl -s -X POST localhost:8000/token -d "username=boss" -d "password=shop-pass-1"'))["access_token"]
+    ASK = "TOKEN=$BOSS uv run ask.py 1 /reports/sales /products"
     timed("r_block", [ASK])
     swap(srv, "report.py", R["thread"])
     timed("r_thread", [ASK])

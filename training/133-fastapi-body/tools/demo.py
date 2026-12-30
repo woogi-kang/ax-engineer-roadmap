@@ -4,8 +4,8 @@ Two steps, because port 8000 is shared with other work:
     python3 tools/demo.py setup                                  # uv init + uv add in a temp folder (no server)
     flock /tmp/cafe-8000.lock python3 tools/demo.py run          # every server scene, one after another
 
-- The project is made the way 3강 made it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`, in a temp folder
-  (/tmp/cafe133/cafe-api). Outputs show the student's path /Users/haneul/cafe-api instead.
+- The project is made the way 3강 made it: `uv init --no-package shop-api`, `uv add "fastapi[standard]"`, in a temp folder
+  (/tmp/shop133/shop-api). Outputs show the student's path /Users/haneul/shop-api instead.
 - Each scene writes one main.py, starts `uv run fastapi dev` (a fresh server, so order numbers begin at 1), sends the
   commands through a pseudo terminal (script) the way a student's terminal shows them, and stops the server and its
   children (the whole process group) before the next scene.
@@ -16,12 +16,12 @@ Two steps, because port 8000 is shared with other work:
 import fcntl, json, os, pty, re, shutil, signal, struct, subprocess, sys, termios, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REF = os.environ.get("CAFE_REF", "/home/claude/w/cafe-api")
+REF = os.environ.get("SHOP_REF", "/home/claude/w/shop-api")
 UV = os.environ.get("UV", "/usr/local/bin/uv")
 NODE = os.environ.get("NODE", shutil.which("node") or "node")
-TMP = "/tmp/cafe133"
-PROJ = os.path.join(TMP, "cafe-api")
-SHOWN = "/Users/haneul/cafe-api"
+TMP = "/tmp/shop133"
+PROJ = os.path.join(TMP, "shop-api")
+SHOWN = "/Users/haneul/shop-api"
 OUTF = os.path.join(HERE, "out", "res.json")
 
 ENV = {**os.environ, "NO_COLOR": "1", "PYTHONUNBUFFERED": "1", "TERM": "xterm-256color", "COLUMNS": "120"}
@@ -46,15 +46,15 @@ def rep(src, a, b):
 
 
 # 4강 way: take the order from the query string (a middle step, not in the end code)
-QUERY = rep(START, '    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},\n]\n',
-            '    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},\n]\n\norders = []\n')
+QUERY = rep(START, '    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},\n]\n',
+            '    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},\n]\n\norders = []\n')
 QUERY += '''
 
 @app.post("/orders")
-def create_order(menuId: int, qty: int = 1):
+def create_order(productId: int, qty: int = 1):
     new = {
         "id": len(orders) + 1,
-        "menuId": menuId,
+        "productId": productId,
         "qty": qty,
         "status": "접수",
     }
@@ -67,11 +67,11 @@ STEP_A = rep(rep(FINAL, "from pydantic import BaseModel, Field", "from pydantic 
 # a default value
 STEP_B = rep(STEP_A, "    qty: int\n", "    qty: int = 1\n")
 # the usual Python name instead of the JSON name
-SNAKE = rep(rep(FINAL, "    menuId: int\n", "    menu_id: int\n"), "order.menuId", "order.menu_id")
+SNAKE = rep(rep(FINAL, "    productId: int\n", "    product_id: int\n"), "order.productId", "order.product_id")
 # reading the model like a dict
-BRACKET = rep(FINAL, '        "menuId": order.menuId,', '        "menuId": order["menuId"],')
+BRACKET = rep(FINAL, '        "productId": order.productId,', '        "productId": order["productId"],')
 
-CURL2 = """curl -i -X POST -H "Content-Type: application/json" -d '{"menuId": 1, "qty": 2}' localhost:8000/orders"""
+CURL2 = """curl -i -X POST -H "Content-Type: application/json" -d '{"productId": 1, "qty": 2}' localhost:8000/orders"""
 
 
 def post(body, i=False, ct=True, q="'"):
@@ -203,11 +203,11 @@ def check_order(text: str) -> dict:
         data = json.loads(text)
     except json.JSONDecodeError:
         raise ValueError("본문이 JSON 형식이 아니에요")
-    if "menuId" not in data:
-        raise ValueError("menuId가 빠졌어요")
-    menu_id = data["menuId"]
-    if type(menu_id) != int:
-        raise ValueError("menuId는 숫자예요")
+    if "productId" not in data:
+        raise ValueError("productId가 빠졌어요")
+    product_id = data["productId"]
+    if type(product_id) != int:
+        raise ValueError("productId는 숫자예요")
     qty = data.get("qty", 1)
     if type(qty) == str and qty.isdigit():
         qty = int(qty)
@@ -215,16 +215,16 @@ def check_order(text: str) -> dict:
         raise ValueError("qty는 숫자예요")
     if qty < 1 or qty > 10:
         raise ValueError("qty는 1부터 10까지예요")
-    return {"menuId": menu_id, "qty": qty}
+    return {"productId": product_id, "qty": qty}
 
 
 tests = [
-    '{"menuId": 1, "qty": 2}',
+    '{"productId": 1, "qty": 2}',
     '{"qty": 2}',
-    '{"menuId": 1, "qty": "두 잔"}',
-    '{"menuId": 1, "qty": 50}',
-    "{'menuId': 1, 'qty': 2}",
-    '{"menuId": 1, "qty": "2"}',
+    '{"productId": 1, "qty": "두 개"}',
+    '{"productId": 1, "qty": 50}',
+    "{'productId': 1, 'qty': 2}",
+    '{"productId": 1, "qty": "2"}',
 ]
 for t in tests:
     try:
@@ -238,7 +238,7 @@ def setup():
     shutil.rmtree(TMP, ignore_errors=True)
     os.makedirs(TMP)
     log = []
-    for c in ["uv init --no-package cafe-api"]:
+    for c in ["uv init --no-package shop-api"]:
         log.append({"cmd": c, "out": sh(c.replace("uv ", UV + " ", 1), TMP, ENV)})
     log.append({"cmd": 'uv add "fastapi[standard]"', "out": sh(UV + ' add "fastapi[standard]"', PROJ, ENV)})
     RES["setup"] = log
@@ -258,19 +258,19 @@ def run():
     versions()
 
     scene("why", START, [CURL2, "curl -i localhost:8000/orders"])
-    scene("query", QUERY, ['curl -X POST "localhost:8000/orders?menuId=1&qty=2"', CURL2])
-    scene("a", STEP_A, [CURL2, "curl localhost:8000/orders", post('{"menuId": 3, "qty": 1}'), "curl localhost:8000/orders",
-                        post('{"menuId": 4}')])
-    scene("b", STEP_B, [post('{"menuId": 4}'), post('{"menuId": 1, "qty": 50}'), post('{"menuId": 1, "qty": -3}'),
+    scene("query", QUERY, ['curl -X POST "localhost:8000/orders?productId=1&qty=2"', CURL2])
+    scene("a", STEP_A, [CURL2, "curl localhost:8000/orders", post('{"productId": 3, "qty": 1}'), "curl localhost:8000/orders",
+                        post('{"productId": 4}')])
+    scene("b", STEP_B, [post('{"productId": 4}'), post('{"productId": 1, "qty": 50}'), post('{"productId": 1, "qty": -3}'),
                         "curl localhost:8000/orders"])
-    scene("final", FINAL, [post('{"menuId": 1, "qty": 50}'), post('{"menuId": 1, "qty": 0}'), post('{"menuId": 4}'),
-                           post('{"menuId": 1, "qty": 10}'), "curl localhost:8000/orders"])
-    scene("e422", FINAL, [post('{"qty": 2}', i=True), post('{"menuId": 1, "qty": "두 잔"}'),
-                          post("{'menuId': 1, 'qty': 2}", q='"'), post('{"menuId": 1, "qty": 2}', i=True, ct=False),
-                          post('{"menuId": 1, "qty": "2"}'), "curl localhost:8000/orders",
-                          post('{"menuId": 1, "qty": 2.5}'), post('{"menuId": 1, "qty": 2, "memo": "얼음 많이"}'),
+    scene("final", FINAL, [post('{"productId": 1, "qty": 50}'), post('{"productId": 1, "qty": 0}'), post('{"productId": 4}'),
+                           post('{"productId": 1, "qty": 10}'), "curl localhost:8000/orders"])
+    scene("e422", FINAL, [post('{"qty": 2}', i=True), post('{"productId": 1, "qty": "두 개"}'),
+                          post("{'productId': 1, 'qty': 2}", q='"'), post('{"productId": 1, "qty": 2}', i=True, ct=False),
+                          post('{"productId": 1, "qty": "2"}'), "curl localhost:8000/orders",
+                          post('{"productId": 1, "qty": 2.5}'), post('{"productId": 1, "qty": 2, "memo": "얼음 많이"}'),
                           "curl -X POST localhost:8000/orders"])
-    scene("params", FINAL, ["curl localhost:8000/menus/abc", 'curl "localhost:8000/menus?maxPrice=abc"'])
+    scene("params", FINAL, ["curl localhost:8000/products/abc", 'curl "localhost:8000/products?maxPrice=abc"'])
     # /docs reads openapi.json; keep both
     srv = Server(FINAL)
     RES["openapi"] = json.loads(subprocess.run("curl -s localhost:8000/openapi.json", shell=True, env=LOCAL, capture_output=True, text=True).stdout)
@@ -282,7 +282,7 @@ def run():
   const res = await fetch("http://localhost:8000/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ menuId: 3, qty: 1 }),
+    body: JSON.stringify({ productId: 3, qty: 1 }),
   });
   console.log(res.status, res.statusText);
   console.log(res.headers.get("Location"));
@@ -295,7 +295,7 @@ main();
   const res = await fetch("http://localhost:8000/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ menuId: 3, qty: 50 }),
+    body: JSON.stringify({ productId: 3, qty: 50 }),
   });
   console.log(res.status, res.ok);
   const data = await res.json();
@@ -306,17 +306,17 @@ main();
 """), "curl localhost:8000/orders"])
     scene("bracket", BRACKET, [CURL2])
     # README 실습 order, from a fresh server
-    scene("practice", FINAL, [CURL2, "curl localhost:8000/orders", post('{"menuId": 4}'), post('{"menuId": 1, "qty": 50}')])
-    scene("variant", FINAL, [post('{"menuId": 1, "qty": 0}'), post('{"menuId": 1, "qty": 10}')])
+    scene("practice", FINAL, [CURL2, "curl localhost:8000/orders", post('{"productId": 4}'), post('{"productId": 1, "qty": 50}')])
+    scene("variant", FINAL, [post('{"productId": 1, "qty": 0}'), post('{"productId": 1, "qty": 10}')])
     scene("snake", SNAKE, [CURL2])
     scene("reload", FINAL, [CURL2, "curl localhost:8000/orders", ("save", FINAL), "curl localhost:8000/orders"])
-    scene("holes", FINAL, [post('{"menuId": 99, "qty": 1}'), post('{"menuId": 2, "qty": 1}'), "curl localhost:8000/orders",
-                           "curl localhost:8000/menus/99", "curl localhost:8000/menus/2"])
-    scene("x_americano", FINAL, ["curl localhost:8000/menus/1", CURL2, "curl localhost:8000/orders"])
-    scene("x_default", FINAL, [post('{"menuId": 4}'), post('{"menuId": 4, "qty": 1}'), "curl localhost:8000/orders"])
-    scene("x_many", FINAL, ["""curl --json '{"menuId": 1, "qty": 2}' localhost:8000/orders""",
-                            """curl --json '{"menuId": 3}' localhost:8000/orders""",
-                            """curl --json '{"menuId": 4, "qty": 3}' localhost:8000/orders""",
+    scene("holes", FINAL, [post('{"productId": 99, "qty": 1}'), post('{"productId": 2, "qty": 1}'), "curl localhost:8000/orders",
+                           "curl localhost:8000/products/99", "curl localhost:8000/products/2"])
+    scene("x_note", FINAL, ["curl localhost:8000/products/1", CURL2, "curl localhost:8000/orders"])
+    scene("x_default", FINAL, [post('{"productId": 4}'), post('{"productId": 4, "qty": 1}'), "curl localhost:8000/orders"])
+    scene("x_many", FINAL, ["""curl --json '{"productId": 1, "qty": 2}' localhost:8000/orders""",
+                            """curl --json '{"productId": 3}' localhost:8000/orders""",
+                            """curl --json '{"productId": 4, "qty": 3}' localhost:8000/orders""",
                             "curl localhost:8000/orders"])
 
     # 1강 way: check the body by hand (reading only); run it so the slide shows real results

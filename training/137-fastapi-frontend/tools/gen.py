@@ -1,12 +1,12 @@
 """Generates every slide of the deck "React와 Next.js에 붙이기" (FastAPI 9강) and slides/deck.json.
 
-Story: the cafe-api of 8강 (FastAPI + PostgreSQL, tag s136) is done, and React 13~14강's my-cafe still reads
-menus.json from the Python file server through Vite's proxy. Pointing the React fetch straight at
-http://localhost:8000/menus fails in the browser with a CORS error while the server log shows 200: the server answered,
+Story: the shop-api of 8강 (FastAPI + PostgreSQL, tag s136) is done, and React 13~14강's my-shop still reads
+products.json from the Python file server through Vite's proxy. Pointing the React fetch straight at
+http://localhost:8000/products fails in the browser with a CORS error while the server log shows 200: the server answered,
 the browser held the answer back. Part 1: that scene. Part 2: the big picture (browser 5173, FastAPI 8000, Next server
 3000; only the browser checks a cross-origin request), what an origin is, the allow header. Part 3: path one, Vite's
-proxy with a rewrite (/api/menus -> /menus). Part 4: path two, CORSMiddleware (tag s137), the header for one origin
-and not for others, the preflight OPTIONS. Part 5: the two paths side by side. Part 6: an order button in MenuCard
+proxy with a rewrite (/api/products -> /products). Part 4: path two, CORSMiddleware (tag s137), the header for one origin
+and not for others, the preflight OPTIONS. Part 5: the two paths side by side. Part 6: an order button in ProductCard
 (fetch POST like 2강, 201, a 400 detail shown like React 14강's error). Part 7: Next.js 6강's server component asks
 FastAPI with no CORS at all. Part 8: errors. Part 9: real situations. Then trouble, recap and the subject map.
 
@@ -20,7 +20,7 @@ Layout rules (Stageshow skill, github.com/benjitaylor/skills, the same as 130):
 1. one focal object per slide: the diagram, the terminal or the code; everything else is a satellite
 2. terms are labelled with leader tags and pen marks, not in cards
 3. say it once: notes carry the explanation, the slide keeps one line
-4. one color per role on every slide: browser (손님) blue, FastAPI (서버) green, the screen servers (Vite 5173 and
+4. one color per role on every slide: browser (고객) blue, FastAPI (서버) green, the screen servers (Vite 5173 and
    the Next server 3000) brown, request orange, response teal, headers (Origin, access-control-allow-origin) purple,
    body magenta, errors red
 5. a comparison changes one thing (with and without the header, proxy and CORS, server and client component)
@@ -115,7 +115,7 @@ LOGBAR = {"info": "#39C5CF", "lwarn": "#E3B341", "lerr": "#FF7B72"}   # fastapi 
 
 def wrap(rows, w, fs):
     """Splits rows wider than the terminal (a long JSON line goes on below). The break goes after the last space or comma
-    near the edge, so a word such as false or menuId is not cut in half."""
+    near the edge, so a word such as false or productId is not cut in half."""
     room = w - 48 - 4
     out = []
     for kind, t in rows:
@@ -224,13 +224,13 @@ def fit(lines, w, fs, min_fs=16):
     return fs
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18):
     """A terminal: shrink the font down to min_fs, then wrap what still does not fit."""
     f = fit(rows, w, fs, min_fs)
     return Term(x, y, w, wrap(rows, w, f), f, title, attrs, tid)
 
 
-def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=None, keep=None, min_fs=18):
+def cterm(x, y, w, scene, i, fs=24, title="터미널 · 고객", attrs="", tid=None, keep=None, min_fs=18):
     cmd, out, _ = cmdout(scene, i)
     rows = [("cmd", cmd)] + (kinds(out) if out else [])
     if keep:
@@ -343,31 +343,31 @@ def res_file(key):
     return RES["files"][key].rstrip("\n").split("\n")
 
 
-# ---------------------------------------------------------------- a reconstructed my-cafe page (Tailwind sizes, css px)
+# ---------------------------------------------------------------- a reconstructed my-shop page (Tailwind sizes, css px)
 AM50, AM100, AM200, AM300, AM700, AM900 = "#FFFBEB", "#FEF3C7", "#FDE68A", "#FCD34D", "#B45309", "#78350F"
 G700, R50, R100, R700, GR400 = "#15803D", "#FEF2F2", "#FEE2E2", "#B91C1C", "#9CA3AF"
 PSANS = "'Noto Sans KR', Arial, sans-serif"
 
 
 class Page:
-    """my-cafe's screen drawn from React 14강's components with today's MenuCard, in css px (560 wide like 92 and 93).
+    """my-shop's screen drawn from React 14강's components with today's ProductCard, in css px (560 wide like 92 and 93).
     cards: (name, price, soldOut, message, error). top: 'list' (header, cart, search) or a scroll offset y0."""
     W = 560
 
     def __init__(self, cards=(), count=0, error=None, loading=False):
         self.items, self.boxes, self.rects = [], [], {}
         y = 40
-        self.add("h1", 40, y, 480, 40, f'<p style="font-size:36px;line-height:40px;font-weight:700;color:{AM900};text-align:center">우리 카페 메뉴</p>')
+        self.add("h1", 40, y, 480, 40, f'<p style="font-size:36px;line-height:40px;font-weight:700;color:{AM900};text-align:center">우리 문구 상품</p>')
         y += 48
         self.add("sub", 40, y, 480, 24, f'<p style="font-size:16px;line-height:24px;color:{AM700};text-align:center">매일 9시부터 21시까지 열어요</p>')
         y += 48
-        self.add("cart", 88, y, 384, 60, f'<p style="height:60px;box-sizing:border-box;padding:16px;border-radius:12px;background:{AM900};color:#FFFFFF;font-size:18px;line-height:28px;font-weight:700;text-align:center">장바구니 {count}잔</p>')
+        self.add("cart", 88, y, 384, 60, f'<p style="height:60px;box-sizing:border-box;padding:16px;border-radius:12px;background:{AM900};color:#FFFFFF;font-size:18px;line-height:28px;font-weight:700;text-align:center">장바구니 {count}개</p>')
         y += 84
-        self.add("search", 88, y, 384, 42, f'<p style="height:42px;box-sizing:border-box;padding:8px 16px;border-radius:8px;border:1px solid {AM300};background:#FFFFFF;color:#9CA3AF;font-size:16px;line-height:24px">메뉴 찾기</p>')
+        self.add("search", 88, y, 384, 42, f'<p style="height:42px;box-sizing:border-box;padding:8px 16px;border-radius:8px;border:1px solid {AM300};background:#FFFFFF;color:#9CA3AF;font-size:16px;line-height:24px">상품 찾기</p>')
         y += 42
         if loading:
             y += 24
-            self.add("loading", 40, y, 480, 28, f'<p style="font-size:18px;line-height:28px;color:{AM700};text-align:center">메뉴를 불러오는 중이에요…</p>')
+            self.add("loading", 40, y, 480, 28, f'<p style="font-size:18px;line-height:28px;color:{AM700};text-align:center">상품을 불러오는 중이에요…</p>')
             y += 28
         if error:
             y += 24
@@ -399,7 +399,7 @@ class Page:
                 self.rects[f"btn{k}"] = (88 + 24, y + 24 + 32 + 8 + 28 + 16, 76, 40)
             y += h
         y += 40
-        self.add("footer", 40, y, 480, 20, f'<p style="font-size:14px;line-height:20px;color:{AM700};text-align:center">우리구 커피로 1 · 전화 02-123-4567</p>')
+        self.add("footer", 40, y, 480, 20, f'<p style="font-size:14px;line-height:20px;color:{AM700};text-align:center">우리구 문구로 1 · 전화 02-123-4567</p>')
         self.height = y + 20 + 40
 
     def add(self, key, x, y, w, h, inner):
@@ -449,15 +449,15 @@ def drawn(x, y, text="재구성 그림"):
     return p(f"position:absolute;left:{x:.0f}px;top:{y:.0f}px;font-size:20px;font-weight:700;color:{GRAY};white-space:nowrap", e(text))
 
 
-MENUS4 = [("아메리카노", 4500, False), ("라떼", 5000, True), ("모카", 5500, False), ("녹차", 4800, False)]
+PRODUCTS4 = [("스프링노트", 4500, False), ("볼펜", 5000, True), ("필통", 5500, False), ("가위", 4800, False)]
 
 
-def cards(menus, msgs=None, errs=None):
+def cards(products, msgs=None, errs=None):
     msgs, errs = msgs or {}, errs or {}
-    return [(n, pr, s, msgs.get(n), errs.get(n)) for n, pr, s in menus]
+    return [(n, pr, s, msgs.get(n), errs.get(n)) for n, pr, s in products]
 
 
-def menus_from(out):
+def products_from(out):
     return [(m["name"], m["price"], m["soldOut"]) for m in json.loads(out)]
 
 

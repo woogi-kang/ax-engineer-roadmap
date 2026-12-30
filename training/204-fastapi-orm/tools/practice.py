@@ -13,7 +13,7 @@ STARTS = sorted((PAGE[v["start"]], v["description"]) for v in D["sections"].valu
 def step(scene, i, note=None):
     r = SC[scene][i]
     out = re.sub(r"\x1b\[[0-9;]*m", "", r["out"]).split("\n")
-    d = {"cmd": r["cmd"], "out": [l.rstrip() for l in out], "cwd": "~/cafe-orm"}
+    d = {"cmd": r["cmd"], "out": [l.rstrip() for l in out], "cwd": "~/shop-orm"}
     if note:
         d["note"] = note
     return d
@@ -25,8 +25,8 @@ def cell(cid, slide, title, steps):
 
 
 CELLS = [
-    cell("wipe", "wipe", "cafe.sql을 다시 넣고 주문 세어 보기", [step("wipe", 1, "처음에는 주문이 3개예요."), step("wipe", 2, "DROP TABLE이 표를 지우고 새로 만들어요."), step("wipe", 3, "0줄이에요. 표와 함께 주문도 지워졌어요.")]),
-    cell("try", "try", "번호로 메뉴 하나 꺼내기", [step("try", 0, "SELECT와 WHERE는 SQLAlchemy가 만들었어요. 그 아래 아메리카노 4500이 print로 찍은 줄이에요.")]),
+    cell("wipe", "wipe", "shop.sql을 다시 넣고 주문 세어 보기", [step("wipe", 1, "처음에는 주문이 3개예요."), step("wipe", 2, "DROP TABLE이 표를 지우고 새로 만들어요."), step("wipe", 3, "0줄이에요. 표와 함께 주문도 지워졌어요.")]),
+    cell("try", "try", "번호로 상품 하나 꺼내기", [step("try", 0, "SELECT와 WHERE는 SQLAlchemy가 만들었어요. 그 아래 스프링노트 4500이 print로 찍은 줄이에요.")]),
     cell("first", "empty", "빈 데이터베이스에 표 만들기", [step("up_test", 0, "변경 파일 하나를 실행했어요."), step("dt", 0, "우리 표 3개와 alembic_version이 생겼어요."), step("dt", 1, "마지막으로 실행한 파일의 번호예요.")]),
     cell("stamp", "stamp", "이미 표가 있는 데이터베이스에 번호만 적기", [step("stamp", 0, "표는 건드리지 않아요."), step("stamp", 1, "끝까지 한 것으로 돼 있어요.")]),
     cell("memo", "apply", "주문을 남긴 채로 열 더하기", [step("up_both", 0, "테스트용 DB에 먼저 올려요."), step("up_both", 1, "주문이 있는 orm_demo에도 올려요."), step("rows", 0, "주문 3개가 그대로 있고 memo가 생겼어요.")]),

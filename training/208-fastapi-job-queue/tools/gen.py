@@ -9,7 +9,7 @@ Redis, tests, RQ and Celery, what is left. Then trouble and recap.
 Every terminal line and every number is real: tools/demo.py ran it and saved tools/out/res.json. A timed line is the median of three
 runs. Ports and paths are the student's.
 
-Colors follow 13강's gen.py. Roles here: requests blue, the cafe server green, Redis (the line) brown, the worker magenta, the mail
+Colors follow 13강's gen.py. Roles here: requests blue, the shop server green, Redis (the line) brown, the worker magenta, the mail
 company orange.
 Usage: python3 tools/gen.py slides
 """
@@ -202,7 +202,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -340,7 +340,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="orders.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

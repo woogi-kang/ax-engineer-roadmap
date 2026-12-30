@@ -1,6 +1,6 @@
 # FastAPI 22강 · 여러 장을 나눠 처리하기
 
-> 사장님이 메뉴 사진 스무 장을 한꺼번에 올려요. 한 요청에 묶어 보냈더니 하나가 사진이 아니라서 나머지까지 실패하고, 잘 돼도 5.7초를 기다려요. 보내는 일과 줄이는 일을 나눠서, 기다리는 시간을 0.3초로 줄여요.
+> 관리자가 상품 사진 스무 장을 한꺼번에 올려요. 한 요청에 묶어 보냈더니 하나가 사진이 아니라서 나머지까지 실패하고, 잘 돼도 5.7초를 기다려요. 보내는 일과 줄이는 일을 나눠서, 기다리는 시간을 0.3초로 줄여요.
 
 <!-- curriculum:top -->
 
@@ -20,9 +20,9 @@
 
 ## 시작하기 전에
 
-- FastAPI 21강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`가 `64 passed`인 상태면 돼요.
+- FastAPI 21강 끝의 `~/shop-api`에서 이어 해요. `uv run pytest`가 `64 passed`인 상태면 돼요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
-- 터미널을 네 개까지 써요. 모두 `~/cafe-api` 폴더에서 열어요. Windows는 Git Bash에서 치고, 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
+- 터미널을 네 개까지 써요. 모두 `~/shop-api` 폴더에서 열어요. Windows는 Git Bash에서 치고, 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 - 이 교안의 시간은 코어 네 개짜리 Linux에서 잰 결과예요. 내 컴퓨터에서는 다르게 나와요. Mac과 Windows에서는 직접 돌려 보지 못했어요.
 
 ## 구성
@@ -42,21 +42,21 @@
 
 ### 묶을지, 한 장씩 보낼지 (3~7쪽)
 
-`files: list[UploadFile]`이면 이름이 `files`인 칸을 모두 목록으로 받아요. 그런데 한 요청은 크기 제한도 하나, 트랜잭션도 하나예요. 하나가 틀리면 모두 되돌아가요. 두 장이 함께 있어야 뜻이 있는 서류라면 그게 맞아요. 메뉴 사진처럼 서로 상관없는 파일은 한 장씩 보내는 편이 나아요.
+`files: list[UploadFile]`이면 이름이 `files`인 칸을 모두 목록으로 받아요. 그런데 한 요청은 크기 제한도 하나, 트랜잭션도 하나예요. 하나가 틀리면 모두 되돌아가요. 두 장이 함께 있어야 뜻이 있는 서류라면 그게 맞아요. 상품 사진처럼 서로 상관없는 파일은 한 장씩 보내는 편이 나아요.
 
 ### 나눌 수 있는 세 군데 (8~10쪽)
 
 | 어디 | 줄어드는 시간 | 나누는 방법 |
 | --- | --- | --- |
 | 브라우저 | 보내며 기다리는 시간 | 한꺼번에 네 장까지 보내기 |
-| 카페 API | 다른 손님이 기다리는 시간 | 일꾼 스레드, 번호표 |
+| 쇼핑몰 API | 다른 고객이 기다리는 시간 | 일꾼 스레드, 번호표 |
 | 작업자 | 줄이는 계산 | 줄에 세우고 여러 명이 꺼내 가기 |
 
 15강의 매출 계산은 스레드로 나눠도 그대로였어요. 사진 줄이기는 스레드로도 빨라져요. Pillow의 계산은 C 언어로 만든 부분이 하고, 그동안 파이썬의 잠금(15강의 GIL)을 풀어 줘요.
 
 ### 받았다고 먼저 답하기 (16~20쪽)
 
-카페 API는 싼 확인만 하고 원본을 `inbox`에 저장한 다음 `202`로 답해요. 줄이는 일은 작업자가 해요. 그래서 표에 `status` 칸이 필요해요. `줄이는 중`, `완료`, `실패` 가운데 하나예요. 끝까지 펴 봐야 아는 반쪽 사진은 답을 받은 다음에 `실패`가 돼요.
+쇼핑몰 API는 싼 확인만 하고 원본을 `inbox`에 저장한 다음 `202`로 답해요. 줄이는 일은 작업자가 해요. 그래서 표에 `status` 칸이 필요해요. `줄이는 중`, `완료`, `실패` 가운데 하나예요. 끝까지 펴 봐야 아는 반쪽 사진은 답을 받은 다음에 `실패`가 돼요.
 
 ### 작업자가 여럿일 때 (21~24쪽)
 
@@ -69,19 +69,19 @@
 파일을 받아요. `sweep.py`, `conftest.py`, `test_photos.py`는 21강의 것을 새것으로 바꿔요.
 
 ```bash
-cd ~/cafe-api
+cd ~/shop-api
 curl -O "https://axroadmap.com/decks/216-fastapi-bulk-upload/{send_photos.py,compare_shrink.py,make_photos.py,upload.html,photos_status.sql,sweep.py,conftest.py,test_photos.py}"
 uv run make_photos.py 20
 ```
 
-`samples`에 `menu01.jpg`부터 `menu20.jpg`까지 생겨요. 모두 43MB예요. 서버를 켜고 다른 터미널에서 사장님 토큰을 받아 둬요. `=` 뒤에 응답의 `access_token` 글자를 붙여요.
+`samples`에 `product01.jpg`부터 `product20.jpg`까지 생겨요. 모두 43MB예요. 서버를 켜고 다른 터미널에서 관리자 토큰을 받아 둬요. `=` 뒤에 응답의 `access_token` 글자를 붙여요.
 
 ```bash
 uv run fastapi run
 ```
 
 ```bash
-curl -X POST localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"
+curl -X POST localhost:8000/token -d "username=boss" -d "password=shop-pass-1"
 export BOSS=복사한_토큰
 ```
 
@@ -95,18 +95,18 @@ export BOSS=복사한_토큰
 
 ```python
 @router.post(
-    "/menus/{menu_id}/photos/all",
+    "/products/{product_id}/photos/all",
     status_code=201,
     dependencies=[Depends(get_admin)],
     max_body_size=100 * 1024 * 1024,
 )
 def upload_all(
-    menu_id: int, files: list[UploadFile], conn=Depends(get_conn, scope="function")
+    product_id: int, files: list[UploadFile], conn=Depends(get_conn, scope="function")
 ):
     results = []
     for file in files:
         try:
-            photo = upload_photo(menu_id, file, conn)
+            photo = upload_photo(product_id, file, conn)
             results.append({"name": file.filename, "id": photo["id"]})
         except HTTPException as error:
             results.append({"name": file.filename, "error": error.detail})
@@ -118,7 +118,7 @@ uv run send_photos.py all 10 samples/note.png
 uv run send_photos.py all 20
 ```
 
-앞의 것은 열 장이 저장되고 `note.png`만 오류예요. 뒤의 것은 끝날 때까지 답이 없어요. `try`를 빼고 `return [upload_photo(menu_id, file, conn) for file in files]`로 바꾸면 하나 때문에 모두 실패하고, `files`에 파일만 남는 것도 볼 수 있어요. 다 봤으면 `upload_all`을 지워요.
+앞의 것은 열 장이 저장되고 `note.png`만 오류예요. 뒤의 것은 끝날 때까지 답이 없어요. `try`를 빼고 `return [upload_photo(product_id, file, conn) for file in files]`로 바꾸면 하나 때문에 모두 실패하고, `files`에 파일만 남는 것도 볼 수 있어요. 다 봤으면 `upload_all`을 지워요.
 
 ### 3. 한 장씩, 한꺼번에 몇 장까지
 
@@ -146,13 +146,13 @@ docker exec -i my-pg psql -U postgres -d shop_test < photos_status.sql
 `db.py`의 `PHOTO_COLS`와 `models.py`의 `Photo`에 상태를 더해요.
 
 ```python
-PHOTO_COLS = 'id, menu_id AS "menuId", status'
+PHOTO_COLS = 'id, product_id AS "productId", status'
 ```
 
 ```python
 class Photo(BaseModel):
     id: int
-    menuId: int
+    productId: int
     status: str
 ```
 
@@ -203,9 +203,9 @@ def show_upload():
     return FileResponse("upload.html")
 
 
-@router.post("/menus/{menu_id}/photos", status_code=202, dependencies=[Depends(get_admin)])
+@router.post("/products/{product_id}/photos", status_code=202, dependencies=[Depends(get_admin)])
 def upload_photo(
-    menu_id: int,
+    product_id: int,
     file: UploadFile,
     tasks: BackgroundTasks,
     conn=Depends(get_conn, scope="function"),
@@ -213,13 +213,13 @@ def upload_photo(
     check_photo(file.file)
     name = f"{uuid.uuid4().hex}.webp"
     sql = f"""
-    INSERT INTO photos (menu_id, name, status) VALUES (%s, %s, '줄이는 중')
+    INSERT INTO photos (product_id, name, status) VALUES (%s, %s, '줄이는 중')
     RETURNING {PHOTO_COLS}
     """
     try:
-        saved = conn.execute(sql, (menu_id, name)).fetchone()
+        saved = conn.execute(sql, (product_id, name)).fetchone()
     except psycopg.errors.ForeignKeyViolation:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
     with open(INBOX / name, "wb") as out:
         shutil.copyfileobj(file.file, out)
     tasks.add_task(add_job, "photo", saved["id"])
@@ -277,8 +277,8 @@ def shrink(photo_id):
 `.gitignore`에 `inbox/`를 더하고, 서버를 다시 켜요. 작업자를 켜기 전에 한 장 보내 봐요.
 
 ```bash
-curl -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H "Authorization: Bearer $BOSS"
-curl localhost:8000/menus/1/photos
+curl -F file=@samples/pen.jpg localhost:8000/products/1/photos -H "Authorization: Bearer $BOSS"
+curl localhost:8000/products/1/photos
 ```
 
 `줄이는 중`이에요. 새 터미널에서 작업자를 켜고 목록을 다시 보면 `완료`예요.
@@ -362,7 +362,7 @@ uv run pytest
 | 보이는 것 | 원인 | 해결 |
 | --- | --- | --- |
 | 사진이 계속 `줄이는 중` | 작업자가 안 켜졌어요 | `uv run worker.py a` 켜기 |
-| 작업자가 `할 일이 없어요`라고 해요 | 다른 폴더에서 켰어요 | `~/cafe-api`에서 다시 켜기 |
+| 작업자가 `할 일이 없어요`라고 해요 | 다른 폴더에서 켰어요 | `~/shop-api`에서 다시 켜기 |
 | 꺼진 작업자의 일이 안 돌아와요 | 다른 이름으로 켰어요 | 꺼지기 전과 같은 이름으로 켜기 |
 | `column "status" does not exist` | `photos_status.sql`을 안 넣었어요 | `shop_demo`와 `shop_test` 두 곳에 넣기 |
 | 같은 작업이 두 번 나와요 | 작업자 둘의 이름이 같아요 | `a`, `b`처럼 다르게 켜기 |
@@ -371,7 +371,7 @@ uv run pytest
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s216`에 있어요. `demo.py`는 같은 폴더의 `s215`에서 시작해요. 5분쯤 걸려요. 시간을 재는 동안 다른 일을 시키지 않아요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s216`에 있어요. `demo.py`는 같은 폴더의 `s215`에서 시작해요. 5분쯤 걸려요. 시간을 재는 동안 다른 일을 시키지 않아요.
 
 ```bash
 docker run --name lab-pg -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55414:5432 -d postgres:18

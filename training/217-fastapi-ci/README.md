@@ -1,6 +1,6 @@
 # FastAPI 23강 · 테스트부터 배포까지 자동으로
 
-> 동료가 겹치는 코드를 정리한 PR을 병합했더니 손님에게 남의 주문이 보여요. 잡아 줄 테스트는 있었는데 아무도 안 돌렸어요. GitHub이 PR마다 대신 테스트를 돌리게 하고, 통과한 코드만 이미지로 만들어 받아서 켜요.
+> 동료가 겹치는 코드를 정리한 PR을 병합했더니 고객에게 남의 주문이 보여요. 잡아 줄 테스트는 있었는데 아무도 안 돌렸어요. GitHub이 PR마다 대신 테스트를 돌리게 하고, 통과한 코드만 이미지로 만들어 받아서 켜요.
 
 <!-- curriculum:top -->
 
@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- FastAPI 22강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`가 `66 passed`인 상태면 돼요.
+- FastAPI 22강 끝의 `~/shop-api`에서 이어 해요. `uv run pytest`가 `66 passed`인 상태면 돼요.
 - GitHub 계정과 `gh` 로그인이 필요해요. 터미널과 Git 12강에서 했어요.
 - 레포는 **공개**로 만들어요. 병합 막기는 무료 계정이면 공개 레포에서만 켤 수 있고, 공개 레포는 GitHub의 기본 컴퓨터를 무료로 써요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. Windows는 Git Bash에서 치고 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
@@ -68,7 +68,7 @@ X가 떠도 병합 버튼은 눌려요. Settings › Branches의 main 규칙에�
 파일을 받아요. `dockerignore.txt`는 이름을 바꿔요. 점으로 시작하는 이름이라 따로 드려요.
 
 ```bash
-cd ~/cafe-api
+cd ~/shop-api
 curl -O "https://axroadmap.com/decks/217-fastapi-ci/{Dockerfile,dockerignore.txt,compose.yml}"
 mv dockerignore.txt .dockerignore
 ```
@@ -87,7 +87,7 @@ git log --oneline -- .env
 아직 GitHub에 레포가 없다면 만들어요. 이미 있다면 마지막 줄만 쳐요.
 
 ```bash
-gh repo create cafe-api --public --source=. --remote=origin
+gh repo create shop-api --public --source=. --remote=origin
 git push origin main
 ```
 
@@ -155,7 +155,7 @@ gh pr checks --watch
 ```yaml
       - name: 표 만들기
         run: |
-          for file in cafe.sql indexes.sql photos.sql photos_status.sql; do
+          for file in shop.sql indexes.sql photos.sql photos_status.sql; do
             psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d shop_test -f $file
           done
       - run: echo "SECRET_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
@@ -242,9 +242,9 @@ gh pr close tidy --delete-branch
             ghcr.io/${{ github.repository }}:${{ github.sha }}
 ```
 
-내 아이디에 대문자가 있으면 `${{ github.repository }}` 자리에 소문자로 `아이디/cafe-api`를 적어요. 3번의 여섯 줄로 올리고 병합해요. 병합된 다음에 `image`가 돌아요. Actions 탭에서 봐요.
+내 아이디에 대문자가 있으면 `${{ github.repository }}` 자리에 소문자로 `아이디/shop-api`를 적어요. 3번의 여섯 줄로 올리고 병합해요. 병합된 다음에 `image`가 돌아요. Actions 탭에서 봐요.
 
-프로필 › Packages › `cafe-api` › Package settings에서 Change visibility를 눌러 공개로 바꿔요. **한번 공개하면 비공개로 되돌릴 수 없어요.** 비공개로 두고 싶으면 `docker login ghcr.io`를 하고 `read:packages` 권한만 있는 토큰(classic)을 넣어요.
+프로필 › Packages › `shop-api` › Package settings에서 Change visibility를 눌러 공개로 바꿔요. **한번 공개하면 비공개로 되돌릴 수 없어요.** 비공개로 두고 싶으면 `docker login ghcr.io`를 하고 `read:packages` 권한만 있는 토큰(classic)을 넣어요.
 
 ### 6. 받아서 켜기
 
@@ -266,7 +266,7 @@ curl localhost:8000/
 
 ### 7. 새 판을 켜고 되돌리기
 
-`main.py`의 `우리 카페 API예요`를 다른 글로 바꾸고, `git switch -c second`로 만든 브랜치에서 3번의 여섯 줄을 쳐요. `image`가 끝나면 5번에서 만든 앞의 이미지로 되돌려 봐요. `up`을 친 다음에는 5초쯤 기다렸다 `curl`을 쳐요.
+`main.py`의 `우리 문구 API예요`를 다른 글로 바꾸고, `git switch -c second`로 만든 브랜치에서 3번의 여섯 줄을 쳐요. `image`가 끝나면 5번에서 만든 앞의 이미지로 되돌려 봐요. `up`을 친 다음에는 5초쯤 기다렸다 `curl`을 쳐요.
 
 먼저 새 판을 켜고, 번호 목록에서 둘째 줄이 앞의 병합 커밋이에요.
 
@@ -317,7 +317,7 @@ docker compose down
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s217`에 있어요. `demo.py`는 `s216`에서 시작하고 5분쯤 걸려요. [act](https://github.com/nektos/act)와 이미지 저장소(`registry:3`)가 필요하고, PostgreSQL과 Redis는 컨테이너에서도 닿게 `127.0.0.1`을 빼고 켜요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s217`에 있어요. `demo.py`는 `s216`에서 시작하고 5분쯤 걸려요. [act](https://github.com/nektos/act)와 이미지 저장소(`registry:3`)가 필요하고, PostgreSQL과 Redis는 컨테이너에서도 닿게 `127.0.0.1`을 빼고 켜요.
 
 ```bash
 docker run --name lab-pg -e POSTGRES_PASSWORD=cafe1234 -p 55416:5432 -d postgres:18

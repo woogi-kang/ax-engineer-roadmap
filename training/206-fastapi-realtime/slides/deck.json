@@ -56,7 +56,7 @@
       "start": "tiny"
     },
     "p3": {
-      "description": "주방 화면 붙이기",
+      "description": "출고 화면 붙이기",
       "start": "eventsource"
     },
     "p4": {
@@ -64,7 +64,7 @@
       "start": "held"
     },
     "p5": {
-      "description": "손님과 매장이 대화하기",
+      "description": "고객과 매장이 대화하기",
       "start": "ws_why"
     },
     "p6": {

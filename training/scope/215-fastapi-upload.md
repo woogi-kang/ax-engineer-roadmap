@@ -1,6 +1,6 @@
 # 215 사진 한 장 받기 범위
 
-215 `fastapi-upload`(사진 한 장 받기, FastAPI 21강)는 메뉴 사진을 JSON에 넣다 막히는 장면에서 시작해요. 다섯 줄로 받아 본 다음 이름, 종류, 크기를 하나씩 부수며 막고, 작은 사진으로 저장해 보여 줘요. 20강 끝의 `~/cafe-api`(s214)를 이어 써요.
+215 `fastapi-upload`(사진 한 장 받기, FastAPI 21강)는 상품 사진을 JSON에 넣다 막히는 장면에서 시작해요. 다섯 줄로 받아 본 다음 이름, 종류, 크기를 하나씩 부수며 막고, 작은 사진으로 저장해 보여 줘요. 20강 끝의 `~/shop-api`(s214)를 이어 써요.
 
 ## 끝나면 할 수 있는 일
 
@@ -30,7 +30,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s215`이고 테스트는 64개예요. `photos.py`, `photos.sql`, `sweep.py`, `test_photos.py`가 늘었고 `files/`에 저장해요. 216강이 `make_photos.py 20`으로 만든 스무 장을 써요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s215`이고 테스트는 64개예요. `photos.py`, `photos.sql`, `sweep.py`, `test_photos.py`가 늘었고 `files/`에 저장해요. 216강이 `make_photos.py 20`으로 만든 스무 장을 써요.
 
 ## 근거
 

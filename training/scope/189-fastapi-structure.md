@@ -1,6 +1,6 @@
 # 189 파일 나누기와 설정 범위
 
-189 `fastapi-structure`(파일 나누기와 설정, FastAPI 11강)는 `main.py` 한 파일에 모인 카페 API를 파일 여섯 개로 나누고, 코드에 적힌 DB 비밀번호를 `.env`로 옮겨요. 폴더는 9강 끝의 `~/cafe-api`를 그대로 이어 써요. 10강(178)의 `~/retry-lab`은 건드리지 않아요. 손님이 받는 응답은 나누기 전과 한 글자도 달라지지 않아야 해요.
+189 `fastapi-structure`(파일 나누기와 설정, FastAPI 11강)는 `main.py` 한 파일에 모인 쇼핑몰 API를 파일 여섯 개로 나누고, 코드에 적힌 DB 비밀번호를 `.env`로 옮겨요. 폴더는 9강 끝의 `~/shop-api`를 그대로 이어 써요. 10강(178)의 `~/retry-lab`은 건드리지 않아요. 고객이 받는 응답은 나누기 전과 한 글자도 달라지지 않아야 해요.
 
 ## 끝나면 할 수 있는 일
 
@@ -13,16 +13,16 @@
 
 ## 앞에서 배운 것
 
-- `cafe-api` 9강 끝 코드(137), `Depends`와 `get_conn`, DSN(136), `BaseModel`과 `Field`(133), `CORSMiddleware`(137), 422와 오류 읽기(132).
+- `shop-api` 9강 끝 코드(137), `Depends`와 `get_conn`, DSN(136), `BaseModel`과 `Field`(133), `CORSMiddleware`(137), 422와 오류 읽기(132).
 - 파일을 나누고 `from 파일 import 이름`(파이썬 프로그래밍 17강), 상속(15강), 환경 변수와 `.env`(18강), `.gitignore`(터미널과 Git).
 - 여기서 처음 나오는 것: `APIRouter`, `prefix`, `tags`, `include_router`, `pydantic-settings`의 `BaseSettings`와 `SettingsConfigDict`, `.env.example`, 서로 불러오는 import(circular import), 문서용 `summary`·`description`·`examples`·`responses`.
 
 ## 다루는 것
 
-- 끝 모양: `main.py`(앱, CORS, 라우터 붙이기), `menus.py`, `orders.py`, `models.py`, `db.py`, `settings.py`. 폴더로 더 나누지 않고 한 폴더에 둬요.
-- 오류와 함정: `main.py`에서 `app`을 되불러 생기는 circular import, `include_router`를 빼먹은 404, `prefix`와 경로에 `/menus`를 두 번 적은 주소, `.env`가 없거나 이름이 틀린 `ValidationError`, 다른 폴더에서 켜서 `.env`를 못 찾는 것.
+- 끝 모양: `main.py`(앱, CORS, 라우터 붙이기), `products.py`, `orders.py`, `models.py`, `db.py`, `settings.py`. 폴더로 더 나누지 않고 한 폴더에 둬요.
+- 오류와 함정: `main.py`에서 `app`을 되불러 생기는 circular import, `include_router`를 빼먹은 404, `prefix`와 경로에 `/products`를 두 번 적은 주소, `.env`가 없거나 이름이 틀린 `ValidationError`, 다른 폴더에서 켜서 `.env`를 못 찾는 것.
 - 이미 Git에 올라간 비밀번호는 `.env`로 옮겨도 기록에 남는다는 것. 바꿔야 할 것은 비밀번호예요.
-- `/docs` 다듬기(34~36쪽, 2026-12-30에 더함): `GET /menus/{menu_id}`의 제목과 설명과 404, `MenuIn`의 예시, 오류 본문 `ErrorBody`. 문서에만 쓰이고 답은 그대로예요.
+- `/docs` 다듬기(34~36쪽, 2026-12-30에 더함): `GET /products/{product_id}`의 제목과 설명과 404, `ProductIn`의 예시, 오류 본문 `ErrorBody`. 문서에만 쓰이고 답은 그대로예요.
 
 ## 다루지 않는 것
 
@@ -30,7 +30,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s189`예요. 12강(190)은 이 폴더에 테스트 파일을 더해요. 34~36쪽의 문서용 줄은 `s189`에 넣지 않아요. 뒤 강의가 고치는 줄과 겹치지 않아서 수강생은 남겨 둬도 돼요(넣은 채로 12·13강과 15~19강 테스트가 모두 통과했어요). 뒤 강의에서 메뉴의 등록·수정·삭제 `@router` 줄이 바뀌니 `responses`는 `read_menu` 한 곳에만 적어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s189`예요. 12강(190)은 이 폴더에 테스트 파일을 더해요. 34~36쪽의 문서용 줄은 `s189`에 넣지 않아요. 뒤 강의가 고치는 줄과 겹치지 않아서 수강생은 남겨 둬도 돼요(넣은 채로 12·13강과 15~19강 테스트가 모두 통과했어요). 뒤 강의에서 상품의 등록·수정·삭제 `@router` 줄이 바뀌니 `responses`는 `read_product` 한 곳에만 적어요.
 
 ## 근거
 

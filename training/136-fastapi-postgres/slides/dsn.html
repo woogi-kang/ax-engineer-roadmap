@@ -9,7 +9,7 @@
 <p data-build-in="fade order 2" style="position:absolute;left:482px;top:404px;width:340px;text-align:center;font-size:28px;font-weight:700;color:#1F8A4C">-p 5432:5432</p>
 <p style="position:absolute;left:747px;top:310px;height:70px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:35px;line-height:62px;color:#6A7180;white-space:pre"> </p>
 <p data-build-in="rise order 3" style="position:absolute;left:768px;top:310px;width:336px;height:70px;box-sizing:border-box;border-bottom:7px solid #8C5A2B;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:35px;line-height:62px;font-weight:700;color:#8C5A2B;white-space:pre">dbname=shop_demo</p>
-<p data-build-in="fade order 3" style="position:absolute;left:766px;top:404px;width:340px;text-align:center;font-size:28px;font-weight:700;color:#8C5A2B">cafe.sql을 넣은 곳</p>
+<p data-build-in="fade order 3" style="position:absolute;left:766px;top:404px;width:340px;text-align:center;font-size:28px;font-weight:700;color:#8C5A2B">shop.sql을 넣은 곳</p>
 <p style="position:absolute;left:1104px;top:310px;height:70px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:35px;line-height:62px;color:#6A7180;white-space:pre"> </p>
 <p data-build-in="rise order 4" style="position:absolute;left:1125px;top:310px;width:273px;height:70px;box-sizing:border-box;border-bottom:7px solid #5A3BB8;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:35px;line-height:62px;font-weight:700;color:#5A3BB8;white-space:pre">user=postgres</p>
 <p data-build-in="fade order 4" style="position:absolute;left:1092px;top:404px;width:340px;text-align:center;font-size:28px;font-weight:700;color:#5A3BB8">기본 관리자</p>
@@ -22,5 +22,5 @@
 <div data-build-in="fade order 6" style="position:absolute;left:690px;top:651px;width:582px;height:44px;border-radius:6px;background:rgba(163,49,49,0.35);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 6" style="position:absolute;left:1284px;top:651px;width:246px;height:44px;border-radius:6px;background:rgba(31,138,76,0.35);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 7" style="position:absolute;left:96px;top:755px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">SQL 9강의 DSN과 같은 줄이에요. 컨테이너를 켠 옵션과 짝이 맞아야 붙어요</p>
-<aside>psycopg에게 어느 데이터베이스에 붙을지 알려 주는 한 줄이 DSN이에요. SQL 9강에서 쓴 줄과 같아요. host=localhost는 내 컴퓨터, port=5432는 docker run의 -p 5432:5432로 열어 둔 문이에요. dbname=shop_demo는 cafe.sql을 넣은 데이터베이스, user=postgres는 이미지가 처음부터 만들어 둔 관리자예요. password는 docker run의 POSTGRES_PASSWORD와 같아야 해요. 컨테이너를 켠 옵션과 짝이 하나라도 어긋나면 7파트에서 볼 오류가 나요. 오늘은 수업용이라 비밀번호를 코드에 적었어요. 배포할 때는 비밀번호를 코드에 두지 않아요.</aside>
+<aside>psycopg에게 어느 데이터베이스에 붙을지 알려 주는 한 줄이 DSN이에요. SQL 9강에서 쓴 줄과 같아요. host=localhost는 내 컴퓨터, port=5432는 docker run의 -p 5432:5432로 열어 둔 문이에요. dbname=shop_demo는 shop.sql을 넣은 데이터베이스, user=postgres는 이미지가 처음부터 만들어 둔 관리자예요. password는 docker run의 POSTGRES_PASSWORD와 같아야 해요. 컨테이너를 켠 옵션과 짝이 하나라도 어긋나면 7파트에서 볼 오류가 나요. 오늘은 수업용이라 비밀번호를 코드에 적었어요. 배포할 때는 비밀번호를 코드에 두지 않아요.</aside>
 </section>

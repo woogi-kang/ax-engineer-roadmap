@@ -27,7 +27,7 @@
 - 파이썬 프로그래밍: `import`와 `if __name__ == "__main__":`([17강](../28-python-modules))
 - 컨테이너 `my-pg`(비밀번호 `cafe1234`)와 데이터베이스 `shop_demo`([Docker와 데이터베이스 7강](../35-docker-cli), SQL 1강)
 
-SQL 9강의 `sports-app`과 FastAPI 9강까지 만든 `cafe-api`는 건드리지 않아요. 새 폴더에서 해요. 이번 서버는 답을 일부러 늦추거나 끊을 수 있게 파이썬 표준 라이브러리로 미리 만들어 뒀어요. Windows는 Git Bash에서 명령을 쳐요.
+SQL 9강의 `sports-app`과 FastAPI 9강까지 만든 `shop-api`는 건드리지 않아요. 새 폴더에서 해요. 이번 서버는 답을 일부러 늦추거나 끊을 수 있게 파이썬 표준 라이브러리로 미리 만들어 뒀어요. Windows는 Git Bash에서 명령을 쳐요.
 
 ## 구성
 
@@ -64,7 +64,7 @@ SQL 9강의 `sports-app`과 FastAPI 9강까지 만든 `cafe-api`는 건드리지
 
 ### 기다리는 시간은 왜 흔드나요?
 
-손님 20명이 같은 순간에 503을 받고 모두 1초 뒤에 다시 보내면, 1초 뒤에 또 20명이 몰려요. 0초부터 한도 사이에서 저마다 다른 시간을 고르면 흩어져서 와요.
+고객 20명이 같은 순간에 503을 받고 모두 1초 뒤에 다시 보내면, 1초 뒤에 또 20명이 몰려요. 0초부터 한도 사이에서 저마다 다른 시간을 고르면 흩어져서 와요.
 
 ### 문자나 결제도 한 번만 가나요?
 
@@ -91,9 +91,9 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 ```sql
-CREATE TABLE cafe_order (
+CREATE TABLE shop_order (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    menu_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
     qty INTEGER NOT NULL CHECK (qty > 0)
 );
 ```
@@ -105,19 +105,19 @@ CREATE TABLE cafe_order (
 처음 터미널에서 같은 주문을 두 번 보내요. `--max-time 1`은 1초까지만 기다려요.
 
 ```bash
-curl --max-time 1 localhost:8000/orders --json '{"menuId": 1, "qty": 2}'
-curl --max-time 1 localhost:8000/orders --json '{"menuId": 1, "qty": 2}'
+curl --max-time 1 localhost:8000/orders --json '{"productId": 1, "qty": 2}'
+curl --max-time 1 localhost:8000/orders --json '{"productId": 1, "qty": 2}'
 ```
 
 ```
 curl: (28) Operation timed out after 1003 milliseconds with 0 bytes received
-{"id": 2, "menuId": 1, "qty": 2}
+{"id": 2, "productId": 1, "qty": 2}
 ```
 
-첫 줄은 실패로 보여요. 표에는 몇 건이 있을까요? psql에서 `SELECT * FROM cafe_order;`를 쳐요.
+첫 줄은 실패로 보여요. 표에는 몇 건이 있을까요? psql에서 `SELECT * FROM shop_order;`를 쳐요.
 
 ```
- id | menu_id | qty
+ id | product_id | qty
 ----+---------+-----
   1 |       1 |   2
   2 |       1 |   2
@@ -131,24 +131,24 @@ curl: (28) Operation timed out after 1003 milliseconds with 0 bytes received
 psql에서 표를 비우고 키를 적을 칸을 더한 다음, 같은 키를 두 번 넣어요.
 
 ```sql
-TRUNCATE cafe_order RESTART IDENTITY;
-ALTER TABLE cafe_order ADD COLUMN idem_key TEXT NOT NULL UNIQUE;
-INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-1', 1, 2);
-INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-1', 1, 2);
+TRUNCATE shop_order RESTART IDENTITY;
+ALTER TABLE shop_order ADD COLUMN idem_key TEXT NOT NULL UNIQUE;
+INSERT INTO shop_order (idem_key, product_id, qty) VALUES ('k-1', 1, 2);
+INSERT INTO shop_order (idem_key, product_id, qty) VALUES ('k-1', 1, 2);
 ```
 
 ```
 INSERT 0 1
-ERROR:  duplicate key value violates unique constraint "cafe_order_idem_key_key"
+ERROR:  duplicate key value violates unique constraint "shop_order_idem_key_key"
 DETAIL:  Key (idem_key)=(k-1) already exists.
 ```
 
 `UNIQUE`가 두 번째를 막았는데 오류로 끝나요. 문장 끝에 `ON CONFLICT`를 붙여 이미 있는 `k-1`과 처음 오는 `k-2`를 넣어요.
 
 ```sql
-INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-1', 1, 2)
+INSERT INTO shop_order (idem_key, product_id, qty) VALUES ('k-1', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING;
-INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-2', 1, 2)
+INSERT INTO shop_order (idem_key, product_id, qty) VALUES ('k-2', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING;
 ```
 
@@ -159,8 +159,8 @@ ON CONFLICT (idem_key) DO NOTHING;
 | 순서 | 창 1 | 창 2 |
 | :---: | --- | --- |
 | 1 | `BEGIN;` | |
-| 2 | `INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-5', 1, 2);` | |
-| 3 | | `INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-5', 1, 2) ON CONFLICT (idem_key) DO NOTHING;` |
+| 2 | `INSERT INTO shop_order (idem_key, product_id, qty) VALUES ('k-5', 1, 2);` | |
+| 3 | | `INSERT INTO shop_order (idem_key, product_id, qty) VALUES ('k-5', 1, 2) ON CONFLICT (idem_key) DO NOTHING;` |
 | 4 | `COMMIT;` | `INSERT 0 0`이 나와요 |
 
 `k-6`으로 바꾸고 4번에서 `ROLLBACK;`을 치면 창 2에 `INSERT 0 1`이 나와요. 다 봤으면 창 2는 `\q`로 닫아요.
@@ -170,43 +170,43 @@ ON CONFLICT (idem_key) DO NOTHING;
 `save.py`를 모두 지우고 이렇게 바꿔요. 2단계의 두 건을 한 건으로 만드는 줄은 `ON CONFLICT (idem_key) DO NOTHING`이에요.
 
 ```python
-def save_order(conn, key, menu_id, qty):
+def save_order(conn, key, product_id, qty):
     """주문을 저장하고 (상태 코드, 돌려줄 내용)을 돌려줘요. 같은 키는 한 번만 저장해요."""
     if not key:
         return 400, {"error": "Idempotency-Key가 빠졌어요"}
     row = conn.execute(
         """
-        INSERT INTO cafe_order (idem_key, menu_id, qty)
+        INSERT INTO shop_order (idem_key, product_id, qty)
         VALUES (%s, %s, %s)
         ON CONFLICT (idem_key) DO NOTHING
         RETURNING id
         """,
-        (key, menu_id, qty),
+        (key, product_id, qty),
     ).fetchone()
     if row is None:
         row = conn.execute(
-            "SELECT id, menu_id, qty FROM cafe_order WHERE idem_key = %s", (key,)
+            "SELECT id, product_id, qty FROM shop_order WHERE idem_key = %s", (key,)
         ).fetchone()
-        if (row[1], row[2]) != (menu_id, qty):
+        if (row[1], row[2]) != (product_id, qty):
             return 422, {"error": "이 키로 받은 주문과 내용이 달라요"}
-    return 201, {"id": row[0], "menuId": menu_id, "qty": qty}
+    return 201, {"id": row[0], "productId": product_id, "qty": qty}
 ```
 
-psql에서 `TRUNCATE cafe_order RESTART IDENTITY;`로 표를 비워요. 서버는 켤 때 `save.py`를 읽으니까 Ctrl+C로 끄고 `uv run order_server.py slow 2`로 다시 켜요. 같은 주문을 세 번, 같은 키로 다섯 잔짜리 주문을 한 번, 키 없이 한 번 보내요.
+psql에서 `TRUNCATE shop_order RESTART IDENTITY;`로 표를 비워요. 서버는 켤 때 `save.py`를 읽으니까 Ctrl+C로 끄고 `uv run order_server.py slow 2`로 다시 켜요. 같은 주문을 세 번, 같은 키로 다섯 개짜리 주문을 한 번, 키 없이 한 번 보내요.
 
 ```bash
-curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
-curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
-curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
-curl localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 5}'
-curl localhost:8000/orders --json '{"menuId": 1, "qty": 2}'
+curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"productId": 1, "qty": 2}'
+curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"productId": 1, "qty": 2}'
+curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"productId": 1, "qty": 2}'
+curl localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"productId": 1, "qty": 5}'
+curl localhost:8000/orders --json '{"productId": 1, "qty": 2}'
 uv run burst.py
 ```
 
 ```
 curl: (28) Operation timed out after 1011 milliseconds with 0 bytes received
 curl: (28) Operation timed out after 1002 milliseconds with 0 bytes received
-{"id": 1, "menuId": 1, "qty": 2}
+{"id": 1, "productId": 1, "qty": 2}
 {"error": "이 키로 받은 주문과 내용이 달라요"}
 {"error": "Idempotency-Key가 빠졌어요"}
 201 답 10번, 주문 번호 [6]
@@ -223,7 +223,7 @@ curl: (28) Operation timed out after 1002 milliseconds with 0 bytes received
 (503, '{"error": "지금은 바빠요"}')
 ```
 
-한 번 만에 끝나 버렸어요. `if __name__` 줄 위에 함수 두 개를 더하고, 맨 아래 `print(post_order(...))` 줄을 `send(key, {"menuId": 1, "qty": 2})`로 바꿔요.
+한 번 만에 끝나 버렸어요. `if __name__` 줄 위에 함수 두 개를 더하고, 맨 아래 `print(post_order(...))` 줄을 `send(key, {"productId": 1, "qty": 2})`로 바꿔요.
 
 ```python
 def worth_retry(status):
@@ -253,17 +253,17 @@ def send(key, order, tries=4):
   1.0초 기다려요 (길어야 1초)
   2번째: 503 {"error": "지금은 바빠요"}
   0.9초 기다려요 (길어야 2초)
-  3번째: 201 {"id": 2, "menuId": 1, "qty": 2}
+  3번째: 201 {"id": 2, "productId": 1, "qty": 2}
 ```
 
-맨 아래 `menuId`를 `9`로 바꿔 돌리면 400이라 한 번에 끝나요. `1`로 되돌리고 서버를 끈 다음 돌리면 `Connection refused`가 네 번 나오고 멈춰요. 키와 기다린 시간, 주문 번호는 할 때마다 달라요. Windows에서는 `Connection refused` 대신 `timed out`이 나올 수 있는데, `None`이 네 번이면 같은 결과예요.
+맨 아래 `productId`를 `9`로 바꿔 돌리면 400이라 한 번에 끝나요. `1`로 되돌리고 서버를 끈 다음 돌리면 `Connection refused`가 네 번 나오고 멈춰요. 키와 기다린 시간, 주문 번호는 할 때마다 달라요. Windows에서는 `Connection refused` 대신 `timed out`이 나올 수 있는데, `None`이 네 번이면 같은 결과예요.
 
 ### 6. 끝까지 안 된 주문 모으고 다시 보내기
 
 psql에서 표를 비우고, 안 된 주문을 적을 표를 만들어요.
 
 ```sql
-TRUNCATE cafe_order RESTART IDENTITY;
+TRUNCATE shop_order RESTART IDENTITY;
 CREATE TABLE dead_letter (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idem_key TEXT NOT NULL UNIQUE,
@@ -295,50 +295,50 @@ def keep(key, order, reason, tries):
 
 ```sql
 SELECT id, idem_key, body, reason, tries FROM dead_letter;
-SELECT * FROM cafe_order;
+SELECT * FROM shop_order;
 ```
 
 ```
  id | idem_key |          body           |               reason               | tries
 ----+----------+-------------------------+------------------------------------+-------
-  1 | k1-0001  | {"menuId": 1, "qty": 2} | None 답을 못 받았어요: timed out   |     4
-  2 | k1-0002  | {"menuId": 9, "qty": 1} | 400 {"error": "9번 메뉴는 없어요"} |     1
+  1 | k1-0001  | {"productId": 1, "qty": 2} | None 답을 못 받았어요: timed out   |     4
+  2 | k1-0002  | {"productId": 9, "qty": 1} | 400 {"error": "9번 상품은 없어요"} |     1
 (2 rows)
 
- id | menu_id | qty | idem_key
+ id | product_id | qty | idem_key
 ----+---------+-----+----------
   1 |       1 |   2 | k1-0001
   5 |       3 |   1 | k1-0003
 (2 rows)
 ```
 
-`k1-0001`은 안 된 주문으로 적혀 있는데 `cafe_order`에 이미 있어요. 그래서 새 키로 보내면 두 건이 돼요. `resend.py`는 표에 적어 둔 키로 다시 보내요. 서버를 `uv run order_server.py`로 다시 켜고 `uv run resend.py`를 돌려요.
+`k1-0001`은 안 된 주문으로 적혀 있는데 `shop_order`에 이미 있어요. 그래서 새 키로 보내면 두 건이 돼요. `resend.py`는 표에 적어 둔 키로 다시 보내요. 서버를 `uv run order_server.py`로 다시 켜고 `uv run resend.py`를 돌려요.
 
 ```
-dead_letter 1번 k1-0001 {"menuId": 1, "qty": 2}
-  1번째: 201 {"id": 1, "menuId": 1, "qty": 2}
-dead_letter 2번 k1-0002 {"menuId": 9, "qty": 1}
-  1번째: 400 {"error": "9번 메뉴는 없어요"}
+dead_letter 1번 k1-0001 {"productId": 1, "qty": 2}
+  1번째: 201 {"id": 1, "productId": 1, "qty": 2}
+dead_letter 2번 k1-0002 {"productId": 9, "qty": 1}
+  1번째: 400 {"error": "9번 상품은 없어요"}
 ```
 
 첫 주문은 처음 저장한 1번을 받았어요. 둘째는 내용이 틀려서 또 400이에요. 내용을 고치면 다른 주문이니 키도 새로 적어요.
 
 ```sql
 UPDATE dead_letter
-SET body = '{"menuId": 4, "qty": 1}', idem_key = 'k1-0002-2'
+SET body = '{"productId": 4, "qty": 1}', idem_key = 'k1-0002-2'
 WHERE id = 2 RETURNING idem_key, body;
 ```
 
-`uv run resend.py`를 다시 돌리고 `SELECT * FROM cafe_order ORDER BY id;`를 쳐요. 주문 세 개가 한 줄씩 있어요.
+`uv run resend.py`를 다시 돌리고 `SELECT * FROM shop_order ORDER BY id;`를 쳐요. 주문 세 개가 한 줄씩 있어요.
 
 ### 7. 직접 해 보기
 
-지금 `uv run send_all.py`를 한 번 더 돌리면 `cafe_order`와 `dead_letter`는 각각 몇 줄이 될까요? 먼저 맞혀 보고 돌려 봐요.
+지금 `uv run send_all.py`를 한 번 더 돌리면 `shop_order`와 `dead_letter`는 각각 몇 줄이 될까요? 먼저 맞혀 보고 돌려 봐요.
 
 <details>
 <summary>답 보기</summary>
 
-`cafe_order`는 그대로 세 줄이에요. `k1-0001`과 `k1-0003`은 이미 있는 키라 처음 답을 다시 받아요. `dead_letter`는 두 줄에서 세 줄이 돼요. `orders.json`의 둘째 주문은 아직 9번 메뉴라 또 400이고, 표의 키를 `k1-0002-2`로 고쳐 뒀으니 `k1-0002`는 처음 보는 키예요. 고친 주문은 `orders.json`에도 고쳐 적어야 해요.
+`shop_order`는 그대로 세 줄이에요. `k1-0001`과 `k1-0003`은 이미 있는 키라 처음 답을 다시 받아요. `dead_letter`는 두 줄에서 세 줄이 돼요. `orders.json`의 둘째 주문은 아직 9번 상품이라 또 400이고, 표의 키를 `k1-0002-2`로 고쳐 뒀으니 `k1-0002`는 처음 보는 키예요. 고친 주문은 `orders.json`에도 고쳐 적어야 해요.
 
 </details>
 
@@ -365,7 +365,7 @@ WHERE id = 2 RETURNING idem_key, body;
 | 키를 붙였는데 주문이 두 건이에요 | 다시 보낼 때마다 키를 새로 만들어요 | 키는 반복문 앞에서 한 번만 만들어요 |
 | `Connection refused` | 주문 서버가 꺼졌어요 | 서버 터미널을 봐요 |
 | 서버에 `500 OperationalError` | PostgreSQL에 접속하지 못했어요 | `docker start my-pg`를 쳐요 |
-| `Address already in use`. Windows는 오류 없이 켜지는데, 주문을 보내도 새 서버 터미널이 조용해요 | 8000번을 다른 서버가 쓰고 있어요 | `cafe-api`처럼 앞 강의에서 켠 서버를 Ctrl+C로 꺼요 |
+| `Address already in use`. Windows는 오류 없이 켜지는데, 주문을 보내도 새 서버 터미널이 조용해요 | 8000번을 다른 서버가 쓰고 있어요 | `shop-api`처럼 앞 강의에서 켠 서버를 Ctrl+C로 꺼요 |
 | psql 맨 아래에 `(END)`만 보이고 SQL이 안 쳐져요 | 표가 창보다 넓어서 psql이 `less` 화면으로 열었어요 | `q`를 누르면 돌아와요 |
 | psql의 `INSERT`가 답이 없어요 | 다른 창이 같은 키를 넣고 `COMMIT`을 안 했어요 | 그 창에서 `COMMIT;`이나 `ROLLBACK;`을 쳐요 |
 

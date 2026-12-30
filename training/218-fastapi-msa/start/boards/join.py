@@ -3,12 +3,12 @@ from fastapi import APIRouter, Depends
 from db import connect, wait_turn
 from models import BoardLine
 
-router = APIRouter(tags=["메뉴판"])
+router = APIRouter(tags=["상품 목록"])
 SQL = """
 SELECT id, name, ARRAY(
-    SELECT photos.id FROM photos WHERE menu_id = menus.id ORDER BY photos.id
+    SELECT photos.id FROM photos WHERE product_id = products.id ORDER BY photos.id
 ) AS "photoIds"
-FROM menus ORDER BY id
+FROM products ORDER BY id
 """
 
 

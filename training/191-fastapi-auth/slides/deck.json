@@ -47,7 +47,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "누구나 메뉴를 지워요",
+      "description": "누구나 상품을 지워요",
       "start": "open"
     },
     "p2": {
@@ -59,11 +59,11 @@
       "start": "secret"
     },
     "p4": {
-      "description": "토큰으로 손님 찾기",
+      "description": "토큰으로 고객 찾기",
       "start": "get_user"
     },
     "p5": {
-      "description": "사장님만, 내 주문만",
+      "description": "관리자만, 내 주문만",
       "start": "get_admin"
     },
     "p6": {

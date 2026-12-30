@@ -5,14 +5,14 @@
     "cmd": "uv run main.py",
     "out": [
      "오늘 주문: 1 건",
-     "['아메리카노 2']"
+     "['스프링노트 2']"
     ]
    },
    {
     "cmd": "uv run main.py",
     "out": [
      "오늘 주문: 1 건",
-     "['아메리카노 2']"
+     "['스프링노트 2']"
     ]
    }
   ],
@@ -23,12 +23,12 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "2 잔 접수",
+     "2 개 접수",
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 3, in <module>",
      "    print(int(q), \"잔 접수\")",
      "          ~~~^^^",
-     "ValueError: invalid literal for int() with base 10: '두 잔'"
+     "ValueError: invalid literal for int() with base 10: '두 개'"
     ]
    }
   ],
@@ -51,9 +51,9 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "2 잔 접수",
-     "숫자가 아니에요: 두 잔",
-     "1 잔 접수",
+     "2 개 접수",
+     "숫자가 아니에요: 두 개",
+     "1 개 접수",
      "오늘 주문 끝"
     ]
    }
@@ -92,10 +92,10 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 4, in <module>",
-     "    price = menu[\"모카\"]",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 4, in <module>",
+     "    price = product[\"필통\"]",
      "            ~~~~^^^^^^^^",
-     "KeyError: '모카'"
+     "KeyError: '필통'"
     ]
    }
   ],
@@ -106,9 +106,9 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "라떼 10000 원",
-     "수량 오류: invalid literal for int() with base 10: '두 잔'",
-     "없는 메뉴: '모카'"
+     "볼펜 10000 원",
+     "수량 오류: invalid literal for int() with base 10: '두 개'",
+     "없는 상품: '필통'"
     ]
    }
   ],
@@ -121,17 +121,17 @@
     "out": [
      "10000 원",
      "진동벨을 드려요",
-     "다시 적어 주세요: 두 잔",
+     "다시 적어 주세요: 두 개",
      "진동벨을 드려요",
      "진동벨을 드려요",
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 15, in <module>",
-     "    take(\"모카\", \"1\")",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 15, in <module>",
+     "    take(\"필통\", \"1\")",
      "    ~~~~^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 6, in take",
-     "    print(menu[name] * int(q), \"원\")",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 6, in take",
+     "    print(product[name] * int(q), \"원\")",
      "          ~~~~^^^^^^",
-     "KeyError: '모카'"
+     "KeyError: '필통'"
     ]
    }
   ],
@@ -144,16 +144,16 @@
     "out": [
      "10000 원",
      "진동벨을 드려요",
-     "다시 적어 주세요: 두 잔",
+     "다시 적어 주세요: 두 개",
      "진동벨을 드려요",
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 14, in <module>",
-     "    take(\"모카\", \"1\")",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 14, in <module>",
+     "    take(\"필통\", \"1\")",
      "    ~~~~^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 6, in take",
-     "    print(menu[name] * int(q), \"원\")",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 6, in take",
+     "    print(product[name] * int(q), \"원\")",
      "          ~~~~^^^^^^",
-     "KeyError: '모카'"
+     "KeyError: '필통'"
     ]
    }
   ],
@@ -164,9 +164,9 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "2 잔 접수",
-     "접수 안 함: 수량은 1잔 이상이에요",
-     "접수 안 함: 수량은 1잔 이상이에요"
+     "2 개 접수",
+     "접수 안 함: 수량은 1개 이상이에요",
+     "접수 안 함: 수량은 1개 이상이에요"
     ]
    }
   ],
@@ -178,12 +178,12 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 7, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 7, in <module>",
      "    print(check_qty(0))",
      "          ~~~~~~~~~^^^",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in check_qty",
-     "    raise ValueError(\"수량은 1잔 이상이에요\")",
-     "ValueError: 수량은 1잔 이상이에요"
+     "  File \"/Users/haneul/shop-orders/main.py\", line 3, in check_qty",
+     "    raise ValueError(\"수량은 1개 이상이에요\")",
+     "ValueError: 수량은 1개 이상이에요"
     ]
    }
   ],
@@ -200,13 +200,13 @@
    {
     "cmd": "cat orders.txt",
     "out": [
-     "아메리카노 2",
-     "라떼 1"
+     "스프링노트 2",
+     "볼펜 1"
     ]
    }
   ],
   "files": {
-   "orders.txt": "아메리카노 2\n라떼 1\n"
+   "orders.txt": "스프링노트 2\n볼펜 1\n"
   }
  },
  "f-append": {
@@ -226,13 +226,13 @@
    {
     "cmd": "cat orders.txt",
     "out": [
-     "아메리카노 2",
-     "아메리카노 2"
+     "스프링노트 2",
+     "스프링노트 2"
     ]
    }
   ],
   "files": {
-   "orders.txt": "아메리카노 2\n아메리카노 2\n"
+   "orders.txt": "스프링노트 2\n스프링노트 2\n"
   }
  },
  "f-w2": {
@@ -252,12 +252,12 @@
    {
     "cmd": "cat orders.txt",
     "out": [
-     "아메리카노 2"
+     "스프링노트 2"
     ]
    }
   ],
   "files": {
-   "orders.txt": "아메리카노 2\n"
+   "orders.txt": "스프링노트 2\n"
   }
  },
  "f-read": {
@@ -265,9 +265,9 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "아메리카노 2",
-     "라떼 1",
-     "모카 3"
+     "스프링노트 2",
+     "볼펜 1",
+     "필통 3"
     ]
    }
   ],
@@ -278,11 +278,11 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "아메리카노 2",
+     "스프링노트 2",
      "",
-     "라떼 1",
+     "볼펜 1",
      "",
-     "모카 3"
+     "필통 3"
     ]
    }
   ],
@@ -293,9 +293,9 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "아메리카노: 2잔",
-     "라떼: 1잔",
-     "모카: 3잔"
+     "스프링노트: 2개",
+     "볼펜: 1개",
+     "필통: 3개"
     ]
    }
   ],
@@ -319,7 +319,7 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 1, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 1, in <module>",
      "    with open(\"orders.txt\", encoding=\"utf-8\") as f:",
      "         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "FileNotFoundError: [Errno 2] No such file or directory: 'orders.txt'"
@@ -333,10 +333,10 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "{'menu': '라떼', 'qty': 2}",
+     "{'product': '볼펜', 'qty': 2}",
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 8, in <module>",
-     "    print(back[\"menu\"])",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 8, in <module>",
+     "    print(back[\"product\"])",
      "          ~~~~^^^^^^^^",
      "TypeError: string indices must be integers, not 'str'"
     ]
@@ -354,7 +354,7 @@
    }
   ],
   "files": {
-   "orders.json": "[\n  {\n    \"menu\": \"아메리카노\",\n    \"qty\": 2\n  },\n  {\n    \"menu\": \"라떼\",\n    \"qty\": 1\n  }\n]"
+   "orders.json": "[\n  {\n    \"product\": \"스프링노트\",\n    \"qty\": 2\n  },\n  {\n    \"product\": \"볼펜\",\n    \"qty\": 1\n  }\n]"
   }
  },
  "j-dump-plain": {
@@ -367,7 +367,7 @@
    }
   ],
   "files": {
-   "orders.json": "[{\"menu\": \"\\uc544\\uba54\\ub9ac\\uce74\\ub178\", \"qty\": 2}, {\"menu\": \"\\ub77c\\ub5bc\", \"qty\": 1}]"
+   "orders.json": "[{\"product\": \"\\uc544\\uba54\\ub9ac\\uce74\\ub178\", \"qty\": 2}, {\"product\": \"\\ub77c\\ub5bc\", \"qty\": 1}]"
   }
  },
  "j-load": {
@@ -376,8 +376,8 @@
     "cmd": "uv run main.py",
     "out": [
      "<class 'list'>",
-     "라떼 1 잔",
-     "모두 3 잔"
+     "볼펜 1 개",
+     "모두 3 개"
     ]
    }
   ],
@@ -388,8 +388,8 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "{\"menu\": \"라떼\", \"qty\": 2} <class 'str'>",
-     "라떼 <class 'dict'>"
+     "{\"product\": \"볼펜\", \"qty\": 2} <class 'str'>",
+     "볼펜 <class 'dict'>"
     ]
    }
   ],
@@ -435,8 +435,8 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "라떼 5000 True",
-     "['아메리카노', '라떼'] {'아메리카노': 30, '라떼': 12}"
+     "볼펜 5000 True",
+     "['스프링노트', '볼펜'] {'스프링노트': 30, '볼펜': 12}"
     ]
    }
   ],
@@ -448,8 +448,8 @@
     "cmd": "uv run main.py",
     "out": [
      "5000 None",
-     "라떼 1잔",
-     "라떼 2잔 (얼음 적게)"
+     "볼펜 1개",
+     "볼펜 2개 (얼음 적게)"
     ]
    }
   ],
@@ -460,7 +460,7 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "라떼 10000"
+     "볼펜 10000"
     ]
    }
   ],
@@ -471,8 +471,8 @@
    {
     "cmd": "cat orders.txt",
     "out": [
-     "아메리카노 2",
-     "라떼 1"
+     "스프링노트 2",
+     "볼펜 1"
     ]
    },
    {
@@ -482,7 +482,7 @@
    {
     "cmd": "cat orders.txt",
     "out": [
-     "모카 1"
+     "필통 1"
     ]
    }
   ],
@@ -494,8 +494,8 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 2, in <module>",
-     "    f.write(\"모카 1\\n\")",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 2, in <module>",
+     "    f.write(\"필통 1\\n\")",
      "    ~~~~~~~^^^^^^^^^^^^",
      "io.UnsupportedOperation: not writable"
     ]
@@ -509,8 +509,8 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in <module>",
-     "    f.write(\"라떼 1\\n\")",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 3, in <module>",
+     "    f.write(\"볼펜 1\\n\")",
      "    ~~~~~~~^^^^^^^^^^^^",
      "ValueError: I/O operation on closed file."
     ]
@@ -524,7 +524,7 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 3, in <module>",
      "    f.write(qty)",
      "    ~~~~~~~^^^^^",
      "TypeError: write() argument must be str, not int"
@@ -554,7 +554,7 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 4, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 4, in <module>",
      "    orders = json.load(f)",
      "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 306, in load",
      "    return loads(fp.read(),",
@@ -583,7 +583,7 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 4, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 4, in <module>",
      "    orders = json.load(f)",
      "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 306, in load",
      "    return loads(fp.read(),",
@@ -623,7 +623,7 @@
     "cmd": "uv run main.py",
     "out": [
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-orders/main.py\", line 5, in <module>",
+     "  File \"/Users/haneul/shop-orders/main.py\", line 5, in <module>",
      "    orders = json.laod(f)",
      "             ^^^^^^^^^",
      "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 395, in __getattr__",
@@ -639,22 +639,22 @@
    {
     "cmd": "uv run main.py",
     "out": [
-     "아메리카노 접수, 지금까지 1건",
-     "라떼 접수 안 함: 수량은 1잔 이상이에요",
-     "모카 접수, 지금까지 2건"
+     "스프링노트 접수, 지금까지 1건",
+     "볼펜 접수 안 함: 수량은 1개 이상이에요",
+     "필통 접수, 지금까지 2건"
     ]
    },
    {
     "cmd": "uv run main.py",
     "out": [
-     "아메리카노 접수, 지금까지 3건",
-     "라떼 접수 안 함: 수량은 1잔 이상이에요",
-     "모카 접수, 지금까지 4건"
+     "스프링노트 접수, 지금까지 3건",
+     "볼펜 접수 안 함: 수량은 1개 이상이에요",
+     "필통 접수, 지금까지 4건"
     ]
    }
   ],
   "files": {
-   "orders.json": "[\n  {\n    \"menu\": \"아메리카노\",\n    \"qty\": 2\n  },\n  {\n    \"menu\": \"모카\",\n    \"qty\": 1\n  },\n  {\n    \"menu\": \"아메리카노\",\n    \"qty\": 2\n  },\n  {\n    \"menu\": \"모카\",\n    \"qty\": 1\n  }\n]"
+   "orders.json": "[\n  {\n    \"product\": \"스프링노트\",\n    \"qty\": 2\n  },\n  {\n    \"product\": \"필통\",\n    \"qty\": 1\n  },\n  {\n    \"product\": \"스프링노트\",\n    \"qty\": 2\n  },\n  {\n    \"product\": \"필통\",\n    \"qty\": 1\n  }\n]"
   }
  },
  "x-sum": {
@@ -662,7 +662,7 @@
    {
     "cmd": "uv run summary.py",
     "out": [
-     "{'아메리카노': 4, '모카': 2}"
+     "{'스프링노트': 4, '필통': 2}"
     ]
    }
   ],

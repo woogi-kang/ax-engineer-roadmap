@@ -3,7 +3,7 @@
  "kind": "sql",
  "source": "178-retry-idempotency/tools/practice.py. SQL은 PostgreSQL 17.8 psql, 파이썬은 3.14.1, 터미널은 tools/demo.py의 화면이에요.",
  "prompt": "shop_demo",
- "setup": "DROP TABLE IF EXISTS cafe_order, dead_letter;\nCREATE TABLE cafe_order (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    menu_id INTEGER NOT NULL,\n    qty INTEGER NOT NULL CHECK (qty > 0),\n    idem_key TEXT NOT NULL UNIQUE\n);\nCREATE TABLE dead_letter (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    idem_key TEXT NOT NULL UNIQUE,\n    body TEXT NOT NULL,\n    reason TEXT NOT NULL,\n    tries INTEGER NOT NULL,\n    resent_at TIMESTAMPTZ\n);\n",
+ "setup": "DROP TABLE IF EXISTS shop_order, dead_letter;\nCREATE TABLE shop_order (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    product_id INTEGER NOT NULL,\n    qty INTEGER NOT NULL CHECK (qty > 0),\n    idem_key TEXT NOT NULL UNIQUE\n);\nCREATE TABLE dead_letter (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    idem_key TEXT NOT NULL UNIQUE,\n    body TEXT NOT NULL,\n    reason TEXT NOT NULL,\n    tries INTEGER NOT NULL,\n    resent_at TIMESTAMPTZ\n);\n",
  "cells": [
   {
    "id": "lost",
@@ -13,24 +13,24 @@
    "title": "답이 안 와서 한 번 더 보낸 주문, 표에는 몇 건일까",
    "steps": [
     {
-     "cmd": "curl --max-time 1 localhost:8000/orders --json '{\"menuId\": 1, \"qty\": 2}'",
+     "cmd": "curl --max-time 1 localhost:8000/orders --json '{\"productId\": 1, \"qty\": 2}'",
      "out": [
       "curl: (28) Operation timed out after 1003 milliseconds with 0 bytes received"
      ],
      "cwd": "~/retry-lab"
     },
     {
-     "cmd": "curl --max-time 1 localhost:8000/orders --json '{\"menuId\": 1, \"qty\": 2}'",
+     "cmd": "curl --max-time 1 localhost:8000/orders --json '{\"productId\": 1, \"qty\": 2}'",
      "out": [
-      "{\"id\": 2, \"menuId\": 1, \"qty\": 2}"
+      "{\"id\": 2, \"productId\": 1, \"qty\": 2}"
      ],
      "cwd": "~/retry-lab",
      "note": "첫 줄은 실패로 보여요. 표를 열어 몇 건인지 세어 봐요."
     },
     {
-     "cmd": "SELECT * FROM cafe_order;",
+     "cmd": "SELECT * FROM shop_order;",
      "out": [
-      " id | menu_id | qty",
+      " id | product_id | qty",
       "----+---------+-----",
       "  1 |       1 |   2",
       "  2 |       1 |   2",
@@ -48,16 +48,16 @@
    "page": 13,
    "part": "ON CONFLICT",
    "title": "오류가 나는 ON CONFLICT 고치기",
-   "code": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2);\nINSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (menu_id) DO NOTHING;\nSELECT count(*) FROM cafe_order;",
+   "code": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('k-1', 1, 2);\nINSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (product_id) DO NOTHING;\nSELECT count(*) FROM shop_order;",
    "expect": [
-    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)",
     "shop_demo-# VALUES ('k-1', 1, 2);",
     "INSERT 0 1",
-    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)",
     "shop_demo-# VALUES ('k-1', 1, 2)",
     "shop_demo-# ON CONFLICT (idem_key) DO NOTHING;",
     "INSERT 0 0",
-    "shop_demo=# SELECT count(*) FROM cafe_order;",
+    "shop_demo=# SELECT count(*) FROM shop_order;",
     " count",
     "-------",
     "     1",
@@ -72,9 +72,9 @@
    "page": 10,
    "part": "ON CONFLICT",
    "title": "RETURNING으로 넣었는지 알아보기",
-   "code": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;\nINSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;\nINSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('k-2', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+   "code": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;\nINSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('k-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;\nINSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('k-2', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
    "expect": [
-    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)",
     "shop_demo-# VALUES ('k-1', 1, 2)",
     "shop_demo-# ON CONFLICT (idem_key) DO NOTHING",
     "shop_demo-# RETURNING id;",
@@ -84,7 +84,7 @@
     "(1 row)",
     "",
     "INSERT 0 1",
-    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)",
     "shop_demo-# VALUES ('k-1', 1, 2)",
     "shop_demo-# ON CONFLICT (idem_key) DO NOTHING",
     "shop_demo-# RETURNING id;",
@@ -93,7 +93,7 @@
     "(0 rows)",
     "",
     "INSERT 0 0",
-    "shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)",
+    "shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)",
     "shop_demo-# VALUES ('k-2', 1, 2)",
     "shop_demo-# ON CONFLICT (idem_key) DO NOTHING",
     "shop_demo-# RETURNING id;",
@@ -113,31 +113,31 @@
    "title": "답을 두 번 잃어버려도 같은 키로 다시 보내기",
    "steps": [
     {
-     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"menuId\": 1, \"qty\": 2}'",
+     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"productId\": 1, \"qty\": 2}'",
      "out": [
       "curl: (28) Operation timed out after 1011 milliseconds with 0 bytes received"
      ],
      "cwd": "~/retry-lab"
     },
     {
-     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"menuId\": 1, \"qty\": 2}'",
+     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"productId\": 1, \"qty\": 2}'",
      "out": [
       "curl: (28) Operation timed out after 1002 milliseconds with 0 bytes received"
      ],
      "cwd": "~/retry-lab"
     },
     {
-     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"menuId\": 1, \"qty\": 2}'",
+     "cmd": "curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: \"lab-1\"' --json '{\"productId\": 1, \"qty\": 2}'",
      "out": [
-      "{\"id\": 1, \"menuId\": 1, \"qty\": 2}"
+      "{\"id\": 1, \"productId\": 1, \"qty\": 2}"
      ],
      "cwd": "~/retry-lab",
      "note": "셋째에야 답이 왔어요. 처음 저장한 주문의 번호예요."
     },
     {
-     "cmd": "SELECT * FROM cafe_order;",
+     "cmd": "SELECT * FROM shop_order;",
      "out": [
-      " id | menu_id | qty | idem_key",
+      " id | product_id | qty | idem_key",
       "----+---------+-----+----------",
       "  1 |       1 |   2 | lab-1",
       "(1 row)"
@@ -164,7 +164,7 @@
    "page": 20,
    "part": "멱등 키",
    "title": "다시 보낼 때마다 주문이 늘어나는 코드 고치기",
-   "code": "order = {\"menuId\": 1, \"qty\": 2}\n\nfor n in range(1, 4):\n    key = new_key()\n    status = post_order(key, order)\n    print(n, key, status)\n\nprint(\"표에 남은 주문:\", len(table))",
+   "code": "order = {\"productId\": 1, \"qty\": 2}\n\nfor n in range(1, 4):\n    key = new_key()\n    status = post_order(key, order)\n    print(n, key, status)\n\nprint(\"표에 남은 주문:\", len(table))",
    "expect": [
     "1 k-1 None",
     "2 k-1 None",
@@ -208,7 +208,7 @@
    "page": 24,
    "part": "기다렸다 다시 하기",
    "title": "네 번째에도 안 되면 결과를 돌려주고 끝내기",
-   "code": "def send(key, order, tries=4):\n    wait = 1\n    for n in range(1, tries + 1):\n        status = post_order(key, order)\n        print(f\"{n}번째: {status}\")\n        if status == 201:\n            return status, n\n        print(f\"  길어야 {wait}초 쉬어요\")\n        wait = wait * 2\n\nfor key, menu_id in ((\"k-1\", 1), (\"k-2\", 3)):\n    status, n = send(key, {\"menuId\": menu_id, \"qty\": 2})\n    print(f\"{key} {n}번 보내고 끝: {status}\")",
+   "code": "def send(key, order, tries=4):\n    wait = 1\n    for n in range(1, tries + 1):\n        status = post_order(key, order)\n        print(f\"{n}번째: {status}\")\n        if status == 201:\n            return status, n\n        print(f\"  길어야 {wait}초 쉬어요\")\n        wait = wait * 2\n\nfor key, product_id in ((\"k-1\", 1), (\"k-2\", 3)):\n    status, n = send(key, {\"productId\": product_id, \"qty\": 2})\n    print(f\"{key} {n}번 보내고 끝: {status}\")",
    "expect": [
     "1번째: 503",
     "  길어야 1초 쉬어요",
@@ -260,20 +260,20 @@
     {
      "cmd": "uv run resend.py",
      "out": [
-      "dead_letter 1번 k1-0001 {\"menuId\": 1, \"qty\": 2}",
-      "  1번째: 201 {\"id\": 1, \"menuId\": 1, \"qty\": 2}",
-      "dead_letter 2번 k1-0002 {\"menuId\": 9, \"qty\": 1}",
-      "  1번째: 400 {\"error\": \"9번 메뉴는 없어요\"}"
+      "dead_letter 1번 k1-0001 {\"productId\": 1, \"qty\": 2}",
+      "  1번째: 201 {\"id\": 1, \"productId\": 1, \"qty\": 2}",
+      "dead_letter 2번 k1-0002 {\"productId\": 9, \"qty\": 1}",
+      "  1번째: 400 {\"error\": \"9번 상품은 없어요\"}"
      ],
      "cwd": "~/retry-lab",
      "note": "첫 주문은 처음 저장한 1번을 받았어요. 둘째는 고치지 않아서 또 400이에요."
     },
     {
-     "cmd": "UPDATE dead_letter\nSET body = '{\"menuId\": 4, \"qty\": 1}', idem_key = 'k1-0002-2'\nWHERE id = 2 RETURNING idem_key, body;",
+     "cmd": "UPDATE dead_letter\nSET body = '{\"productId\": 4, \"qty\": 1}', idem_key = 'k1-0002-2'\nWHERE id = 2 RETURNING idem_key, body;",
      "out": [
       " idem_key  |          body",
       "-----------+-------------------------",
-      " k1-0002-2 | {\"menuId\": 4, \"qty\": 1}",
+      " k1-0002-2 | {\"productId\": 4, \"qty\": 1}",
       "(1 row)",
       "",
       "UPDATE 1"
@@ -284,8 +284,8 @@
     {
      "cmd": "uv run resend.py",
      "out": [
-      "dead_letter 2번 k1-0002-2 {\"menuId\": 4, \"qty\": 1}",
-      "  1번째: 201 {\"id\": 7, \"menuId\": 4, \"qty\": 1}"
+      "dead_letter 2번 k1-0002-2 {\"productId\": 4, \"qty\": 1}",
+      "  1번째: 201 {\"id\": 7, \"productId\": 4, \"qty\": 1}"
      ],
      "cwd": "~/retry-lab"
     },
@@ -297,9 +297,9 @@
      "cwd": "~/retry-lab"
     },
     {
-     "cmd": "SELECT * FROM cafe_order ORDER BY id;",
+     "cmd": "SELECT * FROM shop_order ORDER BY id;",
      "out": [
-      " id | menu_id | qty | idem_key",
+      " id | product_id | qty | idem_key",
       "----+---------+-----+-----------",
       "  1 |       1 |   2 | k1-0001",
       "  5 |       3 |   1 | k1-0003",

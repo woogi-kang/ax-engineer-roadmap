@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logging.getLogger("httpx2").setLevel(logging.WARNING)
-log = logging.getLogger("cafe")
+log = logging.getLogger("shop")
 
 
 async def write_log(request, call_next):

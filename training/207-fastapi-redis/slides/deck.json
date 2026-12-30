@@ -58,7 +58,7 @@
       "start": "run"
     },
     "p3": {
-      "description": "메뉴를 60초 담아 두기",
+      "description": "상품을 60초 담아 두기",
       "start": "aside"
     },
     "p4": {

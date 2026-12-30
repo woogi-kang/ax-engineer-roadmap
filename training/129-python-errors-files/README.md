@@ -1,6 +1,6 @@
 # FastAPI 1강 · 예외 처리, 파일, 타입 힌트
 
-> FastAPI 챕터로 가기 전에 파이썬에서 아직 배우지 않은 세 가지를 채워요. 오류가 나도 프로그램이 멈추지 않게 하는 `try`와 `except`, 프로그램을 꺼도 주문이 남도록 파일과 JSON 파일에 쓰고 읽기, 함수가 무엇을 받고 돌려주는지 적어 두는 타입 힌트예요. 터미널과 Git 10강의 uv로 `~/cafe-orders` 프로젝트를 만들고 `main.py`를 고쳐 가며 `uv run main.py`로 실행해요.
+> FastAPI 챕터로 가기 전에 파이썬에서 아직 배우지 않은 세 가지를 채워요. 오류가 나도 프로그램이 멈추지 않게 하는 `try`와 `except`, 프로그램을 꺼도 주문이 남도록 파일과 JSON 파일에 쓰고 읽기, 함수가 무엇을 받고 돌려주는지 적어 두는 타입 힌트예요. 터미널과 Git 10강의 uv로 `~/shop-orders` 프로젝트를 만들고 `main.py`를 고쳐 가며 `uv run main.py`로 실행해요.
 
 <!-- curriculum:top -->
 
@@ -13,7 +13,7 @@
 ## 학습 목표
 
 - 처리하지 않은 오류 하나가 뒤의 줄까지 모두 멈춘다는 것을 실제 화면으로 말할 수 있어요.
-- `try:`와 `except 오류이름:`으로 오류가 나도 다음 줄로 이어 가게 만들 수 있어요.
+- `try:`와 `except 오류이름:`으로 오류가 나도 다음 줄로 이어 쇼핑몰 만들 수 있어요.
 - `except`를 여러 개 두고, `as e`로 오류 설명을 꺼내 볼 수 있어요.
 - `finally:`가 성공해도 실패해도 마지막에 실행된다는 것을 알아요.
 - `raise ValueError("설명")`으로 잘못된 값을 직접 막을 수 있어요.
@@ -32,13 +32,13 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 들어가기 | 3 | `uv init --no-package cafe-orders`로 연습 프로젝트 만들기 |
+| 들어가기 | 3 | `uv init --no-package shop-orders`로 연습 프로젝트 만들기 |
 | 1 · 왜 필요한가 | 4~7 | 사라지는 주문, 오류 하나에 멈추는 프로그램, 무엇을 넣을지 모르는 함수 |
 | 2 · try와 except | 8~14 | 가장 짧은 try, 실행 흐름, 오류 종류, `as e`, `finally`, `raise`, 자바스크립트 10강과 비교 |
 | 3 · 파일 읽고 쓰기 | 15~20 | `open`과 `write`, 세 칸, `with`, `"w"`와 `"a"`, 한 줄씩 읽기, 없는 파일 |
 | 4 · JSON 파일 | 21~25 | `str()`로 적으면 생기는 일, `json.dump`, `json.load`, `dumps`와 `loads`, 읽고 다시 쓰기 |
 | 5 · 타입 힌트 | 26~30 | `: int`와 `-> int`, 누가 읽나, `list[str]`과 `dict[str, int]`, `| None`, 클래스 |
-| 6 · 오류와 실제 상황 | 31~37 | `"w"` 사고, 파일 오류 세 가지, 깨진 JSON, `except Exception` 함정, store.py와 주문 접수, 메뉴별 잔 수 |
+| 6 · 오류와 실제 상황 | 31~37 | `"w"` 사고, 파일 오류 세 가지, 깨진 JSON, `except Exception` 함정, store.py와 주문 접수, 상품별 잔 수 |
 | 정리 | 38~39 | 이렇게 나오면 여기를 봐요, 한 장 요약 |
 
 ## 핵심 개념
@@ -55,16 +55,16 @@
 
 ```bash
 cd ~
-uv init --no-package cafe-orders
-cd cafe-orders
+uv init --no-package shop-orders
+cd shop-orders
 uv run main.py
 ```
 
 ```
-Initialized project `cafe-orders` at `/Users/haneul/cafe-orders`
+Initialized project `shop-orders` at `/Users/haneul/shop-orders`
 Using CPython 3.15.3
 Creating virtual environment at: .venv
-Hello from cafe-orders!
+Hello from shop-orders!
 ```
 
 uv 0.12부터 `uv init`은 `src` 폴더가 있는 패키지 구조를 만들어요. `--no-package`를 붙이면 `main.py` 하나로 시작해요. 아래 실습은 `main.py`를 바꿔 저장하고 `uv run main.py`를 치는 순서예요.
@@ -72,7 +72,7 @@ uv 0.12부터 `uv init`은 `src` 폴더가 있는 패키지 구조를 만들어�
 ### 2. 오류가 나도 다음 주문 받기
 
 ```python
-qtys = ["2", "두 잔", "1"]
+qtys = ["2", "두 개", "1"]
 for q in qtys:
     try:
         print(int(q), "잔 접수")
@@ -82,66 +82,66 @@ print("오늘 주문 끝")
 ```
 
 ```
-2 잔 접수
-숫자가 아니에요: 두 잔
-1 잔 접수
+2 개 접수
+숫자가 아니에요: 두 개
+1 개 접수
 오늘 주문 끝
 ```
 
 ### 3. except 여러 개와 as e
 
 ```python
-menu = {"아메리카노": 4500, "라떼": 5000}
-orders = [("라떼", "2"), ("라떼", "두 잔"), ("모카", "1")]
+product = {"스프링노트": 4500, "볼펜": 5000}
+orders = [("볼펜", "2"), ("볼펜", "두 개"), ("필통", "1")]
 for name, q in orders:
     try:
-        print(name, menu[name] * int(q), "원")
+        print(name, product[name] * int(q), "원")
     except ValueError as e:
         print("수량 오류:", e)
     except KeyError as e:
-        print("없는 메뉴:", e)
+        print("없는 상품:", e)
 ```
 
 ```
-라떼 10000 원
-수량 오류: invalid literal for int() with base 10: '두 잔'
-없는 메뉴: '모카'
+볼펜 10000 원
+수량 오류: invalid literal for int() with base 10: '두 개'
+없는 상품: '필통'
 ```
 
 ### 4. finally
 
-모카는 메뉴에 없어서 `KeyError`가 나요. 이 코드에는 `KeyError`를 받는 `except`가 없어요.
+필통은 상품에 없어서 `KeyError`가 나요. 이 코드에는 `KeyError`를 받는 `except`가 없어요.
 
 ```python
-menu = {"라떼": 5000}
+product = {"볼펜": 5000}
 
 
 def take(name, q):
     try:
-        print(menu[name] * int(q), "원")
+        print(product[name] * int(q), "원")
     except ValueError:
         print("다시 적어 주세요:", q)
     finally:
         print("진동벨을 드려요")
 
 
-take("라떼", "2")
-take("라떼", "두 잔")
-take("모카", "1")
+take("볼펜", "2")
+take("볼펜", "두 개")
+take("필통", "1")
 ```
 
 ```
 10000 원
 진동벨을 드려요
-다시 적어 주세요: 두 잔
+다시 적어 주세요: 두 개
 진동벨을 드려요
 진동벨을 드려요
 Traceback (most recent call last):
   ⋮ (File 줄은 줄였어요)
-KeyError: '모카'
+KeyError: '필통'
 ```
 
-이번에는 `finally:` 줄을 지우고 `print("진동벨을 드려요")`를 `try`와 같은 칸에 맞춰 적어요. 모카를 받을 때도 안내가 나올까요? 예상을 적고 실행해요. 앞의 네 줄은 같고, 모카의 안내는 나오지 않은 채 `KeyError`로 멈춰요. 받지 않은 오류로 멈출 때도 할 일은 `finally`에 둬야 해요.
+이번에는 `finally:` 줄을 지우고 `print("진동벨을 드려요")`를 `try`와 같은 칸에 맞춰 적어요. 필통을 받을 때도 안내가 나올까요? 예상을 적고 실행해요. 앞의 네 줄은 같고, 필통의 안내는 나오지 않은 채 `KeyError`로 멈춰요. 받지 않은 오류로 멈출 때도 할 일은 `finally`에 둬야 해요.
 
 ### 5. 파일에 이어 적고 한 줄씩 읽기
 
@@ -149,7 +149,7 @@ KeyError: '모카'
 
 ```python
 with open("orders.txt", "a", encoding="utf-8") as f:
-    f.write("아메리카노 2\n")
+    f.write("스프링노트 2\n")
 print("한 줄 더했어요")
 ```
 
@@ -162,23 +162,23 @@ cat orders.txt
 ```
 한 줄 더했어요
 한 줄 더했어요
-아메리카노 2
-아메리카노 2
+스프링노트 2
+스프링노트 2
 ```
 
-`orders.txt`에 `아메리카노 2`, `라떼 1`, `모카 3` 세 줄을 적어 두고 한 줄씩 읽어요.
+`orders.txt`에 `스프링노트 2`, `볼펜 1`, `필통 3` 세 줄을 적어 두고 한 줄씩 읽어요.
 
 ```python
 with open("orders.txt", encoding="utf-8") as f:
     for line in f:
-        menu, qty = line.strip().split()
-        print(f"{menu}: {int(qty)}잔")
+        product, qty = line.strip().split()
+        print(f"{product}: {int(qty)}개")
 ```
 
 ```
-아메리카노: 2잔
-라떼: 1잔
-모카: 3잔
+스프링노트: 2개
+볼펜: 1개
+필통: 3개
 ```
 
 ### 6. 없는 파일은 빈 값에서 시작하기
@@ -190,21 +190,21 @@ with open("orders.txt", encoding="utf-8") as f:
 ```python
 import json
 
-orders = [{"menu": "아메리카노", "qty": 2}, {"menu": "라떼", "qty": 1}]
+orders = [{"product": "스프링노트", "qty": 2}, {"product": "볼펜", "qty": 1}]
 with open("orders.json", "w", encoding="utf-8") as f:
     json.dump(orders, f, ensure_ascii=False, indent=2)
 
 with open("orders.json", encoding="utf-8") as f:
     back = json.load(f)
 print(type(back))
-print(back[1]["menu"], back[1]["qty"], "잔")
+print(back[1]["product"], back[1]["qty"], "잔")
 print("모두", sum([o["qty"] for o in back]), "잔")
 ```
 
 ```
 <class 'list'>
-라떼 1 잔
-모두 3 잔
+볼펜 1 개
+모두 3 개
 ```
 
 ### 8. 읽고, 더하고, 다시 쓰기
@@ -220,7 +220,7 @@ try:
 except FileNotFoundError:
     orders = []
 
-orders.append({"menu": "아메리카노", "qty": 2})
+orders.append({"product": "스프링노트", "qty": 2})
 
 with open("orders.json", "w", encoding="utf-8") as f:
     json.dump(orders, f, ensure_ascii=False, indent=2)
@@ -236,29 +236,29 @@ print("지금까지", len(orders), "건")
 ### 9. 타입 힌트
 
 ```python
-MENU: dict[str, int] = {"아메리카노": 4500, "라떼": 5000}
+PRODUCT: dict[str, int] = {"스프링노트": 4500, "볼펜": 5000}
 
 
 def find_price(name: str) -> int | None:
-    return MENU.get(name)
+    return PRODUCT.get(name)
 
 
-def order_line(menu: str, qty: int = 1, memo: str | None = None) -> str:
-    line = f"{menu} {qty}잔"
+def order_line(product: str, qty: int = 1, memo: str | None = None) -> str:
+    line = f"{product} {qty}개"
     if memo:
         line = line + f" ({memo})"
     return line
 
 
-print(find_price("라떼"), find_price("모카"))
-print(order_line("라떼"))
-print(order_line("라떼", 2, "얼음 적게"))
+print(find_price("볼펜"), find_price("필통"))
+print(order_line("볼펜"))
+print(order_line("볼펜", 2, "얼음 적게"))
 ```
 
 ```
 5000 None
-라떼 1잔
-라떼 2잔 (얼음 적게)
+볼펜 1개
+볼펜 2개 (얼음 적게)
 ```
 
 ### 10. 실제 상황: store.py와 주문 접수
@@ -290,32 +290,32 @@ def save_orders(orders: list[dict]) -> None:
 from store import load_orders, save_orders
 
 
-def add_order(menu: str, qty: int) -> int:
+def add_order(product: str, qty: int) -> int:
     if qty < 1:
-        raise ValueError("수량은 1잔 이상이에요")
+        raise ValueError("수량은 1개 이상이에요")
     orders = load_orders()
-    orders.append({"menu": menu, "qty": qty})
+    orders.append({"product": product, "qty": qty})
     save_orders(orders)
     return len(orders)
 
 
-for menu, qty in [("아메리카노", 2), ("라떼", 0), ("모카", 1)]:
+for product, qty in [("스프링노트", 2), ("볼펜", 0), ("필통", 1)]:
     try:
-        count = add_order(menu, qty)
-        print(f"{menu} 접수, 지금까지 {count}건")
+        count = add_order(product, qty)
+        print(f"{product} 접수, 지금까지 {count}건")
     except ValueError as e:
-        print(f"{menu} 접수 안 함: {e}")
+        print(f"{product} 접수 안 함: {e}")
 ```
 
 ```
-아메리카노 접수, 지금까지 1건
-라떼 접수 안 함: 수량은 1잔 이상이에요
-모카 접수, 지금까지 2건
+스프링노트 접수, 지금까지 1건
+볼펜 접수 안 함: 수량은 1개 이상이에요
+필통 접수, 지금까지 2건
 ```
 
 두 번째 실행은 3건부터 이어서 세요. `orders.json`을 지우지 않고 처음 실행했다면 몇 건부터 나왔을까요? 8번에서 적은 3건이 파일에 남아 있어서 4건부터예요.
 
-`summary.py`는 메뉴마다 몇 잔인지 세요. `uv run summary.py`로 실행해요.
+`summary.py`는 상품마다 몇 개인지 세요. `uv run summary.py`로 실행해요.
 
 ```python
 import json
@@ -323,28 +323,28 @@ import json
 from store import load_orders
 
 
-def count_by_menu(orders: list[dict]) -> dict[str, int]:
+def count_by_product(orders: list[dict]) -> dict[str, int]:
     counts: dict[str, int] = {}
     for o in orders:
-        counts[o["menu"]] = counts.get(o["menu"], 0) + o["qty"]
+        counts[o["product"]] = counts.get(o["product"], 0) + o["qty"]
     return counts
 
 
 try:
-    print(count_by_menu(load_orders()))
+    print(count_by_product(load_orders()))
 except json.JSONDecodeError as e:
     print("orders.json이 깨졌어요:", e)
 ```
 
 ```
-{'아메리카노': 4, '모카': 2}
+{'스프링노트': 4, '필통': 2}
 ```
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `uv init --no-package cafe-orders` | `main.py` 하나로 시작하는 uv 프로젝트를 만들어요 |
+| `uv init --no-package shop-orders` | `main.py` 하나로 시작하는 uv 프로젝트를 만들어요 |
 | `try:` | 오류가 날 수 있는 줄을 감싸요 |
 | `except ValueError as e:` | 그 종류의 오류를 받고 설명을 `e`에 담아요 |
 | `finally:` | 성공해도 실패해도 마지막에 실행해요 |
@@ -360,8 +360,8 @@ except json.JSONDecodeError as e:
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `ValueError: invalid literal for int() with base 10: '두 잔'` | 숫자가 아닌 글자를 `int()`에 넣었어요 | `try`와 `except ValueError`로 받아요 |
-| `KeyError: '모카'` (except가 있는데도 멈춤) | `except ValueError`는 `KeyError`를 받지 않아요 | 받을 종류를 맞게 적거나 `except`를 하나 더 둬요 |
+| `ValueError: invalid literal for int() with base 10: '두 개'` | 숫자가 아닌 글자를 `int()`에 넣었어요 | `try`와 `except ValueError`로 받아요 |
+| `KeyError: '필통'` (except가 있는데도 멈춤) | `except ValueError`는 `KeyError`를 받지 않아요 | 받을 종류를 맞게 적거나 `except`를 하나 더 둬요 |
 | `FileNotFoundError: [Errno 2] No such file or directory` | 파일이 없거나 이름이 틀렸어요 | 처음 실행이면 `except FileNotFoundError`로 빈 값에서 시작해요 |
 | `io.UnsupportedOperation: not writable` | 읽기용으로 연 파일에 썼어요 | `"w"`나 `"a"`를 넣어 열어요 |
 | `ValueError: I/O operation on closed file.` | `with` 상자 밖에서 썼어요 | `f.write`를 `with` 안으로 들여 써요 |

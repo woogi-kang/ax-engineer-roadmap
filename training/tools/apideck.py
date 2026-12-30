@@ -1,4 +1,4 @@
-"""Slide helpers for FastAPI 20강 on: llmdeck.py with the backend courses' colors, and readers for the results cafelab.py saved.
+"""Slide helpers for FastAPI 20강 on: llmdeck.py with the backend courses' colors, and readers for the results shoplab.py saved.
 
     from apideck import *
     use(__file__)                     # reads tools/out/res.json next to gen.py: SC (scenes), FACTS, CODE, V (versions)
@@ -149,7 +149,7 @@ def C(x, y, w, code, title, fs=26, min_fs=17, lang=None, **k):
     lang = lang or {"py": "py", "sql": "sql", "yml": "yml", "yaml": "yml", "html": "html", "toml": "toml", "json": "json"}.get(title.split(".")[-1].split(" ")[0], "txt")
     while fs > min_fs and max(tw(l, fs) for l in code.split("\n")) > w - 60:
         fs -= 1
-    k.setdefault("path", "cafe-api")
+    k.setdefault("path", "shop-api")
     _edge(title, x, w)
     return Code(x, y, w, code, title, lang, fs, **k)
 

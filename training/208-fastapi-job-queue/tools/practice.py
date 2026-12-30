@@ -18,7 +18,7 @@ def step(scene, start, note=None, nth=0, log=None):
         cmd, out = start, [l for i in log[1:] for l in SC[scene][i][log[0]]]
     else:
         cmd, out = rows[nth]["cmd"], re.sub(r"\x1b\[[0-9;]*m|\x1b\]8;;[^\x1b]*\x1b\\", "", rows[nth]["out"]).split("\n")
-    d = {"cmd": cmd, "out": [l.rstrip() for l in out], "cwd": "~/cafe-api"}
+    d = {"cmd": cmd, "out": [l.rstrip() for l in out], "cwd": "~/shop-api"}
     if note:
         d["note"] = note
     return d

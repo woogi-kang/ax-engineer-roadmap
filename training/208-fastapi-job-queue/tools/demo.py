@@ -1,9 +1,9 @@
 """Runs every command of FastAPI 18강 (오래 걸리는 일 맡기기) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 17강 (s207 of 131's cafe-api-steps, uv.lock too).
+- The project starts in a scratch folder as ~/shop-api stands at the end of 17강 (s207 of 131's shop-api-steps, uv.lock too).
   The versions of orders.py, receipt.py and worker.py the lesson passes through are cut from s208. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234) with the databases
-  shop_demo and shop_test. cafe.sql is loaded first (it DROPS the tables). Redis is a running redis:8 container (REDIS_CONTAINER,
+  shop_demo and shop_test. shop.sql is loaded first (it DROPS the tables). Redis is a running redis:8 container (REDIS_CONTAINER,
   REDIS_PORT); it is FLUSHED, stopped and started again.
 - Every server, the mail server and the worker run in pseudo terminals. Kills are the handed-out crash.py, for real.
 - With other ports set, those are used for real and written as 8000, 5432, 6379 and 9100.
@@ -15,7 +15,7 @@ import fcntl, json, os, pty, re, select, shutil, signal, statistics, struct, sub
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
@@ -24,7 +24,7 @@ REDIS_PORT = os.environ.get("REDIS_PORT", "6379")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 RD = os.environ.get("REDIS_CONTAINER", "my-redis")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l208-"))
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOW = "/Users/haneul"
 TIMES = 3
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
@@ -39,7 +39,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}, "facts": {"runs": {}, "times": 
 def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = re.sub(r"eyJ[\w-]+\.[\w-]+(?:\.[\w-]+)?", "(토큰)", t)   # a login token in a failed test's output
@@ -115,7 +115,7 @@ def put(step, names):
 
 def load_sql():
     for db in ("shop_demo", "shop_test"):
-        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s208", "cafe.sql"))
+        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s208", "shop.sql"))
         assert r.returncode == 0, r.stderr
 
 
@@ -277,7 +277,7 @@ ORDER = """curl localhost:8000/orders -H "$AUTH" --json "$ORDER\""""
 ORDER_T = """curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H "$AUTH" --json "$ORDER\""""
 THREE = f"for i in 1 2 3; do {ORDER}; echo; done"
 CLI = "docker exec my-redis redis-cli "
-SQL3 = """docker exec my-pg psql -U postgres -d shop_demo -c "SELECT id, menu_id, qty FROM orders ORDER BY id DESC LIMIT 3\""""
+SQL3 = """docker exec my-pg psql -U postgres -d shop_demo -c "SELECT id, product_id, qty FROM orders ORDER BY id DESC LIMIT 3\""""
 
 
 def job(n):
@@ -310,7 +310,7 @@ print(json.dumps(sorted(n)))
 
 
 def rush(name):
-    """60 guests order at the same moment; the seconds each waited, sorted. Three runs, the one with the median last answer first."""
+    """60 customers order at the same moment; the seconds each waited, sorted. Three runs, the one with the median last answer first."""
     path = os.path.join(WORK, "rush.py")
     open(path, "w").write(RUSH)
     runs = []
@@ -347,17 +347,17 @@ def main():
     RES["code"]["receipt1"] = RC1
     load_sql()
     subprocess.run(f"docker exec {RD} redis-cli FLUSHALL", shell=True, check=True, capture_output=True)
-    ENV["ORDER"] = '{"menuId": 1, "qty": 2}'
+    ENV["ORDER"] = '{"productId": 1, "qty": 2}'
 
-    # ---- before: 15강's report makes the owner wait ----
+    # ---- before: 15강's report makes the admin wait ----
     api = Server()
-    sh("curl -s localhost:8000/users " + """--json '{"name": "boss", "password": "cafe-pass-1"}'""")
+    sh("curl -s localhost:8000/users " + """--json '{"name": "boss", "password": "shop-pass-1"}'""")
     subprocess.run(PSQL + " -c \"UPDATE users SET is_admin = true WHERE name = 'boss'\"", shell=True, check=True, capture_output=True)
-    ENV["AUTH"] = "Authorization: Bearer " + json.loads(raw('curl -s localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"'))["access_token"]
+    ENV["AUTH"] = "Authorization: Bearer " + json.loads(raw('curl -s localhost:8000/token -d "username=boss" -d "password=shop-pass-1"'))["access_token"]
     timed("old_sales", ["""curl -w '\\n%{time_total}초\\n' localhost:8000/reports/sales -H "$AUTH\""""])
     api.stop()
 
-    # ---- part 1: the guest waits for the mail ----
+    # ---- part 1: the customer waits for the mail ----
     put("s208", ("settings.py",))
     write("receipt.py", RC1)
     write("orders.py", O["wait"])
@@ -437,7 +437,7 @@ def main():
     steps("report", [job(n)])
     w = worker()
     time.sleep(0.7)
-    steps("report", [job(n), "curl -w '\\n%{time_total}초\\n' localhost:8000/menus"])
+    steps("report", [job(n), "curl -w '\\n%{time_total}초\\n' localhost:8000/products"])
     until(w, f"{n}번 작업 끝")
     steps("report", [job(n), job(99), f"curl localhost:8000/jobs/{n}"])
     note("report", work=w)
@@ -515,7 +515,7 @@ def main():
     print("direct", RES["facts"]["direct_failed"])
     w.stop()
 
-    # ---- 60 guests at once: with BackgroundTasks 40 threads are all sending mail; with the line they only write a note ----
+    # ---- 60 customers at once: with BackgroundTasks 40 threads are all sending mail; with the line they only write a note ----
     swap(api, "orders.py", O["bg"])
     rush("rush_bg")
     swap(api, "orders.py", OEND)

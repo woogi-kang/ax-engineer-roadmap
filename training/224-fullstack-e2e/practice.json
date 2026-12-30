@@ -17,7 +17,7 @@
       " Test Files  2 passed (2)",
       "      Tests  8 passed (8)"
      ],
-     "cwd": "~/my-cafe",
+     "cwd": "~/my-shop",
      "note": "화면 테스트 여덟 개예요. 볼 줄만 옮겼어요."
     },
     {
@@ -26,7 +26,7 @@
       "..................................................................                                                                                                                               [100%]",
       "66 passed in 10.28s"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "API 테스트 예순여섯 개예요."
     }
    ]
@@ -38,7 +38,7 @@
    "title": "토큰 없이 주문하기",
    "steps": [
     {
-     "cmd": "curl -i localhost:5173/api/orders -H 'Content-Type: application/json' -d '{\"menuId\": 1, \"qty\": 1}'",
+     "cmd": "curl -i localhost:5173/api/orders -H 'Content-Type: application/json' -d '{\"productId\": 1, \"qty\": 1}'",
      "out": [
       "HTTP/1.1 401 Unauthorized",
       "vary: Origin",
@@ -52,7 +52,7 @@
       "",
       "{\"detail\":\"Not authenticated\"}"
      ],
-     "cwd": "~/my-cafe",
+     "cwd": "~/my-shop",
      "note": "화면의 주문 버튼이 보내는 것과 같은 요청이에요. 토큰이 없어서 401이에요."
     }
    ]
@@ -68,7 +68,7 @@
      "out": [
       ""
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "아무 말이 없으면 만들어진 거예요."
     },
     {
@@ -76,7 +76,7 @@
      "out": [
       "테스트용 저장소가 아니라서 지우지 않았어요"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": ".env의 shop_demo를 보고 멈췄어요."
     }
    ]
@@ -93,10 +93,10 @@
       "[WebServer] INFO:     Application startup complete.",
       "[WebServer] INFO … GET /health 200 12ms",
       "Running 1 test using 1 worker",
-      "  ✓  1 e2e/order.spec.ts:3:1 › 데이터베이스의 메뉴 네 개가 보여요 (231ms)",
+      "  ✓  1 e2e/order.spec.ts:3:1 › 데이터베이스의 상품 네 개가 보여요 (231ms)",
       "  1 passed (3.0s)"
      ],
-     "cwd": "~/my-cafe",
+     "cwd": "~/my-shop",
      "note": "서버를 켜고, 테스트하고, 끄는 것까지 한 번에 해요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
     }
    ]
@@ -125,12 +125,12 @@
      "out": [
       "[WebServer] INFO … POST /token 200 52ms",
       "[WebServer] INFO … POST /orders 401 1ms",
-      "  ✘  1 e2e/order.spec.ts:23:1 › 로그인한 손님은 주문할 수 있어요 (6.0s)",
+      "  ✘  1 e2e/order.spec.ts:23:1 › 로그인한 고객은 주문할 수 있어요 (6.0s)",
       "    Locator: getByText('1번 주문을 받았어요')",
       "    Error: element(s) not found",
       "  1 failed"
      ],
-     "cwd": "~/my-cafe",
+     "cwd": "~/my-shop",
      "note": "LoginBox만 붙인 뒤예요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
     },
     {
@@ -138,11 +138,11 @@
      "out": [
       "[WebServer] INFO … POST /token 200 57ms",
       "[WebServer] INFO … POST /orders 201 6ms",
-      "  ✓  1 e2e/order.spec.ts:23:1 › 로그인한 손님은 주문할 수 있어요 (1.0s)",
+      "  ✓  1 e2e/order.spec.ts:23:1 › 로그인한 고객은 주문할 수 있어요 (1.0s)",
       "  1 passed (3.7s)"
      ],
-     "cwd": "~/my-cafe",
-     "note": "MenuCard까지 고친 뒤예요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
+     "cwd": "~/my-shop",
+     "note": "ProductCard까지 고친 뒤예요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
     }
    ]
   },
@@ -153,11 +153,11 @@
    "title": "진짜 답을 받아 보기",
    "steps": [
     {
-     "cmd": "curl localhost:8000/menus",
+     "cmd": "curl localhost:8000/products",
      "out": [
-      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+      "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "category가 없어요. 이 모양을 테스트의 가짜 답에 붙여 넣어요."
     },
     {
@@ -167,7 +167,7 @@
       "   × 조건 지우기를 누르면 처음 목록으로 돌아가요 19ms",
       "      Tests  1 failed | 7 passed (8)"
      ],
-     "cwd": "~/my-cafe",
+     "cwd": "~/my-shop",
      "note": "가짜 답에서 분류를 지운 뒤예요. 볼 줄만 옮겼어요."
     }
    ]
@@ -182,18 +182,18 @@
      "cmd": "npx playwright test",
      "out": [
       "Running 4 tests using 1 worker",
-      "  ✓  1 e2e/order.spec.ts:23:1 › 데이터베이스의 메뉴 네 개가 보여요 (865ms)",
+      "  ✓  1 e2e/order.spec.ts:23:1 › 데이터베이스의 상품 네 개가 보여요 (865ms)",
       "  ✓  2 e2e/order.spec.ts:30:1 › 로그인하지 않고 주문하면 안내가 나와요 (822ms)",
       "[WebServer] WARNING rolling back returned connection: …",
       "[WebServer] INFO … POST /orders 201 5ms",
-      "  ✘  3 e2e/order.spec.ts:36:1 › 손님의 주문이 주방에 뜨고, 완료하면 사라져요 (6.3s)",
+      "  ✘  3 e2e/order.spec.ts:36:1 › 고객의 주문이 출고에 뜨고, 완료하면 사라져요 (6.3s)",
       "  ✘  4 e2e/order.spec.ts:58:1 › 보는 사이에 품절되면 까닭을 알려 줘요 (6.4s)",
-      "    Locator: getByText('1번 주문 · 메뉴 3번 1잔')",
+      "    Locator: getByText('1번 주문 · 상품 3번 1개')",
       "  2 failed",
       "  2 passed (17.5s)"
      ],
-     "cwd": "~/my-cafe",
-     "note": "db.py에서 COMMIT이 빠진 코드예요. 주문은 201인데 주방에 안 떠요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
+     "cwd": "~/my-shop",
+     "note": "db.py에서 COMMIT이 빠진 코드예요. 주문은 201인데 출고에 안 떠요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
     },
     {
      "cmd": "uv run pytest -q",
@@ -201,7 +201,7 @@
       "..................................................................                                                                                                                               [100%]",
       "66 passed in 10.91s"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "같은 코드인데 API 테스트는 모두 통과해요."
     }
    ]

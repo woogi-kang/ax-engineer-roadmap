@@ -1,6 +1,6 @@
 """Generates every slide of the deck "동시 처리와 병렬 처리" (FastAPI 15강) and slides/deck.json.
 
-Story: three customers ask the cafe API for a delivery fee that takes one second, and the third waits three. Part 1: that scene and
+Story: three customers ask the shop API for a delivery fee that takes one second, and the third waits three. Part 1: that scene and
 the one word that fixes it. Part 2: waiting (동시) against computing (병렬), where def and async def run, 40 at a time. Part 3: asking
 another company with httpx2, first in def, then with async and await. Part 4: three companies at once with asyncio.gather, a slow
 company, a time limit. Part 5: a computation blocks everyone, threads do not shorten it, processes do. Part 6: errors, one of them
@@ -200,7 +200,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -338,7 +338,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="delivery.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

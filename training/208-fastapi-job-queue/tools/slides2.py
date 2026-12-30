@@ -23,7 +23,7 @@ JN = oid("report", 0)
 old_, new_ = secs("old_sales", 0)[0], secs("post_report", 0)[0]
 o = [sec("accept")] + head(P5, "결과 대신 접수 번호를 주고, 물어볼 주소를 알려 줘요")
 X1, X2 = 330, 1590
-for x_, nm, c_ in ((X1, "사장님", CLI), (X2, "카페 서버", SRV)):
+for x_, nm, c_ in ((X1, "관리자", CLI), (X2, "쇼핑몰 서버", SRV)):
     o.append(nbox(x_ - 150, 186, 300, 84, nm, c_, None, None, fs=32))
     o.append(f'<div style="position:absolute;left:{x_ - 2}px;top:270px;width:4px;height:520px;background:{LINE}"></div>')
 SEQ = [("POST /reports", X1, CLI, "매출 보고서를 만들어 주세요", 1), ("202 · Location: /jobs/" + str(JN), X2, TEAL, "접수했어요. 여기서 확인하세요", 1), (f"GET /jobs/{JN}", X1, CLI, "다 됐나요?", 2),
@@ -36,19 +36,19 @@ for k, (t_, fr, c_, d_, od) in enumerate(SEQ):
     o.append(p(f"position:absolute;left:1060px;top:{y_ - 40}px;width:480px;text-align:right;font-size:24px;color:{SUB}", d_, fade(od)))
 o.append(note_box(96, 830, 1728, m("202 Accepted", TEAL) + "는 " + b("받아 뒀지만 아직 안 끝났다", TEAL) + "는 상태 코드예요. " + m("Location", TEAL) + " 헤더에는 다음에 볼 주소를 적어요.", TEAL, 4, 32))
 o.append(why("매출 계산은 몇 초지만 몇 분짜리 일이어도 주고받는 모양이 같아요.", 5))
-W("accept", o, "세탁소에 옷을 맡기고 받는 접수증과 같아요. 맡기는 순간 끝나지는 않지만 번호를 받고, 나중에 번호로 물어봐요. 15강에서 만든 GET /reports/sales는 계산이 끝날 때까지 사장님이 기다렸어요. 이제 POST /reports로 부탁만 하고 202를 받아요. 201은 새로 만들어졌다는 뜻이고, 202는 받아 뒀는데 아직 끝나지 않았다는 뜻이에요. Location은 서버가 다음에 볼 주소를 알려 주는 표준 헤더예요. 이 뜻은 HTTP 표준 문서인 RFC 9110에 있어요. 다 됐는지는 화면이 몇 초마다 물어보게 하거나, 16강처럼 서버가 먼저 알려 주게 만들 수 있어요.")
+W("accept", o, "세탁소에 옷을 맡기고 받는 접수증과 같아요. 맡기는 순간 끝나지는 않지만 번호를 받고, 나중에 번호로 물어봐요. 15강에서 만든 GET /reports/sales는 계산이 끝날 때까지 관리자가 기다렸어요. 이제 POST /reports로 부탁만 하고 202를 받아요. 201은 새로 만들어졌다는 뜻이고, 202는 받아 뒀는데 아직 끝나지 않았다는 뜻이에요. Location은 서버가 다음에 볼 주소를 알려 주는 표준 헤더예요. 이 뜻은 HTTP 표준 문서인 RFC 9110에 있어요. 다 됐는지는 화면이 몇 초마다 물어보게 하거나, 16강처럼 서버가 먼저 알려 주게 만들 수 있어요.")
 
 o = [sec("report")] + head(P5, "report.py는 계산하지 않고 작업 번호만 돌려줘요")
 ed = part(REP, 1, len(REP), y=190, w=1130, fs=24, fname="report.py")
 o.append(ed.html())
 q = [ed.find("router = "), ed.find("status_code=202"), ed.find("add_job("), ed.find('"Location"'), ed.find("def read_job"), ed.find("404")]
 o.append(ed.lsp(1, q[0], 1, PUR)); o.append(ed.lsp(2, q[1], 3, SRV)); o.append(ed.lsp(3, q[3], 1, TEAL)); o.append(ed.lsp(4, q[4], 5, CLI)); o.append(lspot_off(5))
-NB = [(1, b("사장님만 볼 수 있어요", PUR) + "<br>라우터에 " + m("get_admin", PUR) + "을 걸어 두 주소를 함께 막아요", PUR), (2, b("적기만 해요", SRV) + "<br>계산하던 " + m("ProcessPoolExecutor", SRV) + "는 없어졌어요. 계산은 작업자가 해요", SRV),
+NB = [(1, b("관리자만 볼 수 있어요", PUR) + "<br>라우터에 " + m("get_admin", PUR) + "을 걸어 두 주소를 함께 막아요", PUR), (2, b("적기만 해요", SRV) + "<br>계산하던 " + m("ProcessPoolExecutor", SRV) + "는 없어졌어요. 계산은 작업자가 해요", SRV),
       (3, m("Location", TEAL) + "<br>" + m("response", TEAL) + "를 받아 두면 헤더를 더할 수 있어요", TEAL), (4, b("적어 둔 상태를 읽어 줘요", CLI) + "<br>없는 번호면 404예요. " + m("Job", CLI) + "은 " + m("models.py", CLI) + "에 더한 응답 모델이에요", CLI)]
 yy = 200
 for od, t_, c_ in NB:
     o.append(note_box(1280, yy, 544, t_, c_, od, 27)); yy += 176
-W("report", o, "두 주소 모두 짧아요. 하나는 줄에 적고, 하나는 적힌 것을 읽어요. 15강의 report.py에서 계산을 하던 코드는 모두 빠졌어요. sales.py의 계산 함수는 그대로 남아 worker.py가 불러 써요. 작업 결과에는 매출이나 손님의 주문이 들어 있으니 아무나 보면 안 돼요. 그래서 라우터 전체에 13강의 get_admin을 걸었어요. Response는 돌려줄 답에 헤더를 더할 때 받는 값이에요. 번호는 1씩 올라가서 짐작하기 쉬워요. 손님에게도 작업 상태를 보여 주려면 자기 것만 보이게 확인하는 코드가 더 필요해요. Job 모델의 result는 끝나기 전에는 없으니 None을 기본값으로 뒀어요.")
+W("report", o, "두 주소 모두 짧아요. 하나는 줄에 적고, 하나는 적힌 것을 읽어요. 15강의 report.py에서 계산을 하던 코드는 모두 빠졌어요. sales.py의 계산 함수는 그대로 남아 worker.py가 불러 써요. 작업 결과에는 매출이나 고객의 주문이 들어 있으니 아무나 보면 안 돼요. 그래서 라우터 전체에 13강의 get_admin을 걸었어요. Response는 돌려줄 답에 헤더를 더할 때 받는 값이에요. 번호는 1씩 올라가서 짐작하기 쉬워요. 고객에게도 작업 상태를 보여 주려면 자기 것만 보이게 확인하는 코드가 더 필요해요. Job 모델의 result는 끝나기 전에는 없으니 None을 기본값으로 뒀어요.")
 
 o = [sec("post")] + head(P5, "보고서를 부탁하면 202와 확인할 주소가 바로 와요")
 t1 = T(96, 196, 1728, [r for r in cmdrows("report", 0) if r[1].strip()], 29, ASKT)
@@ -62,13 +62,13 @@ o.append(t2.html())
 o.append(t2.box(3, 1, "기다리는 중", OR))
 o.append(tag(t2.xs(1, t2.lines[1][1]) + 40, t2.y(1), "작업자를 아직 안 켰어요", lt(OR), 3, 27))
 yy = t2.top + t2.h + 36
-o.append(big(96, yy, 640, f"{old_:.1f}", "초", "GET /reports/sales를 연 사장님이 기다린 시간 (15강)", RED, 4, size=80))
+o.append(big(96, yy, 640, f"{old_:.1f}", "초", "GET /reports/sales를 연 관리자가 기다린 시간 (15강)", RED, 4, size=80))
 o.append(big(800, yy, 640, f"{new_:.2f}", "초", "POST /reports가 접수하고 답한 시간", SRV, 4, size=80))
 W("post", o, f"202와 함께 /jobs/{JN}이라는 주소가 왔어요. 이 번호는 영수증 작업과 같은 줄에서 이어지는 번호예요. 작업자를 꺼 둔 채로 물어보면 기다리는 중이라고 나와요. 접수는 됐고 아직 아무도 꺼내지 않았다는 뜻이에요. curl의 -X POST는 보낼 내용 없이 POST를 보낼 때 써요. 아래의 두 시간은 서로 다른 일을 잰 거예요. 앞의 것은 계산이 끝날 때까지, 뒤의 것은 접수까지예요. 계산 자체가 빨라진 것은 아니에요." + CURLN + REALN + TIMEN)
 
-o = [sec("poll")] + head(P5, "작업자가 계산하는 동안에도 메뉴판은 바로 열려요")
+o = [sec("poll")] + head(P5, "작업자가 계산하는 동안에도 상품 목록은 바로 열려요")
 r2, r3_, r4 = RP[2], RP[3], RP[4]
-t1 = T(96, 192, 1728, cmdrows("report", 2) + [("cmd", r3_["cmd"]), ("dim", "(메뉴 목록은 줄였어요)"), ("ok", clean(r3_["out"]).split("\n")[-1])] + cmdrows("report", 4), 27, ASKT)
+t1 = T(96, 192, 1728, cmdrows("report", 2) + [("cmd", r3_["cmd"]), ("dim", "(상품 목록은 줄였어요)"), ("ok", clean(r3_["out"]).split("\n")[-1])] + cmdrows("report", 4), 27, ASKT)
 o.append(t1.html())
 o.append(t1.box(1, 1, "하는 중", OR)); o.append(t1.box(2, 4, t1.lines[4][1], SRV)); o.append(t1.box(3, 6, "끝", SRV))
 t2 = T(96, t1.top + t1.h + 24, 1728, [("cmd", "uv run worker.py")] + logs("report", "work", 7), 27, WORKT, fade(3))
@@ -80,7 +80,7 @@ for k, (t_, d_, c_) in enumerate((("기다리는 중", "줄에 서 있어요", O
     o.append(p(f"position:absolute;left:{x_ + 24}px;top:{yy + 18}px;font-size:31px;font-weight:900;color:{c_}", t_, fade(4)))
     o.append(p(f"position:absolute;left:{x_ + 24}px;top:{yy + 70}px;font-size:25px;color:{INK}", d_, fade(4)))
 o.append(why("작업자는 서버와 다른 프로그램이라, 계산을 오래 해도 서버의 일꾼을 붙들지 않아요.", 5))
-W("poll", o, "작업자를 켜고 바로 물어보면 하는 중이고, 몇 초 뒤에 물어보면 끝과 결과가 나와요. 그 사이에 메뉴판을 열어도 0.0몇 초예요. 15강에서는 계산이 서버를 막지 않게 def와 프로세스로 나눴어요. 이번에는 아예 다른 프로그램이 맡아요. 원하면 작업자를 다른 컴퓨터에서 켤 수도 있어요. 다만 컴퓨터 한 대에서 함께 돌면 CPU는 나눠 써요. 작업자는 지점 네 곳을 차례로 계산해서, 프로세스 네 개로 나눈 15강보다 계산은 더 오래 걸려요. 기다리는 사람이 없으니 괜찮아요. result는 글자로 저장돼서 큰따옴표 안에 목록이 들어 있어요. 상태는 이 네 가지뿐이에요." + REALN)
+W("poll", o, "작업자를 켜고 바로 물어보면 하는 중이고, 몇 초 뒤에 물어보면 끝과 결과가 나와요. 그 사이에 상품 목록을 열어도 0.0몇 초예요. 15강에서는 계산이 서버를 막지 않게 def와 프로세스로 나눴어요. 이번에는 아예 다른 프로그램이 맡아요. 원하면 작업자를 다른 컴퓨터에서 켤 수도 있어요. 다만 컴퓨터 한 대에서 함께 돌면 CPU는 나눠 써요. 작업자는 지점 네 곳을 차례로 계산해서, 프로세스 네 개로 나눈 15강보다 계산은 더 오래 걸려요. 기다리는 사람이 없으니 괜찮아요. result는 글자로 저장돼서 큰따옴표 안에 목록이 들어 있어요. 상태는 이 네 가지뿐이에요." + REALN)
 
 # =====================================================================================================================
 # Part 6: the worker dies
@@ -100,7 +100,7 @@ t2 = T(96, t1.top + t1.h + 22, 844, [("cmd", "uv run worker.py")] + logs("die", 
 o.append(t2.html())
 o.append(note_box(980, t2.top + 14, 844, b("다시 켜도 조용해요", RED) + "<br>작업자는 " + b("기다리는 줄", DB) + "만 봐요. 하는 중인 줄에 남은 번호는 아무도 꺼내지 않아요", RED, 4, 29))
 o.append(note_box(96, t2.top + t2.h + 34, 1728, b("사라지지는 않았어요. ", SRV) + "BLMOVE가 옮겨 둔 덕분에 무엇을 하다 멈췄는지 알 수 있어요. 이제 되돌려 놓기만 하면 돼요.", SRV, 5, 32))
-W("die", o, "주문을 넣고 곧바로 작업자를 갑자기 껐어요. 번호가 기다리는 줄에서는 빠졌고 하는 중인 줄에 남았어요. 상태도 하는 중 그대로예요. 메일은 만들다가 끊겨서 나가지 않았어요. 작업자를 다시 켜도 기다리는 줄이 비어 있으니 아무 일도 하지 않아요. 손님은 영수증을 영영 못 받아요. 그래도 2파트와는 달라요. 그때는 할 일이 통째로 사라졌지만, 지금은 번호와 내용이 Redis에 남아 있어요. BLMOVE가 아니라 그냥 꺼내기만 하는 명령을 썼다면 이 번호도 사라졌을 거예요." + REALN)
+W("die", o, "주문을 넣고 곧바로 작업자를 갑자기 껐어요. 번호가 기다리는 줄에서는 빠졌고 하는 중인 줄에 남았어요. 상태도 하는 중 그대로예요. 메일은 만들다가 끊겨서 나가지 않았어요. 작업자를 다시 켜도 기다리는 줄이 비어 있으니 아무 일도 하지 않아요. 고객은 영수증을 영영 못 받아요. 그래도 2파트와는 달라요. 그때는 할 일이 통째로 사라졌지만, 지금은 번호와 내용이 Redis에 남아 있어요. BLMOVE가 아니라 그냥 꺼내기만 하는 명령을 썼다면 이 번호도 사라졌을 거예요." + REALN)
 
 o = [sec("back")] + head(P6, "켤 때마다 하다 만 작업을 기다리는 줄로 되돌려요")
 a_ = next(k for k, l in enumerate(WRK) if l.startswith("def bring_back"))
@@ -131,7 +131,7 @@ o.append(t2.html()); o.append(t3.html())
 yy = max(t2.top + t2.h, t3.top + t3.h) + 28
 o.append(table(96, yy, 1728, [("서버나 작업자를 갑자기 껐을 때", 700), ("저장된 주문", 300), ("나간 메일", 300), ("할 일을 적은 곳", 428)],
                [["BackgroundTasks (2파트)", "3건", "0통", "서버의 메모리"], ["작업 큐와 작업자", "3건", "3통", "Redis"]], 30, 72, attrs=STAGGER(2, 160), colors={(0, 2): RED, (1, 2): SRV}))
-W("count", o, "2파트와 똑같이 주문 세 건을 넣고 갑자기 껐는데, 이번에는 메일 세 통이 모두 나갔어요. 첫 메일은 만들다가 끊겼고 나머지 둘은 줄에서 기다리는 중이었어요. 작업자를 다시 켜니 하다 만 것을 먼저 되돌리고 셋을 차례로 끝냈어요. 메일 서버의 첫 줄은 끊긴 메일이에요. 할 일을 어디에 적었는지만 달라졌는데 결과가 0통과 3통으로 갈렸어요. 카페 서버를 꺼도 마찬가지로 줄은 남아요." + REALN)
+W("count", o, "2파트와 똑같이 주문 세 건을 넣고 갑자기 껐는데, 이번에는 메일 세 통이 모두 나갔어요. 첫 메일은 만들다가 끊겼고 나머지 둘은 줄에서 기다리는 중이었어요. 작업자를 다시 켜니 하다 만 것을 먼저 되돌리고 셋을 차례로 끝냈어요. 메일 서버의 첫 줄은 끊긴 메일이에요. 할 일을 어디에 적었는지만 달라졌는데 결과가 0통과 3통으로 갈렸어요. 쇼핑몰 서버를 꺼도 마찬가지로 줄은 남아요." + REALN)
 
 TW, KY = SC["twice"], SC["key"]
 o = [sec("twice")] + head(P6, "되살린 작업은 두 번 할 수 있어요. 메일이 두 통 갔어요")
@@ -147,7 +147,7 @@ o.append(L.bar(1, 0, 3, WK, "답 기다리기", 1))
 o.append(L.bar(1, 3, 4, "#2B2F38", "꺼짐", 2, size=23))
 o.append(L.bar(1, 4, 12, WK, "되살린 작업을 처음부터 다시", 3))
 o.append(L.bar(0, 4, 6, "#D9A860", "만들기", 3)); o.append(L.bar(0, 6.05, 12, RED, "또 보냈어요", 3))
-o.append(note_box(96, 800, 1728, b("작업자는 메일이 나갔는지 몰라요. ", RED) + "답을 받기 전에 꺼졌으니 하다 만 일로 보고 처음부터 다시 해요. 10강에서 답을 못 받은 손님이 주문을 다시 보낸 것과 같아요.", RED, 4, 31))
+o.append(note_box(96, 800, 1728, b("작업자는 메일이 나갔는지 몰라요. ", RED) + "답을 받기 전에 꺼졌으니 하다 만 일로 보고 처음부터 다시 해요. 10강에서 답을 못 받은 고객이 주문을 다시 보낸 것과 같아요.", RED, 4, 31))
 o.append(why("작업 큐는 사라지지 않게 하는 대신, 같은 일이 두 번 될 수 있다고 보고 만들어요.", 5))
 W("twice", o, "이번에는 메일이 나간 다음, 답을 받기 전에 작업자를 껐어요. 다시 켰더니 같은 주문의 영수증이 한 통 더 갔어요. 손으로 끄기 쉽게 메일 서버를 mail_server.py 8로 켜서, 보낸 뒤 6초가 더 지나야 답하게 했어요. 작업자가 아는 것은 답을 못 받았다는 사실뿐이에요. 메일이 나갔는지, 안 나갔는지는 알 수 없어요. 안 보낸 것으로 치면 두 번 갈 수 있고, 보낸 것으로 치면 아예 안 갈 수 있어요. 영수증이라면 두 번 가는 쪽이 낫고, 대신 두 번 가도 한 번만 처리되게 만들어요. 막대는 순서를 보여 주는 설명용 그림이에요. 3초에 끄고 4초에 다시 켰다고 보고 그렸어요." + REALN)
 
@@ -193,14 +193,14 @@ o = [sec("gap")] + head(P7, "주문은 저장됐는데 줄에 못 적는 틈이 
 t1 = T(96, 192, 1728, [("cmd", NR[0]["cmd"]), ("out", clean(NR[0]["out"]))] + [r for r in cmdrows("no_redis", 1) if r[1].strip()], 26, ASKT)
 o.append(t1.html())
 o.append(t1.box(1, t1.find("201"), "201 Created", SRV))
-t2 = S_(96, t1.top + t1.h + 20, 1728, [f"(위쪽 {len(NR[1]['api']) - 1}줄은 줄였어요)", NR[1]["api"][-1]], 25, CAFE, fade(2))
+t2 = S_(96, t1.top + t1.h + 20, 1728, [f"(위쪽 {len(NR[1]['api']) - 1}줄은 줄였어요)", NR[1]["api"][-1]], 25, SHOP, fade(2))
 o.append(t2.html())
 o.append(t2.under(2, 1, "ConnectionError", RED))
 t3 = T(96, t2.top + t2.h + 20, 844, [("cmd", NR[2]["cmd"]), ("out", clean(NR[2]["out"])), ("cmd", NR[3]["cmd"]), ("dim", "(비어 있어요)")], 25, ASKT, fade(3))
 o.append(t3.html())
 o.append(note_box(980, t3.top + 4, 844, b("주문은 있고 할 일은 없어요", RED) + "<br>Redis가 꺼졌거나, 저장한 직후에 서버가 꺼지면 이렇게 돼요", RED, 3, 28))
 o.append(note_box(980, t3.top + 124, 844, b("찾아서 메우기", SRV) + "<br>주문 표에 영수증을 보냈는지 적는 칸을 두고, 안 보낸 주문을 다시 줄에 세워요", SRV, 4, 28))
-W("gap", o, "주문은 PostgreSQL에, 할 일은 Redis에 적으니 둘 가운데 하나만 적히는 순간이 생겨요. Redis를 끄고 주문하면 손님은 201을 받지만 서버 화면에는 ConnectionError가 찍히고, Redis를 다시 켜도 줄은 비어 있어요. Redis를 끄면 켜 둔 작업자도 함께 꺼져요. Redis를 켠 뒤 uv run worker.py로 다시 켜요. POST /reports는 줄에 적어야 답할 수 있어서 그동안 500이에요. 이 영수증은 아무도 보내지 않아요. 완전히 막으려면 할 일도 주문과 같은 트랜잭션으로 PostgreSQL에 적는 방법을 써요. 이름은 outbox예요. 오늘 코드에는 넣지 않았어요. 작은 서비스라면 주문 표에 보냈는지 적는 칸을 두고, 안 보낸 주문을 찾아 다시 세우는 것부터 해도 돼요. 멱등 키가 있으니 실수로 두 번 세워도 메일은 한 번만 가요." + CURLN + REALN)
+W("gap", o, "주문은 PostgreSQL에, 할 일은 Redis에 적으니 둘 가운데 하나만 적히는 순간이 생겨요. Redis를 끄고 주문하면 고객은 201을 받지만 서버 화면에는 ConnectionError가 찍히고, Redis를 다시 켜도 줄은 비어 있어요. Redis를 끄면 켜 둔 작업자도 함께 꺼져요. Redis를 켠 뒤 uv run worker.py로 다시 켜요. POST /reports는 줄에 적어야 답할 수 있어서 그동안 500이에요. 이 영수증은 아무도 보내지 않아요. 완전히 막으려면 할 일도 주문과 같은 트랜잭션으로 PostgreSQL에 적는 방법을 써요. 이름은 outbox예요. 오늘 코드에는 넣지 않았어요. 작은 서비스라면 주문 표에 보냈는지 적는 칸을 두고, 안 보낸 주문을 찾아 다시 세우는 것부터 해도 돼요. 멱등 키가 있으니 실수로 두 번 세워도 메일은 한 번만 가요." + CURLN + REALN)
 
 TJ = F["s208/test_jobs.py"]
 o = [sec("tests")] + head(P7, "테스트에서는 작업자를 한 번만 돌려 봐요")
@@ -237,7 +237,7 @@ o.append(tag(e2.end(0) + 330, e2.cy(0), "try와 except를 지우고", lt(RED), N
 t2 = T(96, e2.top + e2.h + 14, 1728, [("cmd", "uv run pytest"), ("dim", "(위쪽 화면은 줄였어요)")] + trows(fl(m2) + [m2[-1].strip("= ")]), 22, ASKT, fade(2))
 o.append(t2.html())
 o.append(t2.mark(2, t2.find("FAILED"), "test_failed_job_keeps_reason", RED))
-W("mutate", o, "주문에서 할 일을 적는 줄을 지우면 test_order_leaves_receipt_job 하나가 실패해요. 주문의 답은 201 그대로라서, 이 테스트가 없으면 영수증이 안 가는 것을 손님이 먼저 알게 돼요. 작업자의 try와 except를 지우면 test_failed_job_keeps_reason이 실패해요. 평소에는 멀쩡하다가 메일 회사가 멈춘 날 작업자까지 꺼지는 실수예요. 뒤에서 도는 일은 화면에 잘 안 보여서 테스트로 적어 두는 편이 도움이 돼요. 확인한 뒤에는 되돌려요." + TESTN)
+W("mutate", o, "주문에서 할 일을 적는 줄을 지우면 test_order_leaves_receipt_job 하나가 실패해요. 주문의 답은 201 그대로라서, 이 테스트가 없으면 영수증이 안 가는 것을 고객이 먼저 알게 돼요. 작업자의 try와 except를 지우면 test_failed_job_keeps_reason이 실패해요. 평소에는 멀쩡하다가 메일 회사가 멈춘 날 작업자까지 꺼지는 실수예요. 뒤에서 도는 일은 화면에 잘 안 보여서 테스트로 적어 두는 편이 도움이 돼요. 확인한 뒤에는 되돌려요." + TESTN)
 
 o = [sec("tools")] + head(P7, "작업자가 여럿이면 RQ나 Celery를 골라요")
 CMP = [["줄을 두는 곳", "Redis", "Redis나 Valkey", "RabbitMQ나 Redis"], ["실패하면 다시 하기", "없어요", "Retry(max=3)", "retry와 쉬는 시간"], ["하다가 꺼진 작업", "켤 때 되돌려요", "실패 목록으로 옮겨요", "설정(acks_late)을 켜면 다시 해요"],
@@ -255,7 +255,7 @@ LF = [["메일 회사가 5분쯤 멈춰요", "그동안의 작업이 모두 실�
       ["서버를 새로 올릴 때마다 꺼야 해요", "요청을 처리하던 중일 수 있어요", "하던 일을 마치고 꺼지기 (19강)"]]
 o.append(table(96, 196, 1728, [("이런 때", 560), ("지금은", 560), ("해야 할 일", 608)], [[e(c) for c in r] for r in LF], 29, 98, attrs=STAGGER(1, 130), colors={(r, 2): SRV for r in range(5)}))
 o.append(note_box(96, 800, 1728, b("되살리기는 좋은 작업만 있다고 믿어요. ", RED) + "메모리를 다 써 버리는 보고서처럼 작업자를 통째로 꺼뜨리는 일은 except로 잡히지 않아서, 되살릴 때마다 또 꺼져요.", RED, 2, 31))
-W("left", o, "오늘 코드는 카페 하나와 작업자 하나에 맞춘 크기예요. 실패한 작업을 저절로 다시 하지 않고, 되살린 횟수도 세지 않아요. except는 파이썬의 오류를 잡지만, 메모리가 모자라 운영체제가 프로그램을 끄는 일은 잡지 못해요. 그런 작업은 켤 때마다 되살아나서 또 작업자를 꺼뜨려요. 횟수를 세다가 세 번쯤 넘으면 다른 줄에 빼 두는 방법을 많이 써요. 작업자가 꺼져 있어도 주문은 201로 잘 들어가서 늦게 알아채기 쉬워요. 줄의 길이는 redis-cli의 LLEN jobs:waiting으로 볼 수 있어요. Redis도 갑자기 꺼질 수 있어요. 처음 설정으로는 가끔만 디스크에 적어요. 줄에 작업을 넣고 곧바로 Redis를 갑자기 껐다 켜 보니 줄이 비었어요. appendonly를 켜고 같은 일을 하니 그대로 남았어요. 켜는 법은 docker run의 redis:8 뒤에 redis-server --appendonly yes를 붙이는 거예요. 하나도 잃으면 안 되면 할 일을 PostgreSQL에도 함께 적어요. 하던 일을 마치고 꺼지게 하는 것은 19강 배포 준비에서 배워요.")
+W("left", o, "오늘 코드는 쇼핑몰 하나와 작업자 하나에 맞춘 크기예요. 실패한 작업을 저절로 다시 하지 않고, 되살린 횟수도 세지 않아요. except는 파이썬의 오류를 잡지만, 메모리가 모자라 운영체제가 프로그램을 끄는 일은 잡지 못해요. 그런 작업은 켤 때마다 되살아나서 또 작업자를 꺼뜨려요. 횟수를 세다가 세 번쯤 넘으면 다른 줄에 빼 두는 방법을 많이 써요. 작업자가 꺼져 있어도 주문은 201로 잘 들어가서 늦게 알아채기 쉬워요. 줄의 길이는 redis-cli의 LLEN jobs:waiting으로 볼 수 있어요. Redis도 갑자기 꺼질 수 있어요. 처음 설정으로는 가끔만 디스크에 적어요. 줄에 작업을 넣고 곧바로 Redis를 갑자기 껐다 켜 보니 줄이 비었어요. appendonly를 켜고 같은 일을 하니 그대로 남았어요. 켜는 법은 docker run의 redis:8 뒤에 redis-server --appendonly yes를 붙이는 거예요. 하나도 잃으면 안 되면 할 일을 PostgreSQL에도 함께 적어요. 하던 일을 마치고 꺼지게 하는 것은 19강 배포 준비에서 배워요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -270,7 +270,7 @@ TRB = [("상태가 계속 '기다리는 중'이에요", "작업자가 꺼져 있
        ("상태가 계속 '하는 중'이에요", "하다가 꺼진 작업이에요", "bring_back이 있는 worker.py 다시 켜기"),
        ("답이 3초 걸려요", "add_task에 괄호를 붙여 불렀어요", 'add_task(send_receipt, saved["id"])')]
 o.append(table(96, 196, 1728, [("보이는 것", 620), ("원인", 530), ("해결", 578)], [[e(c) for c in r] for r in TRB], 25, 92, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0, 2)))
-W("trouble", o, "오늘 만난 장면을 한 표에 모았어요. 위의 두 줄이 가장 흔해요. 작업자를 안 켰거나, 코드를 고치고 작업자를 다시 안 켠 경우예요. 주문의 답은 어느 쪽이든 잘 나가서, 3번 터미널만 보면 문제를 못 찾아요. 4번 터미널과 job:번호의 상태를 같이 봐요. Connection refused 앞의 숫자는 Mac에서 61, Windows에서 10061로 보여요. NoneType 오류는 카페 서버의 터미널에, 작업자 안에서 났다면 작업의 result에 남아요.")
+W("trouble", o, "오늘 만난 장면을 한 표에 모았어요. 위의 두 줄이 가장 흔해요. 작업자를 안 켰거나, 코드를 고치고 작업자를 다시 안 켠 경우예요. 주문의 답은 어느 쪽이든 잘 나가서, 3번 터미널만 보면 문제를 못 찾아요. 4번 터미널과 job:번호의 상태를 같이 봐요. Connection refused 앞의 숫자는 Mac에서 61, Windows에서 10061로 보여요. NoneType 오류는 쇼핑몰 서버의 터미널에, 작업자 안에서 났다면 작업의 result에 남아요.")
 
 o = [sec("recap")] + head(PW_, "답은 바로, 일은 줄에 적고 작업자가 해요")
 RCP_ = [("답에 꼭 필요한 일", "주문 저장", "함수 안에서 바로", "답이 곧 결과예요"), ("짧고 사라져도 되는 일", "방문 기록", "BackgroundTasks", f"{tw_:.1f}초에서 {tb_:.2f}초"),
@@ -279,10 +279,10 @@ o.append(table(96, 196, 1728, [("이런 일은", 440), ("오늘의 예", 320), (
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:770px;width:1728px;height:180px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "해 보기")
          + p(f"font-size:29px;line-height:1.5;color:{INK};word-break:keep-all", "실패한 작업을 다시 줄에 세우는 POST /jobs/{번호}/retry를 만들어 보세요. 실패가 아닌 작업이면 409를 보내요. 테스트를 먼저 적고 시작해요.") + '</div>')
-W("recap", o, "손님에게 지금 필요한 것만 하고 답한 다음, 나머지는 일의 성격에 따라 맡길 곳을 골라요. 사라져도 되면 BackgroundTasks, 꼭 해야 하면 줄에 적고 작업자에게 맡겨요. 오래 걸리면 202와 확인할 주소를 줘요. 작업 큐는 일이 사라지지 않게 해 주는 대신 두 번 할 수 있어서, 두 번 해도 괜찮게 만드는 것까지가 한 묶음이에요. 혼자 해 볼 거리는 실패한 작업을 다시 세우는 주소예요. jobs.py에 상태를 기다리는 중으로 바꾸고 lpush하는 함수를 하나 더하면 돼요. 409는 지금 상태와 맞지 않는 요청이라는 뜻이에요. 다음 19강에서는 이 서버를 세상에 내놓기 전에 손볼 것을 배워요.")
+W("recap", o, "고객에게 지금 필요한 것만 하고 답한 다음, 나머지는 일의 성격에 따라 맡길 곳을 골라요. 사라져도 되면 BackgroundTasks, 꼭 해야 하면 줄에 적고 작업자에게 맡겨요. 오래 걸리면 202와 확인할 주소를 줘요. 작업 큐는 일이 사라지지 않게 해 주는 대신 두 번 할 수 있어서, 두 번 해도 괜찮게 만드는 것까지가 한 묶음이에요. 혼자 해 볼 거리는 실패한 작업을 다시 세우는 주소예요. jobs.py에 상태를 기다리는 중으로 바꾸고 lpush하는 함수를 하나 더하면 돼요. 409는 지금 상태와 맞지 않는 요청이라는 뜻이에요. 다음 19강에서는 이 서버를 세상에 내놓기 전에 손볼 것을 배워요.")
 
 # ---------- order and toc ----------
-PARTS = [("Warning", RED, "손님이 영수증을 기다려요", "wait", "line"), ("Search", PUR, "답부터 하고 나중에 보내기", "bg", "enough"),
+PARTS = [("Warning", RED, "고객이 영수증을 기다려요", "wait", "line"), ("Search", PUR, "답부터 하고 나중에 보내기", "bg", "enough"),
          ("Link", DB, "할 일을 Redis에 적어 두기", "idea", "peek"), ("Settings", MAG, "작업자가 하나씩 처리하기", "worker", "failed"),
          ("Star", TEAL, "접수하고 나중에 알려 주기", "accept", "poll"), ("Code", RED, "작업자가 갑자기 꺼지면", "die", "key"),
          ("Lightbulb", SRV, "실제 상황", "two", "left")]

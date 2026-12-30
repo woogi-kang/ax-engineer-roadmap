@@ -1,6 +1,6 @@
 # FastAPI 18강 · 오래 걸리는 일 맡기기
 
-> 주문이 들어올 때마다 영수증 메일을 보내느라 손님이 3초를 기다려요. 답을 먼저 보내고, 메일은 뒤에서 보내게 고쳐요. `BackgroundTasks`로 시작해서 서버가 갑자기 꺼지면 메일이 사라지는 것을 보고, 할 일을 Redis의 줄에 적어 작업자가 꺼내서 하게 만들어요. 작업자를 일부러 꺼 보면서, 하다 만 일을 되살리고 메일이 두 번 가지 않게 막아요.
+> 주문이 들어올 때마다 영수증 메일을 보내느라 고객이 3초를 기다려요. 답을 먼저 보내고, 메일은 뒤에서 보내게 고쳐요. `BackgroundTasks`로 시작해서 서버가 갑자기 꺼지면 메일이 사라지는 것을 보고, 할 일을 Redis의 줄에 적어 작업자가 꺼내서 하게 만들어요. 작업자를 일부러 꺼 보면서, 하다 만 일을 되살리고 메일이 두 번 가지 않게 막아요.
 
 <!-- curriculum:top -->
 
@@ -12,7 +12,7 @@
 
 ## 학습 목표
 
-- 손님이 기다려야 하는 일과 나중에 해도 되는 일을 나눠요.
+- 고객이 기다려야 하는 일과 나중에 해도 되는 일을 나눠요.
 - `BackgroundTasks`로 답을 먼저 보내고, 이 도구로 충분한 때와 모자란 때를 말해요.
 - Redis의 목록으로 작업 큐를 만들고, 따로 켠 작업자가 하나씩 꺼내 처리하게 해요.
 - `202`와 `Location`으로 접수했다고 답하고, `GET /jobs/번호`로 상태를 알려 줘요.
@@ -20,14 +20,14 @@
 
 ## 시작하기 전에
 
-- FastAPI 17강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`를 쳐서 41개가 통과하는 상태면 돼요.
+- FastAPI 17강 끝의 `~/shop-api`에서 이어 해요. `uv run pytest`를 쳐서 41개가 통과하는 상태면 돼요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요. 교안의 화면은 Linux에서 실행한 결과이고, Mac과 Windows에서는 돌려 보지 못했어요.
 - [FastAPI 10강](../178-retry-idempotency)의 멱등 키와 [15강](../205-fastapi-concurrency)의 `httpx2`를 다시 써요.
-- 터미널을 네 개 써요. 모두 `~/cafe-api`에서 켜고, 자리를 정해 두면 헷갈리지 않아요. Windows는 Git Bash 창 네 개를 써요.
+- 터미널을 네 개 써요. 모두 `~/shop-api`에서 켜고, 자리를 정해 두면 헷갈리지 않아요. Windows는 Git Bash 창 네 개를 써요.
 
 | 번호 | 하는 일 | 켜는 명령 |
 | --- | --- | --- |
-| 1번 | 카페 서버 | `uv run fastapi dev` |
+| 1번 | 쇼핑몰 서버 | `uv run fastapi dev` |
 | 2번 | 메일 서버 | `uv run mail_server.py` |
 | 3번 | 요청 보내는 곳 | `curl …` |
 | 4번 | 작업자 (4단계부터) | `uv run worker.py` |
@@ -37,7 +37,7 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 손님이 영수증을 기다려요 | 3~5 | 3초 걸리는 주문, `receipt.py`, 누가 무엇을 기다리는지 |
+| 1 · 고객이 영수증을 기다려요 | 3~5 | 3초 걸리는 주문, `receipt.py`, 누가 무엇을 기다리는지 |
 | 2 · 답부터 하고 나중에 보내기 | 6~10 | `BackgroundTasks`, 꺼지면 사라지는 메일, `scope`의 함정, 충분한 때 |
 | 3 · 할 일을 Redis에 적어 두기 | 11~15 | 큐와 작업자, `LPUSH`와 `BLMOVE`, `jobs.py`, 줄 들여다보기 |
 | 4 · 작업자가 하나씩 처리하기 | 16~20 | `worker.py`, 터미널 네 개, 기다릴 시간 0의 함정, 실패한 이유 |
@@ -50,7 +50,7 @@
 
 ### BackgroundTasks로 충분한 때는 언제인가요? (6~10쪽)
 
-`tasks.add_task(함수, 값)`으로 적어 두면 FastAPI가 답을 보낸 뒤에 그 함수를 불러요. 할 일은 서버의 메모리에만 있어서 서버가 갑자기 꺼지면 함께 사라져요. `def` 함수는 요청을 받는 스레드 40개를 같이 써서, 오래 걸리는 일이 몰리면 새 손님도 기다려요. 하나쯤 사라져도 되는 짧은 일에 써요.
+`tasks.add_task(함수, 값)`으로 적어 두면 FastAPI가 답을 보낸 뒤에 그 함수를 불러요. 할 일은 서버의 메모리에만 있어서 서버가 갑자기 꺼지면 함께 사라져요. `def` 함수는 요청을 받는 스레드 40개를 같이 써서, 오래 걸리는 일이 몰리면 새 고객도 기다려요. 하나쯤 사라져도 되는 짧은 일에 써요.
 
 ### 작업 큐와 작업자는 무엇인가요? (11~18쪽)
 
@@ -71,7 +71,7 @@
 3번 터미널에서 연습용 파일 두 개를 받아요. `mail_server.py`는 메일 회사를 흉내 내요. 2초 동안 메일을 만들어 보내고 1초 뒤에 답해요. `crash.py`는 정전처럼 프로그램을 갑자기 꺼요.
 
 ```bash
-cd ~/cafe-api
+cd ~/shop-api
 curl -O "https://axroadmap.com/decks/208-fastapi-job-queue/{mail_server.py,crash.py}"
 ```
 
@@ -86,8 +86,8 @@ from db import connect
 from settings import settings
 
 SQL = """
-SELECT menus.name, orders.qty, menus.price * orders.qty AS total
-FROM orders JOIN menus ON menus.id = orders.menu_id
+SELECT products.name, orders.qty, products.price * orders.qty AS total
+FROM orders JOIN products ON products.id = orders.product_id
 WHERE orders.id = %s
 """
 
@@ -95,7 +95,7 @@ WHERE orders.id = %s
 def send_receipt(order_id):
     with connect() as conn:
         order = conn.execute(SQL, (order_id,)).fetchone()
-    text = f"{order_id}번 주문 {order['name']} {order['qty']}잔 {order['total']}원"
+    text = f"{order_id}번 주문 {order['name']} {order['qty']}개 {order['total']}원"
     res = httpx2.post(
         settings.mail_url,
         json={"text": text},
@@ -108,7 +108,7 @@ def send_receipt(order_id):
 `orders.py`에서 `from models import …` 줄 아래에 `from receipt import send_receipt`를 더해요. `create_order`의 마지막 `return` 줄을 네 줄로 바꿔요. 메일 함수는 새 연결로 주문을 읽으니 먼저 `commit`으로 저장을 끝내요. `uv run pytest`는 7단계에서 새 테스트 파일을 받은 뒤에 돌려요. 그 전에 돌리면 테스트용 회원이 저장되거나, 테스트 주문의 영수증이 진짜 줄에 쌓여요.
 
 ```python
-    saved = conn.execute(sql, (order.menuId, user["id"], order.qty)).fetchone()
+    saved = conn.execute(sql, (order.productId, user["id"], order.qty)).fetchone()
     conn.commit()
     send_receipt(saved["id"])
     return saved
@@ -117,9 +117,9 @@ def send_receipt(order_id):
 1번에서 `uv run fastapi dev`, 2번에서 `uv run mail_server.py`를 켜요. 3번에서 13강에서 만든 `boss`로 로그인하고, 토큰과 주문을 변수에 담아 주문해요. `복사한_토큰` 자리에는 첫 응답의 `access_token` 글자를 붙여요.
 
 ```bash
-curl localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"
+curl localhost:8000/token -d "username=boss" -d "password=shop-pass-1"
 AUTH="Authorization: Bearer 복사한_토큰"
-ORDER='{"menuId": 1, "qty": 2}'
+ORDER='{"productId": 1, "qty": 2}'
 curl -w '\n%{time_total}초\n' localhost:8000/orders -H "$AUTH" --json "$ORDER"
 ```
 
@@ -141,7 +141,7 @@ def create_order(
 끝의 네 줄에서 `conn.commit()`과 `send_receipt(…)`를 한 줄로 바꿔요. `send_receipt` 뒤에 괄호를 붙이지 않아요.
 
 ```python
-    saved = conn.execute(sql, (order.menuId, user["id"], order.qty)).fetchone()
+    saved = conn.execute(sql, (order.productId, user["id"], order.qty)).fetchone()
     tasks.add_task(send_receipt, saved["id"])
     return saved
 ```
@@ -367,14 +367,14 @@ uv run pytest
 | `Timeout reading from localhost:6379` | `blmove`의 기다릴 시간이 0이거나 5초 이상이에요 | 1로 고치기 |
 | `'NoneType' object is not subscriptable` | 저장되기 전에 주문을 읽었어요 | `Depends(get_conn, scope="function")`인지 보기 |
 | `Connection refused` | 메일 서버나 Redis가 꺼져 있어요 | 2번 터미널과 `docker start my-redis` 확인. Redis가 꺼지면 작업자도 꺼지니 다시 켜기 |
-| `InFailedSqlTransaction`이 잔뜩 나와요 | 7단계 전에 테스트를 돌려서 회원이 저장됐어요 | `docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql` |
+| `InFailedSqlTransaction`이 잔뜩 나와요 | 7단계 전에 테스트를 돌려서 회원이 저장됐어요 | `docker exec -i my-pg psql -U postgres -d shop_test < shop.sql` |
 | 갑자기 껐는데 메일이 나갔어요 | 2초가 지난 뒤에 껐어요 | 주문과 `crash.py` 두 줄을 한꺼번에 붙여 넣기. Windows에서 `crash.py`가 못 찾으면 작업 관리자에서 `python.exe` 끝내기 |
 | 주문이 `401`이에요 | 토큰이 30분을 지났어요 | 다시 로그인해서 `AUTH=`에 넣기 |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s208`에 있어요. `demo.py`는 같은 폴더의 `s207`에서 시작해요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s208`에 있어요. `demo.py`는 같은 폴더의 `s207`에서 시작해요.
 
 ```bash
 docker run --name fastapi-lab-208 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:5432:5432 -d postgres:18
@@ -386,7 +386,7 @@ node ../tools/build_player.js slides fastapi-job-queue-slides.html
 ```
 
 - `demo.py`는 두 컨테이너의 내용을 지우고 다시 만들어요. 수업에 쓰는 `my-pg`, `my-redis` 말고 새 컨테이너로 돌려요. 포트가 겹치면 `API_PORT`, `PG_PORT`, `REDIS_PORT`, `MAIL_PORT`로 바꿔요. 화면에는 8000, 5432, 6379, 9100으로 적혀요. 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 한꺼번에 주문한 값은 `rush_bg`와 `rush_queue`예요.
-- `mail_server.py`는 메일을 만드는 2초 사이에 연결이 끊기면 보내지 않게 만들었어요. 진짜 메일 회사는 요청을 받은 순간부터 끝까지 보내기도 해요. 그런 곳이라면 2파트에서 사라지는 것은 아직 보내지 못한 요청이에요. `crash.py`의 Windows 쪽(PowerShell로 프로그램 목록 읽기)은 돌려 보지 못했어요. Linux에서는 카페 서버와 작업자를 모두 꺼 봤어요. RQ와 Celery는 돌려 보지 않고 공식 문서와 PyPI에서 확인했어요. 근거: FastAPI의 [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)와 [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [BLMOVE](https://redis.io/docs/latest/commands/blmove/)와 [LMOVE](https://redis.io/docs/latest/commands/lmove/), RQ의 [Workers](https://python-rq.org/docs/workers/)와 [Exceptions & Retries](https://python-rq.org/docs/exceptions/), Celery의 [Introduction](https://docs.celeryq.dev/en/stable/getting-started/introduction.html), [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)를 2026년 12월 28일에 확인했어요.
+- `mail_server.py`는 메일을 만드는 2초 사이에 연결이 끊기면 보내지 않게 만들었어요. 진짜 메일 회사는 요청을 받은 순간부터 끝까지 보내기도 해요. 그런 곳이라면 2파트에서 사라지는 것은 아직 보내지 못한 요청이에요. `crash.py`의 Windows 쪽(PowerShell로 프로그램 목록 읽기)은 돌려 보지 못했어요. Linux에서는 쇼핑몰 서버와 작업자를 모두 꺼 봤어요. RQ와 Celery는 돌려 보지 않고 공식 문서와 PyPI에서 확인했어요. 근거: FastAPI의 [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)와 [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [BLMOVE](https://redis.io/docs/latest/commands/blmove/)와 [LMOVE](https://redis.io/docs/latest/commands/lmove/), RQ의 [Workers](https://python-rq.org/docs/workers/)와 [Exceptions & Retries](https://python-rq.org/docs/exceptions/), Celery의 [Introduction](https://docs.celeryq.dev/en/stable/getting-started/introduction.html), [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)를 2026년 12월 28일에 확인했어요.
 
 </details>
 

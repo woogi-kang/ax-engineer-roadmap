@@ -14,16 +14,16 @@
      "out": [
       "2.869268초  50889105바이트"
      ],
-     "cwd": "~/cafe-api",
-     "note": "사장님의 목록이에요. 줄이 네 개일 때는 7ms였어요."
+     "cwd": "~/shop-api",
+     "note": "관리자의 목록이에요. 줄이 네 개일 때는 7ms였어요."
     },
     {
-     "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $CUSTOMER\"",
      "out": [
       "0.031831초  50145바이트"
      ],
-     "cwd": "~/cafe-api",
-     "note": "손님 한 명의 목록은 혼자 열면 빨라 보여요."
+     "cwd": "~/shop-api",
+     "note": "고객 한 명의 목록은 혼자 열면 빨라 보여요."
     }
    ]
   },
@@ -31,18 +31,18 @@
    "id": "crowd",
    "page": 5,
    "part": "주문이 100만 건이 되자 3초예요",
-   "title": "손님 50명 보내기",
+   "title": "고객 50명 보내기",
    "steps": [
     {
-     "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+     "cmd": "TOKEN=$CUSTOMER uv run load.py 50 500 /orders",
      "out": [
       "받은 답      200 500번",
       "걸린 시간    7.5초, 1초에 67번",
-      "가운데 손님  724ms",
+      "가운데 고객  724ms",
       "느린 5%      873ms부터"
      ],
-     "cwd": "~/cafe-api",
-     "note": "내 컴퓨터에서 켠 서버에만 해요. 가운데 손님이 기다린 시간을 봐요."
+     "cwd": "~/shop-api",
+     "note": "내 컴퓨터에서 켠 서버에만 해요. 가운데 고객이 기다린 시간을 봐요."
     }
    ]
   },
@@ -53,7 +53,7 @@
    "title": "어떻게 찾았는지 묻기",
    "steps": [
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE user_id = 1;",
      "out": [
       "                                                         QUERY PLAN",
       "----------------------------------------------------------------------------------------------------------------------------",
@@ -83,7 +83,7 @@
    "title": "번호로 찾을 때 묻기",
    "steps": [
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id = 500000;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE id = 500000;",
      "out": [
       "                                                       QUERY PLAN",
       "------------------------------------------------------------------------------------------------------------------------",
@@ -117,7 +117,7 @@
      "note": "만드는 데 1초도 안 걸려요."
     },
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE user_id = 1;",
      "out": [
       "                                                           QUERY PLAN",
       "--------------------------------------------------------------------------------------------------------------------------------",
@@ -139,15 +139,15 @@
      "note": "같은 조회인데 Index라는 말이 보여요."
     },
     {
-     "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+     "cmd": "TOKEN=$CUSTOMER uv run load.py 50 500 /orders",
      "out": [
       "받은 답      200 500번",
       "걸린 시간    4.5초, 1초에 111번",
-      "가운데 손님  430ms",
+      "가운데 고객  430ms",
       "느린 5%      535ms부터"
      ],
-     "cwd": "~/cafe-api",
-     "note": "손님 50명을 다시 보냈어요."
+     "cwd": "~/shop-api",
+     "note": "고객 50명을 다시 보냈어요."
     }
    ]
   },
@@ -170,7 +170,7 @@
      "note": "거의 모든 주문이 완료예요."
     },
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE status = '완료';",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE status = '완료';",
      "out": [
       "                                                     QUERY PLAN",
       "--------------------------------------------------------------------------------------------------------------------",
@@ -196,7 +196,7 @@
    "title": "OFFSET과 before 견주기",
    "steps": [
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 900000;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 900000;",
      "out": [
       "                                                                       QUERY PLAN",
       "--------------------------------------------------------------------------------------------------------------------------------------------------------",
@@ -215,7 +215,7 @@
      "note": "90만 줄을 세면서 버려요."
     },
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id < 100005 ORDER BY id DESC LIMIT 20;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE id < 100005 ORDER BY id DESC LIMIT 20;",
      "out": [
       "                                                                  QUERY PLAN",
       "-----------------------------------------------------------------------------------------------------------------------------------------------",
@@ -243,27 +243,27 @@
    "title": "두 건씩 이어 받기",
    "steps": [
     {
-     "cmd": "curl \"localhost:8000/orders?limit=2\" -H \"Authorization: Bearer $GUEST\"",
+     "cmd": "curl \"localhost:8000/orders?limit=2\" -H \"Authorization: Bearer $CUSTOMER\"",
      "out": [
-      "[{\"id\":1000005,\"menuId\":1,\"qty\":1,\"status\":\"접수\"},{\"id\":999270,\"menuId\":1,\"qty\":1,\"status\":\"완료\"}]"
+      "[{\"id\":1000005,\"productId\":1,\"qty\":1,\"status\":\"접수\"},{\"id\":999270,\"productId\":1,\"qty\":1,\"status\":\"완료\"}]"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "마지막 번호를 기억해요."
     },
     {
-     "cmd": "curl \"localhost:8000/orders?limit=2&before=999270\" -H \"Authorization: Bearer $GUEST\"",
+     "cmd": "curl \"localhost:8000/orders?limit=2&before=999270\" -H \"Authorization: Bearer $CUSTOMER\"",
      "out": [
-      "[{\"id\":998603,\"menuId\":2,\"qty\":2,\"status\":\"완료\"},{\"id\":997398,\"menuId\":3,\"qty\":1,\"status\":\"완료\"}]"
+      "[{\"id\":998603,\"productId\":2,\"qty\":2,\"status\":\"완료\"},{\"id\":997398,\"productId\":3,\"qty\":1,\"status\":\"완료\"}]"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "그 번호를 before에 적었어요."
     },
     {
-     "cmd": "curl \"localhost:8000/orders?limit=1000000\" -H \"Authorization: Bearer $GUEST\"",
+     "cmd": "curl \"localhost:8000/orders?limit=1000000\" -H \"Authorization: Bearer $CUSTOMER\"",
      "out": [
       "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 100\",\"input\":\"1000000\",\"ctx\":{\"le\":100}}]}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "너무 많이 달라고 하면 422예요."
     }
    ]
@@ -275,7 +275,7 @@
    "title": "두 칸을 묶은 인덱스",
    "steps": [
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20;",
      "out": [
       "                                                                  QUERY PLAN",
       "-----------------------------------------------------------------------------------------------------------------------------------------------",
@@ -293,7 +293,7 @@
       "(11 rows)"
      ],
      "ps": "shop_demo=#",
-     "note": "주문이 없는 새 손님이 가장 느려요."
+     "note": "주문이 없는 새 고객이 가장 느려요."
     },
     {
      "cmd": "DROP INDEX orders_user_idx;",
@@ -310,7 +310,7 @@
      "ps": "shop_demo=#"
     },
     {
-     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20;",
+     "cmd": "EXPLAIN ANALYZE SELECT id, product_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20;",
      "out": [
       "                                                                    QUERY PLAN",
       "---------------------------------------------------------------------------------------------------------------------------------------------------",
@@ -338,19 +338,19 @@
    "title": "요청 한 번에 나간 SQL 세기",
    "steps": [
     {
-     "cmd": "docker logs --since 1m my-pg 2>&1 | grep -c \"SELECT name FROM menus\"",
+     "cmd": "docker logs --since 1m my-pg 2>&1 | grep -c \"SELECT name FROM products\"",
      "out": [
       "100"
      ],
-     "cwd": "~/cafe-api",
-     "note": "for로 메뉴 이름을 물을 때예요."
+     "cwd": "~/shop-api",
+     "note": "for로 상품 이름을 물을 때예요."
     },
     {
-     "cmd": "docker logs --since 1m my-pg 2>&1 | grep -c \"JOIN menus\"",
+     "cmd": "docker logs --since 1m my-pg 2>&1 | grep -c \"JOIN products\"",
      "out": [
       "1"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "JOIN으로 바꾼 뒤예요."
     }
    ]

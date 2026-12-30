@@ -1,6 +1,6 @@
 # Slides of FastAPI 4강, part 5 to the cheatsheet, then the toc and deck.json. Run through gen.py after slides.py.
 
-QN = lno("s132", '@app.get("/menus")')      # 18 in the end code
+QN = lno("s132", '@app.get("/products")')      # 18 in the end code
 
 # =====================================================================================================================
 # Part 5: the query parameter
@@ -10,7 +10,7 @@ P5 = "5. 쿼리 매개변수"
 o = [sec("query_code")] + head(P5, "주소에 없는 매개변수는 쿼리에서 꺼내요")
 eq = ed(96, 196, 1180, "s132", QN, PATHN + 1, 32)
 o.append(eq.html())
-o.append(eq.under(1, 0, '"/menus"', QRYC))
+o.append(eq.under(1, 0, '"/products"', QRYC))
 o.append(T(eq.left + eq.w + 24, eq.cy(0), "주소에 maxPrice 칸이 없어요", QRYC, 1, 26))
 o.append(eq.boxw(1, 1, "maxPrice", QRYC))
 o.append(T(eq.left + eq.w + 24, eq.cy(1), "그래서 쿼리에서 꺼내요", QRYC, 1, 26))
@@ -23,8 +23,8 @@ o.append(f'<div{rise(3)} style="position:absolute;left:956px;top:{cy_}px;width:8
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{HINT};white-space:nowrap", "= None") + p(f"font-size:26px;color:{INK};white-space:nowrap", "기본값이 있으면 안 보내도 돼요") + '</div>')
 o.append(eq.tint(4, 7, 2, PATHC, 0.16))
 o.append(T(eq.left + eq.w + 24, eq.cy(7), "주소에 있는 이름은 경로에서", PATHC, 4, 26))
-o.append(why("주소 모양은 /menus 그대로 두고, 조건만 붙였다 뗐다 할 수 있어요.", 5))
-W("query_code", o, "이번엔 메뉴 목록 함수에 매개변수 maxPrice를 더해요. 데코레이터의 주소는 3강 그대로 /menus이고 중괄호가 없어요. FastAPI는 주소에 없는 매개변수를 쿼리, 물음표 뒤에서 찾아요. 아래 read_menu의 menu_id는 주소에 있으니 경로에서 꺼내고요. 이름 하나로 어디서 꺼낼지가 정해져요. 타입 힌트 int | None은 1강에서 본 모양이에요. 숫자이거나 없음이라는 뜻이에요. 뒤의 = None은 파이썬 프로그래밍 9강의 기본값이에요. 기본값이 있으니 손님이 maxPrice를 안 보내도 돼요. 쿼리 이름을 maxPrice처럼 대문자를 섞어 쓴 건 2강 연습 서버와 같은 주소를 받으려고예요. 파이썬 변수는 보통 max_price처럼 쓰지만, 손님이 보내는 이름과 같아야 해서 이렇게 적었어요.")
+o.append(why("주소 모양은 /products 그대로 두고, 조건만 붙였다 뗐다 할 수 있어요.", 5))
+W("query_code", o, "이번엔 상품 목록 함수에 매개변수 maxPrice를 더해요. 데코레이터의 주소는 3강 그대로 /products이고 중괄호가 없어요. FastAPI는 주소에 없는 매개변수를 쿼리, 물음표 뒤에서 찾아요. 아래 read_product의 product_id는 주소에 있으니 경로에서 꺼내고요. 이름 하나로 어디서 꺼낼지가 정해져요. 타입 힌트 int | None은 1강에서 본 모양이에요. 숫자이거나 없음이라는 뜻이에요. 뒤의 = None은 파이썬 프로그래밍 9강의 기본값이에요. 기본값이 있으니 고객이 maxPrice를 안 보내도 돼요. 쿼리 이름을 maxPrice처럼 대문자를 섞어 쓴 건 2강 연습 서버와 같은 주소를 받으려고예요. 파이썬 변수는 보통 max_price처럼 쓰지만, 고객이 보내는 이름과 같아야 해서 이렇게 적었어요.")
 
 o = [sec("query_none")] + head(P5, "쿼리를 안 보내면 None, 보내면 숫자가 들어와요")
 en = ed(96, 196, 1728, "s132", QN, QN + 4, 34)
@@ -32,29 +32,29 @@ o.append(en.html())
 o.append(en.lsp(1, 2, 2, QRYC))
 o.append(en.lsp(2, 4, 1, QRYC))
 o.append(lspot_off(3))
-tl = cterm(96, en.top + en.h + 76, 840, "query", "curl localhost:8000/menus", 22, attrs=fade(1))
-trr = cterm(984, en.top + en.h + 76, 840, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 22, attrs=fade(2))
+tl = cterm(96, en.top + en.h + 76, 840, "query", "curl localhost:8000/products", 22, attrs=fade(1))
+trr = cterm(984, en.top + en.h + 76, 840, "query", 'curl "localhost:8000/products?maxPrice=5000"', 22, attrs=fade(2))
 o.append(tl.html())
 o.append(trr.html())
 o.append(label(96 + 420, en.top + en.h + 40, "maxPrice = None → 4개", QRYC, 1, 26))
 o.append(label(984 + 420, en.top + en.h + 40, "maxPrice = 5000 → 3개", QRYC, 2, 26))
 o.append(en.boxw(3, 2, "is None", QRYC))
 o.append(why("is None은 값이 없는지 물을 때 써요. 0을 보내도 없음으로 착각하지 않아요.", 3))
-W("query_none", o, "쿼리를 안 보내고 /menus만 부르면 maxPrice에 기본값 None이 들어가요. if maxPrice is None이 참이라 메뉴 전체를 돌려줘요. 3강과 같은 결과예요. ?maxPrice=5000을 붙이면 FastAPI가 글자 5000을 숫자로 바꿔 maxPrice에 넣어요. 그러면 if를 지나 마지막 줄에서 5000원 이하만 골라요. is None은 None인지 물을 때 쓰는 파이썬 문법이에요. if not maxPrice로 물으면 안 되는 이유가 있어요. 파이썬 프로그래밍 6강에서 0은 False라고 했죠. 실제로 if not maxPrice로 바꾸고 ?maxPrice=0을 보냈더니 메뉴 넷이 다 왔어요. is None으로 물으면 빈 목록 []이 와요. 0원 이하인 메뉴는 없으니 이쪽이 맞아요." + ONELINE + CURLN)
+W("query_none", o, "쿼리를 안 보내고 /products만 부르면 maxPrice에 기본값 None이 들어가요. if maxPrice is None이 참이라 상품 전체를 돌려줘요. 3강과 같은 결과예요. ?maxPrice=5000을 붙이면 FastAPI가 글자 5000을 숫자로 바꿔 maxPrice에 넣어요. 그러면 if를 지나 마지막 줄에서 5000원 이하만 골라요. is None은 None인지 물을 때 쓰는 파이썬 문법이에요. if not maxPrice로 물으면 안 되는 이유가 있어요. 파이썬 프로그래밍 6강에서 0은 False라고 했죠. 실제로 if not maxPrice로 바꾸고 ?maxPrice=0을 보냈더니 상품 넷이 다 왔어요. is None으로 물으면 빈 목록 []이 와요. 0원 이하인 상품은 없으니 이쪽이 맞아요." + ONELINE + CURLN)
 
-o = [sec("query_filter")] + head(P5, "컴프리헨션이 maxPrice 이하인 메뉴만 골라 담아요")
+o = [sec("query_filter")] + head(P5, "컴프리헨션이 maxPrice 이하인 상품만 골라 담아요")
 CODEQ = code_lines("s132")[QN + 3].strip()
 fsq = 40
 qx = 96 + 40
 o.append(f'<div style="position:absolute;left:96px;top:200px;width:1728px;height:96px;box-sizing:border-box;padding:0 40px;border-radius:14px;background:{ED_BG};display:flex;align-items:center">'
          + p(f"font-family:{MONO};font-size:{fsq}px;white-space:pre", py_line(CODEQ)) + '</div>')
-for k, (part, txt, c) in enumerate([("[m", "담을 값", GRAY), ("for m in menus", "하나씩 꺼내서", GRAY), ('if m["price"] <= maxPrice', "조건이 맞을 때만", QRYC)]):
+for k, (part, txt, c) in enumerate([("[m", "담을 값", GRAY), ("for m in products", "하나씩 꺼내서", GRAY), ('if m["price"] <= maxPrice', "조건이 맞을 때만", QRYC)]):
     i = CODEQ.index(part)
     x1 = qx + tw(CODEQ[:i], fsq) + (tw("[", fsq) if part == "[m" else 0)
     w_ = tw(part[1:] if part == "[m" else part, fsq)
     o.append(underline(1 + (k == 2), x1, x1 + w_, 286, c if c != GRAY else "#9AA3B2", 4))
     o.append(p(f"position:absolute;left:{x1 + w_ / 2 - 160:.0f}px;top:306px;width:320px;text-align:center;font-size:24px;font-weight:700;color:{c}", txt, fade(1 + (k == 2))))
-MP = [("아메리카노", 4500), ("라떼", 5000), ("모카", 5500), ("녹차", 4800)]
+MP = [("스프링노트", 4500), ("볼펜", 5000), ("필통", 5500), ("가위", 4800)]
 for k, (nm, pr) in enumerate(MP):
     ok = pr <= 5000
     x = 96 + k * 440
@@ -63,40 +63,40 @@ for k, (nm, pr) in enumerate(MP):
              + p(f"font-size:30px;font-weight:900;color:{INK if ok else GRAY}", nm)
              + p(f"font-family:{MONO};font-size:28px;color:{QRYC if ok else GRAY};white-space:nowrap", f"{pr} &lt;= 5000")
              + p(f"font-size:28px;font-weight:900;color:{col}", "담아요" if ok else "빼요") + '</div>')
-t45 = cterm(96, 660, 1728, "query", 'curl "localhost:8000/menus?maxPrice=4500"', 26, attrs=fade(4))
+t45 = cterm(96, 660, 1728, "query", 'curl "localhost:8000/products?maxPrice=4500"', 26, attrs=fade(4))
 o.append(t45.html())
 o.append(t45.under(4, 0, "4500", QRYC))
 o.append(T(t45.end(1) + 30, t45.y(1), "4500원도 들어가요. <=는 이하예요", lt(QRYC), 4, 26))
 o.append(why("컴프리헨션 한 줄이 for, if, append 세 줄을 대신해서, 고른 목록을 바로 돌려줄 수 있어요.", 5))
-W("query_filter", o, "마지막 줄은 파이썬 프로그래밍 12강의 리스트 컴프리헨션이에요. menus에서 m을 하나씩 꺼내, m의 price가 maxPrice 이하일 때만 m을 새 리스트에 담아요. maxPrice가 5000이면 아메리카노 4500, 라떼 5000, 녹차 4800이 담기고 모카 5500은 빠져요. 라떼는 품절이지만 가격 조건만 보니까 들어가요. 4500을 보내면 아메리카노 하나만 와요. 작거나 같다(<=)라서 4500원도 들어가요. 카드는 컴프리헨션이 하는 일을 그린 그림이고, 아래 터미널은 실제 결과예요." + CURLN)
+W("query_filter", o, "마지막 줄은 파이썬 프로그래밍 12강의 리스트 컴프리헨션이에요. products에서 m을 하나씩 꺼내, m의 price가 maxPrice 이하일 때만 m을 새 리스트에 담아요. maxPrice가 5000이면 스프링노트 4500, 볼펜 5000, 가위 4800이 담기고 필통 5500은 빠져요. 볼펜은 품절이지만 가격 조건만 보니까 들어가요. 4500을 보내면 스프링노트 하나만 와요. 작거나 같다(<=)라서 4500원도 들어가요. 카드는 컴프리헨션이 하는 일을 그린 그림이고, 아래 터미널은 실제 결과예요." + CURLN)
 
 o = [sec("query_req")] + head(P5, "기본값을 지우면 필수가 되고, 빼먹으면 422예요")
-a = lno("required", '@app.get("/menus")')
+a = lno("required", '@app.get("/products")')
 er = ed(96, 196, 1100, "required", a, a + 2, 30)
 o.append(er.html())
 o.append(er.under(1, 1, "maxPrice: int", RED))
 o.append(T(er.left + 24, er.top + er.h + 34, "= None을 지웠어요. 이제 maxPrice는 꼭 보내야 해요", RED, 1, 26, lead=False))
-tq = cterm(96, er.top + er.h + 80, 1100, "required", "curl -i localhost:8000/menus", 24)
+tq = cterm(96, er.top + er.h + 80, 1100, "required", "curl -i localhost:8000/products", 24)
 o.append(tq.html())
 o.append(tq.box(2, 1, "422 Unprocessable Content", RED))
 ib = tq.find('"type":"missing"')
 o.append(tq.box(3, ib, '"type":"missing"', RED))
 o.append(tq.box(3, tq.find('"query","maxPrice"'), '["query","maxPrice"]', RED))
 o.append(tq.box(3, tq.find('"Field required"'), '"Field required"', RED))
-cols = [("매개변수", 290), ("손님이 안 보내면", 294)]
+cols = [("매개변수", 290), ("고객이 안 보내면", 294)]
 RQ = [[C("maxPrice: int", INK), "422 missing"], [C("= None", HINT) + " 붙임", "None이 들어가요"], [C("= 5000", HINT) + " 붙임", "5000이 들어가요"]]
 o.append(table(1240, 196, 584, cols, RQ, 24, 92, attrs=STAGGER(4, 120), colors={(0, 1): RED}))
 o.append(note(1240, 196 + 80 + 3 * 92 + 30, 584, "기본값이 있으면 선택, 없으면 필수예요. 파이썬 프로그래밍 9강의 기본값과 같은 규칙이에요.", INK, 26, fade(5)))
-W("query_req", o, "기본값 = None을 지우면 어떻게 될까요? 저장하고 ?maxPrice 없이 /menus를 불러 봐요. 422가 와요. type이 missing, 빠졌다는 뜻이고, loc은 query의 maxPrice, msg는 Field required, 꼭 있어야 한다는 뜻이에요. input은 보낸 값이 없어서 null이에요. ?maxPrice=5000을 붙이면 잘 와요. 함수의 기본값 규칙과 같아요. 기본값이 있는 매개변수는 안 줘도 되고, 없는 매개변수는 꼭 줘야 해요. 다만 파이썬 함수는 TypeError로 멈추고, FastAPI는 422로 손님에게 알려 줘요. 오른쪽 표의 = 5000 줄은 같은 규칙을 적어 본 거예요. 확인이 끝나면 = None을 다시 붙여요." + ONELINE + CURLN)
+W("query_req", o, "기본값 = None을 지우면 어떻게 될까요? 저장하고 ?maxPrice 없이 /products를 불러 봐요. 422가 와요. type이 missing, 빠졌다는 뜻이고, loc은 query의 maxPrice, msg는 Field required, 꼭 있어야 한다는 뜻이에요. input은 보낸 값이 없어서 null이에요. ?maxPrice=5000을 붙이면 잘 와요. 함수의 기본값 규칙과 같아요. 기본값이 있는 매개변수는 안 줘도 되고, 없는 매개변수는 꼭 줘야 해요. 다만 파이썬 함수는 TypeError로 멈추고, FastAPI는 422로 고객에게 알려 줘요. 오른쪽 표의 = 5000 줄은 같은 규칙을 적어 본 거예요. 확인이 끝나면 = None을 다시 붙여요." + ONELINE + CURLN)
 
 o = [sec("query_abc")] + head(P5, "2강과 같은 ?maxPrice=abc에, 400 대신 422가 와요")
 r2a = R2["scenes"]["read"][6]
 rows2 = [("cmd", r2a["cmd"])] + kinds(clean(r2a["out"]).rstrip("\n"))
-t2_ = Term(96, 196, 1728, rows2, fit(rows2, 1728, 23), "터미널 · 2강 연습 서버(cafe_server.py)")
+t2_ = Term(96, 196, 1728, rows2, fit(rows2, 1728, 23), "터미널 · 2강 연습 서버(shop_server.py)")
 o.append(t2_.html())
 o.append(t2_.box(1, 1, "400 Bad Request", OR))
 o.append(T(t2_.end(len(rows2) - 1) + 30, t2_.y(len(rows2) - 1), "2강: 우리가 짠 오류 문장", lt(OR), 1, 24))
-tq = cterm(96, t2_.top + t2_.h + 30, 1728, "query", 'curl -i "localhost:8000/menus?maxPrice=abc"', 23, attrs=fade(2))
+tq = cterm(96, t2_.top + t2_.h + 30, 1728, "query", 'curl -i "localhost:8000/products?maxPrice=abc"', 23, attrs=fade(2))
 o.append(tq.html())
 o.append(tq.box(2, 1, "422 Unprocessable Content", RED))
 il = tq.find('"loc":["query","maxPrice"]')
@@ -111,20 +111,20 @@ P6 = "6. 경로와 쿼리 나눠 쓰기"
 
 o = [sec("pvq")] + head(P6, "하나를 가리키면 경로, 고르는 조건이면 쿼리예요")
 cols = [("", 300), ("경로 매개변수", 714), ("쿼리 매개변수", 714)]
-PQ = [("주소", C("/menus/3", PATHC), C("/menus?maxPrice=5000", QRYC)),
-      ("데코레이터", C('"/menus/{menu_id}"', PATHC), C('"/menus"', QRYC) + " (이름을 안 적어요)"),
-      ("함수", C("menu_id: int", PATHC), C("maxPrice: int | None = None", QRYC)),
+PQ = [("주소", C("/products/3", PATHC), C("/products?maxPrice=5000", QRYC)),
+      ("데코레이터", C('"/products/{product_id}"', PATHC), C('"/products"', QRYC) + " (이름을 안 적어요)"),
+      ("함수", C("product_id: int", PATHC), C("maxPrice: int | None = None", QRYC)),
       ("안 보내면", "주소가 달라져서 다른 함수가 받아요", "기본값이 들어가요. 기본값이 없으면 422예요"),
-      ("언제", "하나를 가리킬 때 (3번 메뉴, 7번 주문)", "거르기, 정렬처럼 고르는 조건 (5000원 이하)")]
+      ("언제", "하나를 가리킬 때 (3번 상품, 7번 주문)", "거르기, 정렬처럼 고르는 조건 (5000원 이하)")]
 o.append(table(96, 200, 1728, cols, [list(r) for r in PQ], 27, 108, attrs=STAGGER(1, 110)))
 o.append(caption(880, "2강의 REST 주소와 같아요. /orders/7은 경로로, 조건은 ? 뒤에 붙여요", 2, SUB, 28))
-W("pvq", o, "둘을 나란히 놓고 언제 무엇을 쓸지 정리해요. 경로 매개변수는 데코레이터 주소에 중괄호로 이름을 적고, 하나를 가리킬 때 써요. 3번 메뉴, 7번 주문처럼요. 2강에서 REST 주소를 짤 때 /orders/7처럼 하나는 경로에 번호를 넣었던 것과 같아요. 쿼리 매개변수는 주소에 적지 않고 함수에만 적어요. 목록에서 거르거나 정렬하는 것처럼 고르는 조건에 써요. 쿼리는 안 보내도 기본값으로 돌아가요. 경로는 빼면 주소 자체가 달라져서, /menus/3에서 3을 빼면 목록 함수가 받아요.")
+W("pvq", o, "둘을 나란히 놓고 언제 무엇을 쓸지 정리해요. 경로 매개변수는 데코레이터 주소에 중괄호로 이름을 적고, 하나를 가리킬 때 써요. 3번 상품, 7번 주문처럼요. 2강에서 REST 주소를 짤 때 /orders/7처럼 하나는 경로에 번호를 넣었던 것과 같아요. 쿼리 매개변수는 주소에 적지 않고 함수에만 적어요. 목록에서 거르거나 정렬하는 것처럼 고르는 조건에 써요. 쿼리는 안 보내도 기본값으로 돌아가요. 경로는 빼면 주소 자체가 달라져서, /products/3에서 3을 빼면 목록 함수가 받아요.")
 
 # /docs, reconstructed from openapi.json
 o = [sec("docs")] + head(P6, "/docs에 매개변수 칸이 생겼어요")
 API = RES["openapi"]
-pm = API["paths"]["/menus"]["get"]["parameters"][0]
-pp = API["paths"]["/menus/{menu_id}"]["get"]["parameters"][0]
+pm = API["paths"]["/products"]["get"]["parameters"][0]
+pp = API["paths"]["/products/{product_id}"]["get"]["parameters"][0]
 SW_BLUE, SW_BG = "#61AFFE", "#EBF3FB"
 
 
@@ -167,72 +167,72 @@ br = [f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:75
 o += br
 h1_, hA = sw_op(y0, "/", "Home", [], None, False)
 o.append(h1_)
-op2, hB = sw_op(y0 + hA + 14, "/menus", "Read Menus", [(pm["name"], pm["required"], typ_m, pm["in"])], 1)
+op2, hB = sw_op(y0 + hA + 14, "/products", "Read Products", [(pm["name"], pm["required"], typ_m, pm["in"])], 1)
 o.append(op2)
-op3, hC = sw_op(y0 + hA + 14 + hB + 14, "/menus/{menu_id}", "Read Menu", [(pp["name"], pp["required"], typ_p, pp["in"])], 2)
+op3, hC = sw_op(y0 + hA + 14 + hB + 14, "/products/{product_id}", "Read Product", [(pp["name"], pp["required"], typ_p, pp["in"])], 2)
 o.append(op3)
 ybB = y0 + hA + 14 + 56 + 44 + 38
 ybC = y0 + hA + 14 + hB + 14 + 56 + 44 + 38
 o.append(T(860, ybB + 54, "(query): 쿼리 칸, 별표가 없어서 선택", QRYC, 1, 26))
 o.append(T(860, ybC + 54, "(path): 경로 칸, * required는 꼭 넣어야 해요", PATHC, 2, 26))
 o.append(p(f"position:absolute;left:96px;top:970px;width:1728px;font-size:24px;color:{GRAY}", "재구성 그림: 실제 /openapi.json의 parameters를 Swagger UI 모양으로 그렸어요", fade(3)))
-W("docs", o, "3강에서 본 /docs를 다시 열어 봐요. 매개변수를 적었더니 칸이 생겼어요. GET /menus에는 maxPrice 칸이 있고 (query)라고 적혀 있어요. 별표가 없어서 비워 둬도 돼요. GET /menus/{menu_id}에는 menu_id 칸이 있고 (path), 빨간 별표와 required가 붙어요. 경로 칸은 꼭 채워야 하니까요. 타입 힌트에서 온 integer도 보여요. Try it out을 누르면 이 칸에 값을 넣어 직접 요청을 보낼 수 있어요. 이 장은 서버가 실제로 돌려준 /openapi.json의 parameters(이름, in, required, schema)를 Swagger UI 모양으로 다시 그린 그림이에요. 실제 화면과 글꼴과 간격이 조금 달라요. maxPrice의 integer | (integer | null)은 Swagger UI가 int | None을 적는 모양이에요. 숫자이거나 없음으로 읽어요.")
+W("docs", o, "3강에서 본 /docs를 다시 열어 봐요. 매개변수를 적었더니 칸이 생겼어요. GET /products에는 maxPrice 칸이 있고 (query)라고 적혀 있어요. 별표가 없어서 비워 둬도 돼요. GET /products/{product_id}에는 product_id 칸이 있고 (path), 빨간 별표와 required가 붙어요. 경로 칸은 꼭 채워야 하니까요. 타입 힌트에서 온 integer도 보여요. Try it out을 누르면 이 칸에 값을 넣어 직접 요청을 보낼 수 있어요. 이 장은 서버가 실제로 돌려준 /openapi.json의 parameters(이름, in, required, schema)를 Swagger UI 모양으로 다시 그린 그림이에요. 실제 화면과 글꼴과 간격이 조금 달라요. maxPrice의 integer | (integer | null)은 Swagger UI가 int | None을 적는 모양이에요. 숫자이거나 없음으로 읽어요.")
 
 # =====================================================================================================================
 # Part 7: errors and traps
 # =====================================================================================================================
 P7 = "7. 자주 나는 오류와 함정"
 
-o = [sec("e_name")] + head(P7, "{id}와 menu_id처럼 이름이 다르면, 쿼리로 착각해요")
-a = lno("mismatch", '@app.get("/menus/{id}")')
+o = [sec("e_name")] + head(P7, "{id}와 product_id처럼 이름이 다르면, 쿼리로 착각해요")
+a = lno("mismatch", '@app.get("/products/{id}")')
 em = ed(96, 196, 1100, "mismatch", a, a + 1, 34)
 o.append(em.html())
 o.append(em.boxw(1, 0, "{id}", RED))
-o.append(em.boxw(1, 1, "menu_id", RED))
+o.append(em.boxw(1, 1, "product_id", RED))
 o.append(T(em.end(0) + 30, em.cy(0), "이름이 달라요", lt(RED), 1, 28))
-tm = cterm(96, em.top + em.h + 36, 1100, "mismatch", "curl -i localhost:8000/menus/3", 26)
+tm = cterm(96, em.top + em.h + 36, 1100, "mismatch", "curl -i localhost:8000/products/3", 26)
 o.append(tm.html())
 o.append(tm.box(2, 1, "422 Unprocessable Content", RED))
-il = tm.find('"loc":["query","menu_id"]')
-o.append(tm.box(2, il, '"loc":["query","menu_id"]', RED))
-pmm = RES["openapi_mismatch"]["paths"]["/menus/{id}"]["get"]["parameters"][0]
+il = tm.find('"loc":["query","product_id"]')
+o.append(tm.box(2, il, '"loc":["query","product_id"]', RED))
+pmm = RES["openapi_mismatch"]["paths"]["/products/{id}"]["get"]["parameters"][0]
 o.append(f'<div{rise(3)} style="position:absolute;left:1240px;top:196px;width:584px;box-sizing:border-box;padding:22px 26px;border-radius:16px;background:#FFFFFF;border:3px solid {RED};display:flex;flex-direction:column;gap:8px">'
-         + p(f"font-size:24px;font-weight:700;color:{SUB}", "openapi.json이 본 menu_id")
+         + p(f"font-size:24px;font-weight:700;color:{SUB}", "openapi.json이 본 product_id")
          + "".join(p(f"font-family:{MONO};font-size:26px;color:{RED if k == 'in' else INK};white-space:nowrap", e(f'"{k}": {json.dumps(pmm[k])}')) for k in ("name", "in", "required")) + '</div>')
-tf = cterm(1240, 470, 584, "mismatch", "curl localhost:8000/menus/3", 22, "터미널 · 이름을 맞춘 뒤", fade(4), nth=1, min_fs=17)
+tf = cterm(1240, 470, 584, "mismatch", "curl localhost:8000/products/3", 22, "터미널 · 이름을 맞춘 뒤", fade(4), nth=1, min_fs=17)
 o.append(tf.html())
-o.append(p(f"position:absolute;left:1240px;top:{470 + tf.h + 20}px;width:584px;font-size:26px;line-height:1.5;font-weight:700;color:{GR}", "{menu_id}로 고치면 모카가 와요", fade(4)))
-W("e_name", o, "데코레이터에는 {id}, 매개변수에는 menu_id라고 이름을 다르게 적었어요. 서버는 오류 없이 켜져요. 그런데 /menus/3을 부르면 422가 와요. loc을 보면 query의 menu_id가 빠졌대요. FastAPI는 주소에 없는 이름 menu_id를 쿼리 매개변수로 보고, ?menu_id=를 기다린 거예요. 주소의 {id} 칸 값 3은 받을 매개변수가 없어서 버려졌어요. openapi.json에도 menu_id가 in query로 적혀 있어요. 실제로 ?menu_id=3을 붙이면 모카가 오긴 해요. 데코레이터를 {menu_id}로 고치면 바로 모카가 와요. 422의 loc에 query가 보이는데 경로 매개변수를 쓰려던 거라면 이름부터 맞춰 봐요." + ONELINE + CURLN)
+o.append(p(f"position:absolute;left:1240px;top:{470 + tf.h + 20}px;width:584px;font-size:26px;line-height:1.5;font-weight:700;color:{GR}", "{product_id}로 고치면 필통이 와요", fade(4)))
+W("e_name", o, "데코레이터에는 {id}, 매개변수에는 product_id라고 이름을 다르게 적었어요. 서버는 오류 없이 켜져요. 그런데 /products/3을 부르면 422가 와요. loc을 보면 query의 product_id가 빠졌대요. FastAPI는 주소에 없는 이름 product_id를 쿼리 매개변수로 보고, ?product_id=를 기다린 거예요. 주소의 {id} 칸 값 3은 받을 매개변수가 없어서 버려졌어요. openapi.json에도 product_id가 in query로 적혀 있어요. 실제로 ?product_id=3을 붙이면 필통이 오긴 해요. 데코레이터를 {product_id}로 고치면 바로 필통이 와요. 422의 loc에 query가 보이는데 경로 매개변수를 쓰려던 거라면 이름부터 맞춰 봐요." + ONELINE + CURLN)
 
 o = [sec("e_case")] + head(P7, "maxprice처럼 대소문자가 틀리면, 조건이 그냥 무시돼요")
-tl = cterm(96, 196, 840, "query", 'curl "localhost:8000/menus?maxprice=5000"', 26, "터미널 · 소문자 maxprice")
-trr = cterm(984, 196, 840, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 26, "터미널 · 대문자 P maxPrice", fade(3))
+tl = cterm(96, 196, 840, "query", 'curl "localhost:8000/products?maxprice=5000"', 26, "터미널 · 소문자 maxprice")
+trr = cterm(984, 196, 840, "query", 'curl "localhost:8000/products?maxPrice=5000"', 26, "터미널 · 대문자 P maxPrice", fade(3))
 o.append(tl.html())
 o.append(trr.html())
 o.append(tl.box(1, 0, "maxprice", RED))
-o.append(tl.mark(2, tl.find("모카"), '"name":"모카"', RED, 0, 0.35))
+o.append(tl.mark(2, tl.find("필통"), '"name":"필통"', RED, 0, 0.35))
 o.append(T(96, max(tl.top + tl.h, trr.top + trr.h) + 40, "오류도 422도 없이 200이에요. 모르는 쿼리 이름은 버리고, maxPrice는 기본값 None이에요", RED, 2, 26, lead=False))
 o.append(trr.box(3, 0, "maxPrice", GR))
-ts = sterm(96, max(tl.top + tl.h, trr.top + trr.h) + 100, 1728, step("query", 'curl "localhost:8000/menus?maxprice=5000"')["server"] + step("query", 'curl "localhost:8000/menus?maxPrice=5000"')["server"], 28, attrs=fade(4))
+ts = sterm(96, max(tl.top + tl.h, trr.top + trr.h) + 100, 1728, step("query", 'curl "localhost:8000/products?maxprice=5000"')["server"] + step("query", 'curl "localhost:8000/products?maxPrice=5000"')["server"], 28, attrs=fade(4))
 o.append(ts.html())
-W("e_case", o, "쿼리 이름을 소문자 maxprice로 보냈어요. 5000원 이하만 와야 하는데 모카까지 넷이 다 와요. 오류도 422도 없고 200이에요. 쿼리 이름은 대소문자를 가려요. FastAPI는 모르는 이름 maxprice를 그냥 버리고, maxPrice는 안 왔으니 기본값 None을 써요. 그래서 전체 목록이 와요. 결과가 이상한데 오류가 없으면 쿼리 이름의 철자와 대소문자부터 봐요. 오른쪽처럼 P를 대문자로 쓰면 셋만 와요." + ONELINE + CURLN)
+W("e_case", o, "쿼리 이름을 소문자 maxprice로 보냈어요. 5000원 이하만 와야 하는데 필통까지 넷이 다 와요. 오류도 422도 없고 200이에요. 쿼리 이름은 대소문자를 가려요. FastAPI는 모르는 이름 maxprice를 그냥 버리고, maxPrice는 안 왔으니 기본값 None을 써요. 그래서 전체 목록이 와요. 결과가 이상한데 오류가 없으면 쿼리 이름의 철자와 대소문자부터 봐요. 오른쪽처럼 P를 대문자로 쓰면 셋만 와요." + ONELINE + CURLN)
 
-o = [sec("e_slash")] + head(P7, "/menus/처럼 끝에 /를 붙이면, 307로 다른 주소를 알려 줘요")
-t1 = cterm(96, 196, 1728, "query", "curl localhost:8000/menus/", 26)
+o = [sec("e_slash")] + head(P7, "/products/처럼 끝에 /를 붙이면, 307로 다른 주소를 알려 줘요")
+t1 = cterm(96, 196, 1728, "query", "curl localhost:8000/products/", 26)
 t1.lines.append(("dim", "(아무것도 안 나와요)"))
 t1.h = int(52 + 16 + len(t1.lines) * t1.fs * t1.lh + 18)
 o.append(t1.html())
-t2 = cterm(96, t1.top + t1.h + 26, 1728, "query", "curl -i localhost:8000/menus/", 26, attrs=fade(1))
+t2 = cterm(96, t1.top + t1.h + 26, 1728, "query", "curl -i localhost:8000/products/", 26, attrs=fade(1))
 o.append(t2.html())
 o.append(t2.box(1, 1, "307 Temporary Redirect", OR))
-o.append(t2.box(2, t2.find("location"), "location: http://localhost:8000/menus", OR))
+o.append(t2.box(2, t2.find("location"), "location: http://localhost:8000/products", OR))
 o.append(T(t2.end(t2.find("location")) + 30, t2.y(t2.find("location")), "끝 / 없는 주소로 가 보세요", lt(OR), 2, 26))
-t3 = cterm(96, t2.top + t2.h + 26, 1728, "query", "curl -L localhost:8000/menus/", 22, attrs=fade(3))
+t3 = cterm(96, t2.top + t2.h + 26, 1728, "query", "curl -L localhost:8000/products/", 22, attrs=fade(3))
 o.append(t3.html())
 o.append(t3.under(3, 0, "-L", GR))
 o.append(T(t3.xs(0, t3.lines[0][1]) + 40, t3.y(0), "-L: location을 따라가요", lt(GR), 3, 24))
 o.append(why("끝 /가 있고 없고는 다른 주소예요. 데코레이터에 적은 그대로 불러요.", 4))
-W("e_slash", o, "주소 끝에 슬래시를 붙여 /menus/로 부르면 아무것도 안 나와요. -i로 보면 307 Temporary Redirect예요. 2강에서 본 3xx, 다른 데를 보라는 번호예요. location 헤더가 끝 슬래시가 없는 /menus로 가 보라고 알려 줘요. 데코레이터에는 /menus로 적었으니 /menus/는 다른 주소인데, FastAPI가 친절하게 맞는 주소를 알려 준 거예요. curl은 따라가지 않아서 빈 화면이고, -L을 붙이면 location을 따라가서 목록을 받아요. 브라우저와 fetch는 알아서 따라가요. 그래도 요청이 두 번 오가니 처음부터 데코레이터에 적은 주소 그대로 불러요. 터미널의 location 줄은 curl이 누를 수 있는 링크로 보여 줘요." + ONELINE + CURLN)
+W("e_slash", o, "주소 끝에 슬래시를 붙여 /products/로 부르면 아무것도 안 나와요. -i로 보면 307 Temporary Redirect예요. 2강에서 본 3xx, 다른 데를 보라는 번호예요. location 헤더가 끝 슬래시가 없는 /products로 가 보라고 알려 줘요. 데코레이터에는 /products로 적었으니 /products/는 다른 주소인데, FastAPI가 친절하게 맞는 주소를 알려 준 거예요. curl은 따라가지 않아서 빈 화면이고, -L을 붙이면 location을 따라가서 목록을 받아요. 브라우저와 fetch는 알아서 따라가요. 그래도 요청이 두 번 오가니 처음부터 데코레이터에 적은 주소 그대로 불러요. 터미널의 location 줄은 curl이 누를 수 있는 링크로 보여 줘요." + ONELINE + CURLN)
 
 o = [sec("e_zsh")] + head(P7, "Mac의 zsh에서는 ?가 든 주소를 큰따옴표로 감싸요")
 ZR = SC["zsh"]["rows"]
@@ -241,7 +241,7 @@ tz = Term(96, 196, 1728, zrows, fit(zrows, 1728, 32), "터미널 · Mac(zsh)")
 o.append(tz.html())
 o.append(tz.box(1, 1, "zsh: no matches found", RED))
 o.append(T(tz.end(1) + 30, tz.y(1), "curl을 부르기도 전에 zsh가 막았어요", lt(RED), 1, 24))
-o.append(tz.under(2, 2, '"localhost:8000/menus?maxPrice=5000"', GR))
+o.append(tz.under(2, 2, '"localhost:8000/products?maxPrice=5000"', GR))
 ts = sterm(96, tz.top + tz.h + 40, 1728, SC["zsh"]["server"], 32, attrs=fade(3))
 o.append(ts.html())
 o.append(T(96, ts.top + ts.h + 40, "서버 터미널에는 따옴표를 붙인 요청 한 줄만 왔어요", GR, 3, 26, lead=False))
@@ -252,18 +252,18 @@ W("e_zsh", o, "2강에서 본 함정이 우리 서버에서도 그대로예요. 
 # =====================================================================================================================
 P8 = "8. 실제 상황"
 
-o = [sec("x_cheap")] + head(P8, "5000원 이하 메뉴만: 2강의 curl을 그대로 보내요")
+o = [sec("x_cheap")] + head(P8, "5000원 이하 상품만: 2강의 curl을 그대로 보내요")
 r5 = R2["scenes"]["read"][5]
 rows2 = [("cmd", r5["cmd"])] + kinds(clean(r5["out"]).rstrip("\n"))
-t2_ = Term(96, 196, 1728, rows2, fit(rows2, 1728, 28), "터미널 · 2강 연습 서버(cafe_server.py)")
+t2_ = Term(96, 196, 1728, rows2, fit(rows2, 1728, 28), "터미널 · 2강 연습 서버(shop_server.py)")
 o.append(t2_.html())
-tq = cterm(96, t2_.top + t2_.h + 30, 1728, "query", 'curl "localhost:8000/menus?maxPrice=5000"', 28, "터미널 · 4강 우리 서버(FastAPI)", fade(1))
+tq = cterm(96, t2_.top + t2_.h + 30, 1728, "query", 'curl "localhost:8000/products?maxPrice=5000"', 28, "터미널 · 4강 우리 서버(FastAPI)", fade(1))
 o.append(tq.html())
-for k, nm in enumerate(("아메리카노", "라떼", "녹차")):
+for k, nm in enumerate(("스프링노트", "볼펜", "가위")):
     o.append(t2_.mark(2, t2_.find(nm), nm, SRV, 0, 0.3))
     o.append(tq.mark(2, tq.find(nm), nm, SRV, 0, 0.3))
-o.append(T(96, tq.top + tq.h + 40, "같은 세 메뉴예요. 연습 서버는 메뉴마다 줄을 바꿔 보냈고, FastAPI는 한 줄로 보내요", INK, 3, 26, lead=False))
-W("x_cheap", o, "첫 번째 상황이에요. 손님 앱이 5000원 이하 메뉴만 보여 주고 싶어요. 2강에서 연습 서버에 보냈던 curl 줄을 한 글자도 안 바꾸고 우리 서버에 보내 봐요. 주소와 쿼리 이름 maxPrice가 같아서 그대로 돼요. 아메리카노, 라떼, 녹차, 같은 세 메뉴가 와요. 다른 건 모양뿐이에요. 연습 서버는 사람이 읽기 좋게 줄을 바꿔 보냈고, FastAPI는 띄어쓰기 없이 한 줄로 보내요. JSON으로 읽으면 같은 값이에요. 위 터미널은 2강 덱을 만들 때 실제로 실행한 결과예요." + ONELINE + CURLN)
+o.append(T(96, tq.top + tq.h + 40, "같은 세 상품이에요. 연습 서버는 상품마다 줄을 바꿔 보냈고, FastAPI는 한 줄로 보내요", INK, 3, 26, lead=False))
+W("x_cheap", o, "첫 번째 상황이에요. 고객 앱이 5000원 이하 상품만 보여 주고 싶어요. 2강에서 연습 서버에 보냈던 curl 줄을 한 글자도 안 바꾸고 우리 서버에 보내 봐요. 주소와 쿼리 이름 maxPrice가 같아서 그대로 돼요. 스프링노트, 볼펜, 가위, 같은 세 상품이 와요. 다른 건 모양뿐이에요. 연습 서버는 사람이 읽기 좋게 줄을 바꿔 보냈고, FastAPI는 띄어쓰기 없이 한 줄로 보내요. JSON으로 읽으면 같은 값이에요. 위 터미널은 2강 덱을 만들 때 실제로 실행한 결과예요." + ONELINE + CURLN)
 
 o = [sec("x_one")] + head(P8, "2강 연습 서버에 보내던 curl 다섯 줄을 맞춰 봐요")
 
@@ -282,11 +282,11 @@ def log_status(lines):
 
 R2R = R2["scenes"]["read"]
 ours = {r["cmd"]: r for r in SC["query"] if "cmd" in r}
-CMP = [("curl localhost:8000/menus", R2R[0], ours["curl localhost:8000/menus"], "메뉴 4개", "메뉴 4개", "같아요", GR),
-       ('curl "localhost:8000/menus?maxPrice=5000"', R2R[5], ours['curl "localhost:8000/menus?maxPrice=5000"'], "메뉴 3개", "메뉴 3개", "같아요", GR),
-       ("curl -i localhost:8000/menus/2", R2R[2], ours["curl -i localhost:8000/menus/2"], "라떼", "라떼", "같아요", GR),
-       ("curl -i localhost:8000/menus/9", R2R[4], ours["curl -i localhost:8000/menus/9"], '"error"', '"message"', "6강에서 404로", RED),
-       ('curl -i "localhost:8000/menus?maxPrice=abc"', R2R[6], ours['curl -i "localhost:8000/menus?maxPrice=abc"'], '"error"', '"detail"', "번호와 칸이 달라요", OR)]
+CMP = [("curl localhost:8000/products", R2R[0], ours["curl localhost:8000/products"], "상품 4개", "상품 4개", "같아요", GR),
+       ('curl "localhost:8000/products?maxPrice=5000"', R2R[5], ours['curl "localhost:8000/products?maxPrice=5000"'], "상품 3개", "상품 3개", "같아요", GR),
+       ("curl -i localhost:8000/products/2", R2R[2], ours["curl -i localhost:8000/products/2"], "볼펜", "볼펜", "같아요", GR),
+       ("curl -i localhost:8000/products/9", R2R[4], ours["curl -i localhost:8000/products/9"], '"error"', '"message"', "6강에서 404로", RED),
+       ('curl -i "localhost:8000/products?maxPrice=abc"', R2R[6], ours['curl -i "localhost:8000/products?maxPrice=abc"'], '"error"', '"detail"', "번호와 칸이 달라요", OR)]
 cols = [("보낸 curl", 700), ("2강 연습 서버", 340), ("4강 우리 서버", 340), ("", 348)]
 rows_, colors = [], {}
 for r, (c_, a_, b_, da, db, verdict, vc) in enumerate(CMP):
@@ -297,27 +297,27 @@ for r, (c_, a_, b_, da, db, verdict, vc) in enumerate(CMP):
     if sa != sb:
         colors[(r, 2)] = vc
 o.append(table(96, 200, 1728, cols, rows_, 24, 104, attrs=STAGGER(1, 120), colors=colors, mono_cols=(0,)))
-o.append(caption(860, "메뉴 주소는 다 받아요. 남은 건 없는 번호의 404와 주문(/orders)이에요", 2, SUB, 28))
-W("x_one", o, "두 번째 상황이에요. 2강에서 연습 서버에 보냈던 메뉴 요청 다섯 줄을 우리 서버에도 그대로 보내고 결과를 맞춰 봤어요. 목록, 5000원 이하, 2번 라떼는 번호도 내용도 같아요. 9번은 연습 서버가 404, 우리 서버는 200이에요. 6강에서 맞춰요. abc는 연습 서버가 400과 error, 우리 서버는 422와 detail이에요. 이건 FastAPI의 약속이라 그대로 써요. 표의 번호는 두 서버의 실제 응답 상태 줄과 서버 로그에서 옮겼어요. 2강의 주문 주소 /orders는 5강부터 만들어요.")
+o.append(caption(860, "상품 주소는 다 받아요. 남은 건 없는 번호의 404와 주문(/orders)이에요", 2, SUB, 28))
+W("x_one", o, "두 번째 상황이에요. 2강에서 연습 서버에 보냈던 상품 요청 다섯 줄을 우리 서버에도 그대로 보내고 결과를 맞춰 봤어요. 목록, 5000원 이하, 2번 볼펜은 번호도 내용도 같아요. 9번은 연습 서버가 404, 우리 서버는 200이에요. 6강에서 맞춰요. abc는 연습 서버가 400과 error, 우리 서버는 422와 detail이에요. 이건 FastAPI의 약속이라 그대로 써요. 표의 번호는 두 서버의 실제 응답 상태 줄과 서버 로그에서 옮겼어요. 2강의 주문 주소 /orders는 5강부터 만들어요.")
 
-o = [sec("x_mix")] + head(P8, "싼 메뉴를 고르고, 그 번호로 하나를 자세히 봐요")
+o = [sec("x_mix")] + head(P8, "싼 상품을 고르고, 그 번호로 하나를 자세히 봐요")
 rows = []
-for c_ in ['curl "localhost:8000/menus?maxPrice=5000"', "curl localhost:8000/menus/4", 'curl "localhost:8000/menus/3?maxPrice=5000"']:
+for c_ in ['curl "localhost:8000/products?maxPrice=5000"', "curl localhost:8000/products/4", 'curl "localhost:8000/products/3?maxPrice=5000"']:
     c2, out_, _ = cmdout("query", c_)
     rows += [("cmd", c2)] + out_rows(out_, 1728, 32)
-tx = Term(96, 196, 1728, rows, fit(rows, 1728, 32), "터미널 · 손님")
+tx = Term(96, 196, 1728, rows, fit(rows, 1728, 32), "터미널 · 고객")
 o.append(tx.html())
-i4 = tx.find("curl localhost:8000/menus/4")
+i4 = tx.find("curl localhost:8000/products/4")
 o.append(tx.under(1, i4, "/4", PATHC))
-o.append(tx.mark(1, i4 + 1, '"name":"녹차"', SRV, 0, 0.3))
+o.append(tx.mark(1, i4 + 1, '"name":"가위"', SRV, 0, 0.3))
 o.append(T(tx.end(i4) + 30, tx.y(i4), "목록에서 고른 4번", lt(PATHC), 1, 24))
-i3 = tx.find("menus/3?maxPrice")
+i3 = tx.find("products/3?maxPrice")
 o.append(tx.under(2, i3, "?maxPrice=5000", QRYC))
 o.append(tx.box(3, i3 + 1, '"price":5500', RED))
 o.append(T(tx.end(i3 + 1) + 30, tx.y(i3 + 1), "5500원인데 왔어요", lt(RED), 3, 24))
-o.append(caption(tx.top + tx.h + 36, "read_menu는 maxPrice를 받지 않아서, 그 쿼리는 버려져요", 4, size=28))
+o.append(caption(tx.top + tx.h + 36, "read_product는 maxPrice를 받지 않아서, 그 쿼리는 버려져요", 4, size=28))
 o.append(note(96, tx.top + tx.h + 96, 1728, "쿼리는 그 주소의 함수가 받는 이름만 써요. 하나를 볼 때 조건이 필요하면 그 함수에 매개변수를 더해요.", None, 26, fade(4)))
-W("x_mix", o, "세 번째 상황이에요. 손님 앱이 먼저 5000원 이하 목록을 보여 주고, 손님이 녹차를 누르면 4번 하나를 자세히 불러요. 목록은 쿼리, 하나는 경로예요. 마지막 줄은 일부러 섞어 봤어요. /menus/3에 ?maxPrice=5000을 붙였는데 5500원 모카가 와요. 이 주소를 받는 함수 read_menu에는 maxPrice 매개변수가 없어서, FastAPI가 그 쿼리를 버렸어요. 7파트의 대소문자 함정과 같은 이유예요. 쿼리는 함수가 받는 이름만 쓸 수 있어요." + ONELINE + CURLN)
+W("x_mix", o, "세 번째 상황이에요. 고객 앱이 먼저 5000원 이하 목록을 보여 주고, 고객이 가위를 누르면 4번 하나를 자세히 불러요. 목록은 쿼리, 하나는 경로예요. 마지막 줄은 일부러 섞어 봤어요. /products/3에 ?maxPrice=5000을 붙였는데 5500원 필통이 와요. 이 주소를 받는 함수 read_product에는 maxPrice 매개변수가 없어서, FastAPI가 그 쿼리를 버렸어요. 7파트의 대소문자 함정과 같은 이유예요. 쿼리는 함수가 받는 이름만 쓸 수 있어요." + ONELINE + CURLN)
 
 # =====================================================================================================================
 # wrap-up
@@ -326,20 +326,20 @@ PW = "정리"
 o = [sec("trouble")] + head(PW, "막힐 때 보는 표")
 cols = [("보이는 것", 760), ("원인", 520), ("해결", 448)]
 TRB = [('{"detail":"Not Found"}', "그 주소의 함수가 없어요", "데코레이터 주소와 철자를 봐요"),
-       ('있는 번호인데 "…번 메뉴는 없어요"', "menu_id에 힌트가 없어 글자예요", "menu_id: int를 붙여요"),
-       ('422 · "loc":["path","menu_id"]', "경로 값이 숫자가 아니에요", "주소에 숫자를 넣어요"),
+       ('있는 번호인데 "…번 상품은 없어요"', "product_id에 힌트가 없어 글자예요", "product_id: int를 붙여요"),
+       ('422 · "loc":["path","product_id"]', "경로 값이 숫자가 아니에요", "주소에 숫자를 넣어요"),
        ('422 · "loc":["query","maxPrice"]', "쿼리 값이 숫자가 아니거나 빠졌어요", "값을 고치거나 = None을 붙여요"),
-       ('422 · "loc":["query","menu_id"]', "{id}와 menu_id 이름이 달라요", "두 이름을 똑같이 맞춰요"),
+       ('422 · "loc":["query","product_id"]', "{id}와 product_id 이름이 달라요", "두 이름을 똑같이 맞춰요"),
        ("조건을 줬는데 전부 와요", "쿼리 이름 대소문자가 달라요", "maxPrice 그대로 적어요"),
-       ("아무것도 안 나와요 (307)", "끝에 /를 붙였어요", "/menus로 불러요"),
+       ("아무것도 안 나와요 (307)", "끝에 /를 붙였어요", "/products로 불러요"),
        ("zsh: no matches found", "zsh가 ?를 파일 이름으로 읽어요", "주소를 큰따옴표로 감싸요")]
 o.append(table(96, 192, 1728, cols, [[e(c) for c in r] for r in TRB], 23, 86, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
 W("trouble", o, "오늘 만난 오류와 함정을 한 표에 모았어요. 422가 오면 detail의 loc부터 봐요. 첫 칸이 path면 경로 값, query면 쿼리 값이 문제예요. 오류 없이 결과만 이상한 함정이 둘이에요. 힌트가 없어서 늘 없다고 하는 것, 쿼리 이름의 대소문자가 달라 조건이 무시되는 것이에요. 이럴 땐 print로 값과 type()을 찍어 보거나, 쿼리 이름의 철자를 봐요.")
 
 o = [sec("recap")] + head(PW, "오늘 배운 것을 언제 쓰나요")
-RCP = [("하나를 가리켜요", "경로 매개변수", '@app.get("/menus/{menu_id}")', PATHC),
-       ("조건으로 골라요", "쿼리 매개변수", "def read_menus(maxPrice: int | None = None):", QRYC),
-       ("글자를 숫자로 받아요", "타입 힌트", "menu_id: int", HINT),
+RCP = [("하나를 가리켜요", "경로 매개변수", '@app.get("/products/{product_id}")', PATHC),
+       ("조건으로 골라요", "쿼리 매개변수", "def read_products(maxPrice: int | None = None):", QRYC),
+       ("글자를 숫자로 받아요", "타입 힌트", "product_id: int", HINT),
        ("안 보내도 되게 해요", "기본값", "= None", HINT),
        ("왜 막혔는지 읽어요", "422의 detail", '"loc": ["query", "maxPrice"]', RED)]
 rows_ = []
@@ -361,8 +361,8 @@ o.append(ec.tint(None, 7, 2, PATHC, 0.18))
 SIDE = [(1, "쿼리 매개변수 · 선택", QRYC), (4, "maxPrice 이하만 골라요", QRYC), (7, "경로 매개변수 · 필수", PATHC), (12, "없으면 200 · 6강에서 고쳐요", RED)]
 for i, txt, c in SIDE:
     o.append(T(ec.left + ec.w + 24, ec.cy(i), txt, c, None, 24))
-o.append(p(f"position:absolute;left:96px;top:{ec.top + ec.h + 30}px;width:1728px;font-size:24px;line-height:1.5;color:{SUB}", "1~17줄(불러오기, app, menus, home)은 3강 그대로예요. 실행: uv run fastapi dev"))
-W("cheatsheet", o, "오늘 끝 코드의 아래쪽이에요. 1줄부터 17줄까지는 3강과 같아요. read_menus에 쿼리 매개변수 maxPrice를 더했고, 경로 매개변수를 받는 read_menu를 새로 만들었어요. 5강은 이 코드에서 시작해요.")
+o.append(p(f"position:absolute;left:96px;top:{ec.top + ec.h + 30}px;width:1728px;font-size:24px;line-height:1.5;color:{SUB}", "1~17줄(불러오기, app, products, home)은 3강 그대로예요. 실행: uv run fastapi dev"))
+W("cheatsheet", o, "오늘 끝 코드의 아래쪽이에요. 1줄부터 17줄까지는 3강과 같아요. read_products에 쿼리 매개변수 maxPrice를 더했고, 경로 매개변수를 받는 read_product를 새로 만들었어요. 5강은 이 코드에서 시작해요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", CLI, "왜 매개변수가 필요한가요", "why", "big"), ("Link", PATHC, "경로 매개변수", "path_code", "path_none"),
@@ -390,9 +390,9 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     t.append(f'<div{rise(1)}{DELAY(i * 60)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:124px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              f'<p style="width:56px;font-size:56px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:44px;height:44px;color:{c}"></x-icon>'
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
-t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때 보는 표, 정리, 끝 코드예요. 시작 코드는 3강 끝의 ~/cafe-api/main.py예요.</p>')
+t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때 보는 표, 정리, 끝 코드예요. 시작 코드는 3강 끝의 ~/shop-api/main.py예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 메뉴 하나를 보려고 함수를 번호마다 만들다 막히는 장면에서 시작해요. 2파트는 경로 매개변수, 3파트는 타입 힌트가 왜 꼭 필요한지, 4파트는 422 응답 읽기예요. 5파트는 쿼리 매개변수, 6파트는 경로와 쿼리를 언제 쓰는지와 /docs예요. 7파트는 자주 나는 오류와 함정, 8파트는 2강의 curl을 우리 서버에 그대로 보내 보는 실제 상황이에요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 상품 하나를 보려고 함수를 번호마다 만들다 막히는 장면에서 시작해요. 2파트는 경로 매개변수, 3파트는 타입 힌트가 왜 꼭 필요한지, 4파트는 422 응답 읽기예요. 5파트는 쿼리 매개변수, 6파트는 경로와 쿼리를 언제 쓰는지와 /docs예요. 7파트는 자주 나는 오류와 함정, 8파트는 2강의 curl을 우리 서버에 그대로 보내 보는 실제 상황이에요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T06:00:00Z"}, "lists": "js", "title": "경로와 쿼리 매개변수", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -1,6 +1,6 @@
 # 208 오래 걸리는 일 맡기기 범위
 
-208 `fastapi-job-queue`(오래 걸리는 일 맡기기, FastAPI 18강)는 영수증 메일을 보내느라 주문한 손님이 3초를 기다리는 장면에서 시작해요. 답을 먼저 보내고(`BackgroundTasks`), 꺼져도 사라지지 않게 할 일을 Redis의 줄에 적고, 따로 켠 작업자가 처리해요. 17강 끝의 `~/cafe-api`(s207)를 이어 써요.
+208 `fastapi-job-queue`(오래 걸리는 일 맡기기, FastAPI 18강)는 영수증 메일을 보내느라 주문한 고객이 3초를 기다리는 장면에서 시작해요. 답을 먼저 보내고(`BackgroundTasks`), 꺼져도 사라지지 않게 할 일을 Redis의 줄에 적고, 따로 켠 작업자가 처리해요. 17강 끝의 `~/shop-api`(s207)를 이어 써요.
 
 ## 끝나면 할 수 있는 일
 
@@ -17,7 +17,7 @@
 
 ## 다루는 것
 
-- 맡긴 일이 서버의 메모리에만 있어서 꺼지면 사라지는 것, 기본 `scope`에서는 주문이 저장되기 전에 맡긴 일이 도는 것, 60명이 몰리면 `BackgroundTasks`도 손님을 기다리게 하는 것.
+- 맡긴 일이 서버의 메모리에만 있어서 꺼지면 사라지는 것, 기본 `scope`에서는 주문이 저장되기 전에 맡긴 일이 도는 것, 60명이 몰리면 `BackgroundTasks`도 고객을 기다리게 하는 것.
 - 기다리는 줄과 하는 중인 줄, 상태 네 가지, 실패한 이유 남기기.
 - redis-py 8이 답을 5초까지만 기다려서 `BLMOVE`의 0이 오류가 되는 것.
 - 되살린 작업이 메일을 두 번 보내는 것과 멱등 키.
@@ -31,7 +31,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s208`이고 테스트는 46개예요. `receipt.py`, `jobs.py`, `worker.py`가 늘었고 `settings.py`에 `mail_url`이 있어요. `GET /reports/sales`는 없어지고 `POST /reports`와 `GET /jobs/{job_id}`가 생겼어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s208`이고 테스트는 46개예요. `receipt.py`, `jobs.py`, `worker.py`가 늘었고 `settings.py`에 `mail_url`이 있어요. `GET /reports/sales`는 없어지고 `POST /reports`와 `GET /jobs/{job_id}`가 생겼어요.
 
 ## 근거
 

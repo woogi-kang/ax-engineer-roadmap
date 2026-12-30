@@ -26,14 +26,14 @@
   "samples": [
    {
     "cmd": "uv run make_photos.py",
-    "out": "samples/cut.jpg  1,087,768바이트\nsamples/latte.jpg  2,175,536바이트\nsamples/note.png  33바이트\nsamples/wide.png  17,557바이트",
+    "out": "samples/cut.jpg  1,087,768바이트\nsamples/pen.jpg  2,175,536바이트\nsamples/note.png  33바이트\nsamples/wide.png  17,557바이트",
     "server": []
    }
   ],
   "json": [
    {
     "cmd": "uv run look.py",
-    "out": "b'\\xff\\xd8\\xff\\xe0\\x00\\x10JFIF\\x00\\x01'\nTraceback (most recent call last):\n  File \"/Users/haneul/cafe-api/look.py\", line 6, in <module>\n    json.dumps({\"photo\": photo})\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 234, in dumps\n    return _default_encoder.encode(obj)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type bytes is not JSON serializable\nwhen serializing dict item 'photo'",
+    "out": "b'\\xff\\xd8\\xff\\xe0\\x00\\x10JFIF\\x00\\x01'\nTraceback (most recent call last):\n  File \"/Users/haneul/shop-api/look.py\", line 6, in <module>\n    json.dumps({\"photo\": photo})\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 234, in dumps\n    return _default_encoder.encode(obj)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type bytes is not JSON serializable\nwhen serializing dict item 'photo'",
     "server": []
    }
   ],
@@ -47,25 +47,25 @@
   "form": [
    {
     "cmd": "uv run look.py",
-    "out": "Content-Type: multipart/form-data; boundary=4691e4bdd3caabed1211b79567ede724\n\n--4691e4bdd3caabed1211b79567ede724\nContent-Disposition: form-data; name=\"file\"; filename=\"note.txt\"\nContent-Type: text/plain\n\nhello cafe\n--4691e4bdd3caabed1211b79567ede724--",
+    "out": "Content-Type: multipart/form-data; boundary=4691e4bdd3caabed1211b79567ede724\n\n--4691e4bdd3caabed1211b79567ede724\nContent-Disposition: form-data; name=\"file\"; filename=\"note.txt\"\nContent-Type: text/plain\n\nhello shop\n--4691e4bdd3caabed1211b79567ede724--",
     "server": []
    }
   ],
   "first": [
    {
-    "cmd": "curl -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
-    "out": "{\"name\":\"latte.jpg\",\"type\":\"image/jpeg\",\"size\":2175536}",
+    "cmd": "curl -F file=@samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "out": "{\"name\":\"pen.jpg\",\"type\":\"image/jpeg\",\"size\":2175536}",
     "server": []
    },
    {
     "cmd": "ls -l files | awk '{print $5, $9}' | tail -n +2",
-    "out": "2175536 latte.jpg",
+    "out": "2175536 pen.jpg",
     "server": []
    }
   ],
   "evil": [
    {
-    "cmd": "curl -F \"file=@samples/note.png;filename=../hello.txt\" localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -F \"file=@samples/note.png;filename=../hello.txt\" localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"name\":\"../hello.txt\",\"type\":\"text/plain\",\"size\":33}",
     "server": []
    },
@@ -82,7 +82,7 @@
   ],
   "note": [
    {
-    "cmd": "curl -F file=@samples/note.png localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -F file=@samples/note.png localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"name\":\"note.png\",\"type\":\"image/png\",\"size\":33}",
     "server": []
    }
@@ -90,41 +90,41 @@
   "bytes": [
    {
     "cmd": "uv run look.py",
-    "out": "latte.jpg  b'\\xff\\xd8\\xff\\xe0\\x00\\x10JFIF\\x00\\x01'\nwide.png   b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\r'\nnote.png   b'\\xec\\x82\\xac\\xec\\xa7\\x84\\xec\\x9d\\xb4 \\xec\\x95'",
+    "out": "pen.jpg  b'\\xff\\xd8\\xff\\xe0\\x00\\x10JFIF\\x00\\x01'\nwide.png   b'\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\r'\nnote.png   b'\\xec\\x82\\xac\\xec\\xa7\\x84\\xec\\x9d\\xb4 \\xec\\x95'",
     "server": []
    }
   ],
   "big_before": [
    {
-    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/menus/1/photos",
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/products/1/photos",
     "out": "401  0.683594초  보낸 양 300000211바이트",
     "server": [
-     "2026-12-30 13:02:16,263 INFO ebeac982 127.0.0.1 POST /menus/1/photos 401 789ms",
-     " ▕  127.0.0.1:42436 - \"POST /menus/1/photos HTTP/1.1\" 401",
-     "2026-12-30 13:02:16,972 INFO 16b03942 127.0.0.1 POST /menus/1/photos 401 678ms",
-     " ▕  127.0.0.1:42444 - \"POST /menus/1/photos HTTP/1.1\" 401",
-     "2026-12-30 13:02:17,594 INFO cf593e10 127.0.0.1 POST /menus/1/photos 401 589ms",
-     " ▕  127.0.0.1:42446 - \"POST /menus/1/photos HTTP/1.1\" 401"
+     "2026-12-30 13:02:16,263 INFO ebeac982 127.0.0.1 POST /products/1/photos 401 789ms",
+     " ▕  127.0.0.1:42436 - \"POST /products/1/photos HTTP/1.1\" 401",
+     "2026-12-30 13:02:16,972 INFO 16b03942 127.0.0.1 POST /products/1/photos 401 678ms",
+     " ▕  127.0.0.1:42444 - \"POST /products/1/photos HTTP/1.1\" 401",
+     "2026-12-30 13:02:17,594 INFO cf593e10 127.0.0.1 POST /products/1/photos 401 589ms",
+     " ▕  127.0.0.1:42446 - \"POST /products/1/photos HTTP/1.1\" 401"
     ]
    }
   ],
   "big_after": [
    {
-    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/menus/1/photos",
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/products/1/photos",
     "out": "413  0.002573초  보낸 양 0바이트",
     "server": [
-     "2026-12-30 13:02:27,494 INFO e049a42f 127.0.0.1 POST /menus/1/photos 413 15ms",
-     " ▕  127.0.0.1:45828 - \"POST /menus/1/photos HTTP/1.1\" 413",
-     "2026-12-30 13:02:27,508 INFO b8e23396 127.0.0.1 POST /menus/1/photos 413 1ms",
-     " ▕  127.0.0.1:45832 - \"POST /menus/1/photos HTTP/1.1\" 413",
-     "2026-12-30 13:02:27,519 INFO 2c990d53 127.0.0.1 POST /menus/1/photos 413 1ms",
-     " ▕  127.0.0.1:45842 - \"POST /menus/1/photos HTTP/1.1\" 413"
+     "2026-12-30 13:02:27,494 INFO e049a42f 127.0.0.1 POST /products/1/photos 413 15ms",
+     " ▕  127.0.0.1:45828 - \"POST /products/1/photos HTTP/1.1\" 413",
+     "2026-12-30 13:02:27,508 INFO b8e23396 127.0.0.1 POST /products/1/photos 413 1ms",
+     " ▕  127.0.0.1:45832 - \"POST /products/1/photos HTTP/1.1\" 413",
+     "2026-12-30 13:02:27,519 INFO 2c990d53 127.0.0.1 POST /products/1/photos 413 1ms",
+     " ▕  127.0.0.1:45842 - \"POST /products/1/photos HTTP/1.1\" 413"
     ]
    }
   ],
   "big_words": [
    {
-    "cmd": "curl -s -F file=@samples/big.bin localhost:8000/menus/1/photos",
+    "cmd": "curl -s -F file=@samples/big.bin localhost:8000/products/1/photos",
     "out": "Content Too Large",
     "server": []
    }
@@ -132,7 +132,7 @@
   "wide": [
    {
     "cmd": "uv run look.py",
-    "out": "/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (144000000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n  warnings.warn(\n(12000, 12000) 144,000,000화소\n색까지 풀면 432MB",
+    "out": "/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (144000000 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.\n  warnings.warn(\n(12000, 12000) 144,000,000화소\n색까지 풀면 432MB",
     "server": []
    }
   ],
@@ -145,8 +145,8 @@
   ],
   "sizes": [
    {
-    "cmd": "ls -l samples/latte.jpg small.webp | awk '{print $5, $9}'",
-    "out": "2175536 samples/latte.jpg\n127922 small.webp",
+    "cmd": "ls -l samples/pen.jpg small.webp | awk '{print $5, $9}'",
+    "out": "2175536 samples/pen.jpg\n127922 small.webp",
     "server": []
    }
   ],
@@ -159,100 +159,100 @@
   ],
   "leftover": [
    {
-    "cmd": "curl -s -F file=@samples/latte.jpg localhost:8000/menus/999/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -s -F file=@samples/pen.jpg localhost:8000/products/999/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"detail\":\"잠시 뒤에 다시 해 주세요. 문의 번호 1205f007\"}",
     "server": [
      "2026-12-30 13:02:33,584 ERROR 1205f007 처리하지 못했어요",
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-api/logs.py\", line 16, in write_log",
+     "  File \"/Users/haneul/shop-api/logs.py\", line 16, in write_log",
      "    response = await call_next(request)",
      "               ^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/base.py\", line 179, in call_next",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/base.py\", line 179, in call_next",
      "    raise app_exc from app_exc.__cause__ or app_exc.__context__",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/base.py\", line 149, in coro",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/base.py\", line 149, in coro",
      "    await self.app(scope, receive_or_disconnect, send_no_error)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
      "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
      "    raise exc",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
      "    await app(scope, receive, sender)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
      "    await self.middleware_stack(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 42, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 42, in __call__",
      "    await responder(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 80, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 80, in __call__",
      "    return await self.app(scope, receive, send)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 67, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 67, in __call__",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
      "    await route.handle(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
      "    await self.original_router.handle(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
      "    await included_router._handle_selected(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
      "    await original_route.handle(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
      "    await effective_context.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 42, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 42, in __call__",
      "    await responder(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 80, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/body_limit.py\", line 80, in __call__",
      "    return await self.app(scope, receive, send)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 67, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 67, in __call__",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
      "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
      "    raise exc",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
      "    await app(scope, receive, sender)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
      "    response = await f(request)",
      "               ^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
      "    raw_response = await run_endpoint_function(",
      "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    ...<3 lines>...",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
      "    return await run_in_threadpool(",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^",
      "        _run_sync_endpoint, function=dependant.call, arguments=values",
      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
      "    return await anyio.to_thread.run_sync(func)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
      "    return await get_async_backend().run_sync_in_worker_thread(",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
      "    return await future",
      "           ^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
      "    result = context.run(func, *args)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
      "    return function(**arguments)",
-     "  File \"/Users/haneul/cafe-api/photos.py\", line 39, in upload_photo",
-     "    return conn.execute(sql, (menu_id, name)).fetchone()",
+     "  File \"/Users/haneul/shop-api/photos.py\", line 39, in upload_photo",
+     "    return conn.execute(sql, (product_id, name)).fetchone()",
      "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
      "    raise ex.with_traceback(None)",
-     "psycopg.errors.ForeignKeyViolation: insert or update on table \"photos\" violates foreign key constraint \"photos_menu_id_fkey\"",
-     "DETAIL:  Key (menu_id)=(999) is not present in table \"menus\".",
-     "2026-12-30 13:02:33,601 INFO 1205f007 127.0.0.1 POST /menus/999/photos 500 391ms",
-     " ▕  127.0.0.1:59362 - \"POST /menus/999/photos HTTP/1.1\" 500"
+     "psycopg.errors.ForeignKeyViolation: insert or update on table \"photos\" violates foreign key constraint \"photos_product_id_fkey\"",
+     "DETAIL:  Key (product_id)=(999) is not present in table \"products\".",
+     "2026-12-30 13:02:33,601 INFO 1205f007 127.0.0.1 POST /products/999/photos 500 391ms",
+     " ▕  127.0.0.1:59362 - \"POST /products/999/photos HTTP/1.1\" 500"
     ]
    },
    {
@@ -263,8 +263,8 @@
   ],
   "order": [
    {
-    "cmd": "curl -s -F file=@samples/latte.jpg localhost:8000/menus/999/photos -H \"Authorization: Bearer $BOSS\"",
-    "out": "{\"detail\":\"999번 메뉴는 없어요\"}",
+    "cmd": "curl -s -F file=@samples/pen.jpg localhost:8000/products/999/photos -H \"Authorization: Bearer $BOSS\"",
+    "out": "{\"detail\":\"999번 상품은 없어요\"}",
     "server": []
    },
    {
@@ -275,14 +275,14 @@
   ],
   "no_at": [
    {
-    "cmd": "curl -F file=samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
-    "out": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"file\"],\"msg\":\"Value error, Expected UploadFile, received: <class 'str'>\",\"input\":\"samples/latte.jpg\",\"ctx\":{\"error\":{}}}]}",
+    "cmd": "curl -F file=samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "out": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"file\"],\"msg\":\"Value error, Expected UploadFile, received: <class 'str'>\",\"input\":\"samples/pen.jpg\",\"ctx\":{\"error\":{}}}]}",
     "server": []
    }
   ],
   "no_folder": [
    {
-    "cmd": "curl -s -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -s -F file=@samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"detail\":\"잠시 뒤에 다시 해 주세요. 문의 번호 eebd4f6b\"}",
     "server": []
    },
@@ -294,8 +294,8 @@
   ],
   "good": [
    {
-    "cmd": "curl -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
-    "out": "{\"id\":4,\"menuId\":1}",
+    "cmd": "curl -F file=@samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "out": "{\"id\":4,\"productId\":1}",
     "server": []
    },
    {
@@ -304,8 +304,8 @@
     "server": []
    },
    {
-    "cmd": "curl localhost:8000/menus/1/photos",
-    "out": "[{\"id\":4,\"menuId\":1}]",
+    "cmd": "curl localhost:8000/products/1/photos",
+    "out": "[{\"id\":4,\"productId\":1}]",
     "server": []
    },
    {
@@ -316,34 +316,34 @@
   ],
   "refused": [
    {
-    "cmd": "curl -F file=@samples/note.png localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -F file=@samples/note.png localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"detail\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}",
     "server": []
    },
    {
-    "cmd": "curl -F file=@samples/wide.png localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -F file=@samples/wide.png localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"detail\":\"사진은 5천만 화소까지 올릴 수 있어요\"}",
     "server": []
    },
    {
-    "cmd": "curl -F file=@samples/cut.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -F file=@samples/cut.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "{\"detail\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}",
     "server": []
    },
    {
-    "cmd": "curl -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $GUEST\"",
-    "out": "{\"detail\":\"사장님만 할 수 있어요\"}",
+    "cmd": "curl -F file=@samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $CUSTOMER\"",
+    "out": "{\"detail\":\"관리자만 할 수 있어요\"}",
     "server": []
    }
   ],
-  "menu": [
+  "product": [
    {
-    "cmd": "curl -X POST localhost:8000/menus -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d @new_menu.json",
-    "out": "{\"id\":5,\"name\":\"딸기 라떼\",\"price\":6000,\"soldOut\":false}",
+    "cmd": "curl -X POST localhost:8000/products -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d @new_product.json",
+    "out": "{\"id\":5,\"name\":\"딸기 볼펜\",\"price\":6000,\"soldOut\":false}",
     "server": []
    },
    {
-    "cmd": "curl -X DELETE localhost:8000/menus/5 -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -X DELETE localhost:8000/products/5 -H \"Authorization: Bearer $BOSS\"",
     "out": "",
     "server": []
    },
@@ -366,68 +366,68 @@
   "tests": [
    {
     "cmd": "uv run pytest test_photos.py -v",
-    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollecting 9 items                                                                                 \rcollected 9 items\n\ntest_photos.py::test_owner_sends_and_guest_sees PASSED                                       [ 11%]\ntest_photos.py::test_only_owner_can_send PASSED                                              [ 22%]\ntest_photos.py::test_bad_photo_is_400[text] PASSED                                           [ 33%]\ntest_photos.py::test_bad_photo_is_400[gif] PASSED                                            [ 44%]\ntest_photos.py::test_bad_photo_is_400[cut] PASSED                                            [ 55%]\ntest_photos.py::test_bad_photo_is_400[too many pixels] PASSED                                [ 66%]\ntest_photos.py::test_too_big_file_is_413 PASSED                                              [ 77%]\ntest_photos.py::test_no_menu_leaves_no_file PASSED                                           [ 88%]\ntest_photos.py::test_name_and_place_are_gone PASSED                                          [100%]\n\n======================================== 9 passed in 2.56s =========================================",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/shop-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollecting 9 items                                                                                 \rcollected 9 items\n\ntest_photos.py::test_admin_sends_and_customer_sees PASSED                                       [ 11%]\ntest_photos.py::test_only_admin_can_send PASSED                                              [ 22%]\ntest_photos.py::test_bad_photo_is_400[text] PASSED                                           [ 33%]\ntest_photos.py::test_bad_photo_is_400[gif] PASSED                                            [ 44%]\ntest_photos.py::test_bad_photo_is_400[cut] PASSED                                            [ 55%]\ntest_photos.py::test_bad_photo_is_400[too many pixels] PASSED                                [ 66%]\ntest_photos.py::test_too_big_file_is_413 PASSED                                              [ 77%]\ntest_photos.py::test_no_product_leaves_no_file PASSED                                           [ 88%]\ntest_photos.py::test_name_and_place_are_gone PASSED                                          [100%]\n\n======================================== 9 passed in 2.56s =========================================",
     "server": []
    }
   ],
   "tests_all": [
    {
     "cmd": "uv run pytest",
-    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollecting 62 items                                                                                \rcollected 64 items\n\ntest_auth.py .........                                                                       [ 14%]\ntest_cache.py .....                                                                          [ 21%]\ntest_chat.py ...                                                                             [ 26%]\ntest_delivery.py ....                                                                        [ 32%]\ntest_health.py ..                                                                            [ 35%]\ntest_jobs.py .....                                                                           [ 43%]\ntest_kitchen.py ....                                                                         [ 50%]\ntest_menus.py .......                                                                        [ 60%]\ntest_order_pages.py .......                                                                  [ 71%]\ntest_orders.py .......                                                                       [ 82%]\ntest_photos.py .........                                                                     [ 96%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 64 passed in 14.27s ========================================",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollecting 62 items                                                                                \rcollected 64 items\n\ntest_auth.py .........                                                                       [ 14%]\ntest_cache.py .....                                                                          [ 21%]\ntest_chat.py ...                                                                             [ 26%]\ntest_delivery.py ....                                                                        [ 32%]\ntest_health.py ..                                                                            [ 35%]\ntest_jobs.py .....                                                                           [ 43%]\ntest_packing.py ....                                                                         [ 50%]\ntest_products.py .......                                                                        [ 60%]\ntest_order_pages.py .......                                                                  [ 71%]\ntest_orders.py .......                                                                       [ 82%]\ntest_photos.py .........                                                                     [ 96%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 64 passed in 14.27s ========================================",
     "server": []
    }
   ],
   "tests_broken": [
    {
     "cmd": "uv run pytest -q test_photos.py",
-    "out": ".......F.                                                                                    [100%]\n============================================= FAILURES =============================================\n___________________________________ test_no_menu_leaves_no_file ____________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7f17888b4270>\nowner = {'Authorization': 'Bearer (가려 둔 출입증)'}\n\n    def test_no_menu_leaves_no_file(client, owner):\n        assert send(client, owner, picture(), menu_id=999).status_code == 404\n>       assert saved_files() == []\nE       AssertionError: assert [PosixPath('/...560bf4.webp')] == []\nE\nE         Left contains one more item: PosixPath('/tmp/pytest-of-haneul/pytest-23/test_no_menu_leaves_no_file0/57338552699a4bdd8366887697560bf4.webp')\nE         Use -v to get more diff\n\ntest_photos.py:55: AssertionError\n-------------------------------------- Captured stderr setup ---------------------------------------\n2026-12-30 13:03:04,210 INFO 41efb245 testclient POST /users 201 52ms\n2026-12-30 13:03:04,275 INFO ad330079 testclient POST /token 200 62ms\n---------------------------------------- Captured log setup ----------------------------------------\nINFO     cafe:logs.py:22 41efb245 testclient POST /users 201 52ms\nINFO     cafe:logs.py:22 ad330079 testclient POST /token 200 62ms\n--------------------------------------- Captured stderr call ---------------------------------------\n2026-12-30 13:03:04,341 INFO 91499824 testclient POST /menus/999/photos 404 57ms\n---------------------------------------- Captured log call -----------------------------------------\nINFO     cafe:logs.py:22 91499824 testclient POST /menus/999/photos 404 57ms\n===================================== short test summary info ======================================\nFAILED test_photos.py::test_no_menu_leaves_no_file - AssertionError: assert [PosixPath('/...560bf...\n1 failed, 8 passed in 2.66s",
+    "out": ".......F.                                                                                    [100%]\n============================================= FAILURES =============================================\n___________________________________ test_no_product_leaves_no_file ____________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7f17888b4270>\nowner = {'Authorization': 'Bearer (가려 둔 출입증)'}\n\n    def test_no_product_leaves_no_file(client, admin):\n        assert send(client, admin, picture(), product_id=999).status_code == 404\n>       assert saved_files() == []\nE       AssertionError: assert [PosixPath('/...560bf4.webp')] == []\nE\nE         Left contains one more item: PosixPath('/tmp/pytest-of-haneul/pytest-23/test_no_product_leaves_no_file0/57338552699a4bdd8366887697560bf4.webp')\nE         Use -v to get more diff\n\ntest_photos.py:55: AssertionError\n-------------------------------------- Captured stderr setup ---------------------------------------\n2026-12-30 13:03:04,210 INFO 41efb245 testclient POST /users 201 52ms\n2026-12-30 13:03:04,275 INFO ad330079 testclient POST /token 200 62ms\n---------------------------------------- Captured log setup ----------------------------------------\nINFO     shop:logs.py:22 41efb245 testclient POST /users 201 52ms\nINFO     shop:logs.py:22 ad330079 testclient POST /token 200 62ms\n--------------------------------------- Captured stderr call ---------------------------------------\n2026-12-30 13:03:04,341 INFO 91499824 testclient POST /products/999/photos 404 57ms\n---------------------------------------- Captured log call -----------------------------------------\nINFO     shop:logs.py:22 91499824 testclient POST /products/999/photos 404 57ms\n===================================== short test summary info ======================================\nFAILED test_photos.py::test_no_product_leaves_no_file - AssertionError: assert [PosixPath('/...560bf...\n1 failed, 8 passed in 2.66s",
     "server": []
    }
   ],
   "nginx_small": [
    {
-    "cmd": "curl -F file=@samples/latte.jpg localhost:8080/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "cmd": "curl -F file=@samples/pen.jpg localhost:8080/products/1/photos -H \"Authorization: Bearer $BOSS\"",
     "out": "<html>\n<head><title>413 Request Entity Too Large</title></head>\n<body>\n<center><h1>413 Request Entity Too Large</h1></center>\n<hr><center>nginx/1.31.11</center>\n</body>\n</html>",
     "server": []
    }
   ],
   "nginx_big": [
    {
-    "cmd": "curl -F file=@samples/latte.jpg localhost:8080/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
-    "out": "{\"id\":6,\"menuId\":1}",
+    "cmd": "curl -F file=@samples/pen.jpg localhost:8080/products/1/photos -H \"Authorization: Bearer $BOSS\"",
+    "out": "{\"id\":6,\"productId\":1}",
     "server": []
    }
   ]
  },
  "code": {
-  "make_photos.py": "\"\"\"연습용 사진을 만들어요. 휴대폰으로 찍은 것처럼 크고, 옆으로 누웠고, 찍은 곳이 적혀 있어요. 코드는 읽지 않아도 돼요.\n\n쓰기: uv run make_photos.py        samples 폴더에 latte.jpg와 이상한 파일 세 개\n      uv run make_photos.py 20     samples 폴더에 menu01.jpg부터 스무 장\n\"\"\"\n\nimport io\nimport random\nimport sys\nfrom pathlib import Path\n\nfrom PIL import Image, ImageDraw, ImageFilter\n\nBOX = Path(\"samples\")\nBOX.mkdir(exist_ok=True)\nWIDE, HIGH = 3000, 4000\nDRINKS = [\"#C8A27A\", \"#6B4226\", \"#8FB573\", \"#E7C9A9\", \"#B5651D\", \"#F2D7D5\", \"#A3C9D9\", \"#7D5BA6\"]\nTABLES = [\"#E9DFD0\", \"#CFE0E8\", \"#F3E3E3\", \"#DDE8D5\", \"#EADCF0\"]\n\n\ndef draw(number):\n    dice = random.Random(number)\n    photo = Image.new(\"RGB\", (WIDE, HIGH), TABLES[number % len(TABLES)])\n    pen = ImageDraw.Draw(photo)\n    for y in range(0, HIGH, 500):\n        pen.line((0, y, WIDE, y + 60), fill=\"#D3C6B2\", width=14)\n    pen.ellipse((300, 1000, 2700, 3400), fill=\"#FFFFFF\", outline=\"#C9C2B8\", width=24)\n    pen.arc((2250, 1650, 2950, 2650), 270, 90, fill=\"#F4F1EC\", width=130)\n    pen.ellipse((620, 1320, 2380, 3080), fill=\"#F4F1EC\", outline=\"#D8D2C8\", width=30)\n    pen.ellipse((760, 1460, 2240, 2940), fill=DRINKS[number % len(DRINKS)])\n    pen.ellipse((1100, 1850, 1520, 2270), fill=\"#FFF7EA\")\n    pen.ellipse((1480, 1850, 1900, 2270), fill=\"#FFF7EA\")\n    pen.polygon([(1130, 2160), (1870, 2160), (1500, 2680)], fill=\"#FFF7EA\")\n    pen.rounded_rectangle((900, 250, 2100, 620), 60, fill=\"#3B2F2F\")\n    pen.text((1500, 435), f\"MENU {number:02d}\", fill=\"#FFFFFF\", font_size=220, anchor=\"mm\")\n    grain = Image.frombytes(\"L\", (WIDE // 2, HIGH // 2), dice.randbytes(WIDE * HIGH // 4))\n    grain = grain.filter(ImageFilter.GaussianBlur(0.6)).resize((WIDE, HIGH))\n    return Image.blend(photo, Image.merge(\"RGB\", (grain, grain, grain)), 0.2)\n\n\ndef save_like_phone(photo, path):\n    tags = Image.Exif()\n    tags[0x010F] = \"Phone\"\n    tags[0x0112] = 6\n    place = tags.get_ifd(0x8825)\n    place[1], place[2] = \"N\", (37.0, 34.0, 0.0)\n    place[3], place[4] = \"E\", (126.0, 58.0, 0.0)\n    photo.transpose(Image.Transpose.ROTATE_90).save(path, quality=88, exif=tags)\n\n\nif len(sys.argv) > 1:\n    for number in range(1, int(sys.argv[1]) + 1):\n        save_like_phone(draw(number), BOX / f\"menu{number:02d}.jpg\")\nelse:\n    save_like_phone(draw(1), BOX / \"latte.jpg\")\n    whole = (BOX / \"latte.jpg\").read_bytes()\n    (BOX / \"cut.jpg\").write_bytes(whole[: len(whole) // 2])\n    (BOX / \"note.png\").write_text(\"사진이 아니라 글자예요\\n\", encoding=\"utf-8\")\n    Image.new(\"1\", (12000, 12000)).save(BOX / \"wide.png\")\nfor path in sorted(BOX.iterdir()):\n    print(f\"{path}  {path.stat().st_size:,}바이트\")\n",
+  "make_photos.py": "\"\"\"연습용 사진을 만들어요. 휴대폰으로 찍은 것처럼 크고, 옆으로 누웠고, 찍은 곳이 적혀 있어요. 코드는 읽지 않아도 돼요.\n\n쓰기: uv run make_photos.py        samples 폴더에 pen.jpg와 이상한 파일 세 개\n      uv run make_photos.py 20     samples 폴더에 product01.jpg부터 스무 장\n\"\"\"\n\nimport io\nimport random\nimport sys\nfrom pathlib import Path\n\nfrom PIL import Image, ImageDraw, ImageFilter\n\nBOX = Path(\"samples\")\nBOX.mkdir(exist_ok=True)\nWIDE, HIGH = 3000, 4000\nDRINKS = [\"#C8A27A\", \"#6B4226\", \"#8FB573\", \"#E7C9A9\", \"#B5651D\", \"#F2D7D5\", \"#A3C9D9\", \"#7D5BA6\"]\nTABLES = [\"#E9DFD0\", \"#CFE0E8\", \"#F3E3E3\", \"#DDE8D5\", \"#EADCF0\"]\n\n\ndef draw(number):\n    dice = random.Random(number)\n    photo = Image.new(\"RGB\", (WIDE, HIGH), TABLES[number % len(TABLES)])\n    pen = ImageDraw.Draw(photo)\n    for y in range(0, HIGH, 500):\n        pen.line((0, y, WIDE, y + 60), fill=\"#D3C6B2\", width=14)\n    pen.ellipse((300, 1000, 2700, 3400), fill=\"#FFFFFF\", outline=\"#C9C2B8\", width=24)\n    pen.arc((2250, 1650, 2950, 2650), 270, 90, fill=\"#F4F1EC\", width=130)\n    pen.ellipse((620, 1320, 2380, 3080), fill=\"#F4F1EC\", outline=\"#D8D2C8\", width=30)\n    pen.ellipse((760, 1460, 2240, 2940), fill=DRINKS[number % len(DRINKS)])\n    pen.ellipse((1100, 1850, 1520, 2270), fill=\"#FFF7EA\")\n    pen.ellipse((1480, 1850, 1900, 2270), fill=\"#FFF7EA\")\n    pen.polygon([(1130, 2160), (1870, 2160), (1500, 2680)], fill=\"#FFF7EA\")\n    pen.rounded_rectangle((900, 250, 2100, 620), 60, fill=\"#3B2F2F\")\n    pen.text((1500, 435), f\"PRODUCT {number:02d}\", fill=\"#FFFFFF\", font_size=220, anchor=\"mm\")\n    grain = Image.frombytes(\"L\", (WIDE // 2, HIGH // 2), dice.randbytes(WIDE * HIGH // 4))\n    grain = grain.filter(ImageFilter.GaussianBlur(0.6)).resize((WIDE, HIGH))\n    return Image.blend(photo, Image.merge(\"RGB\", (grain, grain, grain)), 0.2)\n\n\ndef save_like_phone(photo, path):\n    tags = Image.Exif()\n    tags[0x010F] = \"Phone\"\n    tags[0x0112] = 6\n    place = tags.get_ifd(0x8825)\n    place[1], place[2] = \"N\", (37.0, 34.0, 0.0)\n    place[3], place[4] = \"E\", (126.0, 58.0, 0.0)\n    photo.transpose(Image.Transpose.ROTATE_90).save(path, quality=88, exif=tags)\n\n\nif len(sys.argv) > 1:\n    for number in range(1, int(sys.argv[1]) + 1):\n        save_like_phone(draw(number), BOX / f\"product{number:02d}.jpg\")\nelse:\n    save_like_phone(draw(1), BOX / \"pen.jpg\")\n    whole = (BOX / \"pen.jpg\").read_bytes()\n    (BOX / \"cut.jpg\").write_bytes(whole[: len(whole) // 2])\n    (BOX / \"note.png\").write_text(\"사진이 아니라 글자예요\\n\", encoding=\"utf-8\")\n    Image.new(\"1\", (12000, 12000)).save(BOX / \"wide.png\")\nfor path in sorted(BOX.iterdir()):\n    print(f\"{path}  {path.stat().st_size:,}바이트\")\n",
   "nginx.conf": "server {\n  listen 80;\n  client_max_body_size 10m;\n\n  location / {\n    proxy_pass http://host.docker.internal:8000;\n    proxy_set_header Host $http_host;\n    proxy_set_header X-Forwarded-For $remote_addr;\n    proxy_set_header X-Forwarded-Proto $scheme;\n  }\n}\n",
-  "v/first": "import shutil\n\nfrom fastapi import APIRouter, Depends, UploadFile\n\nfrom auth import get_admin\n\nrouter = APIRouter(tags=[\"사진\"])\n\n\n@router.post(\"/menus/{menu_id}/photos\", dependencies=[Depends(get_admin)])\ndef upload_photo(menu_id: int, file: UploadFile):\n    with open(f\"files/{file.filename}\", \"wb\") as out:\n        shutil.copyfileobj(file.file, out)\n    return {\"name\": file.filename, \"type\": file.content_type, \"size\": file.size}\n",
-  "v/leftover": "import uuid\nfrom pathlib import Path\n\nfrom fastapi import APIRouter, Depends, HTTPException, UploadFile\nfrom fastapi.responses import FileResponse\nfrom PIL import Image, ImageOps\n\nfrom auth import get_admin\nfrom db import PHOTO_COLS, get_conn\nfrom models import Photo\n\nrouter = APIRouter(tags=[\"사진\"])\nBOX = Path(\"files\")\nBOX.mkdir(exist_ok=True)\nKINDS = [\"JPEG\", \"PNG\", \"WEBP\"]\nMAX_PIXELS = 50_000_000\n\n\ndef make_small(file):\n    try:\n        photo = Image.open(file, formats=KINDS)\n        if photo.width * photo.height > MAX_PIXELS:\n            raise Image.DecompressionBombError\n        photo = ImageOps.exif_transpose(photo)\n    except Image.DecompressionBombError:\n        raise HTTPException(status_code=400, detail=\"사진은 5천만 화소까지 올릴 수 있어요\")\n    except (OSError, SyntaxError, ValueError):\n        raise HTTPException(status_code=400, detail=\"JPEG, PNG, WebP 사진만 올릴 수 있어요\")\n    photo.thumbnail((1200, 1200))\n    return photo\n\n\n@router.post(\"/menus/{menu_id}/photos\", status_code=201, dependencies=[Depends(get_admin)])\ndef upload_photo(menu_id: int, file: UploadFile, conn=Depends(get_conn, scope=\"function\")) -> Photo:\n    photo = make_small(file.file)\n    name = f\"{uuid.uuid4().hex}.webp\"\n    photo.save(BOX / name)\n    sql = f\"INSERT INTO photos (menu_id, name) VALUES (%s, %s) RETURNING {PHOTO_COLS}\"\n    return conn.execute(sql, (menu_id, name)).fetchone()\n\n\n@router.get(\"/menus/{menu_id}/photos\")\ndef read_photos(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> list[Photo]:\n    sql = f\"SELECT {PHOTO_COLS} FROM photos WHERE menu_id = %s ORDER BY id\"\n    return conn.execute(sql, (menu_id,)).fetchall()\n\n\n@router.get(\"/photos/{photo_id}\")\ndef show_photo(photo_id: int, conn=Depends(get_conn, scope=\"function\")):\n    row = conn.execute(\"SELECT name FROM photos WHERE id = %s\", (photo_id,)).fetchone()\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{photo_id}번 사진은 없어요\")\n    return FileResponse(BOX / row[\"name\"])\n",
-  "v/bytes": "from pathlib import Path\n\nfor name in (\"latte.jpg\", \"wide.png\", \"note.png\"):\n    print(f\"{name:10}\", Path(\"samples\", name).read_bytes()[:12])\n",
-  "v/main": "from fastapi import Depends, FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport chat\nimport delivery\nimport health\nimport kitchen\nimport menus\nimport orders\nimport photos\nimport report\nfrom db import open_pool\nfrom logs import write_log\nfrom settings import settings\n\napp = FastAPI(dependencies=[Depends(open_pool, scope=\"lifespan\")])\n\napp.middleware(\"http\")(write_log)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(menus.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\napp.include_router(kitchen.router)\napp.include_router(chat.router)\napp.include_router(health.router)\napp.include_router(photos.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n",
-  "v/json": "import json\nfrom pathlib import Path\n\nphoto = Path(\"samples/latte.jpg\").read_bytes()\nprint(photo[:12])\njson.dumps({\"photo\": photo})\n",
-  "v/base64": "import base64\nfrom pathlib import Path\n\nphoto = Path(\"samples/latte.jpg\").read_bytes()\ntext = base64.b64encode(photo).decode()\nprint(f\"사진   {len(photo):,}바이트\")\nprint(f\"글자로 {len(text):,}바이트\", text[:24], \"…\")\n",
-  "v/form": "import httpx2\n\nfiles = {\"file\": (\"note.txt\", b\"hello cafe\", \"text/plain\")}\nrequest = httpx2.Request(\"POST\", \"http://localhost:8000/menus/1/photos\", files=files)\nprint(\"Content-Type:\", request.headers[\"Content-Type\"])\nprint()\nprint(request.read().decode())\n",
+  "v/first": "import shutil\n\nfrom fastapi import APIRouter, Depends, UploadFile\n\nfrom auth import get_admin\n\nrouter = APIRouter(tags=[\"사진\"])\n\n\n@router.post(\"/products/{product_id}/photos\", dependencies=[Depends(get_admin)])\ndef upload_photo(product_id: int, file: UploadFile):\n    with open(f\"files/{file.filename}\", \"wb\") as out:\n        shutil.copyfileobj(file.file, out)\n    return {\"name\": file.filename, \"type\": file.content_type, \"size\": file.size}\n",
+  "v/leftover": "import uuid\nfrom pathlib import Path\n\nfrom fastapi import APIRouter, Depends, HTTPException, UploadFile\nfrom fastapi.responses import FileResponse\nfrom PIL import Image, ImageOps\n\nfrom auth import get_admin\nfrom db import PHOTO_COLS, get_conn\nfrom models import Photo\n\nrouter = APIRouter(tags=[\"사진\"])\nBOX = Path(\"files\")\nBOX.mkdir(exist_ok=True)\nKINDS = [\"JPEG\", \"PNG\", \"WEBP\"]\nMAX_PIXELS = 50_000_000\n\n\ndef make_small(file):\n    try:\n        photo = Image.open(file, formats=KINDS)\n        if photo.width * photo.height > MAX_PIXELS:\n            raise Image.DecompressionBombError\n        photo = ImageOps.exif_transpose(photo)\n    except Image.DecompressionBombError:\n        raise HTTPException(status_code=400, detail=\"사진은 5천만 화소까지 올릴 수 있어요\")\n    except (OSError, SyntaxError, ValueError):\n        raise HTTPException(status_code=400, detail=\"JPEG, PNG, WebP 사진만 올릴 수 있어요\")\n    photo.thumbnail((1200, 1200))\n    return photo\n\n\n@router.post(\"/products/{product_id}/photos\", status_code=201, dependencies=[Depends(get_admin)])\ndef upload_photo(product_id: int, file: UploadFile, conn=Depends(get_conn, scope=\"function\")) -> Photo:\n    photo = make_small(file.file)\n    name = f\"{uuid.uuid4().hex}.webp\"\n    photo.save(BOX / name)\n    sql = f\"INSERT INTO photos (product_id, name) VALUES (%s, %s) RETURNING {PHOTO_COLS}\"\n    return conn.execute(sql, (product_id, name)).fetchone()\n\n\n@router.get(\"/products/{product_id}/photos\")\ndef read_photos(product_id: int, conn=Depends(get_conn, scope=\"function\")) -> list[Photo]:\n    sql = f\"SELECT {PHOTO_COLS} FROM photos WHERE product_id = %s ORDER BY id\"\n    return conn.execute(sql, (product_id,)).fetchall()\n\n\n@router.get(\"/photos/{photo_id}\")\ndef show_photo(photo_id: int, conn=Depends(get_conn, scope=\"function\")):\n    row = conn.execute(\"SELECT name FROM photos WHERE id = %s\", (photo_id,)).fetchone()\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{photo_id}번 사진은 없어요\")\n    return FileResponse(BOX / row[\"name\"])\n",
+  "v/bytes": "from pathlib import Path\n\nfor name in (\"pen.jpg\", \"wide.png\", \"note.png\"):\n    print(f\"{name:10}\", Path(\"samples\", name).read_bytes()[:12])\n",
+  "v/main": "from fastapi import Depends, FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport chat\nimport delivery\nimport health\nimport packing\nimport products\nimport orders\nimport photos\nimport report\nfrom db import open_pool\nfrom logs import write_log\nfrom settings import settings\n\napp = FastAPI(dependencies=[Depends(open_pool, scope=\"lifespan\")])\n\napp.middleware(\"http\")(write_log)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(products.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\napp.include_router(packing.router)\napp.include_router(chat.router)\napp.include_router(health.router)\napp.include_router(photos.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n",
+  "v/json": "import json\nfrom pathlib import Path\n\nphoto = Path(\"samples/pen.jpg\").read_bytes()\nprint(photo[:12])\njson.dumps({\"photo\": photo})\n",
+  "v/base64": "import base64\nfrom pathlib import Path\n\nphoto = Path(\"samples/pen.jpg\").read_bytes()\ntext = base64.b64encode(photo).decode()\nprint(f\"사진   {len(photo):,}바이트\")\nprint(f\"글자로 {len(text):,}바이트\", text[:24], \"…\")\n",
+  "v/form": "import httpx2\n\nfiles = {\"file\": (\"note.txt\", b\"hello shop\", \"text/plain\")}\nrequest = httpx2.Request(\"POST\", \"http://localhost:8000/products/1/photos\", files=files)\nprint(\"Content-Type:\", request.headers[\"Content-Type\"])\nprint()\nprint(request.read().decode())\n",
   "v/wide": "from PIL import Image\n\nphoto = Image.open(\"samples/wide.png\")\nprint(photo.size, f\"{photo.width * photo.height:,}화소\")\nprint(f\"색까지 풀면 {photo.width * photo.height * 3 / 1_000_000:.0f}MB\")\n",
-  "v/exif": "from PIL import Image, ImageOps\n\nphoto = Image.open(\"samples/latte.jpg\")\ntags = photo.getexif()\nprint(\"저장된 모양\", photo.size, \"방향\", tags[0x0112])\nprint(\"찍은 곳\", tags.get_ifd(0x8825))\n\nphoto = ImageOps.exif_transpose(photo)\nphoto.thumbnail((1200, 1200))\nphoto.save(\"small.webp\")\nsmall = Image.open(\"small.webp\")\nprint(\"작은 사진\", small.size, \"남은 정보\", dict(small.getexif()))\n",
-  "s215/photos.sql": "CREATE TABLE IF NOT EXISTS photos (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  menu_id integer NOT NULL REFERENCES menus (id) ON DELETE CASCADE,\n  name text NOT NULL UNIQUE\n);\n\nCREATE INDEX IF NOT EXISTS photos_menu_id_idx ON photos (menu_id, id);\n",
-  "s215/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderLine(Order):\n    menuName: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass Photo(BaseModel):\n    id: int\n    menuId: int\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
-  "s215/db.py": "import asyncio\n\nfrom fastapi import Depends\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'orders.id, orders.menu_id AS \"menuId\", orders.qty, orders.status'\nPHOTO_COLS = 'id, menu_id AS \"menuId\"'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn=Depends(wait_turn, scope=\"function\")):\n    with connect() as conn:\n        yield conn\n",
-  "s215/photos.py": "import uuid\nfrom pathlib import Path\n\nimport psycopg\nfrom fastapi import APIRouter, Depends, HTTPException, UploadFile\nfrom fastapi.responses import FileResponse\nfrom PIL import Image, ImageOps\n\nfrom auth import get_admin\nfrom db import PHOTO_COLS, get_conn\nfrom models import Photo\n\nrouter = APIRouter(tags=[\"사진\"])\nBOX = Path(\"files\")\nBOX.mkdir(exist_ok=True)\nKINDS = [\"JPEG\", \"PNG\", \"WEBP\"]\nMAX_PIXELS = 50_000_000\n\n\ndef make_small(file):\n    try:\n        photo = Image.open(file, formats=KINDS)\n        if photo.width * photo.height > MAX_PIXELS:\n            raise Image.DecompressionBombError\n        photo = ImageOps.exif_transpose(photo)\n    except Image.DecompressionBombError:\n        raise HTTPException(status_code=400, detail=\"사진은 5천만 화소까지 올릴 수 있어요\")\n    except (OSError, SyntaxError, ValueError):\n        raise HTTPException(status_code=400, detail=\"JPEG, PNG, WebP 사진만 올릴 수 있어요\")\n    photo.thumbnail((1200, 1200))\n    return photo\n\n\n@router.post(\"/menus/{menu_id}/photos\", status_code=201, dependencies=[Depends(get_admin)])\ndef upload_photo(menu_id: int, file: UploadFile, conn=Depends(get_conn, scope=\"function\")) -> Photo:\n    photo = make_small(file.file)\n    name = f\"{uuid.uuid4().hex}.webp\"\n    sql = f\"INSERT INTO photos (menu_id, name) VALUES (%s, %s) RETURNING {PHOTO_COLS}\"\n    try:\n        saved = conn.execute(sql, (menu_id, name)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    photo.save(BOX / name)\n    return saved\n\n\n@router.get(\"/menus/{menu_id}/photos\")\ndef read_photos(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> list[Photo]:\n    sql = f\"SELECT {PHOTO_COLS} FROM photos WHERE menu_id = %s ORDER BY id\"\n    return conn.execute(sql, (menu_id,)).fetchall()\n\n\n@router.get(\"/photos/{photo_id}\")\ndef show_photo(photo_id: int, conn=Depends(get_conn, scope=\"function\")):\n    row = conn.execute(\"SELECT name FROM photos WHERE id = %s\", (photo_id,)).fetchone()\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{photo_id}번 사진은 없어요\")\n    return FileResponse(BOX / row[\"name\"])\n",
+  "v/exif": "from PIL import Image, ImageOps\n\nphoto = Image.open(\"samples/pen.jpg\")\ntags = photo.getexif()\nprint(\"저장된 모양\", photo.size, \"방향\", tags[0x0112])\nprint(\"찍은 곳\", tags.get_ifd(0x8825))\n\nphoto = ImageOps.exif_transpose(photo)\nphoto.thumbnail((1200, 1200))\nphoto.save(\"small.webp\")\nsmall = Image.open(\"small.webp\")\nprint(\"작은 사진\", small.size, \"남은 정보\", dict(small.getexif()))\n",
+  "s215/photos.sql": "CREATE TABLE IF NOT EXISTS photos (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  product_id integer NOT NULL REFERENCES products (id) ON DELETE CASCADE,\n  name text NOT NULL UNIQUE\n);\n\nCREATE INDEX IF NOT EXISTS photos_product_id_idx ON photos (product_id, id);\n",
+  "s215/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass ProductIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Product(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    productId: int\n    qty: int\n    status: str\n\n\nclass OrderLine(Order):\n    productName: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass Photo(BaseModel):\n    id: int\n    productId: int\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
+  "s215/db.py": "import asyncio\n\nfrom fastapi import Depends\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nPRODUCT_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'orders.id, orders.product_id AS \"productId\", orders.qty, orders.status'\nPHOTO_COLS = 'id, product_id AS \"productId\"'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn=Depends(wait_turn, scope=\"function\")):\n    with connect() as conn:\n        yield conn\n",
+  "s215/photos.py": "import uuid\nfrom pathlib import Path\n\nimport psycopg\nfrom fastapi import APIRouter, Depends, HTTPException, UploadFile\nfrom fastapi.responses import FileResponse\nfrom PIL import Image, ImageOps\n\nfrom auth import get_admin\nfrom db import PHOTO_COLS, get_conn\nfrom models import Photo\n\nrouter = APIRouter(tags=[\"사진\"])\nBOX = Path(\"files\")\nBOX.mkdir(exist_ok=True)\nKINDS = [\"JPEG\", \"PNG\", \"WEBP\"]\nMAX_PIXELS = 50_000_000\n\n\ndef make_small(file):\n    try:\n        photo = Image.open(file, formats=KINDS)\n        if photo.width * photo.height > MAX_PIXELS:\n            raise Image.DecompressionBombError\n        photo = ImageOps.exif_transpose(photo)\n    except Image.DecompressionBombError:\n        raise HTTPException(status_code=400, detail=\"사진은 5천만 화소까지 올릴 수 있어요\")\n    except (OSError, SyntaxError, ValueError):\n        raise HTTPException(status_code=400, detail=\"JPEG, PNG, WebP 사진만 올릴 수 있어요\")\n    photo.thumbnail((1200, 1200))\n    return photo\n\n\n@router.post(\"/products/{product_id}/photos\", status_code=201, dependencies=[Depends(get_admin)])\ndef upload_photo(product_id: int, file: UploadFile, conn=Depends(get_conn, scope=\"function\")) -> Photo:\n    photo = make_small(file.file)\n    name = f\"{uuid.uuid4().hex}.webp\"\n    sql = f\"INSERT INTO photos (product_id, name) VALUES (%s, %s) RETURNING {PHOTO_COLS}\"\n    try:\n        saved = conn.execute(sql, (product_id, name)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    photo.save(BOX / name)\n    return saved\n\n\n@router.get(\"/products/{product_id}/photos\")\ndef read_photos(product_id: int, conn=Depends(get_conn, scope=\"function\")) -> list[Photo]:\n    sql = f\"SELECT {PHOTO_COLS} FROM photos WHERE product_id = %s ORDER BY id\"\n    return conn.execute(sql, (product_id,)).fetchall()\n\n\n@router.get(\"/photos/{photo_id}\")\ndef show_photo(photo_id: int, conn=Depends(get_conn, scope=\"function\")):\n    row = conn.execute(\"SELECT name FROM photos WHERE id = %s\", (photo_id,)).fetchone()\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{photo_id}번 사진은 없어요\")\n    return FileResponse(BOX / row[\"name\"])\n",
   "s215/sweep.py": "\"\"\"표에 없는 사진 파일을 지워요. 방금 만든 파일은 올리는 중일 수 있어서 남겨요.\n\n쓰기: uv run sweep.py        만든 지 60분이 넘은 것만\n      uv run sweep.py 0      연습할 때, 바로\n\"\"\"\n\nimport sys\nimport time\n\nfrom db import connect, pool\nfrom photos import BOX\n\nminutes = int(sys.argv[1]) if len(sys.argv) > 1 else 60\nold = time.time() - minutes * 60\nfiles = [path for path in BOX.glob(\"*.webp\") if path.stat().st_mtime < old]\nwith pool, connect() as conn:\n    names = {row[\"name\"] for row in conn.execute(\"SELECT name FROM photos\")}\nleft = [path for path in files if path.name not in names]\nfor path in left:\n    path.unlink()\nprint(f\"사진 파일 {len(files)}개 가운데 표에 없는 {len(left)}개를 지웠어요\")\n",
-  "s215/conftest.py": "from contextlib import nullcontext\n\nimport psycopg\nimport pytest\nimport redis\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nimport cache\nimport chat\nimport jobs\nimport kitchen\nimport menus\nimport photos\nimport receipt\nfrom db import get_conn, open_pool\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn, monkeypatch, tmp_path):\n    def get_test_conn():\n        return conn\n\n    monkeypatch.setattr(settings, \"redis_url\", \"redis://localhost:6379/1\")\n    store = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n    store.flushdb()\n    monkeypatch.setattr(cache, \"store\", store)\n    monkeypatch.setattr(jobs, \"store\", store)\n    app.dependency_overrides[get_conn] = get_test_conn\n    app.dependency_overrides[open_pool] = lambda: None\n    monkeypatch.setattr(menus, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(receipt, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(kitchen, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(chat, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(kitchen, \"SECONDS\", 1)\n    monkeypatch.setattr(photos, \"BOX\", tmp_path)\n    with TestClient(app) as client:\n        yield client\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"cafe-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"cafe-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef guest(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef owner(client, conn):\n    headers = login(client, \"사장님\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"사장님\",))\n    return headers\n",
-  "s215/test_photos.py": "import io\n\nimport pytest\nfrom PIL import Image\n\nimport photos\n\n\ndef picture(kind=\"JPEG\", size=(1600, 900), **more):\n    file = io.BytesIO()\n    Image.new(\"RGB\", size, \"brown\").save(file, kind, **more)\n    return file.getvalue()\n\n\ndef send(client, headers, data, menu_id=1, name=\"latte.jpg\"):\n    files = {\"file\": (name, data, \"image/jpeg\")}\n    return client.post(f\"/menus/{menu_id}/photos\", files=files, headers=headers)\n\n\ndef saved_files():\n    return list(photos.BOX.iterdir())\n\n\ndef test_owner_sends_and_guest_sees(client, owner):\n    photo = send(client, owner, picture()).json()\n    assert client.get(\"/menus/1/photos\").json() == [photo]\n    res = client.get(f\"/photos/{photo['id']}\")\n    assert res.headers[\"content-type\"] == \"image/webp\"\n    assert Image.open(io.BytesIO(res.content)).size == (1200, 675)\n\n\ndef test_only_owner_can_send(client, guest):\n    assert send(client, guest, picture()).status_code == 403\n    assert send(client, {}, picture()).status_code == 401\n    assert saved_files() == []\n\n\n@pytest.mark.parametrize(\n    \"data\",\n    [b\"not a photo\", picture(\"GIF\"), picture()[:3000], picture(\"PNG\", (10000, 6000))],\n    ids=[\"text\", \"gif\", \"cut\", \"too many pixels\"],\n)\ndef test_bad_photo_is_400(client, owner, data):\n    assert send(client, owner, data).status_code == 400\n    assert client.get(\"/menus/1/photos\").json() == []\n    assert saved_files() == []\n\n\ndef test_too_big_file_is_413(client, owner):\n    assert send(client, owner, b\"0\" * (11 * 1024 * 1024)).status_code == 413\n\n\ndef test_no_menu_leaves_no_file(client, owner):\n    assert send(client, owner, picture(), menu_id=999).status_code == 404\n    assert saved_files() == []\n\n\ndef test_name_and_place_are_gone(client, owner):\n    tags = Image.Exif()\n    tags[0x0112] = 6\n    tags.get_ifd(0x8825)[1] = \"N\"\n    photo = send(client, owner, picture(exif=tags), name=\"../../evil.jpg\").json()\n    [path] = saved_files()\n    assert \"evil\" not in path.name\n    with Image.open(io.BytesIO(client.get(f\"/photos/{photo['id']}\").content)) as small:\n        assert small.size == (675, 1200)\n        assert not small.getexif()\n",
-  "s215/main.py": "from fastapi import Depends, FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport chat\nimport delivery\nimport health\nimport kitchen\nimport menus\nimport orders\nimport photos\nimport report\nfrom db import open_pool\nfrom logs import write_log\nfrom settings import settings\n\napp = FastAPI(\n    dependencies=[Depends(open_pool, scope=\"lifespan\")],\n    max_body_size=10 * 1024 * 1024,\n)\n\napp.middleware(\"http\")(write_log)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(menus.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\napp.include_router(kitchen.router)\napp.include_router(chat.router)\napp.include_router(health.router)\napp.include_router(photos.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n"
+  "s215/conftest.py": "from contextlib import nullcontext\n\nimport psycopg\nimport pytest\nimport redis\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nimport cache\nimport chat\nimport jobs\nimport packing\nimport products\nimport photos\nimport receipt\nfrom db import get_conn, open_pool\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn, monkeypatch, tmp_path):\n    def get_test_conn():\n        return conn\n\n    monkeypatch.setattr(settings, \"redis_url\", \"redis://localhost:6379/1\")\n    store = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n    store.flushdb()\n    monkeypatch.setattr(cache, \"store\", store)\n    monkeypatch.setattr(jobs, \"store\", store)\n    app.dependency_overrides[get_conn] = get_test_conn\n    app.dependency_overrides[open_pool] = lambda: None\n    monkeypatch.setattr(products, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(receipt, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(packing, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(chat, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(packing, \"SECONDS\", 1)\n    monkeypatch.setattr(photos, \"BOX\", tmp_path)\n    with TestClient(app) as client:\n        yield client\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"shop-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"shop-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef customer(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef admin(client, conn):\n    headers = login(client, \"관리자\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"관리자\",))\n    return headers\n",
+  "s215/test_photos.py": "import io\n\nimport pytest\nfrom PIL import Image\n\nimport photos\n\n\ndef picture(kind=\"JPEG\", size=(1600, 900), **more):\n    file = io.BytesIO()\n    Image.new(\"RGB\", size, \"brown\").save(file, kind, **more)\n    return file.getvalue()\n\n\ndef send(client, headers, data, product_id=1, name=\"pen.jpg\"):\n    files = {\"file\": (name, data, \"image/jpeg\")}\n    return client.post(f\"/products/{product_id}/photos\", files=files, headers=headers)\n\n\ndef saved_files():\n    return list(photos.BOX.iterdir())\n\n\ndef test_admin_sends_and_customer_sees(client, admin):\n    photo = send(client, admin, picture()).json()\n    assert client.get(\"/products/1/photos\").json() == [photo]\n    res = client.get(f\"/photos/{photo['id']}\")\n    assert res.headers[\"content-type\"] == \"image/webp\"\n    assert Image.open(io.BytesIO(res.content)).size == (1200, 675)\n\n\ndef test_only_admin_can_send(client, customer):\n    assert send(client, customer, picture()).status_code == 403\n    assert send(client, {}, picture()).status_code == 401\n    assert saved_files() == []\n\n\n@pytest.mark.parametrize(\n    \"data\",\n    [b\"not a photo\", picture(\"GIF\"), picture()[:3000], picture(\"PNG\", (10000, 6000))],\n    ids=[\"text\", \"gif\", \"cut\", \"too many pixels\"],\n)\ndef test_bad_photo_is_400(client, admin, data):\n    assert send(client, admin, data).status_code == 400\n    assert client.get(\"/products/1/photos\").json() == []\n    assert saved_files() == []\n\n\ndef test_too_big_file_is_413(client, admin):\n    assert send(client, admin, b\"0\" * (11 * 1024 * 1024)).status_code == 413\n\n\ndef test_no_product_leaves_no_file(client, admin):\n    assert send(client, admin, picture(), product_id=999).status_code == 404\n    assert saved_files() == []\n\n\ndef test_name_and_place_are_gone(client, admin):\n    tags = Image.Exif()\n    tags[0x0112] = 6\n    tags.get_ifd(0x8825)[1] = \"N\"\n    photo = send(client, admin, picture(exif=tags), name=\"../../evil.jpg\").json()\n    [path] = saved_files()\n    assert \"evil\" not in path.name\n    with Image.open(io.BytesIO(client.get(f\"/photos/{photo['id']}\").content)) as small:\n        assert small.size == (675, 1200)\n        assert not small.getexif()\n",
+  "s215/main.py": "from fastapi import Depends, FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport chat\nimport delivery\nimport health\nimport packing\nimport products\nimport orders\nimport photos\nimport report\nfrom db import open_pool\nfrom logs import write_log\nfrom settings import settings\n\napp = FastAPI(\n    dependencies=[Depends(open_pool, scope=\"lifespan\")],\n    max_body_size=10 * 1024 * 1024,\n)\n\napp.middleware(\"http\")(write_log)\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(products.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\napp.include_router(packing.router)\napp.include_router(chat.router)\napp.include_router(health.router)\napp.include_router(photos.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n"
  },
  "facts": {
   "runs": {
-   "big_before: curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/menus/1/photos": [
+   "big_before: curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/products/1/photos": [
     0.792313,
     0.683594,
     0.592418
    ],
-   "big_after: curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/menus/1/photos": [
+   "big_after: curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/products/1/photos": [
     0.017725,
     0.002573,
     0.002219

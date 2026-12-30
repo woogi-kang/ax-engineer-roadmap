@@ -1,9 +1,9 @@
 """Generates every slide of the deck "실시간으로 주고받기" (FastAPI 16강) and slides/deck.json.
 
-Story: a new order comes in and the kitchen's screen does not change. Part 1: that scene, and why asking every second piles up
-requests. Part 2: the server keeps sending (SSE): the smallest stream, what goes over the wire, then the kitchen's orders. Part 3: the
+Story: a new order comes in and the packing's screen does not change. Part 1: that scene, and why asking every second piles up
+requests. Part 2: the server keeps sending (SSE): the smallest stream, what goes over the wire, then the packing's orders. Part 3: the
 page that reads the stream with fetch, 완료 with PATCH, picking up after a break. Part 4: what an open screen holds on to: a database
-connection, the server's restart, the threads. Part 5: guest and shop talk over a WebSocket. Part 6: errors, one of them a 200.
+connection, the server's restart, the threads. Part 5: customer and shop talk over a WebSocket. Part 6: errors, one of them a 200.
 Part 7: which one to pick, tests, what is left. Then trouble and recap.
 
 Every terminal line and every number is real: tools/demo.py ran it and saved tools/out/res.json. A timed value is the median of three
@@ -26,7 +26,7 @@ RES = json.load(open(os.path.join(HERE, "out", "res.json")))
 SC = RES["scenes"]
 CODE = RES["code"]
 F = {k: v.rstrip("\n").split("\n") for k, v in CODE.items() if isinstance(v, str)}   # "s205/delivery.py" -> its lines
-KIT, CHAT, KH, CH_ = F["s206/kitchen.py"], F["s206/chat.py"], F["s206/kitchen.html"], F["s206/chat.html"]
+KIT, CHAT, KH, CH_ = F["s206/packing.py"], F["s206/chat.py"], F["s206/packing.html"], F["s206/chat.html"]
 FACTS = RES["facts"]
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
@@ -202,7 +202,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -338,9 +338,9 @@ def fn_range(code, head):
     return a + 1, j
 
 
-def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="kitchen.py", lh=1.5, lang="PY"):
+def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="packing.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

@@ -7,23 +7,23 @@
    "id": "wipe",
    "page": 3,
    "part": "표를 다시 만들면 주문이 사라져요",
-   "title": "cafe.sql을 다시 넣고 주문 세어 보기",
+   "title": "shop.sql을 다시 넣고 주문 세어 보기",
    "steps": [
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'",
      "out": [
-      " id | menu_id | user_id | qty | status",
+      " id | product_id | user_id | qty | status",
       "----+---------+---------+-----+--------",
       "  1 |       1 |       1 |   2 | 접수",
       "  2 |       3 |       1 |   1 | 접수",
       "  3 |       4 |       1 |   3 | 접수",
       "(3 rows)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "처음에는 주문이 3개예요."
     },
     {
-     "cmd": "docker exec -i my-pg psql -U postgres -d orm_demo < cafe.sql",
+     "cmd": "docker exec -i my-pg psql -U postgres -d orm_demo < shop.sql",
      "out": [
       "DROP TABLE",
       "DROP TABLE",
@@ -33,17 +33,17 @@
       "CREATE TABLE",
       "INSERT 0 4"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "DROP TABLE이 표를 지우고 새로 만들어요."
     },
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'",
      "out": [
-      " id | menu_id | user_id | qty | status",
+      " id | product_id | user_id | qty | status",
       "----+---------+---------+-----+--------",
       "(0 rows)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "0줄이에요. 표와 함께 주문도 지워졌어요."
     }
    ]
@@ -52,7 +52,7 @@
    "id": "try",
    "page": 9,
    "part": "표를 파이썬 클래스로 적기",
-   "title": "번호로 메뉴 하나 꺼내기",
+   "title": "번호로 상품 하나 꺼내기",
    "steps": [
     {
      "cmd": "uv run try_orm.py",
@@ -64,15 +64,15 @@
       "2026-12-30 00:36:42,026 INFO sqlalchemy.engine.Engine show standard_conforming_strings",
       "2026-12-30 00:36:42,026 INFO sqlalchemy.engine.Engine [raw sql] {}",
       "2026-12-30 00:36:42,028 INFO sqlalchemy.engine.Engine BEGIN (implicit)",
-      "2026-12-30 00:36:42,030 INFO sqlalchemy.engine.Engine SELECT menus.id, menus.name, menus.price",
-      "FROM menus",
-      "WHERE menus.id = %(pk_1)s::INTEGER",
+      "2026-12-30 00:36:42,030 INFO sqlalchemy.engine.Engine SELECT products.id, products.name, products.price",
+      "FROM products",
+      "WHERE products.id = %(pk_1)s::INTEGER",
       "2026-12-30 00:36:42,030 INFO sqlalchemy.engine.Engine [generated in 0.00015s] {'pk_1': 1}",
-      "아메리카노 4500",
+      "스프링노트 4500",
       "2026-12-30 00:36:42,031 INFO sqlalchemy.engine.Engine ROLLBACK"
      ],
-     "cwd": "~/cafe-orm",
-     "note": "SELECT와 WHERE는 SQLAlchemy가 만들었어요. 그 아래 아메리카노 4500이 print로 찍은 줄이에요."
+     "cwd": "~/shop-orm",
+     "note": "SELECT와 WHERE는 SQLAlchemy가 만들었어요. 그 아래 스프링노트 4500이 print로 찍은 줄이에요."
     }
    ]
   },
@@ -89,7 +89,7 @@
       "INFO  [alembic.runtime.migration] Will assume transactional DDL.",
       "INFO  [alembic.runtime.migration] Running upgrade  -> 86887ad32c57, create tables"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "변경 파일 하나를 실행했어요."
     },
     {
@@ -99,12 +99,12 @@
       " Schema |      Name       | Type  |  Owner",
       "--------+-----------------+-------+----------",
       " public | alembic_version | table | postgres",
-      " public | menus           | table | postgres",
+      " public | products           | table | postgres",
       " public | orders          | table | postgres",
       " public | users           | table | postgres",
       "(4 rows)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "우리 표 3개와 alembic_version이 생겼어요."
     },
     {
@@ -115,7 +115,7 @@
       " 86887ad32c57",
       "(1 row)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "마지막으로 실행한 파일의 번호예요."
     }
    ]
@@ -133,7 +133,7 @@
       "INFO  [alembic.runtime.migration] Will assume transactional DDL.",
       "INFO  [alembic.runtime.migration] Running stamp_revision  -> 86887ad32c57"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "표는 건드리지 않아요."
     },
     {
@@ -143,7 +143,7 @@
       "INFO  [alembic.runtime.migration] Will assume transactional DDL.",
       "86887ad32c57 (head)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "끝까지 한 것으로 돼 있어요."
     }
    ]
@@ -161,7 +161,7 @@
       "INFO  [alembic.runtime.migration] Will assume transactional DDL.",
       "INFO  [alembic.runtime.migration] Running upgrade 86887ad32c57 -> ace397a3e6e1, add memo"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "테스트용 DB에 먼저 올려요."
     },
     {
@@ -171,20 +171,20 @@
       "INFO  [alembic.runtime.migration] Will assume transactional DDL.",
       "INFO  [alembic.runtime.migration] Running upgrade 86887ad32c57 -> ace397a3e6e1, add memo"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "주문이 있는 orm_demo에도 올려요."
     },
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'",
      "out": [
-      " id | menu_id | user_id | qty | status | memo",
+      " id | product_id | user_id | qty | status | memo",
       "----+---------+---------+-----+--------+------",
       "  1 |       1 |       1 |   2 | 접수   |",
       "  2 |       3 |       1 |   1 | 접수   |",
       "  3 |       4 |       1 |   3 | 접수   |",
       "(3 rows)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "주문 3개가 그대로 있고 memo가 생겼어요."
     }
    ]
@@ -201,7 +201,7 @@
       "86887ad32c57 -> ace397a3e6e1 (head), add memo",
       "<base> -> 86887ad32c57, create tables"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "위가 최근 파일이에요."
     },
     {
@@ -211,7 +211,7 @@
       "INFO  [alembic.runtime.migration] Will assume transactional DDL.",
       "ace397a3e6e1 (head)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "이 DB는 끝까지 왔어요."
     },
     {
@@ -227,7 +227,7 @@
       "INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments",
       "No new upgrade operations detected."
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "클래스에 파일로 안 만든 변경이 없어요."
     }
    ]
@@ -241,7 +241,7 @@
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d orm_copy -c 'SELECT * FROM orders'",
      "out": [
-      " id | menu_id | user_id | qty | status | request",
+      " id | product_id | user_id | qty | status | request",
       "----+---------+---------+-----+--------+---------",
       "  1 |       1 |       1 |   2 | 접수   |",
       "  3 |       4 |       1 |   3 | 접수   |",
@@ -249,13 +249,13 @@
       "  2 |       3 |       1 |   1 | 접수   |",
       "(4 rows)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "그대로 실행한 복사본이에요. 2번과 4번 주문에 요청 사항이 있었는데 request가 모두 비었어요."
     },
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d orm_copy2 -c 'SELECT * FROM orders'",
      "out": [
-      " id | menu_id | user_id | qty | status |    request",
+      " id | product_id | user_id | qty | status |    request",
       "----+---------+---------+-----+--------+----------------",
       "  1 |       1 |       1 |   2 | 접수   |",
       "  3 |       4 |       1 |   3 | 접수   |",
@@ -263,7 +263,7 @@
       "  2 |       3 |       1 |   1 | 접수   | 포장해 주세요",
       "(4 rows)"
      ],
-     "cwd": "~/cafe-orm",
+     "cwd": "~/shop-orm",
      "note": "alter_column으로 고친 복사본이에요. 요청 사항이 남아 있어요."
     }
    ]

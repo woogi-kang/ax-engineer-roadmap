@@ -47,7 +47,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "손님이 영수증을 기다려요",
+      "description": "고객이 영수증을 기다려요",
       "start": "wait"
     },
     "p2": {

@@ -1,6 +1,6 @@
 """Generates every slide of the deck "표 변경 기록과 ORM" (FastAPI 14강) and slides/deck.json.
 
-Story: the cafe wants a memo on each order, cafe.sql is loaded again to add the column, and every order is gone. Part 1: that scene, a
+Story: the shop wants a memo on each order, shop.sql is loaded again to add the column, and every order is gone. Part 1: that scene, a
 hand-typed ALTER TABLE that reaches one database only, and the plan. Part 2: a copy of the project, tables as Python classes, the
 smallest ORM program. Part 3: each path function next to the SQL the server really sent. Part 4: Alembic's folder, the first migration
 file, an empty database, a database that already has the tables. Part 5: the memo column, refused where orders exist, the
@@ -26,7 +26,7 @@ RES = json.load(open(os.path.join(HERE, "out", "res.json")))
 SC = RES["scenes"]
 CODE = RES["code"]
 F = {k: v.rstrip("\n").split("\n") for k, v in CODE.items()}   # "s204/tables.py" -> its lines
-OLD_MENUS, MENUS, ORDERS, TABLES = F["s191/menus.py"], F["s204/menus.py"], F["s204/orders.py"], F["s204/tables.py"]
+OLD_PRODUCTS, PRODUCTS, ORDERS, TABLES = F["s191/products.py"], F["s204/products.py"], F["s204/orders.py"], F["s204/tables.py"]
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
 INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
@@ -198,7 +198,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · cafe-orm", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · shop-orm", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -334,7 +334,7 @@ def fn_range(code, head):
     return a + 1, j
 
 
-def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="tables.py", lh=1.5, lang="PY", clip=False, folder="cafe-orm"):
+def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="tables.py", lh=1.5, lang="PY", clip=False, folder="shop-orm"):
     ls = lines if lines is not None else lines_of(code, a, b)
     return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder=folder, lang=lang, min_fs=min_fs, lh=lh, clip=clip)
 

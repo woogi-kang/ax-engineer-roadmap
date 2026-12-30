@@ -40,7 +40,7 @@ o.append(e2.html())
 o.append(e2.boxw(3, 0, "'86887ad32c57'", MIG))
 o.append(tag(e2.end(0) + 40, e2.cy(0), "앞 파일 뒤에 이어져요", lt(MIG), 3, 25))
 o.append(e2.boxw(4, e2.find("add_column"), "nullable=False", RED))
-W("memo", o, "이제 카페가 주문마다 요청 사항을 받아요. tables.py의 OrderRow에 memo 한 줄을 더하고 revision --autogenerate를 쳐요. Alembic이 orders에 memo 열이 늘었다고 알아채고 파일을 만들었어요. ALTER TABLE을 직접 적지 않아도 돼요. 파일을 열어 읽어 봐요. down_revision에 첫 파일의 번호가 있어서 그 뒤에 이어져요. add_column은 ADD COLUMN과 같고, nullable=False는 NOT NULL이라는 뜻이에요. 내릴 때는 열을 지워요. 클래스에 적은 default는 파일에 나오지 않아요. 여기에 다음 장의 함정이 있어요. models.py의 OrderIn과 Order, orders.py에도 memo를 한 줄씩 더해요. 화면에서는 파일의 자동 주석과 INFO 준비 줄을 줄였어요." + ALEMN)
+W("memo", o, "이제 쇼핑몰이 주문마다 요청 사항을 받아요. tables.py의 OrderRow에 memo 한 줄을 더하고 revision --autogenerate를 쳐요. Alembic이 orders에 memo 열이 늘었다고 알아채고 파일을 만들었어요. ALTER TABLE을 직접 적지 않아도 돼요. 파일을 열어 읽어 봐요. down_revision에 첫 파일의 번호가 있어서 그 뒤에 이어져요. add_column은 ADD COLUMN과 같고, nullable=False는 NOT NULL이라는 뜻이에요. 내릴 때는 열을 지워요. 클래스에 적은 default는 파일에 나오지 않아요. 여기에 다음 장의 함정이 있어요. models.py의 OrderIn과 Order, orders.py에도 memo를 한 줄씩 더해요. 화면에서는 파일의 자동 주석과 INFO 준비 줄을 줄였어요." + ALEMN)
 
 NN = SC["notnull"]
 o = [sec("notnull")] + head(P5, "빈 표에서는 됐는데, 주문이 있는 표에서는 막혔어요")
@@ -91,7 +91,7 @@ i_ = t1.find("(3 rows)")
 o.append(t1.box(1, i_, "(3 rows)", GR))
 o.append(tag(t1.xs(i_, "(3 rows)") + 40, t1.y(i_), "있던 주문은 남고 memo는 빈 글자로 채워졌어요", lt(GR), 1, 25))
 rows = [("cmd", MM[0]["cmd"]), ("out", clean(MM[0]["out"]))]
-t2 = T(96, t1.top + t1.h + 22, 1728, rows, 23, "터미널 · 손님", attrs=fade(2), min_fs=23)
+t2 = T(96, t1.top + t1.h + 22, 1728, rows, 23, "터미널 · 고객", attrs=fade(2), min_fs=23)
 o.append(t2.html())
 o.append(t2.mark(2, len(t2.lines) - 1, "얼음 빼 주세요", OR))
 tl_ = [l for l in clean(SC["t24"][0]["out"]).split("\n") if l.strip()]
@@ -99,7 +99,7 @@ t3 = T(96, t2.top + t2.h + 22, 1728, [("cmd", "uv run pytest"), ("ok", tl_[-1].s
 o.append(t3.html())
 o.append(t3.box(3, 1, "24 passed", GR))
 o.append(tag(t3.xs(1, t3.lines[1][1]) + 40, t3.y(1), "요청 사항 테스트가 하나 늘었어요", lt(GR), 3, 25))
-W("apply", o, "고친 파일로 두 DB를 모두 올렸어요. 명령은 같고 앞의 DSN만 달라요. orm_demo의 주문 3개가 그대로 있고 memo 칸이 빈 글자로 채워졌어요. 처음 장면과 비교해 보세요. cafe.sql을 다시 넣었을 때는 0개였어요. 새 주문에는 요청 사항이 들어가요. 테스트에는 memo를 보내고 그대로 돌아오는지 보는 것을 하나 더해서 24개가 됐어요. 코드가 memo를 읽기 전에 표부터 올려야 해요. 순서가 바뀌면 어떻게 되는지는 7파트에서 봐요. INFO 준비 줄은 줄였어요." + ALEMN + TESTN)
+W("apply", o, "고친 파일로 두 DB를 모두 올렸어요. 명령은 같고 앞의 DSN만 달라요. orm_demo의 주문 3개가 그대로 있고 memo 칸이 빈 글자로 채워졌어요. 처음 장면과 비교해 보세요. shop.sql을 다시 넣었을 때는 0개였어요. 새 주문에는 요청 사항이 들어가요. 테스트에는 memo를 보내고 그대로 돌아오는지 보는 것을 하나 더해서 24개가 됐어요. 코드가 memo를 읽기 전에 표부터 올려야 해요. 순서가 바뀌면 어떻게 되는지는 7파트에서 봐요. INFO 준비 줄은 줄였어요." + ALEMN + TESTN)
 
 HI = SC["history"]
 o = [sec("history")] + head(P5, "어떤 순서로 바뀌어 왔는지, 이 DB는 어디까지 왔는지 물어요")
@@ -117,7 +117,7 @@ for od, n_, tx, c_ in ((2, "alembic history", "파일이 이어진 순서. 위�
     i_ = t1.find(n_)
     o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 50, t1.y(i_), tx, lt(c_), od, 27))
 o.append(caption(t1.top + t1.h + 36, "migrations 폴더도 코드와 함께 커밋해요. 표가 바뀐 기록이 Git에 남아요", 5, size=34))
-W("history", o, "변경 파일은 한 줄로 이어져 있고, DB마다 그 줄의 어디에 있는지가 달라요. upgrade는 오른쪽으로, downgrade는 왼쪽으로 가요. history는 파일이 이어진 순서를 보여 줘요. DB와 상관없이 폴더에 있는 파일 이야기예요. current는 이 DB가 어디까지 왔는지, check는 클래스에 아직 파일로 안 만든 변경이 남았는지 봐요. migrations 폴더는 tables.py와 같은 커밋에 넣어요. downgrade는 연습용 DB에서 파일을 고칠 때 편하지만, 서비스에서는 거의 쓰지 않아요. add memo를 내리면 손님이 적은 요청 사항이 열과 함께 사라져요. 되돌려야 하면 새 변경 파일을 하나 더 만드는 쪽이 안전해요. 위 그림은 설명용이에요." + ALEMN)
+W("history", o, "변경 파일은 한 줄로 이어져 있고, DB마다 그 줄의 어디에 있는지가 달라요. upgrade는 오른쪽으로, downgrade는 왼쪽으로 가요. history는 파일이 이어진 순서를 보여 줘요. DB와 상관없이 폴더에 있는 파일 이야기예요. current는 이 DB가 어디까지 왔는지, check는 클래스에 아직 파일로 안 만든 변경이 남았는지 봐요. migrations 폴더는 tables.py와 같은 커밋에 넣어요. downgrade는 연습용 DB에서 파일을 고칠 때 편하지만, 서비스에서는 거의 쓰지 않아요. add memo를 내리면 고객이 적은 요청 사항이 열과 함께 사라져요. 되돌려야 하면 새 변경 파일을 하나 더 만드는 쪽이 안전해요. 위 그림은 설명용이에요." + ALEMN)
 
 # =====================================================================================================================
 # Part 6
@@ -156,17 +156,17 @@ for k, (ti, c_, ls, sc_, od) in enumerate((("만들어진 그대로", RED, two, 
         o.append(t_.box(od, t_.find("request"), "request", RED))
         tl0 = t_
 yy = t_.top + t_.h + 34
-o.append(note_box(96, yy, 848, "주문 4개는 남았지만 손님이 적은 말은 모두 빈 글자가 됐어요. 오류도 나지 않아요.", RED, 1, 30))
+o.append(note_box(96, yy, 848, "주문 4개는 남았지만 고객이 적은 말은 모두 빈 글자가 됐어요. 오류도 나지 않아요.", RED, 1, 30))
 o.append(note_box(976, yy, 848, "이름만 바뀌고 내용은 그대로예요. 내리는 쪽도 이름을 되돌리는 한 줄로 고쳐요.", GR, 2, 30))
 o.append(caption(yy + 130, "줄 수가 같아서 더 늦게 알아채요. 그래서 실행하기 전에 파일을 읽어요", 3, size=33))
-W("lost", o, "만들어진 파일을 그대로 실행하면 요청 사항이 모두 빈 글자가 돼요. 오류도 없고 주문 수도 4개 그대로라, 손님이 얼음을 빼 달라고 한 것을 아무도 모른 채 지나가요. 2번 주문에는 견줘 보려고 요청 사항을 미리 적어 뒀어요. 오른쪽은 두 줄을 op.alter_column 한 줄로 바꾼 파일이에요. 이름만 바뀌고 내용은 남았어요. downgrade도 이름을 거꾸로 바꾸는 한 줄로 고쳐요. 두 결과는 같은 데이터를 담은 복사본 두 개에서 하나씩 실행해서 얻었어요. 서비스 중인 앱에서 이름을 바꾸면 옛 코드가 잠깐 memo를 찾다가 실패할 수 있어요. 이름은 꼭 필요할 때만 바꿔요. 왼쪽 파일은 화면에 맞추려고 괄호 안을 줄였고 psql 명령의 앞부분도 줄였어요." + ALEMN + PSQLN)
+W("lost", o, "만들어진 파일을 그대로 실행하면 요청 사항이 모두 빈 글자가 돼요. 오류도 없고 주문 수도 4개 그대로라, 고객이 얼음을 빼 달라고 한 것을 아무도 모른 채 지나가요. 2번 주문에는 견줘 보려고 요청 사항을 미리 적어 뒀어요. 오른쪽은 두 줄을 op.alter_column 한 줄로 바꾼 파일이에요. 이름만 바뀌고 내용은 남았어요. downgrade도 이름을 거꾸로 바꾸는 한 줄로 고쳐요. 두 결과는 같은 데이터를 담은 복사본 두 개에서 하나씩 실행해서 얻었어요. 서비스 중인 앱에서 이름을 바꾸면 옛 코드가 잠깐 memo를 찾다가 실패할 수 있어요. 이름은 꼭 필요할 때만 바꿔요. 왼쪽 파일은 화면에 맞추려고 괄호 안을 줄였고 psql 명령의 앞부분도 줄였어요." + ALEMN + PSQLN)
 
 o = [sec("review")] + head(P6, "자동으로 만든 파일이 놓치는 것은 내가 채워요")
 RV = [("표와 열을 더하고 지우기", "알아채요", "drop이 보이면 정말 지울 것인지 확인해요", GR), ("비워도 되는지 (nullable)", "알아채요", "있던 줄에 빈 값이 없는지 먼저 봐요", GR), ("이름 바꾸기", "더하기와 지우기로 나와요", "op.alter_column이나 op.rename_table로 고쳐요", RED),
       ("server_default", "처음 설정에서는 안 봐요", "파일과 클래스에 함께 적어요", RED), ("CHECK 조건", "처음 설정에서는 못 알아채요", "op.create_check_constraint를 직접 적어요", RED), ("있던 줄의 값 바꾸기", "하지 않아요", "op.execute로 UPDATE를 적어요", RED)]
 o.append(table(96, 190, 1728, [("바꾼 것", 480), ("--autogenerate는", 520), ("내가 할 일", 728)], [[e(c) for c in r[:3]] for r in RV], 28, 94, attrs=STAGGER(1, 100), colors={(r, 1): RV[r][3] for r in range(6)}))
 o.append(note_box(96, 880, 1728, b("자동으로 만든 파일은 초안이에요. ", MIG) + "읽고, 테스트용 DB에 먼저 올리고, 테스트를 돌린 다음 다른 DB에 올려요.", MIG, 2, 31))
-W("review", o, "autogenerate가 잘하는 것과 못하는 것을 나눠 두면 읽을 곳이 정해져요. 표와 열이 생기고 없어지는 것, 비워도 되는지는 알아채요. 이름 바꾸기는 더하기와 지우기로 나오고, 기본값은 처음 설정에서는 비교하지 않아요. CHECK 조건을 새로 넣거나 바꾼 것도 알아채지 못해서 손으로 적어요. 이름을 붙인 CHECK가 생기고 없어지는 것은 설정을 더하면 찾아 주지만, 조건의 내용이 바뀐 것은 그래도 몰라요. 이미 들어 있는 값을 바꾸는 일은 아예 하지 않아요. AI에게 변경 파일을 맡겨도 확인할 곳은 같아요. drop이 있는지, 있던 줄은 어떻게 되는지를 봐요. 기준은 Alembic 1.20 문서의 Auto Generating Migrations이고 2026년 12월 30일에 확인했어요. CHECK와 기본값은 우리 카페에서도 바꿔 보고 check가 아무 말도 하지 않는 것을 봤어요.")
+W("review", o, "autogenerate가 잘하는 것과 못하는 것을 나눠 두면 읽을 곳이 정해져요. 표와 열이 생기고 없어지는 것, 비워도 되는지는 알아채요. 이름 바꾸기는 더하기와 지우기로 나오고, 기본값은 처음 설정에서는 비교하지 않아요. CHECK 조건을 새로 넣거나 바꾼 것도 알아채지 못해서 손으로 적어요. 이름을 붙인 CHECK가 생기고 없어지는 것은 설정을 더하면 찾아 주지만, 조건의 내용이 바뀐 것은 그래도 몰라요. 이미 들어 있는 값을 바꾸는 일은 아예 하지 않아요. AI에게 변경 파일을 맡겨도 확인할 곳은 같아요. drop이 있는지, 있던 줄은 어떻게 되는지를 봐요. 기준은 Alembic 1.20 문서의 Auto Generating Migrations이고 2026년 12월 30일에 확인했어요. CHECK와 기본값은 우리 문구에서도 바꿔 보고 check가 아무 말도 하지 않는 것을 봤어요.")
 
 # =====================================================================================================================
 # Part 7
@@ -175,7 +175,7 @@ P7 = "7. 자주 나는 오류"
 BH = SC["behind"][0]
 o = [sec("e_behind")] + head(P7, "코드는 새것인데 표가 옛것이면 500이 나요")
 hb = clean(BH["out"]).split("\n")
-t1 = T(96, 190, 1728, [("cmd", BH["cmd"]), ("err", hb[0]), ("out", hb[-1])], 27, "터미널 · 손님")
+t1 = T(96, 190, 1728, [("cmd", BH["cmd"]), ("err", hb[0]), ("out", hb[-1])], 27, "터미널 · 고객")
 o.append(t1.html())
 sv = [clean(str(l)) for l in BH["server"]]
 i_ = next(k for k, l in enumerate(sv) if l.startswith("psycopg.errors"))
@@ -206,16 +206,16 @@ W("e_target", o, "두 오류 모두 DB에 적힌 번호와 폴더의 파일이 �
 
 NC = SC["nocommit"]
 o = [sec("e_commit")] + head(P7, "commit을 빼먹으면 200이 오고, 표는 그대로예요")
-a, z = fn_range(MENUS, "def replace_menu")
-cl = [l for l in MENUS[a - 1:z] if "commit" not in l and "refresh" not in l]
-e1 = PYED(96, 190, 1728, [], 1, 1, 26, lines=cl, fname="menus.py")
+a, z = fn_range(PRODUCTS, "def replace_product")
+cl = [l for l in PRODUCTS[a - 1:z] if "commit" not in l and "refresh" not in l]
+e1 = PYED(96, 190, 1728, [], 1, 1, 26, lines=cl, fname="products.py")
 o.append(e1.html())
-i_ = e1.find("return menu")
+i_ = e1.find("return product")
 o.append(tag(e1.end(i_) + 40, e1.cy(i_), "앞에 session.commit()이 없어요", lt(RED), 1, 26))
 rows = []
 for r in NC:
     rows += [("cmd", r["cmd"]), ("out", clean(r["out"]))]
-t1 = T(96, e1.top + e1.h + 26, 1728, rows, 25, "터미널 · 손님", attrs=fade(2), min_fs=24)
+t1 = T(96, e1.top + e1.h + 26, 1728, rows, 25, "터미널 · 고객", attrs=fade(2), min_fs=24)
 o.append(t1.html())
 h_ = [k for k, (kk, l) in enumerate(t1.lines) if '"price":5' in l and kk != "cmd"]
 o.append(t1.box(2, h_[0], '"price":5800', OR))
@@ -228,20 +228,20 @@ W("e_commit", o, "commit을 빼먹은 코드는 오류 없이 틀려요. PUT의 
 OV = SC["oldvenv"][1]
 ov = [l for l in clean(OV["out"]).split("\n")]
 o = [sec("e_venv")] + head(P7, "분명히 넣은 패키지가 없다고 하면, 어느 폴더의 것인지 봐요")
-pth = next(l for l in ov if "cafe-api/.venv" in l)
+pth = next(l for l in ov if "shop-api/.venv" in l)
 pth = pth.strip("│ ").strip()
 last_ = next(l for l in reversed(ov) if l.startswith("ModuleNotFoundError"))
-t1 = T(96, 190, 1728, [("cmd", UA["cmd"]), ("ok", " + sqlalchemy==" + PK["sqlalchemy"]), ("dim", "(다른 줄은 줄였어요)"), ("cmd", OV["cmd"]), ("dim", "(위쪽 화면은 줄였어요)"), ("out", pth), ("dim", "(중간 화면은 줄였어요)"), ("err", last_)], 26, "서버 터미널 · ~/cafe-orm")
+t1 = T(96, 190, 1728, [("cmd", UA["cmd"]), ("ok", " + sqlalchemy==" + PK["sqlalchemy"]), ("dim", "(다른 줄은 줄였어요)"), ("cmd", OV["cmd"]), ("dim", "(위쪽 화면은 줄였어요)"), ("out", pth), ("dim", "(중간 화면은 줄였어요)"), ("err", last_)], 26, "서버 터미널 · ~/shop-orm")
 o.append(t1.html())
-i_ = t1.find("cafe-api/.venv")
-o.append(t1.box(1, i_, "/Users/haneul/cafe-api/.venv", RED))
+i_ = t1.find("shop-api/.venv")
+o.append(t1.box(1, i_, "/Users/haneul/shop-api/.venv", RED))
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "옛 폴더의 파이썬", lt(RED), 1, 26))
 o.append(t1.box(1, t1.find("ModuleNotFoundError"), "No module named 'sqlalchemy'", RED))
 yy = t1.top + t1.h + 50
 o.append(fix(yy, m("rm -rf .venv", SRV) + "로 지우고 " + m("uv sync", SRV) + "로 다시 만들어요", 2))
 o.append(note_box(96, yy + 90, 1728, "가상 환경은 언제든 지우고 다시 만들 수 있어요. 무엇을 넣을지는 " + m("pyproject.toml") + "과 " + m("uv.lock") + "에 적혀 있으니까요.", GR, 3, 30))
 o.append(caption(yy + 180, "폴더를 옮기거나 이름을 바꾼 다음에도 똑같이 새로 만들어요", 4, size=34))
-W("e_venv", o, "2파트에서 .venv를 지운 까닭이 이 화면이에요. 복사한 .venv를 그대로 두고 uv add를 하면 새 폴더에 잘 들어가요. 그런데 서버를 켜는 fastapi 명령의 첫 줄에는 옛 폴더의 파이썬이 적혀 있어서, 옛 폴더의 패키지만 찾아요. 오류에 나온 경로를 읽으면 바로 알 수 있어요. cafe-orm에서 켰는데 cafe-api의 .venv가 나와요. 폴더를 옮기거나 이름을 바꿨을 때도 같은 오류가 나요. 이 화면은 main.py 맨 위에 import sqlalchemy를 넣고 돌린 결과예요." + REALN)
+W("e_venv", o, "2파트에서 .venv를 지운 까닭이 이 화면이에요. 복사한 .venv를 그대로 두고 uv add를 하면 새 폴더에 잘 들어가요. 그런데 서버를 켜는 fastapi 명령의 첫 줄에는 옛 폴더의 파이썬이 적혀 있어서, 옛 폴더의 패키지만 찾아요. 오류에 나온 경로를 읽으면 바로 알 수 있어요. shop-orm에서 켰는데 shop-api의 .venv가 나와요. 폴더를 옮기거나 이름을 바꿨을 때도 같은 오류가 나요. 이 화면은 main.py 맨 위에 import sqlalchemy를 넣고 돌린 결과예요." + REALN)
 
 # =====================================================================================================================
 # Part 8
@@ -256,8 +256,8 @@ o.append(t1.mark(1, i_, "create tables", MIG))
 o.append(t1.mark(1, i_ + 1, "add memo", MIG))
 o.append(tag(t1.xs(i_ + 1, t1.lines[i_ + 1][1]) + 40, t1.y(i_ + 1), "우리가 겪은 순서 그대로", lt(MIG), 1, 26))
 yy = t1.top + t1.h + 40
-o.append(table(96, yy, 1728, [("", 300), ("cafe.sql 하나로 할 때", 700), ("변경 파일로 할 때", 728)], [["새 DB", "파일을 넣으면 돼요", "upgrade head"], ["쓰던 DB", "다시 넣으면 주문이 사라져요", "upgrade head. 남은 파일만 실행해요"]], 29, 78, attrs=STAGGER(2, 110), colors={(1, 1): RED, (0, 2): GR, (1, 2): GR}))
-W("fresh", o, "새 동료의 DB는 비어 있어요. 코드를 받고 upgrade head를 치면 두 파일이 차례로 실행돼서 우리와 같은 표가 돼요. 이미 쓰던 DB에서는 같은 명령이 남은 파일만 실행해요. 상태가 달라도 치는 명령이 같아요. 그래서 다음부터 cafe.sql은 표를 만드는 데 쓰지 않아요. 둘 다 고치면 언젠가 어긋나거든요. 처음에 넣을 메뉴처럼 데이터만 담은 파일은 따로 둬요. 두 사람이 같은 날 변경 파일을 하나씩 만들면 끝이 두 개가 돼서 upgrade head가 거절해요. alembic heads로 보고 alembic merge로 합치거나, 한쪽 파일을 다시 만들어요. 위 화면의 alembic 출력은 빈 DB orm_new에서 얻었고, git pull origin main과 uv sync는 순서를 보여 주려고 적었어요. pull이 Need to specify how to reconcile divergent branches로 멈추면 git config --global pull.rebase false를 한 번 치고 다시 받아요." + ALEMN + PSQLN)
+o.append(table(96, yy, 1728, [("", 300), ("shop.sql 하나로 할 때", 700), ("변경 파일로 할 때", 728)], [["새 DB", "파일을 넣으면 돼요", "upgrade head"], ["쓰던 DB", "다시 넣으면 주문이 사라져요", "upgrade head. 남은 파일만 실행해요"]], 29, 78, attrs=STAGGER(2, 110), colors={(1, 1): RED, (0, 2): GR, (1, 2): GR}))
+W("fresh", o, "새 동료의 DB는 비어 있어요. 코드를 받고 upgrade head를 치면 두 파일이 차례로 실행돼서 우리와 같은 표가 돼요. 이미 쓰던 DB에서는 같은 명령이 남은 파일만 실행해요. 상태가 달라도 치는 명령이 같아요. 그래서 다음부터 shop.sql은 표를 만드는 데 쓰지 않아요. 둘 다 고치면 언젠가 어긋나거든요. 처음에 넣을 상품처럼 데이터만 담은 파일은 따로 둬요. 두 사람이 같은 날 변경 파일을 하나씩 만들면 끝이 두 개가 돼서 upgrade head가 거절해요. alembic heads로 보고 alembic merge로 합치거나, 한쪽 파일을 다시 만들어요. 위 화면의 alembic 출력은 빈 DB orm_new에서 얻었고, git pull origin main과 uv sync는 순서를 보여 주려고 적었어요. pull이 Need to specify how to reconcile divergent branches로 멈추면 git config --global pull.rebase false를 한 번 치고 다시 받아요." + ALEMN + PSQLN)
 
 o = [sec("deploy")] + head(P8, "배포할 때는 표를 먼저 올리고, 그다음 새 코드를 켜요")
 ST_ = [("1", "백업", "서비스 DB를 따로 저장해요", GRAY), ("2", "alembic upgrade head", "한 번만 실행해요", MIG), ("3", "새 코드로 서버 켜기", "memo를 읽고 써요", GR)]
@@ -269,7 +269,7 @@ for k, (n_, t_, s_, c_) in enumerate(ST_):
 o.append(note_box(96, 480, 830, b("2번이 먼저인 까닭") + "<br>열이 하나 더 있어도 옛 코드는 잘 돌아요. 반대로 새 코드가 먼저 켜지면 7파트의 500이 나요.", MIG, 4, 30))
 o.append(note_box(990, 480, 834, b("서버를 켤 때마다 실행하지 않아요") + "<br>서버를 여러 대 켜면 같은 파일을 동시에 실행하려고 해요. 켜기 전에 따로 한 번만 해요.", OR, 4, 30))
 o.append(table(96, 690, 1728, [("바꾸는 것", 520), ("안전한 순서", 1208)], [["열 더하기", "표를 올리고, 새 코드를 켜요. server_default가 있으면 옛 코드의 INSERT도 통과해요"], ["열 지우기", "그 열을 안 쓰는 코드를 먼저 켜고, 다음 배포에서 지워요"]], 28, 92, attrs=STAGGER(5, 110)))
-W("deploy", o, "배포 순서는 표가 먼저, 코드가 나중이에요. memo 열이 생겨도 옛 코드는 그 열을 모르고 지나가요. INSERT에 memo가 없어도 server_default가 채워 줘요. 반대로 코드를 먼저 켜면 없는 열을 찾다가 500이 나요. 열을 지울 때는 거꾸로예요. 쓰지 않는 코드부터 켜고 나중에 지워요. FastAPI 공식 문서도 서비스에서는 앱을 켜기 전에 도는 별도의 스크립트로 변경 파일을 실행하라고 적었어요. 표가 크면 열을 바꾸는 동안 다른 요청이 기다릴 수 있으니, 손님이 적은 시간에 해요. 배포 자체는 19강과 클라우드 과목에서 배워요. 이 장은 설명이고 실제 서비스에 배포해 본 결과는 아니에요. FastAPI 문서는 SQL (Relational) Databases 쪽을 2026년 12월 30일에 확인했어요.")
+W("deploy", o, "배포 순서는 표가 먼저, 코드가 나중이에요. memo 열이 생겨도 옛 코드는 그 열을 모르고 지나가요. INSERT에 memo가 없어도 server_default가 채워 줘요. 반대로 코드를 먼저 켜면 없는 열을 찾다가 500이 나요. 열을 지울 때는 거꾸로예요. 쓰지 않는 코드부터 켜고 나중에 지워요. FastAPI 공식 문서도 서비스에서는 앱을 켜기 전에 도는 별도의 스크립트로 변경 파일을 실행하라고 적었어요. 표가 크면 열을 바꾸는 동안 다른 요청이 기다릴 수 있으니, 고객이 적은 시간에 해요. 배포 자체는 19강과 클라우드 과목에서 배워요. 이 장은 설명이고 실제 서비스에 배포해 본 결과는 아니에요. FastAPI 문서는 SQL (Relational) Databases 쪽을 2026년 12월 30일에 확인했어요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -289,12 +289,12 @@ for k, (t_, s_, c_) in enumerate((("tables.py 고치기", "클래스에 한 줄"
     o.append(nbox(x, 200, 396, 140, t_, c_, s_, k + 1, fs=30))
     if k:
         o.append(arrow(x - 44, 270, x - 6, 270, GRAY, k + 1, 6, 18))
-RCP = [("메뉴 읽기", "conn.execute(\"SELECT …\")", "session.scalars(select(MenuRow))"), ("저장", "함수가 끝나면 저절로", "session.commit()"), ("표 바꾸기", "cafe.sql 다시 넣기", "alembic upgrade head"), ("있던 주문", "모두 사라져요", "그대로 남아요"), ("테스트", "23개", "24개. 요청 사항까지")]
+RCP = [("상품 읽기", "conn.execute(\"SELECT …\")", "session.scalars(select(ProductRow))"), ("저장", "함수가 끝나면 저절로", "session.commit()"), ("표 바꾸기", "shop.sql 다시 넣기", "alembic upgrade head"), ("있던 주문", "모두 사라져요", "그대로 남아요"), ("테스트", "23개", "24개. 요청 사항까지")]
 o.append(table(96, 390, 1728, [("", 380), ("13강", 620), ("14강", 728)], [[e(c) for c in r] for r in RCP], 27, 68, attrs=STAGGER(5, 80), colors={(r, 2): SRV for r in range(len(RCP))}, mono_cols=(1, 2)))
 o.append(f'<div{rise(6)} style="position:absolute;left:96px;top:826px;width:1728px;height:140px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "해 보기")
          + p(f"font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", "users 표에 비워도 되는 phone 열을 더해 보세요. 이번에는 server_default가 없어도 될지 먼저 적어 보고 실행해요.") + '</div>')
-W("recap", o, "표를 바꾸는 일이 네 단계로 정리됐어요. 클래스를 고치고, 파일을 만들고, 읽고, 테스트용 DB부터 올려요. 아래 표는 13강과 바뀐 곳이에요. 손님이 보는 주소와 응답은 그대로이고, 표를 바꿔도 주문이 남아요. 해 볼 거리는 phone 열이에요. 비워도 되는 열이면 있던 줄에 NULL이 들어갈 수 있으니 기본값이 필요한지 생각해 보세요. 다음 15강은 다시 ~/cafe-api에서, 여러 요청이 한꺼번에 올 때를 다뤄요. 오늘 만든 ~/cafe-orm은 지우지 말고 두었다가 견줘 보세요.")
+W("recap", o, "표를 바꾸는 일이 네 단계로 정리됐어요. 클래스를 고치고, 파일을 만들고, 읽고, 테스트용 DB부터 올려요. 아래 표는 13강과 바뀐 곳이에요. 고객이 보는 주소와 응답은 그대로이고, 표를 바꿔도 주문이 남아요. 해 볼 거리는 phone 열이에요. 비워도 되는 열이면 있던 줄에 NULL이 들어갈 수 있으니 기본값이 필요한지 생각해 보세요. 다음 15강은 다시 ~/shop-api에서, 여러 요청이 한꺼번에 올 때를 다뤄요. 오늘 만든 ~/shop-orm은 지우지 말고 두었다가 견줘 보세요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", RED, "표를 다시 만들면 주문이 사라져요", "wipe", "plan"), ("Code", GR, "표를 파이썬 클래스로 적기", "copy", "session"),

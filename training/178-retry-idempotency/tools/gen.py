@@ -415,7 +415,7 @@ cov.append(term(c1[1:5], 960, 236, 780, size=30, tid="cov-1", title="답이 안 
 cov.append(term(c2[1:4], 960, 580, 780, size=30, tid="cov-2", title="키를 붙여 세 번 보낸 뒤", extra="background:#262D3A"))
 cov.append(shine(2, "cov-2"))
 RECTS.clear()
-W("cover", cov, "답이 안 왔다고 저장이 안 된 것은 아니에요. 위 표는 답이 안 와서 같은 주문을 한 번 더 보낸 결과예요. 손님은 한 번 주문했는데 주문이 두 건이 됐어요. 아래 표는 주문에 키를 붙여 세 번 보낸 결과예요. 세 번 다 저장하러 갔지만 표에는 한 건만 남았어요. 오늘은 위 화면을 직접 만들어 보고, 아래 화면이 되게 고쳐요. " + RUN, ("intro", "들어가기"))
+W("cover", cov, "답이 안 왔다고 저장이 안 된 것은 아니에요. 위 표는 답이 안 와서 같은 주문을 한 번 더 보낸 결과예요. 고객은 한 번 주문했는데 주문이 두 건이 됐어요. 아래 표는 주문에 키를 붙여 세 번 보낸 결과예요. 세 번 다 저장하러 갔지만 표에는 한 건만 남았어요. 오늘은 위 화면을 직접 만들어 보고, 아래 화면이 되게 고쳐요. " + RUN, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- part 1 ----------
@@ -423,7 +423,7 @@ EB1 = "1. 답만 잃어버린 주문"
 o = [sec("story")] + head(EB1, "주문 버튼을 눌렀는데 답이 안 와요", BL)
 btn = lambda t, c: p(f"width:100%;height:84px;border-radius:18px;background:{c};color:#FFFFFF;font-size:32px;font-weight:900;line-height:84px;text-align:center", t)
 big = lambda t, c=INK: p(f"font-size:34px;font-weight:700;line-height:1.5;color:{c};text-align:center", t)
-o.append(phone(L, 210, 400, 520, "1. 주문해요", '<div style="flex:1"></div>' + big("아메리카노 2잔<br>9,000원") + '<div style="flex:1"></div>' + btn("주문하기", BL), "ph-1"))
+o.append(phone(L, 210, 400, 520, "1. 주문해요", '<div style="flex:1"></div>' + big("스프링노트 2개<br>9,000원") + '<div style="flex:1"></div>' + btn("주문하기", BL), "ph-1"))
 o.append(phone(560, 210, 400, 520, "2. 기다려요", '<div style="flex:1"></div>' + big("답이 오지 않았어요.<br>다시 시도해 주세요.", RED) + '<div style="flex:1"></div>' + btn("다시 주문하기", RED), "ph-2", 1))
 o.append(arr(508, 470, 546, 470, GRAY, 1))
 o.append(lab(1050, 236, "첫 번째 주문은<br>들어갔을까요?", INK, 60, order=1, lid="q"))
@@ -432,14 +432,14 @@ o.append(lab(1050, 500, "들어갔다면 다시 누르는 순간 두 건이 돼�
 o.append(lab(1050, 610, "이 화면만 보고는 알 수 없어요.", RED, 44, order=3))
 o.append(progress(1))
 o.append(lab(L, 810, "FastAPI 2강에서는 버튼을 막아서 두 번 누르는 것을 줄였어요.", INK, 38))
-o.append(lab(L, 872, "답이 안 오면 버튼을 막아도 소용없어요. 손님은 결국 다시 보내요.", INK, 38))
-W("story", o, "첫 번째 주문이 들어갔는지는 이 화면만 봐서는 몰라요. 손님에게 물어봐요. 다시 누를래요, 말래요? 들어가지 않았다면 다시 눌러야 커피가 나와요. 들어갔다면 다시 누르는 순간 네 잔이 돼요. FastAPI 2강에서는 요청이 끝날 때까지 버튼을 막아 두라고 했어요. 그건 빠르게 두 번 누르는 것을 막아 줘요. 하지만 답이 영영 안 오면 버튼을 다시 열어 줄 수밖에 없고, 손님은 다시 보내요. 사람 대신 프로그램이 보내도 똑같아요.", ("lost", "답만 잃어버린 주문"))
+o.append(lab(L, 872, "답이 안 오면 버튼을 막아도 소용없어요. 고객은 결국 다시 보내요.", INK, 38))
+W("story", o, "첫 번째 주문이 들어갔는지는 이 화면만 봐서는 몰라요. 고객에게 물어봐요. 다시 누를래요, 말래요? 들어가지 않았다면 다시 눌러야 문구가 나와요. 들어갔다면 다시 누르는 순간 네 개가 돼요. FastAPI 2강에서는 요청이 끝날 때까지 버튼을 막아 두라고 했어요. 그건 빠르게 두 번 누르는 것을 막아 줘요. 하지만 답이 영영 안 오면 버튼을 다시 열어 줄 수밖에 없고, 고객은 다시 보내요. 사람 대신 프로그램이 보내도 똑같아요.", ("lost", "답만 잃어버린 주문"))
 
-o = [sec("cut")] + head(EB1, "어디에서 끊겨도 손님에게는 똑같이 보여요", BL)
+o = [sec("cut")] + head(EB1, "어디에서 끊겨도 고객에게는 똑같이 보여요", BL)
 X = (330, 760, 1130)  # customer, server, table
-for x, t, c in zip(X, ("손님", "서버", "표"), (BL, GR, PUR)):
+for x, t, c in zip(X, ("고객", "서버", "표"), (BL, GR, PUR)):
     o.append(lab(x - 100, 200, t, c, 38, w=200, align="center"))
-o += [lab(1290, 200, "표에 있나요?", INK, 32, w=240, align="center"), lab(1570, 200, "손님이 보는 것", INK, 32, w=254, align="center")]
+o += [lab(1290, 200, "표에 있나요?", INK, 32, w=240, align="center"), lab(1570, 200, "고객이 보는 것", INK, 32, w=254, align="center")]
 CUTS = [("가는 길에 끊김", 0, "없어요"), ("저장하다 멈춤", 1, "없어요"), ("돌아오는 길에 끊김", 2, "있어요")]
 for i, (t, cut, saved) in enumerate(CUTS):
     y = 262 + i * 214
@@ -459,12 +459,12 @@ for i, (t, cut, saved) in enumerate(CUTS):
     o.append(p(f"position:absolute;left:1570px;top:{y + 94}px;width:254px;font-size:34px;font-weight:700;text-align:center;color:{INK}", "답 없음", bi("fade", 1)))
 o.append(hair(L, 262 + 3 * 214, 1728))
 o.append(lab(L, 930, "셋째 줄이 오늘의 문제예요. 저장은 끝났는데 답만 사라졌어요.", INK, 38, order=3))
-W("cut", o, "손님은 답이 안 왔다는 것만 알아요. 첫 줄은 요청이 서버에 닿지 못했어요. 둘째 줄은 서버가 저장하다가 멈췄어요. SQL 8강에서 본 것처럼 COMMIT까지 못 간 변경은 버려져서 표에 남지 않아요. 셋째 줄은 저장이 끝났는데 답이 돌아오는 길에 사라졌어요. 앞의 둘은 다시 보내야 하고, 셋째는 다시 보내면 두 건이 돼요. 그런데 손님 화면은 셋 다 똑같아요. 그래서 손님은 마음 놓고 다시 보내고, 서버가 이미 받은 주문인지 알아보게 만들 거예요.")
+W("cut", o, "고객은 답이 안 왔다는 것만 알아요. 첫 줄은 요청이 서버에 닿지 못했어요. 둘째 줄은 서버가 저장하다가 멈췄어요. SQL 8강에서 본 것처럼 COMMIT까지 못 간 변경은 버려져서 표에 남지 않아요. 셋째 줄은 저장이 끝났는데 답이 돌아오는 길에 사라졌어요. 앞의 둘은 다시 보내야 하고, 셋째는 다시 보내면 두 건이 돼요. 그런데 고객 화면은 셋 다 똑같아요. 그래서 고객은 마음 놓고 다시 보내고, 서버가 이미 받은 주문인지 알아보게 만들 거예요.")
 
 o = [sec("flow")] + head(EB1, "오늘 쓰는 것은 파일 네 개와 표 두 개예요", BL)
 o.append(slab(L, 270, 480, 200, m("send_order.py", OR, 36), "키를 붙이고<br>기다렸다 다시 보내요", OR, "f-send"))
 o.append(slab(720, 270, 480, 200, m("save.py", PUR, 36), "같은 키는<br>한 번만 저장해요", PUR, "f-save"))
-o.append(slab(1344, 270, 480, 200, m("cafe_order", GR, 36), "주문 하나에 한 줄<br>키 칸에 UNIQUE", GR, "f-tab"))
+o.append(slab(1344, 270, 480, 200, m("shop_order", GR, 36), "주문 하나에 한 줄<br>키 칸에 UNIQUE", GR, "f-tab"))
 o.append(arr(590, 370, 704, 370, OR))
 o.append(arr(1214, 370, 1328, 370, PUR))
 o.append(lab(596, 302, "주문과 키", OR, 26))
@@ -486,8 +486,8 @@ data = [[num_("1", GR), "서버", m("uv run order_server.py", GR, 30), "주문�
         [num_("2", OR), "명령", m("curl ...  uv run ...", OR, 30), "주문을 보내요"],
         [num_("3", PUR), "psql", m("docker exec -it my-pg psql ...", PUR, 30), "표를 들여다봐요. 끄지 않고 계속 써요"]]
 o += rows(L, 520, 1728, data, [(0, 80, ""), (90, 130, f"font-size:36px;font-weight:900;color:{INK}"), (230, 600, ""), (850, 878, f"font-size:30px;color:{SUB}")], 116)
-o.append(lab(L, 892, f'psql은 SQL 9강까지 쓰던 {m("my-pg", PUR, 34)}의 {m("shop_demo", PUR, 34)}에 접속해요.<br>주문을 담을 {m("cafe_order", PUR, 34)} 표도 해설 1단계의 {m("CREATE TABLE", PUR, 34)}로 먼저 만들어요.', INK, 36))
-W("ready", o, "새 폴더 retry-lab을 만들고 psycopg를 넣어요. SQL 9강에서 만든 sports-app은 그대로 둬요. 터미널은 세 개를 써요. 첫째는 서버예요. 서버는 켤 때 save.py를 읽으니까, save.py를 고치면 Ctrl+C로 끄고 다시 켜야 해요. 둘째에서 주문을 보내고, 셋째 psql에서 표를 봐요. psql은 docker exec -it my-pg psql -U postgres -d shop_demo로 들어가고 수업이 끝날 때까지 켜 둬요. 들어가면 해설 1단계의 CREATE TABLE로 cafe_order 표부터 만들어요. 칸은 id, menu_id, qty 세 개예요. " + RUN)
+o.append(lab(L, 892, f'psql은 SQL 9강까지 쓰던 {m("my-pg", PUR, 34)}의 {m("shop_demo", PUR, 34)}에 접속해요.<br>주문을 담을 {m("shop_order", PUR, 34)} 표도 해설 1단계의 {m("CREATE TABLE", PUR, 34)}로 먼저 만들어요.', INK, 36))
+W("ready", o, "새 폴더 retry-lab을 만들고 psycopg를 넣어요. SQL 9강에서 만든 sports-app은 그대로 둬요. 터미널은 세 개를 써요. 첫째는 서버예요. 서버는 켤 때 save.py를 읽으니까, save.py를 고치면 Ctrl+C로 끄고 다시 켜야 해요. 둘째에서 주문을 보내고, 셋째 psql에서 표를 봐요. psql은 docker exec -it my-pg psql -U postgres -d shop_demo로 들어가고 수업이 끝날 때까지 켜 둬요. 들어가면 해설 1단계의 CREATE TABLE로 shop_order 표부터 만들어요. 칸은 id, product_id, qty 세 개예요. " + RUN)
 
 o = [sec("lost")] + head(EB1, "실패로 보였는데 표에는 두 건이에요", BL)
 ls = ses("lost")
@@ -499,8 +499,8 @@ o.append(under(3, sv, 0, sv[0][1], L, 500, 28, T_CMD))
 hd, bd = dbrows("lost-db")
 o.append(table(1140, 500, 684, hd, bd, (40, 200, 460), hot={0: RED, 1: RED}, tid="tb", attrs=bi("rise", 3)))
 o.append(lab(L, 800, "서버의 첫 줄이 이미 201이에요. 저장한 다음 답이 늦어졌어요.", INK, 38, order=2))
-o.append(lab(L, 866, "손님은 1초만 기다리고 끊었고, 같은 주문을 또 보냈어요.", INK, 38, order=3))
-W("lost", o, "첫 줄에서 curl은 실패라고 말하는데 주문은 이미 저장됐어요. 서버를 slow 1로 켜면 처음 한 번은 저장한 뒤 3초 늦게 답해요. curl의 --max-time 1은 1초까지만 기다리라는 뜻이에요. 그래서 curl은 Operation timed out, 시간이 지났다고 알려 주고 끊어요. 서버 터미널을 보면 첫 줄에 201과 1번 주문이 있어요. 저장은 끝난 거예요. 손님은 모르니까 한 번 더 보내고, 표에는 똑같은 주문이 두 건이 돼요. " + RUN)
+o.append(lab(L, 866, "고객은 1초만 기다리고 끊었고, 같은 주문을 또 보냈어요.", INK, 38, order=3))
+W("lost", o, "첫 줄에서 curl은 실패라고 말하는데 주문은 이미 저장됐어요. 서버를 slow 1로 켜면 처음 한 번은 저장한 뒤 3초 늦게 답해요. curl의 --max-time 1은 1초까지만 기다리라는 뜻이에요. 그래서 curl은 Operation timed out, 시간이 지났다고 알려 주고 끊어요. 서버 터미널을 보면 첫 줄에 201과 1번 주문이 있어요. 저장은 끝난 거예요. 고객은 모르니까 한 번 더 보내고, 표에는 똑같은 주문이 두 건이 돼요. " + RUN)
 
 # ---------- part 2 ----------
 EB2 = "2. ON CONFLICT"
@@ -512,9 +512,9 @@ dp = ses("dup")
 o.append(term(dp, L, 480, 1420, size=28, tid="t-dup", title="psql"))
 o.append(lab(1556, 580, "처음은 들어가고", GR, 34))
 o.append(lab(1556, 700, "같은 키는<br>막혀요", RED, 34))
-o.append(lab(L, 900, "한 건만 남긴 하는데, 다시 보낸 손님은 오류를 받아요.", INK, 38, order=1))
+o.append(lab(L, 900, "한 건만 남긴 하는데, 다시 보낸 고객은 오류를 받아요.", INK, 38, order=1))
 o.append(progress(2))
-W("dup", o, "표가 스스로 두 번째를 막게 하려면 UNIQUE를 걸면 돼요. SQL 2강에서 배운 그 UNIQUE예요. 먼저 연습하던 두 건을 비우고, idem_key라는 칸을 더해요. idem은 같다는 뜻으로 자주 쓰는 말이고, 주문마다 다른 글자를 적는 칸이에요. NOT NULL도 걸어서 키 없는 주문은 아예 못 들어오게 해요. 같은 k-1을 두 번 넣으면 두 번째는 duplicate key 오류로 막혀요. 두 건이 되는 일은 사라졌지만, 다시 보낸 손님은 오류를 받아요. 이미 받은 주문이라고 부드럽게 넘어가고 싶어요. " + RUN, ("conflict", "ON CONFLICT"))
+W("dup", o, "표가 스스로 두 번째를 막게 하려면 UNIQUE를 걸면 돼요. SQL 2강에서 배운 그 UNIQUE예요. 먼저 연습하던 두 건을 비우고, idem_key라는 칸을 더해요. idem은 같다는 뜻으로 자주 쓰는 말이고, 주문마다 다른 글자를 적는 칸이에요. NOT NULL도 걸어서 키 없는 주문은 아예 못 들어오게 해요. 같은 k-1을 두 번 넣으면 두 번째는 duplicate key 오류로 막혀요. 두 건이 되는 일은 사라졌지만, 다시 보낸 고객은 오류를 받아요. 이미 받은 주문이라고 부드럽게 넘어가고 싶어요. " + RUN, ("conflict", "ON CONFLICT"))
 
 o = [sec("nothing")] + head(EB2, "ON CONFLICT DO NOTHING은 겹치면 조용히 넘어가요", GR)
 nt = ses("nothing")
@@ -539,7 +539,7 @@ o.append(frame(1, r2, 6, "6", 976, 196, 26, T_OK))
 o.append(lab(L, 700, f'파이썬에서는 {m("fetchone()", INK, 34)}이 {m("None", RED, 34)}이면 이미 받은 주문이에요.', INK, 40, order=1))
 o.append(lab(L, 772, "그때 그 키로 SELECT를 한 번 더 해서 처음 저장한 번호를 찾아요.", INK, 40, order=2))
 o.append(why("줄 수를 세지 않아도, 돌아온 줄이 있는지로 새 주문을 구별해요.", GR))
-W("returning", o, "이미 있어서 건너뛴 주문은 RETURNING에 줄이 하나도 안 나와요. RETURNING은 SQL 1강에서 바뀐 줄을 바로 볼 때 썼어요. 정말로 넣은 줄만 돌려주기 때문에, 0줄이면 이미 있던 키라는 뜻이에요. 파이썬에서는 fetchone이 None을 돌려줘요. 다시 보낸 손님에게도 주문 번호를 알려 줘야 하니까, 그때는 그 키로 SELECT를 한 번 더 해서 처음에 저장한 번호를 찾아와요. " + RUN)
+W("returning", o, "이미 있어서 건너뛴 주문은 RETURNING에 줄이 하나도 안 나와요. RETURNING은 SQL 1강에서 바뀐 줄을 바로 볼 때 썼어요. 정말로 넣은 줄만 돌려주기 때문에, 0줄이면 이미 있던 키라는 뜻이에요. 파이썬에서는 fetchone이 None을 돌려줘요. 다시 보낸 고객에게도 주문 번호를 알려 줘야 하니까, 그때는 그 키로 SELECT를 한 번 더 해서 처음에 저장한 번호를 찾아와요. " + RUN)
 
 o = [sec("gap")] + head(EB2, "번호가 건너뛰어도 주문이 사라진 게 아니에요", GR)
 hd, bd = dbrows("gap")
@@ -568,34 +568,34 @@ W("wait", o, "같은 키 두 개가 동시에 오면 뒤에 온 쪽이 기다려
 o = [sec("target")] + head(EB2, "UNIQUE가 없는 열을 괄호에 적으면 오류예요", GR)
 tg = ses("target")
 o.append(term(tg, L, 200, 1728, size=30, tid="t-tg", title="psql"))
-o.append(under(1, tg, 2, "(menu_id)", L, 200, 30, T_ERR))
-o.append(lab(L, 550, "menu_id는 여러 주문이 같은 값을 가질 수 있는 열이에요.", INK, 40, order=1))
+o.append(under(1, tg, 2, "(product_id)", L, 200, 30, T_ERR))
+o.append(lab(L, 550, "product_id는 여러 주문이 같은 값을 가질 수 있는 열이에요.", INK, 40, order=1))
 o.append(lab(L, 620, "겹치는지 볼 기준이 없으니 PostgreSQL이 받지 않아요.", INK, 40, order=1))
 data = [[m("ON CONFLICT (idem_key)", GR, 32), "PRIMARY KEY나 UNIQUE를 건 열"], [m("ON CONFLICT (a, b)", GR, 32), "UNIQUE (a, b)처럼 함께 건 열"]]
 o += rows(L, 730, 1728, data, [(0, 640, ""), (660, 1000, f"font-size:34px;color:{INK}")], 96, order_of=lambda i: 2)
-W("target", o, "이 오류가 나오면 괄호 안의 열에 UNIQUE가 걸려 있는지부터 봐요. 메시지는 ON CONFLICT에 맞는 unique 제약이 없다는 뜻이에요. menu_id는 여러 주문이 같은 값을 가질 수 있어서 겹쳤다고 말할 기준이 없어요. 괄호에는 PRIMARY KEY나 UNIQUE를 건 열만 적어요. 두 열에 함께 UNIQUE를 걸었다면 괄호에도 두 열을 함께 적어요. " + RUN)
+W("target", o, "이 오류가 나오면 괄호 안의 열에 UNIQUE가 걸려 있는지부터 봐요. 메시지는 ON CONFLICT에 맞는 unique 제약이 없다는 뜻이에요. product_id는 여러 주문이 같은 값을 가질 수 있어서 겹쳤다고 말할 기준이 없어요. 괄호에는 PRIMARY KEY나 UNIQUE를 건 열만 적어요. 두 열에 함께 UNIQUE를 걸었다면 괄호에도 두 열을 함께 적어요. " + RUN)
 
 # ---------- part 3 ----------
 EB3 = "3. 멱등 키"
 o = [sec("key")] + head(EB3, "주문 하나에 키 하나, 다시 보낼 때도 같은 키예요", PUR)
-o.append(codebox("요청", [(None, "POST /orders HTTP/1.1"), (None, 'Idempotency-Key: "lab-1"'), (None, "Content-Type: application/json"), (None, ""), (None, '{"menuId": 1, "qty": 2}')], L, 200, 900, 36, fid="c-req", hot={}, sql=False))
+o.append(codebox("요청", [(None, "POST /orders HTTP/1.1"), (None, 'Idempotency-Key: "lab-1"'), (None, "Content-Type: application/json"), (None, ""), (None, '{"productId": 1, "qty": 2}')], L, 200, 900, 36, fid="c-req", hot={}, sql=False))
 o.append(pen_box(1, L + 60, 200 + 76 + lh(36) + 2, 560, lh(36) - 6, PUR))
 o.append(lab(1060, 226, "멱등", PUR, 60))
 o.append(lab(1060, 320, "여러 번 해도<br>한 번 한 것과 결과가 같다", INK, 40))
 o.append(lab(1060, 450, "PUT과 DELETE는 원래 그래요.<br>POST는 키를 붙여서 그렇게 만들어요.", SUB, 32))
-data = [["손님이 주문할 때 한 번 만들어요", "답이 안 와서 다시 보내면 <b>같은 키</b>", "새 주문이면 <b>새 키</b>"]]
+data = [["고객이 주문할 때 한 번 만들어요", "답이 안 와서 다시 보내면 <b>같은 키</b>", "새 주문이면 <b>새 키</b>"]]
 for k, (x, t, d) in enumerate(((L, "처음 보낼 때", "키를 하나 만들어요"), (L + 600, "답이 없어 다시 보낼 때", "같은 키를 그대로 써요"), (L + 1200, "새로 주문할 때", "새 키를 만들어요"))):
     o.append(lab(x, 690, t, PUR if k == 1 else INK, 38, order=2))
     o.append(lab(x, 750, d, SUB, 34, order=2))
     if k:
         o.append(hair(x - 40, 690, 2, order=2, h=110))
-o.append(why("서버는 키만 보고 같은 주문인지 알아요. 메뉴와 수량이 같다고 같은 주문은 아니에요.", PUR))
+o.append(why("서버는 키만 보고 같은 주문인지 알아요. 상품과 수량이 같다고 같은 주문은 아니에요.", PUR))
 o.append(progress(3))
-W("key", o, "주문마다 하나씩 붙이는 이 글자를 멱등 키라고 불러요. 멱등은 여러 번 해도 한 번 한 것과 결과가 같다는 뜻이에요. FastAPI 2강에서 PUT과 DELETE는 두 번 보내도 결과가 같다고 했어요. HTTP 규격이 그렇게 정해 둔 메서드예요. POST는 그렇지 않아서 키를 붙여 직접 만들어요. 메뉴와 수량이 같은 주문이 또 왔다고 같은 주문으로 보면 안 돼요. 친구 둘이 똑같이 아메리카노 두 잔을 시킬 수 있어요. 키는 요청 헤더 Idempotency-Key에 적어요. 이 이름은 2026년 12월 23일에 아직 표준이 아니고, 인터넷 표준을 정하는 IETF에서 초안 9판까지 나와 있어요. 초안은 값을 큰따옴표로 감싸라고 해서 우리도 그렇게 적어요. 수업에서는 읽기 쉽게 lab-1처럼 짧게 적고, 4파트부터는 uuid로 만들어요.", ("key", "멱등 키"))
+W("key", o, "주문마다 하나씩 붙이는 이 글자를 멱등 키라고 불러요. 멱등은 여러 번 해도 한 번 한 것과 결과가 같다는 뜻이에요. FastAPI 2강에서 PUT과 DELETE는 두 번 보내도 결과가 같다고 했어요. HTTP 규격이 그렇게 정해 둔 메서드예요. POST는 그렇지 않아서 키를 붙여 직접 만들어요. 상품과 수량이 같은 주문이 또 왔다고 같은 주문으로 보면 안 돼요. 친구 둘이 똑같이 스프링노트 두 개를 시킬 수 있어요. 키는 요청 헤더 Idempotency-Key에 적어요. 이 이름은 2026년 12월 23일에 아직 표준이 아니고, 인터넷 표준을 정하는 IETF에서 초안 9판까지 나와 있어요. 초안은 값을 큰따옴표로 감싸라고 해서 우리도 그렇게 적어요. 수업에서는 읽기 쉽게 lab-1처럼 짧게 적고, 4파트부터는 uuid로 만들어요.", ("key", "멱등 키"))
 
 SV = "src/save.py"
 o = [sec("save")] + head(EB3, "save.py는 넣어 보고, 안 들어갔으면 처음 주문을 찾아요", PUR)
-n1, n2, n3, n4 = find(SV, "if not key"), find(SV, "ON CONFLICT"), find(SV, "if row is None"), find(SV, "!= (menu_id, qty)")
+n1, n2, n3, n4 = find(SV, "if not key"), find(SV, "ON CONFLICT"), find(SV, "if row is None"), find(SV, "!= (product_id, qty)")
 sl = [(n, t if n != 2 else t.split(" 같은 키는")[0] + '"""') for n, t in stage(SV, 1, len(STAGES[SV].split("\n")))]
 o.append(codebox("save.py", sl, L, 190, 1290, 24, fid="c-save", hot={n1: (RED, 1), n1 + 1: (RED, 1), n2: (GR, 2), n2 + 1: (GR, 2), n3: (BL, 3), n4: (OR, 4), n4 + 1: (OR, 4)}))
 at = lambda n: 190 + 76 + (n - 1) * lh(24)
@@ -604,7 +604,7 @@ o.append(lab(1430, at(n2) - 6, "같은 키가 있으면<br>새로 넣지 않고 
 o.append(lab(1430, at(n3) - 4, "0줄이면 처음 저장한<br>주문을 찾아요", BL, 32, order=3))
 o.append(lab(1430, at(n4) - 4, "내용이 다르면 422", OR, 32, order=4))
 o.append(lab(1430, at(n4) + 60, "다시 온 주문도<br>처음과 같은 답이에요", INK, 32, order=4))
-W("save", o, "넣기부터 하고, 안 들어갔을 때만 찾아봐요. 키가 없으면 다시 와도 알아볼 수 없으니 400으로 돌려보내요. 가운데가 앞에서 연습한 INSERT예요. 새 주문이면 row에 번호가 들어 있고, 이미 있던 키면 row가 None이에요. None이면 그 키로 처음 저장한 줄을 찾아와요. 찾은 주문의 메뉴나 수량이 지금 온 것과 다르면 422를 돌려줘요. 마지막 return은 새 주문이든 다시 온 주문이든 똑같아요. 손님은 처음 답을 못 받았으니, 처음에 보내려던 답을 다시 주는 거예요. with 연결은 서버 파일이 열어 줘요. SQL 9강처럼 with를 나갈 때 COMMIT해요.")
+W("save", o, "넣기부터 하고, 안 들어갔을 때만 찾아봐요. 키가 없으면 다시 와도 알아볼 수 없으니 400으로 돌려보내요. 가운데가 앞에서 연습한 INSERT예요. 새 주문이면 row에 번호가 들어 있고, 이미 있던 키면 row가 None이에요. None이면 그 키로 처음 저장한 줄을 찾아와요. 찾은 주문의 상품이나 수량이 지금 온 것과 다르면 422를 돌려줘요. 마지막 return은 새 주문이든 다시 온 주문이든 똑같아요. 고객은 처음 답을 못 받았으니, 처음에 보내려던 답을 다시 주는 거예요. with 연결은 서버 파일이 열어 줘요. SQL 9강처럼 with를 나갈 때 COMMIT해요.")
 
 o = [sec("three")] + head(EB3, "같은 주문을 세 번 보내도 한 건이에요", PUR)
 th = ses("three")
@@ -616,8 +616,8 @@ o.append(lab(1080, 572, "표에는 한 건", GR, 56, order=2))
 o.append(lab(1080, 664, "서버는 세 번 다 저장하러 갔어요.", INK, 34, order=2))
 o.append(lab(L, 800, "두 번은 답을 못 받았지만 셋째 답에 처음 주문의 번호 1이 왔어요.", INK, 38, order=2))
 o.append(lab(L, 866, "이제 답이 안 오면 걱정 없이 다시 보내도 돼요.", INK, 38, order=2))
-o.append(lab(L, 944, f'치기 전에 psql에서 {m("TRUNCATE cafe_order RESTART IDENTITY;", PUR, 30)}로 연습한 줄을 비워요.', SUB, 32))
-W("three", o, "먼저 psql에서 TRUNCATE cafe_order RESTART IDENTITY;로 ON CONFLICT를 연습한 줄을 비워요. 안 비우면 번호와 줄 수가 화면과 달라요. 서버를 slow 2로 켜서 두 번은 답을 잃어버리게 했어요. 세 번 모두 같은 키 lab-1을 붙여 보냈어요. 앞의 두 번은 시간이 지났다고 나오지만 표를 보면 주문은 한 건이에요. 셋째 요청은 새로 저장되지 않고, 처음에 저장한 1번 주문을 답으로 받아요. 보내는 쪽은 답이 올 때까지 같은 키로 다시 보내면 그만이에요. " + RUN)
+o.append(lab(L, 944, f'치기 전에 psql에서 {m("TRUNCATE shop_order RESTART IDENTITY;", PUR, 30)}로 연습한 줄을 비워요.', SUB, 32))
+W("three", o, "먼저 psql에서 TRUNCATE shop_order RESTART IDENTITY;로 ON CONFLICT를 연습한 줄을 비워요. 안 비우면 번호와 줄 수가 화면과 달라요. 서버를 slow 2로 켜서 두 번은 답을 잃어버리게 했어요. 세 번 모두 같은 키 lab-1을 붙여 보냈어요. 앞의 두 번은 시간이 지났다고 나오지만 표를 보면 주문은 한 건이에요. 셋째 요청은 새로 저장되지 않고, 처음에 저장한 1번 주문을 답으로 받아요. 보내는 쪽은 답이 올 때까지 같은 키로 다시 보내면 그만이에요. " + RUN)
 
 o = [sec("differ")] + head(EB3, "같은 키로 다른 주문이 오면 422로 돌려보내요", PUR)
 df = ses("differ")
@@ -631,7 +631,7 @@ data = [["처음 온 키", m("201", GR, 34), "저장하고 주문 번호를 알�
         ["키가 없음", m("400", RED, 34), "다시 와도 알아볼 수 없어요. 저장하지 않아요"]]
 o += rows(L, 570, 1728, data, [(0, 640, f"font-size:34px;font-weight:700;color:{INK}"), (660, 140, ""), (830, 898, f"font-size:32px;color:{SUB}")], 84, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 90), kind="rise")
 o.append(lab(L, 932, "422와 400은 멱등 키 헤더의 초안이 권하는 번호예요.", SUB, 32))
-W("differ", o, "같은 키인데 내용이 다르면 새 주문인지 다시 보낸 건지 알 수 없어요. 앞에서 두 잔을 저장한 lab-1로 다섯 잔을 보내 봤어요. 조용히 두 잔짜리 답을 주면 손님은 다섯 잔이 들어간 줄 알아요. 새로 저장하면 키를 쓰는 뜻이 없어요. 그래서 저장하지 않고 422로 알려 줘요. 422는 형식은 읽었지만 이 내용으로는 처리할 수 없다는 뜻이에요. 멱등 키 헤더의 초안도 이럴 때 422를, 키가 없으면 400을 보내라고 권해요. 표준으로 굳은 약속은 아니니까, 우리 서버에서 어떻게 할지는 이렇게 정해서 적어 둬요. " + RUN)
+W("differ", o, "같은 키인데 내용이 다르면 새 주문인지 다시 보낸 건지 알 수 없어요. 앞에서 두 개를 저장한 lab-1로 다섯 개를 보내 봤어요. 조용히 두 개짜리 답을 주면 고객은 다섯 개가 들어간 줄 알아요. 새로 저장하면 키를 쓰는 뜻이 없어요. 그래서 저장하지 않고 422로 알려 줘요. 422는 형식은 읽었지만 이 내용으로는 처리할 수 없다는 뜻이에요. 멱등 키 헤더의 초안도 이럴 때 422를, 키가 없으면 400을 보내라고 권해요. 표준으로 굳은 약속은 아니니까, 우리 서버에서 어떻게 할지는 이렇게 정해서 적어 둬요. " + RUN)
 
 o = [sec("burst")] + head(EB3, "열 번이 한꺼번에 와도 한 건이에요", PUR)
 bs = ses("burst")
@@ -648,7 +648,7 @@ o.append(arr(1230, 630, 1350, 630, GR))
 o.append(slab(1370, 560, 454, 140, "주문 한 줄", "", PUR, "s-one", fill=True))
 o.append(lab(L, 860, "열 번 모두 201과 같은 주문 번호를 받아요.", INK, 38))
 BN = re.search(r"\[(\d+)\]", open(os.path.join(HERE, "out", "burst.txt"), encoding="utf-8").read())[1]
-W("burst", o, "시작 파일의 burst.py가 같은 키를 붙인 같은 주문 열 개를 한꺼번에 보내요. 손님이 화가 나서 버튼을 열 번 누른 것과 같아요. 열 번 모두 201을 받고 주문 번호도 같아요. 표에서 키가 burst-1인 줄을 세면 한 건이에요. 창 두 개로 본 그대로예요. PostgreSQL이 먼저 온 하나를 넣고, 나머지는 기다렸다가 0줄을 돌려받아요. 주문 번호가 " + BN + "번인 건 앞에서 번호를 몇 개 썼기 때문이에요. 여러분 화면에서는 다른 번호일 수 있어요. " + RUN)
+W("burst", o, "시작 파일의 burst.py가 같은 키를 붙인 같은 주문 열 개를 한꺼번에 보내요. 고객이 화가 나서 버튼을 열 번 누른 것과 같아요. 열 번 모두 201을 받고 주문 번호도 같아요. 표에서 키가 burst-1인 줄을 세면 한 건이에요. 창 두 개로 본 그대로예요. PostgreSQL이 먼저 온 하나를 넣고, 나머지는 기다렸다가 0줄을 돌려받아요. 주문 번호가 " + BN + "번인 건 앞에서 번호를 몇 개 썼기 때문이에요. 여러분 화면에서는 다른 번호일 수 있어요. " + RUN)
 
 CK = "stages/check_save.py"
 o = [sec("check")] + head(EB3, "먼저 찾아보고 넣으면 가끔 여러 건이 들어가요", PUR)
@@ -666,7 +666,7 @@ data = [["SELECT 먼저, UNIQUE 없음", m(line("nounique", lambda r: r["rows"])
 o += [lab(L, 660, "burst.py를 다섯 번씩 돌렸어요", GRAY, 28, order=2), lab(L + 760, 660, "표에 남은 주문 수", GRAY, 28, order=2), lab(L + 1260, 660, "오류(500) 답의 수", GRAY, 28, order=2)]
 o += rows(L, 706, 1728, data, [(0, 740, f"font-size:34px;font-weight:700;color:{INK}"), (760, 480, ""), (1260, 460, "")], 78, order_of=lambda i: 2)
 o.append(lab(L, 962, "첫 줄의 숫자는 돌릴 때마다 달라요. 혼자 해 볼 때는 멀쩡해 보여요.", INK, 32, order=2))
-W("check", o, "먼저 찾아보고 없으면 넣는 코드가 더 자연스러워 보여요. 하나씩 보내면 아무 문제가 없어요. 그런데 여러 요청이 같은 순간에 찾아보면 모두 아직 없다는 답을 듣고 저마다 넣어요. burst.py를 다섯 번씩 돌려 봤어요. UNIQUE가 없으면 세 건, 네 건이 들어가요. UNIQUE를 걸면 한 건만 남지만 진 쪽은 500 오류를 받아요. ON CONFLICT는 다섯 번 모두 한 건이고 오류도 없어요. 찾아보기와 넣기가 한 문장이라 그 사이에 끼어들 틈이 없어요. 혼자 시험할 때는 안 보이다가 손님이 몰리는 날에만 나오는 문제라서, 처음부터 UNIQUE와 ON CONFLICT로 적어요. " + RUN)
+W("check", o, "먼저 찾아보고 없으면 넣는 코드가 더 자연스러워 보여요. 하나씩 보내면 아무 문제가 없어요. 그런데 여러 요청이 같은 순간에 찾아보면 모두 아직 없다는 답을 듣고 저마다 넣어요. burst.py를 다섯 번씩 돌려 봤어요. UNIQUE가 없으면 세 건, 네 건이 들어가요. UNIQUE를 걸면 한 건만 남지만 진 쪽은 500 오류를 받아요. ON CONFLICT는 다섯 번 모두 한 건이고 오류도 없어요. 찾아보기와 넣기가 한 문장이라 그 사이에 끼어들 틈이 없어요. 혼자 시험할 때는 안 보이다가 고객이 몰리는 날에만 나오는 문제라서, 처음부터 UNIQUE와 ON CONFLICT로 적어요. " + RUN)
 
 o = [sec("newkey")] + head(EB3, "다시 보낼 때 키를 새로 만들면 또 두 건이에요", PUR)
 nk = "stages/newkey.py"
@@ -720,7 +720,7 @@ data = [["답이 없음", "끊겼거나 서버가 꺼졌어요", ("다시", GR)]
 o += rows(L, 460, 1728, [[a, b, f'<span style="color:{c};font-size:38px;font-weight:900">{t}</span>'] for a, b, (t, c) in data],
           [(0, 460, f"font-size:36px;font-weight:700;color:{INK}"), (480, 960, f"font-size:34px;color:{SUB}"), (1500, 228, "")], 84, order_of=lambda i: 1 if i < 3 else 2)
 o.append(why("틀린 주문은 백 번 보내도 틀려요. 다시 보낼수록 서버만 바빠져요.", OR))
-W("which", o, "기준은 가만히 두면 풀릴 일인지예요. 답이 없거나 서버가 바쁜 것은 잠시 뒤에 풀릴 수 있어요. 4xx는 FastAPI 2강에서 손님이 고칠 번호라고 했어요. 메뉴 번호가 틀렸으면 몇 번을 보내도 틀려요. 422는 이미 다른 주문에 쓴 키라는 뜻이라 이것도 그대로는 안 돼요. 4xx 가운데 408과 429만 예외예요. 408은 서버가 요청을 기다리다 시간이 지난 것이고, 429는 짧은 시간에 너무 많이 보냈다는 뜻이에요. 둘 다 잠시 뒤에 다시 보내면 될 수 있어요. 503이나 429에는 Retry-After라는 헤더로 몇 초 뒤에 오라고 알려 주는 서버도 있어요. 그 헤더가 있으면 그만큼은 기다리는 것이 맞아요. 우리 코드는 아직 읽지 않아요. 그리고 다시 보내는 것은 키가 있을 때만 안전해요. 키 없는 POST를 이 규칙으로 다시 보내면 1파트로 돌아가요.")
+W("which", o, "기준은 가만히 두면 풀릴 일인지예요. 답이 없거나 서버가 바쁜 것은 잠시 뒤에 풀릴 수 있어요. 4xx는 FastAPI 2강에서 고객이 고칠 번호라고 했어요. 상품 번호가 틀렸으면 몇 번을 보내도 틀려요. 422는 이미 다른 주문에 쓴 키라는 뜻이라 이것도 그대로는 안 돼요. 4xx 가운데 408과 429만 예외예요. 408은 서버가 요청을 기다리다 시간이 지난 것이고, 429는 짧은 시간에 너무 많이 보냈다는 뜻이에요. 둘 다 잠시 뒤에 다시 보내면 될 수 있어요. 503이나 429에는 Retry-After라는 헤더로 몇 초 뒤에 오라고 알려 주는 서버도 있어요. 그 헤더가 있으면 그만큼은 기다리는 것이 맞아요. 우리 코드는 아직 읽지 않아요. 그리고 다시 보내는 것은 키가 있을 때만 안전해요. 키 없는 POST를 이 규칙으로 다시 보내면 1파트로 돌아가요.")
 
 s0 = find(SO, "def send(")
 o = [sec("loop")] + head(EB4, "될 때까지, 그래도 네 번까지만 보내요", OR)
@@ -733,7 +733,7 @@ o.append(lab(1310, at(a2) - 2, "됐거나, 다시 해도 안 되거나,<br>네 �
 o.append(lab(1310, at(a3) + 18, "잠깐 쉬었다가", OR, 32, order=3))
 o.append(lab(1310, at(a4), "다음에는 두 배까지", PUR, 32, order=4))
 o.append(lab(L, 850, "key는 밖에서 받아요. 몇 번을 돌아도 같은 키예요.", INK, 38, order=4))
-W("loop", o, "send는 한 번 보내기를 네 번까지 되풀이해요. 보낸 다음 멈출지부터 봐요. 201처럼 됐거나, 400처럼 다시 해도 안 되거나, 벌써 네 번째면 return으로 끝내요. 아니면 잠깐 쉬고 다음 바퀴로 가요. 키를 이 함수 안에서 만들지 않는 것을 꼭 봐요. 밖에서 받은 키 하나로 네 번을 보내요. 횟수를 정하지 않으면 서버가 꺼져 있는 동안 영원히 돌아요. 네 번은 수업에서 정한 숫자예요. 손님이 화면 앞에서 기다리면 적게, 밤에 혼자 도는 프로그램이면 많게 잡아요.")
+W("loop", o, "send는 한 번 보내기를 네 번까지 되풀이해요. 보낸 다음 멈출지부터 봐요. 201처럼 됐거나, 400처럼 다시 해도 안 되거나, 벌써 네 번째면 return으로 끝내요. 아니면 잠깐 쉬고 다음 바퀴로 가요. 키를 이 함수 안에서 만들지 않는 것을 꼭 봐요. 밖에서 받은 키 하나로 네 번을 보내요. 횟수를 정하지 않으면 서버가 꺼져 있는 동안 영원히 돌아요. 네 번은 수업에서 정한 숫자예요. 고객이 화면 앞에서 기다리면 적게, 밤에 혼자 도는 프로그램이면 많게 잡아요.")
 
 o = [sec("grow")] + head(EB4, "기다리는 한도를 1초, 2초, 4초로 늘려요", OR)
 o.append(codebox("send_order.py", [(s0 + 2, "    wait = 1"), (None, "    ..."), (a4, "        wait = wait * 2")], L, 200, 620, 32, fid="c-w"))
@@ -771,7 +771,7 @@ for k, (nm, t, d, y, c) in enumerate((("same", "그대로 기다리면", "sleep(
     for s_ in range(8):
         o.append(lab(gx + s_ * gs - 40, y + 288, f"{s_}초", GRAY, 24, w=80, align="center", order=od, over=True))
 o.append(why("0초부터 한도 사이에서 아무 때나 고르면 서로 다른 때에 도착해요.", OR))
-W("jitter", o, "손님 20명이 같은 순간에 503을 받았다고 해 봐요. 점 하나가 요청 하나이고, 가로가 시간이에요. 회색은 처음 보낸 요청이에요. 위처럼 모두 1초, 2초, 4초를 기다리면 1초, 3초, 7초에 스무 명이 또 한꺼번에 와요. 서버는 또 바빠서 503을 보내요. 아래처럼 0초부터 한도 사이에서 아무 시간이나 고르면 요청이 흩어져요. random.uniform이 그 일을 해요. 이렇게 흔드는 것을 jitter라고 불러요. AWS가 글로 정리한 방법 가운데 Full Jitter예요. 이 그림은 tools/jitter.py로 계산했어요. 흔든 결과는 할 때마다 달라서 2,000번 계산해 가운데 값인 9명이 나온 그림을 골랐어요.")
+W("jitter", o, "고객 20명이 같은 순간에 503을 받았다고 해 봐요. 점 하나가 요청 하나이고, 가로가 시간이에요. 회색은 처음 보낸 요청이에요. 위처럼 모두 1초, 2초, 4초를 기다리면 1초, 3초, 7초에 스무 명이 또 한꺼번에 와요. 서버는 또 바빠서 503을 보내요. 아래처럼 0초부터 한도 사이에서 아무 시간이나 고르면 요청이 흩어져요. random.uniform이 그 일을 해요. 이렇게 흔드는 것을 jitter라고 불러요. AWS가 글로 정리한 방법 가운데 Full Jitter예요. 이 그림은 tools/jitter.py로 계산했어요. 흔든 결과는 할 때마다 달라서 2,000번 계산해 가운데 값인 9명이 나온 그림을 골랐어요.")
 
 o = [sec("busy")] + head(EB4, "바쁜 서버에는 기다렸다 보내서 셋째에 들어갔어요", OR)
 bu = ses("busy", err=())
@@ -785,11 +785,11 @@ W("busy", o, "서버를 busy 2로 켜면 처음 두 번은 저장하지 않고 5
 
 o = [sec("stop")] + head(EB4, "틀린 주문은 한 번, 꺼진 서버는 네 번에 멈춰요", OR)
 bd_, of_ = ses("bad", err=()), ses("off", err=())
-o.append(term(bd_, L, 196, 1728, size=28, tid="t-bad", title="메뉴 번호를 9로 바꿔서"))
+o.append(term(bd_, L, 196, 1728, size=28, tid="t-bad", title="상품 번호를 9로 바꿔서"))
 o.append(term(of_, L, 460, 1728, size=26, tid="t-off", title="서버를 끄고", attrs=bi("rise", 1)))
 o.append(lab(1240, ty(196, 2, 28), "400이라 바로 끝", RED, 32, over=True).replace(RED, T_ERR))
 o.append(lab(L, 944, "네 번 다 안 됐어요. 이 주문은 어디로 가야 할까요?", INK, 38, order=2))
-W("stop", o, "같은 코드인데 멈추는 때가 달라요. 메뉴 9번은 없는 메뉴라서 400이 오고, 한 번 만에 끝나요. 서버를 끄면 답이 없어서 네 번까지 보내고 끝나요. Connection refused는 그 포트에서 듣고 있는 프로그램이 없다는 뜻이에요. 괄호 안의 번호는 맥에서 61, 리눅스에서는 111처럼 운영체제마다 달라요. 기다린 시간은 0초부터 한도 사이에서 뽑으니까 0.0초가 나올 때도 있어요. 문제는 그다음이에요. 화면에만 찍고 끝나면 이 주문은 사라져요. 다음 파트에서 표에 적어 둬요. " + RUN)
+W("stop", o, "같은 코드인데 멈추는 때가 달라요. 상품 9번은 없는 상품이라서 400이 오고, 한 번 만에 끝나요. 서버를 끄면 답이 없어서 네 번까지 보내고 끝나요. Connection refused는 그 포트에서 듣고 있는 프로그램이 없다는 뜻이에요. 괄호 안의 번호는 맥에서 61, 리눅스에서는 111처럼 운영체제마다 달라요. 기다린 시간은 0초부터 한도 사이에서 뽑으니까 0.0초가 나올 때도 있어요. 문제는 그다음이에요. 화면에만 찍고 끝나면 이 주문은 사라져요. 다음 파트에서 표에 적어 둬요. " + RUN)
 
 # ---------- part 5 ----------
 EB5 = "5. 끝까지 안 된 주문 모으기"
@@ -803,7 +803,7 @@ o.append(lab(L, 690, "키와 주문을 함께 적어 두면 내일 다시 보내
 o.append(lab(L, 756, f'{m("resent_at", GR, 34)}이 비어 있는 줄이 아직 안 된 주문이에요.', INK, 38, order=2))
 o.append(why("화면에 찍힌 글은 사라져요. 표에 남기면 몇 건이 밀렸는지 세고, 고쳐서 다시 보낼 수 있어요.", TEAL))
 o.append(progress(5))
-W("dead", o, "네 번 보내도 안 된 주문은 버리지 않고 표에 적어 둬요. dead letter는 배달하지 못한 편지라는 뜻이에요. 우체국이 주소를 못 찾은 편지를 따로 모아 두는 것과 같아요. 메시지를 주고받는 다른 도구에서도 dead letter queue라는 이름으로 같은 일을 해요. 다시 보내려면 키와 주문 내용이 있어야 하고, 고치려면 이유가 있어야 해요. 다시 보내서 됐으면 줄을 지우지 않고 resent_at에 시각을 적어요. 언제 무엇이 밀렸는지 기록이 남아요. 이 표는 보내는 쪽이 갖고 있어요. 수업에서는 같은 데이터베이스에 만들지만 서버와 다른 곳에 있어도 돼요.", ("dead", "끝까지 안 된 주문 모으기"))
+W("dead", o, "네 번 보내도 안 된 주문은 버리지 않고 표에 적어 둬요. dead letter는 배송하지 못한 편지라는 뜻이에요. 우체국이 주소를 못 찾은 편지를 따로 모아 두는 것과 같아요. 메시지를 주고받는 다른 도구에서도 dead letter queue라는 이름으로 같은 일을 해요. 다시 보내려면 키와 주문 내용이 있어야 하고, 고치려면 이유가 있어야 해요. 다시 보내서 됐으면 줄을 지우지 않고 resent_at에 시각을 적어요. 언제 무엇이 밀렸는지 기록이 남아요. 이 표는 보내는 쪽이 갖고 있어요. 수업에서는 같은 데이터베이스에 만들지만 서버와 다른 곳에 있어도 돼요.", ("dead", "끝까지 안 된 주문 모으기"))
 
 o = [sec("upsert")] + head(EB5, "DO UPDATE는 겹치면 있던 줄을 고쳐요", TEAL)
 up = ses("upsert")
@@ -829,7 +829,7 @@ oj = open(os.path.join(HERE, "..", "start", "orders.json"), encoding="utf-8").re
 o.append(codebox("orders.json", [(None, t) for t in oj], L, 720, 1240, 27, fid="c-oj", hot={}, sql=False))
 o.append(pen_box(3, int(cx(L, "  ", 27)) - 6, 720 + 76 + lh(27) + 2, int(tw('{"key": "k1-0001"', 27)) + 14, 3 * lh(27) - 4, PUR))
 o.append(lab(1370, 836, "키는 주문을 받을 때<br>만들어 뒀어요", PUR, 32, order=3))
-W("all", o, "가게 키오스크가 받아 둔 주문 세 개를 차례로 보내는 프로그램이에요. 주문 하나가 안 됐다고 멈추지 않아요. 적어 두고 다음 주문으로 가요. keep 함수는 앞 장의 INSERT를 그대로 담은 거예요. orders.json을 보면 키가 주문과 함께 적혀 있어요. 주문을 받은 순간에 만들어 둔 키예요. 그래서 이 프로그램이 중간에 꺼져서 처음부터 다시 돌려도 이미 들어간 주문은 늘지 않아요. 만약 여기서 uuid를 새로 만들면 다시 돌릴 때마다 주문이 늘어나요. 둘째 주문의 메뉴 번호가 9인 것을 봐 둬요.")
+W("all", o, "쇼핑몰 키오스크가 받아 둔 주문 세 개를 차례로 보내는 프로그램이에요. 주문 하나가 안 됐다고 멈추지 않아요. 적어 두고 다음 주문으로 가요. keep 함수는 앞 장의 INSERT를 그대로 담은 거예요. orders.json을 보면 키가 주문과 함께 적혀 있어요. 주문을 받은 순간에 만들어 둔 키예요. 그래서 이 프로그램이 중간에 꺼져서 처음부터 다시 돌려도 이미 들어간 주문은 늘지 않아요. 만약 여기서 uuid를 새로 만들면 다시 돌릴 때마다 주문이 늘어나요. 둘째 주문의 상품 번호가 9인 것을 봐 둬요.")
 
 o = [sec("allrun")] + head(EB5, "두 건이 밀렸는데, 하나는 이미 저장돼 있어요", TEAL)
 ar = ses("all", err=())
@@ -838,11 +838,11 @@ hd, bd = dbrows("all-db", 0)
 o.append(lab(1040, 184, "dead_letter", TEAL, 34, order=1))
 o.append(table(1040, 246, 784, ["idem_key", "reason", "tries"], [[r[1], r[3].replace("답을 못 받았어요: ", "").split(" {")[0], r[4]] for r in bd], (30, 280, 620), size=30, row_h=76, tid="tb-d", hot={0: OR, 1: RED}, attrs=bi("rise", 1)))
 hd, bd = dbrows("all-db", 1)
-o.append(lab(1040, 492, "cafe_order", GR, 34, order=2))
+o.append(lab(1040, 492, "shop_order", GR, 34, order=2))
 o.append(table(1040, 554, 784, hd, bd, (30, 170, 380, 540), size=30, row_h=76, tid="tb-o", hot={0: OR}, attrs=bi("rise", 2)))
 o.append(lab(1040, 812, "k1-0001은 네 번 다 답을 못 받았지만<br>처음 요청에서 이미 저장됐어요.", INK, 32, order=2))
-o.append(lab(L, 884, f'돌리기 전에 psql에서 연습한 줄을 비워요.<br>{m("TRUNCATE cafe_order, dead_letter RESTART IDENTITY;", PUR, 28)}', SUB, 32))
-W("allrun", o, "돌리기 전에 psql에서 TRUNCATE cafe_order, dead_letter RESTART IDENTITY;로 표 두 개를 비워요. 안 비우면 30쪽에서 넣은 t-1이 남아서 뒤의 번호가 화면과 달라요. 서버를 slow 4로 켜서 처음 네 번은 답이 늦어지게 했어요. 첫 주문은 네 번 모두 시간이 지났고, 둘째 주문은 400으로 한 번 만에 끝났고, 셋째 주문은 들어갔어요. dead_letter에는 두 줄이 남았어요. 이유가 서로 달라요. 이제 cafe_order를 봐요. k1-0001이 이미 들어 있어요. 보내는 쪽은 실패라고 적어 뒀는데 서버는 처음 요청에서 저장을 끝냈어요. 이걸 새 주문으로 다시 넣으면 또 두 건이 돼요. 셋째 주문의 번호가 5번인 것은 첫 주문을 네 번 넣어 보며 번호를 썼기 때문이에요. 표의 이유는 짧게 줄여 적었어요. " + RUN)
+o.append(lab(L, 884, f'돌리기 전에 psql에서 연습한 줄을 비워요.<br>{m("TRUNCATE shop_order, dead_letter RESTART IDENTITY;", PUR, 28)}', SUB, 32))
+W("allrun", o, "돌리기 전에 psql에서 TRUNCATE shop_order, dead_letter RESTART IDENTITY;로 표 두 개를 비워요. 안 비우면 30쪽에서 넣은 t-1이 남아서 뒤의 번호가 화면과 달라요. 서버를 slow 4로 켜서 처음 네 번은 답이 늦어지게 했어요. 첫 주문은 네 번 모두 시간이 지났고, 둘째 주문은 400으로 한 번 만에 끝났고, 셋째 주문은 들어갔어요. dead_letter에는 두 줄이 남았어요. 이유가 서로 달라요. 이제 shop_order를 봐요. k1-0001이 이미 들어 있어요. 보내는 쪽은 실패라고 적어 뒀는데 서버는 처음 요청에서 저장을 끝냈어요. 이걸 새 주문으로 다시 넣으면 또 두 건이 돼요. 셋째 주문의 번호가 5번인 것은 첫 주문을 네 번 넣어 보며 번호를 썼기 때문이에요. 표의 이유는 짧게 줄여 적었어요. " + RUN)
 
 o = [sec("sort")] + head(EB5, "그대로 보낼 것과 고쳐 보낼 것을 나눠요", TEAL)
 for k, (x, c, t, why_, act, key_) in enumerate(((L, OR, "답이 없었어요, 503", "저장됐는지 몰라요", "주문은 맞으니 그대로 보내요", "같은 키"), (L + 900, RED, "400, 422", "이 내용은 저장되지 않았어요", "400은 내용을 고치고, 422는 키만 바꿔요", "새 키"))):
@@ -855,7 +855,7 @@ for k, (x, c, t, why_, act, key_) in enumerate(((L, OR, "답이 없었어요, 50
 o.append(lab(L, 700, "내용을 고쳤으면 다른 주문이에요. 옛 키를 그대로 쓰면 서버가 둘을 헷갈려요.", INK, 38, order=2))
 o.append(lab(L, 766, "답이 없었던 주문은 키도 그대로 둬요. 키를 바꾸면 이미 저장된 주문이 하나 더 생겨요.", INK, 38, order=2))
 o.append(lab(L, 860, f'이유를 적어 둔 {m("reason", TEAL, 34)} 칸을 보고 나눠요.', SUB, 34, order=2))
-W("sort", o, "이유를 보면 할 일이 갈려요. 답이 없었던 주문은 내용이 틀린 게 아니에요. 서버가 돌아온 뒤 그대로 다시 보내면 돼요. 이미 저장됐을 수도 있으니 꼭 같은 키로 보내요. 400이 온 주문은 서버가 내용을 보고 돌려보낸 거라 저장되지 않았어요. 그대로 다시 보내면 또 400이니까 내용을 고쳐야 해요. 고친 주문은 처음 것과 다른 주문이라 새 키를 붙여요. 422는 이미 다른 주문에 쓴 키를 붙였다는 뜻이에요. 메뉴와 수량은 그대로 두고 키만 새로 만들어요. 멱등 키 초안도 같은 키를 다른 내용에 다시 쓰지 말라고 해요. 거꾸로 하면 둘 다 사고예요.")
+W("sort", o, "이유를 보면 할 일이 갈려요. 답이 없었던 주문은 내용이 틀린 게 아니에요. 서버가 돌아온 뒤 그대로 다시 보내면 돼요. 이미 저장됐을 수도 있으니 꼭 같은 키로 보내요. 400이 온 주문은 서버가 내용을 보고 돌려보낸 거라 저장되지 않았어요. 그대로 다시 보내면 또 400이니까 내용을 고쳐야 해요. 고친 주문은 처음 것과 다른 주문이라 새 키를 붙여요. 422는 이미 다른 주문에 쓴 키를 붙였다는 뜻이에요. 상품과 수량은 그대로 두고 키만 새로 만들어요. 멱등 키 초안도 같은 키를 다른 내용에 다시 쓰지 말라고 해요. 거꾸로 하면 둘 다 사고예요.")
 
 o = [sec("resend")] + head(EB5, "그대로 다시 보내면 하나는 되고 하나는 또 400이에요", TEAL)
 RS = "src/resend.py"
@@ -869,13 +869,13 @@ o.append(under(1, r1_, 2, '"id": 1', L, 552, 28, T_OK))
 o.append(lab(1430, 672, "처음 저장한<br>1번 주문이에요", GR, 32, order=1))
 o.append(lab(1430, 772, "고치지 않아서<br>또 400이에요", RED, 32, order=2))
 o.append(lab(L, 890, "답을 네 번 놓친 주문이 이제야 201을 받았어요. 주문은 늘지 않았어요.", INK, 38, order=2))
-W("resend", o, "resend.py는 resent_at이 비어 있는 줄을 꺼내 적어 둔 키로 다시 보내요. 첫 주문은 201과 1번을 받아요. 새로 저장한 게 아니라 처음에 저장한 주문이에요. 보내는 쪽은 이제야 답을 받았고 resent_at에 시각을 적어요. 둘째 주문은 메뉴 9번 그대로라서 또 400이에요. 되면 시각을 적고, 안 되면 else에서 이유와 횟수를 고쳐요. 전체 코드는 해설 6단계에 있어요. " + RUN)
+W("resend", o, "resend.py는 resent_at이 비어 있는 줄을 꺼내 적어 둔 키로 다시 보내요. 첫 주문은 201과 1번을 받아요. 새로 저장한 게 아니라 처음에 저장한 주문이에요. 보내는 쪽은 이제야 답을 받았고 resent_at에 시각을 적어요. 둘째 주문은 상품 9번 그대로라서 또 400이에요. 되면 시각을 적고, 안 되면 else에서 이유와 횟수를 고쳐요. 전체 코드는 해설 6단계에 있어요. " + RUN)
 
-o = [sec("fix")] + head(EB5, "메뉴를 고치고 새 키로 보내니 세 건이 다 들어갔어요", TEAL)
+o = [sec("fix")] + head(EB5, "상품을 고치고 새 키로 보내니 세 건이 다 들어갔어요", TEAL)
 fx = ses("fix", 0, 3)
 o.append(term(fx, L, 190, 1300, size=28, tid="t-fx", title="psql"))
 o.append(under(1, fx, 1, "idem_key = 'k1-0002-2'", L, 190, 28, OR))
-o.append(lab(1430, 250, "9번 메뉴를<br>녹차 4번으로", INK, 34))
+o.append(lab(1430, 250, "9번 상품을<br>가위 4번으로", INK, 34))
 o.append(lab(1430, 360, "키도 새로", OR, 34, order=1))
 r2_ = ses("resend2", err=())
 o.append(term(r2_, L, 440, 900, size=26, tid="t-r2x", title="명령 터미널", attrs=bi("rise", 2)))
@@ -883,7 +883,7 @@ hd, bd = dbrows("final-db")
 o.append(table(1040, 440, 784, hd, bd, (30, 170, 380, 520), size=30, row_h=76, tid="tb-fin", hot={0: GR, 1: GR, 2: GR}, attrs=bi("rise", 3)))
 o.append(lab(L, 800, "주문 세 개에 줄 세 개예요. 늘지도 빠지지도 않았어요.", INK, 40, order=3))
 o.append(lab(L, 870, "한 번 더 돌려도 보낼 주문이 없다고 나와요.", INK, 40, order=3))
-W("fix", o, "psql에서 둘째 주문의 메뉴를 4번으로 고치고 키도 새로 적어요. 실제로는 손님에게 무엇을 주문하려던 건지 물어보고 고쳐요. 마음대로 바꾸면 안 돼요. 다시 resend.py를 돌리면 둘째만 보내요. 첫 주문은 resent_at이 채워져서 빠졌어요. 이제 cafe_order에 주문 세 개가 한 줄씩 있어요. 한 번 더 돌려도 보낼 게 없어요. 번호가 1, 5, 7로 건너뛴 것은 앞에서 본 그 까닭이에요. " + RUN)
+W("fix", o, "psql에서 둘째 주문의 상품을 4번으로 고치고 키도 새로 적어요. 실제로는 고객에게 무엇을 주문하려던 건지 물어보고 고쳐요. 마음대로 바꾸면 안 돼요. 다시 resend.py를 돌리면 둘째만 보내요. 첫 주문은 resent_at이 채워져서 빠졌어요. 이제 shop_order에 주문 세 개가 한 줄씩 있어요. 한 번 더 돌려도 보낼 게 없어요. 번호가 1, 5, 7로 건너뛴 것은 앞에서 본 그 까닭이에요. " + RUN)
 
 # ---------- part 6 ----------
 EB6 = "6. 실제 앱에서는"
@@ -910,7 +910,7 @@ o.append(lab(L, 520, "다시 온 주문이면 결제도 문자도 건너뛰어�
 o.append(lab(L, 590, "그런데 저장한 다음 문자를 보내기 전에 서버가 꺼지면, 다시 와도 문자는 영영 안 가요.", INK, 36, order=1))
 data = [["상대도 키를 받으면", "결제나 문자를 부를 때 우리 키를 같이 보내요"], ["할 일도 표에 적으면", "주문과 함께 저장해 두고, 다른 프로그램이 꺼내 보내요"]]
 o += rows(L, 690, 1728, data, [(0, 500, f"font-size:36px;font-weight:700;color:{TEAL}"), (520, 1208, f"font-size:34px;color:{INK}")], 96, order_of=lambda i: 2)
-W("limit", o, "ON CONFLICT가 막아 주는 것은 표에 줄이 늘어나는 일이에요. 카드 결제를 부르거나 문자를 보내는 일은 데이터베이스 바깥에서 일어나서 함께 막아 주지 못해요. 다시 온 주문이면 문자를 건너뛰게 만들 수 있지만, 저장하고 문자를 보내기 직전에 서버가 꺼지면 손님은 문자를 못 받아요. 방법은 두 가지예요. 상대 서비스도 멱등 키를 받으면 우리 키를 같이 넘겨요. 또는 문자를 보내라는 할 일을 주문과 같은 트랜잭션으로 표에 적어 두고, 다른 프로그램이 dead_letter처럼 꺼내서 보내요. 만드는 법은 이 강의에서 다루지 않아요.")
+W("limit", o, "ON CONFLICT가 막아 주는 것은 표에 줄이 늘어나는 일이에요. 카드 결제를 부르거나 문자를 보내는 일은 데이터베이스 바깥에서 일어나서 함께 막아 주지 못해요. 다시 온 주문이면 문자를 건너뛰게 만들 수 있지만, 저장하고 문자를 보내기 직전에 서버가 꺼지면 고객은 문자를 못 받아요. 방법은 두 가지예요. 상대 서비스도 멱등 키를 받으면 우리 키를 같이 넘겨요. 또는 문자를 보내라는 할 일을 주문과 같은 트랜잭션으로 표에 적어 두고, 다른 프로그램이 dead_letter처럼 꺼내서 보내요. 만드는 법은 이 강의에서 다루지 않아요.")
 
 EB7 = "정리"
 o = [sec("trouble")] + head(EB7, "막히면 화면에 나온 글을 왼쪽에서 찾아요", RED)
@@ -923,7 +923,7 @@ tr = [("null value in column \"idem_key\"", "save.py가 옛 코드예요", "고�
 o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 770, 212, "까닭", GRAY, 26), lab(L + 1260, 212, "할 일", GRAY, 26)]
 data = [[(f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q_)}</span>' if ord(q_[0]) > 0x1100 else m(q_, RED, 28)), e(a_), e(c_)] for q_, a_, c_ in tr]
 o += rows(L, 260, 1728, data, [(0, 760, ""), (770, 480, f"font-size:30px;color:{SUB}"), (1260, 468, f"font-size:30px;font-weight:700;color:{INK}")], 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 첫 줄은 서버 터미널에 나오고, 손님 쪽에는 500과 저장하다가 오류가 났다는 글만 보여요. 서버는 켤 때 save.py를 읽으니까 고친 뒤에는 꼭 껐다 켜요. 셋째 줄은 오류 글이 없어서 찾기 어려워요. 서버 터미널에 다른 주문 번호가 두 번 찍히면 키부터 봐요. 다섯째 줄의 글은 Windows에서는 안 나오고 서버가 그냥 켜져요. 주문을 보내도 새 서버 터미널이 조용하면, 먼저 켠 서버를 찾아 꺼요. 마지막 줄은 고장이 아니에요. 앞 창이 끝나기를 기다리는 거예요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 첫 줄은 서버 터미널에 나오고, 고객 쪽에는 500과 저장하다가 오류가 났다는 글만 보여요. 서버는 켤 때 save.py를 읽으니까 고친 뒤에는 꼭 껐다 켜요. 셋째 줄은 오류 글이 없어서 찾기 어려워요. 서버 터미널에 다른 주문 번호가 두 번 찍히면 키부터 봐요. 다섯째 줄의 글은 Windows에서는 안 나오고 서버가 그냥 켜져요. 주문을 보내도 새 서버 터미널이 조용하면, 먼저 켠 서버를 찾아 꺼요. 마지막 줄은 고장이 아니에요. 앞 창이 끝나기를 기다리는 거예요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

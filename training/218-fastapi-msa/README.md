@@ -1,6 +1,6 @@
 # FastAPI 24강 · 백엔드를 쪼갤까 말까
 
-> 사장님이 사진 스무 장을 올렸더니 메뉴판까지 꺼져요. 사진 기능을 다른 서버로 떼어 보고, 좋아진 것과 나빠진 것을 하나씩 재요. MSA가 무엇인지, 언제 쪼개고 언제 안 쪼개는지 숫자로 말해요.
+> 관리자가 사진 스무 장을 올렸더니 상품 목록까지 꺼져요. 사진 기능을 다른 서버로 떼어 보고, 좋아진 것과 나빠진 것을 하나씩 재요. MSA가 무엇인지, 언제 쪼개고 언제 안 쪼개는지 숫자로 말해요.
 
 <!-- curriculum:top -->
 
@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- FastAPI 23강 끝의 `~/cafe-api`가 필요해요. **그 폴더는 고치지 않아요.** `~/cafe-msa`에 복사해서 해 봐요.
+- FastAPI 23강 끝의 `~/shop-api`가 필요해요. **그 폴더는 고치지 않아요.** `~/shop-msa`에 복사해서 해 봐요.
 - `my-pg`와 `my-redis` 컨테이너를 켜고, 켜 둔 서버와 작업자는 꺼요. `samples` 폴더에 22강의 사진이 있어야 해요. 없으면 `uv run make_photos.py 20`으로 만들어요.
 - Windows는 Git Bash에서 치고 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 
@@ -29,10 +29,10 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 사진 때문에 꺼진 메뉴판 | 3~6 | 함께 꺼지는 까닭, 22강의 답, 나누는 세 방법 |
+| 1 · 사진 때문에 꺼진 상품 목록 | 3~6 | 함께 꺼지는 까닭, 22강의 답, 나누는 세 방법 |
 | 2 · MSA가 뭔가요 | 7~10 | 뜻, 약속 셋, 모노레포와의 차이, 폴더 모양 |
 | 3 · 사진 서버를 떼어 봐요 | 11~15 | 새 앱, 표 옮기기, 물어보고 확인하기, nginx |
-| 4 · 나빠진 것 재기 | 16~22 | 느려진 메뉴판, 꺼진 사진 서버, 남은 사진, 트랜잭션 |
+| 4 · 나빠진 것 재기 | 16~22 | 느려진 상품 목록, 꺼진 사진 서버, 남은 사진, 트랜잭션 |
 | 5 · 좋아진 것 재기 | 23~27 | 번지지 않는 고장, 따로 내보내기, 앱마다 테스트 |
 | 6 · 쪼갤까 말까 | 28~31 | 한 장 비교, 쪼갤 때와 아닐 때, 계단 |
 | 정리 | 32~34 | 막힐 때 보는 표, 한 장 요약 |
@@ -43,21 +43,21 @@
 
 | 말 | 뜻 |
 | --- | --- |
-| 모놀리스 | 한 프로그램으로 켜는 백엔드. 우리의 `cafe-api`예요 |
+| 모놀리스 | 한 프로그램으로 켜는 백엔드. 우리의 `shop-api`예요 |
 | MSA | 백엔드를 일 하나씩 맡은 작은 서버로 나누는 방식. 서버마다 자기 데이터베이스를 갖고 따로 내보내고, 서로는 API로만 부탁해요 |
 | 모노레포 | 여러 프로젝트의 코드를 레포 하나에 두는 것. 서버가 몇 개인지와는 상관없어요 |
 
 ### 함수를 부르던 자리에 네트워크가 들어와요 (17~20쪽)
 
-메뉴 30개의 사진 번호를 메뉴마다 물으면 30번 다녀와요. 번호를 모아 한 번에 물어요. 그리고 상대는 꺼질 수도, 답을 안 줄 수도 있어요. `timeout`을 짧게 적고, 못 받으면 사진 없이 보여 줘요.
+상품 30개의 사진 번호를 상품마다 물으면 30번 다녀와요. 번호를 모아 한 번에 물어요. 그리고 상대는 꺼질 수도, 답을 안 줄 수도 있어요. `timeout`을 짧게 적고, 못 받으면 사진 없이 보여 줘요.
 
 ### 데이터베이스가 해 주던 일이 우리 일이 돼요 (13, 21, 22쪽)
 
-외래 키가 없는 메뉴를 막아 주고, 메뉴를 지울 때 사진도 지워 줬어요. 데이터베이스가 둘이면 그 일을 코드로 해요. 트랜잭션도 데이터베이스 하나 안에서만 통해요. 함께 저장해야 하는 일은 나누지 않아요.
+외래 키가 없는 상품을 막아 주고, 상품을 지울 때 사진도 지워 줬어요. 데이터베이스가 둘이면 그 일을 코드로 해요. 트랜잭션도 데이터베이스 하나 안에서만 통해요. 함께 저장해야 하는 일은 나누지 않아요.
 
 ### 한 계단씩 올라가요 (29, 30쪽)
 
-한 덩어리로 시작하고, 안에서 파일을 잘 나누고, 무거운 일을 작업자로 떼고, 그래도 까닭이 남은 부분만 서버로 떼요. 우리 카페는 셋째 계단이면 충분해요.
+한 덩어리로 시작하고, 안에서 파일을 잘 나누고, 무거운 일을 작업자로 떼고, 그래도 까닭이 남은 부분만 서버로 떼요. 우리 문구는 셋째 계단이면 충분해요.
 
 ## 실습
 
@@ -66,22 +66,22 @@
 [시작 파일](./start/)을 받아요. 사진 서버와 재는 도구가 들어 있어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
 
 ```bash
-mkdir -p ~/cafe-msa/apps
-cp -r ~/cafe-api ~/cafe-msa/apps/cafe-api
-cd ~/cafe-msa/apps/cafe-api
+mkdir -p ~/shop-msa/apps
+cp -r ~/shop-api ~/shop-msa/apps/shop-api
+cd ~/shop-msa/apps/shop-api
 rm -rf .git .github .venv uv.lock Dockerfile .dockerignore compose.yml
-unzip -o ~/Downloads/218-fastapi-msa-start.zip -d ~/cafe-msa
-cd ~/cafe-msa
+unzip -o ~/Downloads/218-fastapi-msa-start.zip -d ~/shop-msa
+cd ~/shop-msa
 uv sync --all-packages
 ```
 
 ### 2. 나누기 전에 재기
 
-메뉴를 26개 더 넣고, 메뉴마다 사진 줄을 두 개씩 넣어요. 연습용이고 8번에서 지워요.
+상품을 26개 더 넣고, 상품마다 사진 줄을 두 개씩 넣어요. 연습용이고 8번에서 지워요.
 
 ```bash
-cd ~/cafe-msa/apps/cafe-api
-docker exec -i my-pg psql -U postgres -d shop_demo < more_menus.sql
+cd ~/shop-msa/apps/shop-api
+docker exec -i my-pg psql -U postgres -d shop_demo < more_products.sql
 cp ../../boards/join.py board.py
 ```
 
@@ -103,12 +103,12 @@ class BoardLine(BaseModel):
 서버를 켜고, 새 터미널에서 재요. 앞으로도 서버와 재는 터미널을 따로 써요.
 
 ```bash
-cd ~/cafe-msa/apps/cafe-api
+cd ~/shop-msa/apps/shop-api
 uv run fastapi run
 ```
 
 ```bash
-cd ~/cafe-msa/apps/cafe-api
+cd ~/shop-msa/apps/shop-api
 curl -s localhost:8000/board | head -c 170
 uv run measure.py http://localhost:8000/board
 ```
@@ -120,14 +120,14 @@ uv run measure.py http://localhost:8000/board
 데이터베이스를 만들고 사진 표를 옮겨요. `photo_test`는 테스트용이에요. 22강의 작업자가 줄이고 있던 사진이 있다면 다 끝난 다음에 옮겨요.
 
 ```bash
-cd ~/cafe-msa
+cd ~/shop-msa
 docker exec my-pg createdb -U postgres photo_demo
 docker exec my-pg createdb -U postgres photo_test
 docker exec -i my-pg psql -U postgres -d photo_demo < apps/photo-api/photos.sql
 docker exec -i my-pg psql -U postgres -d photo_test < apps/photo-api/photos.sql
 docker exec my-pg pg_dump -U postgres -d shop_demo -t photos --data-only | docker exec -i my-pg psql -q -U postgres -d photo_demo
 docker exec my-pg psql -U postgres -d photo_demo -c 'SELECT count(*), max(id) FROM photos'
-cp -r apps/cafe-api/files apps/photo-api/files
+cp -r apps/shop-api/files apps/photo-api/files
 cd apps/photo-api
 cp .env.example .env
 ```
@@ -139,11 +139,11 @@ uv run pytest
 uv run fastapi run --port 8001
 ```
 
-`7 passed`가 나오고, `curl 'localhost:8001/photos?menuId=1'`에 사진 번호가 나오면 돼요. 2번에서 넣은 연습용 줄은 번호만 있고 사진 파일이 없어서 `/photos/번호`로 열면 `500`이에요.
+`7 passed`가 나오고, `curl 'localhost:8001/photos?productId=1'`에 사진 번호가 나오면 돼요. 2번에서 넣은 연습용 줄은 번호만 있고 사진 파일이 없어서 `/photos/번호`로 열면 `500`이에요.
 
-### 4. 메뉴마다 묻기, 모아서 묻기
+### 4. 상품마다 묻기, 모아서 묻기
 
-`apps/cafe-api`의 `settings.py`에서 `mail_url` 아래에 한 줄을 넣어요.
+`apps/shop-api`의 `settings.py`에서 `mail_url` 아래에 한 줄을 넣어요.
 
 ```python
     photo_url: str = "http://127.0.0.1:8001"
@@ -176,9 +176,9 @@ cp ../../boards/safe.py board.py
 달라진 곳은 `timeout`과 `ask_photos`예요. 다시 열면 `200`이고 `photoIds`가 비어 있어요. 서버 기록에는 `사진을 못 받았어요`가 남아요. 다 봤으면 8001번을 다시 켜요.
 
 ```python
-def ask_photos(menu_ids):
+def ask_photos(product_ids):
     try:
-        res = photo_api.get("/photos", params={"menuId": menu_ids})
+        res = photo_api.get("/photos", params={"productId": product_ids})
         res.raise_for_status()
     except httpx2.HTTPError as error:
         log.warning("사진을 못 받았어요 %r", error)
@@ -186,38 +186,38 @@ def ask_photos(menu_ids):
     return res.json()
 ```
 
-### 6. 메뉴를 지우고 남은 사진 찾기
+### 6. 상품을 지우고 남은 사진 찾기
 
-사장님 토큰을 `BOSS`에 담아요. 메뉴를 하나 만들고, 사진을 올리고, 메뉴를 지워요. `31` 자리에는 첫 명령에서 나온 번호를 적어요.
+관리자 토큰을 `BOSS`에 담아요. 상품을 하나 만들고, 사진을 올리고, 상품을 지워요. `31` 자리에는 첫 명령에서 나온 번호를 적어요.
 
 ```bash
-export BOSS=$(curl -s localhost:8000/token -d "username=boss" -d "password=cafe-pass-1" | uv run python -c "import json, sys; print(json.load(sys.stdin)['access_token'])")
-curl localhost:8000/menus -H "Content-Type: application/json" -H "Authorization: Bearer $BOSS" -d '{"name": "딸기 라테", "price": 5500}'
-curl -F file=@samples/menu01.jpg localhost:8001/menus/31/photos -H "Authorization: Bearer $BOSS"
-curl -i -X DELETE localhost:8000/menus/31 -H "Authorization: Bearer $BOSS"
+export BOSS=$(curl -s localhost:8000/token -d "username=boss" -d "password=shop-pass-1" | uv run python -c "import json, sys; print(json.load(sys.stdin)['access_token'])")
+curl localhost:8000/products -H "Content-Type: application/json" -H "Authorization: Bearer $BOSS" -d '{"name": "딸기 라테", "price": 5500}'
+curl -F file=@samples/product01.jpg localhost:8001/products/31/photos -H "Authorization: Bearer $BOSS"
+curl -i -X DELETE localhost:8000/products/31 -H "Authorization: Bearer $BOSS"
 cd ../photo-api
 uv run orphans.py
-cd ../cafe-api
+cd ../shop-api
 ```
 
-없는 번호인 `/menus/999/photos`로도 올려 봐요. `404`가 나와요.
+없는 번호인 `/products/999/photos`로도 올려 봐요. `404`가 나와요.
 
 ### 7. 주소를 하나로 모으고 한쪽씩 꺼 보기
 
 ```bash
-cd ~/cafe-msa
+cd ~/shop-msa
 docker run -d --name msa-nginx -p 8080:80 --add-host host.docker.internal:host-gateway -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx
-curl localhost:8080/menus/1
-curl 'localhost:8080/photos?menuId=1'
-cd apps/cafe-api
+curl localhost:8080/products/1
+curl 'localhost:8080/photos?productId=1'
+cd apps/shop-api
 uv run knock.py http://localhost:8080 10
 ```
 
-`knock.py`가 도는 10초 동안 8001번을 껐다 켜요. 메뉴판은 0번 실패해요. 한 번 더 돌리면서 이번에는 8000번을 껐다 켜요. 몇 번 실패했는지 견줘요.
+`knock.py`가 도는 10초 동안 8001번을 껐다 켜요. 상품 목록은 0번 실패해요. 한 번 더 돌리면서 이번에는 8000번을 껐다 켜요. 몇 번 실패했는지 견줘요.
 
 ### 8. 옛 사진 코드 지우고 정리하기
 
-새 길이 잘 되니 `cafe-api`에서 사진 코드를 빼요. `done`에는 사진을 뺀 파일이 들어 있어요.
+새 길이 잘 되니 `shop-api`에서 사진 코드를 빼요. `done`에는 사진을 뺀 파일이 들어 있어요.
 
 ```bash
 rm photos.py shrink.py sweep.py upload.html photos.sql photos_status.sql test_photos.py
@@ -225,18 +225,18 @@ cp ../../done/*.py ../../done/pyproject.toml ../../done/.env.example .
 uv run pytest
 ```
 
-`59 passed`가 나와요. 끝나면 서버를 모두 끄고 연습용 줄을 지워요. `shop_demo`의 `photos` 표는 지우지 않아요. `~/cafe-api`가 아직 써요.
+`59 passed`가 나와요. 끝나면 서버를 모두 끄고 연습용 줄을 지워요. `shop_demo`의 `photos` 표는 지우지 않아요. `~/shop-api`가 아직 써요.
 
 ```bash
 docker exec -i my-pg psql -U postgres -d shop_demo < clean_up.sql
 docker rm -f msa-nginx
 ```
 
-25강은 `~/cafe-api`에서 이어 가요.
+25강은 `~/shop-api`에서 이어 가요.
 
 ### 변형: 주문을 떼었다면
 
-사진 말고 주문을 다른 서버로 떼었다고 해 봐요. `orders.py`를 열고, 주문 하나를 받을 때 `cafe-api`에 물어야 하는 것을 모두 적어요. 가격, 품절, 누구인지, 작업 줄, 주방 알림까지 나와요. 사진과 견줘 어느 쪽이 자르기 좋은 자리인지 한 줄로 써요.
+사진 말고 주문을 다른 서버로 떼었다고 해 봐요. `orders.py`를 열고, 주문 하나를 받을 때 `shop-api`에 물어야 하는 것을 모두 적어요. 가격, 품절, 누구인지, 작업 줄, 출고 알림까지 나와요. 사진과 견줘 어느 쪽이 자르기 좋은 자리인지 한 줄로 써요.
 
 ## 명령어 요약
 
@@ -246,7 +246,7 @@ docker rm -f msa-nginx
 | `uv sync --all-packages` | 모든 앱의 패키지 깔기 |
 | `uv run fastapi run --port 8001` | 둘째 앱 켜기 |
 | `pg_dump -t photos --data-only` | 표 하나의 줄을 글로 뽑기 |
-| `menu_id = ANY(%s)` | 번호 목록 안에 있는 줄 찾기 |
+| `product_id = ANY(%s)` | 번호 목록 안에 있는 줄 찾기 |
 | `httpx2.Client(timeout=0.5)` | 0.5초까지만 기다리기 |
 
 ## 문제 해결
@@ -255,16 +255,16 @@ docker rm -f msa-nginx
 | --- | --- | --- |
 | `address already in use` | 두 앱을 같은 포트로 켰어요 | 사진 서버에 `--port 8001` 적기 |
 | `/board`의 `photoIds`가 늘 비어요 | 못 받아서 빈 목록을 줬어요 | 서버 기록의 `WARNING` 줄 보기 |
-| 올릴 때 `503` | `cafe-api`가 꺼졌어요 | 8000번 켜기, `CAFE_URL` 확인하기 |
+| 올릴 때 `503` | `shop-api`가 꺼졌어요 | 8000번 켜기, `SHOP_URL` 확인하기 |
 | 올릴 때 `401` | 토큰이 없거나 오래됐어요 | `BOSS`를 다시 채우기 |
 | `502 Bad Gateway` | nginx 뒤의 앱이 꺼졌어요 | 8000번과 8001번에 바로 물어보기 |
 | `relation "photos" does not exist` | `photo_demo`에 표가 없어요 | `photos.sql` 넣기 |
-| `No module named 'httpx2'` 같은 오류 | 앱의 패키지가 덜 깔렸어요 | `~/cafe-msa`에서 `uv sync --all-packages` |
+| `No module named 'httpx2'` 같은 오류 | 앱의 패키지가 덜 깔렸어요 | `~/shop-msa`에서 `uv sync --all-packages` |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s218`에 있어요. `demo.py`는 4분쯤 걸려요. 컨테이너가 닿아야 하니 PostgreSQL과 Redis는 `127.0.0.1`을 빼고 켜요. `start` 폴더는 `tools/start.py`가 만들어요.
+끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s218`에 있어요. `demo.py`는 4분쯤 걸려요. 컨테이너가 닿아야 하니 PostgreSQL과 Redis는 `127.0.0.1`을 빼고 켜요. `start` 폴더는 `tools/start.py`가 만들어요.
 
 ```bash
 docker run --name lab-pg -e POSTGRES_PASSWORD=cafe1234 -p 55416:5432 -d postgres:18

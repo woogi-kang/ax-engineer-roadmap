@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
-<title>메뉴 사진 올리기</title>
+<title>상품 사진 올리기</title>
 <style>
   body { font: 18px/1.5 sans-serif; max-width: 720px; margin: 40px auto; }
   li { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ddd; }
@@ -9,18 +9,18 @@
   img { height: 64px; border-radius: 6px; }
   input, button { font: inherit; padding: 6px 12px; }
 </style>
-<h1>메뉴 사진 올리기</h1>
+<h1>상품 사진 올리기</h1>
 <form id="login">
   <input name="username" placeholder="이름" value="boss">
   <input name="password" type="password" placeholder="비밀번호">
   <button>로그인</button>
 </form>
 <form id="pick" hidden>
-  <input name="menu" type="number" min="1" value="1" style="width: 80px"> 번 메뉴
+  <input name="product" type="number" min="1" value="1" style="width: 80px"> 번 상품
   <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
   <button>올리기</button>
 </form>
-<p id="state">사장님으로 로그인해 주세요</p>
+<p id="state">관리자로 로그인해 주세요</p>
 <ul id="list"></ul>
 <script>
   const TOGETHER = 4;
@@ -30,14 +30,14 @@
   let watching = false;
   const rows = [];
 
-  function addRow(menu, file) {
+  function addRow(product, file) {
     const item = document.createElement("li");
     const name = document.createElement("span");
     const state = document.createElement("b");
     name.textContent = file.name;
     item.append(name, state);
     find("#list").append(item);
-    const row = { menu, file, item, state, id: null };
+    const row = { product, file, item, state, id: null };
     rows.push(row);
     return row;
   }
@@ -53,7 +53,7 @@
     const form = new FormData();
     form.append("file", row.file);
     try {
-      const res = await fetch(`/menus/${row.menu}/photos`, {
+      const res = await fetch(`/products/${row.product}/photos`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: form,
@@ -86,8 +86,8 @@
     watching = true;
     while (rows.some((row) => row.id && row.state.textContent === "줄이는 중")) {
       await wait(1000);
-      for (const menu of new Set(rows.map((row) => row.menu))) {
-        const res = await fetch(`/menus/${menu}/photos`).catch(() => null);
+      for (const product of new Set(rows.map((row) => row.product))) {
+        const res = await fetch(`/products/${product}/photos`).catch(() => null);
         if (!res?.ok) continue;
         for (const photo of await res.json()) {
           const row = rows.find((r) => r.id === photo.id);
@@ -120,8 +120,8 @@
 
   find("#pick").onsubmit = (event) => {
     event.preventDefault();
-    const { menu, photos } = event.target.elements;
-    const added = [...photos.files].map((file) => addRow(menu.value, file));
+    const { product, photos } = event.target.elements;
+    const added = [...photos.files].map((file) => addRow(product.value, file));
     for (const row of added) mark(row, "기다리는 중");
     sendAll(added);
     photos.value = "";

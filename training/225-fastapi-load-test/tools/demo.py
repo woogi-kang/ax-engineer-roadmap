@@ -1,13 +1,13 @@
 """Runs every command of FastAPI 26강 (부하 테스트) for real and saves the outputs to tools/out/res.json.
 
-The project starts as ~/cafe-api stands at the end of 25강 (s224) and ends as s225. The load goes only to the server this script starts on
+The project starts as ~/shop-api stands at the end of 25강 (s224) and ends as s225. The load goes only to the server this script starts on
 this computer, with the shop_e2e database and Redis database 2 of 25강. Every load run starts from fresh tables and a fresh server.
-Usage: PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis UV=… APP=<my-cafe as 25강 left it> python3 tools/demo.py [scene group …]
+Usage: PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis UV=… APP=<my-shop as 25강 left it> python3 tools/demo.py [scene group …]
 Groups (all when none is given): basic load fix tickets many soak e2e. A group run alone keeps the other scenes already in res.json.
 """
 import json, os, re, shutil, statistics, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from cafelab import Lab, edit, step_file
+from shoplab import Lab, edit, step_file
 
 lab = Lab(__file__, start="s224", end="s225", api=8000)
 want = sys.argv[1:] or ["basic", "load", "fix", "tickets", "many", "soak", "e2e"]
@@ -45,7 +45,7 @@ def table(out):
 
 
 def load(name, users, rate, seconds, serve=SERVE, times=1, echo=False):
-    """Fresh tables, fresh server, one load run. Of several runs the one with the middle /menus p95 is kept; all are in facts.load."""
+    """Fresh tables, fresh server, one load run. Of several runs the one with the middle /products p95 is kept; all are in facts.load."""
     runs = []
     cmd = locust(users, rate, seconds)
     for _ in range(times):
@@ -58,11 +58,11 @@ def load(name, users, rate, seconds, serve=SERVE, times=1, echo=False):
         time.sleep(1)
         log = srv.new_lines()
         srv.stop()
-        runs.append((t.get("GET /menus", {}).get("p95", 0), out, code, t, log))
+        runs.append((t.get("GET /products", {}).get("p95", 0), out, code, t, log))
         print("  ", name, "p95", runs[-1][0], "exit", code, "rps", t["Aggregated"]["rps"], flush=True)
     runs.sort(key=lambda r: r[0])
     p95, out, code, t, log = runs[(len(runs) - 1) // 2]
-    slow = [l for l in log if "GET /menus 200" in l and int(re.search(r"(\d+)ms", l)[1]) > 300][:3]
+    slow = [l for l in log if "GET /products 200" in l and int(re.search(r"(\d+)ms", l)[1]) > 300][:3]
     lab.keep(name, cmd, out, slow, exit=code)
     lab.facts.setdefault("load", {})[name] = {"p95s": [r[0] for r in runs], "table": t, "exit": code}
     lab.facts["load"][name]["statuses"] = {s: sum(f" {s} " in l for l in log) for s in ("200", "201", "429", "500", "503")}
@@ -78,8 +78,8 @@ def dump():
 lab.project()
 for q in ("DROP DATABASE IF EXISTS shop_e2e", "CREATE DATABASE shop_e2e"):
     subprocess.run(["docker", "exec", lab.pg, "psql", "-U", "postgres", "-qc", q], check=True)
-for f in ("cafe.sql", "indexes.sql", "photos.sql", "photos_status.sql"):
-    lab.psql("", ["DROP TABLE IF EXISTS photos"], db="shop_test", keep=False) if f == "cafe.sql" else 0
+for f in ("shop.sql", "indexes.sql", "photos.sql", "photos_status.sql"):
+    lab.psql("", ["DROP TABLE IF EXISTS photos"], db="shop_test", keep=False) if f == "shop.sql" else 0
     lab.sql_file(step_file("s224", f), dbs=("shop_test",))
 added = lab.add("--dev", "locust")
 lab.write("pyproject.toml", step_file("s225", "pyproject.toml"))
@@ -99,10 +99,10 @@ if "basic" in want:
     lab.steps("api", ["uv run pytest -q"])
     lab.sh(RESET)
     srv = lab.server(SERVE)
-    lab.timed("loadpy", ["uv run load.py 50 1500 /menus"], key=lambda s: next(iter(s)))
-    LOGIN = 'curl -s -o /dev/null -w "%{time_total}초\\n" localhost:8000/token -d "username=haneul" -d "password=cafe-pass-1"'
-    MENUS = 'curl -s -o /dev/null -w "%{time_total}초\\n" localhost:8000/menus'
-    lab.timed("alone", [MENUS, LOGIN], times=5)
+    lab.timed("loadpy", ["uv run load.py 50 1500 /products"], key=lambda s: next(iter(s)))
+    LOGIN = 'curl -s -o /dev/null -w "%{time_total}초\\n" localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"'
+    PRODUCTS = 'curl -s -o /dev/null -w "%{time_total}초\\n" localhost:8000/products'
+    lab.timed("alone", [PRODUCTS, LOGIN], times=5)
     srv.stop()
 
 if "load" in want:
@@ -125,7 +125,7 @@ if "fix" in want:
     lab.steps("api_after", ["uv run pytest -q"])
 
 if "tickets" in want:
-    # how many login tickets: the same run with 1, 4 and 8, and four server processes with 200 guests
+    # how many login tickets: the same run with 1, 4 and 8, and four server processes with 200 customers
     lab.write("locustfile.py", V["check"])
     for n in (1, 4, 8):
         lab.write("auth.py", edit(NEW, ("Semaphore(2)", f"Semaphore({n})")))
@@ -170,7 +170,7 @@ if "soak" in want:
 
 if "e2e" in want:
     lab.write("auth.py", NEW)
-    app = os.path.join(lab.home, "my-cafe")
+    app = os.path.join(lab.home, "my-shop")
     subprocess.run(["cp", "-a", os.environ["APP"], app], check=True)
     if os.environ.get("CHROMIUM"):
         with open(os.path.join(app, "pw.local.ts"), "w") as f:

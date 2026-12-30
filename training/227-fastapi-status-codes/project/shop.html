@@ -16,7 +16,7 @@
   <button>로그인</button>
 </form>
 <form id="order" hidden>
-  <select id="menu"></select>
+  <select id="product"></select>
   <input id="qty" type="number" value="1">
   <button id="send">주문하기</button>
 </form>
@@ -24,7 +24,7 @@
 <script>
   const login = document.querySelector("#login");
   const order = document.querySelector("#order");
-  const menu = document.querySelector("#menu");
+  const product = document.querySelector("#product");
   const send = document.querySelector("#send");
   const state = document.querySelector("#state");
   let token = "";
@@ -32,14 +32,14 @@
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const say = (text) => { state.textContent = text; };
 
-  async function loadMenus() {
-    const res = await fetch("/menus");
+  async function loadProducts() {
+    const res = await fetch("/products");
     if (!res.ok) return;
-    menu.replaceChildren();
+    product.replaceChildren();
     for (const { id, name, price, soldOut } of await res.json()) {
       const option = new Option(soldOut ? `${name} (품절)` : `${name} ${price}원`, id);
       option.disabled = soldOut;
-      menu.append(option);
+      product.append(option);
     }
   }
 
@@ -63,8 +63,8 @@
     if (res.status === 422) return say("수량을 1에서 10 사이로 적어 주세요");
     const { detail } = await res.json();
     if (res.status === 409) {
-      await loadMenus();
-      return say(`${detail}. 메뉴판을 새로 받았어요`);
+      await loadProducts();
+      return say(`${detail}. 상품 목록을 새로 받았어요`);
     }
     say(detail);
   }
@@ -77,8 +77,8 @@
     token = body.access_token;
     login.hidden = true;
     order.hidden = false;
-    say("메뉴를 골라 주세요");
-    await loadMenus();
+    say("상품을 골라 주세요");
+    await loadProducts();
   };
 
   order.onsubmit = async (event) => {
@@ -86,7 +86,7 @@
     const res = await fetch("/orders", {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ menuId: Number(menu.value), qty: Number(document.querySelector("#qty").value) }),
+      body: JSON.stringify({ productId: Number(product.value), qty: Number(document.querySelector("#qty").value) }),
     });
     if (!res.ok) return failed(res);
     const saved = await res.json();

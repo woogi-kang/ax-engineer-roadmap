@@ -49,7 +49,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "손님 150명이 오자 500이 나가요",
+      "description": "고객 150명이 오자 500이 나가요",
       "start": "crowd"
     },
     "p2": {

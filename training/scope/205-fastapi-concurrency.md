@@ -1,14 +1,14 @@
 # 205 동시 처리와 병렬 처리 범위
 
-205 `fastapi-concurrency`(동시 처리와 병렬 처리, FastAPI 15강)는 1초 걸리는 배달비를 손님 셋이 함께 물었을 때 셋째가 3초를 기다리는 장면에서 시작해요. 기다리는 일은 겹치고(`async`, `await`, `asyncio.gather`), 계산하는 일은 프로세스에 나눠요. 13강 끝의 `~/cafe-api`(s191)를 이어 써요. 14강(204)의 코드는 쓰지 않아요.
+205 `fastapi-concurrency`(동시 처리와 병렬 처리, FastAPI 15강)는 1초 걸리는 배송비를 고객 셋이 함께 물었을 때 셋째가 3초를 기다리는 장면에서 시작해요. 기다리는 일은 겹치고(`async`, `await`, `asyncio.gather`), 계산하는 일은 프로세스에 나눠요. 13강 끝의 `~/shop-api`(s191)를 이어 써요. 14강(204)의 코드는 쓰지 않아요.
 
 ## 끝나면 할 수 있는 일
 
-- 여러 손님이 함께 보낸 요청의 시간을 재고, 줄을 서는 까닭을 말해요.
+- 여러 고객이 함께 보낸 요청의 시간을 재고, 줄을 서는 까닭을 말해요.
 - 안에서 부르는 도구를 보고 `def`와 `async def`를 골라요.
 - `httpx2.AsyncClient`로 세 회사에 한꺼번에 묻고, 2초 안에 답한 곳만 보여 줘요.
 - 오래 걸리는 계산을 `ProcessPoolExecutor`로 나누고, 나누지 않을 때를 가려요.
-- 가짜 배달 회사(`MockTransport`)를 의존성으로 끼워 늦은 답과 꺼진 서버를 테스트해요.
+- 가짜 배송 회사(`MockTransport`)를 의존성으로 끼워 늦은 답과 꺼진 서버를 테스트해요.
 
 ## 앞에서 배운 것
 
@@ -17,7 +17,7 @@
 
 ## 다루는 것
 
-- `async def` 안의 `time.sleep`이 다른 주소의 손님까지 세우는 것, `async`를 지우면 풀리는 것, `def`는 한 번에 40개까지인 것.
+- `async def` 안의 `time.sleep`이 다른 주소의 고객까지 세우는 것, `async`를 지우면 풀리는 것, `def`는 한 번에 40개까지인 것.
 - 차례로 `await`하면 그대로 3초이고 `gather`로 1초가 되는 것, 결과는 적은 순서라는 것.
 - 한 곳이 늦으면 모두 500이 되는 것, 제한 시간과 `except`, 오류를 조용히 넘겨도 되는 값과 안 되는 값.
 - 계산에는 스레드가 도움이 안 되는 것, 프로세스를 켜는 데 드는 시간, SQL로 되는 계산은 SQL로 하는 것.
@@ -30,7 +30,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s205`이고 테스트는 29개예요. `delivery.py`, `report.py`, `sales.py`가 늘었고 `settings.py`에 `fee_url`이 있어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s205`이고 테스트는 29개예요. `delivery.py`, `report.py`, `sales.py`가 늘었고 `settings.py`에 `fee_url`이 있어요.
 
 ## 근거
 

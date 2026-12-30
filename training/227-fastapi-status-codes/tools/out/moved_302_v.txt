@@ -1,5 +1,5 @@
-$ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'
-[{"id":1,"menuId":1,"qty":1,"status":"접수"},{"id":2,"menuId":1,"qty":1,"status":"완료"},{"id":3,"menuId":3,"qty":1,"status":"접수"}]* Host localhost:8000 was resolved.
+$ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'
+[{"id":1,"productId":1,"qty":1,"status":"접수"},{"id":2,"productId":1,"qty":1,"status":"완료"},{"id":3,"productId":3,"qty":1,"status":"접수"}]* Host localhost:8000 was resolved.
 * IPv6: ::1
 * IPv4: 127.0.0.1
 *   Trying 127.0.0.1:8000...

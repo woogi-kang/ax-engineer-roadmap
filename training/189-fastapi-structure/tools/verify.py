@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
 FRAG = sys.argv[1] if len(sys.argv) > 1 else None
-STEPS = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -45,7 +45,7 @@ if got and (got[0][1] != 1 or got[-1][2] != len(order)):
 # README code: every line of a python or dotenv block is a line of s189 or s137 (the steps in between are cut from the two),
 # and the whole files it prints are the s189 files.
 src = {d: {f: open(os.path.join(STEPS, d, f)).read() for f in os.listdir(os.path.join(STEPS, d)) if f.endswith((".py", ".example"))} for d in ("s137", "s189")}
-known = {l for files in src.values() for t in files.values() for l in t.split("\n")} | {"from db import MENU_COLS, ORDER_COLS, get_conn", "from models import Menu, MenuIn, Order, OrderIn"}
+known = {l for files in src.values() for t in files.values() for l in t.split("\n")} | {"from db import PRODUCT_COLS, ORDER_COLS, get_conn", "from models import Product, ProductIn, Order, OrderIn"}
 POL = json.load(open(os.path.join(HERE, "out", "polish.json")))["code"]["errors"]     # step 8 adds these to s189
 known |= {l for t in POL.values() for l in t.split("\n")}
 known |= {src["s189"][".env.example"].split("\n")[0].replace("여기에_비밀번호", "cafe1234")}

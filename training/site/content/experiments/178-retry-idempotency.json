@@ -8,14 +8,14 @@
    "title": "넣지 못한 주문도 번호를 쓸까?",
    "why": "ON CONFLICT DO NOTHING은 겹치면 아무것도 넣지 않아요. 그런데 번호는 겹치는지 보기 전에 뽑아요.",
    "setup": [
-    "CREATE TABLE cafe_order (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, idem_key TEXT NOT NULL UNIQUE, menu_id INTEGER NOT NULL, qty INTEGER NOT NULL)"
+    "CREATE TABLE shop_order (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, idem_key TEXT NOT NULL UNIQUE, product_id INTEGER NOT NULL, qty INTEGER NOT NULL)"
    ],
    "start": {
-    "cafe_order": {
+    "shop_order": {
      "cols": [
       "id",
       "idem_key",
-      "menu_id",
+      "product_id",
       "qty"
      ],
      "rows": []
@@ -24,7 +24,7 @@
    "intro": "키 칸 idem_key에 UNIQUE를 건 빈 주문 표가 있어요. 같은 주문을 두 번 보낸 다음 새 주문을 보내요.",
    "steps": [
     {
-     "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
      "note": "처음 보는 키라서 넣었어요. RETURNING이 새 번호 1을 돌려줘요.",
      "result": {
       "cols": [
@@ -37,11 +37,11 @@
       ]
      },
      "tables": {
-      "cafe_order": {
+      "shop_order": {
        "cols": [
         "id",
         "idem_key",
-        "menu_id",
+        "product_id",
         "qty"
        ],
        "rows": [
@@ -56,7 +56,7 @@
      }
     },
     {
-     "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
      "note": "이미 있는 키예요. 표는 그대로이고 RETURNING도 빈 표예요. 서버는 이걸 보고 다시 온 주문인 줄 알아요.",
      "result": {
       "cols": [
@@ -66,7 +66,7 @@
      }
     },
     {
-     "run": "SELECT id FROM cafe_order WHERE idem_key = 'lab-1';",
+     "run": "SELECT id FROM shop_order WHERE idem_key = 'lab-1';",
      "note": "처음 저장한 번호를 찾아 같은 답을 돌려줘요.",
      "result": {
       "cols": [
@@ -80,7 +80,7 @@
      }
     },
     {
-     "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-2', 1, 1)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-2', 1, 1)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
      "note": "새 주문이 3번이에요. 2번은 못 넣은 주문이 뽑아 갔어요.",
      "result": {
       "cols": [
@@ -93,11 +93,11 @@
       ]
      },
      "tables": {
-      "cafe_order": {
+      "shop_order": {
        "cols": [
         "id",
         "idem_key",
-        "menu_id",
+        "product_id",
         "qty"
        ],
        "rows": [
@@ -126,25 +126,25 @@
      "3"
     ],
     "answer": "3",
-    "expr": "SELECT id FROM cafe_order WHERE idem_key = 'lab-2'",
+    "expr": "SELECT id FROM shop_order WHERE idem_key = 'lab-2'",
     "why": "겹쳐서 못 넣은 주문도 번호는 하나 썼어요. 건너뛴 번호가 있어도 주문이 사라진 게 아니에요."
    },
    "again": {
-    "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-1', 1, 5)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+    "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 5)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
     "result": {
      "cols": [
       "id"
      ],
      "rows": []
     },
-    "ask": "마지막 화면에서 같은 키 lab-1로 다섯 잔을 보내면 lab-1의 qty는 얼마가 될까요?",
+    "ask": "마지막 화면에서 같은 키 lab-1로 다섯 개를 보내면 lab-1의 qty는 얼마가 될까요?",
     "options": [
      "2",
      "5",
      "7"
     ],
     "answer": "2",
-    "expr": "SELECT qty FROM cafe_order WHERE idem_key = 'lab-1'",
+    "expr": "SELECT qty FROM shop_order WHERE idem_key = 'lab-1'",
     "why": "DO NOTHING은 있던 줄을 건드리지 않아요. 그래서 서버가 내용을 견줘 보고, 다르면 422로 알려 줘야 해요."
    }
   },

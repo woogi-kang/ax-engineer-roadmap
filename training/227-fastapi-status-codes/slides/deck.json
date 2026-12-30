@@ -60,7 +60,7 @@
       "start": "done"
     },
     "p4": {
-      "description": "손님 쪽에서 할 일",
+      "description": "고객 쪽에서 할 일",
       "start": "three"
     },
     "p5": {

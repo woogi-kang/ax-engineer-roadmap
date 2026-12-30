@@ -47,4 +47,4 @@ def send(key, order, tries=4):
 if __name__ == "__main__":
     key = str(uuid.uuid4())
     print("키:", key)
-    send(key, {"menuId": 1, "qty": 2})
+    send(key, {"productId": 1, "qty": 2})

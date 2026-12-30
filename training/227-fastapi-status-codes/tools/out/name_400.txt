@@ -1,4 +1,4 @@
-$ curl -i localhost:8000/users --json '{"name": "haneul", "password": "cafe-pass-1"}'
+$ curl -i localhost:8000/users --json '{"name": "haneul", "password": "shop-pass-1"}'
 HTTP/1.1 400 Bad Request
 date: Wed, 30 Dec 2026 05:41:24 GMT
 server: uvicorn

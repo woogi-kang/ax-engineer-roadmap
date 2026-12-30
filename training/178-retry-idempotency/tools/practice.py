@@ -17,10 +17,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 PSQL = [os.environ.get("PSQL", "psql"), "-X", "-h", "localhost", "-p", sys.argv[1], "-U", "postgres", "-d", "shop_demo"]
 ENV = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PSQL_PAGER": "cat", "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-SETUP = """DROP TABLE IF EXISTS cafe_order, dead_letter;
-CREATE TABLE cafe_order (
+SETUP = """DROP TABLE IF EXISTS shop_order, dead_letter;
+CREATE TABLE shop_order (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    menu_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
     qty INTEGER NOT NULL CHECK (qty > 0),
     idem_key TEXT NOT NULL UNIQUE
 );
@@ -108,23 +108,23 @@ replay("lost", "lost", P1, "답이 안 와서 한 번 더 보낸 주문, 표에�
        steps("lost-db", note="두 건이에요. 첫 주문은 저장됐고 답만 못 받았어요."))
 
 # ---- 2. ON CONFLICT
-A = """INSERT INTO cafe_order (idem_key, menu_id, qty)
+A = """INSERT INTO shop_order (idem_key, product_id, qty)
 VALUES ('k-1', 1, 2);
-INSERT INTO cafe_order (idem_key, menu_id, qty)
+INSERT INTO shop_order (idem_key, product_id, qty)
 VALUES ('k-1', 1, 2)
-ON CONFLICT (menu_id) DO NOTHING;
-SELECT count(*) FROM cafe_order;"""
-cell("target", "sql", "target", P2, "오류가 나는 ON CONFLICT 고치기", A, A.replace("(menu_id) DO", "(idem_key) DO"), [A.replace("(menu_id) DO", "(id) DO"), A.replace("(menu_id) DO", "(idem_key, menu_id) DO")],
+ON CONFLICT (product_id) DO NOTHING;
+SELECT count(*) FROM shop_order;"""
+cell("target", "sql", "target", P2, "오류가 나는 ON CONFLICT 고치기", A, A.replace("(product_id) DO", "(idem_key) DO"), [A.replace("(product_id) DO", "(id) DO"), A.replace("(product_id) DO", "(idem_key, product_id) DO")],
      "고쳐 보는 칸이에요. 두 번째 INSERT의 ON CONFLICT 괄호 안만 바꿔서 오류 없이 INSERT 0 0이 나오게 해요. 어느 열에 UNIQUE가 걸려 있는지 생각해 봐요.")
-cell("return", "sql", "returning", P2, "RETURNING으로 넣었는지 알아보기", """INSERT INTO cafe_order (idem_key, menu_id, qty)
+cell("return", "sql", "returning", P2, "RETURNING으로 넣었는지 알아보기", """INSERT INTO shop_order (idem_key, product_id, qty)
 VALUES ('k-1', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING
 RETURNING id;
-INSERT INTO cafe_order (idem_key, menu_id, qty)
+INSERT INTO shop_order (idem_key, product_id, qty)
 VALUES ('k-1', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING
 RETURNING id;
-INSERT INTO cafe_order (idem_key, menu_id, qty)
+INSERT INTO shop_order (idem_key, product_id, qty)
 VALUES ('k-2', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING
 RETURNING id;""")
@@ -147,7 +147,7 @@ def post_order(key, order):
         table.setdefault(key, order)
     return status
 '''
-B = '''order = {"menuId": 1, "qty": 2}
+B = '''order = {"productId": 1, "qty": 2}
 
 for n in range(1, 4):
     key = new_key()
@@ -182,8 +182,8 @@ L = '''def send(key, order, tries=4):
         print(f"  길어야 {wait}초 쉬어요")
         wait = wait * 2
 
-for key, menu_id in (("k-1", 1), ("k-2", 3)):
-    status, n = send(key, {"menuId": menu_id, "qty": 2})
+for key, product_id in (("k-1", 1), ("k-2", 3)):
+    status, n = send(key, {"productId": product_id, "qty": 2})
     print(f"{key} {n}번 보내고 끝: {status}")'''
 cell("stop", "python", "loop", P4, "네 번째에도 안 되면 결과를 돌려주고 끝내기", L, L.replace("if status == 201:", "if n == tries or status == 201:"),
      [L.replace("if status == 201:", "if n == tries and status == 201:"), L.replace("if status == 201:", "if n > tries or status == 201:"), L.replace("if status == 201:", "if n == tries:")],

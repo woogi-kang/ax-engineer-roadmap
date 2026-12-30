@@ -46,7 +46,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "셋째 손님은 3초를 기다려요",
+      "description": "셋째 고객은 3초를 기다려요",
       "start": "three"
     },
     "p2": {
@@ -54,7 +54,7 @@
       "start": "two"
     },
     "p3": {
-      "description": "다른 회사에 배달비 물어보기",
+      "description": "다른 회사에 배송비 물어보기",
       "start": "fee"
     },
     "p4": {

@@ -1,4 +1,4 @@
-shop_demo=# SELECT count(*) FROM cafe_order;
+shop_demo=# SELECT count(*) FROM shop_order;
  count
 -------
      3

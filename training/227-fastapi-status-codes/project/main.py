@@ -7,8 +7,8 @@ import auth
 import chat
 import delivery
 import health
-import kitchen
-import menus
+import packing
+import products
 import orders
 import report
 import shop
@@ -28,11 +28,11 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
-app.include_router(menus.router)
+app.include_router(products.router)
 app.include_router(orders.router)
 app.include_router(delivery.router)
 app.include_router(report.router)
-app.include_router(kitchen.router)
+app.include_router(packing.router)
 app.include_router(chat.router)
 app.include_router(health.router)
 app.include_router(shop.router)
@@ -51,4 +51,4 @@ def moved():
 
 @app.get("/")
 def home():
-    return {"message": "우리 카페 API예요"}
+    return {"message": "우리 문구 API예요"}

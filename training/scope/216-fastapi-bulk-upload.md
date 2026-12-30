@@ -1,11 +1,11 @@
 # 216 여러 장을 나눠 처리하기 범위
 
-216 `fastapi-bulk-upload`(여러 장을 나눠 처리하기, FastAPI 22강)는 사진 열한 장을 한 요청에 담았다가 하나 때문에 모두 실패하는 장면에서 시작해요. 시간이 어디서 나오는지 재고, 브라우저와 작업자를 하나씩 켜며 다시 재요. 21강 끝의 `~/cafe-api`(s215)를 이어 써요.
+216 `fastapi-bulk-upload`(여러 장을 나눠 처리하기, FastAPI 22강)는 사진 열한 장을 한 요청에 담았다가 하나 때문에 모두 실패하는 장면에서 시작해요. 시간이 어디서 나오는지 재고, 브라우저와 작업자를 하나씩 켜며 다시 재요. 21강 끝의 `~/shop-api`(s215)를 이어 써요.
 
 ## 끝나면 할 수 있는 일
 
 - `list[UploadFile]`로 여러 파일을 받고, 묶기와 한 장씩 보내기 가운데 골라요.
-- 보내는 시간, 다른 손님이 기다리는 시간, 계산하는 시간을 나눠서 재요.
+- 보내는 시간, 다른 고객이 기다리는 시간, 계산하는 시간을 나눠서 재요.
 - 브라우저에서 한꺼번에 네 장까지만 보내고 실패한 것만 다시 보내요.
 - 줄이는 일을 작업 큐에 맡기고 `줄이는 중`, `완료`, `실패`를 보여 줘요.
 - 작업자를 여럿 켜고 같은 일을 두 번 해도 괜찮게 만들어요.
@@ -30,7 +30,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s216`이고 테스트는 66개예요. `shrink.py`, `upload.html`, `photos_status.sql`이 늘고 `inbox/`에 원본을 잠깐 둬요. 217강의 테스트 자동화가 SQL 파일 네 개(`cafe.sql`, `indexes.sql`, `photos.sql`, `photos_status.sql`)를 차례로 넣어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s216`이고 테스트는 66개예요. `shrink.py`, `upload.html`, `photos_status.sql`이 늘고 `inbox/`에 원본을 잠깐 둬요. 217강의 테스트 자동화가 SQL 파일 네 개(`shop.sql`, `indexes.sql`, `photos.sql`, `photos_status.sql`)를 차례로 넣어요.
 
 ## 근거
 

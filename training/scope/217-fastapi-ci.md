@@ -1,6 +1,6 @@
 # 217 테스트부터 배포까지 자동으로 범위
 
-217 `fastapi-ci`(테스트부터 배포까지 자동으로, FastAPI 23강)는 깔끔해 보이는 PR을 병합했다가 손님에게 남의 주문이 보이는 장면에서 시작해요. GitHub Actions가 PR마다 테스트를 돌리게 하고, 실패하면 막고, 통과한 코드로 이미지를 만들어 받아 켜요. 22강 끝의 `~/cafe-api`(s216)를 이어 써요.
+217 `fastapi-ci`(테스트부터 배포까지 자동으로, FastAPI 23강)는 깔끔해 보이는 PR을 병합했다가 고객에게 남의 주문이 보이는 장면에서 시작해요. GitHub Actions가 PR마다 테스트를 돌리게 하고, 실패하면 막고, 통과한 코드로 이미지를 만들어 받아 켜요. 22강 끝의 `~/shop-api`(s216)를 이어 써요.
 
 ## 끝나면 할 수 있는 일
 
@@ -28,7 +28,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s217`이고 테스트는 66개 그대로예요. `.github/workflows/test.yml`, `Dockerfile`, `.dockerignore`, `compose.yml`이 늘었어요. 25강은 `test.yml`의 `test` 옆에 화면 테스트 job을 더할 수 있어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s217`이고 테스트는 66개 그대로예요. `.github/workflows/test.yml`, `Dockerfile`, `.dockerignore`, `compose.yml`이 늘었어요. 25강은 `test.yml`의 `test` 옆에 화면 테스트 job을 더할 수 있어요.
 
 ## 근거
 

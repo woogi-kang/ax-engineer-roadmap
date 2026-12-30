@@ -26,16 +26,16 @@ def out_rows(key, kind="out"):
 P5 = "5. 헤더와 쿼리"
 
 o = [sec("ctype")] + head(P5, "Content-Type이 없으면, 서버는 본문을 JSON으로 읽지 않아요")
-t1 = cterm(96, 196, 1728, "errors", 0, 22, "터미널 · 손님 · -H 없이")
+t1 = cterm(96, 196, 1728, "errors", 0, 22, "터미널 · 고객 · -H 없이")
 o.append(t1.html())
 o.append(t1.box(1, 1, "415 Unsupported Media Type", RED))
 o.append(t1.mark(1, len(t1.lines) - 1, t1.lines[-1][1], RED, 0, 0.22))
-t2 = cterm(96, t1.top + t1.h + 30, 1728, "orders", 1, 22, "터미널 · 손님 · -H 붙여서 · id는 서버를 켠 뒤 만든 주문 차례라, 앞에서 주문했다면 화면보다 커요", fade(2))
+t2 = cterm(96, t1.top + t1.h + 30, 1728, "orders", 1, 22, "터미널 · 고객 · -H 붙여서 · id는 서버를 켠 뒤 만든 주문 차례라, 앞에서 주문했다면 화면보다 커요", fade(2))
 o.append(t2.html())
 o.append(t2.under(2, 0, '-H "Content-Type: application/json"', HDR))
 o.append(t2.box(3, 1, "201 Created", RESP))
 o.append(why("본문은 글자일 뿐이라, 무엇으로 읽을지 헤더로 알려 줘야 서버가 JSON으로 읽어요.", 4))
-W("ctype", o, "두 명령은 -H 한 조각만 달라요. 위처럼 -H를 빼고 보내면 415 Unsupported Media Type, 받을 수 없는 형식이라는 답이 와요. curl은 -d만 있으면 본문 종류를 form 글자로 적어 보내거든요. 아래처럼 Content-Type: application/json을 붙이면 201로 주문이 만들어져요. Content-Type은 택배 상자 겉에 적은 내용물 표시 같은 거예요. 상자 안이 같아도 겉에 적힌 것을 보고 어떻게 열지 정해요. 응답에도 Content-Type이 붙어서, 손님은 받은 본문을 무엇으로 읽을지 알아요." + CURLN)
+W("ctype", o, "두 명령은 -H 한 조각만 달라요. 위처럼 -H를 빼고 보내면 415 Unsupported Media Type, 받을 수 없는 형식이라는 답이 와요. curl은 -d만 있으면 본문 종류를 form 글자로 적어 보내거든요. 아래처럼 Content-Type: application/json을 붙이면 201로 주문이 만들어져요. Content-Type은 택배 상자 겉에 적은 내용물 표시 같은 거예요. 상자 안이 같아도 겉에 적힌 것을 보고 어떻게 열지 정해요. 응답에도 Content-Type이 붙어서, 고객은 받은 본문을 무엇으로 읽을지 알아요." + CURLN)
 
 # header table
 o = [sec("headers")] + head(P5, "오늘 본 헤더는 모두 본문과 요청에 대한 설명이에요")
@@ -57,11 +57,11 @@ W("headers", o, "오늘 터미널에 나온 헤더를 모았어요. Host, User-A
 
 # query string
 o = [sec("query")] + head(P5, "쿼리는 ? 뒤에 이름=값으로 조건을 붙여요")
-t1 = cterm(96, 196, 1728, "read", 5, 22, "터미널 · 손님")
+t1 = cterm(96, 196, 1728, "read", 5, 22, "터미널 · 고객")
 o.append(t1.html())
 o.append(t1.under(1, 0, "?maxPrice=5000", HDR))
 o.append(tag(t1.xs(0, t1.lines[0][1]) + 40, t1.y(0), "5000원 이하만", lt(HDR), 1, 26))
-t2 = cterm(96, t1.top + t1.h + 28, 1728, "read", 6, 22, "터미널 · 손님", fade(2), keep=short)
+t2 = cterm(96, t1.top + t1.h + 28, 1728, "read", 6, 22, "터미널 · 고객", fade(2), keep=short)
 o.append(t2.html())
 o.append(t2.box(2, 1, "400 Bad Request", RED))
 o.append(tag(t2.xs(2, t2.lines[2][1]) + 40, t2.y(2), "쿼리 값은 늘 글자로 와요 (Next.js 3강의 id와 같아요)", lt(SUB), 2, 24))
@@ -71,19 +71,19 @@ o.append(t3.html())
 o.append(t3.box(3, 1, "no matches found", RED))
 o.append(tag(t3.xs(1, zo) + 40, t3.y(1), "zsh가 ?를 파일 이름 패턴으로 읽어요", lt(RED), 3, 24))
 o.append(why("? 뒤의 조건은 경로를 바꾸지 않고 붙여서, 주소 하나로 여러 조건을 물을 수 있어요.", 4))
-W("query", o, "주소 끝에 물음표를 붙이고 이름=값을 적으면 쿼리예요. maxPrice=5000을 붙이니 5000원 이하인 메뉴 세 개만 와요. 경로는 그대로 /menus이고 조건만 붙였어요. 조건이 여럿이면 HTML과 CSS 5강의 form 주소처럼 &로 이어요. maxPrice=abc처럼 숫자가 아닌 글자를 보내면 400이 와요. 쿼리 값은 Next.js 3강의 주소 id처럼 늘 글자로 오기 때문에, 서버가 숫자로 바꿔 보다가 막힌 거예요. 400 장은 헤더 줄을 줄여서 보여 줬어요. 주소는 큰따옴표로 감싸요. Mac의 기본 셸인 zsh는 ?를 파일 이름 패턴으로 읽어서, 따옴표가 없으면 no matches found를 내고 curl을 실행하지도 않아요. Windows Git Bash는 따옴표 없이도 되지만 같은 습관으로 감싸 둬요. zsh 화면은 zsh 5.9로 실제로 실행한 결과예요." + CURLN)
+W("query", o, "주소 끝에 물음표를 붙이고 이름=값을 적으면 쿼리예요. maxPrice=5000을 붙이니 5000원 이하인 상품 세 개만 와요. 경로는 그대로 /products이고 조건만 붙였어요. 조건이 여럿이면 HTML과 CSS 5강의 form 주소처럼 &로 이어요. maxPrice=abc처럼 숫자가 아닌 글자를 보내면 400이 와요. 쿼리 값은 Next.js 3강의 주소 id처럼 늘 글자로 오기 때문에, 서버가 숫자로 바꿔 보다가 막힌 거예요. 400 장은 헤더 줄을 줄여서 보여 줬어요. 주소는 큰따옴표로 감싸요. Mac의 기본 셸인 zsh는 ?를 파일 이름 패턴으로 읽어서, 따옴표가 없으면 no matches found를 내고 curl을 실행하지도 않아요. Windows Git Bash는 따옴표 없이도 되지만 같은 습관으로 감싸 둬요. zsh 화면은 zsh 5.9로 실제로 실행한 결과예요." + CURLN)
 
 # --json
 o = [sec("json")] + head(P5, "--json은 -H, -d, POST를 한 번에 적는 줄임말이에요")
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:900;color:{GRAY}", "긴 모양"))
-t1 = cterm(96, 240, 1728, "twice", 0, 24, "터미널 · 손님")
+t1 = cterm(96, 240, 1728, "twice", 0, 24, "터미널 · 고객")
 o.append(t1.html())
 o.append(p(f"position:absolute;left:96px;top:{t1.top + t1.h + 30}px;font-size:28px;font-weight:900;color:{REQ}", "줄인 모양", fade(1)))
-t2 = cterm(96, t1.top + t1.h + 74, 1728, "verbose", 1, 24, "터미널 · 손님", fade(1))
+t2 = cterm(96, t1.top + t1.h + 74, 1728, "verbose", 1, 24, "터미널 · 고객", fade(1))
 o.append(t2.html())
 o.append(t2.under(1, 0, "--json", REQ))
 vrows = [r for r in kinds(cmdout("verbose", 2)[1]) if r[1].startswith(">") and r[1].strip() != ">"]
-t3 = Term(96, t2.top + t2.h + 30, 1728, [("cmd", SC["verbose"][2]["cmd"])] + vrows, 21, "터미널 · 손님 · -v로 본 요청", fade(2))
+t3 = Term(96, t2.top + t2.h + 30, 1728, [("cmd", SC["verbose"][2]["cmd"])] + vrows, 21, "터미널 · 고객 · -v로 본 요청", fade(2))
 o.append(t3.html())
 iC = next(k for k, r in enumerate(t3.lines) if "Content-Type" in r[1])
 iA = next(k for k, r in enumerate(t3.lines) if "Accept" in r[1])
@@ -102,9 +102,9 @@ def H(m, path, mkey, pkey, c):
     return tok(mkey, f'<span style="color:{c};font-weight:700">{e(m)}</span>', "min-width:150px") + " " + tok(pkey, f'<span style="color:#E6E6E6">{e(path)}</span>')
 
 
-BEFORE = [H("GET", "/getMenus", "m1", "p1", "#61AFEF"), H("POST", "/addOrder", "m2", "p2", "#E5A050"),
+BEFORE = [H("GET", "/getProducts", "m1", "p1", "#61AFEF"), H("POST", "/addOrder", "m2", "p2", "#E5A050"),
           H("POST", "/updateOrderStatus?id=1", "m3", "p3", "#E5A050"), H("GET", "/deleteOrder?id=1", "m4", "p4", "#61AFEF")]
-AFTER = [H("GET", "/menus", "m1", "p1", "#61AFEF"), H("POST", "/orders", "m2", "p2", "#E5A050"),
+AFTER = [H("GET", "/products", "m1", "p1", "#61AFEF"), H("POST", "/orders", "m2", "p2", "#E5A050"),
          H("PATCH", "/orders/1", "m3", "p3", "#C678DD"), H("DELETE", "/orders/1", "m4", "p4", "#E06C75")]
 o = [sec("rest")] + head(P6, "주소는 이름만, 할 일은 메서드로 나눠요")
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "주소에 할 일까지 적은 모양", ' data-pdf="hide"'))
@@ -119,17 +119,17 @@ o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:{250 + ha + 50}p
          + "".join(f'<div style="flex:1;border-top:4px solid {c};padding-top:14px">' + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{c}", e(a)) + p(f"font-size:26px;color:{SUB};margin-top:6px", e(b)) + '</div>'
                    for a, b, c in [("/orders", "주문 모음. 목록 보기와 새로 만들기", SRV), ("/orders/1", "주문 하나. 보기, 바꾸기, 지우기", CLI), ("?maxPrice=5000", "모음을 거르는 조건", HDR)]) + '</div>')
 o.append(why("주소마다 동사를 지으면 주소가 끝없이 늘어요. 이름과 메서드로 나누면 누구나 같은 규칙으로 읽어요.", 5))
-W("rest", o, "처음 보이는 것은 주소에 할 일까지 적은 모양이에요. getMenus, addOrder, updateOrderStatus, deleteOrder처럼 기능마다 주소를 하나씩 지어요. 동작은 하지만 주소가 기능 수만큼 늘고, 사람마다 짓는 이름이 달라요. 마지막 줄처럼 GET으로 지우는 주소가 생기기도 해요. 한 번 넘기면 REST 모양으로 바뀌어요. 주소에는 무엇인지만 명사로 적고, 할 일은 3파트의 메서드에 맡겨요. 여러 개를 담는 모음은 /orders, 그 안의 하나는 /orders/1이에요. 조건은 쿼리로 붙여요. REST는 Representational State Transfer의 줄임말인데, 이름보다 이 규칙이 중요해요. 대부분의 웹 API가 이 모양을 따라서, 처음 보는 API도 주소만 보고 짐작할 수 있어요.")
+W("rest", o, "처음 보이는 것은 주소에 할 일까지 적은 모양이에요. getProducts, addOrder, updateOrderStatus, deleteOrder처럼 기능마다 주소를 하나씩 지어요. 동작은 하지만 주소가 기능 수만큼 늘고, 사람마다 짓는 이름이 달라요. 마지막 줄처럼 GET으로 지우는 주소가 생기기도 해요. 한 번 넘기면 REST 모양으로 바뀌어요. 주소에는 무엇인지만 명사로 적고, 할 일은 3파트의 메서드에 맡겨요. 여러 개를 담는 모음은 /orders, 그 안의 하나는 /orders/1이에요. 조건은 쿼리로 붙여요. REST는 Representational State Transfer의 줄임말인데, 이름보다 이 규칙이 중요해요. 대부분의 웹 API가 이 모양을 따라서, 처음 보는 API도 주소만 보고 짐작할 수 있어요.")
 
 # the API sheet
 o = [sec("api")] + head(P6, "연습 서버의 API를 표 하나로 적어요")
 cols = [("메서드", 200), ("주소", 300), ("보내는 본문", 470), ("성공", 330), ("실패", 428)]
-AR = [("GET", "/menus", "(쿼리 maxPrice)", "200 메뉴 목록", "400 숫자가 아닌 maxPrice"),
-      ("GET", "/menus/{id}", "", "200 메뉴 하나", "404 없는 번호"),
+AR = [("GET", "/products", "(쿼리 maxPrice)", "200 상품 목록", "400 숫자가 아닌 maxPrice"),
+      ("GET", "/products/{id}", "", "200 상품 하나", "404 없는 번호"),
       ("GET", "/orders", "", "200 주문 목록", ""),
-      ("POST", "/orders", '{"menuId", "qty"}', "201 + Location", "400 빠진 칸, 415"),
+      ("POST", "/orders", '{"productId", "qty"}', "201 + Location", "400 빠진 칸, 415"),
       ("GET", "/orders/{id}", "", "200 주문 하나", "404"),
-      ("PUT", "/orders/{id}", '{"menuId", "qty", "status"}', "200", "400, 404"),
+      ("PUT", "/orders/{id}", '{"productId", "qty", "status"}', "200", "400, 404"),
       ("PATCH", "/orders/{id}", "바꿀 칸만", "200", "400, 404"),
       ("DELETE", "/orders/{id}", "", "204", "404")]
 colors = {}
@@ -140,7 +140,7 @@ for r in range(len(AR)):
         colors[(r, 4)] = RED
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in AR], 25, 74, attrs=STAGGER(1, 80), colors=colors, mono_cols=(0, 1, 2)))
 o.append(caption(880, "{id}는 번호가 들어갈 자리예요. 서버를 만들 때는 이 표를 한 줄씩 코드로 옮겨요", 2, SUB, 28))
-W("api", o, "연습 서버가 받는 요청을 표 하나로 정리했어요. 이런 표를 API 문서라고 해요. 손님 쪽을 만드는 사람은 서버 코드를 열지 않고 이 표만 보고 요청을 보내요. 주소의 중괄호 id는 번호가 들어갈 자리예요. Next.js 3강의 [id] 폴더와 같은 생각이에요. 성공하면 오는 번호와 실패하면 오는 번호까지 적어 두면, 화면을 만드는 사람이 오류 안내를 미리 준비할 수 있어요. FastAPI로 서버를 만들 때도 이 표를 한 줄씩 코드로 옮겨요.")
+W("api", o, "연습 서버가 받는 요청을 표 하나로 정리했어요. 이런 표를 API 문서라고 해요. 고객 쪽을 만드는 사람은 서버 코드를 열지 않고 이 표만 보고 요청을 보내요. 주소의 중괄호 id는 번호가 들어갈 자리예요. Next.js 3강의 [id] 폴더와 같은 생각이에요. 성공하면 오는 번호와 실패하면 오는 번호까지 적어 두면, 화면을 만드는 사람이 오류 안내를 미리 준비할 수 있어요. FastAPI로 서버를 만들 때도 이 표를 한 줄씩 코드로 옮겨요.")
 
 # =====================================================================================================================
 # Part 7: the same requests with fetch
@@ -177,7 +177,7 @@ colors = {(r, 0): INK for r in range(len(FR))}
 o.append(table(96, 196, 1728, cols, [[light(c) if k == 2 else e(c) for k, c in enumerate(r)] for r in FR], 26, 96, attrs=STAGGER(1, 100), colors=colors, mono_cols=(1, 2)))
 o.append(caption(800, "적는 법만 다르고 서버가 받는 요청은 같아요", 2))
 o.append(note(96, 860, 1728, "HTML과 CSS 5강의 form은 post를 그림으로만 봤어요. 본문이 JSON이 아니라 name=value 글자라서 Content-Type도 달라요.", None, 26, fade(3)))
-W("fetchmap", o, "같은 요청을 세 가지 손님으로 적어 봤어요. curl은 옵션으로, fetch는 객체의 칸으로, HTML과 CSS 5강의 form은 HTML 속성으로 적어요. 메서드, 헤더, 본문이라는 칸은 똑같아요. 받는 쪽도 달라요. curl은 터미널에 찍고, fetch는 res로 받아 코드에서 다루고, form은 브라우저가 새 페이지로 열어요. 그래서 화면을 그대로 두고 데이터만 주고받을 때는 fetch를 써요. HTML과 CSS 5강의 form은 post를 그림으로만 봤고, 본문이 JSON이 아니라 name=value 글자예요.")
+W("fetchmap", o, "같은 요청을 세 가지 고객으로 적어 봤어요. curl은 옵션으로, fetch는 객체의 칸으로, HTML과 CSS 5강의 form은 HTML 속성으로 적어요. 메서드, 헤더, 본문이라는 칸은 똑같아요. 받는 쪽도 달라요. curl은 터미널에 찍고, fetch는 res로 받아 코드에서 다루고, form은 브라우저가 새 페이지로 열어요. 그래서 화면을 그대로 두고 데이터만 주고받을 때는 fetch를 써요. HTML과 CSS 5강의 form은 post를 그림으로만 봤고, 본문이 JSON이 아니라 name=value 글자예요.")
 
 # =====================================================================================================================
 # Part 8: errors
@@ -185,16 +185,16 @@ W("fetchmap", o, "같은 요청을 세 가지 손님으로 적어 봤어요. cur
 P8 = "8. 자주 나는 오류"
 
 o = [sec("e_json")] + head(P8, "본문의 작은따옴표와 끝 쉼표는 400이에요")
-t1 = cterm(96, 196, 1728, "errors", 1, 22, "터미널 · 손님 · 작은따옴표", keep=short)
+t1 = cterm(96, 196, 1728, "errors", 1, 22, "터미널 · 고객 · 작은따옴표", keep=short)
 o.append(t1.html())
-o.append(t1.box(1, 0, "{'menuId': 1, 'qty': 2}", RED))
+o.append(t1.box(1, 0, "{'productId': 1, 'qty': 2}", RED))
 o.append(t1.box(1, 1, "400 Bad Request", RED))
-t2 = cterm(96, t1.top + t1.h + 28, 1728, "errors", 2, 22, "터미널 · 손님 · 끝 쉼표", fade(2), keep=short)
+t2 = cterm(96, t1.top + t1.h + 28, 1728, "errors", 2, 22, "터미널 · 고객 · 끝 쉼표", fade(2), keep=short)
 o.append(t2.html())
 o.append(t2.box(2, 0, '"qty": 2,}', RED))
 t3 = Term(96, t2.top + t2.h + 28, 1728, [("cmd", SC["orders"][1]["cmd"].replace("curl -i ", "curl "))], 22, "고친 모양", fade(3))
 o.append(t3.html())
-o.append(t3.under(3, 0, "-d '{\"menuId\": 1, \"qty\": 2}'", GR))
+o.append(t3.under(3, 0, "-d '{\"productId\": 1, \"qty\": 2}'", GR))
 o.append(caption(t3.top + t3.h + 30, "JSON은 큰따옴표만, 끝 쉼표 없이. 자바스크립트 7강에서 본 규칙 그대로예요. 바깥은 작은따옴표로 감싸요", 4, size=28))
 W("e_json", o, "본문의 JSON이 틀리면 서버가 읽지 못하고 400을 줘요. 위는 -d 바깥을 큰따옴표로 감싸고 안을 작은따옴표로 쓴 경우예요. 자바스크립트 7강에서 본 대로 JSON은 큰따옴표만 받아요. 가운데는 마지막 칸 뒤에 쉼표를 남긴 경우예요. 이것도 JSON 규칙에 어긋나요. 고친 모양은 안쪽 이름과 글자를 큰따옴표로, 바깥 전체를 작은따옴표로 감싸요. 셸이 안쪽 큰따옴표를 건드리지 않게 하려고요. 응답의 헤더 줄은 줄여서 보여 줬어요." + CURLN)
 
@@ -204,7 +204,7 @@ for k, (key, x, label_, need, col_) in enumerate([("nostr", 96, "JSON.stringify�
     o.append(p(f"position:absolute;left:{x}px;top:196px;font-size:30px;font-weight:900;color:{col_}", label_, fade(1 + 2 * k) if k else ""))
     o.append(ee.html())
     if key == "nostr":
-        o.append(ee.boxw(1, ee.find("body"), "body: { menuId: 3, qty: 1 }", RED))
+        o.append(ee.boxw(1, ee.find("body"), "body: { productId: 3, qty: 1 }", RED))
     else:
         o.append(ee.tint(3, ee.find("method"), 1, RED, 0.2))
         o.append(tag(x + 470, ee.cy(ee.find("method")), "이 아래에 headers 줄이 없어요", RED, 3, 22))
@@ -229,7 +229,7 @@ o.append(tag(1140, ef.top + ef.h / 2 + 20, "React 14강처럼 res.ok를 보고 �
 W("e_404", o, "없는 9번 주문을 지우려고 fetch를 보냈어요. 서버는 404로 답했는데, 코드는 아래 줄로 계속 가서 여기까지 왔어요를 찍어요. fetch는 서버가 답을 하기만 하면 번호가 404든 500이든 성공으로 끝나요. 실패로 멈추는 건 서버에 닿지도 못했을 때뿐이에요. 그래서 React 14강에서 한 것처럼 res.ok를 보고, false면 직접 throw해서 catch로 보내요. 아래 세 줄은 React 14강에서 쓴 모양이에요." + NODEN)
 
 o = [sec("e_conn")] + head(P8, "서버에 닿지 못하면 상태 번호도 없어요")
-t1 = cterm(96, 196, 1728, "errors", 4, 24, "터미널 · 손님 · 포트를 8001로 잘못 적음")
+t1 = cterm(96, 196, 1728, "errors", 4, 24, "터미널 · 고객 · 포트를 8001로 잘못 적음")
 o.append(t1.html())
 o.append(t1.box(1, 0, "8001", RED))
 o.append(t1.box(1, 1, "curl: (7) Failed to connect", RED))
@@ -243,19 +243,19 @@ o.append(caption(t2.top + t2.h + 40, "번호가 없으면 요청이 서버까지
 W("e_conn", o, "이번에는 응답 자체가 없는 경우예요. 위는 포트를 8001로 잘못 적었어요. 8001번에는 기다리는 서버가 없어서 curl이 연결하지 못하고 (7) Failed to connect를 내요. 아래는 서버를 Ctrl+C로 끈 뒤에 fetch를 보낸 경우예요. TypeError: fetch failed와 그 원인 ECONNREFUSED, 연결을 거절당했다는 뜻이에요. Next.js 6강에서 Next 서버가 파이썬 서버에 닿지 못할 때 본 것과 같아요. 두 경우 모두 상태 번호가 없어요. 번호가 없으면 서버 터미널이 켜져 있는지, 포트가 맞는지부터 봐요. node 출력은 오류 객체의 안쪽 줄을 줄여서 보여 줬어요." + CURLN + NODEN)
 
 o = [sec("e_typo")] + head(P8, "주소 한 글자, 따옴표 하나로도 4xx가 와요")
-t1 = cterm(96, 196, 1728, "errors", 5, 24, "터미널 · 손님 · 경로 오타", keep=short)
+t1 = cterm(96, 196, 1728, "errors", 5, 24, "터미널 · 고객 · 경로 오타", keep=short)
 o.append(t1.html())
-o.append(t1.box(1, 0, "/menu", RED))
+o.append(t1.box(1, 0, "/products", RED))
 o.append(t1.box(1, 1, "404 Not Found", RED))
-t2 = cterm(96, t1.top + t1.h + 36, 1728, "errors", 6, 22, "터미널 · 손님 · 숫자를 글자로", fade(2), keep=short)
+t2 = cterm(96, t1.top + t1.h + 36, 1728, "errors", 6, 22, "터미널 · 고객 · 숫자를 글자로", fade(2), keep=short)
 o.append(t2.html())
 o.append(t2.box(3, 0, '"qty": "2"', RED))
 o.append(t2.box(3, 1, "400 Bad Request", RED))
-t3 = cterm(96, t2.top + t2.h + 36, 1728, "errors", 3, 22, "터미널 · 손님 · 없는 메뉴", fade(4), keep=short)
+t3 = cterm(96, t2.top + t2.h + 36, 1728, "errors", 3, 22, "터미널 · 고객 · 없는 상품", fade(4), keep=short)
 o.append(t3.html())
-o.append(t3.box(5, len(t3.lines) - 1, "9번 메뉴는 없어요", RED))
+o.append(t3.box(5, len(t3.lines) - 1, "9번 상품은 없어요", RED))
 o.append(caption(t3.top + t3.h + 30, "4xx를 받으면 서버가 본문에 적은 이유부터 읽어요", 6, size=28))
-W("e_typo", o, "오타 하나로도 번호가 바뀌어요. 위는 /menus를 /menu로 적었어요. 서버에 그런 주소가 없어서 404예요. 가운데는 qty의 2를 큰따옴표로 감쌌어요. JSON에서 따옴표가 있으면 글자라서, 숫자를 기다리던 서버는 400을 줘요. 자바스크립트 7강에서 본 글자와 숫자의 차이예요. 아래는 없는 9번 메뉴를 주문한 경우예요. 셋 다 본문에 서버가 적은 이유가 있으니 그것부터 읽어요. 응답의 헤더 줄은 줄여서 보여 줬어요." + CURLN)
+W("e_typo", o, "오타 하나로도 번호가 바뀌어요. 위는 /products를 /products로 적었어요. 서버에 그런 주소가 없어서 404예요. 가운데는 qty의 2를 큰따옴표로 감쌌어요. JSON에서 따옴표가 있으면 글자라서, 숫자를 기다리던 서버는 400을 줘요. 자바스크립트 7강에서 본 글자와 숫자의 차이예요. 아래는 없는 9번 상품을 주문한 경우예요. 셋 다 본문에 서버가 적은 이유가 있으니 그것부터 읽어요. 응답의 헤더 줄은 줄여서 보여 줬어요." + CURLN)
 
 # =====================================================================================================================
 # Part 9: real situations
@@ -268,7 +268,7 @@ for k in range(len(SC["flow"]) - 1):
     c_, out_, _ = cmdout("flow", k)
     rows.append(("cmd", c_))
     rows += kinds(out_)
-tf = Term(96, 196, 1728, rows, fit(rows, 1728, 22), "터미널 · 손님")
+tf = Term(96, 196, 1728, rows, fit(rows, 1728, 22), "터미널 · 고객")
 o.append(tf.html())
 cmd_idx = [k for k, r in enumerate(tf.lines) if r[0] == "cmd"]
 for s, k in enumerate(cmd_idx):
@@ -278,7 +278,7 @@ o.append(lspot_off(len(cmd_idx) + 1))
 last = len(tf.lines) - 3
 o.append(tf.mark(len(cmd_idx) + 1, last, '"status": "완료"', SRV))
 o.append(caption(tf.top + tf.h + 30, "만들기 POST, 상태 바꾸기 PATCH, 취소 DELETE, 확인 GET", len(cmd_idx) + 2))
-W("x_flow", o, "카페의 한 시간을 요청으로 따라가요. 손님 셋이 아메리카노 2잔, 모카 1잔, 녹차 1잔을 주문해요. POST 세 번에 주문 번호 1, 2, 3이 생겨요. 1번 음료가 나와서 PATCH로 상태를 완료로 바꿔요. 3번 손님이 주문을 취소해서 DELETE를 보내니 204가 와요. 마지막에 GET /orders로 보면 완료된 1번과 접수 중인 2번만 남아 있어요. 화살표 키로 넘기면 한 요청씩 밝혀져요." + CURLN)
+W("x_flow", o, "쇼핑몰의 한 시간을 요청으로 따라가요. 고객 셋이 스프링노트 2개, 필통 1개, 가위 1개를 주문해요. POST 세 번에 주문 번호 1, 2, 3이 생겨요. 1번 음료가 나와서 PATCH로 상태를 완료로 바꿔요. 3번 고객이 주문을 취소해서 DELETE를 보내니 204가 와요. 마지막에 GET /orders로 보면 완료된 1번과 접수 중인 2번만 남아 있어요. 화살표 키로 넘기면 한 요청씩 밝혀져요." + CURLN)
 
 o = [sec("x_twice")] + head(P9, "주문 버튼을 두 번 누르면, POST는 주문이 두 개예요")
 rows = []
@@ -286,7 +286,7 @@ for k in (0, 1, 2):
     c_, out_, _ = cmdout("twice", k)
     rows.append(("cmd", c_))
     rows += kinds(out_)
-tt_ = Term(96, 196, 1728, rows, fit(rows, 1728, 22), "터미널 · 손님 · 같은 POST를 두 번")
+tt_ = Term(96, 196, 1728, rows, fit(rows, 1728, 22), "터미널 · 고객 · 같은 POST를 두 번")
 o.append(tt_.html())
 o.append(tt_.box(1, 1, '"id": 1', REQ))
 o.append(tt_.box(1, 3, '"id": 2', RED))
@@ -297,7 +297,7 @@ TR = [("POST", "주문이 두 개 생겨요 (1번, 2번)", "버튼은 요청이 
       ("DELETE", "처음 204, 두 번째 404", "지운 결과는 같고 번호만 달라요")]
 colors = {(0, 0): REQ, (1, 0): REQ, (2, 0): REQ, (3, 0): REQ, (0, 1): RED}
 o.append(table(96, tt_.top + tt_.h + 40, 1728, cols, [[e(c) for c in r] for r in TR], 26, 76, attrs=STAGGER(2, 120), colors=colors, mono_cols=(0,)))
-W("x_twice", o, "손님이 주문 버튼을 빠르게 두 번 누르면 같은 POST가 두 번 가요. 서버는 매번 새 주문을 만들어서 1번과 2번, 똑같은 주문이 두 개 생겨요. 같은 PUT을 두 번 보내면 두 번 다 보낸 값으로 통째로 바뀌어서 결과가 같아요. 상태를 완료로 바꾸는 PATCH도 값을 정해 주는 요청이라 두 번 보내도 같아요. 수량을 1 늘리기처럼 지금 값에 더하는 PATCH는 두 번 보내면 2가 늘어요. HTTP 표준도 PUT과 DELETE는 여러 번 보내도 결과가 같은 메서드로 정하지만 PATCH는 그렇게 정하지 않아요. 같은 DELETE를 두 번 보내면 처음은 204, 두 번째는 이미 없어서 404인데, 주문이 지워진 결과는 같아요. 그래서 POST를 보내는 버튼은 요청이 끝날 때까지 다시 못 누르게 막아 둬요. 표의 PUT, PATCH, DELETE 줄도 같은 서버에 두 번씩 보내 확인했어요." + CURLN)
+W("x_twice", o, "고객이 주문 버튼을 빠르게 두 번 누르면 같은 POST가 두 번 가요. 서버는 매번 새 주문을 만들어서 1번과 2번, 똑같은 주문이 두 개 생겨요. 같은 PUT을 두 번 보내면 두 번 다 보낸 값으로 통째로 바뀌어서 결과가 같아요. 상태를 완료로 바꾸는 PATCH도 값을 정해 주는 요청이라 두 번 보내도 같아요. 수량을 1 늘리기처럼 지금 값에 더하는 PATCH는 두 번 보내면 2가 늘어요. HTTP 표준도 PUT과 DELETE는 여러 번 보내도 결과가 같은 메서드로 정하지만 PATCH는 그렇게 정하지 않아요. 같은 DELETE를 두 번 보내면 처음은 204, 두 번째는 이미 없어서 404인데, 주문이 지워진 결과는 같아요. 그래서 POST를 보내는 버튼은 요청이 끝날 때까지 다시 못 누르게 막아 둬요. 표의 PUT, PATCH, DELETE 줄도 같은 서버에 두 번씩 보내 확인했어요." + CURLN)
 
 o = [sec("x_members")] + head(P9, "회원 API 주소를 REST로 짜 봐요")
 cols = [("하고 싶은 일", 520), ("동사로 지은 주소", 560), ("REST 모양", 648)]
@@ -371,11 +371,11 @@ o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in TRB], 24, 88, co
 W("trouble", o, "오늘 만난 오류를 한 표에 모았어요. 메시지 칸의 글자로 찾아서 원인과 해결을 봐요. 번호가 없는 두 줄, curl (7)과 fetch failed는 서버에 닿지 못한 경우예요. 4로 시작하는 줄은 요청을 고치고, 501은 서버가 그 일을 못 하는 경우예요.")
 
 o = [sec("recap")] + head(PW, "오늘 배운 것을 언제 쓰나요")
-RCP = [("응답을 자세히 보고 싶어요", "curl -i, -v", "curl -i localhost:8000/menus/2", CLI),
-       ("새로 만들어요", "POST → 201", "curl --json '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders", REQ),
+RCP = [("응답을 자세히 보고 싶어요", "curl -i, -v", "curl -i localhost:8000/products/2", CLI),
+       ("새로 만들어요", "POST → 201", "curl --json '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders", REQ),
        ("일부만 바꿔요", "PATCH → 200", "curl -X PATCH …/orders/1 --json '{\"status\": \"완료\"}'", REQ),
        ("지워요", "DELETE → 204", "curl -i -X DELETE localhost:8000/orders/1", REQ),
-       ("조건을 붙여요", "쿼리", "curl \"localhost:8000/menus?maxPrice=5000\"", HDR),
+       ("조건을 붙여요", "쿼리", "curl \"localhost:8000/products?maxPrice=5000\"", HDR),
        ("코드에서 보내요", "fetch", 'fetch(url, { method, headers, body })', SRV)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
@@ -385,13 +385,13 @@ for k, (when, what, code_, c) in enumerate(RCP):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "서버 쪽")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "오늘은 손님 쪽에서 보냈어요. 이 요청을 받는 서버는 FastAPI로 직접 만들 수 있어요.") + '</div>')
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "오늘은 고객 쪽에서 보냈어요. 이 요청을 받는 서버는 FastAPI로 직접 만들 수 있어요.") + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 응답을 자세히 보고 싶으면 curl에 -i나 -v를 붙여요. 새로 만들 때는 POST이고 201이 와요. 일부만 바꿀 때는 PATCH, 지울 때는 DELETE이고 204가 와요. 조건은 쿼리로 붙이고 주소를 큰따옴표로 감싸요. 코드에서는 fetch의 두 번째 칸에 메서드, 헤더, 본문을 적어요. 오늘은 보내는 쪽을 봤어요. 반대쪽, 이 요청을 받는 서버는 FastAPI로 직접 만들 수 있어요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "HTTP 요청을 보내고 읽을 때 쓰는 것")
 CA = [("-i", "응답의 상태 줄과 헤더까지"), ("-v", "보낸 요청(>)과 받은 응답(<)"), ("-X 메서드", "GET 말고 다른 메서드"), ('-H "이름: 값"', "헤더 하나 붙이기"),
       ("-d '본문'", "본문 보내기 (바깥은 작은따옴표)"), ("--json '본문'", "-X POST, -H 둘, -d를 한 번에"), ("\"주소?a=1\"", "쿼리는 큰따옴표로 감싸기")]
-CB = [("GET POST PUT PATCH DELETE", "보기, 만들기, 통째로, 일부, 지우기"), ("2xx 3xx 4xx 5xx", "됐어요, 다른 데, 손님 실수, 서버 문제"),
+CB = [("GET POST PUT PATCH DELETE", "보기, 만들기, 통째로, 일부, 지우기"), ("2xx 3xx 4xx 5xx", "됐어요, 다른 데, 고객 실수, 서버 문제"),
       ("200 201 204", "OK, 만들었어요, 본문 없음"), ("400 404 405 415", "본문, 주소, 메서드, Content-Type"),
       ("/orders · /orders/1", "모음과 하나 (REST)"), ("res.ok", "fetch는 404에도 멈추지 않아요")]
 

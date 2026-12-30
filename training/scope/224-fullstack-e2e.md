@@ -1,6 +1,6 @@
 # 224 화면과 API를 함께 보기 범위
 
-224 `fullstack-e2e`(화면과 API를 함께 보기, FastAPI 25강)는 화면 테스트 8개와 API 테스트 66개가 모두 통과하는데 주문하면 `Not authenticated`가 뜨는 장면에서 시작해요. 23강 끝의 `~/cafe-api`(s217)와 9강 끝의 `~/my-cafe`를 Playwright로 함께 켜고, 로그인을 붙이고, 손님의 주문이 주방에 뜨는 것까지 봐요. 24강의 `~/cafe-msa`는 쓰지 않아요.
+224 `fullstack-e2e`(화면과 API를 함께 보기, FastAPI 25강)는 화면 테스트 8개와 API 테스트 66개가 모두 통과하는데 주문하면 `Not authenticated`가 뜨는 장면에서 시작해요. 23강 끝의 `~/shop-api`(s217)와 9강 끝의 `~/my-shop`를 Playwright로 함께 켜고, 로그인을 붙이고, 고객의 주문이 출고에 뜨는 것까지 봐요. 24강의 `~/shop-msa`는 쓰지 않아요.
 
 ## 끝나면 할 수 있는 일
 
@@ -11,7 +11,7 @@
 
 ## 이어 쓰는 것
 
-- 137의 proxy와 주문 버튼, 189의 `.env`와 환경 변수 순서, 190의 `dependency_overrides`와 ROLLBACK, 191의 `/token`, 206의 주방 화면, 207의 메뉴 캐시, 209의 `/health`.
+- 137의 proxy와 주문 버튼, 189의 `.env`와 환경 변수 순서, 190의 `dependency_overrides`와 ROLLBACK, 191의 `/token`, 206의 출고 화면, 207의 상품 캐시, 209의 `/health`.
 - 222의 화면 테스트 7개. 9강에서 담기 버튼이 주문 버튼으로 바뀌어서 글자를 고치고, 주문 번호 테스트를 하나 더해 8개로 시작해요.
 - 223의 Playwright. 안 들은 수강생도 따라오게 필요한 만큼 다시 적어요.
 
@@ -29,7 +29,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-`cafe-api`의 끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s224`예요. s217에 `e2e_reset.py`만 늘었고 테스트는 66개 그대로예요. `my-cafe`에는 `playwright.config.ts`, `e2e/order.spec.ts`(4개), `LoginBox.tsx`, `token.ts`가 늘었어요. 26강은 `cafe-api`를 고친 뒤 이 테스트 네 개를 다시 돌려요.
+`shop-api`의 끝 코드는 `131-fastapi-first/tools/shop-api-steps/s224`예요. s217에 `e2e_reset.py`만 늘었고 테스트는 66개 그대로예요. `my-shop`에는 `playwright.config.ts`, `e2e/order.spec.ts`(4개), `LoginBox.tsx`, `token.ts`가 늘었어요. 26강은 `shop-api`를 고친 뒤 이 테스트 네 개를 다시 돌려요.
 
 ## 근거
 

@@ -3,13 +3,13 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
-class MenuIn(BaseModel):
+class ProductIn(BaseModel):
     name: str
     price: int = Field(gt=0)
     soldOut: bool = False
 
 
-class Menu(BaseModel):
+class Product(BaseModel):
     id: int
     name: str
     price: int
@@ -17,13 +17,13 @@ class Menu(BaseModel):
 
 
 class OrderIn(BaseModel):
-    menuId: int
+    productId: int
     qty: int = Field(default=1, ge=1, le=10)
 
 
 class Order(BaseModel):
     id: int
-    menuId: int
+    productId: int
     qty: int
     status: str
 

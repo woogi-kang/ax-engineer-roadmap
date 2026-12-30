@@ -119,7 +119,7 @@
    ]
   },
   {
-   "part": "메뉴 주소 더하기",
+   "part": "상품 주소 더하기",
    "questions": [
     {
      "id": "python-to-json",
@@ -141,8 +141,8 @@
     },
     {
      "id": "return-number",
-     "q": "`menus`에는 메뉴가 네 개 있어요. `curl localhost:8000/count`의 본문은 무엇인가요?",
-     "code": "@app.get(\"/count\")\ndef count():\n    return len(menus)",
+     "q": "`products`에는 상품이 네 개 있어요. `curl localhost:8000/count`의 본문은 무엇인가요?",
+     "code": "@app.get(\"/count\")\ndef count():\n    return len(products)",
      "choices": [
       "`{\"count\":4}`",
       "`[4]`",
@@ -150,7 +150,7 @@
      ],
      "answer": 2,
      "notes": [
-      "함수 이름이 키로 붙지 않아요. 이렇게 받으려면 `return {\"count\": len(menus)}`라고 적어요.",
+      "함수 이름이 키로 붙지 않아요. 이렇게 받으려면 `return {\"count\": len(products)}`라고 적어요.",
       "리스트를 돌려준 게 아니라서 대괄호가 붙지 않아요.",
       ""
      ],
@@ -164,7 +164,7 @@
    "questions": [
     {
      "id": "wrong-both",
-     "q": "지금 서버에는 `GET /`와 `GET /menus`만 있어요. `s`를 빠뜨려 `curl -i -X DELETE localhost:8000/menu`를 보내면 몇 번이 오나요?",
+     "q": "지금 서버에는 `GET /`와 `GET /products`만 있어요. `s`를 빠뜨려 `curl -i -X DELETE localhost:8000/products`를 보내면 몇 번이 오나요?",
      "choices": [
       "404",
       "405",
@@ -173,19 +173,19 @@
      "answer": 0,
      "notes": [
       "",
-      "405는 주소가 있고 메서드만 다를 때예요. `/menu`는 주소부터 없어요.",
+      "405는 주소가 있고 메서드만 다를 때예요. `/products`는 주소부터 없어요.",
       "메서드를 처리할 줄 모르는 `http.server`의 번호예요."
      ],
-     "explain": "맞는 주소가 없으니 404예요. `/menus`로 고쳐 보내면 그때 메서드가 달라서 405가 와요.",
+     "explain": "맞는 주소가 없으니 404예요. `/products`로 고쳐 보내면 그때 메서드가 달라서 405가 와요.",
      "page": 21
     },
     {
      "id": "log-port",
-     "q": "서버 터미널에 `127.0.0.1:63789 - \"GET /menus HTTP/1.1\" 200`이 찍혔어요. 다음 요청은 어디로 보내야 하나요?",
+     "q": "서버 터미널에 `127.0.0.1:63789 - \"GET /products HTTP/1.1\" 200`이 찍혔어요. 다음 요청은 어디로 보내야 하나요?",
      "choices": [
-      "`localhost:63789/menus`",
-      "`localhost:200/menus`",
-      "`localhost:8000/menus`"
+      "`localhost:63789/products`",
+      "`localhost:200/products`",
+      "`localhost:8000/products`"
      ],
      "answer": 2,
      "notes": [
@@ -204,11 +204,11 @@
     {
      "id": "docs-title",
      "q": "아래 함수를 더하고 `/docs`를 열면 `GET /today` 옆에 어떤 글자가 보이나요?",
-     "code": "@app.get(\"/today\")\ndef today_special():\n    return {\"name\": \"오늘의 메뉴\"}",
+     "code": "@app.get(\"/today\")\ndef today_special():\n    return {\"name\": \"오늘의 상품\"}",
      "choices": [
       "Today",
       "Today Special",
-      "오늘의 메뉴"
+      "오늘의 상품"
      ],
      "answer": 1,
      "notes": [
@@ -243,10 +243,10 @@
    "questions": [
     {
      "id": "who-answered",
-     "q": "`fastapi dev`를 켰는데 `curl -i localhost:8000/menus`에 `404 File not found`와 `Server: SimpleHTTP Python/3.15.3`이 왔어요. 무엇부터 해야 하나요?",
+     "q": "`fastapi dev`를 켰는데 `curl -i localhost:8000/products`에 `404 File not found`와 `Server: SimpleHTTP Python/3.15.3`이 왔어요. 무엇부터 해야 하나요?",
      "choices": [
       "앞에서 켠 `http.server`를 찾아 꺼요",
-      "`@app.get(\"/menus\")`의 철자를 고쳐요",
+      "`@app.get(\"/products\")`의 철자를 고쳐요",
       "`main.py`의 함수에 `return`을 더해요"
      ],
      "answer": 0,
@@ -260,7 +260,7 @@
     },
     {
      "id": "which-server",
-     "q": "카페 사이트에 두 가지를 넣어요. 바뀌지 않는 로고 그림 `logo.png`와, 부를 때마다 달라지는 남은 자리 수예요. 앱 서버의 함수가 꼭 있어야 하는 것은 무엇인가요?",
+     "q": "쇼핑몰 사이트에 두 가지를 넣어요. 바뀌지 않는 로고 그림 `logo.png`와, 부를 때마다 달라지는 남은 자리 수예요. 앱 서버의 함수가 꼭 있어야 하는 것은 무엇인가요?",
      "choices": [
       "로고 그림",
       "남은 자리 수",
@@ -282,16 +282,16 @@
    "questions": [
     {
      "id": "print-not-return",
-     "q": "아래처럼 `return` 대신 `print`를 썼어요. `curl localhost:8000/menus`에는 무엇이 오나요?",
-     "code": "@app.get(\"/menus\")\ndef read_menus():\n    print(menus)",
+     "q": "아래처럼 `return` 대신 `print`를 썼어요. `curl localhost:8000/products`에는 무엇이 오나요?",
+     "code": "@app.get(\"/products\")\ndef read_products():\n    print(products)",
      "choices": [
-      "메뉴 네 개",
+      "상품 네 개",
       "아무것도 안 와요",
       "`null`"
      ],
      "answer": 2,
      "notes": [
-      "메뉴는 서버 터미널에 찍혀요. 손님에게 가는 것은 return한 값이에요.",
+      "상품은 서버 터미널에 찍혀요. 고객에게 가는 것은 return한 값이에요.",
       "응답은 와요. 함수가 돌려준 `None`이 본문이 돼요.",
       ""
      ],
@@ -325,7 +325,7 @@
      "q": "오늘 만든 서버에 `curl \"localhost:8000/?name=kim\"`을 보내면 무엇이 오나요?",
      "choices": [
       "`{\"detail\":\"Not Found\"}`",
-      "`{\"message\":\"우리 카페 API예요\"}`",
+      "`{\"message\":\"우리 문구 API예요\"}`",
       "`{\"message\":\"kim\"}`"
      ],
      "answer": 1,
@@ -339,7 +339,7 @@
     },
     {
      "id": "string-false",
-     "q": "라떼 품절을 풀려고 `\"soldOut\": True`를 `\"soldOut\": \"False\"`로 고쳐 저장했어요. `/menus`의 라떼는 `soldOut`이 어떻게 오나요?",
+     "q": "볼펜 품절을 풀려고 `\"soldOut\": True`를 `\"soldOut\": \"False\"`로 고쳐 저장했어요. `/products`의 볼펜은 `soldOut`이 어떻게 오나요?",
      "choices": [
       "`false`",
       "`null`",

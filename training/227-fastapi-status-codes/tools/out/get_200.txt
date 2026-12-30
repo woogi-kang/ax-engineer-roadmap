@@ -7,4 +7,4 @@ content-type: application/json
 x-request-id: 08e0edff
 vary: Origin
 
-{"id":3,"menuId":3,"qty":1,"status":"접수"}
+{"id":3,"productId":3,"qty":1,"status":"접수"}

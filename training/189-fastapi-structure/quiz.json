@@ -27,7 +27,7 @@
      "choices": [
       "`home()`과 그 위의 `@app.get(\"/\")`",
       "`app.add_middleware(…)`",
-      "`MenuIn`과 `Menu` 클래스"
+      "`ProductIn`과 `Product` 클래스"
      ],
      "answer": 2,
      "notes": [
@@ -62,7 +62,7 @@
     },
     {
      "id": "check-post",
-     "q": "단계마다 보낼 요청에 아메리카노 한 잔 주문을 넣었어요. `POST /orders`에 `{\"menuId\": 1, \"qty\": 1}`이에요. 코드를 제대로 옮겼다면 답은 어떻게 되나요?",
+     "q": "단계마다 보낼 요청에 스프링노트 한 개 주문을 넣었어요. `POST /orders`에 `{\"productId\": 1, \"qty\": 1}`이에요. 코드를 제대로 옮겼다면 답은 어떻게 되나요?",
      "choices": [
       "매번 글자까지 같아요",
       "두 번째부터 400이에요",
@@ -84,7 +84,7 @@
    "questions": [
     {
      "id": "forgot-name",
-     "q": "`models.py`로 모델을 모두 옮기고 `main.py`에는 `from models import Menu, MenuIn, Order`만 적어 저장했어요. 아메리카노 한 잔을 `POST /orders`로 주문하면 어떻게 되나요?",
+     "q": "`models.py`로 모델을 모두 옮기고 `main.py`에는 `from models import Product, ProductIn, Order`만 적어 저장했어요. 스프링노트 한 개를 `POST /orders`로 주문하면 어떻게 되나요?",
      "choices": [
       "`order` 값이 없다며 422가 와요",
       "서버가 `NameError`로 꺼져서 답이 없어요",
@@ -101,7 +101,7 @@
     },
     {
      "id": "limit-20",
-     "q": "`models.py`에서 `OrderIn`의 `le=10`을 `le=20`으로만 고쳐 저장했어요. 아메리카노 12잔을 주문하면 상태 코드는 몇 번인가요?",
+     "q": "`models.py`에서 `OrderIn`의 `le=10`을 `le=20`으로만 고쳐 저장했어요. 스프링노트 12개를 주문하면 상태 코드는 몇 번인가요?",
      "choices": [
       "201",
       "422",
@@ -123,17 +123,17 @@
    "questions": [
     {
      "id": "prefix-v2",
-     "q": "`menus.py`의 `prefix`만 `\"/v2/menus\"`로 고쳤어요. 1번 메뉴를 받는 주소는 무엇인가요?",
+     "q": "`products.py`의 `prefix`만 `\"/v2/products\"`로 고쳤어요. 1번 상품을 받는 주소는 무엇인가요?",
      "choices": [
-      "`/v2/menus/1`",
-      "`/menus/1`",
-      "`/v2/menus/menus/1`"
+      "`/v2/products/1`",
+      "`/products/1`",
+      "`/v2/products/products/1`"
      ],
      "answer": 0,
      "notes": [
       "",
       "전 주소는 이제 404예요. `prefix`가 다섯 경로에 한꺼번에 붙어요.",
-      "함수 위에는 `/{menu_id}`만 있어서 `menus`가 한 번만 나와요."
+      "함수 위에는 `/{product_id}`만 있어서 `products`가 한 번만 나와요."
      ],
      "explain": "실제 주소는 `prefix`와 함수 위의 뒷부분을 이어 붙인 거예요.",
      "page": 12
@@ -157,10 +157,10 @@
     },
     {
      "id": "no-tags",
-     "q": "`APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])`에서 `tags`를 빼면 무엇이 달라지나요?",
+     "q": "`APIRouter(prefix=\"/products\", tags=[\"상품\"])`에서 `tags`를 빼면 무엇이 달라지나요?",
      "choices": [
-      "메뉴 주소가 404가 돼요",
-      "응답에서 메뉴 이름이 빠져요",
+      "상품 주소가 404가 돼요",
+      "응답에서 상품 이름이 빠져요",
       "`/docs`에서 묶이는 자리만 바뀌어요"
      ],
      "answer": 2,
@@ -196,11 +196,11 @@
     },
     {
      "id": "wrong-pw",
-     "q": "`.env`의 `DSN`에 비밀번호를 `cafe9999`로 잘못 적었어요. 언제 알게 되나요?",
+     "q": "`.env`의 `DSN`에 비밀번호를 `shop9999`로 잘못 적었어요. 언제 알게 되나요?",
      "choices": [
       "서버를 켤 때 `ValidationError`가 나요",
       "`/docs`를 열 때 500이 나요",
-      "첫 `GET /menus`에서 500이 나요"
+      "첫 `GET /products`에서 500이 나요"
      ],
      "answer": 2,
      "notes": [
@@ -213,9 +213,9 @@
     },
     {
      "id": "typed-int",
-     "q": "`Settings`에 `max_qty: int` 칸을 더하고 `.env`에 `MAX_QTY=열잔`이라고 적었어요. 서버를 켜면 어떻게 되나요?",
+     "q": "`Settings`에 `max_qty: int` 칸을 더하고 `.env`에 `MAX_QTY=열개`이라고 적었어요. 서버를 켜면 어떻게 되나요?",
      "choices": [
-      "글자 `열잔`이 그대로 들어가요",
+      "글자 `열개`이 그대로 들어가요",
       "숫자로 읽지 못한다는 오류로 멈춰요",
       "값이 0이 돼요"
      ],
@@ -252,10 +252,10 @@
     },
     {
      "id": "extra-key",
-     "q": "다른 도구에서 쓰려고 `.env`에 `CAFE_NAME=우리 카페`를 더했어요. `settings.py`는 그대로예요. 서버를 다시 켜면 어떻게 되나요?",
+     "q": "다른 도구에서 쓰려고 `.env`에 `SHOP_NAME=우리 문구`를 더했어요. `settings.py`는 그대로예요. 서버를 다시 켜면 어떻게 되나요?",
      "choices": [
       "모르는 이름은 무시하고 켜져요",
-      "`cafe_name` 칸이 저절로 생겨요",
+      "`shop_name` 칸이 저절로 생겨요",
       "`Extra inputs are not permitted`로 멈춰요"
      ],
      "answer": 2,
@@ -264,16 +264,16 @@
       "칸은 `settings.py`에 적은 것만 있어요.",
       ""
      ],
-     "explain": "`settings.py`에 `cafe_name: str` 칸을 더하면 켜져요.",
+     "explain": "`settings.py`에 `shop_name: str` 칸을 더하면 켜져요.",
      "page": 28
     },
     {
      "id": "export-dsn",
-     "q": "홈 폴더에서 `DSN`을 환경 변수로 넣은 뒤 `fastapi dev cafe-api/main.py`로 켰어요. 홈 폴더에는 `.env`가 없어요. 어떻게 되나요?",
+     "q": "홈 폴더에서 `DSN`을 환경 변수로 넣은 뒤 `fastapi dev shop-api/main.py`로 켰어요. 홈 폴더에는 `.env`가 없어요. 어떻게 되나요?",
      "choices": [
       "켜져요",
       "`.env`가 없다는 오류로 멈춰요",
-      "켜지지만 `GET /menus`가 500이에요"
+      "켜지지만 `GET /products`가 500이에요"
      ],
      "answer": 0,
      "notes": [
@@ -325,7 +325,7 @@
     },
     {
      "id": "doc-not-code",
-     "q": "`read_menu`에 404를 `responses`로 적어 뒀어요. 그런데 함수에서 `if menu is None:`과 그 아래 `raise` 줄을 지웠어요. 없는 9번 메뉴를 물으면 무엇이 오나요?",
+     "q": "`read_product`에 404를 `responses`로 적어 뒀어요. 그런데 함수에서 `if product is None:`과 그 아래 `raise` 줄을 지웠어요. 없는 9번 상품을 물으면 무엇이 오나요?",
      "choices": [
       "`responses`에 적은 404가 와요",
       "빈 값이 담긴 200이 와요",
@@ -334,10 +334,10 @@
      "answer": 2,
      "notes": [
       "`responses`는 `/docs`에만 쓰여요. 답을 대신 보내지 않아요.",
-      "반환 타입이 `Menu`라서 빈 값은 나가지 못해요.",
+      "반환 타입이 `Product`라서 빈 값은 나가지 못해요.",
       ""
      ],
-     "explain": "`menu`가 `None`이라 `Menu` 모양과 맞지 않아 500이에요. `/docs`에는 404가 그대로 남아서 문서와 답이 어긋나요.",
+     "explain": "`product`가 `None`이라 `Product` 모양과 맞지 않아 500이에요. `/docs`에는 404가 그대로 남아서 문서와 답이 어긋나요.",
      "page": 36
     }
    ]

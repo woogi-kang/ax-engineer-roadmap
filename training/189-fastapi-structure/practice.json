@@ -10,26 +10,26 @@
    "title": "옮기기 전의 답 받아 두기",
    "steps": [
     {
-     "cmd": "curl localhost:8000/menus",
+     "cmd": "curl localhost:8000/products",
      "out": [
-      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+      "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
-     "cwd": "~/cafe-api"
+     "cwd": "~/shop-api"
     },
     {
-     "cmd": "curl localhost:8000/menus/9",
+     "cmd": "curl localhost:8000/products/9",
      "out": [
-      "{\"detail\":\"9번 메뉴는 없어요\"}"
+      "{\"detail\":\"9번 상품은 없어요\"}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "메뉴 함수가 보내는 404예요."
+     "cwd": "~/shop-api",
+     "note": "상품 함수가 보내는 404예요."
     },
     {
-     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 2, \"qty\": 1}'",
      "out": [
-      "{\"detail\":\"라떼는 품절이에요\"}"
+      "{\"detail\":\"볼펜 상품은 품절이에요\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "주문 함수가 보내는 400이에요. 표에는 아무것도 들어가지 않아요."
     }
    ]
@@ -46,7 +46,7 @@
       "Resolved 65 packages in 375ms",
       "Checked 61 packages in 14ms"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "+로 시작하는 줄이 없어요. 새로 설치한 패키지가 없다는 뜻이에요."
     }
    ]
@@ -62,7 +62,7 @@
      "out": [
       "http://localhost:5173"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": ".env에 적은 5173이에요. 같은 명령 앞에 환경 변수를 붙이면 무엇이 나올지 먼저 예상해 봐요."
     },
     {
@@ -70,7 +70,7 @@
      "out": [
       "http://localhost:3000"
      ],
-     "cwd": "~/cafe-api"
+     "cwd": "~/shop-api"
     }
    ]
   },
@@ -89,12 +89,12 @@
       "?? .env",
       "?? .env.example",
       "?? db.py",
-      "?? menus.py",
+      "?? products.py",
       "?? models.py",
       "?? orders.py",
       "?? settings.py"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": ".env가 보여요. 여기서 .gitignore에 .env 한 줄을 더했다고 생각하고 같은 명령을 다시 쳐요."
     },
     {
@@ -106,12 +106,12 @@
       " M uv.lock",
       "?? .env.example",
       "?? db.py",
-      "?? menus.py",
+      "?? products.py",
       "?? models.py",
       "?? orders.py",
       "?? settings.py"
      ],
-     "cwd": "~/cafe-api"
+     "cwd": "~/shop-api"
     }
    ]
   },
@@ -124,24 +124,24 @@
     {
      "cmd": "ls -a",
      "out": [
-      ".   .env.example   .gitignore   db.py   menus.py   orders.py   settings.py",
+      ".   .env.example   .gitignore   db.py   products.py   orders.py   settings.py",
       "..   .git   .python-version   main.py   models.py   pyproject.toml   uv.lock"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": ".env.example은 있고 .env는 없어요."
     },
     {
      "cmd": "cp .env.example .env",
      "out": [],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "이제 .env를 열어 비밀번호를 적고 서버를 켜요."
     },
     {
-     "cmd": "curl localhost:8000/menus/1",
+     "cmd": "curl localhost:8000/products/1",
      "out": [
-      "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}"
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false}"
      ],
-     "cwd": "~/cafe-api"
+     "cwd": "~/shop-api"
     }
    ]
   },
@@ -155,14 +155,14 @@
      "cmd": "git log --oneline",
      "out": [
       "0ddcb2a refactor: 파일을 나누고 비밀번호를 .env로 옮기기",
-      "27a4191 feat: 메뉴와 주문 API"
+      "27a4191 feat: 상품과 주문 API"
      ],
-     "cwd": "~/cafe-api"
+     "cwd": "~/shop-api"
     },
     {
      "cmd": "grep cafe1234 *.py",
      "out": [],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "아무것도 안 나와요. 지금 파이썬 파일에는 비밀번호가 없어요."
     },
     {
@@ -170,7 +170,7 @@
      "out": [
       "+DSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\""
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "첫 커밋에는 그대로 있어요."
     }
    ]
@@ -182,19 +182,19 @@
    "title": "문서를 다듬은 뒤에도 답이 그대로인지 보기",
    "steps": [
     {
-     "cmd": "curl localhost:8000/menus/2",
+     "cmd": "curl localhost:8000/products/2",
      "out": [
-      "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}"
+      "{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "품절인 메뉴도 보여 준다고 적은 대로예요."
+     "cwd": "~/shop-api",
+     "note": "품절인 상품도 보여 준다고 적은 대로예요."
     },
     {
-     "cmd": "curl localhost:8000/menus/9",
+     "cmd": "curl localhost:8000/products/9",
      "out": [
-      "{\"detail\":\"9번 메뉴는 없어요\"}"
+      "{\"detail\":\"9번 상품은 없어요\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "문서에 적은 404의 예시와 같은 글자예요. 보내는 것은 함수 안의 raise예요."
     }
    ]

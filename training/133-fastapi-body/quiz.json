@@ -5,11 +5,11 @@
    "questions": [
     {
      "id": "query-wins",
-     "q": "쿼리로 받는 `create_order(menuId: int, qty: int = 1)`에 주소와 본문을 다르게 적어 보냈어요. 무엇이 주문되나요?",
-     "code": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4, \"qty\": 5}' \"localhost:8000/orders?menuId=1&qty=2\"",
+     "q": "쿼리로 받는 `create_order(productId: int, qty: int = 1)`에 주소와 본문을 다르게 적어 보냈어요. 무엇이 주문되나요?",
+     "code": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4, \"qty\": 5}' \"localhost:8000/orders?productId=1&qty=2\"",
      "choices": [
-      "메뉴 4번 5잔",
-      "메뉴 1번 2잔",
+      "상품 4번 5개",
+      "상품 1번 2개",
       "두 값이 달라서 422"
      ],
      "answer": 1,
@@ -18,7 +18,7 @@
       "",
       "둘을 견주어 보는 코드는 없어요. 쿼리에 필요한 값이 다 있어서 그대로 통과해요."
      ],
-     "explain": "서버를 켜고 보내면 200과 `\"menuId\":1,\"qty\":2`가 와요. 본문은 아무도 읽지 않아서 오류도 나지 않아요.",
+     "explain": "서버를 켜고 보내면 200과 `\"productId\":1,\"qty\":2`가 와요. 본문은 아무도 읽지 않아서 오류도 나지 않아요.",
      "page": 5
     },
     {
@@ -45,7 +45,7 @@
    "questions": [
     {
      "id": "table-no",
-     "q": "`OrderIn`에 기본값 없이 `tableNo: int`를 더했어요. 손님이 `{\"menuId\": 1, \"qty\": 2, \"table_no\": 7}`을 보내면 어떻게 되나요?",
+     "q": "`OrderIn`에 기본값 없이 `tableNo: int`를 더했어요. 고객이 `{\"productId\": 1, \"qty\": 2, \"table_no\": 7}`을 보내면 어떻게 되나요?",
      "choices": [
       "422, `\"loc\":[\"body\",\"tableNo\"]`",
       "422, `\"loc\":[\"body\",\"table_no\"]`",
@@ -57,7 +57,7 @@
       "`loc`에는 모델이 찾던 칸 이름이 적혀요. 모르는 칸 `table_no`는 오류 없이 버려져요.",
       "밑줄 이름을 대문자 이름으로 바꿔 주지 않아요. 글자 그대로 같아야 해요."
      ],
-     "explain": "`tableNo`가 없으니 `missing`이에요. 손님이 `tableNo`로 보내거나, 서로 정한 이름으로 모델을 맞춰요.",
+     "explain": "`tableNo`가 없으니 `missing`이에요. 고객이 `tableNo`로 보내거나, 서로 정한 이름으로 모델을 맞춰요.",
      "page": 9
     },
     {
@@ -84,10 +84,10 @@
    "questions": [
     {
      "id": "field-no-default",
-     "q": "`qty: int = Field(ge=1, le=10)`처럼 `default=1`을 지웠어요. `{\"menuId\": 4}`를 보내면 어떻게 되나요?",
+     "q": "`qty: int = Field(ge=1, le=10)`처럼 `default=1`을 지웠어요. `{\"productId\": 4}`를 보내면 어떻게 되나요?",
      "choices": [
       "422 missing이에요",
-      "가장 작은 값인 1잔으로 받아요",
+      "가장 작은 값인 1개로 받아요",
       "422 greater_than_equal이에요"
      ],
      "answer": 0,
@@ -111,9 +111,9 @@
      "notes": [
       "막힌 요청은 함수까지 오지 않아서 번호를 쓰지 않아요.",
       "",
-      "`le=10`은 10도 받아요. 3잔과 10잔 주문이 이미 쌓여 있어요."
+      "`le=10`은 10도 받아요. 3개와 10개 주문이 이미 쌓여 있어요."
      ],
-     "explain": "3잔과 10잔이 1번과 2번이에요. 11과 0은 막히고, `qty`를 뺀 주문은 1잔으로 들어가 3번이 돼요.",
+     "explain": "3개와 10개가 1번과 2번이에요. 11과 0은 막히고, `qty`를 뺀 주문은 1개로 들어가 3번이 돼요.",
      "page": 17
     }
    ]
@@ -125,14 +125,14 @@
      "id": "two-errors",
      "q": "`{\"qty\": 50}`을 보냈어요. 422의 `detail`에는 무엇이 들어 있나요?",
      "choices": [
-      "`menuId`의 missing 하나",
+      "`productId`의 missing 하나",
       "`qty`의 less_than_equal 하나",
-      "`menuId`의 missing과 `qty`의 less_than_equal 둘"
+      "`productId`의 missing과 `qty`의 less_than_equal 둘"
      ],
      "answer": 2,
      "notes": [
       "첫 오류에서 멈추지 않아요. 나머지 칸도 끝까지 검사해요.",
-      "`menuId`는 기본값이 없어요. 빠진 것도 따로 적혀요.",
+      "`productId`는 기본값이 없어요. 빠진 것도 따로 적혀요.",
       ""
      ],
      "explain": "`detail`은 막힌 칸마다 하나씩 든 목록이에요. 한 번에 두 곳을 다 고칠 수 있어요.",
@@ -140,15 +140,15 @@
     },
     {
      "id": "string-eleven",
-     "q": "`{\"menuId\": 1, \"qty\": \"11\"}`처럼 11을 따옴표로 감싸 보내면 `type`은 무엇인가요?",
+     "q": "`{\"productId\": 1, \"qty\": \"11\"}`처럼 11을 따옴표로 감싸 보내면 `type`은 무엇인가요?",
      "choices": [
       "`int_parsing`",
       "`less_than_equal`",
-      "오류 없이 11잔으로 받아요"
+      "오류 없이 11개로 받아요"
      ],
      "answer": 1,
      "notes": [
-      "`\"11\"`은 숫자로 바꿀 수 있는 글자예요. `int_parsing`은 `\"두 잔\"`처럼 못 바꿀 때 나와요.",
+      "`\"11\"`은 숫자로 바꿀 수 있는 글자예요. `int_parsing`은 `\"두 개\"`처럼 못 바꿀 때 나와요.",
       "",
       "숫자로 바꾼 뒤에 범위도 봐요. 11은 10보다 커요."
      ],
@@ -157,7 +157,7 @@
     },
     {
      "id": "trailing-comma",
-     "q": "본문을 `{\"menuId\": 1, \"qty\": 2,}`로 보냈어요. 맨 끝에 쉼표가 하나 더 있어요. 무엇이 오나요?",
+     "q": "본문을 `{\"productId\": 1, \"qty\": 2,}`로 보냈어요. 맨 끝에 쉼표가 하나 더 있어요. 무엇이 오나요?",
      "choices": [
       "`json_invalid`",
       "`missing`",
@@ -181,9 +181,9 @@
      "id": "required-list",
      "q": "`OrderIn`에 `memo: str`과 `size: str = \"M\"`을 더했어요. `openapi.json`의 `required`에는 무엇이 적히나요?",
      "choices": [
-      "`menuId`만",
-      "`menuId`, `memo`, `size`",
-      "`menuId`, `memo`"
+      "`productId`만",
+      "`productId`, `memo`, `size`",
+      "`productId`, `memo`"
      ],
      "answer": 2,
      "notes": [
@@ -196,7 +196,7 @@
     },
     {
      "id": "docs-limit",
-     "q": "한 번에 20잔까지 받으려고 `le=10`을 `le=20`으로 고쳐 저장했어요. `/docs`의 최댓값은 어떻게 하나요?",
+     "q": "한 번에 20개까지 받으려고 `le=10`을 `le=20`으로 고쳐 저장했어요. `/docs`의 최댓값은 어떻게 하나요?",
      "choices": [
       "새로 고치면 20으로 바뀌어 있어요",
       "`openapi.json`을 열어 20으로 고쳐요",
@@ -218,7 +218,7 @@
    "questions": [
     {
      "id": "fetch-no-header",
-     "q": "2강 `fetch` 코드에서 `headers` 줄을 지우고 `body: JSON.stringify({ menuId: 3, qty: 1 })`은 그대로 뒀어요. 무엇이 오나요?",
+     "q": "2강 `fetch` 코드에서 `headers` 줄을 지우고 `body: JSON.stringify({ productId: 3, qty: 1 })`은 그대로 뒀어요. 무엇이 오나요?",
      "choices": [
       "200, 본문이 JSON 모양이라 괜찮아요",
       "422 `model_attributes_type`",
@@ -257,7 +257,7 @@
    "questions": [
     {
      "id": "quantity-typo",
-     "q": "함수에 `order.qty` 대신 `order.quantity`라고 잘못 적어 저장했어요. `{\"menuId\": 1, \"qty\": 2}`를 보내면 어떻게 되나요?",
+     "q": "함수에 `order.qty` 대신 `order.quantity`라고 잘못 적어 저장했어요. `{\"productId\": 1, \"qty\": 2}`를 보내면 어떻게 되나요?",
      "choices": [
       "저장하자마자 서버가 꺼져요",
       "422가 와요",
@@ -296,10 +296,10 @@
    "questions": [
     {
      "id": "capital-qty",
-     "q": "녹차 다섯 잔을 `curl --json '{\"menuId\": 4, \"Qty\": 5}' localhost:8000/orders`로 보냈어요. 어떤 주문이 들어가나요?",
+     "q": "가위 다섯 개를 `curl --json '{\"productId\": 4, \"Qty\": 5}' localhost:8000/orders`로 보냈어요. 어떤 주문이 들어가나요?",
      "choices": [
-      "녹차 5잔",
-      "녹차 1잔",
+      "가위 5개",
+      "가위 1개",
       "422로 막혀서 들어가지 않아요"
      ],
      "answer": 1,
@@ -313,7 +313,7 @@
     },
     {
      "id": "list-body",
-     "q": "두 주문을 한 번에 넣으려고 `'[{\"menuId\": 1}, {\"menuId\": 3}]'`을 보냈어요. 어떻게 되나요?",
+     "q": "두 주문을 한 번에 넣으려고 `'[{\"productId\": 1}, {\"productId\": 3}]'`을 보냈어요. 어떻게 되나요?",
      "choices": [
       "422가 오고 주문은 쌓이지 않아요",
       "주문 두 건이 차례로 쌓여요",

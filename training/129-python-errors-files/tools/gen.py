@@ -1,10 +1,10 @@
 """Generates every slide of deck 104 (파이썬 보충: 예외 처리, 파일, 타입 힌트) and slides/deck.json.
 
-Story: a small order program in ~/cafe-orders hits three walls. Orders kept in a list vanish when the program
+Story: a small order program in ~/shop-orders hits three walls. Orders kept in a list vanish when the program
 ends, one bad quantity stops every order after it, and a function cannot say it wants numbers. Part 2 fixes the
 stop with try/except/finally/raise, parts 3 and 4 keep the orders in a text file and then a JSON file, and part 5
 labels the functions with type hints. Part 6 shows the real error messages and ends with store.py + main.py
-(add orders that survive) and summary.py (count by menu, a broken file caught). The FastAPI chapters reuse all three.
+(add orders that survive) and summary.py (count by product, a broken file caught). The FastAPI chapters reuse all three.
 Every file and output comes from tools/scenes.py run by tools/demo.sh (uv 0.14.0, Python 3.15.3, tools/out.json).
 
 Layout rules (Stageshow skill and tools/DESIGN.md): one focal object per slide (the file at 26-30px, the terminal
@@ -150,12 +150,12 @@ def compare_table(x, y, w, head_, rows, widths, colors, order0=1, rh=84, fs=27):
 # cover
 cover([("try:", "#8FB4F2"), ("    orders = load_orders()", W_), ("except FileNotFoundError:", "#F2C48D"), ("    orders = []", W_), ("", W_),
        ('with open("orders.json", "w") as f:', "#8FD8DE"), ("    json.dump(orders, f)", W_), ("", W_),
-       ("def add_order(menu: str, qty: int) -> int:", "#E6A6C8")],
+       ("def add_order(product: str, qty: int) -> int:", "#E6A6C8")],
       "파이썬 보충<br>예외, 파일,<br>타입 힌트", "FastAPI 앞에 채워 두는<br>세 가지",
       "FastAPI 챕터로 가기 전에 파이썬에서 아직 안 배운 세 가지를 채워요. 오류가 나도 프로그램을 멈추지 않는 try와 except, 프로그램을 꺼도 주문이 남도록 파일과 JSON 파일에 쓰고 읽기, 그리고 함수가 무엇을 받고 돌려주는지 적어 두는 타입 힌트예요. 오른쪽 코드의 세 색이 오늘 배울 세 가지예요. FastAPI는 이 세 가지를 그대로 써서 요청을 받고, 잘못된 값을 막고, 데이터를 저장해요.", h1size=86)
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "파이썬 프로그래밍 17강의 uv 프로젝트처럼 cafe-orders 폴더에서 해요", TRY)
+o = [sec("ready")] + head("들어가기", "파이썬 프로그래밍 17강의 uv 프로젝트처럼 shop-orders 폴더에서 해요", TRY)
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (a_, b_) in enumerate([("uv init, uv run 파일", "Git 10강"), ("딕셔너리, get()", "파이썬 4강"), ("if, for", "파이썬 6·2강"), ("def, return, 기본값", "파이썬 8·9강"),
                               ("class, __init__, self", "파이썬 13강"), ("import, 모듈 나누기", "파이썬 17강"), ("with로 열고 닫기 (psycopg)", "SQL 9강")]):
@@ -164,12 +164,12 @@ for i, (a_, b_) in enumerate([("uv init, uv run 파일", "Git 10강"), ("딕셔�
              + p(f"flex:1;font-size:30px;font-weight:700;color:{INK}", e(a_))
              + p(f"font-size:26px;font-weight:700;color:{GRAY};white-space:nowrap", e(b_)) + '</div>')
 o.append('</div>')
-t_, g_ = term("rd-term", [("cd ~", []), ("uv init --no-package cafe-orders", ["Initialized project `cafe-orders` at `/Users/haneul/cafe-orders`"]), ("cd cafe-orders", []), ("uv run main.py", ["Using CPython 3.15.3", "Creating virtual environment at: .venv", "Hello from cafe-orders!"])],
+t_, g_ = term("rd-term", [("cd ~", []), ("uv init --no-package shop-orders", ["Initialized project `shop-orders` at `/Users/haneul/shop-orders`"]), ("cd shop-orders", []), ("uv run main.py", ["Using CPython 3.15.3", "Creating virtual environment at: .venv", "Hello from shop-orders!"])],
               900, 220, 924, fs=21, attrs=at(2))
 o.append(t_)
 o.append(label(900, 220 + g_["h"] + 26, "처음 실행할 때만 .venv를 만드는 두 줄이 더 나와요. 앞으로 main.py를 고쳐 가며 이 명령으로 실행해요.", SUB, 2, size=26, w=924))
 o.append(why("uv 0.12부터 uv init이 src 폴더 구조를 만들어요. --no-package를 붙이면 main.py 하나로 시작해요.", 3))
-W("ready", o, "터미널과 Git 10강에서 배운 uv로 연습 프로젝트를 만들어요. 홈 폴더에서 uv init --no-package cafe-orders를 치고, cafe-orders 폴더로 들어가 VS Code로 열어요. 2026년 7월에 나온 uv 0.12부터는 uv init이 main.py 대신 src 폴더 안에 패키지 구조를 만들어요. --no-package를 붙이면 수업 때처럼 main.py 하나로 시작해요. 앞으로 main.py를 장마다 바꿔 가며 uv run main.py로 실행해요. 왼쪽은 오늘 다시 쓰는 내용과 배운 강의 번호예요. 터미널 출력은 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 결과예요.", ("intro", "들어가기"))
+W("ready", o, "터미널과 Git 10강에서 배운 uv로 연습 프로젝트를 만들어요. 홈 폴더에서 uv init --no-package shop-orders를 치고, shop-orders 폴더로 들어가 VS Code로 열어요. 2026년 7월에 나온 uv 0.12부터는 uv init이 main.py 대신 src 폴더 안에 패키지 구조를 만들어요. --no-package를 붙이면 수업 때처럼 main.py 하나로 시작해요. 앞으로 main.py를 장마다 바꿔 가며 uv run main.py로 실행해요. 왼쪽은 오늘 다시 쓰는 내용과 배운 강의 번호예요. 터미널 출력은 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 결과예요.", ("intro", "들어가기"))
 
 # =====================================================================================
 # part 1: why
@@ -185,11 +185,11 @@ o.append(label(1050, tg["top"] + tg["h"] + 24, "두 번째 실행도 1건이에�
 MY = int(g["top"] + g["h"] + 60)
 o.append(card(96, MY, 900, 250, LINE, CARD, txt("orders 리스트는 실행하는 동안만 있는 칸이에요", 28, INK, 700)
               + '<div style="display:flex;flex-direction:row;gap:18px;align-items:center;margin-top:8px">'
-              + chip("['아메리카노 2']", BL, "#E5EEF8") + arrow(70) + p(f"font-size:30px;font-weight:700;color:{GRAY}", "실행 끝") + arrow(70)
+              + chip("['스프링노트 2']", BL, "#E5EEF8") + arrow(70) + p(f"font-size:30px;font-weight:700;color:{GRAY}", "실행 끝") + arrow(70)
               + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{GRAY};border:3px dashed {GRAY};border-radius:14px;padding:8px 20px", "(없음)") + '</div>',
               attrs=at(3), pad="26px 30px"))
 o.append(caption("끄고 켜도 남아야 하는 값은 파일에 적어야 해요. 3파트에서 해요.", 944, 4))
-W("w-lost", o, "카페 주문 프로그램을 만든다고 해 봐요. 주문을 orders 리스트에 담고 몇 건인지 찍었어요. 한 번 실행하면 1건이에요. 다시 실행해도 2건이 아니라 1건이에요. 변수와 리스트는 프로그램이 도는 동안에만 있고, 끝나면 사라지기 때문이에요. 어제 받은 주문을 오늘 보려면 파일에 적어 둬야 해요. 3파트와 4파트에서 파일과 JSON 파일로 풀어요." + REAL, ("p1", "왜 필요한가"))
+W("w-lost", o, "쇼핑몰 주문 프로그램을 만든다고 해 봐요. 주문을 orders 리스트에 담고 몇 건인지 찍었어요. 한 번 실행하면 1건이에요. 다시 실행해도 2건이 아니라 1건이에요. 변수와 리스트는 프로그램이 도는 동안에만 있고, 끝나면 사라지기 때문이에요. 어제 받은 주문을 오늘 보려면 파일에 적어 둬야 해요. 3파트와 4파트에서 파일과 JSON 파일로 풀어요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("w-crash")] + head(EB1, "잘못 적은 수량 하나에 뒤의 주문까지 멈춰요", P1C)
 ed, g = ED("wc-ed", "main.py", W_CRASH, 96, T, 760, fs=32)
@@ -200,7 +200,7 @@ o.append(lband(1, g, 2, 1, "err"))
 o.append(trow(1, tg, len(runs("w-crash")[0]["out"]), 1, RED))
 CY = int(max(g["top"] + g["h"], tg["top"] + tg["h"]) + 50)
 o.append(label(96, CY, "qtys의 세 주문은 어떻게 됐을까요?", SUB, 2, size=28))
-STEPS = [("\"2\"", "2 잔 접수", GR, "#E6F4EC", "solid"), ("\"두 잔\"", "ValueError", RED, K5BG, "solid"), ("\"1\"", "못 받았어요", GRAY, CARD, "dashed"), ("끝 줄", "안 찍혔어요", GRAY, CARD, "dashed")]
+STEPS = [("\"2\"", "2 개 접수", GR, "#E6F4EC", "solid"), ("\"두 개\"", "ValueError", RED, K5BG, "solid"), ("\"1\"", "못 받았어요", GRAY, CARD, "dashed"), ("끝 줄", "안 찍혔어요", GRAY, CARD, "dashed")]
 o.append(f'<div{STAGGER(2, 160)} style="position:absolute;left:96px;top:{CY + 56}px;width:1728px;display:flex;flex-direction:row;gap:24px">')
 for a_, b_, c_, bg_, ds in STEPS:
     o.append(f'<div style="width:300px;height:150px;box-sizing:border-box;border:3px {ds} {c_};background:{bg_};border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px">'
@@ -208,7 +208,7 @@ for a_, b_, c_, bg_, ds in STEPS:
 o.append('</div>')
 o.append(shake(3, "wc-t"))
 o.append(caption("오류 하나가 프로그램 전체를 멈춰요. 2파트의 try로 막아요.", 944, 3))
-W("w-crash", o, "손님이 수량을 글자로 적은 주문이 섞였어요. qtys의 두 번째 값 '두 잔'은 int()로 숫자로 바꿀 수 없어서 ValueError가 나요. 파이썬은 처리하지 않은 오류를 만나면 그 자리에서 프로그램을 끝내요. 그래서 세 번째 주문 1은 받지도 못했고 마지막 줄 '오늘 주문 끝'도 찍히지 않았어요. 잘못된 주문 하나만 빼고 나머지는 계속 받고 싶어요. 2파트의 try와 except가 그 일을 해요." + REAL)
+W("w-crash", o, "고객이 수량을 글자로 적은 주문이 섞였어요. qtys의 두 번째 값 '두 개'은 int()로 숫자로 바꿀 수 없어서 ValueError가 나요. 파이썬은 처리하지 않은 오류를 만나면 그 자리에서 프로그램을 끝내요. 그래서 세 번째 주문 1은 받지도 못했고 마지막 줄 '오늘 주문 끝'도 찍히지 않았어요. 잘못된 주문 하나만 빼고 나머지는 계속 받고 싶어요. 2파트의 try와 except가 그 일을 해요." + REAL)
 
 o = [sec("w-type")] + head(EB1, "함수만 보고는 숫자를 넣어야 하는지 알 수 없어요", P1C)
 ed, g = ED("wt-ed", "main.py", W_TYPE, 96, T, 900, fs=30)
@@ -238,14 +238,14 @@ for i, (prob, tool, kw, part, c_, bg_) in enumerate(PB):
              + p(f"font-size:28px;font-weight:700;color:{GRAY};white-space:nowrap", e(part)) + '</div>')
 FY = 680
 o.append(label(96, FY - 56, "FastAPI 챕터에서 주문 하나를 받을 때 이렇게 다시 만나요", INK, 4, size=30))
-FL = [("요청", '{"menu": "라떼",\n "qty": 2}', FILE_C), ("함수", "def add_order(\n  order: Order)", HINT), ("잘못된 값", "오류 응답\n(예외)", TRY), ("저장", "orders.json", FILE_C)]
+FL = [("요청", '{"product": "볼펜",\n "qty": 2}', FILE_C), ("함수", "def add_order(\n  order: Order)", HINT), ("잘못된 값", "오류 응답\n(예외)", TRY), ("저장", "orders.json", FILE_C)]
 for i, (a_, b_, c_) in enumerate(FL):
     x = 96 + i * 444
     o.append(f'<div{at(4)}{DELAY(i * 150)} style="position:absolute;left:{x}px;top:{FY}px;width:380px;height:200px;box-sizing:border-box;background:{CARD};border:3px solid {c_};border-radius:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 26px">'
              + p(f"font-size:26px;font-weight:700;color:{c_}", e(a_)) + p(f"font-family:{MONO if b_.isascii() else SANS};font-size:24px;font-weight:700;line-height:1.35;color:{INK};white-space:pre", e(b_)) + '</div>')
     if i < 3:
         o.append(harrow(x + 388, FY + 85, 48, "#C9CED8", WIPE(4) + DELAY(i * 150 + 100)))
-W("w-big", o, "앞의 세 장면을 정리하면 세 가지 문제예요. 주문이 사라지는 건 파일과 JSON 파일로, 오류 하나에 멈추는 건 try와 except로, 함수가 무엇을 받을지 모르는 건 타입 힌트로 풀어요. 파트 순서는 try부터예요. 파일을 읽다 보면 파일이 없다는 오류를 만나서, 먼저 오류를 다루는 법을 알아야 해요. 아래 줄은 FastAPI 챕터의 모습이에요. 요청으로 JSON이 들어오면 함수가 주문 하나를 order로 받아요. 콜론 뒤의 Order는 menu와 qty 칸의 타입을 적어 둔 클래스예요. 5파트에서 클래스에 타입을 적는 법을 봐요. 잘못된 값은 오류 응답으로 돌려주고, 주문은 파일에 저장해요. 오늘 배우는 세 가지가 모두 들어 있어요.")
+W("w-big", o, "앞의 세 장면을 정리하면 세 가지 문제예요. 주문이 사라지는 건 파일과 JSON 파일로, 오류 하나에 멈추는 건 try와 except로, 함수가 무엇을 받을지 모르는 건 타입 힌트로 풀어요. 파트 순서는 try부터예요. 파일을 읽다 보면 파일이 없다는 오류를 만나서, 먼저 오류를 다루는 법을 알아야 해요. 아래 줄은 FastAPI 챕터의 모습이에요. 요청으로 JSON이 들어오면 함수가 주문 하나를 order로 받아요. 콜론 뒤의 Order는 product와 qty 칸의 타입을 적어 둔 클래스예요. 5파트에서 클래스에 타입을 적는 법을 봐요. 잘못된 값은 오류 응답으로 돌려주고, 주문은 파일에 저장해요. 오늘 배우는 세 가지가 모두 들어 있어요.")
 
 # =====================================================================================
 # part 2: try / except
@@ -262,11 +262,11 @@ o.append(trow(2, tg, ix(0, 1), 1, EXC))
 o.append(trow(3, tg, ix(0, 2), 2, GR))
 o.append(label(1130, tg["top"] + tg["h"] + 24, "멈추지 않고 다음 주문을 받았어요", GR, 3, size=28))
 o.append(why("try가 없으면 잘못 적은 주문 하나 때문에 뒤의 주문까지 못 받아요.", 4))
-W("t-min", o, "1파트에서 멈췄던 코드를 고쳤어요. 오류가 날 수 있는 줄을 try: 아래에 4칸 들여 넣고, 그 오류가 났을 때 할 일을 except ValueError: 아래에 적어요. try와 except는 파이썬 프로그래밍 6강의 if처럼 콜론과 들여쓰기로 상자를 만들어요. '두 잔'에서 ValueError가 나면 파이썬은 멈추지 않고 except 상자로 가서 안내를 찍어요. 그다음 반복이 이어져서 1잔도 받고 마지막 줄도 찍혀요. ValueError는 int()가 숫자로 바꿀 수 없는 글자를 받았을 때 나는 오류 이름이에요." + REAL, ("p2", "try와 except"))
+W("t-min", o, "1파트에서 멈췄던 코드를 고쳤어요. 오류가 날 수 있는 줄을 try: 아래에 4칸 들여 넣고, 그 오류가 났을 때 할 일을 except ValueError: 아래에 적어요. try와 except는 파이썬 프로그래밍 6강의 if처럼 콜론과 들여쓰기로 상자를 만들어요. '두 개'에서 ValueError가 나면 파이썬은 멈추지 않고 except 상자로 가서 안내를 찍어요. 그다음 반복이 이어져서 1개도 받고 마지막 줄도 찍혀요. ValueError는 int()가 숫자로 바꿀 수 없는 글자를 받았을 때 나는 오류 이름이에요." + REAL, ("p2", "try와 except"))
 
 o = [sec("t-flow")] + head(EB2, "오류가 난 줄 아래는 건너뛰고, 오류가 없으면 except를 건너뛰어요", TRY)
 CWD = 846
-for k, (sc, v, ttl, col) in enumerate([("t-flow-bad", "두 잔", "int(\"두 잔\") 오류가 날 때", RED), ("t-flow-ok", "2", "int(\"2\") 오류가 없을 때", GR)]):
+for k, (sc, v, ttl, col) in enumerate([("t-flow-bad", "두 개", "int(\"두 개\") 오류가 날 때", RED), ("t-flow-ok", "2", "int(\"2\") 오류가 없을 때", GR)]):
     x = 96 + k * (CWD + 36)
     o.append(label(x, T - 6, ttl, col, None, size=28))
     ed, g = ED(f"tf-ed{k}", "main.py", T_FLOW.replace("{v}", v), x, T + 46, CWD, fs=26)
@@ -277,7 +277,7 @@ for k, (sc, v, ttl, col) in enumerate([("t-flow-bad", "두 잔", "int(\"두 잔\
     runline = {0: [(1, "run"), (2, "err"), (3, "skip"), (5, "run"), (6, "run")], 1: [(1, "run"), (2, "run"), (3, "run"), (4, "skip"), (5, "skip"), (6, "run")]}[k]
     for j, (li, kind) in enumerate(runline):
         o.append(lband(1 + k * 2 + (0 if j < 3 else 1), g, li, 1, kind))
-W("t-flow", o, "try 상자 안의 줄은 위에서부터 차례로 실행돼요. 왼쪽은 int('두 잔')에서 오류가 난 경우예요. 1번은 찍혔지만 오류가 난 줄 아래의 2번은 건너뛰고 바로 except 상자로 가서 3번을 찍어요. 오른쪽은 int('2')라서 오류가 없어요. try 상자를 끝까지 실행해 1번과 2번을 찍고, except 상자는 통째로 건너뛰어요. 두 경우 모두 try 밖의 4번 줄은 실행돼요. 초록은 실행한 줄, 빨강은 오류 난 줄, 회색은 건너뛴 줄이에요." + REAL)
+W("t-flow", o, "try 상자 안의 줄은 위에서부터 차례로 실행돼요. 왼쪽은 int('두 개')에서 오류가 난 경우예요. 1번은 찍혔지만 오류가 난 줄 아래의 2번은 건너뛰고 바로 except 상자로 가서 3번을 찍어요. 오른쪽은 int('2')라서 오류가 없어요. try 상자를 끝까지 실행해 1번과 2번을 찍고, except 상자는 통째로 건너뛰어요. 두 경우 모두 try 밖의 4번 줄은 실행돼요. 초록은 실행한 줄, 빨강은 오류 난 줄, 회색은 건너뛴 줄이에요." + REAL)
 
 o = [sec("t-kind")] + head(EB2, "except ValueError는 ValueError만 잡아요", TRY)
 ed, g = ED("tk-ed", "main.py", T_KIND, 96, T, 900, fs=30)
@@ -290,13 +290,13 @@ o.append(trow(2, tg, ix(0, 4), 1, RED))
 o.append(label(96 + 520, gtop(tg, ix(0, 4)) + 2, "← KeyError라서 잡지 못하고 멈췄어요", "#FF8A80", 2, size=26))
 KX = 1060
 o.append(label(KX, T - 6, "자주 만나는 오류 이름", SUB, 3, size=28))
-KINDS = [("ValueError", "값의 모양이 틀렸어요", "int(\"두 잔\")"), ("KeyError", "딕셔너리에 없는 키", "menu[\"모카\"]"), ("ZeroDivisionError", "0으로 나눴어요", "9000 / 0"), ("FileNotFoundError", "파일이 없어요", "3파트")]
+KINDS = [("ValueError", "값의 모양이 틀렸어요", "int(\"두 개\")"), ("KeyError", "딕셔너리에 없는 키", "product[\"필통\"]"), ("ZeroDivisionError", "0으로 나눴어요", "9000 / 0"), ("FileNotFoundError", "파일이 없어요", "3파트")]
 o.append(f'<div{STAGGER(3, 100)} style="position:absolute;left:{KX}px;top:{T + 44}px;width:764px;display:flex;flex-direction:column">')
 for a_, b_, c_ in KINDS:
     o.append(f'<div style="height:76px;box-sizing:border-box;border-bottom:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"width:300px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{RED}", e(a_)) + p(f"flex:1;font-size:25px;color:{INK}", e(b_)) + p(f"font-family:{MONO if c_.isascii() else SANS};font-size:23px;color:{SUB};white-space:nowrap", e(c_)) + '</div>')
 o.append('</div>')
-W("t-kind", o, "except 뒤에 적은 이름은 잡을 오류의 종류예요. 이 코드는 int('2')는 잘 바꿨지만 메뉴에 없는 모카를 꺼내다 KeyError가 났어요. except ValueError는 ValueError만 잡으니, KeyError는 그대로 빠져나가서 프로그램이 멈췄어요. 오류 마지막 줄의 콜론 앞 이름이 종류예요. 아래는 이 챕터에서 만나는 오류 네 가지예요. 잡을 종류를 정확히 적어야, 예상하지 못한 다른 실수는 그대로 드러나요." + REAL)
+W("t-kind", o, "except 뒤에 적은 이름은 잡을 오류의 종류예요. 이 코드는 int('2')는 잘 바꿨지만 상품에 없는 필통을 꺼내다 KeyError가 났어요. except ValueError는 ValueError만 잡으니, KeyError는 그대로 빠져나가서 프로그램이 멈췄어요. 오류 마지막 줄의 콜론 앞 이름이 종류예요. 아래는 이 챕터에서 만나는 오류 네 가지예요. 잡을 종류를 정확히 적어야, 예상하지 못한 다른 실수는 그대로 드러나요." + REAL)
 
 o = [sec("t-many")] + head(EB2, "except를 여러 개 두고, as e로 오류 설명을 받아요", TRY)
 ed, g = ED("ty-ed", "main.py", T_MANY, 96, T, 1060, fs=27)
@@ -311,10 +311,10 @@ o.append(trow(3, tg, ix(0, 2), 1, EXC))
 RX = 1220
 o.append(label(RX, T, "as e", EXC, 4, size=40))
 o.append(label(RX, T + 64, "e에 오류 객체가 담기고, print하면 설명이 나와요", INK, 4, size=28, w=600))
-o.append(card(RX, T + 190, 604, 250, EXC, "#F7EEDD", mono("ValueError", 26, RED) + txt("invalid literal for int()\nwith base 10: '두 잔'", 24, INK, 500, "white-space:pre") + txt("KeyError → '모카'", 24, INK, 700, "font-family:" + MONO), attrs=at(4)))
+o.append(card(RX, T + 190, 604, 250, EXC, "#F7EEDD", mono("ValueError", 26, RED) + txt("invalid literal for int()\nwith base 10: '두 개'", 24, INK, 500, "white-space:pre") + txt("KeyError → '필통'", 24, INK, 700, "font-family:" + MONO), attrs=at(4)))
 o.append(chunk(g, 5, "    except ValueError ", "as e", EXC, 4, "#F7EEDD"))
 o.append(chunk(g, 7, "    except KeyError ", "as e", EXC, 4, "#F7EEDD"))
-W("t-many", o, "한 try에 except를 여러 개 둘 수 있어요. 파이썬은 위에서부터 오류 종류가 맞는 except 하나만 골라 실행해요. 라떼 2잔은 오류가 없어서 금액이 찍혀요. '두 잔'은 ValueError라서 첫 번째 except로, 없는 메뉴 모카는 KeyError라서 두 번째 except로 가요. except 뒤의 as e는 일어난 오류를 e라는 이름에 담아요. print(e)를 하면 오류 마지막 줄의 설명이 나와요. 안내에 설명을 같이 찍어 두면 무엇이 틀렸는지 바로 알 수 있어요." + REAL)
+W("t-many", o, "한 try에 except를 여러 개 둘 수 있어요. 파이썬은 위에서부터 오류 종류가 맞는 except 하나만 골라 실행해요. 볼펜 2개는 오류가 없어서 금액이 찍혀요. '두 개'은 ValueError라서 첫 번째 except로, 없는 상품 필통은 KeyError라서 두 번째 except로 가요. except 뒤의 as e는 일어난 오류를 e라는 이름에 담아요. print(e)를 하면 오류 마지막 줄의 설명이 나와요. 안내에 설명을 같이 찍어 두면 무엇이 틀렸는지 바로 알 수 있어요." + REAL)
 
 o = [sec("t-finally")] + head(EB2, "finally는 오류가 나도 안 나도 마지막에 꼭 실행돼요", TRY)
 ed, g = ED("tn-ed", "main.py", T_FINALLY, 96, T, 900, fs=26)
@@ -332,22 +332,22 @@ def short_file(out):
 TB = short_file(runs("t-finally")[0]["out"])
 t_, tg = term("tn-t", [(runs("t-finally")[0]["cmd"], TB)], 1040, T, 784, fs=24)
 o.append(t_)
-for k, (i0, c_, lab) in enumerate([(1, GR, "← take(\"라떼\", \"2\")"), (3, EXC, "← take(\"라떼\", \"두 잔\")")]):
+for k, (i0, c_, lab) in enumerate([(1, GR, "← take(\"볼펜\", \"2\")"), (3, EXC, "← take(\"볼펜\", \"두 개\")")]):
     o.append(trow(2 + k, tg, i0, 1, c_))
     o.append(trow(2 + k, tg, i0 + 1, 1, FIN))
     o.append(label(1040 + 420, gtop(tg, i0 + 1) + 1, lab, "#CDBFF5", 2 + k, size=22))
 o.append(trow(4, tg, 5, 1, FIN))
 o.append(trow(4, tg, 6, 3, RED))
-o.append(label(1040 + 420, gtop(tg, 5) + 1, "← take(\"모카\", \"1\")", "#CDBFF5", 4, size=22))
+o.append(label(1040 + 420, gtop(tg, 5) + 1, "← take(\"필통\", \"1\")", "#CDBFF5", 4, size=22))
 QY = int(tg["top"] + tg["h"] + 20)
-o.append(label(1040, QY, "finally 없이 print만 두면 모카 안내가 나올까요?", INK, 5, size=26))
+o.append(label(1040, QY, "finally 없이 print만 두면 필통 안내가 나올까요?", INK, 5, size=26))
 OFF = runs("t-finally-off")[0]
 t2, tg2 = term("tn-t2", [(OFF["cmd"], ["⋮ (앞의 네 줄은 같아요)"] + short_file(OFF["out"])[4:])], 1040, QY + 50, 784, fs=24, attrs=at(6))
 o.append(t2)
 o.append(label(1040 + 540, gtop(tg2, 2) + 1, "← 안내 없이 멈춰요", "#F2A9A9", 6, size=22))
 o.append(label(96, int(g["top"] + g["h"] + 20), "finally 없이: 9, 10줄을 try와 같은 칸의 print 한 줄로 바꾼 모양", SUB, 5, size=24))
 o.append(caption("받지 않은 오류로 멈출 때도 finally는 실행돼요. 파일 닫기처럼 빼먹으면 안 되는 일을 둬요.", 944, 7))
-W("t-finally", o, "finally: 상자는 try가 성공해도, except로 갔어도 마지막에 꼭 실행돼요. take('라떼', '2')는 try가 성공하고 finally로 가요. '두 잔'은 except로 갔다가 finally로 가요. 모카는 메뉴에 없어서 KeyError가 나는데, 이 종류를 받는 except가 없어요. 그래서 프로그램이 멈추지만, 멈추기 전에 진동벨 안내는 찍혀요. finally 없이 print만 두면 모카의 안내가 나올지 먼저 물어봐요. 아래 화면처럼 안내 없이 바로 멈춰요. 자바스크립트 10강의 finally와 같은 일이에요. 3파트에서 배울 with는 파일 닫기를 이런 식으로 알아서 해 줘요." + REAL)
+W("t-finally", o, "finally: 상자는 try가 성공해도, except로 갔어도 마지막에 꼭 실행돼요. take('볼펜', '2')는 try가 성공하고 finally로 가요. '두 개'은 except로 갔다가 finally로 가요. 필통은 상품에 없어서 KeyError가 나는데, 이 종류를 받는 except가 없어요. 그래서 프로그램이 멈추지만, 멈추기 전에 진동벨 안내는 찍혀요. finally 없이 print만 두면 필통의 안내가 나올지 먼저 물어봐요. 아래 화면처럼 안내 없이 바로 멈춰요. 자바스크립트 10강의 finally와 같은 일이에요. 3파트에서 배울 with는 파일 닫기를 이런 식으로 알아서 해 줘요." + REAL)
 
 o = [sec("t-raise")] + head(EB2, "raise로 내가 정한 오류를 일으켜요", TRY)
 ed, g = ED("tr-ed", "main.py", T_RAISE, 96, T, 860, fs=27)
@@ -456,12 +456,12 @@ ed2, g2 = ED("fr-ed2", "main.py", F_LINES, 526, int(max(g["top"] + g["h"], tg["t
 o.append(ed2)
 t2, tg2, ix2 = TM("fr-t2", "f-lines", 1456, int(g2["top"]), 368, fs=26, attrs=at(2))
 o.append(t2)
-o.append(chunk(g2, 2, "        menu, qty = line", ".strip()", FILE_C, 3, FILE_BG))
-o.append(chunk(g2, 2, "        menu, qty = line.strip()", ".split()", BL, 4, "#E5EEF8"))
+o.append(chunk(g2, 2, "        product, qty = line", ".strip()", FILE_C, 3, FILE_BG))
+o.append(chunk(g2, 2, "        product, qty = line.strip()", ".split()", BL, 4, "#E5EEF8"))
 o.append(label(96, g0["top"] + g0["h"] + 30, "줄 끝마다 \\n이 숨어 있어요", SUB, 1, size=26, w=400))
 o.append(label(96, g2["top"] + 10, ".strip()\n앞뒤 빈칸과 \\n 떼기", FILE_C, 3, size=28, w=400, extra=' data-wrap="1"').replace("white-space:nowrap;", "white-space:pre-line;"))
 o.append(label(96, g2["top"] + 110, ".split()\n빈칸으로 나누기 (파이썬 프로그래밍 2강)", BL, 4, size=28, w=400).replace("white-space:nowrap;", "white-space:pre-line;"))
-W("f-read", o, "읽을 때는 여는 방법을 빼고 열어요. f.read()는 파일 전체를 글자 하나로 가져와요. 한 줄씩 다루려면 for line in f:로 돌아요. 그런데 그대로 찍으면 줄 사이가 비어요. 줄마다 끝에 \\n이 붙어 있고 print도 줄을 바꾸기 때문이에요. 그래서 line.strip()으로 앞뒤의 빈칸과 \\n을 떼어 내요. strip은 여기서 처음 나오는 문자열 메서드예요. 그다음 파이썬 프로그래밍 2강에서 배운 split()으로 빈칸에서 나눠 메뉴와 수량 두 칸에 담아요. 수량은 아직 글자라서 int()로 바꿔요." + REAL)
+W("f-read", o, "읽을 때는 여는 방법을 빼고 열어요. f.read()는 파일 전체를 글자 하나로 가져와요. 한 줄씩 다루려면 for line in f:로 돌아요. 그런데 그대로 찍으면 줄 사이가 비어요. 줄마다 끝에 \\n이 붙어 있고 print도 줄을 바꾸기 때문이에요. 그래서 line.strip()으로 앞뒤의 빈칸과 \\n을 떼어 내요. strip은 여기서 처음 나오는 문자열 메서드예요. 그다음 파이썬 프로그래밍 2강에서 배운 split()으로 빈칸에서 나눠 상품과 수량 두 칸에 담아요. 수량은 아직 글자라서 int()로 바꿔요." + REAL)
 
 o = [sec("f-notfound")] + head(EB3, "없는 파일을 열면 FileNotFoundError, try로 받아요", FILE_C)
 t0, tg0, ix0 = TM("fn-t0", "f-notfound-bare", 96, T, 1728, fs=24)
@@ -493,7 +493,7 @@ o.append(lband(3, g, 7, 1, "err"))
 o.append(trow(3, tg, len(runs("j-why")[0]["out"]), 1, RED))
 o.append(label(1200, T + 20, "모양을 지킨 채 적고 읽는 약속이 JSON이에요.", INK, 4, size=34, w=624))
 o.append(label(1200, T + 180, "자바스크립트 7강에서 본 그 JSON이에요. 파이썬은 json 모듈로 써요.", SUB, 4, size=28, w=624))
-W("j-why", o, "주문 하나를 딕셔너리로 만들고 str()로 글자로 바꿔 파일에 적었어요. 다시 읽어서 찍으면 딕셔너리처럼 보이지만, read()가 돌려주는 건 언제나 글자예요. 그래서 back['menu']로 꺼내려 하면 글자에는 키로 꺼낼 수 없다는 TypeError가 나요. 리스트와 딕셔너리의 모양을 지킨 채 적고 읽으려면 약속된 형식이 필요해요. 자바스크립트 7강에서 배운 JSON이 그 형식이에요. 파이썬은 json 모듈로 써요." + REAL, ("p4", "JSON 파일"))
+W("j-why", o, "주문 하나를 딕셔너리로 만들고 str()로 글자로 바꿔 파일에 적었어요. 다시 읽어서 찍으면 딕셔너리처럼 보이지만, read()가 돌려주는 건 언제나 글자예요. 그래서 back['product']로 꺼내려 하면 글자에는 키로 꺼낼 수 없다는 TypeError가 나요. 리스트와 딕셔너리의 모양을 지킨 채 적고 읽으려면 약속된 형식이 필요해요. 자바스크립트 7강에서 배운 JSON이 그 형식이에요. 파이썬은 json 모듈로 써요." + REAL, ("p4", "JSON 파일"))
 
 o = [sec("j-dump")] + head(EB4, "json.dump로 리스트와 딕셔너리를 JSON 파일에 적어요", JS_C)
 ed, g = ED("jd-ed", "main.py", J_DUMP, 96, T, 1100, fs=26, color=JS_C)
@@ -529,7 +529,7 @@ o.append(trow(2, tg, ix(0, 1), 1, GR))
 o.append(lband(2, g, 5, 1, "run"))
 o.append(trow(3, tg, ix(0, 2), 1, GR))
 o.append(lband(3, g, 6, 1, "run"))
-W("j-load", o, "읽기용으로 연 파일을 json.load(f)에 넘기면 JSON 글자를 읽어서 파이썬 값으로 바꿔 줘요. type을 찍어 보면 list예요. 그래서 orders[1]['menu']처럼 번호와 키로 바로 꺼낼 수 있어요. 앞 장의 str()로 적은 파일과 달리 모양이 그대로 돌아왔어요. 마지막 줄은 파이썬 프로그래밍 12강의 컴프리헨션으로 잔 수만 모아 sum에 넘겼어요. JSON의 큰따옴표 글자는 파이썬 str, 숫자는 int, 대괄호는 list, 중괄호는 dict가 돼요." + REAL)
+W("j-load", o, "읽기용으로 연 파일을 json.load(f)에 넘기면 JSON 글자를 읽어서 파이썬 값으로 바꿔 줘요. type을 찍어 보면 list예요. 그래서 orders[1]['product']처럼 번호와 키로 바로 꺼낼 수 있어요. 앞 장의 str()로 적은 파일과 달리 모양이 그대로 돌아왔어요. 마지막 줄은 파이썬 프로그래밍 12강의 컴프리헨션으로 잔 수만 모아 sum에 넘겼어요. JSON의 큰따옴표 글자는 파이썬 str, 숫자는 int, 대괄호는 list, 중괄호는 dict가 돼요." + REAL)
 
 o = [sec("j-compare")] + head(EB4, "dumps와 loads는 파일 대신 글자로 주고받아요", JS_C)
 ed, g = ED("jc-ed", "main.py", J_DUMPS, 96, T, 1020, fs=26, color=JS_C)
@@ -605,7 +605,7 @@ W("h-who", o, "타입 힌트는 세 곳에서 읽어요. 사람은 함수 첫 �
 o = [sec("h-types")] + head(EB5, "변수, 리스트, 딕셔너리에도 타입을 적을 수 있어요", HINT)
 ed, g = ED("ht-ed", "main.py", H_TYPES, 96, T, 1300, fs=30, color=HINT)
 o.append(ed)
-HT = [(0, "name: ", "str", "글자"), (1, "price: ", "int", "정수"), (2, "hot: ", "bool", "True, False"), (3, "menus: ", "list[str]", "글자가 든 리스트"), (4, "stock: ", "dict[str, int]", "키는 글자, 값은 정수")]
+HT = [(0, "name: ", "str", "글자"), (1, "price: ", "int", "정수"), (2, "hot: ", "bool", "True, False"), (3, "products: ", "list[str]", "글자가 든 리스트"), (4, "stock: ", "dict[str, int]", "키는 글자, 값은 정수")]
 for k, (i, pre, s, d_) in enumerate(HT):
     od = 1 if k < 3 else k - 1
     o.append(chunk(g, i, pre, s, HINT, od, HINT_BG))
@@ -622,31 +622,31 @@ t_, tg, ix = TM("hn-t", "h-none", 1320, T, 504, fs=27)
 o.append(t_)
 o.append(chunk(g, 3, "def find_price(name: str) -> ", "int | None", HINT, 1, HINT_BG))
 o.append(trow(1, tg, ix(0, 0), 1, HINT))
-o.append(label(1320, tg["top"] + tg["h"] + 20, "모카는 없어서 None", HINT, 1, size=26))
-o.append(chunk(g, 7, "def order_line(menu: str, qty: int = 1, memo: ", "str | None = None", BL, 2, "#E5EEF8"))
+o.append(label(1320, tg["top"] + tg["h"] + 20, "필통은 없어서 None", HINT, 1, size=26))
+o.append(chunk(g, 7, "def order_line(product: str, qty: int = 1, memo: ", "str | None = None", BL, 2, "#E5EEF8"))
 o.append(trow(2, tg, ix(0, 1), 2, BL))
 o.append(label(1320, tg["top"] + tg["h"] + 64, "memo를 안 넣으면 None", BL, 2, size=26))
 o.append(card(1320, int(tg["top"] + tg["h"] + 140), 504, 268, LINE, CARD,
               p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{HINT}", "A | B") + txt("A이거나 B예요", 26) + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{BL}", "= 값") + txt("안 넣으면 이 값이에요 (파이썬 프로그래밍 9강)", 26), attrs=at(3)))
-W("h-none", o, "세로 막대 |는 '이거나'라는 뜻이에요. find_price는 메뉴가 있으면 가격인 정수를, 없으면 파이썬 프로그래밍 4강의 get()처럼 None을 돌려줘서 int | None이라고 적어요. order_line의 memo는 안 넣어도 되는 매개변수예요. 파이썬 프로그래밍 9강에서 배운 기본값 = None을 주고, 타입은 str | None으로 적어요. qty: int = 1처럼 타입과 기본값을 함께 적을 수 있어요. FastAPI에서는 '보내도 되고 안 보내도 되는 값'을 이 모양으로 적어요." + REAL)
+W("h-none", o, "세로 막대 |는 '이거나'라는 뜻이에요. find_price는 상품이 있으면 가격인 정수를, 없으면 파이썬 프로그래밍 4강의 get()처럼 None을 돌려줘서 int | None이라고 적어요. order_line의 memo는 안 넣어도 되는 매개변수예요. 파이썬 프로그래밍 9강에서 배운 기본값 = None을 주고, 타입은 str | None으로 적어요. qty: int = 1처럼 타입과 기본값을 함께 적을 수 있어요. FastAPI에서는 '보내도 되고 안 보내도 되는 값'을 이 모양으로 적어요." + REAL)
 
 o = [sec("h-class")] + head(EB5, "클래스의 메서드에도 같은 자리에 적어요", HINT)
 ed, g = ED("hc-ed", "main.py", H_CLASS, 96, T, 1100, fs=28, color=HINT)
 o.append(ed)
 t_, tg, ix = TM("hc-t", "h-class", 96, int(g["top"] + g["h"] + 26), 1100, fs=28)
 o.append(t_)
-o.append(chunk(g, 1, "    def __init__(self, menu", ": str", HINT, 1, HINT_BG))
-o.append(chunk(g, 1, "    def __init__(self, menu: str, qty", ": int", HINT, 1, HINT_BG))
-o.append(chunk(g, 1, "    def __init__(self, menu: str, qty: int = 1) ", "-> None", BL, 2, "#E5EEF8"))
+o.append(chunk(g, 1, "    def __init__(self, product", ": str", HINT, 1, HINT_BG))
+o.append(chunk(g, 1, "    def __init__(self, product: str, qty", ": int", HINT, 1, HINT_BG))
+o.append(chunk(g, 1, "    def __init__(self, product: str, qty: int = 1) ", "-> None", BL, 2, "#E5EEF8"))
 o.append(label(1240, T, "self에는 안 적어요", HINT, 1, size=28))
 o.append(label(1240, T + 50, "__init__은 돌려주는 값이 없어서 -> None", BL, 2, size=26, w=584))
 PY_ = T + 200
 o.append(label(1240, PY_, "미리 보기: FastAPI에서 만날 모양", SUB, 3, size=26))
-pv = ["class Order(BaseModel):", "    menu: str", "    qty: int = 1"]
+pv = ["class Order(BaseModel):", "    product: str", "    qty: int = 1"]
 ed2, g2 = ED("hc-pv", "참고, 읽기만", pv, 1240, PY_ + 50, 584, fs=26, color=GRAY, attrs=at(3), nums=False)
 o.append(ed2)
 o.append(label(1240, PY_ + 50 + g2["h"] + 20, "클래스 맨 위에 칸 이름과 타입만 적으면, 그 모양이 아닌 요청은 받지 않아요", SUB, 3, size=24, w=584))
-W("h-class", o, "파이썬 프로그래밍 13강에서 만든 클래스에도 같은 자리에 힌트를 적어요. 매개변수 뒤에 타입을, 괄호 뒤에 돌려줄 값을 적어요. self에는 적지 않아요. __init__은 아무것도 돌려주지 않아서 -> None이에요. 오른쪽 아래는 FastAPI 챕터에서 만날 모양을 미리 보여 주는 칸이에요. 아직 따라 치지 않아요. 클래스 맨 위에 menu: str처럼 칸 이름과 타입만 적으면, FastAPI가 요청으로 들어온 JSON이 그 모양인지 검사해요. 그래서 오늘 타입 힌트를 먼저 익혀요." + REAL)
+W("h-class", o, "파이썬 프로그래밍 13강에서 만든 클래스에도 같은 자리에 힌트를 적어요. 매개변수 뒤에 타입을, 괄호 뒤에 돌려줄 값을 적어요. self에는 적지 않아요. __init__은 아무것도 돌려주지 않아서 -> None이에요. 오른쪽 아래는 FastAPI 챕터에서 만날 모양을 미리 보여 주는 칸이에요. 아직 따라 치지 않아요. 클래스 맨 위에 product: str처럼 칸 이름과 타입만 적으면, FastAPI가 요청으로 들어온 JSON이 그 모양인지 검사해요. 그래서 오늘 타입 힌트를 먼저 익혀요." + REAL)
 
 # =====================================================================================
 # part 6: errors and real situations
@@ -661,8 +661,8 @@ o.append(trow(2, tg, ix(2, 0), 1, RED))
 o.append(label(1220, gtop(tg, ix(0, 0)), "실행 전 두 줄", BL, 1, size=30))
 o.append(label(1220, gtop(tg, ix(2, 0)), "실행 뒤 한 줄", RED, 2, size=30))
 o.append(fix(96, 830, 'open("orders.txt", "w", ...)', 'open("orders.txt", "a", ...)', 3, size=30))
-o.append(label(96, 940, "먼저 orders.txt에 아메리카노 2, 라떼 1 두 줄을 적어 저장해요. 20쪽에서 지웠다면 새로 만들어요.", GRAY, 3, size=28))
-W("e-over", o, "가장 흔한 사고예요. 주문 한 줄을 더하려고 'w'로 열었더니 있던 아메리카노와 라떼가 사라지고 모카만 남았어요. 오류 메시지도 없어요. 'w'는 여는 순간 파일을 비워요. 끝에 이어 적으려면 'a'로 열어요. JSON 파일은 4파트처럼 먼저 읽고 더한 뒤 'w'로 전체를 다시 적어요. 연습할 때는 파일을 복사해 두고 시작하면 안전해요." + REAL, ("p6", "오류와 실제 상황"))
+o.append(label(96, 940, "먼저 orders.txt에 스프링노트 2, 볼펜 1 두 줄을 적어 저장해요. 20쪽에서 지웠다면 새로 만들어요.", GRAY, 3, size=28))
+W("e-over", o, "가장 흔한 사고예요. 주문 한 줄을 더하려고 'w'로 열었더니 있던 스프링노트와 볼펜이 사라지고 필통만 남았어요. 오류 메시지도 없어요. 'w'는 여는 순간 파일을 비워요. 끝에 이어 적으려면 'a'로 열어요. JSON 파일은 4파트처럼 먼저 읽고 더한 뒤 'w'로 전체를 다시 적어요. 연습할 때는 파일을 복사해 두고 시작하면 안전해요." + REAL, ("p6", "오류와 실제 상황"))
 
 o = [sec("e-file")] + head(EB6, "파일 오류는 마지막 줄의 이름과 설명으로 찾아요", RED)
 ERRS = [("e-notw", E_NOTW, "읽기용으로 연 파일에 썼어요", '"w"나 "a"를 넣어요'), ("e-closed", E_CLOSED, "with 상자 밖에서 썼어요", "f.write를 with 안으로 들여 써요"), ("e-int", E_INT, "숫자를 그대로 썼어요", 'f.write(f"{qty}\\n")처럼 글자로')]
@@ -679,7 +679,7 @@ for k, (sc, code, why_, fx) in enumerate(ERRS):
 W("e-file", o, "파일을 쓰다 자주 만나는 오류 세 가지예요. 첫째, 여는 방법을 빼고 연 파일은 읽기용이라 write를 하면 io.UnsupportedOperation: not writable이 나요. 둘째, with 상자 밖에서 f.write를 부르면 파일이 이미 닫혀서 ValueError: I/O operation on closed file이 나요. 셋째, write에는 글자만 넣을 수 있어서 숫자를 넣으면 TypeError가 나요. 파이썬 프로그래밍 2강의 f-string으로 글자로 바꿔 적어요. 세 오류 모두 마지막 줄의 이름과 설명을 보면 원인이 보여요." + REAL)
 
 o = [sec("e-json")] + head(EB6, "JSON 파일은 끝 쉼표와 작은따옴표에서 깨져요", RED)
-for k, (sc, bad, why_) in enumerate([("e-comma", '[{"menu": "라떼", "qty": 2},]', "맨 끝 칸 뒤에 쉼표가 남았어요"), ("e-quote", "[{'menu': '라떼', 'qty': 2}]", "JSON은 큰따옴표만 받아요")]):
+for k, (sc, bad, why_) in enumerate([("e-comma", '[{"product": "볼펜", "qty": 2},]', "맨 끝 칸 뒤에 쉼표가 남았어요"), ("e-quote", "[{'product': '볼펜', 'qty': 2}]", "JSON은 큰따옴표만 받아요")]):
     y = T + k * 396
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};background:{CARD};border:2px solid {LINE};border-radius:12px;padding:10px 20px;white-space:pre", "orders.json  " + e(bad), at(k + 1)))
     o.append(label(1000, y + 14, why_, RED, k + 1, size=30))
@@ -725,8 +725,8 @@ o = [sec("x-orders")] + head(EB6, "실제 상황 1: 껐다 켜도 남는 주문 
 ed2, g2 = ED("xo-main", "main.py", X_MAIN, 96, T, 1060, fs=23, color=TRY)
 o.append(ed2)
 o.append(chunk(g2, 0, "from store import ", "load_orders, save_orders", FILE_C, 1, FILE_BG))
-o.append(chunk(g2, 3, "def add_order(", "menu: str, qty: int", HINT, 1, HINT_BG))
-o.append(chunk(g2, 3, "def add_order(menu: str, qty: int) ", "-> int", HINT, 1, HINT_BG))
+o.append(chunk(g2, 3, "def add_order(", "product: str, qty: int", HINT, 1, HINT_BG))
+o.append(chunk(g2, 3, "def add_order(product: str, qty: int) ", "-> int", HINT, 1, HINT_BG))
 o.append(tint(2, g2, 5, 1, RAI))
 o.append(tint(2, g2, 13, 5, TRY))
 t_, tg, ix = TM("xo-t", "x-orders", 1190, T, 634, fs=26, attrs=at(3))
@@ -734,15 +734,15 @@ o.append(t_)
 o.append(trow(3, tg, ix(0, 1), 1, EXC))
 o.append(trow(4, tg, ix(1, 0), 1, GR))
 o.append(trow(4, tg, ix(1, 2), 1, GR))
-o.append(label(1190, tg["top"] + tg["h"] + 24, "라떼 0잔만 빼고 받아요. 두 번째 실행은 3건부터 이어서 세요.", GR, 4, size=28, w=634))
+o.append(label(1190, tg["top"] + tg["h"] + 24, "볼펜 0개만 빼고 받아요. 두 번째 실행은 3건부터 이어서 세요.", GR, 4, size=28, w=634))
 o.append(label(96, 940, "25쪽에서 만든 orders.json을 지우고 시작해요. 남아 있으면 그 건수부터 이어서 세요.", GRAY, 4, size=28))
-W("x-orders", o, "main.py는 store.py의 두 함수를 파이썬 프로그래밍 17강처럼 import해서 써요. add_order에는 타입 힌트를 붙였고, 수량이 1보다 작으면 raise로 막아요. 아래 for는 try로 받아서 라떼 0잔만 빼고 나머지를 계속 받아요. 주문을 받을 때마다 파일을 읽고, 더하고, 다시 적어요. 두 번 실행하면 두 번째는 3건, 4건으로 이어져요. 1파트의 세 문제, 사라지는 주문, 멈추는 프로그램, 모르는 타입이 모두 풀렸어요." + REAL)
+W("x-orders", o, "main.py는 store.py의 두 함수를 파이썬 프로그래밍 17강처럼 import해서 써요. add_order에는 타입 힌트를 붙였고, 수량이 1보다 작으면 raise로 막아요. 아래 for는 try로 받아서 볼펜 0개만 빼고 나머지를 계속 받아요. 주문을 받을 때마다 파일을 읽고, 더하고, 다시 적어요. 두 번 실행하면 두 번째는 3건, 4건으로 이어져요. 1파트의 세 문제, 사라지는 주문, 멈추는 프로그램, 모르는 타입이 모두 풀렸어요." + REAL)
 
-o = [sec("x-sum")] + head(EB6, "실제 상황 2: 메뉴별 잔 수 세기와 깨진 파일", GR)
+o = [sec("x-sum")] + head(EB6, "실제 상황 2: 상품별 잔 수 세기와 깨진 파일", GR)
 ed, g = ED("xs-ed", "summary.py", X_SUM, 96, T, 1100, fs=24, color=GR)
 o.append(ed)
-o.append(chunk(g, 5, "def count_by_menu(orders: ", "list[dict]", HINT, 1, HINT_BG))
-o.append(chunk(g, 5, "def count_by_menu(orders: list[dict]) -> ", "dict[str, int]", HINT, 1, HINT_BG))
+o.append(chunk(g, 5, "def count_by_product(orders: ", "list[dict]", HINT, 1, HINT_BG))
+o.append(chunk(g, 5, "def count_by_product(orders: list[dict]) -> ", "dict[str, int]", HINT, 1, HINT_BG))
 o.append(tint(2, g, 8, 1, BL))
 t_, tg, ix = TM("xs-t", "x-sum", 1240, T, 584, fs=24)
 o.append(t_)
@@ -752,7 +752,7 @@ t2, tg2, ix2 = TM("xs-t2", "x-sum-bad", 96, int(g["top"] + g["h"] + 24), 1728, f
 o.append(t2)
 o.append(trow(3, tg2, ix2(0, 0), 1, EXC))
 o.append(tint(3, g, 12, 4, TRY))
-W("x-sum", o, "주문 파일로 메뉴마다 몇 잔이 나갔는지 세요. store.py의 load_orders를 다시 불러 써요. count_by_menu는 파이썬 프로그래밍 4강에서 배운 get(키, 0)으로 딕셔너리에 잔 수를 더해요. 빈 딕셔너리라 값만 봐서는 타입을 모르니 counts: dict[str, int]라고 힌트를 적었어요. 손으로 고치다 끝에 쉼표가 남은 파일이면 JSONDecodeError가 나는데, 그 종류만 받아서 몇째 줄이 깨졌는지 찍고 끝나요. 앞 장의 e-broad처럼 Exception으로 넓게 받지 않았어요." + REAL)
+W("x-sum", o, "주문 파일로 상품마다 몇 개가 나갔는지 세요. store.py의 load_orders를 다시 불러 써요. count_by_product는 파이썬 프로그래밍 4강에서 배운 get(키, 0)으로 딕셔너리에 잔 수를 더해요. 빈 딕셔너리라 값만 봐서는 타입을 모르니 counts: dict[str, int]라고 힌트를 적었어요. 손으로 고치다 끝에 쉼표가 남은 파일이면 JSONDecodeError가 나는데, 그 종류만 받아서 몇째 줄이 깨졌는지 찍고 끝나요. 앞 장의 e-broad처럼 Exception으로 넓게 받지 않았어요." + REAL)
 
 # =====================================================================================
 # wrap up
@@ -794,6 +794,6 @@ finish([(P1C, "왜 필요한가", "사라지는 주문, 멈추는 프로그램, 
         (FILE_C, "파일 읽고 쓰기", "open, with, w와 a, 한 줄씩 읽기, 없는 파일", "f-write", "f-notfound"),
         (JS_C, "JSON 파일", "dump, load, dumps, loads, 읽고 다시 쓰기", "j-why", "j-cycle"),
         (HINT, "타입 힌트", ": int와 -> int, 누가 읽나, list[str], | None", "h-min", "h-class"),
-        (RED, "오류와 실제 상황", "파일과 JSON 오류, store.py, 주문 접수, 메뉴별 잔 수", "e-over", "x-sum")],
-       "여섯 파트로 나눴어요. 1파트는 지금 아는 것만으로 막히는 세 장면이에요. 2파트는 try와 except, 3파트는 파일 읽고 쓰기, 4파트는 JSON 파일, 5파트는 타입 힌트예요. 6파트에서 자주 나는 오류를 보고, 배운 것을 모아 주문 접수 프로그램과 메뉴별 잔 수 세기를 만들어요.",
+        (RED, "오류와 실제 상황", "파일과 JSON 오류, store.py, 주문 접수, 상품별 잔 수", "e-over", "x-sum")],
+       "여섯 파트로 나눴어요. 1파트는 지금 아는 것만으로 막히는 세 장면이에요. 2파트는 try와 except, 3파트는 파일 읽고 쓰기, 4파트는 JSON 파일, 5파트는 타입 힌트예요. 6파트에서 자주 나는 오류를 보고, 배운 것을 모아 주문 접수 프로그램과 상품별 잔 수 세기를 만들어요.",
        "파이썬 보충 (예외 처리, 파일, 타입 힌트)")

@@ -5,9 +5,9 @@
    "questions": [
     {
      "id": "address-bar",
-     "q": "CORS 허락 표시가 없는 8강 서버예요. 브라우저 주소창에 `http://localhost:8000/menus`를 직접 치면 무엇이 보이나요?",
+     "q": "CORS 허락 표시가 없는 8강 서버예요. 브라우저 주소창에 `http://localhost:8000/products`를 직접 치면 무엇이 보이나요?",
      "choices": [
-      "메뉴 JSON",
+      "상품 JSON",
       "CORS 오류",
       "빈 화면"
      ],
@@ -22,7 +22,7 @@
     },
     {
      "id": "no-log-line",
-     "q": "화면에 \"메뉴를 불러오지 못했어요\"가 떴어요. 그런데 FastAPI 터미널에는 요청 줄이 하나도 없어요. 무엇부터 보나요?",
+     "q": "화면에 \"상품을 불러오지 못했어요\"가 떴어요. 그런데 FastAPI 터미널에는 요청 줄이 하나도 없어요. 무엇부터 보나요?",
      "choices": [
       "`allow_origins`의 출처",
       "`fetch`의 주소와 포트",
@@ -44,10 +44,10 @@
    "questions": [
     {
      "id": "same-origin",
-     "q": "화면이 `http://localhost:5173/menu`에서 열렸어요. 같은 출처인 주소는 무엇인가요?",
+     "q": "화면이 `http://localhost:5173/products`에서 열렸어요. 같은 출처인 주소는 무엇인가요?",
      "choices": [
-      "`http://localhost:5174/menu`",
-      "`https://localhost:5173/menu`",
+      "`http://localhost:5174/products`",
+      "`https://localhost:5173/products`",
       "`http://localhost:5173/api/orders`"
      ],
      "answer": 2,
@@ -61,7 +61,7 @@
     },
     {
      "id": "curl-order",
-     "q": "CORS 설정이 없는 서버예요. 터미널에서 curl로 `Origin: http://example.com`을 붙여 아메리카노 주문 POST를 보내면 어떻게 되나요?",
+     "q": "CORS 설정이 없는 서버예요. 터미널에서 curl로 `Origin: http://example.com`을 붙여 스프링노트 주문 POST를 보내면 어떻게 되나요?",
      "choices": [
       "400으로 거절돼요",
       "주문이 저장돼요",
@@ -83,11 +83,11 @@
    "questions": [
     {
      "id": "rewritten-path",
-     "q": "오늘의 `vite.config.ts` 그대로 화면에서 `fetch(\"/api/menus/2\")`를 불러요. FastAPI 터미널에는 어떤 주소가 찍히나요?",
+     "q": "오늘의 `vite.config.ts` 그대로 화면에서 `fetch(\"/api/products/2\")`를 불러요. FastAPI 터미널에는 어떤 주소가 찍히나요?",
      "choices": [
-      "`GET /menus/2`",
-      "`GET /api/menus/2`",
-      "`GET /menus`"
+      "`GET /products/2`",
+      "`GET /api/products/2`",
+      "`GET /products`"
      ],
      "answer": 0,
      "notes": [
@@ -95,12 +95,12 @@
       "`rewrite`가 넘기기 전에 `/api`를 떼요.",
       "떼는 것은 `/api`뿐이고 뒤의 `/2`는 남아요."
      ],
-     "explain": "`path.replace(\"/api\", \"\")`가 앞의 `/api`만 지워서 `/menus/2`로 넘겨요.",
+     "explain": "`path.replace(\"/api\", \"\")`가 앞의 `/api`만 지워서 `/products/2`로 넘겨요.",
      "page": 10
     },
     {
      "id": "wrong-target",
-     "q": "`target`을 `http://localhost:8009`로 잘못 적었어요. 8009번에는 아무 서버도 없어요. 화면이 부른 `/api/menus`의 상태 코드는 몇 번인가요?",
+     "q": "`target`을 `http://localhost:8009`로 잘못 적었어요. 8009번에는 아무 서버도 없어요. 화면이 부른 `/api/products`의 상태 코드는 몇 번인가요?",
      "choices": [
       "404",
       "200",
@@ -109,7 +109,7 @@
      "answer": 2,
      "notes": [
       "404는 서버가 답하면서 그 경로가 없다고 할 때 와요.",
-      "Vite는 대신 줄 메뉴를 갖고 있지 않아요.",
+      "Vite는 대신 줄 상품을 갖고 있지 않아요.",
       ""
      ],
      "explain": "Vite가 다녀오려다 연결을 거절당해서 502 Bad Gateway를 돌려줘요.",
@@ -122,7 +122,7 @@
    "questions": [
     {
      "id": "two-origins",
-     "q": "`allow_origins`에 `http://localhost:5173`과 `http://localhost:3000`을 적었어요. 3000번 화면이 `GET /menus`를 부르면 `access-control-allow-origin`에는 무엇이 적히나요?",
+     "q": "`allow_origins`에 `http://localhost:5173`과 `http://localhost:3000`을 적었어요. 3000번 화면이 `GET /products`를 부르면 `access-control-allow-origin`에는 무엇이 적히나요?",
      "choices": [
       "두 출처 모두",
       "`http://localhost:3000`",
@@ -139,7 +139,7 @@
     },
     {
      "id": "blocked-delete",
-     "q": "CORS 설정이 없는 서버예요. 5173번 화면의 코드가 `http://localhost:8000/menus/4`에 `DELETE`를 `fetch`했어요. 녹차는 어떻게 되나요?",
+     "q": "CORS 설정이 없는 서버예요. 5173번 화면의 코드가 `http://localhost:8000/products/4`에 `DELETE`를 `fetch`했어요. 가위는 어떻게 되나요?",
      "choices": [
       "지워지고 화면만 오류예요",
       "지워지고 204가 와요",
@@ -178,9 +178,9 @@
    "questions": [
     {
      "id": "after-build",
-     "q": "`npm run build`로 만든 파일을 파일만 내주는 서버에 올렸어요. 화면 코드는 `fetch(\"/api/menus\")` 그대로예요. 이 요청은 어디로 가나요?",
+     "q": "`npm run build`로 만든 파일을 파일만 내주는 서버에 올렸어요. 화면 코드는 `fetch(\"/api/products\")` 그대로예요. 이 요청은 어디로 가나요?",
      "choices": [
-      "FastAPI의 `/menus`",
+      "FastAPI의 `/products`",
       "화면을 내준 그 서버",
       "Vite 개발 서버"
      ],
@@ -195,11 +195,11 @@
     },
     {
      "id": "other-site",
-     "q": "서버는 `http://localhost:5173`만 허락해요. `https://example.com` 화면의 코드가 우리 API에 `GET /menus`를 `fetch`하면 어떻게 되나요?",
+     "q": "서버는 `http://localhost:5173`만 허락해요. `https://example.com` 화면의 코드가 우리 API에 `GET /products`를 `fetch`하면 어떻게 되나요?",
      "choices": [
       "답은 가지만 코드가 못 읽어요",
       "서버가 400으로 거절해요",
-      "코드가 메뉴를 읽어요"
+      "코드가 상품을 읽어요"
      ],
      "answer": 0,
      "notes": [
@@ -207,7 +207,7 @@
       "목록에 없어도 GET에는 200으로 답하고 허락 표시만 빼요.",
       "허락 표시가 없어서 브라우저가 코드에 넘기지 않아요."
      ],
-     "explain": "서버는 200과 메뉴를 보내지만, 허락 표시가 없어서 브라우저가 답을 코드에 넘기지 않아요.",
+     "explain": "서버는 200과 상품을 보내지만, 허락 표시가 없어서 브라우저가 답을 코드에 넘기지 않아요.",
      "page": 14
     }
    ]
@@ -217,9 +217,9 @@
    "questions": [
     {
      "id": "missing-return",
-     "q": "`if (!res.ok)` 안의 `return;`을 빼먹었어요. 화면이 옛 값이라 버튼이 남은 라떼를 주문하면 카드에 무엇이 뜨나요?",
+     "q": "`if (!res.ok)` 안의 `return;`을 빼먹었어요. 화면이 옛 값이라 버튼이 남은 볼펜을 주문하면 카드에 무엇이 뜨나요?",
      "choices": [
-      "\"라떼는 품절이에요\"만",
+      "\"볼펜 상품은 품절이에요\"만",
       "아무 글자도 안 떠요",
       "품절 안내와 주문 완료 글자가 둘 다"
      ],
@@ -254,13 +254,13 @@
      "q": "FastAPI를 끈 채 화면의 주문 버튼을 눌렀어요. proxy 길이에요. 카드에 무엇이 뜨나요?",
      "choices": [
       "\"주문을 보내지 못했어요\"",
-      "\"메뉴를 불러오지 못했어요\"",
+      "\"상품을 불러오지 못했어요\"",
       "빈 빨간 칸"
      ],
      "answer": 0,
      "notes": [
       "",
-      "메뉴를 받을 때 쓰는 `MenuList`의 글자예요.",
+      "상품을 받을 때 쓰는 `ProductList`의 글자예요.",
       "`setError(data.detail)`까지 가기 전에 `res.json()`이 실패해요."
      ],
      "explain": "Vite가 본문이 빈 502를 줘서 `res.json()`이 실패하고, `catch`의 글자가 떠요.",
@@ -273,10 +273,10 @@
    "questions": [
     {
      "id": "use-client",
-     "q": "9강 끝 코드 서버예요. `next-cafe`의 `'use client'` 컴포넌트에서 버튼을 누르면 `http://localhost:8000/menus`를 `fetch`하게 했어요. 어떻게 되나요?",
+     "q": "9강 끝 코드 서버예요. `next-shop`의 `'use client'` 컴포넌트에서 버튼을 누르면 `http://localhost:8000/products`를 `fetch`하게 했어요. 어떻게 되나요?",
      "choices": [
       "Next 서버가 받아 와요",
-      "메뉴가 그려져요",
+      "상품이 그려져요",
       "CORS로 막혀요"
      ],
      "answer": 2,
@@ -290,7 +290,7 @@
     },
     {
      "id": "short-address",
-     "q": "`getMenus`의 주소를 my-cafe처럼 `fetch(\"/api/menus\")`로 짧게 적었어요. 서버 컴포넌트에서 부르면 어떻게 되나요?",
+     "q": "`getProducts`의 주소를 my-shop처럼 `fetch(\"/api/products\")`로 짧게 적었어요. 서버 컴포넌트에서 부르면 어떻게 되나요?",
      "choices": [
       "주소를 읽지 못해 오류가 나요",
       "Vite가 FastAPI로 넘겨요",
@@ -312,7 +312,7 @@
    "questions": [
     {
      "id": "no-scheme",
-     "q": "`allow_origins=[\"localhost:5173\"]`이라고 적었어요. 5173번 화면에서 `http://localhost:8000/menus`를 부르면 어떻게 되나요?",
+     "q": "`allow_origins=[\"localhost:5173\"]`이라고 적었어요. 5173번 화면에서 `http://localhost:8000/products`를 부르면 어떻게 되나요?",
      "choices": [
       "서버가 안 켜져요",
       "200이지만 허락 표시가 없어요",
@@ -329,7 +329,7 @@
     },
     {
      "id": "read-404",
-     "q": "화면에 메뉴가 안 나오고 FastAPI 터미널에 `\"GET /menu HTTP/1.1\" 404`가 있어요. 어디를 고치나요?",
+     "q": "화면에 상품이 안 나오고 FastAPI 터미널에 `\"GET /products HTTP/1.1\" 404`가 있어요. 어디를 고치나요?",
      "choices": [
       "`rewrite`",
       "`allow_origins`",
@@ -337,11 +337,11 @@
      ],
      "answer": 2,
      "notes": [
-      "`/api`는 잘 떨어졌어요. `rewrite`가 빠졌다면 `/api/menu`가 찍혀요.",
+      "`/api`는 잘 떨어졌어요. `rewrite`가 빠졌다면 `/api/product`가 찍혀요.",
       "허락 표시 문제라면 200이 찍혀요.",
       ""
      ],
-     "explain": "우리 서버의 주소는 `/menus`예요. `fetch(\"/api/menu\")`에 `s`가 빠졌어요.",
+     "explain": "우리 서버의 주소는 `/products`예요. `fetch(\"/api/product\")`에 `s`가 빠졌어요.",
      "page": 22
     }
    ]
@@ -351,7 +351,7 @@
    "questions": [
     {
      "id": "stale-price",
-     "q": "손님이 화면을 연 뒤 사장님이 모카 값을 5500에서 6000으로 바꿨어요. 손님이 새로고침 없이 모카를 주문하면 어떻게 되나요?",
+     "q": "고객이 화면을 연 뒤 관리자가 필통 값을 5500에서 6000으로 바꿨어요. 고객이 새로고침 없이 필통을 주문하면 어떻게 되나요?",
      "choices": [
       "주문되고 화면은 5500이에요",
       "주문되고 화면이 6000으로 바뀌어요",
@@ -360,25 +360,25 @@
      "answer": 0,
      "notes": [
       "",
-      "주문 응답에는 값이 없고, 메뉴를 다시 받지도 않아요.",
-      "버튼은 `menuId`와 `qty`만 보내서 서버가 값을 비교하지 않아요."
+      "주문 응답에는 값이 없고, 상품을 다시 받지도 않아요.",
+      "버튼은 `productId`와 `qty`만 보내서 서버가 값을 비교하지 않아요."
      ],
-     "explain": "화면의 값은 메뉴를 받은 순간의 값이에요. 새로고침해야 6000이 보여요.",
+     "explain": "화면의 값은 상품을 받은 순간의 값이에요. 새로고침해야 6000이 보여요.",
      "page": 29
     },
     {
-     "id": "deleted-menu",
-     "q": "손님이 화면을 연 사이 사장님이 녹차(4번)를 지웠어요. 손님이 남아 있는 녹차 버튼을 누르면 카드에 무엇이 뜨나요?",
+     "id": "deleted-product",
+     "q": "고객이 화면을 연 사이 관리자가 가위(4번)를 지웠어요. 고객이 남아 있는 가위 버튼을 누르면 카드에 무엇이 뜨나요?",
      "choices": [
       "\"1번 주문을 받았어요\"",
-      "\"4번 메뉴는 없어요\"",
-      "\"녹차는 품절이에요\""
+      "\"4번 상품은 없어요\"",
+      "\"가위는 품절이에요\""
      ],
      "answer": 1,
      "notes": [
-      "없는 메뉴라 주문이 저장되지 않아요.",
+      "없는 상품이라 주문이 저장되지 않아요.",
       "",
-      "품절은 메뉴가 있고 `soldOut`이 true일 때의 글자예요."
+      "품절은 상품이 있고 `soldOut`이 true일 때의 글자예요."
      ],
      "explain": "서버가 표에서 4번을 찾지 못해 400을 보내고, 화면은 `detail` 글자를 그대로 보여 줘요.",
      "page": 29

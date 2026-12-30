@@ -1,6 +1,6 @@
 # 206 실시간으로 주고받기 범위
 
-206 `fastapi-realtime`(실시간으로 주고받기, FastAPI 16강)는 새 주문이 들어와도 주방 화면이 그대로인 장면에서 시작해요. 서버가 새 주문을 먼저 보내고(SSE), 화면을 오래 열어 두면 생기는 일을 재서 고친 뒤, 손님과 매장이 양쪽으로 말하는 대화방(WebSocket)을 만들어요. 15강 끝의 `~/cafe-api`(s205)를 이어 써요.
+206 `fastapi-realtime`(실시간으로 주고받기, FastAPI 16강)는 새 주문이 들어와도 출고 화면이 그대로인 장면에서 시작해요. 서버가 새 주문을 먼저 보내고(SSE), 화면을 오래 열어 두면 생기는 일을 재서 고친 뒤, 고객과 매장이 양쪽으로 말하는 대화방(WebSocket)을 만들어요. 15강 끝의 `~/shop-api`(s205)를 이어 써요.
 
 ## 끝나면 할 수 있는 일
 
@@ -28,11 +28,11 @@
 
 - 서버 여러 대에 말 전하기(17강), 말을 표에 저장하기, 접속자 수만 명, 음성과 영상, Socket.IO 같은 도구.
 - 새 주문이 생기는 순간 알려 주기(PostgreSQL의 LISTEN, Redis). 여기서는 1초마다 찾아요.
-- 화면 만들기. `kitchen.html`과 `chat.html`은 나눠 줘요.
+- 화면 만들기. `packing.html`과 `chat.html`은 나눠 줘요.
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/cafe-api-steps/s206`이고 테스트는 36개예요. `kitchen.py`, `chat.py`, 화면 파일 두 개가 늘었고, 모든 `Depends(get_conn)`에 `scope="function"`이 붙었어요. `conftest.py`는 `with TestClient(app)`으로 열어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s206`이고 테스트는 36개예요. `packing.py`, `chat.py`, 화면 파일 두 개가 늘었고, 모든 `Depends(get_conn)`에 `scope="function"`이 붙었어요. `conftest.py`는 `with TestClient(app)`으로 열어요.
 
 ## 근거
 

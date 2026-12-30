@@ -22,9 +22,9 @@
 ## 시작하기 전에
 
 - FastAPI 19강까지 들었다면 따라 할 수 있고, 20~26강은 듣지 않아도 괜찮아요. [6강](../134-fastapi-errors)의 `HTTPException`, [10강](../178-retry-idempotency)의 다시 보내기, [13강](../191-fastapi-auth)의 로그인, [19강](../209-fastapi-deploy-ready)의 연결 풀을 다시 써요.
-- 실습 앱은 앞 강의부터 이어 온 주문 앱이에요. 실습과 슬라이드에서는 상품을 메뉴, 고객을 손님이라고 불러요.
+- 실습 앱은 앞 강의부터 이어 온 주문 앱이에요. 실습과 슬라이드에서는 상품을 상품, 고객을 고객이라고 불러요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
-- `~/cafe-api`는 그대로 두고 새 폴더 `~/practice/cafe-codes`와 새 데이터베이스 `codes_demo`, `codes_test`를 써요. 시작 파일은 19강 끝 코드에 주문 화면(`shop.html`, `shop.py`)과 `cards.py`를 더한 거예요.
+- `~/shop-api`는 그대로 두고 새 폴더 `~/practice/shop-codes`와 새 데이터베이스 `codes_demo`, `codes_test`를 써요. 시작 파일은 19강 끝 코드에 주문 화면(`shop.html`, `shop.py`)과 `cards.py`를 더한 거예요.
 - 터미널을 두 개 써요. 하나는 서버, 하나는 요청을 보내는 곳이에요. Windows는 Git Bash에서 쳐요.
 - 다루지 않아요: 1로 시작하는 번호, 캐시와 304, 410과 412, 오류 본문 표준(RFC 9457), 예외 처리기를 여러 개 쓰는 방법.
 
@@ -36,7 +36,7 @@
 | 1 · 400 하나로는 모자라요 | 3~6 | 같은 말만 하는 화면, 네 가지 일이 모두 400, 번호를 읽는 쪽 셋, 지금까지 만난 번호 |
 | 2 · 질문 네 개로 고르기 | 7~11 | 고르는 차례, FastAPI가 대신 보내는 번호, 카드 다섯 장, `cards.py`, 번호를 이름으로 적기 |
 | 3 · 성공과 주소 옮기기 | 12~17 | 200·201·202·204, 204에서 사라지는 값, 302에서 사라진 주문, 308, 옮기는 번호 네 개 |
-| 4 · 손님 쪽에서 할 일 | 18~25 | 422·400·409, 세 곳 고치기와 테스트, 다시 보내도 409, 401·403·404, 주문 취소, `responses=` |
+| 4 · 고객 쪽에서 할 일 | 18~25 | 422·400·409, 세 곳 고치기와 테스트, 다시 보내도 409, 401·403·404, 주문 취소, `responses=` |
 | 5 · 서버 쪽에서 할 일 | 26~28 | 데이터베이스를 끄면 500, 503과 `Retry-After`, 500번대를 보낸 쪽 찾기 |
 | 6 · 번호를 받는 쪽 | 29~35 | `next_step`, 화면의 `failed`, 앞뒤 화면, 카드 여덟 장, `cards.py` 다시 돌리기, 약속, 자주 하는 실수 |
 | 정리 | 36~38 | 막힐 때 보는 표, 언제 쓰는지, 한 장 요약 |
@@ -129,17 +129,17 @@ flowchart TB
 [시작 파일](./start/)을 받아요. `.env.example`처럼 점으로 시작하는 파일은 Finder에 안 보여서 명령으로 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
 
 ```bash
-mkdir -p ~/practice/cafe-codes
-unzip -o ~/Downloads/227-fastapi-status-codes-start.zip -d ~/practice/cafe-codes
-cd ~/practice/cafe-codes
+mkdir -p ~/practice/shop-codes
+unzip -o ~/Downloads/227-fastapi-status-codes-start.zip -d ~/practice/shop-codes
+cd ~/practice/shop-codes
 cp .env.example .env
 docker exec my-pg createdb -U postgres codes_demo
 docker exec my-pg createdb -U postgres codes_test
-docker exec -i my-pg psql -U postgres -d codes_demo < cafe.sql
-docker exec -i my-pg psql -U postgres -d codes_test < cafe.sql
+docker exec -i my-pg psql -U postgres -d codes_demo < shop.sql
+docker exec -i my-pg psql -U postgres -d codes_test < shop.sql
 ```
 
-`.env`를 열어 `여기에_비밀번호`와 `SECRET_KEY`를 `~/cafe-api/.env`에 적은 값으로 바꿔요. 그다음 테스트와 서버를 돌려요. `48 passed`가 나오고 서버가 켜지면 준비가 끝나요.
+`.env`를 열어 `여기에_비밀번호`와 `SECRET_KEY`를 `~/shop-api/.env`에 적은 값으로 바꿔요. 그다음 테스트와 서버를 돌려요. `48 passed`가 나오고 서버가 켜지면 준비가 끝나요.
 
 ```bash
 uv run pytest
@@ -150,21 +150,21 @@ uv run fastapi dev
 
 `cards.py`를 열지 말고, 아래 상황에 번호와 까닭 한 문장을 종이에 적어요.
 
-새 메뉴 등록 · 매출 보고서 부탁 · 주문 취소 · 수량 0 · 본문의 99번 메뉴 · 주소의 99번 메뉴 · 품절된 라떼 · 완료된 주문 취소 · 기한이 지난 토큰 · 손님이 메뉴 지우기 · 남의 주문 열기 · 여섯 번째 로그인 · 옮긴 주소 `/order`
+새 상품 등록 · 매출 보고서 부탁 · 주문 취소 · 수량 0 · 본문의 99번 상품 · 주소의 99번 상품 · 품절된 볼펜 · 완료된 주문 취소 · 기한이 지난 토큰 · 고객이 상품 지우기 · 남의 주문 열기 · 여섯 번째 로그인 · 옮긴 주소 `/order`
 
 두 번째 터미널에서 실제로 보내 봐요. `cards.py`는 `codes_demo`의 표를 처음 상태로 돌린 다음 한 번씩 보내요.
 
 ```bash
-cd ~/practice/cafe-codes
+cd ~/practice/shop-codes
 uv run cards.py
 ```
 
 적은 것과 다른 줄에 표시해요. 품절이 400이고, 405가 셋, 마지막 줄이 404예요. 이 다섯 줄을 오늘 고쳐요.
 
-이제 `cards.py`가 만든 손님 `haneul`로 로그인해요. `복사한_토큰` 자리에 답의 `access_token` 글자를 붙여요. 30분이 지나 401이 나오면 다시 받아요.
+이제 `cards.py`가 만든 고객 `haneul`로 로그인해요. `복사한_토큰` 자리에 답의 `access_token` 글자를 붙여요. 30분이 지나 401이 나오면 다시 받아요.
 
 ```bash
-curl localhost:8000/token -d "username=haneul" -d "password=cafe-pass-1"
+curl localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
 TOKEN=복사한_토큰
 ```
 
@@ -187,7 +187,7 @@ def moved():
 옛 앱처럼 `/order`로 주문해요. `-L`은 알려 준 주소로 따라가라는 뜻이에요.
 
 ```bash
-curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'
+curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'
 curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -195,11 +195,11 @@ curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
 
 ### 4. 세 곳을 409로 바꾸기 (19~21쪽, 25쪽)
 
-세 파일에서 아래 글자와 함께 있는 `status_code=400`을 `409`로 바꿔요. `orders.py`에는 400이 하나 더 있는데, 없는 메뉴를 알리는 번호라서 그대로 둬요.
+세 파일에서 아래 글자와 함께 있는 `status_code=400`을 `409`로 바꿔요. `orders.py`에는 400이 하나 더 있는데, 없는 상품을 알리는 번호라서 그대로 둬요.
 
 - `orders.py`: `는 품절이에요`
 - `auth.py`: `이미 있는 이름이에요`
-- `menus.py`: `주문이 있는 메뉴는 지울 수 없어요`
+- `products.py`: `주문이 있는 상품은 지울 수 없어요`
 
 ```bash
 uv run pytest
@@ -210,7 +210,7 @@ uv run pytest
 문서에도 적어요. `orders.py`의 `@router.post("", status_code=201)`을 이렇게 바꾸고 `localhost:8000/docs`에서 `POST /orders`를 열어 409가 생겼는지 봐요.
 
 ```python
-@router.post("", status_code=201, responses={409: {"description": "그사이 품절된 메뉴"}})
+@router.post("", status_code=201, responses={409: {"description": "그사이 품절된 상품"}})
 ```
 
 ### 5. 주문 하나 보기와 취소 만들기 (22~24쪽)
@@ -265,7 +265,7 @@ curl -i -X DELETE localhost:8000/orders/2 -H "Authorization: Bearer $TOKEN"
 
 ```bash
 docker stop my-pg
-curl -i localhost:8000/menus/1
+curl -i localhost:8000/products/1
 ```
 
 `main.py`의 `RedirectResponse` 줄을 고치고 아래에 한 줄을 더해요.
@@ -327,16 +327,16 @@ def next_step(status):
     if (res.status === 422) return say("수량을 1에서 10 사이로 적어 주세요");
     const { detail } = await res.json();
     if (res.status === 409) {
-      await loadMenus();
-      return say(`${detail}. 메뉴판을 새로 받았어요`);
+      await loadProducts();
+      return say(`${detail}. 상품 목록을 새로 받았어요`);
     }
     say(detail);
   }
 ```
 
-`localhost:8000/shop`을 열고 `haneul`과 `cafe-pass-1`로 로그인해서 하나씩 해 봐요.
+`localhost:8000/shop`을 열고 `haneul`과 `shop-pass-1`로 로그인해서 하나씩 해 봐요.
 
-- **품절**: 다른 탭에서 `localhost:8000/docs`를 열고 Authorize에 `boss`, `cafe-pass-1`을 넣어요. `PUT /menus/3`에 `{"name": "모카", "price": 5500, "soldOut": true}`를 보내요. 주문 화면으로 돌아와 모카를 주문하면 모카 옆에 (품절)이 붙어요.
+- **품절**: 다른 탭에서 `localhost:8000/docs`를 열고 Authorize에 `boss`, `shop-pass-1`을 넣어요. `PUT /products/3`에 `{"name": "필통", "price": 5500, "soldOut": true}`를 보내요. 주문 화면으로 돌아와 필통을 주문하면 필통 옆에 (품절)이 붙어요.
 - **수량**: 수량에 0을 적고 주문해요. 본 다음 1로 돌려요.
 - **꺼진 데이터베이스**: `docker stop my-pg` 다음에 주문하면 5초 뒤부터 10초를 세요. 그사이 `docker start my-pg`를 쳐요.
 - **끝난 로그인**: 개발자 도구 Console에 `token = "old"`를 치고 주문하면 로그인 칸이 다시 나와요.
@@ -345,11 +345,11 @@ def next_step(status):
 
 ### 8. 카드와 테스트로 마무리하기 (33쪽)
 
-`uv run cards.py`를 다시 돌리면 2번에서 표시한 다섯 줄이 204, 409, 409, 404, 308로 바뀌어요. [완성 파일](./project/)을 받아 압축을 풀고, `project` 폴더의 `test_codes.py`를 `cafe-codes` 폴더로 복사해요. `uv run pytest`를 돌리면 `61 passed`예요.
+`uv run cards.py`를 다시 돌리면 2번에서 표시한 다섯 줄이 204, 409, 409, 404, 308로 바뀌어요. [완성 파일](./project/)을 받아 압축을 풀고, `project` 폴더의 `test_codes.py`를 `shop-codes` 폴더로 복사해요. `uv run pytest`를 돌리면 `61 passed`예요.
 
 ### 변형: 완료된 주문을 접수로 되돌리면
 
-지금은 사장님이 `PATCH /orders/2`에 `{"status": "접수"}`를 보내면 200이에요. 완료된 주문은 되돌릴 수 없다고 정하고, 이때 보낼 번호를 골라 `change_status`를 고쳐 봐요. 없는 주문은 여전히 404여야 해요. 고른 번호와 까닭을 `detail`에 한 문장으로 적어요.
+지금은 관리자가 `PATCH /orders/2`에 `{"status": "접수"}`를 보내면 200이에요. 완료된 주문은 되돌릴 수 없다고 정하고, 이때 보낼 번호를 골라 `change_status`를 고쳐 봐요. 없는 주문은 여전히 404여야 해요. 고른 번호와 까닭을 `detail`에 한 문장으로 적어요.
 
 ## 명령어 요약
 
@@ -370,7 +370,7 @@ def next_step(status):
 | `401` `다시 로그인해 주세요` | `$TOKEN`이 비었거나(새 터미널) 30분이 지났어요 | `echo $TOKEN`으로 보고 다시 로그인해요 |
 | `.env의 DSN이 codes_demo를 가리키는지 확인해 주세요` | `cards.py`가 다른 데이터베이스를 지우지 않으려고 멈췄어요 | `.env`의 `dbname=codes_demo`를 확인해요 |
 | `httpx2.ConnectError` | 서버가 꺼져 있어요 | 다른 터미널에서 `uv run fastapi dev` |
-| `relation "users" does not exist` | `cafe.sql`을 안 넣었어요 | 실습 1의 `psql` 두 줄을 다시 쳐요 |
+| `relation "users" does not exist` | `shop.sql`을 안 넣었어요 | 실습 1의 `psql` 두 줄을 다시 쳐요 |
 | 302인데 `422`가 와요 | `curl`에 `-X POST`를 붙여서 본문 없이 POST가 갔어요 | `-X` 없이 `--json`만 써요 |
 | `StarletteDeprecationWarning` | 422의 옛 이름을 썼어요 | `HTTP_422_UNPROCESSABLE_CONTENT`로 적어요 |
 

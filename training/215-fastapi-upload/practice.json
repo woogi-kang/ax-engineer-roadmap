@@ -16,18 +16,18 @@
       "Installed 1 package in 2ms",
       " + pillow==13.0.0"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "사진을 여는 Pillow를 더해요."
     },
     {
      "cmd": "uv run make_photos.py",
      "out": [
       "samples/cut.jpg  1,087,768바이트",
-      "samples/latte.jpg  2,175,536바이트",
+      "samples/pen.jpg  2,175,536바이트",
       "samples/note.png  33바이트",
       "samples/wide.png  17,557바이트"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "진짜처럼 큰 사진 하나와 이상한 파일 셋이에요."
     }
    ]
@@ -39,12 +39,12 @@
    "title": "사진 한 장 올리기",
    "steps": [
     {
-     "cmd": "curl -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
-      "{\"name\":\"latte.jpg\",\"type\":\"image/jpeg\",\"size\":2175536}"
+      "{\"name\":\"pen.jpg\",\"type\":\"image/jpeg\",\"size\":2175536}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "-F는 폼으로, @는 파일을 읽어서 보내라는 뜻이에요. BOSS에는 사장님 토큰이 들어 있어요."
+     "cwd": "~/shop-api",
+     "note": "-F는 폼으로, @는 파일을 읽어서 보내라는 뜻이에요. BOSS에는 관리자 토큰이 들어 있어요."
     }
    ]
   },
@@ -55,11 +55,11 @@
    "title": "이름에 ../ 적어 보내기",
    "steps": [
     {
-     "cmd": "curl -F \"file=@samples/note.png;filename=../hello.txt\" localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F \"file=@samples/note.png;filename=../hello.txt\" localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
       "{\"name\":\"../hello.txt\",\"type\":\"text/plain\",\"size\":33}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "이름은 꼭 ../hello.txt로만 해요."
     },
     {
@@ -67,7 +67,7 @@
      "out": [
       "사진이 아니라 글자예요"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "files 폴더 밖에 생겼어요."
     }
    ]
@@ -79,27 +79,27 @@
    "title": "사진이 아닌 것 올리기",
    "steps": [
     {
-     "cmd": "curl -F file=@samples/note.png localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/note.png localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
       "{\"detail\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "글자 파일이에요."
     },
     {
-     "cmd": "curl -F file=@samples/cut.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/cut.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
       "{\"detail\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "반만 남은 사진이에요."
     },
     {
-     "cmd": "curl -F file=@samples/wide.png localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/wide.png localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
       "{\"detail\":\"사진은 5천만 화소까지 올릴 수 있어요\"}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "17KB인데 1억 4,400만 화소예요."
     }
    ]
@@ -111,19 +111,19 @@
    "title": "토큰 없이 300MB 보내기",
    "steps": [
     {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/menus/1/photos",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/products/1/photos",
      "out": [
       "401  0.683594초  보낸 양 300000211바이트"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "401인데 300MB를 다 보냈어요."
     },
     {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/menus/1/photos",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초  보낸 양 %{size_upload}바이트\\n\" -F file=@samples/big.bin localhost:8000/products/1/photos",
      "out": [
       "413  0.002573초  보낸 양 0바이트"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "max_body_size를 적고 서버를 다시 켠 뒤예요."
     }
    ]
@@ -140,7 +140,7 @@
       "CREATE TABLE",
       "CREATE INDEX"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "이미 있는 표와 주문은 그대로예요."
     }
    ]
@@ -152,27 +152,27 @@
    "title": "올린 사진 확인하기",
    "steps": [
     {
-     "cmd": "curl -F file=@samples/latte.jpg localhost:8000/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/pen.jpg localhost:8000/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
-      "{\"id\":4,\"menuId\":1}"
+      "{\"id\":4,\"productId\":1}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "사진 번호가 돌아와요."
     },
     {
-     "cmd": "curl localhost:8000/menus/1/photos",
+     "cmd": "curl localhost:8000/products/1/photos",
      "out": [
-      "[{\"id\":4,\"menuId\":1}]"
+      "[{\"id\":4,\"productId\":1}]"
      ],
-     "cwd": "~/cafe-api",
-     "note": "1번 메뉴의 사진 목록이에요."
+     "cwd": "~/shop-api",
+     "note": "1번 상품의 사진 목록이에요."
     },
     {
      "cmd": "curl -s -o seen.webp -w \"%{http_code}  %{content_type}  %{size_download}바이트\\n\" localhost:8000/photos/4",
      "out": [
       "200  image/webp  127922바이트"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "작아진 WebP가 와요."
     }
    ]
@@ -181,22 +181,22 @@
    "id": "sweep",
    "page": 27,
    "part": "파일은 폴더에, 표에는 이름",
-   "title": "메뉴를 지우고 남은 파일 치우기",
+   "title": "상품을 지우고 남은 파일 치우기",
    "steps": [
     {
-     "cmd": "curl -X DELETE localhost:8000/menus/5 -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -X DELETE localhost:8000/products/5 -H \"Authorization: Bearer $BOSS\"",
      "out": [
       ""
      ],
-     "cwd": "~/cafe-api",
-     "note": "사진이 있는 메뉴를 지워요. 답은 비어 있어요."
+     "cwd": "~/shop-api",
+     "note": "사진이 있는 상품을 지워요. 답은 비어 있어요."
     },
     {
      "cmd": "ls files | wc -l",
      "out": [
       "3"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "파일은 그대로 남아 있어요."
     },
     {
@@ -204,7 +204,7 @@
      "out": [
       "사진 파일 3개 가운데 표에 없는 2개를 지웠어요"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "0은 방금 만든 파일도 치우라는 뜻이에요. 실제로는 빼고 써요."
     }
    ]
@@ -216,7 +216,7 @@
    "title": "nginx를 거쳐 올리기",
    "steps": [
     {
-     "cmd": "curl -F file=@samples/latte.jpg localhost:8080/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/pen.jpg localhost:8080/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
       "<html>",
       "<head><title>413 Request Entity Too Large</title></head>",
@@ -226,15 +226,15 @@
       "</body>",
       "</html>"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "nginx는 처음부터 1MB까지만 받아요."
     },
     {
-     "cmd": "curl -F file=@samples/latte.jpg localhost:8080/menus/1/photos -H \"Authorization: Bearer $BOSS\"",
+     "cmd": "curl -F file=@samples/pen.jpg localhost:8080/products/1/photos -H \"Authorization: Bearer $BOSS\"",
      "out": [
-      "{\"id\":6,\"menuId\":1}"
+      "{\"id\":6,\"productId\":1}"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "client_max_body_size 10m을 적은 뒤예요."
     }
    ]

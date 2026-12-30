@@ -1,12 +1,12 @@
-// Screens for the deck: tools/out/*.png. Run after tools/demo.py, which leaves my-cafe (start, end) and the failed runs' reports in WORK.
-// Usage: CAFE_API=~/cafe-api node tools/shots.js   (NODE_PATH has playwright; 8000 and 5181~5183 must be free; shop_e2e exists)
+// Screens for the deck: tools/out/*.png. Run after tools/demo.py, which leaves my-shop (start, end) and the failed runs' reports in WORK.
+// Usage: SHOP_API=~/shop-api node tools/shots.js   (NODE_PATH has playwright; 8000 and 5181~5183 must be free; shop_e2e exists)
 const { chromium } = require("playwright");
 const { spawn, execSync } = require("child_process");
 const fs = require("fs"),
   path = require("path");
 const WORK = process.env.WORK || "/tmp/fullstack",
   OUT = path.join(__dirname, "out");
-const API = process.env.CAFE_API || path.join(process.env.HOME, "cafe-api");
+const API = process.env.SHOP_API || path.join(process.env.HOME, "shop-api");
 process.loadEnvFile(path.join(API, ".env"));
 const env = {
   ...process.env,
@@ -66,58 +66,58 @@ const FONT = {
         .last();
     const login = async (p) => {
       await p.getByLabel("이름").fill("haneul");
-      await p.getByLabel("비밀번호").fill("cafe-pass-1");
+      await p.getByLabel("비밀번호").fill("shop-pass-1");
       await p.getByRole("button", { name: "로그인" }).click();
       await p.getByText("어서 오세요").waitFor();
     };
-    // as FastAPI 9강 left it: the order is refused, and the coffee button leaves nothing
+    // as FastAPI 9강 left it: the order is refused, and the note button leaves nothing
     const old = await open("http://localhost:5181");
-    await card(old, "아메리카노").getByRole("button").click();
+    await card(old, "스프링노트").getByRole("button").click();
     await old.getByText("Not authenticated").waitFor();
-    await card(old, "아메리카노").screenshot({
+    await card(old, "스프링노트").screenshot({
       path: path.join(OUT, "refused.png"),
     });
-    await old.getByRole("button", { name: "커피" }).click();
-    await old.getByText("찾는 메뉴가 없어요").waitFor();
+    await old.getByRole("button", { name: "문구" }).click();
+    await old.getByText("찾는 상품이 없어요").waitFor();
     await old.evaluate(() => scrollTo(0, 0));
     await old.setViewportSize({ width: 760, height: 620 });
-    await shot(old, "coffee");
-    // today: log in, order, see it in the kitchen
-    const kitchen = await open("http://localhost:8000/kitchen", 760, 420);
-    await kitchen.getByPlaceholder("비밀번호").fill("cafe-pass-1");
-    await kitchen.getByRole("button", { name: "로그인" }).click();
-    await kitchen.getByText("새 주문을 기다려요").waitFor();
+    await shot(old, "note");
+    // today: log in, order, see it in the packing
+    const packing = await open("http://localhost:8000/packing", 760, 420);
+    await packing.getByPlaceholder("비밀번호").fill("shop-pass-1");
+    await packing.getByRole("button", { name: "로그인" }).click();
+    await packing.getByText("새 주문을 기다려요").waitFor();
     const p = await open("http://localhost:5182");
     await p.setViewportSize({ width: 760, height: 700 });
     await shot(p, "login");
     await login(p);
-    await card(p, "모카").getByRole("button").click();
+    await card(p, "필통").getByRole("button").click();
     await p.getByText("1번 주문을 받았어요").waitFor();
-    await card(p, "모카").screenshot({ path: path.join(OUT, "ordered.png") });
-    await kitchen.getByText("1번 주문 · 메뉴 3번 1잔").waitFor();
-    await shot(kitchen, "kitchen");
-    await kitchen.getByRole("button", { name: "완료" }).click();
-    await kitchen.getByText("1번 주문").waitFor({ state: "detached" });
-    await shot(kitchen, "kitchen_done");
-    // sold out while the guest is looking
+    await card(p, "필통").screenshot({ path: path.join(OUT, "ordered.png") });
+    await packing.getByText("1번 주문 · 상품 3번 1개").waitFor();
+    await shot(packing, "packing");
+    await packing.getByRole("button", { name: "완료" }).click();
+    await packing.getByText("1번 주문").waitFor({ state: "detached" });
+    await shot(packing, "packing_done");
+    // sold out while the customer is looking
     const form = new URLSearchParams({
       username: "boss",
-      password: "cafe-pass-1",
+      password: "shop-pass-1",
     });
     const { access_token } = await (
       await fetch("http://localhost:8000/token", { method: "POST", body: form })
     ).json();
-    await fetch("http://localhost:8000/menus/1", {
+    await fetch("http://localhost:8000/products/1", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${access_token}`,
       },
-      body: JSON.stringify({ name: "아메리카노", price: 4500, soldOut: true }),
+      body: JSON.stringify({ name: "스프링노트", price: 4500, soldOut: true }),
     });
-    await card(p, "아메리카노").getByRole("button").click();
-    await p.getByText("아메리카노는 품절이에요").waitFor();
-    await card(p, "아메리카노").screenshot({
+    await card(p, "스프링노트").getByRole("button").click();
+    await p.getByText("스프링노트는 품절이에요").waitFor();
+    await card(p, "스프링노트").screenshot({
       path: path.join(OUT, "soldout.png"),
     });
     // the trace of the run whose order had no token: the Network tab
@@ -137,7 +137,7 @@ const FONT = {
       );
       await t.getByRole("tab", { name: /Network/ }).waitFor();
       await t.waitForTimeout(1500);
-      if (await t.getByText("모카").count()) break;
+      if (await t.getByText("필통").count()) break;
     }
     await t.getByRole("tab", { name: /Network/ }).click();
     await t.getByText("Fetch", { exact: true }).click();

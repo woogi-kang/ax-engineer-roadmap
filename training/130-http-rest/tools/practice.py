@@ -1,8 +1,8 @@
 """이 챕터의 실습 칸이에요. 쓰는 법: python3 tools/practice.py (practice.json을 다시 써요)
 
-브라우저 안 파이썬은 서버를 켤 수 없어요. 그래서 숨은 칸에 cafe_server.py의 처리 코드를 그대로 넣고,
+브라우저 안 파이썬은 서버를 켤 수 없어요. 그래서 숨은 칸에 shop_server.py의 처리 코드를 그대로 넣고,
 send()가 요청 글을 그 코드에 바로 건네 응답 글을 찍어요.
-curl처럼 본문 길이(Content-Length)는 알아서 붙이고, 요청 하나만 처리하게 Connection: close를 더해요. cafe_server.py를 고치면 이 스크립트를 다시 돌려요.
+curl처럼 본문 길이(Content-Length)는 알아서 붙이고, 요청 하나만 처리하게 Connection: close를 더해요. shop_server.py를 고치면 이 스크립트를 다시 돌려요.
 """
 import pathlib
 import sys
@@ -11,7 +11,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 from practice_cells import build  # noqa: E402
 
-SERVER = (HERE.parent / "cafe_server.py").read_text(encoding="utf-8")
+SERVER = (HERE.parent / "shop_server.py").read_text(encoding="utf-8")
 SERVER = SERVER[SERVER.index("import json"):SERVER.index('if __name__ == "__main__":')].rstrip("\n")
 SEND = '''
 
@@ -32,7 +32,7 @@ class _Wire:
         self.out += bytes(b)
 
 
-class _Quiet(Cafe):
+class _Quiet(Shop):
     def log_message(self, *a):
         pass
 
@@ -69,41 +69,41 @@ def cell(id, page, part, title, code, **kw):
     C.append({"id": id, "chain": "s", "page": page, "part": part, "title": title, "code": code, **kw})
 
 
-cell("r1", 9, P2, "요청 글을 보내 모카 정보 받기", req("GET /menu/3", "Host: localhost:8000\n"),
-     fix=req("GET /menus/3", "Host: localhost:8000\n"),
-     wrong=[req("GET /menus?3", "Host: localhost:8000\n"), req("POST /menus/3", "Host: localhost:8000\n")],
-     hint="고쳐 보는 칸이에요. 첫 줄의 주소를 고쳐 200 OK와 모카를 받아요. 브라우저에서는 서버를 켤 수 없어서 curl이 보내는 글을 cafe_server.py의 처리 코드에 바로 넣어요. 응답의 Date와 Server 줄은 뺐어요.")
+cell("r1", 9, P2, "요청 글을 보내 필통 정보 받기", req("GET /products/3", "Host: localhost:8000\n"),
+     fix=req("GET /products/3", "Host: localhost:8000\n"),
+     wrong=[req("GET /products?3", "Host: localhost:8000\n"), req("POST /products/3", "Host: localhost:8000\n")],
+     hint="고쳐 보는 칸이에요. 첫 줄의 주소를 고쳐 200 OK와 필통을 받아요. 브라우저에서는 서버를 켤 수 없어서 curl이 보내는 글을 shop_server.py의 처리 코드에 바로 넣어요. 응답의 Date와 Server 줄은 뺐어요.")
 
-ORDER = '{"menuId": 3, "qty": 2}'
-cell("r2", 11, P3, "모카 2잔 주문 만들기", req("GET /orders", JSON_H, ORDER), fix=req("POST /orders", JSON_H, ORDER),
+ORDER = '{"productId": 3, "qty": 2}'
+cell("r2", 11, P3, "필통 2개 주문 만들기", req("GET /orders", JSON_H, ORDER), fix=req("POST /orders", JSON_H, ORDER),
      wrong=[req("PUT /orders", JSON_H, ORDER), req("POST /orders", JSON_H, ORDER).replace("\n\n", "\n")],
      hint="고쳐 보는 칸이에요. 첫 줄의 메서드를 바꿔 201 Created와 새 주문의 주소를 받아요. 본문 앞의 빈 줄을 지우면 어떻게 되는지도 보내 보세요.")
 
-reset("s1", '\nORDERS.append({"id": 1, "menuId": 1, "qty": 2, "status": "접수"})\nNEXT_ID[0] = 2')
+reset("s1", '\nORDERS.append({"id": 1, "productId": 1, "qty": 2, "status": "접수"})\nNEXT_ID[0] = 2')
 DONE = '{"status": "완료"}'
 cell("r3", 12, P3, "1번 주문의 상태만 완료로 바꾸기", req("PUT /orders/1", JSON_H, DONE), fix=req("PATCH /orders/1", JSON_H, DONE),
      wrong=[req("POST /orders/1", JSON_H, DONE), req("PATCH /orders", JSON_H, DONE)],
-     hint="고쳐 보는 칸이에요. 1번 주문은 아메리카노 2잔이고 접수 상태예요. 본문은 그대로 두고 메뉴와 잔 수가 남은 채 완료로 바뀌게 해요.")
+     hint="고쳐 보는 칸이에요. 1번 주문은 스프링노트 2개고 접수 상태예요. 본문은 그대로 두고 상품과 잔 수가 남은 채 완료로 바뀌게 해요.")
 
 reset("s2")
-TEA = '{"menuId": 4, "qty": 1}'
+TEA = '{"productId": 4, "qty": 1}'
 cell("r4", 18, P5, "본문이 JSON이라고 알려 주기", req("POST /orders", "Host: localhost:8000\n", TEA),
      fix=req("POST /orders", "Host: localhost:8000\n" + JSON_H, TEA),
      wrong=[req("POST /orders", "Host: localhost:8000\nAccept: application/json\n", TEA),
             req("POST /orders", "Host: localhost:8000\nContent-Type: text/plain\n", TEA)],
      hint="고쳐 보는 칸이에요. 415가 201 Created로 바뀌게 헤더 한 줄을 더해요.")
 
-cell("r5", 20, P5, "4800원 이하 메뉴만 받기", req("GET /menus?price=4800"), fix=req("GET /menus?maxPrice=4800"),
-     wrong=[req("GET /menus?maxPrice=4,800"), req("GET /menus/maxPrice=4800")],
-     hint="고쳐 보는 칸이에요. 이 서버는 모르는 쿼리 이름을 그냥 넘겨서 메뉴 네 개가 다 와요. 아메리카노와 녹차 두 개만 오게 해요.")
+cell("r5", 20, P5, "4800원 이하 상품만 받기", req("GET /products?price=4800"), fix=req("GET /products?maxPrice=4800"),
+     wrong=[req("GET /products?maxPrice=4,800"), req("GET /products/maxPrice=4800")],
+     hint="고쳐 보는 칸이에요. 이 서버는 모르는 쿼리 이름을 그냥 넘겨서 상품 네 개가 다 와요. 스프링노트와 가위 두 개만 오게 해요.")
 
 reset("s3")
-BAD = '{"menuId": 1, \'qty\': "2",}'
-cell("r6", 26, P8, "본문의 JSON 고치기", req("POST /orders", JSON_H, BAD), fix=req("POST /orders", JSON_H, '{"menuId": 1, "qty": 2}'),
-     wrong=[req("POST /orders", JSON_H, '{"menuId": 1, "qty": "2"}'), req("POST /orders", JSON_H, '{"menuId": 1, "qty": 2,}')],
+BAD = '{"productId": 1, \'qty\': "2",}'
+cell("r6", 26, P8, "본문의 JSON 고치기", req("POST /orders", JSON_H, BAD), fix=req("POST /orders", JSON_H, '{"productId": 1, "qty": 2}'),
+     wrong=[req("POST /orders", JSON_H, '{"productId": 1, "qty": "2"}'), req("POST /orders", JSON_H, '{"productId": 1, "qty": 2,}')],
      hint="고쳐 보는 칸이에요. 본문에 틀린 곳이 세 군데 있어요. 하나씩 고치며 응답의 까닭이 어떻게 바뀌는지 읽고 201 Created까지 가요.")
 
 reset("s4")
-cell("r7", 32, P9, "같은 POST를 두 번 보내고 목록 보기", 'order = """\nPOST /orders HTTP/1.1\n' + JSON_H + '\n{"menuId": 1, "qty": 2}\n"""\nsend(order)\nsend(order)\nsend("GET /orders HTTP/1.1")')
+cell("r7", 32, P9, "같은 POST를 두 번 보내고 목록 보기", 'order = """\nPOST /orders HTTP/1.1\n' + JSON_H + '\n{"productId": 1, "qty": 2}\n"""\nsend(order)\nsend(order)\nsend("GET /orders HTTP/1.1")')
 
-build(HERE, "cafe_server.py의 처리 코드에 요청 글을 바로 넣어 실제 파이썬(CPython 3.14)으로 받은 응답이에요. Date와 Server 줄은 뺐어요.", C)
+build(HERE, "shop_server.py의 처리 코드에 요청 글을 바로 넣어 실제 파이썬(CPython 3.14)으로 받은 응답이에요. Date와 Server 줄은 뺐어요.", C)

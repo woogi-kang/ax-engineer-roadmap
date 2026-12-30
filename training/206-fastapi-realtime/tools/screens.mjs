@@ -1,4 +1,4 @@
-// Opens kitchen.html and chat.html in jsdom (no browser) against a running server and prints what the pages show as JSON.
+// Opens packing.html and chat.html in jsdom (no browser) against a running server and prints what the pages show as JSON.
 // Usage: NODE_JSDOM=<folder with node_modules/jsdom> node tools/screens.mjs http://127.0.0.1:8000
 import { createRequire } from "module";
 const { JSDOM } = createRequire(process.env.NODE_JSDOM + "/")("jsdom");
@@ -24,7 +24,7 @@ async function open(path) {
 async function login(w, name, room) {
   const form = w.document.querySelector("#login");
   form.elements.username.value = name;
-  form.elements.password.value = "cafe-pass-1";
+  form.elements.password.value = "shop-pass-1";
   if (room) form.elements.room.value = room;
   form.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true }));
   await wait(1500);
@@ -38,38 +38,38 @@ const say = (w, text) => {
   form.elements.text.value = text;
   form.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true }));
 };
-const order = (menuId, qty) =>
+const order = (productId, qty) =>
   fetch(base + "/orders", {
     method: "POST",
     headers: { Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json" },
-    body: JSON.stringify({ menuId, qty }),
+    body: JSON.stringify({ productId, qty }),
   });
 
 const out = {};
-const kitchen = await open("/kitchen");
-out.before = state(kitchen);
-await login(kitchen, "boss");
-out.state = state(kitchen);
+const packing = await open("/packing");
+out.before = state(packing);
+await login(packing, "boss");
+out.state = state(packing);
 await order(1, 2);
 await order(3, 1);
 await wait(1800);
-out.two = orders(kitchen);
-kitchen.document.querySelector("#orders button").click();
+out.two = orders(packing);
+packing.document.querySelector("#orders button").click();
 await wait(600);
-out.done = orders(kitchen);
+out.done = orders(packing);
 
 const me = await (await fetch(base + "/users/me", { headers: { Authorization: "Bearer " + process.env.TOKEN } })).json();
-const guest = await open("/chat");
-await login(guest, "haneul");
+const customer = await open("/chat");
+await login(customer, "haneul");
 const shop = await open("/chat");
 await login(shop, "boss", String(me.id));
-say(guest, "몇 시까지 해요?");
+say(customer, "몇 시까지 해요?");
 await wait(300);
 say(shop, "<b>9시</b>까지요");
 await wait(300);
-out.guest = said(guest);
+out.customer = said(customer);
 out.shop = said(shop);
-out.bold = guest.document.querySelectorAll("#messages b").length;
+out.bold = customer.document.querySelectorAll("#messages b").length;
 const other = await open("/chat");
 await login(other, "haneul", String(me.id + 1));
 out.other = state(other);
@@ -77,6 +77,6 @@ out.other = state(other);
 await wait(9000); // the first stream has ended; the page has asked again
 await order(4, 1);
 await wait(2500);
-out.again = orders(kitchen);
+out.again = orders(packing);
 console.log(JSON.stringify(out));
 process.exit(0);

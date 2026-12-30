@@ -10,7 +10,7 @@ def vline(lines):
 
 def ENV_ED(x, y, w, lines, fs=26, fname=".env", attrs="", start=1):
     """The .env file in the editor: names light blue, values orange like a string."""
-    ed = Ed(x, y, w, lines, fname, fs, start, None, attrs, folder="cafe-api", lang="ENV", min_fs=16)
+    ed = Ed(x, y, w, lines, fname, fs, start, None, attrs, folder="shop-api", lang="ENV", min_fs=16)
     return ed
 
 
@@ -28,10 +28,10 @@ W("secret", o, "파일은 나눴지만 db.py의 네 번째 줄에 비밀번호�
 
 o = [sec("uv_add")] + head(P5, "pydantic-settings를 내 프로젝트의 재료로 적어 둬요")
 UA = SC["step_settings"][0]
-t1 = T(96, 196, 800, [("cmd", UA["cmd"])] + [("out", l) for l in clean(UA["out"]).split("\n") if l.strip()], 30, "터미널 · cafe-api")
+t1 = T(96, 196, 800, [("cmd", UA["cmd"])] + [("out", l) for l in clean(UA["out"]).split("\n") if l.strip()], 30, "터미널 · shop-api")
 o.append(t1.html())
 pj = L(clean(SC["pyproject"][0]["out"]))
-t2 = T(936, 196, 888, [("cmd", "cat pyproject.toml")] + [("out", l) for l in pj], 28, "터미널 · cafe-api", fade(1))
+t2 = T(936, 196, 888, [("cmd", "cat pyproject.toml")] + [("out", l) for l in pj], 28, "터미널 · shop-api", fade(1))
 o.append(t2.html())
 o.append(t2.mark(2, t2.find("pydantic-settings"), '"pydantic-settings>=2.16.4"', PUR))
 o.append(big_label(96, t1.top + t1.h + 40, 800, "새로 받은 패키지가 없어요. fastapi[standard]에 이미 딸려 와 있었어요", SUB, 3, 30))
@@ -51,10 +51,10 @@ for od, i, t_, c in LB:
     o.append(e1.lsp(od, i, 1, c))
 o.append(lspot_off(6))
 OV = SC["override"]
-t1 = T(96, e1.top + e1.h + 30, 1728, [("cmd", OV[0]["cmd"]), ("out", clean(OV[0]["out"]))], 26, "터미널 · cafe-api", fade(6))
+t1 = T(96, e1.top + e1.h + 30, 1728, [("cmd", OV[0]["cmd"]), ("out", clean(OV[0]["out"]))], 26, "터미널 · shop-api", fade(6))
 o.append(t1.html())
 o.append(why("한 군데서 읽고 검사하면, 빠지거나 틀린 값을 서버를 켤 때 바로 알아요.", 7))
-W("settings", o, "settings.py를 만들어요. BaseSettings는 5강의 BaseModel과 쓰는 법이 같아요. 칸 이름과 타입을 적으면 값을 검사해 줘요. 다른 점은 값을 어디서 가져오느냐예요. BaseModel은 손님이 보낸 본문에서, BaseSettings는 환경 변수와 .env 파일에서 가져와요. model_config의 env_file이 읽을 파일 이름이에요. dsn은 기본값이 없어서 꼭 있어야 하고, allow_origin은 없으면 기본값을 써요. 마지막 줄에서 Settings()를 만들 때 파일을 읽고 검사해요. 다른 파일은 from settings import settings로 만들어 둔 값을 불러다 써요. 테스트나 요청마다 설정을 새로 만들어야 할 때는 lru_cache와 Depends를 쓰는 방법도 있는데, 이름만 알아 둬요." + REALN)
+W("settings", o, "settings.py를 만들어요. BaseSettings는 5강의 BaseModel과 쓰는 법이 같아요. 칸 이름과 타입을 적으면 값을 검사해 줘요. 다른 점은 값을 어디서 가져오느냐예요. BaseModel은 고객이 보낸 본문에서, BaseSettings는 환경 변수와 .env 파일에서 가져와요. model_config의 env_file이 읽을 파일 이름이에요. dsn은 기본값이 없어서 꼭 있어야 하고, allow_origin은 없으면 기본값을 써요. 마지막 줄에서 Settings()를 만들 때 파일을 읽고 검사해요. 다른 파일은 from settings import settings로 만들어 둔 값을 불러다 써요. 테스트나 요청마다 설정을 새로 만들어야 할 때는 lru_cache와 Depends를 쓰는 방법도 있는데, 이름만 알아 둬요." + REALN)
 
 o = [sec("dotenv")] + head(P5, ".env의 이름은 settings.py의 칸 이름과 짝이 맞아야 해요")
 e1 = ENV_ED(96, 196, 1728, ENVL, 28)
@@ -77,7 +77,7 @@ e1 = PYED(96, 190, 1010, DBE, 1, len(DBE), 21, fname="db.py")
 o.append(e1.html())
 o.append(e1.tint(1, e1.find("from settings"), 1, PUR, 0.3))
 o.append(e1.boxw(1, e1.find("settings.dsn"), "settings.dsn", PUR, 4))
-i0 = next(k for k, l in enumerate(ME) if l.startswith("import menus"))
+i0 = next(k for k, l in enumerate(ME) if l.startswith("import products"))
 i1 = next(k for k, l in enumerate(ME) if "allow_origin" in l)
 e2 = PYED(1136, 190, 688, ME, i0 + 1, i1 + 1, 23)
 o.append(e2.html())
@@ -98,12 +98,12 @@ i_n = next(k for k, (_, t) in enumerate(ts.lines) if t.strip() == "dsn")
 o.append(ts.box(2, i_n, "dsn", PUR, pad=4))
 o.append(tag(ts.xs(i_n, "dsn") + 40, ts.y(i_n), "빠진 칸 이름", lt(PUR), 2, 26))
 o.append(table(96, ts.top + ts.h + 50, 1728, [("DB 비밀번호 설정이 잘못됐을 때", 620), ("서버", 360), ("언제 아나요", 748)],
-               [["8강: 코드에 적은 DSN이 틀림", "켜져요", "손님이 요청을 보내 500을 받을 때"], ["11강: .env에 DSN이 없음", "안 켜져요", "서버를 켜는 순간"]], 29, 84, attrs=STAGGER(3, 120), colors={(0, 2): RED, (1, 2): GR}))
+               [["8강: 코드에 적은 DSN이 틀림", "켜져요", "고객이 요청을 보내 500을 받을 때"], ["11강: .env에 DSN이 없음", "안 켜져요", "서버를 켜는 순간"]], 29, 84, attrs=STAGGER(3, 120), colors={(0, 2): RED, (1, 2): GR}))
 o.append(caption(850, "이름이 있는지까지만 봐요. 비밀번호가 맞는지는 첫 요청에서 알아요", 4, SUB, 28))
-W("start", o, ".env를 잠시 치우고 서버를 켜 봤어요. 서버가 켜지지 않고 ValidationError가 나요. 5강에서 손님이 보낸 본문이 모델과 안 맞으면 422가 났죠. 이번에는 설정이 Settings와 안 맞은 거예요. dsn 아래에 Field required라고, 어느 칸이 비었는지 알려 줘요. 8강에서는 DSN이 틀려도 서버가 켜지고, 손님이 요청을 보낸 뒤에야 500이 났어요. 빠진 설정은 서버를 켤 때 바로 아는 편이 나아요. 다만 BaseSettings는 값이 있는지와 타입만 봐요. 비밀번호가 맞는지는 데이터베이스에 연결하는 첫 요청에서 알아요." + REALN)
+W("start", o, ".env를 잠시 치우고 서버를 켜 봤어요. 서버가 켜지지 않고 ValidationError가 나요. 5강에서 고객이 보낸 본문이 모델과 안 맞으면 422가 났죠. 이번에는 설정이 Settings와 안 맞은 거예요. dsn 아래에 Field required라고, 어느 칸이 비었는지 알려 줘요. 8강에서는 DSN이 틀려도 서버가 켜지고, 고객이 요청을 보낸 뒤에야 500이 났어요. 빠진 설정은 서버를 켤 때 바로 아는 편이 나아요. 다만 BaseSettings는 값이 있는지와 타입만 봐요. 비밀번호가 맞는지는 데이터베이스에 연결하는 첫 요청에서 알아요." + REALN)
 
 o = [sec("override")] + head(P5, "같은 이름의 환경 변수가 있으면 .env보다 먼저 써요")
-t1 = T(96, 196, 1728, [("cmd", OV[0]["cmd"]), ("out", clean(OV[0]["out"])), ("dim", ""), ("cmd", OV[1]["cmd"]), ("out", clean(OV[1]["out"]))], 28, "터미널 · cafe-api")
+t1 = T(96, 196, 1728, [("cmd", OV[0]["cmd"]), ("out", clean(OV[0]["out"])), ("dim", ""), ("cmd", OV[1]["cmd"]), ("out", clean(OV[1]["out"]))], 28, "터미널 · shop-api")
 o.append(t1.html())
 o.append(t1.under(1, t1.find("ALLOW_ORIGIN="), "ALLOW_ORIGIN=http://localhost:3000", OR))
 o.append(t1.box(2, len(t1.lines) - 1, "http://localhost:3000", GR))
@@ -119,14 +119,14 @@ W("override", o, "환경 변수는 파이썬 프로그래밍 18강에서 배웠�
 G = SC["git"]
 o = [sec("ignore")] + head(P5, ".env는 Git에서 빼고, .env.example에 이름만 남겨요")
 sb, sa = L(clean(G["status_before"]["out"])), L(clean(G["status_after"]["out"]))
-t1 = T(96, 196, 560, [("cmd", G["status_before"]["cmd"])] + [("out", l) for l in sb], 25, "터미널 · cafe-api")
+t1 = T(96, 196, 560, [("cmd", G["status_before"]["cmd"])] + [("out", l) for l in sb], 25, "터미널 · shop-api")
 o.append(t1.html())
 o.append(t1.box(1, next(k for k, l in enumerate(t1.lines) if l[1].endswith(" .env")), "?? .env", RED, pad=4))
-e1 = Ed(686, 196, 480, [".venv", ".env"], ".gitignore", 27, 10, None, fade(2), folder="cafe-api", lang="ENV")
+e1 = Ed(686, 196, 480, [".venv", ".env"], ".gitignore", 27, 10, None, fade(2), folder="shop-api", lang="ENV")
 o.append(e1.html())
 o.append(e1.boxw(2, 1, ".env", PUR, 4))
 o.append(tag(686, e1.top + e1.h + 44, "맨 아래에 한 줄을 더해요", PUR, 2, 27, lead=False))
-t2 = T(1196, 196, 628, [("cmd", G["status_after"]["cmd"])] + [("out", l) for l in sa], 25, "터미널 · cafe-api", fade(3))
+t2 = T(1196, 196, 628, [("cmd", G["status_after"]["cmd"])] + [("out", l) for l in sa], 25, "터미널 · shop-api", fade(3))
 o.append(t2.html())
 yb = max(t1.top + t1.h, t2.top + t2.h) + 36
 EX = L(CODE["end"][".env.example"])
@@ -148,36 +148,36 @@ def fixline(y, text, order):
 
 o = [sec("e_include")] + head(P6, "include_router를 빼먹으면 오류 없이 켜지고, 요청만 404예요")
 MX = [l for l in ME if l != "app.include_router(orders.router)"]
-i0 = next(k for k, l in enumerate(MX) if l.startswith("import menus"))
+i0 = next(k for k, l in enumerate(MX) if l.startswith("import products"))
 i1 = next(k for k, l in enumerate(MX) if l.startswith("app.include_router"))
 e1 = PYED(96, 196, 780, MX, i0 + 1, i1 + 1, 25)
 o.append(e1.html())
 o.append(e1.under(1, 1, "import orders", OR))
 o.append(tag(e1.end(1) + 30, e1.cy(1), "불러오긴 했어요", lt(OR), 1, 24))
-o.append(tag(e1.end(e1.find("menus.router")) + 24, e1.cy(e1.find("menus.router")), "주문이 없어요", lt(RED), 1, 24))
-rows = crows("e_include", "curl localhost:8000/menus/1") + crows("e_include", "curl -i localhost:8000/orders")
-tc = T(906, 196, 918, [r for r in rows if r[1] != ""], 25, "터미널 · 손님", fade(2))
+o.append(tag(e1.end(e1.find("products.router")) + 24, e1.cy(e1.find("products.router")), "주문이 없어요", lt(RED), 1, 24))
+rows = crows("e_include", "curl localhost:8000/products/1") + crows("e_include", "curl -i localhost:8000/orders")
+tc = T(906, 196, 918, [r for r in rows if r[1] != ""], 25, "터미널 · 고객", fade(2))
 o.append(tc.html())
 o.append(tc.box(2, tc.find("404"), "404 Not Found", RED))
 o.append(tc.under(3, tc.find('"Not Found"'), '{"detail":"Not Found"}', RED))
-o.append(big_label(906, tc.top + tc.h + 36, 918, "코드에 적은 404라면 “9번 메뉴는 없어요”처럼 우리가 쓴 말이 와요. Not Found는 그런 주소가 없다는 FastAPI의 말이에요", SUB, 4, 27))
+o.append(big_label(906, tc.top + tc.h + 36, 918, "코드에 적은 404라면 “9번 상품은 없어요”처럼 우리가 쓴 말이 와요. Not Found는 그런 주소가 없다는 FastAPI의 말이에요", SUB, 4, 27))
 o.append(fixline(max(e1.top + e1.h, 700) + 40, "app.include_router(orders.router)를 더해요. /docs에 주문 묶음이 보이면 붙은 거예요", 5))
-W("e_include", o, "라우터를 만들고 붙이는 줄을 빼먹었을 때예요. 서버는 아무 오류 없이 켜져요. import orders가 있어서 파일도 문제없이 읽어요. 그런데 주문 주소는 404예요. 같은 404라도 본문이 달라요. 없는 메뉴를 찾았을 때는 우리가 detail에 쓴 말이 오고, 주소 자체가 없으면 FastAPI가 Not Found라고 답해요. Not Found를 보면 include_router와 prefix부터 봐요. /docs를 열면 어떤 경로가 붙어 있는지 한눈에 보여요. 헤더는 줄였어요." + REALN)
+W("e_include", o, "라우터를 만들고 붙이는 줄을 빼먹었을 때예요. 서버는 아무 오류 없이 켜져요. import orders가 있어서 파일도 문제없이 읽어요. 그런데 주문 주소는 404예요. 같은 404라도 본문이 달라요. 없는 상품을 찾았을 때는 우리가 detail에 쓴 말이 오고, 주소 자체가 없으면 FastAPI가 Not Found라고 답해요. Not Found를 보면 include_router와 prefix부터 봐요. /docs를 열면 어떤 경로가 붙어 있는지 한눈에 보여요. 헤더는 줄였어요." + REALN)
 
-o = [sec("e_prefix")] + head(P6, "prefix에도 경로에도 /menus를 적으면 주소가 /menus/menus예요")
+o = [sec("e_prefix")] + head(P6, "prefix에도 경로에도 /products를 적으면 주소가 /products/products예요")
 TW = L(CODE["twice"])
-e1 = PYED(96, 196, 1728, TW, i_rt + 1, i_rt + 5, 30, fname="menus.py")
+e1 = PYED(96, 196, 1728, TW, i_rt + 1, i_rt + 5, 30, fname="products.py")
 o.append(e1.html())
-o.append(e1.boxw(1, 0, "/menus", RED, 3)); o.append(e1.boxw(1, 3, "/menus", RED, 3))
+o.append(e1.boxw(1, 0, "/products", RED, 3)); o.append(e1.boxw(1, 3, "/products", RED, 3))
 EP = SC["e_prefix"]
-tc = T(96, e1.top + e1.h + 28, 1728, [r for r in crows("e_prefix", "curl -i localhost:8000/menus") if r[1] != ""] + crows("e_prefix", "curl localhost:8000/menus/menus"), 27, "터미널 · 손님", fade(2), min_fs=22)
+tc = T(96, e1.top + e1.h + 28, 1728, [r for r in crows("e_prefix", "curl -i localhost:8000/products") if r[1] != ""] + crows("e_prefix", "curl localhost:8000/products/products"), 27, "터미널 · 고객", fade(2), min_fs=22)
 o.append(tc.html())
 o.append(tc.box(2, 1, "404 Not Found", RED))
-i_t = tc.find("/menus/menus")
-o.append(tc.mark(3, i_t, "/menus/menus", OR))
+i_t = tc.find("/products/products")
+o.append(tc.mark(3, i_t, "/products/products", OR))
 o.append(tag(tc.xs(i_t, tc.lines[i_t][1]) + 30, tc.y(i_t), "여기에 가 있어요", lt(OR), 3, 25))
 o.append(fixline(tc.top + tc.h + 40, '함수 위에는 뒷부분만 적어요. @router.get("")', 4))
-W("e_prefix", o, "@app을 @router로 바꾸면서 경로의 /menus를 지우지 않은 경우예요. prefix의 /menus와 이어 붙어서 실제 주소가 /menus/menus가 돼요. 전에 쓰던 /menus는 404예요. 서버는 문제없이 켜지니 curl을 보내기 전에는 몰라요. 옮길 때마다 같은 curl을 보내는 까닭이 이거예요. 서버 터미널의 startup complete만 보고 넘어가면 놓쳐요." + REALN)
+W("e_prefix", o, "@app을 @router로 바꾸면서 경로의 /products를 지우지 않은 경우예요. prefix의 /products와 이어 붙어서 실제 주소가 /products/products가 돼요. 전에 쓰던 /products는 404예요. 서버는 문제없이 켜지니 curl을 보내기 전에는 몰라요. 옮길 때마다 같은 curl을 보내는 까닭이 이거예요. 서버 터미널의 startup complete만 보고 넘어가면 놓쳐요." + REALN)
 
 o = [sec("e_name")] + head(P6, ".env의 이름이 틀리면 빠진 이름과 모르는 이름을 같이 알려 줘요")
 e1 = ENV_ED(96, 196, 1728, [ENVL[0].replace("DSN=", "DB_DSN=")], 28)
@@ -198,21 +198,21 @@ W("e_name", o, ".env에 DSN 대신 DB_DSN이라고 적었어요. 오류가 두 �
 o = [sec("e_folder")] + head(P6, "다른 폴더에서 켜면 .env가 있어도 못 찾아요")
 EF = SC["e_folder"][0]["server"]
 i_v = vline(EF)
-rows = [("cmd", "cd ~"), ("cmd", "source cafe-api/.venv/bin/activate"), ("cmd", "fastapi dev cafe-api/main.py"), ("dim", f"(위 {i_v}줄은 줄였어요)")] + [(logkind(l), l) for l in EF[i_v:]]
+rows = [("cmd", "cd ~"), ("cmd", "source shop-api/.venv/bin/activate"), ("cmd", "fastapi dev shop-api/main.py"), ("dim", f"(위 {i_v}줄은 줄였어요)")] + [(logkind(l), l) for l in EF[i_v:]]
 tc = T(96, 196, 1100, rows, 24, "서버 터미널", min_fs=20)
 o.append(tc.html())
 o.append(tc.under(1, 0, "cd ~", OR))
 o.append(tc.box(2, tc.find("ValidationError"), "1 validation error for Settings", RED))
-FL = [("~", "여기서 .env를 찾아요", OR, 0), ("cafe-api", "", INK, 1), (".env", "실제 자리", PUR, 2), ("main.py", "", GRAY, 2), ("settings.py", "", GRAY, 2)]
+FL = [("~", "여기서 .env를 찾아요", OR, 0), ("shop-api", "", INK, 1), (".env", "실제 자리", PUR, 2), ("main.py", "", GRAY, 2), ("settings.py", "", GRAY, 2)]
 o.append(f'<div{fade(3)} style="position:absolute;left:1250px;top:196px;width:574px;height:360px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE}"></div>')
 for k, (n_, t_, c, d) in enumerate(FL):
     o.append(p(f"position:absolute;left:{1286 + d * 40}px;top:{222 + k * 62}px;font-family:{MONO};font-size:29px;font-weight:700;color:{c};white-space:nowrap", e(n_) + (f'<span style="font-family:{SANS};font-size:25px">&#160;&#160;← {t_}</span>' if t_ else ""), fade(3)))
 yb = max(tc.top + tc.h, 560) + 40
 o.append(big_label(96, yb, 1728, 'env_file=".env"는 명령을 친 폴더에서 찾아요. settings.py가 있는 폴더가 아니에요', INK, 4, 30))
-o.append(fixline(yb + 62, "cd ~/cafe-api로 옮긴 뒤 uv run fastapi dev로 켜요", 5))
+o.append(fixline(yb + 62, "cd ~/shop-api로 옮긴 뒤 uv run fastapi dev로 켜요", 5))
 o.append(table(96, yb + 140, 1728, [("명령을 친 폴더", 620), ("찾는 파일", 620), ("서버", 488)],
-               [["~", "~/.env", "없어서 안 켜져요"], ["~/cafe-api", "~/cafe-api/.env", "켜져요"]], 27, 76, attrs=fade(5), colors={(0, 2): RED, (1, 2): SRV}, mono_cols=(0, 1)))
-W("e_folder", o, ".env는 분명히 있는데 Field required가 나올 때가 있어요. 서버를 켠 폴더를 봐요. env_file에 적은 .env는 지금 터미널이 있는 폴더에서 찾아요. 홈 폴더에서 가상환경을 켜고 cafe-api/main.py를 지정하면 main.py는 찾지만 .env는 홈 폴더에서 찾아요. VS Code에서 한 단계 위 폴더를 열어 두고 터미널을 쓸 때 자주 생겨요. pwd로 폴더를 확인하고 cafe-api로 옮겨 켜요. Windows Git Bash라면 켜는 파일이 .venv/Scripts/activate예요." + REALN)
+               [["~", "~/.env", "없어서 안 켜져요"], ["~/shop-api", "~/shop-api/.env", "켜져요"]], 27, 76, attrs=fade(5), colors={(0, 2): RED, (1, 2): SRV}, mono_cols=(0, 1)))
+W("e_folder", o, ".env는 분명히 있는데 Field required가 나올 때가 있어요. 서버를 켠 폴더를 봐요. env_file에 적은 .env는 지금 터미널이 있는 폴더에서 찾아요. 홈 폴더에서 가상환경을 켜고 shop-api/main.py를 지정하면 main.py는 찾지만 .env는 홈 폴더에서 찾아요. VS Code에서 한 단계 위 폴더를 열어 두고 터미널을 쓸 때 자주 생겨요. pwd로 폴더를 확인하고 shop-api로 옮겨 켜요. Windows Git Bash라면 켜는 파일이 .venv/Scripts/activate예요." + REALN)
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -222,18 +222,18 @@ o = [sec("x_lee")] + head(P7, "팀원 lee가 레포를 받으면, .env를 만들
 LF = G["lee_fail"]["server"]
 i_v = vline(LF)
 ls_out = [l for l in L(clean(G["ls"]["out"])) if l.strip()]
-t1 = T(96, 196, 1728, [("cmd", "ls -a")] + [("out", re.sub(r"\t+", "   ", l)) for l in ls_out] + [("cmd", "uv run fastapi dev"), ("dim", f"(위 {i_v}줄은 줄였어요)")] + [(logkind(l), l) for l in LF[i_v:i_v + 3]], 24, "터미널 · lee의 cafe-api")
+t1 = T(96, 196, 1728, [("cmd", "ls -a")] + [("out", re.sub(r"\t+", "   ", l)) for l in ls_out] + [("cmd", "uv run fastapi dev"), ("dim", f"(위 {i_v}줄은 줄였어요)")] + [(logkind(l), l) for l in LF[i_v:i_v + 3]], 24, "터미널 · lee의 shop-api")
 o.append(t1.html())
 i_e = t1.find(".env.example")
 o.append(t1.mark(1, i_e, ".env.example", PUR))
 o.append(t1.box(2, t1.find("ValidationError"), "1 validation error for Settings", RED))
 ok = G["lee_ok"][0]; np_ = G["lee_nopw"][0]
-t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", G["cp"]["cmd"]), ("dim", "(VS Code에서 .env를 열어 비밀번호를 적고 저장한 뒤, 서버를 다시 켜요)"), ("cmd", ok["cmd"]), ("out", clean(ok["out"]))], 25, "터미널 · lee의 cafe-api", fade(3))
+t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", G["cp"]["cmd"]), ("dim", "(VS Code에서 .env를 열어 비밀번호를 적고 저장한 뒤, 서버를 다시 켜요)"), ("cmd", ok["cmd"]), ("out", clean(ok["out"]))], 25, "터미널 · lee의 shop-api", fade(3))
 o.append(t2.html())
 o.append(t2.under(3, 0, "cp .env.example .env", PUR))
 o.append(t2.mark(4, len(t2.lines) - 1, clean(ok["out"]), GR))
 o.append(caption(t2.top + t2.h + 34, "비밀번호는 레포가 아니라 팀이 쓰는 비밀번호 관리 도구로 전해요", 5, SUB, 30))
-W("x_lee", o, "lee가 레포를 받아서 켜는 장면이에요. ls -a로 보면 .env.example은 있는데 .env는 없어요. Git에 올리지 않았으니까요. 그대로 켜면 ValidationError가 나고, dsn이 필요하다고 알려 줘요. .env.example을 .env로 복사하고 비밀번호 자리를 채우면 켜져요. 복사만 하고 채우지 않으면 서버는 켜지지만 첫 요청이 500이고, 서버 기록에 8강에서 본 password authentication failed가 찍혀요. 비밀번호는 메신저나 이슈에 붙이지 말고 팀이 쓰는 비밀번호 관리 도구로 전해요. 데이터베이스는 lee의 컴퓨터에도 my-pg와 cafe.sql로 준비돼 있어야 해요. 출력은 한 컴퓨터에서 레포를 따로 복제해 얻었어요." + REALN)
+W("x_lee", o, "lee가 레포를 받아서 켜는 장면이에요. ls -a로 보면 .env.example은 있는데 .env는 없어요. Git에 올리지 않았으니까요. 그대로 켜면 ValidationError가 나고, dsn이 필요하다고 알려 줘요. .env.example을 .env로 복사하고 비밀번호 자리를 채우면 켜져요. 복사만 하고 채우지 않으면 서버는 켜지지만 첫 요청이 500이고, 서버 기록에 8강에서 본 password authentication failed가 찍혀요. 비밀번호는 메신저나 이슈에 붙이지 말고 팀이 쓰는 비밀번호 관리 도구로 전해요. 데이터베이스는 lee의 컴퓨터에도 my-pg와 shop.sql로 준비돼 있어야 해요. 출력은 한 컴퓨터에서 레포를 따로 복제해 얻었어요." + REALN)
 
 o = [sec("x_origin")] + head(P7, "화면 주소가 5174로 바뀌면 .env 한 줄을 고치고 서버를 다시 켜요")
 OG = SC["origin"]
@@ -244,7 +244,7 @@ def acao(r):
     h = [l for l in ls if l.startswith("access-control-allow-origin")]
     return [("ok", st)] + [("hdr", l) for l in h]
 CC = q[1]["cmd"]
-tA = T(96, 196, 1728, [("cmd", CC)] + acao(q[1]), 25, "터미널 · 손님 · 고치기 전")
+tA = T(96, 196, 1728, [("cmd", CC)] + acao(q[1]), 25, "터미널 · 고객 · 고치기 전")
 o.append(tA.html())
 o.append(tag(tA.xs(1, tA.lines[1][1]) + 30, tA.y(1), "허락 표시가 없어요", lt(RED), 1, 25))
 e1 = ENV_ED(96, tA.top + tA.h + 24, 1728, ["ALLOW_ORIGIN=http://localhost:5174"], 26, ".env", fade(2), start=2)
@@ -261,11 +261,11 @@ W("x_origin", o, "5173번을 다른 프로그램이 쓰고 있으면 Vite가 517
 
 o = [sec("x_history")] + head(P7, "이미 커밋한 비밀번호는 .env로 옮겨도 기록에 남아요")
 LG = L(clean(G["log"]["out"]))
-t1 = T(96, 196, 1728, [("cmd", G["log"]["cmd"])] + [("out", l) for l in LG] + [("cmd", G["grep_now"]["cmd"])] + ([("out", clean(G["grep_now"]["out"]))] if clean(G["grep_now"]["out"]).strip() else []), 27, "터미널 · cafe-api")
+t1 = T(96, 196, 1728, [("cmd", G["log"]["cmd"])] + [("out", l) for l in LG] + [("cmd", G["grep_now"]["cmd"])] + ([("out", clean(G["grep_now"]["out"]))] if clean(G["grep_now"]["out"]).strip() else []), 27, "터미널 · shop-api")
 o.append(t1.html())
 i_g = t1.find("grep cafe1234")
 o.append(tag(t1.xs(i_g, t1.lines[i_g][1]) + 30, t1.y(i_g), "지금 코드에는 없어요", lt(GR), 1, 26))
-t2 = T(96, t1.top + t1.h + 28, 1728, [("cmd", G["show"]["cmd"])] + [("out", l) for l in L(clean(G["show"]["out"]))], 27, "터미널 · cafe-api", fade(2))
+t2 = T(96, t1.top + t1.h + 28, 1728, [("cmd", G["show"]["cmd"])] + [("out", l) for l in L(clean(G["show"]["out"]))], 27, "터미널 · shop-api", fade(2))
 o.append(t2.html())
 o.append(t2.box(3, 1, "password=cafe1234", RED))
 o.append(tag(96, t2.top + t2.h + 44, "첫 커밋을 열면 그대로 보여요", RED, 3, 28, lead=False))
@@ -337,13 +337,13 @@ def exval(x, y, w, text_, color, order=None, fs=28, label_="Example Value"):
 REDRAWN = lambda y, t_="/docs는 재구성 그림": p(f"position:absolute;right:96px;top:{y}px;font-size:20px;font-weight:700;color:{GRAY}", t_)
 
 o = [sec("d_words")] + head(P7, "park가 /docs만 봐도 알게, 이 주소가 하는 일을 적어요") + [asks(0)]
-B, A = PDOC["before"]["read_menu"], PDOC["words"]["read_menu"]
-o.append(swop(96, 196, 1728, 68, "GET", "/menus/{menu_id}", B["summary"], sumid="sum0"))
-o.append(tag(680, 230, "함수 이름 read_menu에서 온 말이에요", RED, 1, 26))
-W1 = PCODE["words"]["menus.py"]
-a_, b_ = fn_range(W1, "def read_menu(")
+B, A = PDOC["before"]["read_product"], PDOC["words"]["read_product"]
+o.append(swop(96, 196, 1728, 68, "GET", "/products/{product_id}", B["summary"], sumid="sum0"))
+o.append(tag(680, 230, "함수 이름 read_product에서 온 말이에요", RED, 1, 26))
+W1 = PCODE["words"]["products.py"]
+a_, b_ = fn_range(W1, "def read_product(")
 a_ = next(k for k, l in enumerate(W1) if l == "@router.get(") + 1
-e1 = PYED(96, 296, 1728, W1, a_, a_ + 5, 32, fname="menus.py")
+e1 = PYED(96, 296, 1728, W1, a_, a_ + 5, 32, fname="products.py")
 o.append(e1.html())
 i_s, i_d = e1.find("summary="), e1.find("description=")
 o.append(e1.tint(2, i_s, 1, GR, 0.25))
@@ -352,28 +352,28 @@ o.append(e1.tint(3, i_d, 1, TEAL, 0.30))
 o.append(tag(e1.end(i_d) + 30, e1.cy(i_d), "펼치면 보이는 설명", lt(TEAL), 3, 25))
 ya = e1.top + e1.h + 36
 inner = p(f"margin:24px 22px 0;font-size:27px;line-height:1.5;color:#3B4151", e(A["description"]))
-o.append(swop(96, ya, 1728, 160, "GET", "/menus/{menu_id}", A["summary"], inner, fade(4), sumid="sum1"))
+o.append(swop(96, ya, 1728, 160, "GET", "/products/{product_id}", A["summary"], inner, fade(4), sumid="sum1"))
 o.append(REDRAWN(ya + 176))
 o.append(why("화면을 만드는 사람은 파이썬 코드를 열지 않고 /docs만 보고 어느 주소를 부를지 골라요.", 5))
-W("d_words", o, "summary와 description에 적은 말이 /docs의 제목과 설명으로 나와요. 화면을 만드는 park가 우리 /docs를 열고 세 가지를 물어요. 무엇을 주나요, 무엇을 보내나요, 없으면 뭐가 오나요. 이 장부터 세 장에 걸쳐 하나씩 답을 적어요. 먼저 메뉴 하나를 주는 GET /menus/{menu_id}예요. 지금 제목은 Read Menu예요. 함수 이름 read_menu를 띄어쓰기로 바꾼 말이라 품절 메뉴도 나오는지, 번호는 어디서 얻는지 알 수 없어요. @router.get의 괄호 안에 summary와 description을 더해요. summary는 접힌 줄에 보이는 제목, description은 펼쳤을 때 나오는 설명이에요. 괄호가 길어져서 한 줄에 하나씩 적었어요. 함수 이름과 본문은 그대로예요. 주소만 봐도 아는 말은 빼고, 품절 메뉴도 나온다는 것처럼 코드를 열어야 아는 사실을 적어요. 설명이 길면 함수 첫 줄에 큰따옴표 세 개로 적는 방법도 있는데, 이름만 알아 둬요. docstring이라고 해요." + POLN)
+W("d_words", o, "summary와 description에 적은 말이 /docs의 제목과 설명으로 나와요. 화면을 만드는 park가 우리 /docs를 열고 세 가지를 물어요. 무엇을 주나요, 무엇을 보내나요, 없으면 뭐가 오나요. 이 장부터 세 장에 걸쳐 하나씩 답을 적어요. 먼저 상품 하나를 주는 GET /products/{product_id}예요. 지금 제목은 Read Product예요. 함수 이름 read_product를 띄어쓰기로 바꾼 말이라 품절 상품도 나오는지, 번호는 어디서 얻는지 알 수 없어요. @router.get의 괄호 안에 summary와 description을 더해요. summary는 접힌 줄에 보이는 제목, description은 펼쳤을 때 나오는 설명이에요. 괄호가 길어져서 한 줄에 하나씩 적었어요. 함수 이름과 본문은 그대로예요. 주소만 봐도 아는 말은 빼고, 품절 상품도 나온다는 것처럼 코드를 열어야 아는 사실을 적어요. 설명이 길면 함수 첫 줄에 큰따옴표 세 개로 적는 방법도 있는데, 이름만 알아 둬요. docstring이라고 해요." + POLN)
 
-o = [sec("d_example")] + head(P7, "examples를 적으면 본문 예시가 우리 메뉴로 바뀌어요") + [asks(1)]
+o = [sec("d_example")] + head(P7, "examples를 적으면 본문 예시가 우리 상품으로 바뀌어요") + [asks(1)]
 X1 = PCODE["examples"]["models.py"]
-i_c = next(k for k, l in enumerate(X1) if l.startswith("class MenuIn"))
+i_c = next(k for k, l in enumerate(X1) if l.startswith("class ProductIn"))
 e1 = PYED(96, 196, 1728, X1, i_c + 1, i_c + 4, 30, fname="models.py")
 o.append(e1.html())
-o.append(e1.boxw(1, 1, 'examples=["바닐라라떼"]', MAG, 4))
+o.append(e1.boxw(1, 1, 'examples=["젤펜세트"]', MAG, 4))
 o.append(e1.boxw(1, 2, "examples=[5500]", MAG, 4))
 yb = e1.top + e1.h + 30
-o.append(p(f"position:absolute;left:96px;top:{yb}px;font-size:28px;font-weight:700;color:{GRAY}", "적기 전 · POST /menus"))
-o.append(p(f"position:absolute;left:975px;top:{yb}px;font-size:28px;font-weight:700;color:{MAG}", "적은 뒤 · POST /menus", fade(2)))
-s0, y0 = exval(96, yb + 50, 849, PDOC["before"]["create_menu"]["body"], {})
-s1, y1 = exval(975, yb + 50, 849, PDOC["examples"]["create_menu"]["body"], {1: "#F29AC6", 2: "#F29AC6"}, 2)
+o.append(p(f"position:absolute;left:96px;top:{yb}px;font-size:28px;font-weight:700;color:{GRAY}", "적기 전 · POST /products"))
+o.append(p(f"position:absolute;left:975px;top:{yb}px;font-size:28px;font-weight:700;color:{MAG}", "적은 뒤 · POST /products", fade(2)))
+s0, y0 = exval(96, yb + 50, 849, PDOC["before"]["create_product"]["body"], {})
+s1, y1 = exval(975, yb + 50, 849, PDOC["examples"]["create_product"]["body"], {1: "#F29AC6", 2: "#F29AC6"}, 2)
 o += [s0, s1]
 o.append(caption(y1 + 28, "예시는 문서에만 보여요. name을 빼고 보내면 전처럼 422가 와요", 3, size=30))
 o.append(REDRAWN(y1 + 40))
 o.append(why("Try it out을 누르면 이 예시가 본문 칸에 먼저 들어가서, 값만 고쳐 바로 보내 봐요.", 4))
-W("d_example", o, "본문에 무엇을 넣을지는 examples로 알려 줘요. 이번에는 본문을 받는 POST /menus예요. 5강에서 본 대로 /docs는 타입을 보고 예시를 지어내요. 글자 칸은 string, 0보다 큰 가격은 1이에요. 모양은 맞지만 가격을 원으로 적는지 천 원으로 적는지 알 수 없어요. models.py의 MenuIn에서 name과 price의 Field에 examples를 더해요. 예시는 여러 개 적을 수 있어서 대괄호로 감싸요. /docs는 그중 첫 번째를 보여 줘요. gt=0 같은 검사는 그대로 남아요. examples는 기본값이 아니에요. name을 빼고 보내면 바닐라라떼가 채워지지 않고 422가 와요. 직접 보내서 확인했어요. soldOut은 기본값 false가 이미 예시로 나와서 그대로 둬요." + POLN)
+W("d_example", o, "본문에 무엇을 넣을지는 examples로 알려 줘요. 이번에는 본문을 받는 POST /products예요. 5강에서 본 대로 /docs는 타입을 보고 예시를 지어내요. 글자 칸은 string, 0보다 큰 가격은 1이에요. 모양은 맞지만 가격을 원으로 적는지 천 원으로 적는지 알 수 없어요. models.py의 ProductIn에서 name과 price의 Field에 examples를 더해요. 예시는 여러 개 적을 수 있어서 대괄호로 감싸요. /docs는 그중 첫 번째를 보여 줘요. gt=0 같은 검사는 그대로 남아요. examples는 기본값이 아니에요. name을 빼고 보내면 젤펜세트가 채워지지 않고 422가 와요. 직접 보내서 확인했어요. soldOut은 기본값 false가 이미 예시로 나와서 그대로 둬요." + POLN)
 
 o = [sec("d_error")] + head(P7, "raise로 보내는 404는 문서에 없어요. responses에 적어요") + [asks(2)]
 E1 = PCODE["errors"]["models.py"]
@@ -382,16 +382,16 @@ e1 = PYED(96, 190, 1000, E1, i_e + 1, i_e + 2, 25, fname="models.py")
 o.append(e1.html())
 o.append(tag(1130, e1.top + 40, "적기 전 /docs에는 200과 422뿐이에요", RED, None, 26, lead=False))
 o.append(tag(1130, e1.top + 88, "9번을 물으면 404가 오는데도요", SUB, None, 26, lead=False))
-o.append(tag(1130, e1.top + 138, "menus.py의 from models 줄에 ErrorBody도 더해요", MAG, 1, 26, lead=False))
-E2 = PCODE["errors"]["menus.py"]
+o.append(tag(1130, e1.top + 138, "products.py의 from models 줄에 ErrorBody도 더해요", MAG, 1, 26, lead=False))
+E2 = PCODE["errors"]["products.py"]
 a_ = next(k for k, l in enumerate(E2) if l == "@router.get(") + 1
-e2 = PYED(96, e1.top + e1.h + 18, 1728, E2, a_, a_ + 6, 23, fname="menus.py")
+e2 = PYED(96, e1.top + e1.h + 18, 1728, E2, a_, a_ + 6, 23, fname="products.py")
 o.append(e2.html())
 i_r = e2.find("responses=")
 o.append(e1.boxw(1, 0, "ErrorBody", MAG, 4))
 o.append(e2.tint(2, i_r, 1, OR, 0.22))
 o.append(e2.boxw(2, i_r, "ErrorBody", MAG, 4))
-RS = PDOC["errors"]["read_menu"]["responses"]
+RS = PDOC["errors"]["read_product"]["responses"]
 yr = e2.top + e2.h + 18
 rh = {"200": 46, "404": 128, "422": 46}
 o.append(f'<div{fade(3)} style="position:absolute;left:96px;top:{yr}px;width:1150px;height:{sum(rh.values()) + 4}px;box-sizing:border-box;border:2px solid #D8DCE3;border-radius:10px;background:#FFFFFF"></div>')
@@ -410,8 +410,8 @@ for r_ in RS:
 BOXES.append((CUR[0], "responses", 96, yr, 1150, y_ - yr, 0))
 o.append(big_label(1290, yr + 6, 534, "responses는 문서에만 쓰여요.<br>404는 함수 안의 raise가 보내요", INK, 4, 29))
 o.append(REDRAWN(yr + 188))
-o.append(why("없는 번호를 물었을 때 올 답을 알면, 화면에 “없는 메뉴예요”를 미리 만들어 둘 수 있어요.", 5))
-W("d_error", o, "문서에 저절로 안 생기는 답은 responses에 적어요. 다시 GET /menus/{menu_id}로 돌아왔어요. FastAPI는 반환 타입을 보고 200을, 매개변수의 타입을 보고 422를 적어요. 함수 안에서 raise로 보내는 404는 읽지 못해요. 6강에서 잠깐 말한 자리예요. models.py 맨 아래에 오류 본문의 모양 ErrorBody를 만들어요. HTTPException의 답은 detail 한 칸이니 칸도 하나예요. menus.py에서는 from models import에 ErrorBody를 더하고, responses에 번호 404와 모양, 설명을 적어요. 이제 park는 없는 번호를 물었을 때 무엇이 오는지 알아요. 다만 responses는 문서에 적는 말일 뿐이에요. 함수에서 if menu is None과 raise 두 줄을 지워도 문서에는 404가 그대로 남아요. 코드를 고치면 이 줄도 같이 고쳐요. 세 군데를 다 고친 뒤 curl 세 줄을 다시 보냈고, 답은 7쪽과 한 글자도 다르지 않았어요. 이 줄들은 남겨 둬도 다음 강의가 그대로 돌아가요. 다음 강의 화면에는 이 줄이 없어서 줄 번호만 조금 달라요." + POLN)
+o.append(why("없는 번호를 물었을 때 올 답을 알면, 화면에 “없는 상품이에요”를 미리 만들어 둘 수 있어요.", 5))
+W("d_error", o, "문서에 저절로 안 생기는 답은 responses에 적어요. 다시 GET /products/{product_id}로 돌아왔어요. FastAPI는 반환 타입을 보고 200을, 매개변수의 타입을 보고 422를 적어요. 함수 안에서 raise로 보내는 404는 읽지 못해요. 6강에서 잠깐 말한 자리예요. models.py 맨 아래에 오류 본문의 모양 ErrorBody를 만들어요. HTTPException의 답은 detail 한 칸이니 칸도 하나예요. products.py에서는 from models import에 ErrorBody를 더하고, responses에 번호 404와 모양, 설명을 적어요. 이제 park는 없는 번호를 물었을 때 무엇이 오는지 알아요. 다만 responses는 문서에 적는 말일 뿐이에요. 함수에서 if product is None과 raise 두 줄을 지워도 문서에는 404가 그대로 남아요. 코드를 고치면 이 줄도 같이 고쳐요. 세 군데를 다 고친 뒤 curl 세 줄을 다시 보냈고, 답은 7쪽과 한 글자도 다르지 않았어요. 이 줄들은 남겨 둬도 다음 강의가 그대로 돌아가요. 다음 강의 화면에는 이 줄이 없어서 줄 번호만 조금 달라요." + POLN)
 
 # =====================================================================================================================
 # wrap-up
@@ -420,11 +420,11 @@ PW = "정리"
 o = [sec("trouble")] + head(PW, "막힐 때 보는 표")
 cols = [("보이는 것", 690), ("원인", 540), ("해결", 498)]
 TRB = [("NameError: name 'app' is not defined", "옮긴 함수에 @app이 남았어요", "@router로 바꾸기"),
-       ("ImportError … circular import", "menus.py가 main.py를 불러와요", "main 대신 db, models에서"),
+       ("ImportError … circular import", "products.py가 main.py를 불러와요", "main 대신 db, models에서"),
        ("ModuleNotFoundError: … 'models'", "main.py를 먼저 저장했어요", "models.py를 저장하기"),
        ('404 {"detail":"Not Found"}', "라우터가 안 붙었거나 주소가 겹쳤어요", "include_router, prefix 보기"),
        ("307 Temporary Redirect", '"" 자리에 "/"를 적었어요', '@router.get("")'),
-       ("dsn … Field required", ".env가 없거나 다른 폴더예요", "cd ~/cafe-api, 이름 확인"),
+       ("dsn … Field required", ".env가 없거나 다른 폴더예요", "cd ~/shop-api, 이름 확인"),
        ("Extra inputs are not permitted", "settings.py에 없는 이름이 있어요", "칸 이름과 같게"),
        (".env를 고쳤는데 그대로", "켤 때 한 번만 읽어요", "Ctrl+C 뒤 다시 켜기")]
 o.append(table(96, 190, 1728, cols, [[e(c) for c in r] for r in TRB], 25, 88, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
@@ -432,13 +432,13 @@ W("trouble", o, "오늘 만난 막힘을 한 표에 모았어요. 위의 세 줄
 
 o = [sec("recap")] + head(PW, "무엇을 고칠지 정하면, 열 파일이 정해져요")
 cols = [("고칠 일", 760), ("여는 파일", 480), ("까닭", 488)]
-RCP = [("메뉴 검색 조건 더하기", "menus.py", "메뉴 경로와 SQL", GR), ("주문 수량 한도 줄이기", "models.py", "요청의 모양과 범위", MAG), ("메뉴 답에 표의 열 하나 더 넣기", "db.py, models.py", "읽을 열과 응답 모델", DB),
+RCP = [("상품 검색 조건 더하기", "products.py", "상품 경로와 SQL", GR), ("주문 수량 한도 줄이기", "models.py", "요청의 모양과 범위", MAG), ("상품 답에 표의 열 하나 더 넣기", "db.py, models.py", "읽을 열과 응답 모델", DB),
        ("DB 비밀번호, 화면 주소 바꾸기", ".env", "컴퓨터마다 다른 값", PUR), ("리뷰 기능 더하기", "reviews.py, main.py", "새 라우터와 붙이기", SLATE)]
 o.append(table(96, 190, 1728, cols, [[e(a), e(b), e(c)] for a, b, c, _ in RCP], 29, 92, attrs=STAGGER(1, 90), colors={(k, 1): r[3] for k, r in enumerate(RCP)}, mono_cols=(1,)))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:800px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 강의")
          + p(f"font-size:28px;line-height:1.45;color:{INK}", "12강에서는 오늘 여섯 번 되풀이한 curl 세 줄을 테스트로 바꿔요. uv run pytest 한 번이면 답이 그대로인지 알아요.") + '</div>')
-W("recap", o, "이제 고칠 일을 떠올리면 열 파일이 정해져요. 메뉴 검색 조건은 menus.py, 주문 수량 한도는 models.py, 비밀번호는 .env예요. 새 기능이 생기면 라우터 파일을 하나 만들고 main.py에 import와 include_router 두 줄을 더해요. 오늘 만든 코드가 하는 일은 9강과 똑같아요. 달라진 건 자리예요. 오늘은 옮기기 전에 한 번, 한 단계마다 한 번씩 같은 curl 세 줄을 손으로 보냈어요. 다음 12강에서는 이 확인을 pytest로 바꿔서 명령 한 번으로 돌려요.")
+W("recap", o, "이제 고칠 일을 떠올리면 열 파일이 정해져요. 상품 검색 조건은 products.py, 주문 수량 한도는 models.py, 비밀번호는 .env예요. 새 기능이 생기면 라우터 파일을 하나 만들고 main.py에 import와 include_router 두 줄을 더해요. 오늘 만든 코드가 하는 일은 9강과 똑같아요. 달라진 건 자리예요. 오늘은 옮기기 전에 한 번, 한 단계마다 한 번씩 같은 curl 세 줄을 손으로 보냈어요. 다음 12강에서는 이 확인을 pytest로 바꿔서 명령 한 번으로 돌려요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", RED, "왜 파일을 나누나요", "onefile", "circular"), ("Search", SLATE, "큰 그림", "six", "check"),
@@ -467,7 +467,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("recap", 0)}쪽은 막힐 때 보는 표와 정리예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("3파트부터 5파트까지가 손으로 옮기는 부분이에요. 1파트는 배운 대로 함수를 옮겨 보다 막히는 장면, 2파트는 여섯 파일의 그림과 옮길 때마다 쓸 curl 세 줄이에요. 3파트에서 모델과 데이터베이스 연결을, 4파트에서 메뉴와 주문 함수를 옮기고, 5파트에서 비밀번호를 .env로 빼요. 6파트는 자주 나는 오류, 7파트는 팀원이 레포를 받을 때와 비밀번호를 바꿀 때, 그리고 화면을 만드는 팀원이 볼 /docs를 다듬을 때예요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("3파트부터 5파트까지가 손으로 옮기는 부분이에요. 1파트는 배운 대로 함수를 옮겨 보다 막히는 장면, 2파트는 여섯 파일의 그림과 옮길 때마다 쓸 curl 세 줄이에요. 3파트에서 모델과 데이터베이스 연결을, 4파트에서 상품과 주문 함수를 옮기고, 5파트에서 비밀번호를 .env로 빼요. 6파트는 자주 나는 오류, 7파트는 팀원이 레포를 받을 때와 비밀번호를 바꿀 때, 그리고 화면을 만드는 팀원이 볼 /docs를 다듬을 때예요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-23T06:00:00Z"}, "lists": "js", "title": "파일 나누기와 설정", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -12,21 +12,21 @@
   "prettier": "3.8.1"
  },
  "code": {
-  "start": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
-  "query": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n\n\n@app.post(\"/orders\")\ndef create_order(menuId: int, qty: int = 1):\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": menuId,\n        \"qty\": qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
-  "a": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": order.menuId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
-  "b": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = 1\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": order.menuId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
-  "final": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": order.menuId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
-  "bracket": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": order[\"menuId\"],\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
-  "snake": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    menu_id: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": order.menu_id,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n"
+  "start": "from fastapi import FastAPI\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n",
+  "query": "from fastapi import FastAPI\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n\n\n@app.post(\"/orders\")\ndef create_order(productId: int, qty: int = 1):\n    new = {\n        \"id\": len(orders) + 1,\n        \"productId\": productId,\n        \"qty\": qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
+  "a": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"productId\": order.productId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
+  "b": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = 1\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"productId\": order.productId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
+  "final": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"productId\": order.productId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
+  "bracket": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"productId\": order[\"productId\"],\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
+  "snake": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass OrderIn(BaseModel):\n    product_id: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n\n\n@app.get(\"/products\")\ndef read_products(maxPrice: int | None = None):\n    if maxPrice is None:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/products/{product_id}\")\ndef read_product(product_id: int):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return {\"message\": f\"{product_id}번 상품은 없어요\"}\n\n\n@app.get(\"/orders\")\ndef read_orders():\n    return orders\n\n\n@app.post(\"/orders\")\ndef create_order(order: OrderIn):\n    new = {\n        \"id\": len(orders) + 1,\n        \"productId\": order.product_id,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n"
  },
  "scenes": {
   "why": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [95585] using WatchFiles\n ▕  Started server process [96451]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [95585] using WatchFiles\n ▕  Started server process [96451]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:31 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 22\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"Not Found\"}",
     "server": [
      " ▕  127.0.0.1:54446 - \"POST /orders HTTP/1.1\" 404"
@@ -51,18 +51,18 @@
   ],
   "query": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [97277] using WatchFiles\n ▕  Started server process [97693]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [97277] using WatchFiles\n ▕  Started server process [97693]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -X POST \"localhost:8000/orders?menuId=1&qty=2\"",
-    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -X POST \"localhost:8000/orders?productId=1&qty=2\"",
+    "out": "{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     " ▕  127.0.0.1:54523 - \"POST /orders?menuId=1&qty=2 HTTP/1.1\" 200"
+     " ▕  127.0.0.1:54523 - \"POST /orders?productId=1&qty=2 HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:34 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 92\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"menuId\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:34 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 92\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"productId\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
      " ▕  127.0.0.1:54528 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -79,39 +79,39 @@
   ],
   "a": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [98381] using WatchFiles\n ▕  Started server process [98882]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [98381] using WatchFiles\n ▕  Started server process [98882]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:54615 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:54620 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 3, \"qty\": 1}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 3, \"qty\": 1}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:54626 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"},{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"},{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:54630 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4}' localhost:8000/orders",
-    "out": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Field required\",\"input\":{\"menuId\":4}}]}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4}' localhost:8000/orders",
+    "out": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Field required\",\"input\":{\"productId\":4}}]}",
     "server": [
      " ▕  127.0.0.1:54636 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -128,32 +128,32 @@
   ],
   "b": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [99701] using WatchFiles\n ▕  Started server process [505]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [99701] using WatchFiles\n ▕  Started server process [505]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":4,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:54803 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 50}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":1,\"qty\":50,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 50}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":1,\"qty\":50,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:54812 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": -3}' localhost:8000/orders",
-    "out": "{\"id\":3,\"menuId\":1,\"qty\":-3,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": -3}' localhost:8000/orders",
+    "out": "{\"id\":3,\"productId\":1,\"qty\":-3,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:54820 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":4,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":1,\"qty\":50,\"status\":\"접수\"},{\"id\":3,\"menuId\":1,\"qty\":-3,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":4,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"productId\":1,\"qty\":50,\"status\":\"접수\"},{\"id\":3,\"productId\":1,\"qty\":-3,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:54826 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -170,39 +170,39 @@
   ],
   "final": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [2555] using WatchFiles\n ▕  Started server process [3692]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [2555] using WatchFiles\n ▕  Started server process [3692]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 50}' localhost:8000/orders",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 50}' localhost:8000/orders",
     "out": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be less than or equal to 10\",\"input\":50,\"ctx\":{\"le\":10}}]}",
     "server": [
      " ▕  127.0.0.1:55017 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 0}' localhost:8000/orders",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 0}' localhost:8000/orders",
     "out": "{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":0,\"ctx\":{\"ge\":1}}]}",
     "server": [
      " ▕  127.0.0.1:55023 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":4,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55030 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 10}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":1,\"qty\":10,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 10}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":1,\"qty\":10,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55037 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":4,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":1,\"qty\":10,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":4,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"productId\":1,\"qty\":10,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:55044 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -219,60 +219,60 @@
   ],
   "e422": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [5134] using WatchFiles\n ▕  Started server process [5561]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [5134] using WatchFiles\n ▕  Started server process [5561]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:48 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 96\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"menuId\"],\"msg\":\"Field required\",\"input\":{\"qty\":2}}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:48 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 96\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"productId\"],\"msg\":\"Field required\",\"input\":{\"qty\":2}}]}",
     "server": [
      " ▕  127.0.0.1:55136 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": \"두 잔\"}' localhost:8000/orders",
-    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"두 잔\"}]}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": \"두 개\"}' localhost:8000/orders",
+    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"두 개\"}]}",
     "server": [
      " ▕  127.0.0.1:55143 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d \"{'menuId': 1, 'qty': 2}\" localhost:8000/orders",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d \"{'productId': 1, 'qty': 2}\" localhost:8000/orders",
     "out": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",1],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting property name enclosed in double quotes\"}}]}",
     "server": [
      " ▕  127.0.0.1:55147 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -i -X POST -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 2}\"}]}",
+    "cmd": "curl -i -X POST -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"productId\\\": 1, \\\"qty\\\": 2}\"}]}",
     "server": [
      " ▕  127.0.0.1:55153 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": \"2\"}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": \"2\"}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55158 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:55167 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2.5}' localhost:8000/orders",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2.5}' localhost:8000/orders",
     "out": "{\"detail\":[{\"type\":\"int_from_float\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be a valid integer, got a number with a fractional part\",\"input\":2.5}]}",
     "server": [
      " ▕  127.0.0.1:55172 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2, \"memo\": \"얼음 많이\"}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2, \"memo\": \"얼음 많이\"}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55177 - \"POST /orders HTTP/1.1\" 200"
     ]
@@ -296,7 +296,7 @@
   ],
   "fetch": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [9012] using WatchFiles\n ▕  Started server process [10483]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [9012] using WatchFiles\n ▕  Started server process [10483]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "node": "post",
@@ -312,7 +312,7 @@
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":3,\"qty\":1,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:55608 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -329,94 +329,94 @@
   ],
   "bracket": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [11466] using WatchFiles\n ▕  Started server process [12045]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [11466] using WatchFiles\n ▕  Started server process [12045]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:02 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
      " ▕  127.0.0.1:55733 - \"POST /orders HTTP/1.1\" 500",
      " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
      "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "        self.scope, self.receive, self.send",
      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
      "    return await self.app(scope, receive, send)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
      "    await super().__call__(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
      "    await self.middleware_stack(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
      "    raise exc",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
      "    await self.app(scope, receive, _send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
      "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
      "    raise exc",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
      "    await app(scope, receive, sender)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
      "    await self.middleware_stack(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
      "    await route.handle(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
      "    await super().handle(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
      "    await self.app(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
      "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
      "    raise exc",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
      "    await app(scope, receive, sender)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
      "    response = await f(request)",
      "               ^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
      "    raw_response = await run_endpoint_function(",
      "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    ...<3 lines>...",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
      "    return await run_in_threadpool(",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^",
      "        _run_sync_endpoint, function=dependant.call, arguments=values",
      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
      "    return await anyio.to_thread.run_sync(func)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
      "    return await get_async_backend().run_sync_in_worker_thread(",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "    )",
      "    ^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
      "    return await future",
      "           ^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
      "    result = context.run(func, *args)",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
      "    return function(**arguments)",
-     "  File \"/Users/haneul/cafe-api/main.py\", line 50, in create_order",
-     "    \"menuId\": order[\"menuId\"],",
+     "  File \"/Users/haneul/shop-api/main.py\", line 50, in create_order",
+     "    \"productId\": order[\"productId\"],",
      "              ~~~~~^^^^^^^^^^",
      "TypeError: 'OrderIn' object is not subscriptable"
     ]
@@ -433,18 +433,18 @@
   ],
   "reload": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [16986] using WatchFiles\n ▕  Started server process [17415]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [16986] using WatchFiles\n ▕  Started server process [17415]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:12 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:12 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56239 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:56243 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -481,41 +481,41 @@
   ],
   "holes": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [19136] using WatchFiles\n ▕  Started server process [19698]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [19136] using WatchFiles\n ▕  Started server process [19698]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 99, \"qty\": 1}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":99,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 99, \"qty\": 1}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":99,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56443 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":2,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 2, \"qty\": 1}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":2,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56450 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":99,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":2,\"qty\":1,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":99,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"productId\":2,\"qty\":1,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:56456 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl localhost:8000/menus/99",
-    "out": "{\"message\":\"99번 메뉴는 없어요\"}",
+    "cmd": "curl localhost:8000/products/99",
+    "out": "{\"message\":\"99번 상품은 없어요\"}",
     "server": [
-     " ▕  127.0.0.1:56463 - \"GET /menus/99 HTTP/1.1\" 200"
+     " ▕  127.0.0.1:56463 - \"GET /products/99 HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl localhost:8000/menus/2",
-    "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
+    "cmd": "curl localhost:8000/products/2",
+    "out": "{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     " ▕  127.0.0.1:56466 - \"GET /menus/2 HTTP/1.1\" 200"
+     " ▕  127.0.0.1:56466 - \"GET /products/2 HTTP/1.1\" 200"
     ]
    },
    {
@@ -528,27 +528,27 @@
     ]
    }
   ],
-  "x_americano": [
+  "x_note": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [20384] using WatchFiles\n ▕  Started server process [20915]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [20384] using WatchFiles\n ▕  Started server process [20915]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl localhost:8000/menus/1",
-    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
+    "cmd": "curl localhost:8000/products/1",
+    "out": "{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     " ▕  127.0.0.1:56502 - \"GET /menus/1 HTTP/1.1\" 200"
+     " ▕  127.0.0.1:56502 - \"GET /products/1 HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:23 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:23 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56513 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:56517 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -565,25 +565,25 @@
   ],
   "x_default": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [21630] using WatchFiles\n ▕  Started server process [22162]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [21630] using WatchFiles\n ▕  Started server process [22162]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":4,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56612 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4, \"qty\": 1}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4, \"qty\": 1}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":4,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56616 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":4,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":4,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"productId\":4,\"qty\":1,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:56627 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -600,32 +600,32 @@
   ],
   "x_many": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [23188] using WatchFiles\n ▕  Started server process [23927]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [23188] using WatchFiles\n ▕  Started server process [23927]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl --json '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl --json '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56698 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl --json '{\"menuId\": 3}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl --json '{\"productId\": 3}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56702 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl --json '{\"menuId\": 4, \"qty\": 3}' localhost:8000/orders",
-    "out": "{\"id\":3,\"menuId\":4,\"qty\":3,\"status\":\"접수\"}",
+    "cmd": "curl --json '{\"productId\": 4, \"qty\": 3}' localhost:8000/orders",
+    "out": "{\"id\":3,\"productId\":4,\"qty\":3,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56704 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"},{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"},{\"id\":3,\"menuId\":4,\"qty\":3,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"},{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\"},{\"id\":3,\"productId\":4,\"qty\":3,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:56708 - \"GET /orders HTTP/1.1\" 200"
     ]
@@ -642,20 +642,20 @@
   ],
   "params": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [6535] using WatchFiles\n ▕  Started server process [6931]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [6535] using WatchFiles\n ▕  Started server process [6931]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl localhost:8000/menus/abc",
-    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "cmd": "curl localhost:8000/products/abc",
+    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     " ▕  127.0.0.1:55297 - \"GET /menus/abc HTTP/1.1\" 422"
+     " ▕  127.0.0.1:55297 - \"GET /products/abc HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl \"localhost:8000/menus?maxPrice=abc\"",
+    "cmd": "curl \"localhost:8000/products?maxPrice=abc\"",
     "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     " ▕  127.0.0.1:55302 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
+     " ▕  127.0.0.1:55302 - \"GET /products?maxPrice=abc HTTP/1.1\" 422"
     ]
    },
    {
@@ -670,11 +670,11 @@
   ],
   "snake": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [15618] using WatchFiles\n ▕  Started server process [16299]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [15618] using WatchFiles\n ▕  Started server process [16299]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:10 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 108\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"menu_id\"],\"msg\":\"Field required\",\"input\":{\"menuId\":1,\"qty\":2}}]}",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:10 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 108\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"product_id\"],\"msg\":\"Field required\",\"input\":{\"productId\":1,\"qty\":2}}]}",
     "server": [
      " ▕  127.0.0.1:56131 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -691,31 +691,31 @@
   ],
   "practice": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [12638] using WatchFiles\n ▕  Started server process [13309]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [12638] using WatchFiles\n ▕  Started server process [13309]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55889 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
-    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "out": "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
      " ▕  127.0.0.1:55901 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4}' localhost:8000/orders",
-    "out": "{\"id\":2,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 4}' localhost:8000/orders",
+    "out": "{\"id\":2,\"productId\":4,\"qty\":1,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55907 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 50}' localhost:8000/orders",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 50}' localhost:8000/orders",
     "out": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be less than or equal to 10\",\"input\":50,\"ctx\":{\"le\":10}}]}",
     "server": [
      " ▕  127.0.0.1:55914 - \"POST /orders HTTP/1.1\" 422"
@@ -733,18 +733,18 @@
   ],
   "variant": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [14201] using WatchFiles\n ▕  Started server process [14802]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [14201] using WatchFiles\n ▕  Started server process [14802]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 0}' localhost:8000/orders",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 0}' localhost:8000/orders",
     "out": "{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":0,\"ctx\":{\"ge\":1}}]}",
     "server": [
      " ▕  127.0.0.1:56001 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
-    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 10}' localhost:8000/orders",
-    "out": "{\"id\":1,\"menuId\":1,\"qty\":10,\"status\":\"접수\"}",
+    "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 10}' localhost:8000/orders",
+    "out": "{\"id\":1,\"productId\":1,\"qty\":10,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56004 - \"POST /orders HTTP/1.1\" 200"
     ]
@@ -762,14 +762,14 @@
  },
  "node": {
   "post": {
-   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ menuId: 3, qty: 1 }),\n  });\n  console.log(res.status, res.statusText);\n  console.log(res.headers.get(\"Location\"));\n  const order = await res.json();\n  console.log(order);\n}\n\nmain();\n",
-   "out": "200 OK\nnull\n{ id: 1, menuId: 3, qty: 1, status: '접수' }",
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ productId: 3, qty: 1 }),\n  });\n  console.log(res.status, res.statusText);\n  console.log(res.headers.get(\"Location\"));\n  const order = await res.json();\n  console.log(order);\n}\n\nmain();\n",
+   "out": "200 OK\nnull\n{ id: 1, productId: 3, qty: 1, status: '접수' }",
    "server": [
     " ▕  127.0.0.1:55595 - \"POST /orders HTTP/1.1\" 200"
    ]
   },
   "bad": {
-   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ menuId: 3, qty: 50 }),\n  });\n  console.log(res.status, res.ok);\n  const data = await res.json();\n  console.log(data.detail[0].msg);\n}\n\nmain();\n",
+   "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ productId: 3, qty: 50 }),\n  });\n  console.log(res.status, res.ok);\n  const data = await res.json();\n  console.log(data.detail[0].msg);\n}\n\nmain();\n",
    "out": "422 false\nInput should be less than or equal to 10",
    "server": [
     " ▕  127.0.0.1:55602 - \"POST /orders HTTP/1.1\" 422"
@@ -778,12 +778,12 @@
  },
  "setup": [
   {
-   "cmd": "uv init --no-package cafe-api",
-   "out": "Initialized project `cafe-api` at `/Users/haneul/cafe-api`"
+   "cmd": "uv init --no-package shop-api",
+   "out": "Initialized project `shop-api` at `/Users/haneul/shop-api`"
   },
   {
    "cmd": "uv add \"fastapi[standard]\"",
-   "out": "Using CPython 3.15.3\nCreating virtual environment at: .venv\n⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠙ cafe-api==0.1.0                                                               \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ annotated-doc==0.0.7                                                          \r\u001b[2K⠙ anyio==4.16.0                                                                 \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                     \r\u001b[2K⠙ pydantic==2.14.4                                                              \r\u001b[2K⠙ pydantic-core==2.50.5                                                         \r\u001b[2K⠙ starlette==1.11.2                                                             \r\u001b[2K⠙ typing-extensions==4.16.0                                                     \r\u001b[2K⠙ typing-inspection==0.4.5                                                      \r\u001b[2K⠙ email-validator==2.4.0                                                        \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastar==0.12.0                                                                \r\u001b[2K⠙ httpx==0.29.0                                                                 \r\u001b[2K⠙ httpx2==2.18.1                                                                \r\u001b[2K⠙ httpcore2==2.18.1                                                             \r\u001b[2KResolved 62 packages in 31ms\n⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠙ cafe-api==0.1.0                                                               \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ annotated-doc==0.0.7                                                          \r\u001b[2K⠙ anyio==4.16.0                                                                 \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                     \r\u001b[2K⠙ pydantic==2.14.4                                                              \r\u001b[2K⠙ pydantic-core==2.50.5                                                         \r\u001b[2K⠙ starlette==1.11.2                                                             \r\u001b[2K⠙ typing-extensions==4.16.0                                                     \r\u001b[2K⠙ typing-inspection==0.4.5                                                      \r\u001b[2K⠙ email-validator==2.4.0                                                        \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastar==0.12.0                                                                \r\u001b[2K⠙ httpx==0.29.0                                                                 \r\u001b[2K⠙ httpx2==2.18.1                                                                \r\u001b[2K⠙ httpcore2==2.18.1                                                             \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/0] Installing wheels...                                 \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/59] Installing wheels...                                \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/59] httpcore2==2.18.1                                   \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [1/59] httpcore2==2.18.1                                   \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [1/59] annotated-types==0.8.0                              \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [2/59] annotated-types==0.8.0                              \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [2/59] opentelemetry-exporter-otlp-proto-http==1.46.2      \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [3/59] opentelemetry-exporter-otlp-proto-http==1.46.2      \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [3/59] truststore==0.10.5                                  \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [4/59] truststore==0.10.5                                  \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [4/59] pydantic-core==2.50.5                               \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [5/59] pydantic-core==2.50.5                               \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [5/59] markupsafe==3.0.4                                   \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [6/59] markupsafe==3.0.4                                   \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [6/59] fastapi==0.168.3                                    \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [7/59] fastapi==0.168.3                                    \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [7/59] opentelemetry-sdk==1.46.2                           \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [8/59] opentelemetry-sdk==1.46.2                           \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [8/59] annotated-doc==0.0.7                                \r\u001b[2K███░░░░░░░░░░░░░░░░░ [9/59] annotated-doc==0.0.7                                \r\u001b[2KInstalled 59 packages in 29ms\n + agent-detector==2.0.0\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + certifi==2026.11.20\n + charset-normalizer==3.5.3\n + click==8.5.1\n + detect-installer==0.2.1\n + dnspython==2.9.2\n + email-validator==2.4.0\n + fastapi==0.168.3\n + fastapi-cli==0.0.34\n + fastapi-cloud-cli==0.29.3\n + fastar==0.12.0\n + googleapis-common-protos==1.76.0\n + h11==0.16.0\n + httpcore==1.0.9\n + httpcore2==2.18.1\n + httptools==0.9.0\n + httpx==0.29.0\n + httpx2==2.18.1\n + idna==3.22\n + jinja2==3.1.6\n + markdown-it-py==4.4.0\n + markupsafe==3.0.4\n + mdurl==0.1.2\n + opentelemetry-api==1.46.2\n + opentelemetry-exporter-http-transport==0.67b2\n + opentelemetry-exporter-otlp-common==0.67b2\n + opentelemetry-exporter-otlp-proto-common==1.46.2\n + opentelemetry-exporter-otlp-proto-http==1.46.2\n + opentelemetry-proto==1.46.2\n + opentelemetry-sdk==1.46.2\n + opentelemetry-semantic-conventions==0.67b2\n + protobuf==7.37.1\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-extra-types==2.11.1\n + pydantic-settings==2.16.4\n + pygments==2.21.0\n + python-dotenv==1.2.4\n + python-multipart==0.0.37\n + pyyaml==6.0.5\n + requests==2.34.2\n + rich==15.0.0\n + rich-toolkit==0.20.6\n + rignore==0.8.1\n + sentry-sdk==3.1.0\n + shellingham==1.5.4\n + starlette==1.11.2\n + truststore==0.10.5\n + typer==0.29.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + urllib3==2.8.1\n + uvicorn==0.58.0\n + uvloop==0.24.0\n + watchfiles==1.3.0\n + websockets==17.4"
+   "out": "Using CPython 3.15.3\nCreating virtual environment at: .venv\n⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠙ shop-api==0.1.0                                                               \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ annotated-doc==0.0.7                                                          \r\u001b[2K⠙ anyio==4.16.0                                                                 \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                     \r\u001b[2K⠙ pydantic==2.14.4                                                              \r\u001b[2K⠙ pydantic-core==2.50.5                                                         \r\u001b[2K⠙ starlette==1.11.2                                                             \r\u001b[2K⠙ typing-extensions==4.16.0                                                     \r\u001b[2K⠙ typing-inspection==0.4.5                                                      \r\u001b[2K⠙ email-validator==2.4.0                                                        \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastar==0.12.0                                                                \r\u001b[2K⠙ httpx==0.29.0                                                                 \r\u001b[2K⠙ httpx2==2.18.1                                                                \r\u001b[2K⠙ httpcore2==2.18.1                                                             \r\u001b[2KResolved 62 packages in 31ms\n⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠙ shop-api==0.1.0                                                               \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ annotated-doc==0.0.7                                                          \r\u001b[2K⠙ anyio==4.16.0                                                                 \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                     \r\u001b[2K⠙ pydantic==2.14.4                                                              \r\u001b[2K⠙ pydantic-core==2.50.5                                                         \r\u001b[2K⠙ starlette==1.11.2                                                             \r\u001b[2K⠙ typing-extensions==4.16.0                                                     \r\u001b[2K⠙ typing-inspection==0.4.5                                                      \r\u001b[2K⠙ email-validator==2.4.0                                                        \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastar==0.12.0                                                                \r\u001b[2K⠙ httpx==0.29.0                                                                 \r\u001b[2K⠙ httpx2==2.18.1                                                                \r\u001b[2K⠙ httpcore2==2.18.1                                                             \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/0] Installing wheels...                                 \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/59] Installing wheels...                                \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/59] httpcore2==2.18.1                                   \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [1/59] httpcore2==2.18.1                                   \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [1/59] annotated-types==0.8.0                              \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [2/59] annotated-types==0.8.0                              \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [2/59] opentelemetry-exporter-otlp-proto-http==1.46.2      \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [3/59] opentelemetry-exporter-otlp-proto-http==1.46.2      \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [3/59] truststore==0.10.5                                  \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [4/59] truststore==0.10.5                                  \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [4/59] pydantic-core==2.50.5                               \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [5/59] pydantic-core==2.50.5                               \r\u001b[2K█░░░░░░░░░░░░░░░░░░░ [5/59] markupsafe==3.0.4                                   \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [6/59] markupsafe==3.0.4                                   \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [6/59] fastapi==0.168.3                                    \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [7/59] fastapi==0.168.3                                    \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [7/59] opentelemetry-sdk==1.46.2                           \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [8/59] opentelemetry-sdk==1.46.2                           \r\u001b[2K██░░░░░░░░░░░░░░░░░░ [8/59] annotated-doc==0.0.7                                \r\u001b[2K███░░░░░░░░░░░░░░░░░ [9/59] annotated-doc==0.0.7                                \r\u001b[2KInstalled 59 packages in 29ms\n + agent-detector==2.0.0\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + certifi==2026.11.20\n + charset-normalizer==3.5.3\n + click==8.5.1\n + detect-installer==0.2.1\n + dnspython==2.9.2\n + email-validator==2.4.0\n + fastapi==0.168.3\n + fastapi-cli==0.0.34\n + fastapi-cloud-cli==0.29.3\n + fastar==0.12.0\n + googleapis-common-protos==1.76.0\n + h11==0.16.0\n + httpcore==1.0.9\n + httpcore2==2.18.1\n + httptools==0.9.0\n + httpx==0.29.0\n + httpx2==2.18.1\n + idna==3.22\n + jinja2==3.1.6\n + markdown-it-py==4.4.0\n + markupsafe==3.0.4\n + mdurl==0.1.2\n + opentelemetry-api==1.46.2\n + opentelemetry-exporter-http-transport==0.67b2\n + opentelemetry-exporter-otlp-common==0.67b2\n + opentelemetry-exporter-otlp-proto-common==1.46.2\n + opentelemetry-exporter-otlp-proto-http==1.46.2\n + opentelemetry-proto==1.46.2\n + opentelemetry-sdk==1.46.2\n + opentelemetry-semantic-conventions==0.67b2\n + protobuf==7.37.1\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pydantic-extra-types==2.11.1\n + pydantic-settings==2.16.4\n + pygments==2.21.0\n + python-dotenv==1.2.4\n + python-multipart==0.0.37\n + pyyaml==6.0.5\n + requests==2.34.2\n + rich==15.0.0\n + rich-toolkit==0.20.6\n + rignore==0.8.1\n + sentry-sdk==3.1.0\n + shellingham==1.5.4\n + starlette==1.11.2\n + truststore==0.10.5\n + typer==0.29.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + urllib3==2.8.1\n + uvicorn==0.58.0\n + uvloop==0.24.0\n + watchfiles==1.3.0\n + websockets==17.4"
   }
  ],
  "openapi": {
@@ -809,10 +809,10 @@
      }
     }
    },
-   "/menus": {
+   "/products": {
     "get": {
-     "summary": "Read Menus",
-     "operationId": "read_menus_menus_get",
+     "summary": "Read Products",
+     "operationId": "read_products_products_get",
      "parameters": [
       {
        "name": "maxPrice",
@@ -853,18 +853,18 @@
      }
     }
    },
-   "/menus/{menu_id}": {
+   "/products/{product_id}": {
     "get": {
-     "summary": "Read Menu",
-     "operationId": "read_menu_menus__menu_id__get",
+     "summary": "Read Product",
+     "operationId": "read_product_products__product_id__get",
      "parameters": [
       {
-       "name": "menu_id",
+       "name": "product_id",
        "in": "path",
        "required": true,
        "schema": {
         "type": "integer",
-        "title": "Menu Id"
+        "title": "Product Id"
        }
       }
      ],
@@ -958,9 +958,9 @@
     },
     "OrderIn": {
      "properties": {
-      "menuId": {
+      "productId": {
        "type": "integer",
-       "title": "Menuid"
+       "title": "Productid"
       },
       "qty": {
        "type": "integer",
@@ -972,7 +972,7 @@
      },
      "type": "object",
      "required": [
-      "menuId"
+      "productId"
      ],
      "title": "OrderIn"
     },
@@ -1028,27 +1028,27 @@
   " ▕  Stopping reloader process [7784]"
  ],
  "manual": {
-  "code": "import json\n\n\ndef check_order(text: str) -> dict:\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError:\n        raise ValueError(\"본문이 JSON 형식이 아니에요\")\n    if \"menuId\" not in data:\n        raise ValueError(\"menuId가 빠졌어요\")\n    menu_id = data[\"menuId\"]\n    if type(menu_id) != int:\n        raise ValueError(\"menuId는 숫자예요\")\n    qty = data.get(\"qty\", 1)\n    if type(qty) == str and qty.isdigit():\n        qty = int(qty)\n    if type(qty) != int:\n        raise ValueError(\"qty는 숫자예요\")\n    if qty < 1 or qty > 10:\n        raise ValueError(\"qty는 1부터 10까지예요\")\n    return {\"menuId\": menu_id, \"qty\": qty}\n\n\ntests = [\n    '{\"menuId\": 1, \"qty\": 2}',\n    '{\"qty\": 2}',\n    '{\"menuId\": 1, \"qty\": \"두 잔\"}',\n    '{\"menuId\": 1, \"qty\": 50}',\n    \"{'menuId': 1, 'qty': 2}\",\n    '{\"menuId\": 1, \"qty\": \"2\"}',\n]\nfor t in tests:\n    try:\n        print(\"통과\", check_order(t))\n    except ValueError as e:\n        print(\"막음\", e)\n",
-  "out": "통과 {'menuId': 1, 'qty': 2}\n막음 menuId가 빠졌어요\n막음 qty는 숫자예요\n막음 qty는 1부터 10까지예요\n막음 본문이 JSON 형식이 아니에요\n통과 {'menuId': 1, 'qty': 2}"
+  "code": "import json\n\n\ndef check_order(text: str) -> dict:\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError:\n        raise ValueError(\"본문이 JSON 형식이 아니에요\")\n    if \"productId\" not in data:\n        raise ValueError(\"productId가 빠졌어요\")\n    product_id = data[\"productId\"]\n    if type(product_id) != int:\n        raise ValueError(\"productId는 숫자예요\")\n    qty = data.get(\"qty\", 1)\n    if type(qty) == str and qty.isdigit():\n        qty = int(qty)\n    if type(qty) != int:\n        raise ValueError(\"qty는 숫자예요\")\n    if qty < 1 or qty > 10:\n        raise ValueError(\"qty는 1부터 10까지예요\")\n    return {\"productId\": product_id, \"qty\": qty}\n\n\ntests = [\n    '{\"productId\": 1, \"qty\": 2}',\n    '{\"qty\": 2}',\n    '{\"productId\": 1, \"qty\": \"두 개\"}',\n    '{\"productId\": 1, \"qty\": 50}',\n    \"{'productId': 1, 'qty': 2}\",\n    '{\"productId\": 1, \"qty\": \"2\"}',\n]\nfor t in tests:\n    try:\n        print(\"통과\", check_order(t))\n    except ValueError as e:\n        print(\"막음\", e)\n",
+  "out": "통과 {'productId': 1, 'qty': 2}\n막음 productId가 빠졌어요\n막음 qty는 숫자예요\n막음 qty는 1부터 10까지예요\n막음 본문이 JSON 형식이 아니에요\n통과 {'productId': 1, 'qty': 2}"
  },
  "end_matches_s133": true,
  "from130": {
   "post201": {
-   "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
-   "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+   "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
+   "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}",
    "server": [
     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"POST /orders HTTP/1.1\" 201 -"
    ]
   },
   "no_ctype": {
-   "cmd": "curl -i -X POST localhost:8000/orders -d '{\"menuId\": 1, \"qty\": 2}'",
+   "cmd": "curl -i -X POST localhost:8000/orders -d '{\"productId\": 1, \"qty\": 2}'",
    "out": "HTTP/1.1 415 Unsupported Media Type\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:03 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 62\r\n\r\n{\"error\": \"Content-Type이 application/json이 아니에요\"}",
    "server": [
     "127.0.0.1 - - [19/Dec/2026 16:24:03] \"POST /orders HTTP/1.1\" 415 -"
    ]
   },
   "qty_str": {
-   "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": \"2\"}'",
+   "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": \"2\"}'",
    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:05 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 45\r\n\r\n{\"error\": \"qty는 1 이상의 숫자예요\"}",
    "server": [
     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"POST /orders HTTP/1.1\" 400 -"

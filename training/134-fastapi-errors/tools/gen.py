@@ -1,12 +1,12 @@
 """Generates every slide of the deck "응답 모델과 상태 코드" (FastAPI 6강) and slides/deck.json.
 
 Story: 5강 ended with a server that takes orders in the body. Sent the wrong things, it still says 200 to all of them:
-menu 99 and the sold-out latte become orders, GET /menus/9 answers 200 with a message, and a new order is 200 instead of
+product 99 and the sold-out pen become orders, GET /products/9 answers 200 with a message, and a new order is 200 instead of
 2강's 201. A client that checks res.ok (2강, React 14강) cannot tell. Part 1: why and the big picture (raise to fail,
-return to succeed, the return type checks what goes out, status_code sets the success number). Part 2: find_menu
+return to succeed, the return type checks what goes out, status_code sets the success number). Part 2: find_product
 returning dict | None, raise HTTPException(status_code=404, detail=...), the lines below a raise never run (1강), return
-next to raise, 400 for a missing or sold-out menu in the body, why 404 for the path and 400 for the body, 422 (FastAPI,
-before the function) next to 400 (our function), status_code=201. Part 3: response models (class Menu, class Order, the
+next to raise, 400 for a missing or sold-out product in the body, why 404 for the path and 400 for the body, 422 (FastAPI,
+before the function) next to 400 (our function), status_code=201. Part 3: response models (class Product, class Order, the
 -> spot of 1강's -> int), OrderIn in and Order out, the three jobs (docs, leaving out keys, the 500 check). Part 4: 2강's
 status code table, error vs detail, throw / raise / HTTPException. Part 5: traps. Part 6: real situations. Then the
 trouble table, recap and cheatsheet. try/except, exception handlers, custom exception classes and the response_model=
@@ -14,14 +14,14 @@ argument are left out (the notes name the argument once).
 
 Every terminal line is real: tools/demo.py ran uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, Pydantic 2.14.4,
 Uvicorn 0.58.0, fastapi-cli 0.0.34, curl 8.5.0 and Node v26.15.1 and saved tools/out/res.json. The date header is the
-time of that run. Paths show /Users/haneul/cafe-api. /docs is a reconstruction drawn from the real openapi.json.
+time of that run. Paths show /Users/haneul/shop-api. /docs is a reconstruction drawn from the real openapi.json.
 
 Layout rules (Stageshow, github.com/benjitaylor/skills, the same as 130's gen.py):
 1. one focal object per slide: the request, the code or the diagram; everything else is a satellite
 2. terms are labelled on the terminal or the code with leader tags and pen marks, not in cards
 3. say it once: notes carry the explanation, the slide keeps one line
 4. one color per role on every slide: client blue, server green, request orange, response teal, headers purple,
-   body magenta, errors red, and the model (Menu, Order, OrderIn, the return type) brown as in 5강
+   body magenta, errors red, and the model (Product, Order, OrderIn, the return type) brown as in 5강
 5. a comparison changes one thing (raise or return, with or without the return type, 404 or 400)
 6. direction shows transfer: requests go right as solid lines, responses come back as dashed lines
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
@@ -48,8 +48,8 @@ MAG, SLATE, BRN = "#A23B72", "#3F5873", "#8B5A2B"
 RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY, MDL = BL, GR, OR, TEAL, PUR, MAG, BRN   # one color per role on every slide
 SHOTS = None
-CURLN = (f" 출력은 cafe-api를 uv 0.14.0, Python {V['python']}, FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}"
-         f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul/cafe-api로 맞췄어요.")
+CURLN = (f" 출력은 shop-api를 uv 0.14.0, Python {V['python']}, FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}"
+         f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul/shop-api로 맞췄어요.")
 NODEN = (f" 출력은 Node {V['node']}에서 ~/web의 node main.js를 실제로 실행한 결과예요."
          f" 코드는 저장할 때 Prettier {V['prettier']}가 정리한 모양이에요.")
 
@@ -202,7 +202,7 @@ def drop_headers(rows):
     return [r for r in rows if r[0] != "hdr"]
 
 
-def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
+def cterm(x, y, w, scene, i, fs=24, title="터미널 · 고객", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
     """A terminal with one real command and its output, soft-wrapped at the window's width."""
     c, out, _ = cmdout(scene, i)
     rows = [("cmd", cmd or c)] + (kinds(out) if out else [])
@@ -211,7 +211,7 @@ def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=N
     return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid, lh)
 
 
-def multi(x, y, w, items, fs=22, title="터미널 · 손님", attrs="", tid=None, lh=1.5):
+def multi(x, y, w, items, fs=22, title="터미널 · 고객", attrs="", tid=None, lh=1.5):
     """One terminal with several real commands one after another. items: (scene, i) or ('blank',)."""
     rows = []
     for it in items:
@@ -374,7 +374,7 @@ def ed(x, y, w, key_or_lines, a, b=None, fs=26, attrs="", tid=None, unsaved=Fals
     """VS Code with lines a..b (1-based, inclusive) of one main.py version. Line numbers are the file's own."""
     lines = code_of(key_or_lines) if isinstance(key_or_lines, str) else key_or_lines
     b = b or len(lines)
-    return Ed(x, y, w, lines[a - 1:b], fname=fname, fs=fs, start=a, tid=tid, attrs=attrs, path="cafe-api › " + fname, lang="PY",
+    return Ed(x, y, w, lines[a - 1:b], fname=fname, fs=fs, start=a, tid=tid, attrs=attrs, path="shop-api › " + fname, lang="PY",
               unsaved=unsaved, squig=squig, h=h, min_fs=18, lh=lh)
 
 
