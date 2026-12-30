@@ -7,7 +7,7 @@ place for the agent and for its memory. Part 6 decides what to check with a scri
 questions the notice does not answer.
 
 Real output: tools/demo.sh (tools/out/201-01..05.txt), Ollama 0.40.26 with qwen3:4b-instruct-2507-q4_K_M, 2026-12-28, run
-twice with the same text. AgentCore Runtime and Agent runtime were read in the documents and not used.
+twice with the same text. AgentCore Runtime was used once for livescr (2026-12-30); GCP Agent runtime was only read in the documents.
 
 Stageshow principles used (github.com/benjitaylor/skills, SKILL.md, references/craft, annotations, teaching):
 1. one focal object a slide: one conversation, one piece of code or one diagram

@@ -120,7 +120,7 @@ o.append(caption(910, "고른 뒤에는 까닭을 한 문장으로 적어요. �
 d.save("ladder2", o, "다섯째 줄부터예요. Firebase나 BigQuery를 이미 쓴다면 GCP가 편해요. 같은 프로젝트 안에서 이어 쓰니까요. 카드 없이 진짜 계정을 써 보고 싶다면 AWS의 무료 플랜이에요. 2강에서 본 것처럼 새 고객은 대부분 결제 수단 없이 가입해요. 지출을 통째로 멈추는 장치가 필요하면 AWS 유료 플랜의 지출 한도예요. 대신 한도를 거는 계정은 서울 리전을 못 골라요. 이것도 2강에서 봤죠. 마지막은 취업 준비예요. 가고 싶은 회사의 공고 열 개를 열어서 더 많이 나온 쪽을 먼저 익혀요. 하나를 제대로 알면 다른 쪽은 이름만 바꿔 읽으면 돼요. 고른 까닭은 꼭 한 문장으로 적어 둬요.")
 
 o = d.page("mix", "2. 상황으로 고르기", "서버와 모델은 따로 골라요")
-for k, (h_, n_, s_, c_) in enumerate((("서버", "GCP Cloud Run", "손님이 가끔 와요", GCP), ("모델", "Amazon Bedrock", "쓰려는 모델이 서울에서 처리돼요", AWS))):
+for k, (h_, n_, s_, c_) in enumerate((("서버", "GCP Cloud Run", "손님이 가끔 와요", GCP), ("모델", "Amazon Bedrock", "쓰려는 모델이 여기에만 있어요", AWS))):
     x = 96 + k * 1010
     o.append(p(f"position:absolute;left:{x}px;top:250px;font-size:40px;font-weight:700;color:{SUB}", h_))
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:{x}px;top:320px;width:718px;height:230px;box-sizing:border-box;border-radius:18px;background:#FFFFFF;border:5px solid {c_};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">'
