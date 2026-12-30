@@ -387,7 +387,7 @@
     "htmlSha256": "717e1c0a02da87ed372c59df96adc3a32e492b873c8424f63e5338454fbc02de"
   },
   "130-http-rest/http-rest-slides.pdf": {
-    "htmlSha256": "8b8085be8ee92d4baa27a7995d7480efb0e9f6445a5ffee2c512ae33a1787eda"
+    "htmlSha256": "a2c75f881f1e04194975ac1d1e38fcd3c456d07486b8723c998d2b88d3a4ba1c"
   },
   "extras/react-how-web-works/react-how-web-works-slides.pdf": {
     "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
@@ -552,7 +552,7 @@
     "htmlSha256": "bc31eeba2c47cc22efcae824cf9a8952f5f2378d006a99704f9ce83a5e5b9332"
   },
   "134-fastapi-errors/fastapi-errors-slides.pdf": {
-    "htmlSha256": "61f102b5aafaffb41768aab6e772f6d6a987167a3a2c6bea654c725225d26895"
+    "htmlSha256": "515a6d589668eeb4454d7e2fec01895cbfc6e08ba75709d7931c26c5666aff99"
   },
   "180-why-local-llm/why-local-llm-slides.pdf": {
     "htmlSha256": "0c4b4e2870946d481da107f276dcd0961a4e329e314dddf0cc9f38cea3bf4abb"
@@ -658,5 +658,8 @@
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
+  },
+  "227-fastapi-status-codes/fastapi-status-codes-slides.pdf": {
+    "htmlSha256": "0182770ed5c510c031a172194a3bbd49cb61bcefc394249ca3ae2ad3adba1be3"
   }
 }

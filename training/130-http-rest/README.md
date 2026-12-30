@@ -17,7 +17,7 @@
 - `curl`, `curl -i`, `curl -v`로 본문, 상태 줄과 헤더, 내가 보낸 요청까지 차례로 봐요.
 - 요청과 응답이 시작 줄, 헤더, 빈 줄, 본문 네 칸이라는 것을 보여 줄 수 있어요.
 - `-X` `-H` `-d`로 POST, PUT, PATCH, DELETE를 보내고 결과를 읽어요.
-- 상태 코드를 앞자리로 나누고, 200 201 204 400 404 405 415가 무슨 뜻인지 말할 수 있어요.
+- 상태 코드를 앞자리로 나누고, 200 201 204 400 404 405 415가 무슨 뜻인지 말할 수 있어요. 거꾸로 상황을 듣고 번호를 고를 수도 있어요.
 - `Content-Type` 헤더가 왜 필요한지, 쿼리를 왜 큰따옴표로 감싸는지 설명해요.
 - 주소에는 이름만, 할 일은 메서드로 나누는 REST 모양으로 API 주소를 짜요.
 - `fetch`의 두 번째 칸(`method`, `headers`, `body`)으로 같은 요청을 코드에서 보내고, 404에도 멈추지 않는 까닭을 알아요.
@@ -42,8 +42,8 @@
 | 6 · REST로 주소 짜기 | 22~23 | 동사 주소와 REST 주소, 연습 서버의 API 표 |
 | 7 · fetch로 보내기 | 24~25 | fetch의 method, headers, body, curl·fetch·form 비교 |
 | 8 · 자주 나는 오류 | 26~30 | JSON 따옴표와 끝 쉼표, stringify와 headers 빼먹기, 404에도 계속 가는 fetch, 연결 실패, 주소와 값 오타 |
-| 9 · 실제 상황 | 31~33 | 주문 셋 받고 완료와 취소, 두 번 누른 POST, 회원 API 설계 |
-| 정리 | 34~36 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 9 · 실제 상황 | 31~35 | 주문 셋 받고 완료와 취소, 두 번 누른 POST, 회원 API 설계, 상황 일곱 개를 보고 번호 고르기 |
+| 정리 | 36~38 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -202,6 +202,37 @@ main();
 ```
 
 3번에서 주문을 하나 만들었다가 지웠어요. 지운 번호는 다시 쓰지 않아서 이번 주문은 2번이에요. 주문은 서버 메모리에만 있어서 서버를 껐다 켜면 비고, 번호도 1부터 다시 세요.
+
+### 6. 마무리: 번호를 먼저 적고 확인하기
+
+34쪽에서 상황 일곱 개의 번호를 먼저 골라요. 그다음 연습 서버에 같은 종류의 요청을 보내서 맞춰 봐요. 5번까지 마친 서버에서 이어서 쳐요. 응답의 첫 줄만 보면 돼요.
+
+```bash
+curl -i localhost:8000/orders --json '{"menuId": 1, "qty": 2}'
+curl -i localhost:8000/menus/99
+curl -i -X DELETE localhost:8000/orders/2
+curl -i localhost:8000/orders -d '{"menuId": 1, "qty": 2}'
+curl -i localhost:8000/menus
+curl -i -X DELETE localhost:8000/menus
+curl -i localhost:8000/orders --json '{"menuId": 1, "qty": 2,}'
+```
+
+<details>
+<summary>나온 번호 보기</summary>
+
+| 차례 | 첫 줄 | 고칠 자리 |
+| --- | --- | --- |
+| 1 | `201 Created` | 없어요. 주문이 새로 생겼어요 |
+| 2 | `404 Not Found` | 주소의 번호 |
+| 3 | `204 No Content` | 없어요. 본문도 비어 있어요 |
+| 4 | `415 Unsupported Media Type` | `Content-Type` 헤더 |
+| 5 | `200 OK` | 없어요 |
+| 6 | `405 Method Not Allowed` | 메서드 |
+| 7 | `400 Bad Request` | 본문 끝의 쉼표 |
+
+</details>
+
+로그인, 요청 제한, 작업 줄까지 배우면 고를 번호가 늘어요. [FastAPI 27강](../227-fastapi-status-codes)에서 그 번호들을 모두 모아 다시 골라요.
 
 ## 명령어 요약
 

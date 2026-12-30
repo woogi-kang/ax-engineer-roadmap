@@ -1,0 +1,11 @@
+$ curl -i -w '\n%{time_total}초\n' localhost:8000/health
+HTTP/1.1 503 Service Unavailable
+date: Wed, 30 Dec 2026 05:42:18 GMT
+server: uvicorn
+content-length: 51
+content-type: application/json
+x-request-id: cc5d250a
+vary: Origin
+
+{"detail":"데이터베이스에 닿지 않아요"}
+2.002618초

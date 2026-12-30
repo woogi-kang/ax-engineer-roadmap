@@ -36,6 +36,8 @@
     "x_sold",
     "x_menu",
     "x_fetch",
+    "x_pick",
+    "x_pick_a",
     "trouble",
     "recap",
     "cheatsheet"

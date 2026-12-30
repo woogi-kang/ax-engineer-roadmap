@@ -1,0 +1,2 @@
+$ curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
+[{"id":1,"menuId":1,"qty":1,"status":"접수"},{"id":2,"menuId":1,"qty":1,"status":"완료"},{"id":3,"menuId":3,"qty":1,"status":"접수"}]
