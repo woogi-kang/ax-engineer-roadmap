@@ -26,7 +26,8 @@ const items = files.sort((a, b) => a.localeCompare(b, "en", { numeric: true })).
 const tsx = read(path.join(SITE, "components/MermaidRenderer.tsx"));
 const theme = /function themeVariables\(\) \{[\s\S]*?\n\}\n/.exec(tsx)?.[0].replace("(name: string)", "(name)");
 const init = /mermaid\.initialize\(\{[\s\S]*?\n {6}\}\);/.exec(tsx)?.[0];
-if (!theme || !init) throw new Error("flow-preview: MermaidRenderer.tsx에서 설정을 찾지 못했어요.");
+const stand = /function upright\(source: string\) \{[\s\S]*?\n\}\n/.exec(tsx)?.[0].replace("(source: string)", "(source)");
+if (!theme || !init || !stand) throw new Error("flow-preview: MermaidRenderer.tsx에서 설정을 찾지 못했어요.");
 const lock = JSON.parse(read(path.join(SITE, "package-lock.json"))).packages;
 const version = (name) => lock[`node_modules/${name}`].version;
 const css = ["app/tokens.css", "app/globals.css", "components/lesson.css", "components/chapter-reading.css", "components/lesson/lesson-body.css", "components/reading-frame.css", "components/mermaid.css"];
@@ -43,7 +44,8 @@ document.documentElement.dataset.theme = q.get("t") === "dark" ? "dark" : "light
 const cols = num("c", 1), w = num("w", 882);
 document.getElementById("main").style.width = w * cols + 40 * (cols - 1) + "px";
 const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@${version("mermaid")}/dist/mermaid.esm.min.mjs");
-${theme}
+${theme}${stand}
+const wide = (d) => Number(/viewBox="[-\\d.]+ [-\\d.]+ ([\\d.]+)/.exec(d)?.[1] ?? 0);
 const all = document.getElementById("all"), figures = [];
 all.style.columns = cols; all.style.columnGap = "40px";
 items.slice(num("a", 0), num("b", items.length)).forEach(([name, source], i) => {
@@ -56,7 +58,12 @@ ${init}
 const bad = [], sizes = [];
 for (const [i, [name, f]] of figures.entries()) {
   try {
-    const { svg } = await mermaid.render("flow-" + i, f.dataset.mermaid);
+    let { svg } = await mermaid.render("flow-" + i, f.dataset.mermaid);
+    const room = f.clientWidth - 28, up = upright(f.dataset.mermaid);
+    if (wide(svg) * 0.75 > room && up !== f.dataset.mermaid) {
+      const stood = await mermaid.render("flow-" + i + "-v", up);
+      if (wide(stood.svg) < wide(svg)) svg = stood.svg;
+    }
     f.innerHTML = svg; f.dataset.rendered = "true";
     const s = f.querySelector("svg"); s.style.setProperty("--natural", Math.round(s.viewBox.baseVal.width) + "px");
   } catch (e) { f.dataset.failed = "true"; bad.push(name + " 못 그림 " + e.message); }
