@@ -52,9 +52,10 @@ flowchart TB
     end
     subgraph M["npm (프로젝트마다) · npm-practice/"]
         direction LR
-        R["npm 저장소<br/>registry.npmjs.org"] -->|"npm install dayjs"| D["package.json<br/>필요한 패키지 목록"]
-        R --> E["package-lock.json<br/>받은 정확한 버전"]
-        R --> F["node_modules/<br/>받은 코드<br/>(GitHub에 안 올려요)"]
+        R["npm 저장소<br/>registry.npmjs.org"] --> I["npm install dayjs"]:::hot
+        I --> D["package.json<br/>필요한 패키지 목록"]
+        I --> E["package-lock.json<br/>받은 정확한 버전"]
+        I --> F["node_modules/<br/>받은 코드<br/>(GitHub에 안 올려요)"]
     end
     N ~~~ M
 ```

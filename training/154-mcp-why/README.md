@@ -50,13 +50,15 @@ uv add "mcp==2.4.0"
 flowchart TB
     subgraph H["호스트 (Claude Code, 챗봇 앱, 내 파이썬 프로그램)"]
         M["모델"] <--> C1["MCP 클라이언트"]:::hot
-        M <--> C2["MCP 클라이언트"]:::hot
-        M <--> C3["MCP 클라이언트"]:::hot
+        M <--> C2["MCP 클라이언트"]
+        M <--> C3["MCP 클라이언트"]
     end
-    C1 --- S1["카페 MCP 서버<br/>도구, 리소스, 프롬프트"]
-    C2 ---|"JSON-RPC<br/>(stdio 또는 HTTP)"| S2["GitHub MCP 서버"]
-    C3 --- S3["DB MCP 서버"]
+    C1 <-->|"JSON-RPC"| S1["카페 MCP 서버<br/>도구, 리소스, 프롬프트"]
+    C2 <-->|"JSON-RPC"| S2["GitHub MCP 서버"]
+    C3 <-->|"JSON-RPC"| S3["DB MCP 서버"]
 ```
+
+JSON-RPC는 stdio나 HTTP로 오가요.
 
 - **호스트**는 사람이 쓰는 앱이에요. Claude Code, 챗봇 화면, 내가 짠 파이썬 프로그램이 호스트가 될 수 있어요.
 - **클라이언트**는 호스트 안에서 서버 하나와 말을 주고받는 부분이에요. 서버가 셋이면 클라이언트도 셋이에요.
