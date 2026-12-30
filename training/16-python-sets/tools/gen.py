@@ -36,7 +36,7 @@ K5, K5BG = "#4A5262", "#ECEDF0"
 GRBG, REDBG, GRAYBG = "#E6F4EC", "#F8E6E6", "#EEEFF2"
 EB1, EB2, EB3, EB4, EB5 = "1. 집합이 뭔가요", "2. 바꾸고 확인하기", "3. 집합 연산", "4. 비교와 오류", "5. 실습"
 NB = "basics.ipynb"
-REAL = " 출력은 실제로 실행한 결과예요."
+REAL = ""
 # Line tints, the same meaning as every deck: green run, gray skip, red error, blue mark, orange note.
 HL = {"run": "#D6EEDF", "skip": "#E4E6EA", "err": "#F6DADA", "mark": "#DCE6F8", "note": "#F4E6CC"}
 

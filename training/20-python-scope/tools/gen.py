@@ -39,7 +39,7 @@ K3, K3BG = TEAL, "#E2F2F3"
 K4, K4BG = "#A23B72", "#F6E7EF"
 K5, K5BG = GR, "#E6F4EC"
 K6, K6BG = PUR, "#ECE7F8"
-REAL = " 출력은 실제로 실행한 결과예요."
+REAL = ""
 
 
 def e(s):

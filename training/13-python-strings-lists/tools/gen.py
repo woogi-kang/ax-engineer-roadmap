@@ -776,7 +776,7 @@ o += c
 o.append(underline(2, g.tx, g.tx + tw(OUTS["list-compare"]["out"][1]), g.out(1) + g.lh - 2, RED))
 o.append(lead(2, g.right + 8, g.mid(1), g.right + 60, "리스트는 바뀌어요"))
 o.append(lead(2, g.right + 8, g.mid(4), g.right + 60, "문자열은 안 바뀌어요"))
-W("list-compare", o, "문자열과 리스트는 번호로 꺼내고 자르는 법이 같고, len과 in도 둘 다 써요. 다른 점은 값을 바꿀 수 있는지예요. 리스트는 names[0] = \"park\"처럼 자리의 값을 바꿀 수 있지만, 문자열은 word[0] = \"P\"처럼 바꾸려 하면 TypeError가 나요. 글자를 바꾸려면 새 문자열을 만들어야 해요. 리스트 메서드는 대부분 리스트 자체를 바꿔요. 출력은 실제로 실행한 결과예요.")
+W("list-compare", o, "문자열과 리스트는 번호로 꺼내고 자르는 법이 같고, len과 in도 둘 다 써요. 다른 점은 값을 바꿀 수 있는지예요. 리스트는 names[0] = \"park\"처럼 자리의 값을 바꿀 수 있지만, 문자열은 word[0] = \"P\"처럼 바꾸려 하면 TypeError가 나요. 글자를 바꾸려면 새 문자열을 만들어야 해요. 리스트 메서드는 대부분 리스트 자체를 바꿔요.")
 
 # ---------- tuple ----------
 o = [sec("tuple")] + head(EB2, "튜플은 ( )로 묶고, 만든 뒤에는 바꿀 수 없어요", T2)

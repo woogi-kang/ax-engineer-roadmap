@@ -92,7 +92,7 @@ HL = {"run": "rgba(31,138,76,0.16)", "skip": "rgba(106,113,128,0.20)", "err": "r
 
 K5, K5BG = RED, "#F8E6E6"
 K6, K6BG = PUR, "#ECE7F8"
-REAL = " 출력은 실제로 실행한 결과예요."
+REAL = ""
 
 
 def arrow(w=60, color="#C9CED8"):

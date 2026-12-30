@@ -15,5 +15,5 @@
 <svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M191,598 C238,575 445,577 492,615 C495,648 365,663 270,658 C167,652 162,611 223,586"/></g></svg>
 <p data-build-in="fade order 3" style="position:absolute;left:201px;top:690px;font-size:28px;font-weight:700;line-height:1.45;color:#A33131;white-space:nowrap">③ 지역 count에는 아직 값이 없어요</p>
 <p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:944px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">함수 안에 count = 이 있으면, 어느 줄에 있든 count는 처음부터 지역 변수예요.</p>
-<aside>함수 안에 count = 이 있으면 count는 처음부터 지역 변수라서, 바깥 count를 읽지 못해요. 방문자 수를 세려고 함수 안에서 count = count + 1을 실행하면 UnboundLocalError가 나요. 파이썬은 함수를 실행하기 전에 코드를 훑어서 =로 값을 넣는 이름을 지역 변수로 정해요. 오른쪽 count + 1을 계산하려면 지역 변수 count를 읽어야 하는데, 아직 저장한 값이 없어요. 오류 메시지도 지역 변수 count에 값이 없다는 뜻이에요. 출력은 실제로 실행한 결과예요.</aside>
+<aside>함수 안에 count = 이 있으면 count는 처음부터 지역 변수라서, 바깥 count를 읽지 못해요. 방문자 수를 세려고 함수 안에서 count = count + 1을 실행하면 UnboundLocalError가 나요. 파이썬은 함수를 실행하기 전에 코드를 훑어서 =로 값을 넣는 이름을 지역 변수로 정해요. 오른쪽 count + 1을 계산하려면 지역 변수 count를 읽어야 하는데, 아직 저장한 값이 없어요. 오류 메시지도 지역 변수 count에 값이 없다는 뜻이에요.</aside>
 </section>

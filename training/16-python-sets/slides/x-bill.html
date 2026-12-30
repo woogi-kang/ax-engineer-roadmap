@@ -15,5 +15,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:1457px;top:394px;font-size:26px;font-weight:700;line-height:1.45;color:#A23B72;white-space:nowrap">← 4강처럼 키로 가격 조회</p>
 <p data-build-in="fade order 4" style="position:absolute;left:540.2px;top:693px;font-size:28px;font-weight:700;line-height:1.45;color:#1F8A4C;white-space:nowrap">← scissors와 tape는 & 에서 빠져서 KeyError가 안 나요</p>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:700;line-height:1.55;color:#4A5262">4강에서는 prices.get(name, 0)으로 없는 상품을 0원으로 계산했어요. 여기서는 없는 상품을 미리 빼고 계산해요.</p>
-<aside>가격표에 있는 상품만 교집합으로 먼저 고르면 가격을 조회할 때 KeyError가 나지 않아요. 앞 장에서 구한 교집합의 상품만 for로 처리해요. 상품마다 2강의 count로 개수를 세고, prices[name]으로 가격을 조회해 곱해요. scissors와 tape는 교집합에 없어서 가격을 조회하지 않아요. 4강에서는 get(name, 0)으로 없는 상품을 0원으로 계산했어요. 판매하지 않는 상품은 앞 장의 set(orders) - set(prices)로 찾아서 고객에게 알려요. 칸 수와 콤마는 2강에서 배운 f-string으로 맞췄어요. 출력의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.</aside>
+<aside>가격표에 있는 상품만 교집합으로 먼저 고르면 가격을 조회할 때 KeyError가 나지 않아요. 앞 장에서 구한 교집합의 상품만 for로 처리해요. 상품마다 2강의 count로 개수를 세고, prices[name]으로 가격을 조회해 곱해요. scissors와 tape는 교집합에 없어서 가격을 조회하지 않아요. 4강에서는 get(name, 0)으로 없는 상품을 0원으로 계산했어요. 판매하지 않는 상품은 앞 장의 set(orders) - set(prices)로 찾아서 고객에게 알려요. 칸 수와 콤마는 2강에서 배운 f-string으로 맞췄어요. 출력의 한글은 영어 두 칸 너비로 그렸어요.</aside>
 </section>
