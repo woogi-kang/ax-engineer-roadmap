@@ -42,10 +42,10 @@
     "htmlSha256": "4cde7e2ef050dc16df5f05aa8244b4fc9c5c02db8b52b2e788cded5c961d1b42"
   },
   "15-python-dict/python-dict-slides.pdf": {
-    "htmlSha256": "28d5738b29b2c2e0767f9922f6d21be7684a58215eba8ff2f713c040bb427726"
+    "htmlSha256": "2dfcff24a1e44353421f032c01bddda3a0ee69c07e6b9683d995d4e30918a8e7"
   },
   "16-python-sets/python-sets-slides.pdf": {
-    "htmlSha256": "7aca2f2cf15403a7cb81527f4b9eab0dc86aed7b793e6733f3ddc31b976a4403"
+    "htmlSha256": "fd7422fbff269eab04b288be0ad5e9424ba275c7ce20437b0b9cb17404ad36a6"
   },
   "17-python-if/python-if-slides.pdf": {
     "htmlSha256": "d1d932b9ea3daa81593baa83c9e014132dfa7e8f7437b27944901570ff899807"
@@ -63,7 +63,7 @@
     "htmlSha256": "018b59de2284222625cd4bb4ee8cb9ad104d27e5118617f189cdff7784388a7c"
   },
   "22-python-sorting/python-sorting-slides.pdf": {
-    "htmlSha256": "6cfa272fd2cb2985b15af29ad97e86bc96b47515f9a78186990c95bf873ac044"
+    "htmlSha256": "9c611678a122cbc7a74dd49587176745b2d07d36d30c2b6a48e8fff327ec987d"
   },
   "23-python-comprehension/python-comprehension-slides.pdf": {
     "htmlSha256": "08c7f3f27e72d3167dbc84b898119ac04154d0ae450285844985f208cbd9418e"
