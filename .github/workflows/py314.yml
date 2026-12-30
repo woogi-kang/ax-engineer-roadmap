@@ -15,9 +15,9 @@ jobs:
         run: |
           mkdir -p /tmp/logs; cd training
           ls -d 1[2-9]-* 2[0-7]-* | xargs -P 4 -I{} sh -c 'bash {}/tools/demo.sh /tmp/demo-{} > /tmp/logs/{}.log 2>&1 || echo "exit $?" >> /tmp/logs/{}.log'
-          (bash 28-python-modules/tools/demo.sh /tmp/demo-28 > /tmp/logs/28.log 2>&1 || true)
+          (sudo mkdir -p /home/kim && sudo chown $USER /home/kim && bash 28-python-modules/tools/demo.sh > /tmp/logs/28.log 2>&1 || true)
           (python3 175-python-cli/tools/practice.py > /tmp/logs/175.log 2>&1 || true)
-          git diff --stat > /tmp/logs/gitdiff.txt; git diff -- '*.json' > /tmp/logs/gitdiff.patch
+          git add -N . ; git diff --stat > /tmp/logs/gitdiff.txt; git diff -- '*.json' > /tmp/logs/gitdiff.patch
       - run: |
           git config user.name ci; git config user.email noreply@anthropic.com
           git checkout -q --orphan out && git rm -rfq . && mkdir -p out && cp /tmp/logs/* out/ && git add -f out && git commit -qm logs && git push -f origin HEAD:sample/py314-out
