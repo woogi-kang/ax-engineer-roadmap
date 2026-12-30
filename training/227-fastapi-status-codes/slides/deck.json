@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "상황에 맞는 상태 코드 고르기",
+  "order": [
+    "cover",
+    "toc",
+    "same",
+    "four",
+    "readers",
+    "known",
+    "ask",
+    "auto",
+    "cards1",
+    "first_run",
+    "name",
+    "done",
+    "lost",
+    "gone",
+    "why302",
+    "keep",
+    "moves",
+    "three",
+    "edit",
+    "tests",
+    "again",
+    "who",
+    "cancel",
+    "six",
+    "docs",
+    "down",
+    "handler",
+    "five",
+    "next",
+    "page",
+    "after",
+    "cards2",
+    "all",
+    "promise",
+    "traps",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "400 하나로는 모자라요",
+      "start": "same"
+    },
+    "p2": {
+      "description": "질문 네 개로 고르기",
+      "start": "ask"
+    },
+    "p3": {
+      "description": "성공과 주소 옮기기",
+      "start": "done"
+    },
+    "p4": {
+      "description": "손님 쪽에서 할 일",
+      "start": "three"
+    },
+    "p5": {
+      "description": "서버 쪽에서 할 일",
+      "start": "down"
+    },
+    "p6": {
+      "description": "번호를 받는 쪽",
+      "start": "next"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

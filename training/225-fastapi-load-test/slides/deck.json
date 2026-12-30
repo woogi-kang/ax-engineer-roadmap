@@ -1,0 +1,91 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T16:00:00Z"
+  },
+  "lists": "js",
+  "title": "부하 테스트",
+  "order": [
+    "cover",
+    "toc",
+    "allgreen",
+    "noon",
+    "loadpy",
+    "person",
+    "rules",
+    "install",
+    "guest",
+    "onstart",
+    "weights",
+    "run",
+    "webui",
+    "result",
+    "p95",
+    "time",
+    "criterion",
+    "suspect",
+    "turns",
+    "bigger",
+    "fix",
+    "order",
+    "after",
+    "again",
+    "kinds",
+    "empty",
+    "viewer",
+    "spike",
+    "stress",
+    "soak",
+    "when",
+    "faults",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "점심시간에만 느린 메뉴판",
+      "start": "allgreen"
+    },
+    "p2": {
+      "description": "손님을 코드로 적기",
+      "start": "rules"
+    },
+    "p3": {
+      "description": "숫자를 읽고 기준 정하기",
+      "start": "result"
+    },
+    "p4": {
+      "description": "메뉴판이 왜 기다릴까",
+      "start": "suspect"
+    },
+    "p5": {
+      "description": "부하의 네 가지 모양",
+      "start": "kinds"
+    },
+    "p6": {
+      "description": "언제 무엇을 돌릴까",
+      "start": "when"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

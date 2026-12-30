@@ -1,0 +1,289 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "227-fastapi-status-codes/tools/practice.py. 터미널 칸은 tools/demo.py가 FastAPI 0.168.3 서버에 실제로 보낸 결과예요. 파이썬 칸은 이 실습을 위해 줄여 쓴 코드예요.",
+ "cells": [
+  {
+   "id": "cards",
+   "page": 10,
+   "part": "2 · 질문 네 개로 고르기",
+   "title": "상황 열세 가지를 한 번에 보내기",
+   "steps": [
+    {
+     "cmd": "uv run cards.py",
+     "out": [
+      "201  새 메뉴를 등록했어요",
+      "202  매출 보고서를 부탁받아 줄에만 적었어요",
+      "405  주문을 취소했고 돌려줄 내용이 없어요",
+      "422  수량에 0을 적었어요",
+      "400  본문에 적힌 99번 메뉴가 없어요",
+      "404  주소에 적힌 99번 메뉴가 없어요",
+      "400  고르는 사이 라떼가 품절됐어요",
+      "405  이미 완료된 주문을 취소하려 해요",
+      "401  토큰 기한이 지났어요",
+      "403  손님이 메뉴를 지우려 해요",
+      "405  남의 주문 번호를 열었어요",
+      "429  1분에 여섯 번째로 로그인해요",
+      "404  /order를 /orders로 아주 옮겼어요"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "고치기 전이에요. 품절이 400이고 405가 셋, 마지막 줄이 404예요."
+    }
+   ]
+  },
+  {
+   "id": "moved",
+   "page": 14,
+   "part": "3 · 성공과 주소 옮기기",
+   "title": "옮긴 주소로 주문 보내기",
+   "steps": [
+    {
+     "cmd": "curl -i -L localhost:8000/order -H \"Authorization: Bearer $TOKEN\" --json '{\"menuId\": 1}'",
+     "out": [
+      "HTTP/1.1 302 Found",
+      "date: Wed, 30 Dec 2026 05:41:38 GMT",
+      "server: uvicorn",
+      "content-length: 0",
+      "location: /orders",
+      "x-request-id: 5ac928ff",
+      "vary: Origin",
+      "",
+      "HTTP/1.1 200 OK",
+      "date: Wed, 30 Dec 2026 05:41:38 GMT",
+      "server: uvicorn",
+      "content-length: 139",
+      "content-type: application/json",
+      "x-request-id: 417083f0",
+      "vary: Origin",
+      "",
+      "[{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":1,\"qty\":1,\"status\":\"완료\"},{\"id\":3,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "302로 옮겼을 때예요. 200이지만 주문 목록이 왔어요."
+    },
+    {
+     "cmd": "curl -i -L localhost:8000/order -H \"Authorization: Bearer $TOKEN\" --json '{\"menuId\": 1}'",
+     "out": [
+      "HTTP/1.1 308 Permanent Redirect",
+      "date: Wed, 30 Dec 2026 05:41:40 GMT",
+      "server: uvicorn",
+      "content-length: 0",
+      "location: /orders",
+      "x-request-id: c97e96e6",
+      "vary: Origin",
+      "",
+      "HTTP/1.1 201 Created",
+      "date: Wed, 30 Dec 2026 05:41:40 GMT",
+      "server: uvicorn",
+      "content-length: 45",
+      "content-type: application/json",
+      "x-request-id: bb78ca32",
+      "vary: Origin",
+      "",
+      "{\"id\":4,\"menuId\":1,\"qty\":1,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "308로 바꾼 뒤예요. 같은 명령인데 새 주문이 생겼어요."
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "page": 18,
+   "part": "4 · 손님 쪽에서 할 일",
+   "title": "품절된 라떼에 다른 번호 주기",
+   "chain": "three",
+   "kind": "python",
+   "code": "menus = {1: False, 2: True, 3: False}  # 번호: 품절인가요\n\n\ndef answer(menu_id, qty):\n    if not 1 <= qty <= 10:\n        return 422\n    if menu_id not in menus:\n        return 400\n    if menus[menu_id]:\n        return 400\n    return 201\n\n\nprint(\"모카 한 잔\", answer(3, 1))\nprint(\"모카 0잔\", answer(3, 0))\nprint(\"99번 메뉴\", answer(99, 1))\nprint(\"품절된 라떼\", answer(2, 1))",
+   "expect": [
+    "모카 한 잔 201",
+    "모카 0잔 422",
+    "99번 메뉴 400",
+    "품절된 라떼 409"
+   ],
+   "diff": "99번 메뉴와 품절된 라떼가 둘 다 `400`이에요. 지금 상태와 부딪친 쪽만 다른 번호로 바꿔요."
+  },
+  {
+   "id": "again",
+   "page": 21,
+   "part": "4 · 손님 쪽에서 할 일",
+   "title": "품절된 라떼를 두 번 주문하기",
+   "steps": [
+    {
+     "cmd": "curl -i localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" --json '{\"menuId\": 2}'",
+     "out": [
+      "HTTP/1.1 409 Conflict",
+      "date: Wed, 30 Dec 2026 05:41:45 GMT",
+      "server: uvicorn",
+      "content-length: 38",
+      "content-type: application/json",
+      "x-request-id: 2d6c3c96",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"라떼는 품절이에요\"}"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "409로 바꾼 뒤예요."
+    },
+    {
+     "cmd": "curl -i localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" --json '{\"menuId\": 2}'",
+     "out": [
+      "HTTP/1.1 409 Conflict",
+      "date: Wed, 30 Dec 2026 05:41:45 GMT",
+      "server: uvicorn",
+      "content-length: 38",
+      "content-type: application/json",
+      "x-request-id: 1792abfe",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"라떼는 품절이에요\"}"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "그대로 다시 보내도 409예요. 메뉴판을 새로 받아야 풀려요."
+    }
+   ]
+  },
+  {
+   "id": "cancel",
+   "page": 24,
+   "part": "4 · 손님 쪽에서 할 일",
+   "title": "주문을 취소하고 한 번 더 취소하기",
+   "steps": [
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/orders/3 -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 204 No Content",
+      "date: Wed, 30 Dec 2026 05:41:45 GMT",
+      "server: uvicorn",
+      "content-type: application/json",
+      "x-request-id: 68db263a",
+      "vary: Origin"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "내 접수 주문이라 지웠어요. 본문이 없어요."
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/orders/3 -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 404 Not Found",
+      "date: Wed, 30 Dec 2026 05:41:46 GMT",
+      "server: uvicorn",
+      "content-length: 37",
+      "content-type: application/json",
+      "x-request-id: 242b834a",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"3번 주문은 없어요\"}"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "방금 지워서 없어요."
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/orders/2 -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 409 Conflict",
+      "date: Wed, 30 Dec 2026 05:41:46 GMT",
+      "server: uvicorn",
+      "content-length: 63",
+      "content-type: application/json",
+      "x-request-id: 3994b6db",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"이미 완료된 주문은 취소할 수 없어요\"}"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "2번은 이미 완료된 주문이에요."
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "page": 27,
+   "part": "5 · 서버 쪽에서 할 일",
+   "title": "데이터베이스가 꺼진 때 부르기",
+   "steps": [
+    {
+     "cmd": "curl -i -w '\\n%{time_total}초\\n' localhost:8000/menus/1",
+     "out": [
+      "HTTP/1.1 500 Internal Server Error",
+      "date: Wed, 30 Dec 2026 05:41:30 GMT",
+      "server: uvicorn",
+      "content-length: 71",
+      "content-type: application/json",
+      "x-request-id: d19f32b1",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"잠시 뒤에 다시 해 주세요. 문의 번호 d19f32b1\"}",
+      "5.022126초"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "고치기 전이에요. 마지막 줄이 걸린 시간이에요."
+    },
+    {
+     "cmd": "curl -i -w '\\n%{time_total}초\\n' localhost:8000/menus/1",
+     "out": [
+      "HTTP/1.1 503 Service Unavailable",
+      "date: Wed, 30 Dec 2026 05:42:13 GMT",
+      "server: uvicorn",
+      "retry-after: 10",
+      "content-length: 47",
+      "content-type: application/json",
+      "x-request-id: cc246c82",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"잠시 뒤에 다시 해 주세요\"}",
+      "5.002604초"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "예외 처리기를 더한 뒤예요. 걸린 시간은 그대로예요."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "page": 29,
+   "part": "6 · 번호를 받는 쪽",
+   "title": "닿지 못하는 줄 고치기",
+   "chain": "next",
+   "kind": "python",
+   "code": "def next_step(status):\n    if status is None or status in (408, 429) or status >= 500:\n        return \"기다렸다 다시 보내기\"\n    if status >= 400:\n        return \"멈추고 요청 고치기\"\n    if status == 401:\n        return \"다시 로그인하기\"\n    if status == 409:\n        return \"최신 내용 다시 받기\"\n    return \"그대로 쓰기\"\n\n\nfor status in (201, 401, 409, 422, 503, None):\n    print(status, next_step(status))",
+   "expect": [
+    "201 그대로 쓰기",
+    "401 다시 로그인하기",
+    "409 최신 내용 다시 받기",
+    "422 멈추고 요청 고치기",
+    "503 기다렸다 다시 보내기",
+    "None 기다렸다 다시 보내기"
+   ],
+   "diff": "401과 409도 `멈추고 요청 고치기`로 나와요. 조건의 순서를 바꿔서 제 할 일이 나오게 해요."
+  },
+  {
+   "id": "end",
+   "page": 33,
+   "part": "6 · 번호를 받는 쪽",
+   "title": "고친 뒤에 다시 보내기",
+   "steps": [
+    {
+     "cmd": "uv run cards.py",
+     "out": [
+      "201  새 메뉴를 등록했어요",
+      "202  매출 보고서를 부탁받아 줄에만 적었어요",
+      "204  주문을 취소했고 돌려줄 내용이 없어요",
+      "422  수량에 0을 적었어요",
+      "400  본문에 적힌 99번 메뉴가 없어요",
+      "404  주소에 적힌 99번 메뉴가 없어요",
+      "409  고르는 사이 라떼가 품절됐어요",
+      "409  이미 완료된 주문을 취소하려 해요",
+      "401  토큰 기한이 지났어요",
+      "403  손님이 메뉴를 지우려 해요",
+      "404  남의 주문 번호를 열었어요",
+      "429  1분에 여섯 번째로 로그인해요",
+      "308  /order를 /orders로 아주 옮겼어요"
+     ],
+     "cwd": "~/practice/cafe-codes",
+     "note": "다섯 줄이 204, 409, 409, 404, 308로 바뀌었어요."
+    }
+   ]
+  }
+ ]
+}

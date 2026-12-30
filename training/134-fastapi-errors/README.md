@@ -16,7 +16,7 @@
 - 메뉴 찾기를 `def find_menu(menu_id: int) -> dict | None:`으로 나누고, 없으면 `None`을 돌려줘요.
 - `raise HTTPException(status_code=404, detail="...")`로 실패를 알리고, 번호는 상태 줄로, 이유는 본문의 `detail`로 간다는 것을 확인해요.
 - `raise` 아래 줄은 실행되지 않는다는 것을 1강의 `raise ValueError`와 같은 일로 설명해요.
-- 주소가 가리키는 것이 없으면 404, 본문의 값이 틀리면 400으로 고르고, 422(FastAPI가 함수 전에)와 400(우리 함수 안에서)을 구별해요.
+- 주소가 가리키는 것이 없으면 404, 본문의 값이 틀리면 400으로 고르고, 422(FastAPI가 함수 전에)와 400(우리 함수 안에서)을 구별해요. 상황마다 어떤 번호를 누가 보내는지 말할 수 있어요.
 - `@app.post("/orders", status_code=201)`로 성공 번호를 바꿔요.
 - `class Menu`, `class Order`를 만들어 `-> Menu`, `-> list[Order]`처럼 반환 타입 자리에 달고, 문서·거르기·검사 세 가지 일을 실제 출력으로 확인해요.
 - `OrderIn`(들어오는 모양)과 `Order`(나가는 모양)를 왜 나누는지 말할 수 있어요.
@@ -39,8 +39,8 @@
 | 3 · 응답 모델로 나가는 모양 정하기 | 14~19 | `class Menu`·`class Order`와 반환 타입 자리, OrderIn과 Order, 세 가지 일, /docs(재구성 그림), 없는 칸 거르기, `prise`의 500 |
 | 4 · 앞 강의와 비교 | 20~22 | 2강 상태 코드표에서 쓰는 번호, 연습 서버의 error와 FastAPI의 detail, throw·raise·HTTPException |
 | 5 · 자주 나는 오류 | 23~26 | raise 대신 return, 따옴표 친 status_code, import 빠짐, 영어 Not Found |
-| 6 · 실제 상황 | 27~29 | 품절 라떼 주문, 메뉴 번호 하나로 200·404·422, fetch의 `res.ok`와 `res.status` 갈래 |
-| 정리 | 30~32 | 막힐 때 보는 표, 언제 쓰나요와 7강 예고, 한 장 요약 |
+| 6 · 실제 상황 | 27~31 | 품절 라떼 주문, 메뉴 번호 하나로 200·404·422, fetch의 `res.ok`와 `res.status` 갈래, 상황 일곱 개를 보고 번호와 보내는 쪽 고르기 |
+| 정리 | 32~34 | 막힐 때 보는 표, 언제 쓰나요와 7강 예고, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -323,6 +323,36 @@ main();
 ```
 
 5강 끝 서버에 같은 코드를 보내면 `200 주문 번호 1`, `200 주문 번호 2`, `200 주문 번호 3`, `422 수량을 다시 봐 주세요`가 나와요.
+
+### 7. 마무리: 번호와 보내는 쪽 고르기
+
+30쪽에 나온 일곱 가지 상황에 번호와 보내는 쪽(FastAPI, 우리 코드)을 먼저 적은 뒤, 6강 끝 서버에 요청을 보내서 확인해요. 응답의 첫 줄과 `detail`만 보면 돼요. 500은 코드를 일부러 잘못 고쳐야 나와서 여기서는 빼고, 나머지 여섯 가지만 보내요.
+
+```bash
+curl -i localhost:8000/menus/99
+curl -i localhost:8000/orders --json '{"menuId": 1, "qty": 2}'
+curl -i localhost:8000/orders --json '{"menuId": 1, "qty": 0}'
+curl -i localhost:8000/orders --json '{"menuId": 99, "qty": 1}'
+curl -i localhost:8000/menus
+curl -i localhost:8000/orders --json '{"menuId": 2, "qty": 1}'
+```
+
+<details>
+<summary>나온 번호 보기</summary>
+
+| 상황 | 번호 | 보내는 쪽 |
+| --- | --- | --- |
+| 주소의 99번 메뉴가 없어요 | 404 | 우리 코드의 `raise` |
+| 주문을 새로 만들었어요 | 201 | 우리가 적은 `status_code=201` |
+| 수량에 0을 적었어요 | 422 | FastAPI, `OrderIn` 검사 |
+| 본문의 99번 메뉴가 없어요 | 400 | 우리 코드의 `raise` |
+| 메뉴 목록을 돌려줬어요 | 200 | FastAPI의 기본값 |
+| 돌려줄 메뉴에 `price`가 없어요 | 500 | FastAPI, `Menu` 검사. 5번 실습에서 `prise`로 봤어요 |
+| 라떼가 품절이에요 | 400 | 우리 코드의 `raise` |
+
+</details>
+
+없는 메뉴와 품절은 원인이 다르지만 번호는 둘 다 400이에요. 지금은 화면이 `detail`을 그대로 보여 주기만 하니 번호를 나눌 필요가 없어요. 품절일 때 화면이 다르게 동작해야 하면 번호도 나눠야 하는데, 이 작업은 [FastAPI 27강](../227-fastapi-status-codes)에서 해요.
 
 ## 명령어 요약
 

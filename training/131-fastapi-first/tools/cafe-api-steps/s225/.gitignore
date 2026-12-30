@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env
+.env.load
+files/
+inbox/
+samples/

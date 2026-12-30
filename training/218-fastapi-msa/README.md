@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/218-fastapi-msa/fastapi-msa-slides.html) · [PDF 받기](https://axroadmap.com/decks/218-fastapi-msa/fastapi-msa-slides.pdf) | [FastAPI 23강 · 테스트부터 배포까지 자동으로](../217-fastapi-ci) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/218-fastapi-msa/fastapi-msa-slides.html) · [PDF 받기](https://axroadmap.com/decks/218-fastapi-msa/fastapi-msa-slides.pdf) | [FastAPI 23강 · 테스트부터 배포까지 자동으로](../217-fastapi-ci) | [FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) |
 
 <!-- /curriculum:top -->
 
@@ -285,6 +285,6 @@ python3 tools/start.py && python3 tools/gen.py slides && python3 tools/practice.
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 23강 · 테스트부터 배포까지 자동으로](../217-fastapi-ci) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 23강 · 테스트부터 배포까지 자동으로](../217-fastapi-ci) · [커리큘럼](../README.md) · [다음: FastAPI 25강 · 화면과 API를 함께 보기 →](../224-fullstack-e2e)
 
 <!-- /curriculum:nav -->
