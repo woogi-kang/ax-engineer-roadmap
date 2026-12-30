@@ -1,4 +1,4 @@
-"""Runs FastAPI 24강 (백엔드를 쪼갤까 말까) for real and saves the outputs to tools/out/res.json.
+"""Runs FastAPI 24강 (서버를 나눌지 정하기) for real and saves the outputs to tools/out/res.json.
 
 ~/shop-msa/apps/shop-api starts as a copy of ~/shop-api at the end of 23강 (s217); the end is the folder s218. First one container with 700MB of
 memory holds everything (21강's code, then 23강's), then the photo part becomes photo-api with a database of its own behind nginx.
@@ -222,7 +222,7 @@ lab.steps("nocheck", [UP.format(999)])
 lab.sh("docker exec my-pg psql -U postgres -d photo_demo -c 'DELETE FROM photos WHERE product_id = 999'")
 ph.stop(); ph = photo()
 lab.steps("check", [UP.format(999), UP.format(1)], ph)
-new = json.loads(lab.raw("curl -s localhost:8000/products -H 'Content-Type: application/json' -d '{\"name\": \"딸기 라테\", \"price\": 5500}'" + AUTH))["id"]
+new = json.loads(lab.raw("curl -s localhost:8000/products -H 'Content-Type: application/json' -d '{\"name\": \"젤펜세트\", \"price\": 5500}'" + AUTH))["id"]
 lab.sh(UP.format(new)); lab.sh(UP.format(new))
 lab.facts["new_product"] = new
 lab.steps("orphan", [f"curl -i -X DELETE localhost:8000/products/{new}" + AUTH])

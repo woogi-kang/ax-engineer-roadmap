@@ -1,4 +1,4 @@
-"""표에 없는 사진 파일을 지워요. 방금 만든 파일은 올리는 중일 수 있어서 남겨요.
+"""테이블에 없는 사진 파일을 지워요. 방금 만든 파일은 올리는 중일 수 있어서 남겨요.
 
 쓰기: uv run sweep.py        만든 지 60분이 넘은 것만
       uv run sweep.py 0      연습할 때, 바로
@@ -19,4 +19,4 @@ with pool, connect() as conn:
 left = [path for path in files if path.name not in names]
 for path in left:
     path.unlink()
-print(f"사진 파일 {len(files)}개 가운데 표에 없는 {len(left)}개를 지웠어요")
+print(f"사진 파일 {len(files)}개 가운데 테이블에 없는 {len(left)}개를 지웠어요")

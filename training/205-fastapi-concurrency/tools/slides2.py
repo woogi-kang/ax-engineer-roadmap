@@ -193,7 +193,7 @@ o.append(ed.boxw(1, ed.find("async def"), "async", RED))
 o.append(ed.boxw(1, ed.find("httpx2.get"), "httpx2.get", RED))
 t1 = T(1090, 196, 734, ask_rows("sync_in_async", 1), 25, "다른 터미널 · shop-api", fade(2))
 o.append(t1.html())
-o.append(t1.box(2, t1.find("3번째 답"), f"{si[2]:.1f}초", RED))
+o.append(t1.box(2, t1.find("3번째 응답"), f"{si[2]:.1f}초", RED))
 o.append(t1.box(2, [k for k, (_, l) in enumerate(t1.lines) if l.startswith("/products")][-1], SC["sync_in_async"][1]["out"].split()[-1], RED))
 o.append(p(f"position:absolute;left:96px;top:{ed.top + ed.h + 26:.0f}px;width:1728px;font-size:32px;font-weight:700;color:{RED}", "응답은 모두 200이에요. 혼자 테스트할 때는 모르고, 요청이 몰릴 때 느려져요", fade(2)))
 RWS = [[m("time.sleep(1)", RED), m("await asyncio.sleep(1)", SRV)], [m("httpx2.get(…)", RED) + ", requests", m("await client.get(…)", SRV)],

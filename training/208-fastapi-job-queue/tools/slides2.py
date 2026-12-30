@@ -112,7 +112,7 @@ o.append(note_box(1210, 390, 614, "양쪽 모두 " + m('"RIGHT"', WK) + "라서 
 bk = SC["back"]
 t1 = T(96, ed.top + ed.h + 24, 1060, [("cmd", "uv run worker.py")] + logs("back", "work", 0), 26, WORKT, fade(3))
 o.append(t1.html())
-o.append(t1.under(3, 1, "다시 줄에 세웠어요", OR))
+o.append(t1.under(3, 1, "대기 큐에 다시 넣었어요", OR))
 t2 = T(1190, t1.top, 634, logs("back", "mail", 0), 22, MAILT, fade(4), min_fs=16)
 o.append(t2.html())
 t3 = T(96, t1.top + t1.h + 22, 1728, cmdrows("back", 1), 26, ASKT, fade(4))
@@ -179,7 +179,7 @@ o = [sec("two")] + head(P7, '작업자 두 개를 실행하면 같은 작업을 
 t1 = T(96, 196, 844, [("cmd", "uv run worker.py"), ("dim", "(위쪽 화면은 줄였어요)")] + logs("two", "work", 1), 22, "4번 터미널 · 첫째 작업자", soft=False, min_fs=15)
 t2 = T(980, 196, 844, [("cmd", "uv run worker.py")] + logs("two", "work2", 1), 22, "새 터미널 · 둘째 작업자", fade(1), soft=False, min_fs=15)
 o.append(t1.html()); o.append(t2.html())
-o.append(t2.mark(1, 1, "하다 만 작업을 다시 줄에 세웠어요", RED))
+o.append(t2.mark(1, 1, "하다 만 작업을 대기 큐에 다시 넣었어요", RED))
 yy = max(t1.top + t1.h, t2.top + t2.h) + 34
 o.append(note_box(96, yy, 844, b("첫째가 처리하고 있었어요", WK) + "<br>계산 중인 보고서의 번호가 처리 중 목록에 있었어요", WK, 2, 29))
 o.append(note_box(980, yy, 844, b("둘째가 그 작업을 되돌렸어요", RED) + "<br>시작할 때 그 번호를 대기 큐로 옮기고 처음부터 다시 계산했어요", RED, 2, 29))

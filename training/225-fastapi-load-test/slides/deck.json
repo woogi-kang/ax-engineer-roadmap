@@ -45,27 +45,27 @@
   ],
   "sections": {
     "p1": {
-      "description": "점심시간에만 느린 상품 목록",
+      "description": "낮 12시에만 느린 상품 목록",
       "start": "allgreen"
     },
     "p2": {
-      "description": "고객을 코드로 적기",
+      "description": "고객의 행동을 코드로 적기",
       "start": "rules"
     },
     "p3": {
-      "description": "숫자를 읽고 기준 정하기",
+      "description": "결과 읽고 통과 기준 정하기",
       "start": "result"
     },
     "p4": {
-      "description": "상품 목록이 왜 기다릴까",
+      "description": "상품 목록이 느려지는 원인 고치기",
       "start": "suspect"
     },
     "p5": {
-      "description": "부하의 네 가지 모양",
+      "description": "부하 테스트의 네 종류",
       "start": "kinds"
     },
     "p6": {
-      "description": "언제 무엇을 돌릴까",
+      "description": "테스트마다 실행하는 시점",
       "start": "when"
     },
     "intro": {

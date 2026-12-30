@@ -43,7 +43,7 @@
     }
   }
 
-  // 실패한 답을 받으면 이 함수가 할 일을 정해요
+  // 실패한 응답을 받으면 이 함수에서 할 일을 정해요
   async function failed(res) {
     if (res.status === 401) {
       login.hidden = false;

@@ -10,9 +10,9 @@ $ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"pr
 > Authorization: Bearer …
 > Content-Type: application/json
 > Accept: application/json
-> Content-Length: 13
+> Content-Length: 16
 > 
-} [13 bytes data]
+} [16 bytes data]
 < HTTP/1.1 302 Found
 < date: Wed, 30 Dec 2026 05:41:38 GMT
 < server: uvicorn
@@ -38,10 +38,10 @@ $ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"pr
 < HTTP/1.1 200 OK
 < date: Wed, 30 Dec 2026 05:41:38 GMT
 < server: uvicorn
-< content-length: 139
+< content-length: 148
 < content-type: application/json
 < x-request-id: 6df1c67d
 < vary: Origin
 < 
-{ [139 bytes data]
+{ [148 bytes data]
 * Connection #0 to host localhost left intact

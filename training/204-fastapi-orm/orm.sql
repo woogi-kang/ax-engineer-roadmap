@@ -31,8 +31,8 @@ INSERT INTO products (name, price, sold_out) VALUES
   ('가위', 4800, false);
 
 INSERT INTO users (name, password_hash, is_admin) VALUES
-  ('haneul', '$argon2id$v=19$m=65536,t=3,p=4$gZ4dv3PPCSZlIzgXObFkaQ$Ky6mO5ooE/SFNWNnPlOdEJfZPl7ci0YNBSg7JP8eQ8s', false),
-  ('boss', '$argon2id$v=19$m=65536,t=3,p=4$UZhb7SZkpG0fQbljY6T9aw$GCWexGQ5039xRClB+vrP7euhzTpT0LBFOpS1RSFB1fI', true);
+  ('haneul', '$argon2id$v=19$m=65536,t=3,p=4$p3rX9nxfeAA9M7w59qh2Rg$TuIf8anGGRU+IvCTgeeo9cgNfsvJthpHukTYVxXWNfo', false),
+  ('boss', '$argon2id$v=19$m=65536,t=3,p=4$ERdfsfFOxY+BXNFCmhj6hw$FI/HkX7QRpkjOk0mh3v43KkUctTjlEXkF5/ABfnKOpk', true);
 
 INSERT INTO orders (product_id, user_id, qty) VALUES
   (1, 1, 2),

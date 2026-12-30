@@ -49,27 +49,27 @@
   ],
   "sections": {
     "p1": {
-      "description": "고객 150명이 오자 500이 나가요",
+      "description": "150명이 동시에 요청하면 나는 오류",
       "start": "crowd"
     },
     "p2": {
-      "description": "연결을 미리 열어 돌려 쓰기",
+      "description": "연결 풀과 세마포어 넣기",
       "start": "pool"
     },
     "p3": {
-      "description": "켜질 때 한 번 만들어 같이 쓰기",
+      "description": "서버가 시작할 때 한 번만 만들기",
       "start": "shared"
     },
     "p4": {
-      "description": "서버에 기록 남기기",
+      "description": "요청마다 로그 남기기",
       "start": "line"
     },
     "p5": {
-      "description": "데이터베이스가 꺼진 날",
+      "description": "데이터베이스 상태 확인하기",
       "start": "off"
     },
     "p6": {
-      "description": "배포한 곳에서 달라지는 것",
+      "description": "배포 환경에서 달라지는 것",
       "start": "proxy"
     },
     "p7": {

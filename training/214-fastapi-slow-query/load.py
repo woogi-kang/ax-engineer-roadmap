@@ -1,4 +1,4 @@
-"""고객 여러 명이 쉬지 않고 요청을 보내는 부하 시험이에요. 코드는 읽지 않아도 돼요.
+"""고객 여러 명이 쉬지 않고 요청을 보내는 부하 테스트이에요. 코드는 읽지 않아도 돼요.
 
 쓰기: uv run load.py 150 1500 /products/1     고객 150명이 모두 1,500번
 로그인이 필요한 주소는 토큰을 앞에 적어요: TOKEN=$CUSTOMER uv run load.py 50 500 /orders
@@ -39,7 +39,7 @@ async def main():
         await asyncio.gather(*[customer(client, numbers) for _ in range(people)])
         seconds = time.perf_counter() - start
     times.sort()
-    print("받은 답     ", ", ".join(f"{answer} {count}번" for answer, count in answers.most_common()))
+    print("받은 응답     ", ", ".join(f"{answer} {count}번" for answer, count in answers.most_common()))
     print(f"걸린 시간    {seconds:.1f}초, 1초에 {total / seconds:.0f}번")
     print(f"가운데 고객  {times[total // 2] * 1000:.0f}ms")
     print(f"느린 5%      {times[total * 95 // 100] * 1000:.0f}ms부터")

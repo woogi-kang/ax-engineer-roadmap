@@ -10,9 +10,9 @@ $ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"pr
 > Authorization: Bearer …
 > Content-Type: application/json
 > Accept: application/json
-> Content-Length: 13
+> Content-Length: 16
 > 
-} [13 bytes data]
+} [16 bytes data]
 < HTTP/1.1 308 Permanent Redirect
 < date: Wed, 30 Dec 2026 05:41:40 GMT
 < server: uvicorn
@@ -33,16 +33,16 @@ $ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"pr
 > Authorization: Bearer …
 > Content-Type: application/json
 > Accept: application/json
-> Content-Length: 13
+> Content-Length: 16
 > 
-} [13 bytes data]
+} [16 bytes data]
 < HTTP/1.1 201 Created
 < date: Wed, 30 Dec 2026 05:41:40 GMT
 < server: uvicorn
-< content-length: 45
+< content-length: 48
 < content-type: application/json
 < x-request-id: 91f2a630
 < vary: Origin
 < 
-{ [45 bytes data]
+{ [48 bytes data]
 * Connection #0 to host localhost left intact

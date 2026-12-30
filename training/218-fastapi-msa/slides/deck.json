@@ -5,7 +5,7 @@
     "at": "2026-12-30T12:00:00Z"
   },
   "lists": "js",
-  "title": "백엔드를 쪼갤까 말까",
+  "title": "서버를 나눌지 정하기",
   "order": [
     "cover",
     "toc",
@@ -44,27 +44,27 @@
   ],
   "sections": {
     "p1": {
-      "description": "사진 때문에 꺼진 상품 목록",
+      "description": "사진 업로드로 함께 멈춘 상품 목록",
       "start": "crash"
     },
     "p2": {
-      "description": "MSA가 뭔가요",
+      "description": "MSA의 뜻과 규칙",
       "start": "def"
     },
     "p3": {
-      "description": "사진 서버를 떼어 봐요",
+      "description": "사진 서버 분리하기",
       "start": "photoapi"
     },
     "p4": {
-      "description": "나빠진 것 재기",
+      "description": "나빠진 점 측정하기",
       "start": "join"
     },
     "p5": {
-      "description": "좋아진 것 재기",
+      "description": "좋아진 점 측정하기",
       "start": "apart"
     },
     "p6": {
-      "description": "쪼갤까 말까",
+      "description": "서버를 나눌지 판단하기",
       "start": "ledger"
     },
     "intro": {

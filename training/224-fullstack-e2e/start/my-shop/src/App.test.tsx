@@ -6,7 +6,7 @@ import App from "./App";
 const products = [
   { id: 1, name: "스프링노트", price: 4500, soldOut: false, category: "문구" },
   { id: 2, name: "볼펜", price: 5000, soldOut: true, category: "문구" },
-  { id: 4, name: "가위", price: 4800, soldOut: false, category: "차" },
+  { id: 4, name: "가위", price: 4800, soldOut: false, category: "소품" },
 ];
 const saved = { id: 1, productId: 1, qty: 1, status: "접수" };
 const ask = vi.fn();
@@ -46,7 +46,7 @@ test("주문하면 주문 번호가 나와요", async () => {
 test("이름으로 찾으면 맞는 상품만 남아요", async () => {
   render(<App />);
   await screen.findByRole("heading", { name: "가위" });
-  await userEvent.type(screen.getByPlaceholderText("상품 찾기"), "녹");
+  await userEvent.type(screen.getByPlaceholderText("상품 찾기"), "가");
   expect(screen.getByRole("heading", { name: "가위" })).toBeInTheDocument();
   const note = screen.queryByRole("heading", { name: "스프링노트" });
   expect(note).not.toBeInTheDocument();
@@ -67,7 +67,7 @@ test("서버가 500이면 안내와 다시 시도가 나와요", async () => {
 test("조건 지우기를 누르면 처음 목록으로 돌아가요", async () => {
   render(<App />);
   await screen.findByRole("heading", { name: "가위" });
-  await userEvent.click(screen.getByRole("button", { name: "차" }));
+  await userEvent.click(screen.getByRole("button", { name: "소품" }));
   expect(screen.getByText("1개")).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "조건 지우기" }));
   expect(screen.getByText("3개")).toBeInTheDocument();

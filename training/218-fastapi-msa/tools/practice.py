@@ -9,8 +9,8 @@ def step(scene, i=0, note=None, cwd="~/shop-msa/apps/shop-api"):
 
 
 practice(__file__, [
-    cell("each", "each", "상품마다 물으면 얼마나 걸릴까", [step("join", 0, "나누기 전이에요. SQL 한 번이에요."), step("each", 0, "상품 30개라 30번 다녀와요."), step("once", 0, "번호를 모아 한 번만 다녀와요.")]),
-    cell("safe", "safe", "사진 서버를 끄고 상품 목록 열기", [step("off", 0, "고치기 전이에요. 화면 전체를 못 줘요."), step("safe", 0, "고친 뒤예요. 사진만 비어요.")]),
-    cell("orphan", "orphan", "상품을 지우고 남은 사진 찾기", [step("orphan", 0, "상품은 잘 지워졌어요."), step("orphan", 1, "사진 서버는 아무 소식도 못 들었어요.", "~/shop-msa/apps/photo-api")]),
-    cell("apart", "apart", "사진 스무 장을 보내면서 상품 목록 열기", [step("apart", 0, "사진 서버는 꺼졌는데 상품 목록은 다 떴어요."), step("deploy_apart", 0, "사진 서버를 껐다 켜는 동안에도 그대로예요.")]),
+    cell("each", "each", "요청 횟수에 따라 달라지는 조회 시간", [step("join", 0, "분리하기 전이에요. SQL 한 번으로 조회해요."), step("each", 0, "상품이 30개라서 사진 서버에 30번 요청해요."), step("once", 0, "상품 번호를 모아 한 번만 요청해요.")]),
+    cell("safe", "safe", "사진 서버를 종료하고 상품 화면 열기", [step("off", 0, "고치기 전에는 상품 정보도 볼 수 없어요."), step("safe", 0, "고친 뒤에는 상품 정보가 나오고 photoIds만 비어 있어요.")]),
+    cell("orphan", "orphan", "상품을 삭제하고 남은 사진 찾기", [step("orphan", 0, "상품은 삭제됐어요."), step("orphan", 1, "사진 서버에는 삭제한 상품의 사진 두 장이 남아 있어요.", "~/shop-msa/apps/photo-api")]),
+    cell("apart", "apart", "사진 20장을 올리면서 상품 목록 요청하기", [step("apart", 0, "사진 서버가 꺼져서 업로드는 모두 실패했지만 상품 목록은 모두 성공했어요."), step("deploy_apart", 0, "사진 서버를 다시 시작하는 동안에도 상품 목록은 실패하지 않아요.")]),
 ])

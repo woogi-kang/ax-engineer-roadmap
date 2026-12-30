@@ -76,7 +76,7 @@
    },
    {
     "cmd": "curl localhost:8000/",
-    "out": "{\"message\":\"쇼핑몰 상품 목록 2판이에요\"}",
+    "out": "{\"message\":\"우리 문구 API 버전 2예요\"}",
     "server": []
    }
   ],

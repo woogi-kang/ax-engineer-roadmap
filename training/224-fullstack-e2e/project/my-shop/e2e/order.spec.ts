@@ -55,7 +55,7 @@ test("고객의 주문이 출고에 뜨고, 완료하면 사라져요", async ({
   await packing.close();
 });
 
-test("보는 사이에 품절되면 까닭을 알려 줘요", async ({ page, request }) => {
+test("보는 사이에 품절되면 이유를 알려 줘요", async ({ page, request }) => {
   await page.goto("/");
   await login(page, "haneul");
 
@@ -68,5 +68,5 @@ test("보는 사이에 품절되면 까닭을 알려 줘요", async ({ page, req
   expect(res.status()).toBe(200);
 
   await productCard(page, "스프링노트").getByRole("button").click();
-  await expect(page.getByText("스프링노트는 품절이에요")).toBeVisible();
+  await expect(page.getByText("스프링노트 상품은 품절이에요")).toBeVisible();
 });

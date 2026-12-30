@@ -328,10 +328,10 @@ uv run crash.py worker.py
 ```python
 def bring_back():
     while jobs.store.lmove(jobs.WORKING, jobs.WAITING, "RIGHT", "RIGHT"):
-        print("하다 만 작업을 다시 줄에 세웠어요", flush=True)
+        print("하다 만 작업을 대기 큐에 다시 넣었어요", flush=True)
 ```
 
-작업자를 `Ctrl+C`로 종료했다가 다시 실행하면 `하다 만 작업을 다시 줄에 세웠어요`가 나오고 메일이 나가요. 다음에는 메일이 나간 뒤에 종료해 봐요.
+작업자를 `Ctrl+C`로 종료했다가 다시 실행하면 `하다 만 작업을 대기 큐에 다시 넣었어요`가 나오고 메일이 나가요. 다음에는 메일이 나간 뒤에 종료해 봐요.
 
 1. 2번에서 메일 서버를 종료하고 `uv run mail_server.py 8`로 실행해요. 메일을 보낸 뒤 6초가 더 지나야 응답하는 설정이에요.
 2. 3번에서 주문을 넣고, 2번에 `메일을 보냈어요`가 나오면 3번에서 `uv run crash.py worker.py`를 실행해요.

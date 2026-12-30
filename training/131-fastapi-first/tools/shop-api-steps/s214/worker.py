@@ -30,7 +30,7 @@ def work_once():
 
 def bring_back():
     while jobs.store.lmove(jobs.WORKING, jobs.WAITING, "RIGHT", "RIGHT"):
-        print("하다 만 작업을 다시 줄에 세웠어요", flush=True)
+        print("하다 만 작업을 대기 큐에 다시 넣었어요", flush=True)
 
 
 if __name__ == "__main__":

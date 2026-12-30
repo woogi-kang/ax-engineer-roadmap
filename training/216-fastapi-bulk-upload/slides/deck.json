@@ -42,27 +42,27 @@
   ],
   "sections": {
     "p1": {
-      "description": "열한 장 가운데 하나가 틀리면",
+      "description": "한 요청에 여러 장 보내기",
       "start": "list"
     },
     "p2": {
-      "description": "5.7초는 어디서 나오나요",
+      "description": "시간이 오래 걸리는 부분 찾기",
       "start": "wait"
     },
     "p3": {
-      "description": "브라우저가 네 장씩 보내기",
+      "description": "브라우저에서 네 장씩 보내기",
       "start": "sendall"
     },
     "p4": {
-      "description": "줄이는 일은 작업자에게",
+      "description": "크기 줄이기를 작업자에게 맡기기",
       "start": "handoff"
     },
     "p5": {
-      "description": "작업자를 넷으로",
+      "description": "작업자 여러 개 실행하기",
       "start": "workers"
     },
     "p6": {
-      "description": "다른 일에도 쓰기",
+      "description": "다른 기능에 적용하기",
       "start": "sum"
     },
     "intro": {

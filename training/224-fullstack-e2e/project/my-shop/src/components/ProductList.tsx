@@ -3,7 +3,7 @@ import ProductCard from "./ProductCard";
 import SearchBox from "./SearchBox";
 import type { Product } from "../data/products";
 
-const categories = ["전체", "문구", "차", "소품"];
+const categories = ["전체", "문구", "소품"];
 const activeBtn = "rounded-full bg-amber-700 px-4 py-1 font-bold text-white";
 const idleBtn = "rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900";
 

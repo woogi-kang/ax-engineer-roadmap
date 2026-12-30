@@ -70,7 +70,7 @@ const FONT = {
       await p.getByRole("button", { name: "로그인" }).click();
       await p.getByText("어서 오세요").waitFor();
     };
-    // as FastAPI 9강 left it: the order is refused, and the note button leaves nothing
+    // as FastAPI 9강 left it: the order is refused, and the 문구 button leaves nothing
     const old = await open("http://localhost:5181");
     await card(old, "스프링노트").getByRole("button").click();
     await old.getByText("Not authenticated").waitFor();
@@ -116,7 +116,7 @@ const FONT = {
       body: JSON.stringify({ name: "스프링노트", price: 4500, soldOut: true }),
     });
     await card(p, "스프링노트").getByRole("button").click();
-    await p.getByText("스프링노트는 품절이에요").waitFor();
+    await p.getByText("스프링노트 상품은 품절이에요").waitFor();
     await card(p, "스프링노트").screenshot({
       path: path.join(OUT, "soldout.png"),
     });

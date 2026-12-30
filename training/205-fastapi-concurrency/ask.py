@@ -45,10 +45,10 @@ for customer in customers:
 mine = [a for a in answers if a[0] == path]
 if count > 10:
     print(f"가장 빠른 답  {mine[0][1]}  {mine[0][2]:.1f}초")
-    print(f"가장 늦은 답  {mine[-1][1]}  {mine[-1][2]:.1f}초")
+    print(f"가장 늦은 응답  {mine[-1][1]}  {mine[-1][2]:.1f}초")
 else:
     for number, (_, status, seconds) in enumerate(mine, 1):
-        print(f"{number}번째 답  {status}  {seconds:.1f}초")
+        print(f"{number}번째 응답  {status}  {seconds:.1f}초")
 for name, status, seconds in answers:
     if name == other and other != path:
         print(f"{name}  {status}  {seconds:.2f}초")

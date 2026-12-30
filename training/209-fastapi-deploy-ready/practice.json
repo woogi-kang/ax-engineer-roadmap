@@ -1,43 +1,43 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "209-fastapi-deploy-ready/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 FastAPI 서버에 실제로 보낸 결과예요.",
+ "source": "209-fastapi-deploy-ready/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 FastAPI 서버에 실제로 요청을 보낸 결과예요.",
  "cells": [
   {
    "id": "crowd",
    "page": 3,
-   "part": "고객 150명이 오자 500이 나가요",
-   "title": "고객 50명과 150명 보내기",
+   "part": "150명이 동시에 요청하면 나는 오류",
+   "title": "50명과 150명으로 부하 테스트하기",
    "steps": [
     {
      "cmd": "uv run load.py 50 1500 /products/1",
      "out": [
-      "받은 답      200 1500번",
+      "받은 응답      200 1500번",
       "걸린 시간    7.2초, 1초에 209번",
       "가운데 고객  233ms",
       "느린 5%      303ms부터"
      ],
      "cwd": "~/shop-api",
-     "note": "50명까지는 모두 200이에요."
+     "note": "50명일 때는 모두 200이에요."
     },
     {
      "cmd": "uv run load.py 150 1500 /products/1",
      "out": [
-      "받은 답      200 1019번, 500 250번, ReadError 231번",
+      "받은 응답      200 1019번, 500 250번, ReadError 231번",
       "걸린 시간    6.7초, 1초에 224번",
       "가운데 고객  798ms",
       "느린 5%      1046ms부터"
      ],
      "cwd": "~/shop-api",
-     "note": "150명이면 셋 중 하나가 답을 못 받아요. 내 컴퓨터에서 켠 서버에만 해요."
+     "note": "150명이면 셋 중 하나가 실패해요. 내 컴퓨터에서 실행한 서버에만 하세요."
     }
    ]
   },
   {
    "id": "limit",
    "page": 5,
-   "part": "고객 150명이 오자 500이 나가요",
-   "title": "데이터베이스가 받는 연결 수 보기",
+   "part": "150명이 동시에 요청하면 나는 오류",
+   "title": "데이터베이스의 최대 연결 수 조회하기",
    "steps": [
     {
      "cmd": "docker exec my-pg psql -U postgres -c 'SHOW max_connections'",
@@ -48,61 +48,61 @@
       "(1 row)"
      ],
      "cwd": "~/shop-api",
-     "note": "한꺼번에 100개까지예요."
+     "note": "동시에 100개까지 연결할 수 있어요."
     }
    ]
   },
   {
    "id": "stuck",
    "page": 9,
-   "part": "연결을 미리 열어 돌려 쓰기",
-   "title": "풀만 넣고 40명과 60명 보내기",
+   "part": "연결 풀과 세마포어 넣기",
+   "title": "풀만 넣고 40명과 60명으로 테스트하기",
    "steps": [
     {
      "cmd": "uv run load.py 40 40 /products/1",
      "out": [
-      "받은 답      200 40번",
+      "받은 응답      200 40번",
       "걸린 시간    0.1초, 1초에 280번",
       "가운데 고객  91ms",
       "느린 5%      123ms부터"
      ],
      "cwd": "~/shop-api",
-     "note": "40명은 괜찮아요."
+     "note": "40명일 때는 모두 성공해요."
     },
     {
      "cmd": "uv run load.py 60 60 /products/1",
      "out": [
-      "받은 답      500 40번, 200 20번",
+      "받은 응답      500 40번, 200 20번",
       "걸린 시간    5.2초, 1초에 11번",
       "가운데 고객  5140ms",
       "느린 5%      5211ms부터"
      ],
      "cwd": "~/shop-api",
-     "note": "60명이면 5초를 멈췄다가 500이에요."
+     "note": "60명이면 5초 동안 멈췄다가 40번이 500이에요."
     }
    ]
   },
   {
    "id": "turn",
    "page": 12,
-   "part": "연결을 미리 열어 돌려 쓰기",
-   "title": "번호표를 세운 뒤 다시 보내기",
+   "part": "연결 풀과 세마포어 넣기",
+   "title": "세마포어를 넣고 다시 테스트하기",
    "steps": [
     {
      "cmd": "uv run load.py 60 60 /products/1",
      "out": [
-      "받은 답      200 60번",
+      "받은 응답      200 60번",
       "걸린 시간    0.2초, 1초에 269번",
       "가운데 고객  141ms",
       "느린 5%      198ms부터"
      ],
      "cwd": "~/shop-api",
-     "note": "앞에서 멈췄던 60명이에요."
+     "note": "앞에서 5초 동안 멈췄던 테스트예요."
     },
     {
      "cmd": "uv run load.py 150 1500 /products/1",
      "out": [
-      "받은 답      200 1500번",
+      "받은 응답      200 1500번",
       "걸린 시간    4.5초, 1초에 330번",
       "가운데 고객  445ms",
       "느린 5%      486ms부터"
@@ -115,34 +115,34 @@
   {
    "id": "client",
    "page": 14,
-   "part": "켜질 때 한 번 만들어 같이 쓰기",
-   "title": "요청 도구의 자리 수 바꾸기",
+   "part": "서버가 시작할 때 한 번만 만들기",
+   "title": "AsyncClient의 최대 연결 수 늘리기",
    "steps": [
     {
      "cmd": "uv run ask.py 100 /delivery-fees",
      "out": [
       "가장 빠른 답  200  1.0초",
-      "가장 늦은 답  200  3.1초"
+      "가장 늦은 응답  200  3.1초"
      ],
      "cwd": "~/shop-api",
-     "note": "하나를 같이 쓰고 자리가 100개일 때예요."
+     "note": "최대 연결 수가 기본값 100일 때예요."
     },
     {
      "cmd": "uv run ask.py 100 /delivery-fees",
      "out": [
       "가장 빠른 답  200  1.0초",
-      "가장 늦은 답  200  1.2초"
+      "가장 늦은 응답  200  1.2초"
      ],
      "cwd": "~/shop-api",
-     "note": "자리를 300개로 맞춘 뒤예요."
+     "note": "최대 연결 수를 300으로 늘린 뒤예요."
     }
    ]
   },
   {
    "id": "health",
    "page": 25,
-   "part": "데이터베이스가 꺼진 날",
-   "title": "데이터베이스를 껐다 켜며 상태 묻기",
+   "part": "데이터베이스 상태 확인하기",
+   "title": "데이터베이스를 종료하고 /health 확인하기",
    "steps": [
     {
      "cmd": "curl -i localhost:8000/health",
@@ -158,7 +158,7 @@
       "{\"status\":\"ok\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "켜져 있을 때예요."
+     "note": "데이터베이스가 실행 중일 때예요."
     },
     {
      "cmd": "curl -i localhost:8000/health",
@@ -174,7 +174,7 @@
       "{\"detail\":\"데이터베이스에 닿지 않아요\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "docker stop my-pg로 끈 뒤예요."
+     "note": "docker stop my-pg로 종료한 뒤예요."
     },
     {
      "cmd": "curl -i localhost:8000/health",
@@ -190,15 +190,15 @@
       "{\"status\":\"ok\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "docker start my-pg로 켜고 몇 초 뒤예요."
+     "note": "docker start my-pg로 다시 실행하고 몇 초 뒤예요."
     }
    ]
   },
   {
    "id": "proxy",
    "page": 28,
-   "part": "배포한 곳에서 달라지는 것",
-   "title": "프록시가 붙이는 헤더 흉내 내기",
+   "part": "배포 환경에서 달라지는 것",
+   "title": "프록시가 붙이는 헤더를 직접 보내기",
    "steps": [
     {
      "cmd": "curl -i localhost:8000/products/",
@@ -228,26 +228,26 @@
       ""
      ],
      "cwd": "~/shop-api",
-     "note": "https로 바뀌었어요."
+     "note": "location이 https로 시작해요."
     }
    ]
   },
   {
    "id": "workers",
    "page": 32,
-   "part": "배포한 곳에서 달라지는 것",
-   "title": "서버 네 개로 같은 시험 하기",
+   "part": "배포 환경에서 달라지는 것",
+   "title": "서버 프로세스 네 개로 테스트하기",
    "steps": [
     {
      "cmd": "uv run load.py 150 1500 /products/1",
      "out": [
-      "받은 답      200 1500번",
+      "받은 응답      200 1500번",
       "걸린 시간    1.6초, 1초에 910번",
       "가운데 고객  107ms",
       "느린 5%      424ms부터"
      ],
      "cwd": "~/shop-api",
-     "note": "uv run fastapi run --workers 4로 켰어요."
+     "note": "서버는 uv run fastapi run --workers 4로 실행했어요."
     },
     {
      "cmd": "docker exec my-pg psql -U postgres -c \"SELECT count(*) FROM pg_stat_activity WHERE datname = 'shop_demo'\"",
@@ -258,7 +258,7 @@
       "(1 row)"
      ],
      "cwd": "~/shop-api",
-     "note": "서버 네 개에 연결 열 개씩이에요."
+     "note": "서버 네 개가 연결을 10개씩 열었어요."
     }
    ]
   }

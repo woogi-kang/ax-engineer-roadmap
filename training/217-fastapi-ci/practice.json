@@ -6,8 +6,8 @@
   {
    "id": "leak",
    "page": 4,
-   "part": "테스트를 안 돌린 병합 하나",
-   "title": "병합한 코드로 내 주문 보기",
+   "part": "테스트 없이 병합한 PR",
+   "title": "병합한 코드에서 내 주문 조회하기",
    "steps": [
     {
      "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $CUSTOMER\"",
@@ -15,15 +15,15 @@
       "[{\"id\":3,\"productId\":4,\"qty\":1,\"status\":\"접수\",\"productName\":\"가위\"},{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\",\"productName\":\"필통\"},{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\",\"productName\":\"스프링노트\"}]"
      ],
      "cwd": "~/shop-api",
-     "note": "haneul이 시킨 것은 1번 하나예요."
+     "note": "haneul이 주문한 것은 1번 하나예요. 2번과 3번은 다른 사람의 주문이에요."
     }
    ]
   },
   {
    "id": "early",
    "page": 12,
-   "part": "빈 컴퓨터에 없는 것 채우기",
-   "title": "켜자마자 물어보기",
+   "part": "러너에 테스트 환경 만들기",
+   "title": "컨테이너를 시작하고 바로 접속하기",
    "steps": [
     {
      "cmd": "docker run -d --name early-pg -e POSTGRES_PASSWORD=only-for-test -p 5433:5432 postgres:18 > /dev/null; sleep 0.5; docker exec early-pg psql -h localhost -U postgres -c 'SELECT 1'; docker rm -f early-pg > /dev/null",
@@ -32,15 +32,15 @@
       "\tIs the server running on that host and accepting TCP/IP connections?"
      ],
      "cwd": "~/shop-api",
-     "note": "컨테이너는 떴는데 안은 아직 준비 중이에요."
+     "note": "컨테이너는 시작됐지만 PostgreSQL은 아직 접속을 받지 못해요."
     }
    ]
   },
   {
    "id": "up",
    "page": 26,
-   "part": "받아서 켜고, 되돌리기",
-   "title": "새 이미지 켜기",
+   "part": "이미지 실행하고 되돌리기",
+   "title": "새 이미지 실행하기",
    "steps": [
     {
      "cmd": "docker compose up -d",
@@ -57,7 +57,7 @@
       " Container shop-api-app-1 Started"
      ],
      "cwd": "~/shop-api",
-     "note": "서버와 작업자가 함께 켜져요."
+     "note": "서버와 작업자 컨테이너가 함께 실행돼요."
     },
     {
      "cmd": "curl localhost:8000/health",
@@ -65,23 +65,23 @@
       "{\"status\":\"ok\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "데이터베이스까지 닿았어요."
+     "note": "데이터베이스까지 연결됐어요."
     },
     {
      "cmd": "curl localhost:8000/",
      "out": [
-      "{\"message\":\"쇼핑몰 상품 목록 2판이에요\"}"
+      "{\"message\":\"우리 문구 API 버전 2예요\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "새 판의 글자예요."
+     "note": "첫 화면에 새 버전의 문구가 나와요."
     }
    ]
   },
   {
    "id": "back",
    "page": 27,
-   "part": "받아서 켜고, 되돌리기",
-   "title": "앞의 이미지로 되돌리기",
+   "part": "이미지 실행하고 되돌리기",
+   "title": "이전 이미지로 되돌리기",
    "steps": [
     {
      "cmd": "TAG=e8c3a905a2e4e49974b39c0105e965b26499649b docker compose up -d",
@@ -146,7 +146,7 @@
       " Container shop-api-app-1 Started"
      ],
      "cwd": "~/shop-api",
-     "note": "번호는 커밋 번호예요."
+     "note": "TAG에는 이전 커밋의 번호를 적어요."
     },
     {
      "cmd": "curl localhost:8000/",
@@ -154,7 +154,7 @@
       "{\"message\":\"우리 문구 API예요\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "앞 판의 글자가 돌아왔어요."
+     "note": "이전 버전의 문구가 다시 나와요."
     }
    ]
   }

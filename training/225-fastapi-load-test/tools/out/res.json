@@ -47,7 +47,7 @@
   "loadpy": [
    {
     "cmd": "uv run load.py 50 1500 /products",
-    "out": "받은 답      200 1500번\n걸린 시간    2.2초, 1초에 678번\n가운데 고객  72ms\n느린 5%      79ms부터",
+    "out": "받은 응답      200 1500번\n걸린 시간    2.2초, 1초에 678번\n가운데 고객  72ms\n느린 5%      79ms부터",
     "server": []
    }
   ],
@@ -221,7 +221,7 @@
   "e2e_after": [
    {
     "cmd": "npx playwright test",
-    "out": "  ✓  1 e2e/order.spec.ts:23:1 › 데이터베이스의 상품 네 개가 보여요 (974ms)\n  ✓  2 e2e/order.spec.ts:30:1 › 로그인하지 않고 주문하면 안내가 나와요 (786ms)\n  ✓  3 e2e/order.spec.ts:36:1 › 고객의 주문이 출고에 뜨고, 완료하면 사라져요 (2.1s)\n  ✓  4 e2e/order.spec.ts:58:1 › 보는 사이에 품절되면 까닭을 알려 줘요 (1.0s)\n  4 passed (7.7s)",
+    "out": "  ✓  1 e2e/order.spec.ts:23:1 › 데이터베이스의 상품 네 개가 보여요 (974ms)\n  ✓  2 e2e/order.spec.ts:30:1 › 로그인하지 않고 주문하면 안내가 나와요 (786ms)\n  ✓  3 e2e/order.spec.ts:36:1 › 고객의 주문이 출고에 뜨고, 완료하면 사라져요 (2.1s)\n  ✓  4 e2e/order.spec.ts:58:1 › 보는 사이에 품절되면 이유를 알려 줘요 (1.0s)\n  4 passed (7.7s)",
     "server": []
    }
   ],

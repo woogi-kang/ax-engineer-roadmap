@@ -150,7 +150,7 @@ ci("release1", event="push")
 sha1 = git("rev-parse", "HEAD")
 main = open(os.path.join(lab.proj, "main.py")).read()
 lab.facts["root_old"] = re.search(r'"message": "([^"]*)"', main)[1]
-raw_write("main.py", main.replace(lab.facts["root_old"], "쇼핑몰 상품 목록 2판이에요"))
+raw_write("main.py", main.replace(lab.facts["root_old"], "우리 문구 API 버전 2예요"))
 ci("release2", event="push")
 sha2 = git("rev-parse", "HEAD")
 raw_write("main.py", main)
