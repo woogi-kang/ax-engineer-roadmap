@@ -1,0 +1,14 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ✓ src/components/Cart.test.tsx (2 tests) 138ms
+ ✓ src/App.test.tsx (5 tests) 319ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  03:18:54
+   Duration  1.25s (environment 54%, tests 23%, transform 10%, setup 9%, import 4%)
+
+stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
+Error: 서버 응답 오류: 500
+    at loadMenus (/home/me/my-cafe/src/components/MenuList.tsx:47:17)
+[exit 0]

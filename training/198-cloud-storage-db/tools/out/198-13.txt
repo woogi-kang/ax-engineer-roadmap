@@ -1,0 +1,3 @@
+$ docker compose -f compose.db.yaml stop local-db
+$ curl -s http://localhost:8000/menus
+[{"id":1,"name":"아메리카노","price":4500,"soldOut":false},{"id":2,"name":"라떼","price":5000,"soldOut":true},{"id":3,"name":"모카","price":5500,"soldOut":false},{"id":4,"name":"녹차","price":4800,"soldOut":false},{"id":5,"name":"쑥라떼","price":5800,"soldOut":false}]

@@ -1,0 +1,2 @@
+$ uv run ask.py
+KeyError: 'MODEL_URL'

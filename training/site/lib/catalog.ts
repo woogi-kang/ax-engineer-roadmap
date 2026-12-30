@@ -20,6 +20,7 @@ export const subjects: { key: Subject; name: string; logo?: LogoKey }[] = [
   { key: "firebase", name: "Firebase", logo: "firebase" },
   { key: "fastapi", name: "FastAPI", logo: "fastapi" },
   { key: "ai", name: "AI · LLM", logo: "python" },
+  { key: "cloud", name: "AWS · GCP", logo: "cloud" },
 ];
 
 const aliases: Record<LogoKey, string> = {
@@ -37,6 +38,7 @@ const aliases: Record<LogoKey, string> = {
   tailwind: "tailwindcss 테일윈드", react: "리액트", claude: "클로드 하네스 harness agent",
   huggingface: "허깅페이스", ollama: "올라마", mcp: "엠씨피 도구 호출", langchain: "랭체인 랭그래프",
   compare: "", rag: "래그", ops: "", agent: "에이전트",
+  cloud: "cloud aws gcp 아마존 구글 클라우드 배포",
 };
 
 // FastAPI 과목의 강의는 분류가 파이썬이나 웹이라서 과목 이름으로 골라요.

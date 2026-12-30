@@ -1,0 +1,2 @@
+$ uv run ask.py
+NameError: name 'OpenAI' is not defined

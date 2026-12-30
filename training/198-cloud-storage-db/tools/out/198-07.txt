@@ -1,0 +1,4 @@
+$ gcloud storage cp poster.txt gs://club-files/photos/poster.txt
+Copying file://poster.txt to gs://club-files/photos/poster.txt
+  
+

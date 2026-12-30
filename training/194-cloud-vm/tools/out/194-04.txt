@@ -1,0 +1,6 @@
+$ aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PublicIpAddress]' --output table
+-----------------------------------------------------------------
+|                       DescribeInstances                       |
++----------------------+-----------+----------+-----------------+
+|  i-8e0aeb66a734b4cd0 |  t3.micro |  running |  54.214.197.47  |
++----------------------+-----------+----------+-----------------+

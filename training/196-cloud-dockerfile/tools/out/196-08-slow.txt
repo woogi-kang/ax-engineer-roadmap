@@ -1,0 +1,6 @@
+$ docker build -t cafe-api .
+[+] Building 4.6s (9/9) FINISHED                                                               docker:default
+ => [1/4] FROM docker.io/astral/uv:python3.15-trixie-slim@sha256:864fec3566dc96fed76c6cc5aeb3b7d4f508f8  0.0s
+ => CACHED [2/4] WORKDIR /app                                                                            0.0s
+ => [3/4] COPY . .                                                                                       0.0s
+ => [4/4] RUN uv sync --locked --no-dev                                                                  0.7s

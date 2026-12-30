@@ -1,0 +1,21 @@
+$ docker run --rm cafe-api ls -A
+.env
+.env.example
+.gitignore
+.python-version
+.venv
+Dockerfile
+auth.py
+cafe.sql
+conftest.py
+db.py
+main.py
+menus.py
+models.py
+orders.py
+pyproject.toml
+settings.py
+test_auth.py
+test_menus.py
+test_orders.py
+uv.lock

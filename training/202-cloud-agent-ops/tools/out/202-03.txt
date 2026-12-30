@@ -1,0 +1,6 @@
+$ aws ec2 delete-volume --volume-id vol-bf2b20d77b366546b
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteVolume operation: User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: ec2:DeleteVolume
+$ aws ec2 release-address --allocation-id eipalloc-a8f8c654fd1ec645d
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ReleaseAddress operation: User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: ec2:ReleaseAddress

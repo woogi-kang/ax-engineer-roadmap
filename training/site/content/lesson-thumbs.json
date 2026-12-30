@@ -197,5 +197,19 @@
   "210-work-interview": "messages-square",
   "211-choose-task": "split",
   "212-pass-conditions": "clipboard-check",
-  "213-demo-handoff": "handshake"
+  "213-demo-handoff": "handshake",
+  "222-react-testing": "flask-conical",
+  "223-next-e2e": "mouse-pointer-click",
+  "192-cloud-intro": "cloud",
+  "193-cloud-billing": "receipt-text",
+  "194-cloud-vm": "server",
+  "195-cloud-ssh": "key-round",
+  "196-cloud-dockerfile": "package",
+  "197-cloud-deploy": "rocket",
+  "198-cloud-storage-db": "hard-drive",
+  "199-cloud-iam-secrets": "vault",
+  "200-cloud-models": "brain",
+  "201-cloud-agents": "bot",
+  "202-cloud-agent-ops": "shield-check",
+  "203-cloud-choose": "scale"
 }
