@@ -384,10 +384,10 @@
     "htmlSha256": "cd2a7e218f1fd8bed8284b9bc3020a200e008e2beb696f2e2e4996f1c49b34fb"
   },
   "129-python-errors-files/python-errors-files-slides.pdf": {
-    "htmlSha256": "717e1c0a02da87ed372c59df96adc3a32e492b873c8424f63e5338454fbc02de"
+    "htmlSha256": "b2bd337e87b08e9cdcdddf3e31261297dd51ceef09a262c350ad30c993e34fbf"
   },
   "130-http-rest/http-rest-slides.pdf": {
-    "htmlSha256": "341bf983590642f33971fe6679aa720ba6d0e45421f7de759a8bd78e66a8e53d"
+    "htmlSha256": "ec280cad439b04d6f08d9ecaca3ddc60394fe9a47a7b54db559025424d05f46d"
   },
   "extras/react-how-web-works/react-how-web-works-slides.pdf": {
     "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
@@ -525,7 +525,7 @@
     "htmlSha256": "4ba0292453a75ee46f23d1c948b4d606addb721ac5b91a41acf44260ae7e9862"
   },
   "178-retry-idempotency/retry-idempotency-slides.pdf": {
-    "htmlSha256": "01098d45f116619c4710b2257ee1a91a7e28be3d57a4f4b8875ada8d88c0d73e"
+    "htmlSha256": "9b2fe03885c959f38f4446e72192a70bff184436d37ea74d90a4dbdb025c2805"
   },
   "179-classification-metrics/classification-metrics-slides.pdf": {
     "htmlSha256": "d6ad25de6870cd0efbdb0a7d56ab458893197e450dd557ec69eb3664b8bca65d"
@@ -534,25 +534,25 @@
     "htmlSha256": "de81e5c636a6bd0b1a9dc88bd86102bab8916b08167f2404aa407907e323977b"
   },
   "131-fastapi-first/fastapi-first-slides.pdf": {
-    "htmlSha256": "660d31ff7486a3b0b0b7ef79c41370e6d575dec94e2752987d8b4c9bf6ed0822"
+    "htmlSha256": "e29f6b897b83d5dd2c236205d315c8911445916919a38cc50aa8ee69d57159f5"
   },
   "132-fastapi-params/fastapi-params-slides.pdf": {
-    "htmlSha256": "a619e84907799466d65eec0e324d1bc24f1e1b63d950b408fa15494732ce83b7"
+    "htmlSha256": "227fc3365cb94a418be136a33ca788479628c59edb8aa47453b7bf2feeb0fe06"
   },
   "135-fastapi-crud/fastapi-crud-slides.pdf": {
-    "htmlSha256": "6618642425f011a749ad3a42653ab85f9b6d6db246a4b0abe2dd9d6ad2143054"
+    "htmlSha256": "b75bff1d0a22f9997b4e361fb94d3c75196e7b7ecb3d2b8f82d60f41a7447ae7"
   },
   "136-fastapi-postgres/fastapi-postgres-slides.pdf": {
-    "htmlSha256": "eae9dde38a129a7600f424b4f494b48d544513ef42997597cc20d31b76fad9b0"
+    "htmlSha256": "04698f9be4fd87d05115f0e5783ea0006266059e9af4dc44c28c8f9141486399"
   },
   "137-fastapi-frontend/fastapi-frontend-slides.pdf": {
-    "htmlSha256": "5c428b2a5e85bf0bd4df5fc38dfdd1fdbc68dbbc220cf9f831842c0476afef6d"
+    "htmlSha256": "b6805337383206ec7096c2754d0de49beed20bf6f0d686367a5f6d58a2aa2dc5"
   },
   "133-fastapi-body/fastapi-body-slides.pdf": {
-    "htmlSha256": "bc31eeba2c47cc22efcae824cf9a8952f5f2378d006a99704f9ce83a5e5b9332"
+    "htmlSha256": "b8e6571cdaa5f1d3d02dd369b39cbed3ab1578cda1c6dbc186b3b97e046d773b"
   },
   "134-fastapi-errors/fastapi-errors-slides.pdf": {
-    "htmlSha256": "206dc0aa7edc06ad59822116a10998c3985f2c8b32025d2015dcee260552c88a"
+    "htmlSha256": "bf6abc40c828a5197ee552a7b8f34b993c765e7ced1ac90d0eee041703cf58b8"
   },
   "180-why-local-llm/why-local-llm-slides.pdf": {
     "htmlSha256": "0c4b4e2870946d481da107f276dcd0961a4e329e314dddf0cc9f38cea3bf4abb"
@@ -579,31 +579,31 @@
     "htmlSha256": "9c5a1143a4ae7d2d1a86bf718de1679c26cfbc0197cfa548a15311a07debd712"
   },
   "189-fastapi-structure/fastapi-structure-slides.pdf": {
-    "htmlSha256": "ade8282cc8ef93fdf9de3d634c258f76729f6166ee0794c654b03d658044e2b2"
+    "htmlSha256": "74be9de38eb52f2827bb312bd28d2c8aa380c0d00d94d7c7b3971f2334dde9a4"
   },
   "190-fastapi-testing/fastapi-testing-slides.pdf": {
-    "htmlSha256": "d1119dd20c1d78624fa0a5482c7b2f21f48b4169afca459da8be7072fc9e0567"
+    "htmlSha256": "4a56bb7260c18add687ef9f30031120220870a4a8fb3d928ab948bca530f42a0"
   },
   "191-fastapi-auth/fastapi-auth-slides.pdf": {
-    "htmlSha256": "3f1be3dc160b789a96e523f57f1191e8cd49012fa5788268c71d68dde83a458f"
+    "htmlSha256": "18aea0a4db58ed958f8a3803153f0e0c188b4b978c689f76745eb70069eaece3"
   },
   "204-fastapi-orm/fastapi-orm-slides.pdf": {
-    "htmlSha256": "7ea6ffd43dbe1b63fa41f75bbcc7b99a56868815053ef0221dbb2a2f728fc1e3"
+    "htmlSha256": "0621fb6a6b76dfe9a979c8d1eba127f3f4d701a6f8c54fac99ebe4cb8133970f"
   },
   "205-fastapi-concurrency/fastapi-concurrency-slides.pdf": {
-    "htmlSha256": "3e5482d3621c087127f53c64c27185516ec827d4059130d6e5dbfed1a632148e"
+    "htmlSha256": "66c3928517a5f110a5ababc27130c03dca5198816c578988a6390ac2dfbb87a7"
   },
   "206-fastapi-realtime/fastapi-realtime-slides.pdf": {
-    "htmlSha256": "982e6908d981eeccedf89967142bb4ee2919fa8062d32aa93534800d91ef945b"
+    "htmlSha256": "5ea86941386797b0009a9d22d1532f7f15f5de3d72a11c0d272cbf333451fb2b"
   },
   "207-fastapi-redis/fastapi-redis-slides.pdf": {
-    "htmlSha256": "d2084629e0feee8a8a07875960f2bbc0bb9aaf26cf2611821b4b03ee1a67a22a"
+    "htmlSha256": "67f22d13fbb272aa6eda385091c57da83691d8c3382b16b8327ba14d6f15c759"
   },
   "208-fastapi-job-queue/fastapi-job-queue-slides.pdf": {
-    "htmlSha256": "6435425d8ac7d212fe3c266547847afe91895589c0654b3cd6a28fdbe0e3caeb"
+    "htmlSha256": "cb62a5956ae339da60a4098a1a263708f847134cc943941385521a0cf2f92be0"
   },
   "209-fastapi-deploy-ready/fastapi-deploy-ready-slides.pdf": {
-    "htmlSha256": "1bdfb2f524548760068a51766026e5616b5546d36d4f66c40d4ee864ac3ca81c"
+    "htmlSha256": "2aefea6fdf84ff7be55687c9e9fa8af79c8cc7b6db89baf4bcce9dba808cb56c"
   },
   "210-work-interview/work-interview-slides.pdf": {
     "htmlSha256": "ad9b13f7666b95951a042e8b3bdc0366aef89e38094707dd74be51399bf1f0c7"
@@ -618,13 +618,13 @@
     "htmlSha256": "d5a5f34c5a970b620f6df2b86b4d1d5d18e659d6430cc858c92641fc187828ec"
   },
   "214-fastapi-slow-query/fastapi-slow-query-slides.pdf": {
-    "htmlSha256": "531e2473818f1171d96acc62acec814a852d7547e62d8cbe36ce1e07d5f8ef6f"
+    "htmlSha256": "5a14bedda522a46f697a5a09548cc804f8f0d2bb9a64ae0c2e5a54adf0d7db1f"
   },
   "215-fastapi-upload/fastapi-upload-slides.pdf": {
-    "htmlSha256": "b445f55aa703737348184c75725e9df706b247d455cfd0fca3c50aa8da50730c"
+    "htmlSha256": "1926ab1f3adc8c2cc6017b04f18062d4689fb2f399030d12d7290028f5a54078"
   },
   "216-fastapi-bulk-upload/fastapi-bulk-upload-slides.pdf": {
-    "htmlSha256": "ee18ed28c76cc9b224cd641a6ca77b670b9aeb81bbb294f8ee887e5504461d5e"
+    "htmlSha256": "48ef2bb50348983fe7ed2095f587d8bc63a28723d02dd29e88fae4d45de11894"
   },
   "222-react-testing/react-testing-slides.pdf": {
     "htmlSha256": "06bb590001eaac21bcda558c027d903321edf9370f48f933056f68cc0461557e"
@@ -669,10 +669,10 @@
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
   },
   "217-fastapi-ci/fastapi-ci-slides.pdf": {
-    "htmlSha256": "02acf344b09f9bc7c09b879e742e7c5d8b2083218f10761d3a1ffb34a8cf0d98"
+    "htmlSha256": "f8079cf0abcedbc620736d352da2a3226c8e9b0dba0fd869d6f3a825f3186428"
   },
   "218-fastapi-msa/fastapi-msa-slides.pdf": {
-    "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
+    "htmlSha256": "76853abcc9a37950143c8c87dfe83c1ee806d5b8a04737faaa7646099a290d87"
   },
   "220-next-layers/next-layers-slides.pdf": {
     "htmlSha256": "c975e7176448e9de3a8483b0539508e392ade5e6b7162def2f8f7c72ac0dafca"
@@ -687,12 +687,12 @@
     "htmlSha256": "3b3df0b0eabd120013117d34a785c6eccfe98cb48cdb64f3caadbfe6892372f1"
   },
   "224-fullstack-e2e/fullstack-e2e-slides.pdf": {
-    "htmlSha256": "3c20128c1bb0d5d870c95c6a4f2a0ddc4112b863951f668a12acdf576ace1580"
+    "htmlSha256": "fb186823fe23704078328d9c9115c3ccda98a59c2a2c481bb9a92424c5304fcc"
   },
   "225-fastapi-load-test/fastapi-load-test-slides.pdf": {
-    "htmlSha256": "f12edfb06051efe2daa487d457443c393f98668c7b4dcd4a6a335bd77aeb41a8"
+    "htmlSha256": "21234efcd34b4d677245793711a7eb32956eb8da167fea64fcda240e98609d77"
   },
   "227-fastapi-status-codes/fastapi-status-codes-slides.pdf": {
-    "htmlSha256": "0182770ed5c510c031a172194a3bbd49cb61bcefc394249ca3ae2ad3adba1be3"
+    "htmlSha256": "2c80647f0894038e2ccf5f6bcf64adb3b05e084e66ff872e3b5bc8f237b0c392"
   }
 }
