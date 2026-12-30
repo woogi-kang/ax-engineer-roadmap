@@ -44,7 +44,10 @@ app = FastAPI(
 
 def ask_cafe(path, headers=None):
     try:
-        return cafe_api.get(path, headers=headers)
+        res = cafe_api.get(path, headers=headers)
+        if res.is_server_error:
+            res.raise_for_status()
+        return res
     except httpx2.HTTPError:
         raise HTTPException(status_code=503, detail="카페 서버에 물어볼 수 없어요")
 
@@ -92,7 +95,7 @@ def upload_photo(menu_id: int, file: UploadFile, conn=Depends(get_conn, scope="f
 
 @app.get("/photos")
 def read_photos(
-    menuId: list[int] = Query(max_length=200), conn=Depends(get_conn, scope="function")
+    menuId: list[int] = Query(max_length=500), conn=Depends(get_conn, scope="function")
 ):
     sql = f"SELECT {PHOTO_COLS} FROM photos WHERE menu_id = ANY(%s) ORDER BY id"
     return conn.execute(sql, (menuId,)).fetchall()

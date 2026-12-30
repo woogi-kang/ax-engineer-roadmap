@@ -231,6 +231,23 @@
           ],
           "explain": "이름을 바꿀 때는 새 칸을 더하고, 두 칸을 함께 쓰다가, 나중에 옛 칸을 지워요.",
           "page": 28
+        },
+        {
+          "id": "pull-first",
+          "q": "이미지가 새로 올라왔어요. 내 컴퓨터에서 `docker compose up -d`만 쳤더니 옛 화면이 그대로예요. 무엇을 빼먹었나요?",
+          "choices": [
+            "`git pull origin main`",
+            "`docker compose down`",
+            "`docker compose pull`"
+          ],
+          "answer": 2,
+          "notes": [
+            "코드는 이미지 안에 들어 있어요. 내 폴더의 코드는 쓰지 않아요.",
+            "내렸다 켜도 내 컴퓨터에 있는 옛 이미지로 켜져요.",
+            ""
+          ],
+          "explain": "`latest`는 창고에서 새 이미지로 옮겨 가도 내 컴퓨터의 것은 그대로예요. 먼저 받고 켜요.",
+          "page": 26
         }
       ]
     }

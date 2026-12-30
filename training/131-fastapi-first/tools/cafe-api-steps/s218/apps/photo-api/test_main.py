@@ -70,3 +70,8 @@ def test_cannot_send_when_cafe_api_is_off(client, monkeypatch):
     monkeypatch.setattr(main, "cafe_api", pretend(off))
     assert send(client).status_code == 503
     assert client.get("/photos?menuId=1").status_code == 200
+
+
+def test_broken_cafe_api_is_not_an_answer(client, monkeypatch):
+    monkeypatch.setattr(main, "cafe_api", pretend(lambda request: httpx2.Response(500)))
+    assert send(client).status_code == 503

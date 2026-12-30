@@ -21,7 +21,7 @@
 ## 시작하기 전에
 
 - FastAPI 23강 끝의 `~/cafe-api`가 필요해요. **그 폴더는 고치지 않아요.** `~/cafe-msa`에 복사해서 해 봐요.
-- `my-pg`와 `my-redis` 컨테이너를 켜고, 켜 둔 서버와 작업자는 꺼요. `samples` 폴더에 22강의 사진이 있어야 해요. 없으면 `uv run make_photos.py`로 만들어요.
+- `my-pg`와 `my-redis` 컨테이너를 켜고, 켜 둔 서버와 작업자는 꺼요. `samples` 폴더에 22강의 사진이 있어야 해요. 없으면 `uv run make_photos.py 20`으로 만들어요.
 - Windows는 Git Bash에서 치고 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 
 ## 구성
@@ -117,7 +117,7 @@ uv run measure.py http://localhost:8000/board
 
 ### 3. 사진 서버 켜기
 
-데이터베이스를 만들고 사진 표를 옮겨요. `photo_test`는 테스트용이에요.
+데이터베이스를 만들고 사진 표를 옮겨요. `photo_test`는 테스트용이에요. 22강의 작업자가 줄이고 있던 사진이 있다면 다 끝난 다음에 옮겨요.
 
 ```bash
 cd ~/cafe-msa
@@ -139,7 +139,7 @@ uv run pytest
 uv run fastapi run --port 8001
 ```
 
-`6 passed`가 나오고, `curl 'localhost:8001/photos?menuId=1'`에 사진 번호가 나오면 돼요.
+`7 passed`가 나오고, `curl 'localhost:8001/photos?menuId=1'`에 사진 번호가 나오면 돼요. 2번에서 넣은 연습용 줄은 번호만 있고 사진 파일이 없어서 `/photos/번호`로 열면 `500`이에요.
 
 ### 4. 메뉴마다 묻기, 모아서 묻기
 
@@ -277,7 +277,7 @@ python3 tools/start.py && python3 tools/gen.py slides && python3 tools/practice.
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, Pillow 13.0.0, PostgreSQL 18.7, nginx(alpine). 2026년 12월 30일에 Linux에서 실행했어요. 시간은 컴퓨터마다 달라요.
 - 3, 23, 24쪽의 꺼지는 장면은 메모리를 700MB로 묶은 컨테이너예요. 23강의 Dockerfile로 `s215`, `s217`, `photo-api`의 이미지를 만들고 `docker run -m 700m --memory-swap 700m`으로 켰어요. 21강 코드는 연결이 열 개라 사진 열 장을 한꺼번에 펼쳐요. 수업에서 보여 주려면 이미지를 미리 만들어 둬요.
 - 25쪽은 같은 메모리에서 돌고 있는 컨테이너를 `docker restart`로 껐다 켠 결과예요.
-- 사진 서버는 22강의 작업 줄을 옮기지 않았어요. 21강처럼 요청 안에서 줄여요. 22강의 여러 장 올리기 화면은 이 모양에서 못 써요.
+- 사진 서버는 22강의 작업 줄을 옮기지 않았어요. 21강처럼 요청 안에서 줄여요. 답에 `status`가 없어서 22강의 여러 장 올리기 화면은 고치지 않으면 못 써요.
 - 상태 확인을 꼭 통과하게 한 레포에서 `paths`로 건너뛴 워크플로는 기다리는 상태로 남아 병합이 막혀요. 2026년 12월에 GitHub 문서에서 확인했어요. 워크플로는 실제로 돌려 보지 않았어요.
 - Windows와 Mac은 확인하지 못했어요.
 
