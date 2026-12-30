@@ -21,9 +21,9 @@
 
 ## 시작하기 전에
 
-- FastAPI 19강까지 들었으면 돼요. 원래 `~/cafe-api`는 건드리지 않아요. 19강 끝과 같은 코드가 든 [시작 파일](./start/)을 새 폴더 `~/practice/cafe-layers`에 풀어요.
+- FastAPI 19강까지 들었으면 돼요. 19강까지 만든 `~/shop-api`는 건드리지 않아요. 19강 끝과 기능이 같고 상품 대신 카페 메뉴를 쓰는 [시작 파일](./start/)을 새 폴더 `~/practice/cafe-layers`에 풀어요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요. 데이터베이스는 `layers_demo`와 `layers_test`를 새로 만들어 써요.
-- 터미널을 두 개 써요. 하나는 카페 서버, 하나는 명령을 치는 곳이에요. `~/cafe-api`의 서버가 켜져 있으면 먼저 꺼요. 둘 다 8000번을 써요.
+- 터미널을 두 개 써요. 하나는 카페 서버, 하나는 명령을 치는 곳이에요. `~/shop-api`의 서버가 켜져 있으면 먼저 꺼요. 둘 다 8000번을 써요.
 - Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 이 교안의 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요.
 
 ## 구성

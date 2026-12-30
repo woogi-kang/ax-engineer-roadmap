@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.pdf) | [FastAPI 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) | [FastAPI 9강 · React와 Next.js에 붙이기](../137-fastapi-frontend) |
+| [브라우저로 열기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/136-fastapi-postgres/fastapi-postgres-slides.pdf) | [FastAPI 7강 · 상품 CRUD와 REST](../135-fastapi-crud) | [FastAPI 9강 · React와 Next.js에 붙이기](../137-fastapi-frontend) |
 
 <!-- /curriculum:top -->
 
@@ -394,6 +394,6 @@ node ../tools/export.js slides fastapi-postgres-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) · [커리큘럼](../README.md) · [다음: FastAPI 9강 · React와 Next.js에 붙이기 →](../137-fastapi-frontend)
+[← 이전: FastAPI 7강 · 상품 CRUD와 REST](../135-fastapi-crud) · [커리큘럼](../README.md) · [다음: FastAPI 9강 · React와 Next.js에 붙이기 →](../137-fastapi-frontend)
 
 <!-- /curriculum:nav -->

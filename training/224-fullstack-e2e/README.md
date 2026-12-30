@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.html) · [PDF 받기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.pdf) | [FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) | [FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) |
+| [브라우저로 열기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.html) · [PDF 받기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.pdf) | [FastAPI 24강 · 서버를 나눌지 정하기](../218-fastapi-msa) | [FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) |
 
 <!-- /curriculum:top -->
 
@@ -391,6 +391,6 @@ SHOP_API=~/shop-api node tools/shots.js && python3 tools/gen.py slides && python
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) · [커리큘럼](../README.md) · [다음: FastAPI 26강 · 부하 테스트 →](../225-fastapi-load-test)
+[← 이전: FastAPI 24강 · 서버를 나눌지 정하기](../218-fastapi-msa) · [커리큘럼](../README.md) · [다음: FastAPI 26강 · 부하 테스트 →](../225-fastapi-load-test)
 
 <!-- /curriculum:nav -->

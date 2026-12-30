@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.html) · [PDF 받기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.pdf) | [FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) | [FastAPI 7강 · 메뉴 CRUD와 REST](../135-fastapi-crud) |
+| [브라우저로 열기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.html) · [PDF 받기](https://axroadmap.com/decks/134-fastapi-errors/fastapi-errors-slides.pdf) | [FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) | [FastAPI 7강 · 상품 CRUD와 REST](../135-fastapi-crud) |
 
 <!-- /curriculum:top -->
 
@@ -383,6 +383,6 @@ node ../tools/export.js slides fastapi-errors-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) · [커리큘럼](../README.md) · [다음: FastAPI 7강 · 메뉴 CRUD와 REST →](../135-fastapi-crud)
+[← 이전: FastAPI 5강 · POST와 Pydantic으로 주문 받기](../133-fastapi-body) · [커리큘럼](../README.md) · [다음: FastAPI 7강 · 상품 CRUD와 REST →](../135-fastapi-crud)
 
 <!-- /curriculum:nav -->
