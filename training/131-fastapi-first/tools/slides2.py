@@ -188,7 +188,7 @@ for k, (fn_, deco) in enumerate([("home", '@app.get("/")'), ("read_products", '@
 o.append(tag(fx_, 722, "함수 이름이 설명으로 나와요", FN, 2, 26, lead=False))
 o.append(caption(838, "서버를 켠 채로 브라우저 주소창에 127.0.0.1:8000/docs를 입력해요", 3))
 o.append(why("등록한 주소가 문서에도 나와서, 화면 개발자가 코드를 읽지 않고도 요청을 보내 볼 수 있어요.", 4))
-W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. 실행할 때 Documentation at에 나온 주소예요. Swagger UI라는 문서 화면에 우리가 등록한 주소 두 개가 보여요. 오른쪽의 Home과 Read Products는 함수 이름 home과 read_products에서 왔어요. 밑줄은 띄어쓰기로, 각 단어의 첫 글자는 대문자로 바뀌었어요. 코드에 주소를 추가하면 이 화면에도 한 줄이 추가돼요. 2강에서는 API 표를 손으로 적었는데, 여기서는 FastAPI가 코드를 읽어 만들어요. 이 그림은 서버의 실제 openapi.json으로 다시 그렸고, 실제 화면과는 색과 간격이 조금 달라요.")
+W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. 실행할 때 Documentation at에 나온 주소예요. Swagger UI라는 문서 화면에 우리가 등록한 주소 두 개가 보여요. 오른쪽의 Home과 Read Products는 함수 이름 home과 read_products에서 왔어요. 밑줄은 띄어쓰기로, 각 단어의 첫 글자는 대문자로 바뀌었어요. 코드에 주소를 추가하면 이 화면에도 한 줄이 추가돼요. 2강의 API 명세는 사람이 직접 적은 표였지만, 이 화면은 FastAPI가 코드를 읽어 만들어요. 이 그림은 서버의 실제 openapi.json으로 다시 그렸고, 실제 화면과는 색과 간격이 조금 달라요.")
 
 # openapi.json
 o = [sec("openapi")] + H(P6, "/docs는 /openapi.json을 읽어 화면을 그려요")

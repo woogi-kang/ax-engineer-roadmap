@@ -53,7 +53,7 @@ o.append(em.html())
 o.append(em.boxw(4, 4, "soldOut", SRV))
 o.append(tag(984, em.top + 70, "응답 모델 Product의 필드와 대소문자까지 같아야 해요", SRV, 4, 28, lead=False, w=840))
 o.append(why("열 이름은 우리가 코드에 적은 글자예요. 요청으로 바꿀 수 없어서 f-string에 넣어도 안전해요.", 5))
-W("cols", o, "PRODUCT_COLS는 SELECT할 열 목록을 적어 둔 상수예요. sold_out AS \"soldOut\"은 sold_out 열을 soldOut이라는 이름으로 가져오라는 뜻이에요. 그러면 dict_row가 만드는 딕셔너리의 키도 soldOut이 되어 응답 모델 Product의 필드와 맞아요. 큰따옴표를 빼면 PostgreSQL이 이름을 소문자로 바꿔서, 화면 왼쪽처럼 AS soldOut의 결과가 soldout으로 나와요. 이 상태로 API를 실행하면 응답 검사에서 500이 나는데, 7파트에서 확인해요. 바깥 작은따옴표는 파이썬 문자열의 따옴표이고, 안쪽 큰따옴표는 SQL의 따옴표예요. ORDER_COLS는 product_id를 productId로 바꿔요. PRODUCT_COLS는 우리가 코드에 적은 열 이름이고 고객이 보낸 값이 섞이지 않으니 f-string으로 SQL에 넣어도 돼요.")
+W("cols", o, "PRODUCT_COLS는 SELECT할 열 목록을 적어 둔 상수예요. sold_out AS \"soldOut\"은 sold_out 열을 soldOut이라는 이름으로 가져오라는 뜻이에요. 그러면 dict_row가 만드는 딕셔너리의 키도 soldOut이 되어 응답 모델 Product의 필드와 맞아요. 큰따옴표를 빼면 PostgreSQL이 이름을 소문자로 바꿔서, 화면 왼쪽처럼 AS soldOut의 결과가 soldout으로 나와요. 이 상태로 API를 실행하면 응답 검사에서 500이 나는데, 7파트에서 확인해요. 바깥 작은따옴표는 파이썬 문자열의 따옴표이고, 안쪽 큰따옴표는 SQL의 따옴표예요. ORDER_COLS는 product_id를 productId로 바꿔요. PRODUCT_COLS는 우리가 코드에 적은 열 이름이고 요청으로 받은 값이 섞이지 않으니 f-string으로 SQL에 넣어도 돼요.")
 
 # WHERE price <= %s
 o = [sec("where")] + head(P5, "maxPrice 값은 %s 자리에 튜플로 넘겨요")
@@ -180,7 +180,7 @@ o.append(ts.box(3, ts.find("'만년'필'"), "'만년'필'", RED))
 cp, op, _ = cmdout("percent", "curl -i -X POST localhost:8000/products")
 body_ok = kinds(op)[-1][1]
 o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 26}px;width:1728px;font-size:28px;font-weight:700;color:{INK}", "%s로 넘기면 같은 이름이 그대로 저장돼요 → " + f'<span style="font-family:{MONO};font-size:26px;color:{SRV}">{e(body_ok)}</span>', rise(4)))
-W("inject", o, "이번에는 값을 %s로 넘기지 않고 '{body.name}'처럼 f-string으로 SQL에 넣어 봤어요. 지우개처럼 평범한 이름은 저장돼요. 하지만 작은따옴표가 든 만년'필을 보내면 PostgreSQL이 '만년'에서 문자열이 끝난 것으로 읽어서 문법 오류로 500이 나요. 셸에서는 작은따옴표 안에 작은따옴표를 적기 어려워서 JSON의 \\u0027로 보냈어요. 이름 대신 SQL 문장을 끼워 넣어 데이터를 지우거나 훔치는 공격이 SQL 9강에서 본 SQL 인젝션이에요. %s로 넘기면 psycopg가 값을 SQL과 따로 보내서 만년'필도 이름 그대로 저장돼요. 고객이 보낸 값은 항상 %s로 넘기고, f-string에는 PRODUCT_COLS처럼 코드에 적어 둔 이름만 넣어요. 서버 기록은 마지막 세 줄만 옮겼어요.")
+W("inject", o, "이번에는 값을 %s로 넘기지 않고 '{body.name}'처럼 f-string으로 SQL에 넣어 봤어요. 지우개처럼 평범한 이름은 저장돼요. 하지만 작은따옴표가 든 만년'필을 보내면 PostgreSQL이 '만년'에서 문자열이 끝난 것으로 읽어서 문법 오류로 500이 나요. 셸에서는 작은따옴표 안에 작은따옴표를 적기 어려워서 JSON의 \\u0027로 보냈어요. 이름 대신 SQL 문장을 끼워 넣어 데이터를 지우거나 훔치는 공격이 SQL 9강에서 본 SQL 인젝션이에요. %s로 넘기면 psycopg가 값을 SQL과 따로 보내서 만년'필도 이름 그대로 저장돼요. 요청으로 받은 값은 항상 %s로 넘기고, f-string에는 PRODUCT_COLS처럼 코드에 적어 둔 이름만 넣어요. 서버 기록은 마지막 세 줄만 옮겼어요.")
 
 # =====================================================================================================================
 # Part 6: transactions and the foreign key

@@ -99,7 +99,7 @@
   "load": [
    {
     "cmd": "curl -O https://axroadmap.com/decks/136-fastapi-postgres/shop.sql",
-    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100   635  100   635    0     0   133k      0 --:--:-- --:--:-- --:--:--  155k"
+    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100   650  100   650    0     0   133k      0 --:--:-- --:--:-- --:--:--  155k"
    },
    {
     "cmd": "ls",
@@ -107,7 +107,7 @@
    },
    {
     "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql",
-    "out": "DROP TABLE\nDROP TABLE\nNOTICE:  table \"orders\" does not exist, skipping\nNOTICE:  table \"products\" does not exist, skipping\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4"
+    "out": "NOTICE:  table \"orders\" does not exist, skipping\nDROP TABLE\nNOTICE:  table \"products\" does not exist, skipping\nDROP TABLE\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4"
    },
    {
     "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql",
@@ -120,7 +120,7 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"\\d orders\"",
-    "out": "                          Table \"public.orders\"\n Column  |  Type   | Collation | Nullable |           Default            \n---------+---------+-----------+----------+------------------------------\n id      | integer |           | not null | generated always as identity\n product_id | integer |           | not null | \n qty     | integer |           | not null | \n status  | text    |           | not null | '접수'::text\nIndexes:\n    \"orders_pkey\" PRIMARY KEY, btree (id)\nCheck constraints:\n    \"orders_qty_check\" CHECK (qty >= 1 AND qty <= 10)\nForeign-key constraints:\n    \"orders_product_id_fkey\" FOREIGN KEY (product_id) REFERENCES products(id)"
+    "out": "                           Table \"public.orders\"\n   Column   |  Type   | Collation | Nullable |           Default            \n---------+---------+-----------+----------+------------------------------\n id         | integer |           | not null | generated always as identity\n product_id | integer |           | not null | \n qty        | integer |           | not null | \n status     | text    |           | not null | '접수'::text\nIndexes:\n    \"orders_pkey\" PRIMARY KEY, btree (id)\nCheck constraints:\n    \"orders_qty_check\" CHECK (qty >= 1 AND qty <= 10)\nForeign-key constraints:\n    \"orders_product_id_fkey\" FOREIGN KEY (product_id) REFERENCES products(id)"
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT id, sold_out AS soldOut FROM products WHERE id = 2'",
@@ -349,7 +349,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-api/main.py\", line 52, in read_products",
      "    return conn.execute(f\"SELECT {PRODUCT_COLS} FROM products ORDER BY id\").fetchall()",
-     "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
      "    raise ex.with_traceback(None)",
      "psycopg.OperationalError: the connection is closed"
@@ -749,7 +749,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-api/main.py\", line 119, in create_order",
      "    print(\"주문 들어옴:\", new[\"product_id\"])",
-     "                          ~~~^^^^^^^^^^^",
+     "                          ~~~^^^^^^^^^^^^^^",
      "KeyError: 'product_id'"
     ]
    },
@@ -796,7 +796,7 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'",
-    "out": " id | product_id | qty | status \n----+---------+-----+--------\n  2 |       1 |   2 | 접수\n(1 row)",
+    "out": " id | product_id | qty | status \n----+---------+-----+--------\n  2 |          1 |   2 | 접수\n(1 row)",
     "server": []
    },
    {
@@ -942,7 +942,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-api/main.py\", line 91, in delete_product",
      "    row = conn.execute(sql, (product_id,)).fetchone()",
-     "          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^",
+     "          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
      "    raise ex.with_traceback(None)",
      "psycopg.errors.ForeignKeyViolation: update or delete on table \"products\" violates foreign key constraint \"orders_product_id_fkey\" on table \"orders\"",
@@ -1388,7 +1388,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-api/main.py\", line 52, in read_products",
      "    return conn.execute(f\"SELECT {PRODUCT_COLS} FROM products ORDER BY id\").fetchall()",
-     "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
      "    raise ex.with_traceback(None)",
      "psycopg.errors.UndefinedTable: relation \"products\" does not exist",
@@ -1500,7 +1500,7 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM orders\"",
-    "out": " id | product_id | qty | status \n----+---------+-----+--------\n  1 |       5 |   1 | 접수\n(1 row)"
+    "out": " id | product_id | qty | status \n----+---------+-----+--------\n  1 |          5 |   1 | 접수\n(1 row)"
    }
   ],
   "lesson2": [

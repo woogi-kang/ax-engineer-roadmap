@@ -95,7 +95,7 @@ flowchart LR
     V -->|"/products<br/>서버끼리 전달"| F["FastAPI :8000"]
 ```
 
-화면은 5173번의 Vite 개발 서버에서 받았어요. 상품도 5173번에 요청하고 Vite가 FastAPI에 전달하게 하면, 같은 출처로 보낸 요청이라 브라우저가 검사하지 않아요. React 13강에서는 `/api/products.json`이라는 경로를 그대로 전달했지만, FastAPI의 주소에는 `/api`가 없으니 `rewrite`로 `/api`를 빼고 전달해요. 서버 코드는 고치지 않아요.
+화면은 5173번의 Vite 개발 서버에서 받았어요. 상품도 5173번에 요청하고 Vite가 FastAPI에 전달하게 하면, 같은 출처로 보낸 요청이라 브라우저가 검사하지 않아요. React 13강의 proxy는 경로를 그대로 전달했지만, FastAPI의 주소에는 `/api`가 없으니 `rewrite`로 `/api`를 빼고 전달해요. 서버 코드는 고치지 않아요.
 
 ```ts
 // my-shop/vite.config.ts
@@ -214,7 +214,7 @@ docker exec -i my-pg psql -U postgres -d shop_demo < ~/shop-start/shop-api/shop.
 
 ### 2. CORS 오류 확인하기 (1파트)
 
-VS Code에서 `my-shop` 폴더를 열어요. `src/components/ProductList.tsx`의 `loadProducts`에서 `fetch` 한 줄을 아래처럼 바꿔요. `{ cache: "no-cache" }`도 지워요.
+VS Code에서 `my-shop` 폴더를 열어요. 시작 파일이 요청하는 `/api/products.json`은 FastAPI에 없어서 아직 상품이 나오지 않아요. `src/components/ProductList.tsx`의 `loadProducts`에서 `fetch` 한 줄을 아래처럼 바꿔요. `{ cache: "no-cache" }`도 지워요.
 
 ```tsx
         const res = await fetch("http://localhost:8000/products");
@@ -297,7 +297,7 @@ function ProductCard({ id, name, price, soldOut, onAdd }: ProductCardProps) {
       )}
 ```
 
-스프링노트의 주문을 누르면 카드 아래에 "1번 주문을 받았어요"가 나오고 위쪽의 장바구니가 1개로 바뀌어요. 버튼이 보내는 요청을 curl로도 보내요.
+`my-cafe`를 5173번에서 실행했을 때 담은 상품이 장바구니에 남아 있으면 비우기를 먼저 눌러요. 브라우저가 출처마다 장바구니를 저장해서 같은 5173번인 `my-shop`에도 나와요. 이제 스프링노트의 주문을 누르면 카드 아래에 "1번 주문을 받았어요"가 나오고 위쪽의 장바구니가 1개로 바뀌어요. 버튼이 보내는 요청을 curl로도 보내요.
 
 ```bash
 curl -i -X POST localhost:5173/api/orders -H "Content-Type: application/json" -d '{"productId": 1, "qty": 1}'
@@ -333,7 +333,7 @@ curl -i -X POST localhost:8000/products -H "Content-Type: application/json" -d '
 
 `201 Created`와 `{"id":5,"name":"지우개","price":5200,"soldOut":false}`가 와요.
 
-이어서 `PUT /products/2`로 볼펜의 `soldOut`을 `false`로 바꾸고 새로고침하면 볼펜에도 주문 버튼이 생겨요. 화면을 그대로 둔 채 `soldOut`을 다시 `true`로 바꾼 뒤 볼펜의 주문을 누르면, `400`과 함께 "볼펜 상품은 품절이에요"가 나와요.
+이어서 `PUT /products/2`로 볼펜의 `soldOut`을 `false`로 바꾸고(명령은 28쪽) 새로고침하면 볼펜에도 주문 버튼이 생겨요. 화면을 그대로 둔 채 `soldOut`을 다시 `true`로 바꾼 뒤 볼펜의 주문을 누르면, `400`과 함께 "볼펜 상품은 품절이에요"가 나와요.
 
 ## 명령어 요약
 
@@ -375,7 +375,7 @@ fastapi-frontend-slides.html  배포용 HTML. 같은 이름의 .pdf는 슬라이
 
 `tools/setup.sh`, `tools/demo.py`, `tools/gen.py slides`, `tools/layout_check.py slides`, `tools/verify.py` 차례로 실행한 다음 `../tools`의 `check.js`, `build_player.js`, `export.js`로 HTML과 PDF를 만들어요.
 
-- 시작 코드는 8강 완성 코드이고, 완성 코드와의 차이는 `CORSMiddleware` 불러오기 한 줄과 `add_middleware` 일곱 줄이에요. `demo.py`는 `shop.sql`로 `products`와 `orders` 테이블을 지우고 다시 만드니, 수업용 데이터가 있는 데이터베이스에서는 실행하지 마세요. 27~29쪽은 한 데이터베이스를 이어서 써요. 포트나 컨테이너가 다르면 `API_PORT`, `VITE_PORT`, `NEXT_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
+- 시작 코드는 8강 완성 코드이고, 완성 코드와의 차이는 `CORSMiddleware` 불러오기 한 줄과 `add_middleware` 여섯 줄이에요. `demo.py`는 `shop.sql`로 `products`와 `orders` 테이블을 지우고 다시 만드니, 수업용 데이터가 있는 데이터베이스에서는 실행하지 마세요. 27~29쪽은 한 데이터베이스를 이어서 써요. 포트나 컨테이너가 다르면 `API_PORT`, `VITE_PORT`, `NEXT_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
 - 끝에 `/`를 붙인 `allow_origins`(23쪽)와 맨 아래에 둔 `add_middleware`(26쪽)는 `demo.py`가 완성 코드를 고쳐서 실행한 서버예요.
 - 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1, Node.js v26.14.0, Vite 8.4.5, React 19.3.1, Next.js 16.5.1(Turbopack).
 - 2026-12-23에 `postgres:18` 컨테이너(PostgreSQL 18.6)로 터미널 출력을 모두 다시 실행했어요. 실제 포트는 8031, 5181, 3031, 55480이었고 슬라이드에는 8000, 5173, 3000, 5432로 적었어요. 경로는 `/Users/haneul`로 맞췄어요.

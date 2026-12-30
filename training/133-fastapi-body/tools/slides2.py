@@ -146,7 +146,7 @@ P6 = "6. fetch와 앞 강의 비교"
 
 o = [sec("fetch")] + head(P6, "2강의 fetch 코드로 우리 서버에 주문해요")
 cl = NR["post"]["code"].rstrip("\n").split("\n")
-ef = Ed(96, 196, 1060, cl, fname="main.js", fs=24, start=1, path="web › main.js", lang="JS")
+ef = Ed(96, 196, 1060, cl, fname="main.js", fs=24, start=1, path="http-lab › main.js", lang="JS")
 o.append(ef.html())
 iM, iH, iB = ef.find("method"), ef.find("headers"), ef.find("body")
 o.append(ef.tint(1, iM, 1, REQ, 0.3))
@@ -168,7 +168,7 @@ W("fetch", o, "2강에서 연습 서버에 주문을 보낸 fetch 코드를 고�
 
 o = [sec("fetch422")] + head(P6, "fetch로 받은 422는 res.ok로 확인해요")
 cl = NR["bad"]["code"].rstrip("\n").split("\n")
-eb = Ed(96, 196, 1060, cl, fname="main.js", fs=26, lh=1.7, start=1, path="web › main.js", lang="JS")
+eb = Ed(96, 196, 1060, cl, fname="main.js", fs=26, lh=1.7, start=1, path="http-lab › main.js", lang="JS")
 o.append(eb.html())
 iB = eb.find("body")
 x_, y_, w_, h_ = eb.word(iB, "qty: 50")

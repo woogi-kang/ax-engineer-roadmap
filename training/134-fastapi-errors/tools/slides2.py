@@ -59,7 +59,7 @@ o.append(table(96, 210, 1728, cols, [list(r) for r in RT], 26, 140,
 need("throw", "code", tw("  status_code=404,", 22), 498 - 16)
 need("throw", "code2", tw('throw new Error("설명")', 22), 470 - 16)
 o.append(caption(930, "HTTPException은 FastAPI가 처리하기 때문에 우리 코드에 try를 쓰지 않아요", 2, INK, 28))
-W("throw", o, "1강에서 raise를 처음 배울 때 자바스크립트 10강의 throw와 비교했어요. raise HTTPException도 오류를 일으키고 아래 줄을 실행하지 않는다는 점은 같아요. 처리하는 곳이 달라요. 자바스크립트는 catch, 1강의 파이썬은 except에서 오류를 처리했고, 처리하는 코드가 없으면 프로그램이 멈췄어요. HTTPException은 우리가 try를 쓰지 않아도 FastAPI가 응답으로 바꿔요. 서버는 그 요청에만 404를 보내고 다음 요청을 계속 처리해요. HTTPException을 처리하는 코드를 직접 만드는 방법도 있지만 이 수업에서는 다루지 않아요.")
+W("throw", o, "1강에서 raise를 처음 배울 때 자바스크립트 10강의 throw와 비교했어요. raise HTTPException도 오류를 일으키고 아래 줄을 실행하지 않는다는 점은 같아요. 처리하는 곳이 달라요. 자바스크립트는 catch, 1강의 파이썬은 except에서 오류를 처리했고, 처리하는 코드가 없으면 프로그램이 멈췄어요. HTTPException은 우리가 try를 쓰지 않아도 FastAPI가 응답으로 바꿔요. 서버는 그 요청에만 404를 보내고 다음 요청을 계속 처리해요. 오류를 응답으로 바꾸는 함수를 직접 만드는 방법은 FastAPI 27강에서 배워요.")
 
 # =====================================================================================================================
 # Part 5: errors and traps

@@ -165,7 +165,7 @@ curl -w '\n%{time_total}초\n' localhost:8000/orders -H "$AUTH" --json "$ORDER"
 `orders.py`에서 세 군데를 고쳐요(6쪽).
 
 1. 첫 줄을 `from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException`으로 바꿔요.
-2. `create_order`의 매개변수 `order: OrderIn,` 다음 줄에 `tasks: BackgroundTasks,`를 추가해요.
+2. `create_order`의 매개변수에서 `order: OrderIn,` 바로 뒤, `user=` 앞에 `tasks: BackgroundTasks,`를 추가해요.
 3. 함수 끝의 `conn.commit()`과 `send_receipt(…)` 두 줄을 `tasks.add_task(send_receipt, saved["id"])` 한 줄로 바꿔요. `send_receipt` 뒤에 괄호를 붙이지 마세요.
 
 같은 주문을 다시 보내면 0.1초 안에 응답이 와요. 이번에는 주문 세 건을 넣고 바로 서버를 강제 종료해요. 메일을 만드는 2초 안에 종료해야 하니 두 줄을 한꺼번에 붙여 넣어요.

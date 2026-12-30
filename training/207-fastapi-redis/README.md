@@ -136,7 +136,7 @@ docker run --name my-redis -p 6379:6379 -d redis:8
 docker exec -it my-redis redis-cli
 ```
 
-이 Redis에는 비밀번호가 없어요. 회사나 학교 와이파이처럼 여러 사람이 쓰는 네트워크에서는 `-p 127.0.0.1:6379:6379`로 실행하세요. `redis-cli`에 접속해 `127.0.0.1:6379>`가 보이면 아래 명령을 한 줄씩 입력해요. `set`을 실행하고 5초가 지난 뒤 `get`을 입력하면 `(nil)`이 나와요.
+이 Redis에는 비밀번호가 없어요. 회사나 학교 와이파이처럼 여러 사람이 쓰는 네트워크에서는 `-p 127.0.0.1:6379:6379`로 실행하세요. `redis-cli`에 접속해 `127.0.0.1:6379>`가 보이면 아래 명령을 한 줄씩 입력해요. `set`을 실행하고 5초가 지난 뒤 `get`을 입력하면 `(nil)`이 나와요. 슬라이드 10~11쪽의 `try_redis.py`와 `try_list.py`는 파이썬에서 같은 명령을 호출해 보는 연습 파일이에요. 쇼핑몰 코드에서는 쓰지 않으니 만들지 않아도 돼요.
 
 ```text
 set note 4500 ex 5
@@ -345,7 +345,8 @@ curl -O "https://axroadmap.com/decks/207-fastapi-redis/{conftest.py,test_cache.p
 uv run pytest
 ```
 
-### 변형: 배송비 30초 저장하기
+### 변형: 캐시를 지우지 않고 테스트하기, 배송비 저장하기
+
 `clear_products`에서 `forget("products")`를 지우면 어떤 테스트가 실패할지 먼저 적고 `uv run pytest`를 실행해요. `test_change_clears_cache` 하나가 실패해요. 확인한 뒤 되돌려요. 더 해 보려면 `GET /delivery-fees`의 응답을 30초 동안 저장해요. 택배사 세 곳이 모두 응답했을 때만 저장하고, `async def` 안이므로 `await asyncio.to_thread(load, "fees")`처럼 호출해요.
 
 ## 명령어 요약

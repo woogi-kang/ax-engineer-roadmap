@@ -73,7 +73,7 @@ flowchart LR
 
 ### 필요한 이유 (27쪽)
 
-모델을 쓰지 않아도 1강에서 배운 `json.loads`와 `if`로 본문을 검사할 수 있어요. 같은 본문 여섯 개를 직접 작성한 함수와 `OrderIn`에 넣어 비교했어요.
+모델을 쓰지 않아도 1강에서 배운 `json.loads`와 `if`로 본문을 검사할 수 있어요. 직접 작성한 함수(코드는 슬라이드 27쪽)와 `OrderIn`에 같은 본문 여섯 개를 넣어 비교했어요.
 
 | 보낸 본문 | 직접 작성한 함수 (18줄) | `OrderIn` (3줄) |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ def create_order(order: OrderIn):
 }
 ```
 
-`detail`은 리스트이고 막힌 필드마다 항목이 하나씩 들어 있어요. 먼저 `loc`로 위치를, `type`으로 이유를 확인하세요. 이 응답은 본문(`body`)에 `productId`가 없다는 뜻이에요. 화면에서 `fetch`로 보내도 같은 응답이 오니, `res.ok`가 `false`이면 `detail`을 읽어요.
+`detail`은 리스트이고 막힌 필드마다 항목이 하나씩 들어 있어요. 먼저 `loc`로 위치를, `type`으로 이유를 확인하세요. 이 응답은 본문(`body`)에 `productId`가 없다는 뜻이에요. 화면에서 `fetch`로 보내도 같은 응답이 오니, `res.ok`가 `false`이면 `detail`을 읽어요. 2강의 `~/http-lab/main.js`를 고쳐서 확인하는 코드는 24~25쪽에 있어요.
 
 `type`이 `model_attributes_type`이면 헤더부터 확인해요. `Content-Type: application/json`이 빠지면 본문이 맞아도 FastAPI가 JSON으로 읽지 않아요. 2강의 연습 서버는 이때 `415`로 응답했어요. 문자열 `"2"`를 보냈을 때도 두 서버의 응답이 달라요. 연습 서버는 `400`으로 막았지만, Pydantic은 정수 2로 바꿔서 받아요.
 

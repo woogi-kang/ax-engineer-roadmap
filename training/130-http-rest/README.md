@@ -275,7 +275,7 @@ curl "localhost:8000/products?maxPrice=5000"
 
 ### 5. fetch로 주문 만들기
 
-서버를 실행해 둔 채 `~/http-lab`에 `main.js`를 만들고 `node main.js`로 실행해요.
+서버를 실행해 둔 채 `~/http-lab`에 `main.js`를 만들고 그 폴더에서 `node main.js`로 실행해요.
 
 ```js
 async function main() {
@@ -378,7 +378,7 @@ tools/practice.py     실습 셀 정의. shop_server.py의 처리 코드로 실�
 http-rest-slides.*    배포용 HTML과 PDF
 ```
 
-`tools/demo.py`는 연습 서버를 `uv run shop_server.py`로 실행하고 요청을 보내 출력을 모아요. curl 8.5.0, uv 0.14.0, Python 3.15.3, Node.js v26.15.1, zsh 5.9를 썼고, 터미널 경로는 `/Users/haneul/http-lab`으로 맞췄어요. Mac의 curl은 버전이 달라서 `-v`의 `*` 줄이 조금 다를 수 있어요. 3쪽의 501은 React 13강의 `http.server`에 실제로 보낸 결과이고, 응답으로 온 HTML 본문 21줄은 생략했어요. Windows 명령은 실행해 보지 않았어요. 아래 명령은 이 폴더에서 실행해요. 검사, HTML, PDF는 [tools/](../tools)의 공용 도구로 만들어요.
+`tools/demo.py`는 연습 서버를 `uv run shop_server.py`로 실행하고 요청을 보내 출력을 모아요. curl 8.5.0, uv 0.14.0, Python 3.15.3, Node.js v26.15.1, zsh 5.9를 썼고, 터미널 경로는 `/Users/haneul/http-lab`으로 맞췄어요. Mac의 curl은 버전이 달라서 `-v`의 `*` 줄이 조금 다를 수 있어요. 3쪽의 501은 React 13강의 `http.server`에 실제로 보낸 결과이고, 응답으로 온 HTML 본문 18줄은 생략했어요. Windows 명령은 실행해 보지 않았어요. 아래 명령은 이 폴더에서 실행해요. 검사, HTML, PDF는 [tools/](../tools)의 공용 도구로 만들어요.
 
 ```bash
 python3 tools/demo.py

@@ -209,7 +209,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-msa/apps/shop-api/board.py\", line 25, in read_board",
      "    for photo in ask_photos([product[\"id\"] for product in products]):",
-     "                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-msa/apps/shop-api/board.py\", line 15, in ask_photos",
      "    res = photo_api.get(\"/photos\", params={\"productId\": product_ids})",
      "  File \"/Users/haneul/shop-msa/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1122, in get",
@@ -395,7 +395,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-msa/apps/shop-api/board.py\", line 25, in read_board",
      "    for photo in ask_photos([product[\"id\"] for product in products]):",
-     "                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-msa/apps/shop-api/board.py\", line 15, in ask_photos",
      "    res = photo_api.get(\"/photos\", params={\"productId\": product_ids})",
      "  File \"/Users/haneul/shop-msa/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1122, in get",
@@ -546,7 +546,7 @@
   "tests": [
    {
     "cmd": "uv run pytest",
-    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-msa/apps/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.17.0\ncollecting ... \rcollected 59 items\n\ntest_auth.py .........                                                                       [ 15%]\ntest_board.py ....                                                                           [ 22%]\ntest_cache.py .....                                                                          [ 30%]\ntest_chat.py ...                                                                             [ 35%]\ntest_delivery.py ....                                                                        [ 42%]\ntest_health.py ..                                                                            [ 45%]\ntest_jobs.py .....                                                                           [ 54%]\ntest_packing.py ....                                                                         [ 61%]\ntest_products.py .......                                                                        [ 72%]\ntest_order_pages.py .......                                                                  [ 84%]\ntest_orders.py .......                                                                       [ 96%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 59 passed in 15.56s ========================================",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-msa/apps/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.17.0\ncollecting ... \rcollected 59 items\n\ntest_auth.py .........                                                                       [ 15%]\ntest_board.py ....                                                                           [ 22%]\ntest_cache.py .....                                                                          [ 30%]\ntest_chat.py ...                                                                             [ 35%]\ntest_delivery.py ....                                                                        [ 42%]\ntest_health.py ..                                                                            [ 45%]\ntest_jobs.py .....                                                                           [ 54%]\ntest_order_pages.py .......                                                                  [ 66%]\ntest_orders.py .......                                                                       [ 77%]\ntest_packing.py ....                                                                         [ 84%]\ntest_products.py .......                                                                     [ 96%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 59 passed in 15.56s ========================================",
     "server": []
    },
    {

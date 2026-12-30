@@ -160,11 +160,11 @@ o.append(label(1292, 276, "/products", REQ, 2, 22))
 o.append(small_label(520, 470, "같은 출처 · 검사 없음", GR, 1, 24))
 o.append(small_label(1190, 470, "서버끼리 · 검사 없음", GR, 2, 24))
 cols = [("", 200), ("화면 코드의 fetch", 420), ("Vite가 전달하는 주소", 1108)]
-RW = [("React 13강", '"/api/products.json"', "http://localhost:8000/api/products.json  (파이썬 http.server)"),
-      ("이번 강의", '"/api/products"', "http://localhost:8000/products  (FastAPI, /api를 빼고)")]
+RW = [("시작 파일", '"/api/products.json"', "http://localhost:8000/api/products.json  (파이썬 http.server)"),
+      ("고친 뒤", '"/api/products"', "http://localhost:8000/products  (FastAPI, /api를 빼고)")]
 o.append(table(96, 580, 1728, cols, [[e(c) for c in r] for r in RW], 28, 88, colors={(1, 0): MID, (1, 2): SRV}, mono_cols=(1, 2), attrs=fade(4)))
-o.append(caption(850, "React 13강과 달리, 전달하기 전에 경로에서 /api를 빼요", 5, SUB, 28))
-W("proxy_big", o, "첫 번째 방법은 React 13강에서 쓴 Vite proxy예요. 화면 코드는 화면을 받은 5173번에만 요청해요. 같은 출처라서 브라우저가 검사하지 않아요. 5173번에서 실행 중인 Vite 개발 서버가 /api로 시작하는 요청을 받아 8000번에 전달해요. 이 구간은 서버끼리 주고받아서 역시 검사가 없어요. React 13강의 파이썬 서버에는 api 폴더가 있어서 /api/products.json을 그대로 전달해도 파일을 찾았어요. FastAPI의 주소는 /products라서, 전달할 때 앞의 /api를 빼야 해요. 서버 코드는 바꾸지 않아요.")
+o.append(caption(850, "시작 파일의 proxy는 React 13강처럼 경로를 그대로 전달해요. 여기서는 /api를 빼고 전달해요", 5, SUB, 28))
+W("proxy_big", o, "첫 번째 방법은 React 13강에서 쓴 Vite proxy예요. 화면 코드는 화면을 받은 5173번에만 요청해요. 같은 출처라서 브라우저가 검사하지 않아요. 5173번에서 실행 중인 Vite 개발 서버가 /api로 시작하는 요청을 받아 8000번에 전달해요. 이 구간은 서버끼리 주고받아서 역시 검사가 없어요. React 13강의 파이썬 서버에는 api 폴더가 있어서 /api가 붙은 경로를 그대로 전달해도 파일을 찾았어요. FastAPI의 주소는 /products라서, 전달할 때 앞의 /api를 빼야 해요. 서버 코드는 바꾸지 않아요.")
 
 o = [sec("proxy_code")] + H(P3, "/api를 빼고 전달하는 vite.config.ts 설정")
 vc = res_file("my-shop/vite.config.ts")
@@ -205,7 +205,7 @@ W("proxy_curl", o, "ProductList.tsx의 fetch 주소를 /api/products로 바꾸�
 # =====================================================================================================================
 P4 = "4. 방법 2: CORSMiddleware"
 
-o = [sec("cors_code")] + H(P4, "허용 헤더를 붙이려고 main.py에 추가하는 여덟 줄")
+o = [sec("cors_code")] + H(P4, "허용 헤더를 붙이려고 main.py에 추가하는 코드")
 L137 = RES["main"]["s137"].rstrip("\n").split("\n")
 pick = [0, 1, 2, 3, 4, None] + list(range(11, 19))
 lines_ = [L137[k] if k is not None else "⋯" for k in pick]

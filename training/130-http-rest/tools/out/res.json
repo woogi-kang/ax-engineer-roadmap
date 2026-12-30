@@ -38,7 +38,7 @@
   "download": [
    {
     "cmd": "curl -O https://axroadmap.com/decks/130-http-rest/shop_server.py",
-    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100  7140  100  7140    0     0  1817k      0 --:--:-- --:--:-- --:--:-- 2324k"
+    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100  7220  100  7220    0     0  1817k      0 --:--:-- --:--:-- --:--:-- 2324k"
    },
    {
     "cmd": "ls",

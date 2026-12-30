@@ -187,7 +187,7 @@ uv run measure.py http://localhost:8000/board
 
 ### 3. 사진 서버 실행하기
 
-두 번째 터미널에서 사진 서버의 데이터베이스를 만들고 `photos` 테이블을 옮겨요. `photo_test`는 테스트할 때 쓰는 데이터베이스예요. 22강의 작업자가 아직 처리하지 않은 사진이 있으면 먼저 모두 처리해요.
+두 번째 터미널에서 사진 서버의 데이터베이스를 만들고 `photos` 테이블을 옮겨요. `photo_test`는 테스트할 때 쓰는 데이터베이스예요. 22강에서 접수만 하고 줄이지 않은 사진이 있으면 `uv run worker.py a`로 먼저 모두 처리하고 작업자를 종료해요.
 
 ```bash
 cd ~/shop-msa
@@ -247,7 +247,7 @@ cp ../../boards/once.py board.py
 cp ../../boards/safe.py board.py
 ```
 
-`safe.py`에는 `httpx2.Client`에 `timeout=0.5`가 있고, 요청이 실패하면 `ask_photos`가 빈 목록을 반환해요. 그래서 같은 주소를 다시 요청하면 `200`이 나오고 `photoIds`만 비어 있어요. 서버 기록에는 `사진을 못 받았어요`가 남아요. 확인했으면 8001번 서버를 다시 실행해요.
+`safe.py`는 사진 서버의 응답을 0.5초까지만 기다리고(`timeout=0.5`), 요청이 실패하면 `ask_photos`에서 빈 목록을 반환해요. 그래서 같은 주소를 다시 요청하면 `200`이 나오고 `photoIds`만 비어 있어요. 서버 기록에는 `사진을 못 받았어요`가 남아요. 확인했으면 8001번 서버를 다시 실행해요.
 
 ```python
 def ask_photos(product_ids):

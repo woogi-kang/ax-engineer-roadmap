@@ -9,7 +9,7 @@
           "choices": [
             "JSON에 파일 경로를 적어요",
             "`multipart/form-data`로 만들어요",
-            "주소 뒤에 쿼리 파라미터로 넣어요"
+            "주소 뒤에 쿼리 매개변수로 넣어요"
           ],
           "answer": 1,
           "notes": [

@@ -365,7 +365,7 @@ for k, (n, h, ex, do) in enumerate(WH):
     o += [num(96, y + 10, n, 60, rise(1 + k), 190), T(330, y, h, 40, INK, attrs=rise(1 + k)), T(330, y + 62, ex, 30, SUB, attrs=rise(1 + k), weight=400), T(1080, y + 26, do, 34, C4, attrs=rise(1 + k))]
     o.append(f'<div style="position:absolute;left:96px;top:{y + 138}px;width:1728px;height:2px;background:{LINE}"></div>')
 o.append(T(96, 730, "다른 고객의 주문에 403을 보내면", 34, INK, attrs=rise(4)))
-o.append(T(96, 784, "1번은 403, 2번은 403, 3번은 404가 와요. 번호를 하나씩 넣어 보면 주문이 몇 건인지 알 수 있어요.", 32, RED, 1728, attrs=rise(4), weight=400))
+o.append(T(96, 784, "1번부터 3번까지는 403, 4번은 404가 와요. 번호를 하나씩 넣어 보면 주문이 몇 건인지 알 수 있어요.", 32, RED, 1728, attrs=rise(4), weight=400))
 o.append(caption(886, "상품처럼 누구나 볼 수 있으면 403, 다른 고객의 주문처럼 숨겨야 하면 404로 응답해요.", 5))
 d.save("who", o, "로그인과 관련된 세 가지예요. 401은 누구인지 확인하지 못했다는 뜻이라 다시 로그인하면 해결돼요. 403은 누구인지는 알지만 권한이 없다는 뜻이라 다시 로그인해도 결과가 같아요. 다른 고객의 주문 번호를 열었을 때도 403을 보낼 수 있지만, 그러면 그 번호의 주문이 있다는 사실이 드러나요. 번호를 1부터 넣어 보면 주문이 몇 건인지 셀 수 있어요. 그래서 없는 주문과 똑같이 404로 응답해요. HTTP 표준에도 데이터가 있다는 사실을 숨기고 싶으면 404로 응답해도 된다고 적혀 있어요. 상품은 누구나 볼 수 있어서 고객이 지우려고 하면 403을 보내요.")
 
@@ -390,8 +390,8 @@ for k, (nm, req, t_, n) in enumerate(SIX):
     body = body if len(body) < 60 else body[:36] + "…"
     o += [T(96, y + 14, e(req), 34, ME, mono=True, attrs=""), T(560, y + 16, t_, 32, INK, weight=400), num(930, y + 6, n, 42, rise(1 + k), 120), T(1090, y + 20, e(body) if body else "본문 없음", 27, INK if body else SUB, mono=True, attrs=rise(1 + k), weight=400)]
     o.append(f'<div style="position:absolute;left:96px;top:{y + 94}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(caption(890, "401과 422는 FastAPI와 13강 코드가 이미 보내고 있었어요. 새로 고른 것은 204, 404, 409예요.", 6))
-d.save("six", o, "서버를 실행하고 하나씩 보내 본 결과예요. 눌러서 확인하기 전에 상태 코드를 먼저 맞혀 봐요. 내 주문을 조회하면 200이고, 토큰을 빼면 401이에요. 번호 자리에 abc를 적으면 422예요. 3번을 취소하면 204이고 본문이 없어요. 같은 요청을 한 번 더 보내면 방금 지웠으니 404예요. 2번은 이미 완료된 주문이라 409예요. 이 가운데 401과 422는 새 코드를 쓰지 않아도 나왔어요. 404의 detail은 다른 고객의 주문을 열었을 때와 형식이 똑같아요.")
+o.append(caption(890, "401과 422는 FastAPI와 13강 코드가 보내요. 이번에 새로 고른 것은 204, 404, 409예요.", 6))
+d.save("six", o, "서버를 실행하고 하나씩 보내 본 결과예요. 눌러서 확인하기 전에 상태 코드를 먼저 맞혀 봐요. 내 주문을 조회하면 200이고, 토큰을 빼면 401이에요. 번호 자리에 abc를 적으면 422예요. 3번을 취소하면 204이고 본문이 없어요. 같은 요청을 한 번 더 보내면 방금 지웠으니 404예요. 2번은 이미 완료된 주문이라 409예요. 이 가운데 401과 422를 보내는 코드는 따로 쓰지 않았어요. 404의 detail은 다른 고객의 주문을 열었을 때와 형식이 똑같아요.")
 
 o = d.page("docs", E4, "raise로 보내는 상태 코드는 /docs에 직접 적어요")
 code = lines("project/orders.py", '@router.post(""', 2)

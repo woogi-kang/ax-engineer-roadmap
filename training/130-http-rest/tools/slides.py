@@ -29,7 +29,7 @@ cov.append(svgpath("cov-req", "M1330,450 L1450,450"))
 cov.append(svgpath("cov-res", "M1570,640 L1450,640"))
 cov.append(p(f"position:absolute;left:1325px;top:422px;width:250px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "POST /orders", PATH(3, "cov-req", 1300)))
 cov.append(p(f"position:absolute;left:1325px;top:612px;width:250px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "201 Created", PATH(4, "cov-res", 1300)))
-W("cover", cov, "HTTP는 브라우저 같은 프로그램과 서버가 요청과 응답을 주고받을 때 지키는 규칙이에요. Docker와 데이터베이스 3강에서는 curl로 nginx에 요청했고, React 13강에서는 fetch로 products.json을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 요청했어요. 세 번 모두 HTTP로 통신했어요. 이번에는 요청과 응답을 열어 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, API 주소를 정하는 REST 방식까지 배워요. 3강부터 FastAPI로 서버를 만들 때도 같은 용어를 써요.")
+W("cover", cov, "HTTP는 브라우저 같은 프로그램과 서버가 요청과 응답을 주고받을 때 지키는 규칙이에요. Docker와 데이터베이스 3강에서는 curl로 nginx에 요청했고, React 13강에서는 fetch로 파이썬 서버의 JSON 파일을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 요청했어요. 세 번 모두 HTTP로 통신했어요. 이번에는 요청과 응답을 열어 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, API 주소를 정하는 REST 방식까지 배워요. 3강부터 FastAPI로 서버를 만들 때도 같은 용어를 써요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -41,7 +41,7 @@ o = [sec("why")] + head(P1, "http.server는 파일만 보내고, POST 요청은 
 g_cmd, g_out, _ = cmdout("why", 0)
 p_cmd, p_out, _ = cmdout("why", 1)
 prow = kinds(p_out)
-rows = [("cmd", "cd ~/cafe-server"), ("cmd", g_cmd)] + kinds(g_out) + [("cmd", p_cmd)] + prow[:1] + [r for r in prow if r[1].startswith("Content-Type")] + [("dim", "(HTML 본문 21줄은 생략했어요)")]
+rows = [("cmd", "cd ~/cafe-server"), ("cmd", g_cmd)] + kinds(g_out) + [("cmd", p_cmd)] + prow[:1] + [r for r in prow if r[1].startswith("Content-Type")] + [("dim", "(HTML 본문 18줄은 생략했어요)")]
 tc = Term(96, 196, 1728, rows, fit(rows, 1728, 24), "요청을 보내는 터미널")
 o.append(tc.html().replace('<div style="position:absolute', '<div id="whyterm" style="position:absolute', 1))
 i_g = 2
@@ -56,7 +56,7 @@ sl = SC["why"][1]["server"]
 ts = sterm(96, tc.top + tc.h + 28, 1728, sl, 22, "서버 터미널 · uv run python -m http.server 8000", fade(4))
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 24, "새 데이터를 받으려면 서버에 POST를 처리하는 코드가 있어야 해요", 5, size=28))
-W("why", o, "React 13강의 파이썬 서버를 다시 실행하고 curl로 요청을 보내요. 상품 목록을 가져오는 요청은 성공해요. 이번에는 같은 주소로 딸기볼펜을 새로 등록하는 요청을 보내요. 여기에 붙인 -X POST와 -d의 뜻은 3파트에서 자세히 봐요. 서버는 501 Unsupported method로 응답하고, 서버 터미널에도 501이 남아요. http.server에는 폴더 안의 파일을 보내는 기능만 있고 POST를 처리하는 코드가 없기 때문이에요. 주문을 받는 서버를 만들려면 요청에 무엇을 적고 응답에서 무엇을 읽는지부터 알아야 해요. 본문으로 온 HTML 21줄은 501을 설명하는 기본 페이지라서 생략했어요. 이 덱의 출력은 uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9, Node.js 26.15.1로 실제로 실행한 결과예요.")
+W("why", o, "React 13강의 파이썬 서버를 다시 실행하고 curl로 요청을 보내요. products.json은 강의 글의 실습 1번에서 api 폴더에 받아 둔 파일이에요. 상품 목록을 가져오는 요청은 성공해요. 이번에는 같은 주소로 딸기볼펜을 새로 등록하는 요청을 보내요. 여기에 붙인 -X POST와 -d의 뜻은 3파트에서 자세히 봐요. 서버는 501 Unsupported method로 응답하고, 서버 터미널에도 501이 남아요. http.server에는 폴더 안의 파일을 보내는 기능만 있고 POST를 처리하는 코드가 없기 때문이에요. 주문을 받는 서버를 만들려면 요청에 무엇을 적고 응답에서 무엇을 읽는지부터 알아야 해요. 본문으로 온 HTML 18줄은 501을 설명하는 기본 페이지라서 생략했어요. 이 덱의 출력은 uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9, Node.js 26.15.1로 실제로 실행한 결과예요.")
 
 # big picture
 o = [sec("big")] + head(P1, "요청 하나를 보내면 응답 하나가 와요")
@@ -121,7 +121,7 @@ o.append(ts.box(3, 1, '"GET /products HTTP/1.1"', REQ))
 o.append(ts.box(3, 1, "200", SRV))
 o.append(tag(ts.xs(1, log[1]) + 40, ts.y(1), "요청의 첫 줄과 응답의 상태 코드", lt(SUB), 3, 26))
 o.append(caption(ts.top + ts.h + 40, "요청을 보낼 때마다 서버 터미널에 로그가 한 줄씩 추가돼요", 4))
-W("first", o, "새 터미널에서 curl localhost:8000/products를 실행하면 상품 네 개가 JSON 배열로 와요. React 13강의 products.json과 같은 상품이에요. 서버 터미널에는 로그가 한 줄 추가됐어요. 요청을 보낸 컴퓨터의 주소와 시각이 있고, 따옴표 안에 GET /products HTTP/1.1, 그 뒤에 200이 있어요. GET은 데이터를 가져오는 요청이고, 200은 요청을 잘 처리했다는 상태 코드예요. 앞으로 두 터미널을 나란히 놓고 보낸 요청과 서버 로그를 함께 확인해요.")
+W("first", o, "새 터미널에서 curl localhost:8000/products를 실행하면 상품 네 개가 JSON 배열로 와요. 3쪽에서 받은 products.json과 같은 상품이에요. 서버 터미널에는 로그가 한 줄 추가됐어요. 요청을 보낸 컴퓨터의 주소와 시각이 있고, 따옴표 안에 GET /products HTTP/1.1, 그 뒤에 200이 있어요. GET은 데이터를 가져오는 요청이고, 200은 요청을 잘 처리했다는 상태 코드예요. 앞으로 두 터미널을 나란히 놓고 보낸 요청과 서버 로그를 함께 확인해요.")
 
 # the address
 o = [sec("url")] + head(P2, "주소를 이루는 다섯 부분")

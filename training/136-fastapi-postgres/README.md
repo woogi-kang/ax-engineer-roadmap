@@ -17,7 +17,7 @@
 - `uv add "psycopg[binary]"`로 psycopg를 설치하고, `docker run` 옵션에 맞춰 DSN을 적어요.
 - `get_conn`과 `Depends`를 써서 요청마다 연결을 열고 닫아요.
 - 경로 함수의 리스트 코드를 `SELECT`, `INSERT`, `UPDATE`, `DELETE`로 바꾸고, `RETURNING`의 결과를 `fetchone()`으로 받아요.
-- 열 이름은 `AS "soldOut"`으로 JSON 이름에 맞추고, 고객이 보낸 값은 `%s`로 넘겨요.
+- 열 이름은 `AS "soldOut"`으로 JSON 이름에 맞추고, 요청으로 받은 값은 `%s`로 넘겨요.
 - 오류가 난 요청의 SQL이 ROLLBACK되는지 psql로 확인하고, 외래 키 오류를 400으로 응답해요.
 
 ## 시작하기 전에
@@ -113,7 +113,7 @@ sequenceDiagram
 
 SQL의 열 이름은 `sold_out`이고 JSON의 이름은 `soldOut`이라서 `sold_out AS "soldOut"`으로 바꿔 가져와요. 큰따옴표를 빼면 PostgreSQL이 이름을 소문자 `soldout`으로 바꾸고, 응답 모델 `Product`와 맞지 않아 500이 나요(32쪽).
 
-고객이 보낸 값은 `%s` 자리에 튜플로 넘겨요. f-string으로 SQL에 넣으면 `만년'필`처럼 작은따옴표가 든 이름 하나로도 문법 오류가 나요. 값에 SQL 문장을 끼워 넣어 데이터를 지우거나 훔치는 공격인 SQL 인젝션도 막지 못해요. `PRODUCT_COLS`는 우리가 코드에 적은 열 이름이라 f-string으로 넣어도 안전해요.
+요청으로 받은 값은 `%s` 자리에 튜플로 넘겨요. f-string으로 SQL에 넣으면 `만년'필`처럼 작은따옴표가 든 이름 하나로도 문법 오류가 나요. 값에 SQL 문장을 끼워 넣어 데이터를 지우거나 훔치는 공격인 SQL 인젝션도 막지 못해요. `PRODUCT_COLS`는 우리가 코드에 적은 열 이름이라 f-string으로 넣어도 안전해요.
 
 ### 요청 하나를 트랜잭션 하나로 처리하기 (25~28쪽)
 
@@ -134,7 +134,7 @@ SQL의 열 이름은 `sold_out`이고 JSON의 이름은 `soldOut`이라서 `sold
 ### 선택 기준
 
 - 주문, 회원, 재고처럼 사라지면 안 되고 여러 요청이 함께 고치는 데이터는 데이터베이스에 저장해요.
-- 스크립트의 결과나 설정처럼 프로그램 하나만 쓰는 데이터는 파일로도 충분해요.
+- 스크립트의 결과나 설정처럼 한 프로그램에서만 쓰는 데이터는 파일로도 충분해요.
 - 화면 개발에 쓰는 예시 응답처럼 다시 시작하면 처음 값으로 돌아가도 되는 데이터는 리스트에 둬도 돼요.
 
 ## 실습
@@ -357,7 +357,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 | `fastapi.exceptions.ResponseValidationError: 4 validation errors` (`'soldout': False`) | `AS soldOut`에 큰따옴표가 없어서 이름이 `soldout`이 됐어요 | `'id, name, price, sold_out AS "soldOut"'`처럼 큰따옴표로 감싸요 |
 | `psycopg.OperationalError: the connection is closed` | `get_conn`에서 `yield` 대신 `return`을 썼어요 | `yield conn`으로 고쳐요 |
 | `psycopg.errors.ForeignKeyViolation: update or delete on table "products" violates foreign key constraint "orders_product_id_fkey"` | 주문이 있는 상품을 지웠어요 | `try`/`except`로 잡아 400을 보내요. 팔지 않을 상품은 품절로 바꿔요 |
-| `psycopg.errors.SyntaxError: syntax error at or near "필"` | 고객이 보낸 값을 f-string으로 SQL에 넣었어요 | 값은 `%s` 자리에 튜플로 넘겨요. `만년'필`도 그대로 저장돼요 |
+| `psycopg.errors.SyntaxError: syntax error at or near "필"` | 요청으로 받은 값을 f-string으로 SQL에 넣었어요 | 값은 `%s` 자리에 튜플로 넘겨요. `만년'필`도 그대로 저장돼요 |
 | `KeyError: 'product_id'` | `RETURNING`에서 바꾼 이름은 `productId`인데 SQL 이름으로 꺼냈어요 | `ORDER_COLS`에 적은 이름으로 꺼내요 |
 
 ## 강사용

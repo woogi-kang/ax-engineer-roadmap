@@ -297,7 +297,7 @@ k_ = at(ST, "    redis_url")
 e2 = PYED(96, ed.top + ed.h + 14, 1080, ST, k_, k_, 23, fname="settings.py", attrs=fade(5))
 o.append(e2.html())
 o.append(note_box(x_, e2.top + 40, 604, "맨 뒤의 " + m("/0", PUR) + "은 Redis의 0번 데이터베이스예요", PUR, 5, 28))
-W("cachepy", o, "Redis를 쓰는 코드는 cache.py에 모으고, products.py에서는 load, save, forget만 호출해요. from_url은 주소 한 줄로 연결을 만드는 함수예요. PostgreSQL의 DSN처럼 settings.py에 기본값을 적고, 다른 Redis를 쓸 때는 .env의 REDIS_URL로 바꿔요. settings.py에 없는 이름이 .env에 있으면 서버가 시작되지 않으니, settings.py를 먼저 고친 다음 .env에 적어요. store는 cache.py를 불러올 때 한 번 만들고 모든 요청이 같이 써요. 실제 연결은 첫 명령을 보낼 때 열고, 연결을 모아 두고 다시 쓰는 일은 redis 패키지가 처리해요. load가 반환하는 None은 캐시에 값이 없다는 뜻이에요. redis-cli로 저장된 문자열을 보면 한글이 \\uc544처럼 보여요. json.dumps가 한글을 이렇게 바꾸고 json.loads가 원래 글자로 되돌려요. 이 코드는 Redis가 꺼진 경우를 처리하지 않아요. 6파트에서 고쳐요.")
+W("cachepy", o, "Redis를 쓰는 코드는 cache.py에 모으고, products.py에서는 load, save, forget만 호출해요. from_url은 주소 한 줄로 연결을 만드는 함수예요. PostgreSQL의 DSN처럼 settings.py에 기본값을 적고, 다른 Redis를 쓸 때는 .env의 REDIS_URL로 바꿔요. settings.py에 없는 이름이 .env에 있으면 서버가 시작되지 않으니, settings.py를 먼저 고친 다음 .env에 적어요. store는 cache.py를 불러올 때 한 번 만들고 모든 요청이 같이 써요. 실제 연결은 첫 명령을 보낼 때 열고, 연결을 모아 두고 다시 쓰는 일은 redis 패키지가 처리해요. load가 반환하는 None은 캐시에 값이 없다는 뜻이에요. redis-cli로 저장된 문자열을 보면 한글이 \\uc2a4처럼 보여요. json.dumps가 한글을 이렇게 바꾸고 json.loads가 원래 글자로 되돌려요. 이 코드는 Redis가 꺼진 경우를 처리하지 않아요. 6파트에서 고쳐요.")
 
 MK = F["v/products_keep"]
 o = [sec("read")] + head(P3, "read_products에서 캐시를 먼저 조회하기")
@@ -314,7 +314,7 @@ o.append(tag(ed.end(i3) + 40, ed.cy(i3), "3. 60초 저장", lt(OR), 3, 27))
 yy = ed.top + ed.h + 36
 o.append(note_box(96, yy, 830, b("maxPrice가 있으면 캐시를 쓰지 않아요") + "<br>5,000원 이하, 4,800원 이하처럼 값마다 응답이 달라서 데이터베이스에서 읽어요", RC, 4, 29))
 o.append(note_box(990, yy, 834, b("바뀐 import 두 줄") + "<br>" + m("from cache import load, save", RDC) + "<br>" + m("from db import PRODUCT_COLS, connect, get_conn", DB), RC, 4, 27))
-W("read", o, "두 장 앞에서 본 cache-aside의 순서를 코드로 옮겼어요. load로 캐시를 조회하고, None일 때만 데이터베이스에 접속해서 읽은 다음 save로 60초 동안 저장해요. 캐시에 있으면 가운데 네 줄을 건너뛰고 바로 반환해요. 반환하는 값은 파이썬 리스트라서 FastAPI가 전처럼 Product 모델로 검사해서 응답해요. maxPrice를 적은 요청은 값마다 응답이 달라서 캐시에 저장하지 않았어요. 저장하려면 products:5000처럼 키에 값을 넣어야 하고, 가격이 바뀔 때도 이런 키를 모두 찾아 지워야 해요. 자주 쓰지 않는 요청이라 데이터베이스에서 읽는 편이 간단해요. conn=Depends(get_conn)을 지우고 함수 안에서 connect()를 호출한 이유는 두 장 뒤에서 접속 횟수를 재며 확인해요.")
+W("read", o, "두 장 앞에서 본 cache-aside의 순서를 코드로 옮겼어요. load로 캐시를 조회하고, None일 때만 데이터베이스에 접속해서 읽은 다음 save로 60초 동안 저장해요. 캐시에 있으면 if 안의 세 줄을 건너뛰고 바로 반환해요. 반환하는 값은 파이썬 리스트라서 FastAPI가 전처럼 Product 모델로 검사해서 응답해요. maxPrice를 적은 요청은 값마다 응답이 달라서 캐시에 저장하지 않았어요. 저장하려면 products:5000처럼 키에 값을 넣어야 하고, 가격이 바뀔 때도 이런 키를 모두 찾아 지워야 해요. 자주 쓰지 않는 요청이라 데이터베이스에서 읽는 편이 간단해요. conn=Depends(get_conn)을 지우고 함수 안에서 connect()를 호출한 이유는 두 장 뒤에서 접속 횟수를 재며 확인해요.")
 
 c1 = secs("count_redis", 0)[0]
 n1 = int(re.search(r"접속 (\d+)번", clean(SC["count_redis"][0]["out"])).group(1))

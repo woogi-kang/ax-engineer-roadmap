@@ -89,9 +89,9 @@
       "?? .env",
       "?? .env.example",
       "?? db.py",
-      "?? products.py",
       "?? models.py",
       "?? orders.py",
+      "?? products.py",
       "?? settings.py"
      ],
      "cwd": "~/shop-api",
@@ -106,9 +106,9 @@
       " M uv.lock",
       "?? .env.example",
       "?? db.py",
-      "?? products.py",
       "?? models.py",
       "?? orders.py",
+      "?? products.py",
       "?? settings.py"
      ],
      "cwd": "~/shop-api"
@@ -124,8 +124,8 @@
     {
      "cmd": "ls -a",
      "out": [
-      ".   .env.example   .gitignore   db.py   products.py   orders.py   settings.py",
-      "..   .git   .python-version   main.py   models.py   pyproject.toml   uv.lock"
+      ".   .env.example   .gitignore    db.py     models.py   products.py   settings.py",
+      "..   .git   .python-version  main.py  orders.py   pyproject.toml   uv.lock"
      ],
      "cwd": "~/shop-api",
      "note": ".env.example은 있지만 .env는 없어요."

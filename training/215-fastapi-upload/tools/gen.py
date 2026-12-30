@@ -403,7 +403,7 @@ for k, (a_, b_, c_) in enumerate(RL):
     o.append(say(136, y + 18, a_, c_, 38, order=1 + k // 2))
     o.append(p(f"position:absolute;left:460px;top:{y + 20}px;width:1364px;font-size:34px;line-height:1.4;color:{INK};word-break:keep-all", b_, rise(1 + k // 2)))
 o.append(caption(900, "바이러스 검사와 동영상 변환은 전용 서비스를 쓰는 경우가 많아요", 4, size=36))
-d.save("real", o, "이번 코드는 쇼핑몰 상품 사진에 맞춰 만들었어요. 실제 서비스에 쓰거나 다른 파일을 받으려면 화면의 다섯 가지를 더 정해야 해요. 폴더에 저장하는 방법은 서버가 한 대일 때만 쓸 수 있어요. 서버를 두 대로 늘리면 첫 번째 서버에 저장한 사진이 두 번째 서버에는 없기 때문이에요. AWS와 GCP 7강에서 S3로 옮겨요. RAG 과목에서 PDF를 받을 때도 크기를 제한하고, 열어서 종류를 확인하고, 저장할 이름을 새로 만들고, 테이블과 저장소에 함께 저장해요. " + f"{FACTS['one_s']:.1f}초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.")
+d.save("real", o, "이번 코드는 쇼핑몰 상품 사진에 맞춰 만들었어요. 실제 서비스에 쓰거나 다른 파일을 받으려면 화면의 다섯 가지를 더 정해야 해요. 폴더에 저장하는 방법은 서버가 한 대일 때만 쓸 수 있어요. 서버를 두 대로 늘리면 첫 번째 서버에 저장한 사진이 두 번째 서버에는 없기 때문이에요. S3에 파일을 저장하는 방법은 AWS와 GCP 7강에서 배워요. RAG 과목에서 PDF를 받을 때도 크기를 제한하고, 열어서 종류를 확인하고, 저장할 이름을 새로 만들고, 테이블과 저장소에 함께 저장해요. " + f"{FACTS['one_s']:.1f}초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.")
 
 d.trouble([("relation \"photos\" does not exist", "photos.sql을 실행하지 않았어요", "shop_demo와 shop_test에 각각 실행하기"), ("422와 Field required", "-F에 적은 이름이 file이 아니에요", "-F file=@samples/pen.jpg"), ("422와 Expected UploadFile", "@가 없어서 문자열로 보냈어요", "file= 뒤에 @ 추가하기"), ("413인데 앱 로그에는 없어요", "앞에 있는 nginx가 거절했어요", "client_max_body_size 늘리기"), ("cannot drop table products", "photos가 products를 가리켜요. 주문과 회원은 이미 지워졌어요", "DROP TABLE photos; 실행 뒤 모두 다시 넣기"),
            ("사진 주소가 500이에요", "테이블에는 있는데 files에 파일이 없어요", "서버를 실행한 폴더와 files 확인하기"), ("아이폰 사진이 400이에요", "HEIC 형식이에요", "JPEG로 바꿔서 보내기"), ("/products/1/photos가 InvalidURL", "Git Bash가 경로를 바꿨어요", "export MSYS_NO_PATHCONV=1")],

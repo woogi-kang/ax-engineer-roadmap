@@ -1365,11 +1365,11 @@
   "git": {
    "status_before": {
     "cmd": "git status --short",
-    "out": " \u001b[31mM\u001b[m main.py\n \u001b[31mM\u001b[m pyproject.toml\n \u001b[31mM\u001b[m uv.lock\n\u001b[31m??\u001b[m .env\n\u001b[31m??\u001b[m .env.example\n\u001b[31m??\u001b[m db.py\n\u001b[31m??\u001b[m products.py\n\u001b[31m??\u001b[m models.py\n\u001b[31m??\u001b[m orders.py\n\u001b[31m??\u001b[m settings.py"
+    "out": " \u001b[31mM\u001b[m main.py\n \u001b[31mM\u001b[m pyproject.toml\n \u001b[31mM\u001b[m uv.lock\n\u001b[31m??\u001b[m .env\n\u001b[31m??\u001b[m .env.example\n\u001b[31m??\u001b[m db.py\n\u001b[31m??\u001b[m models.py\n\u001b[31m??\u001b[m orders.py\n\u001b[31m??\u001b[m products.py\n\u001b[31m??\u001b[m settings.py"
    },
    "status_after": {
     "cmd": "git status --short",
-    "out": " \u001b[31mM\u001b[m .gitignore\n \u001b[31mM\u001b[m main.py\n \u001b[31mM\u001b[m pyproject.toml\n \u001b[31mM\u001b[m uv.lock\n\u001b[31m??\u001b[m .env.example\n\u001b[31m??\u001b[m db.py\n\u001b[31m??\u001b[m products.py\n\u001b[31m??\u001b[m models.py\n\u001b[31m??\u001b[m orders.py\n\u001b[31m??\u001b[m settings.py"
+    "out": " \u001b[31mM\u001b[m .gitignore\n \u001b[31mM\u001b[m main.py\n \u001b[31mM\u001b[m pyproject.toml\n \u001b[31mM\u001b[m uv.lock\n\u001b[31m??\u001b[m .env.example\n\u001b[31m??\u001b[m db.py\n\u001b[31m??\u001b[m models.py\n\u001b[31m??\u001b[m orders.py\n\u001b[31m??\u001b[m products.py\n\u001b[31m??\u001b[m settings.py"
    },
    "log": {
     "cmd": "git log --oneline",
@@ -1385,7 +1385,7 @@
    },
    "ls": {
     "cmd": "ls -a",
-    "out": ".\t\t.env.example\t.gitignore\tdb.py\t\tproducts.py\torders.py\tsettings.py\n..\t\t.git\t\t.python-version\tmain.py\t\tmodels.py\tpyproject.toml\tuv.lock"
+    "out": ".\t.env.example\t.gitignore\t db.py\t  models.py\tproducts.py\tsettings.py\n..\t.git\t\t.python-version  main.py  orders.py\tpyproject.toml\tuv.lock"
    },
    "lee_fail": {
     "cmd": "uv run fastapi dev",

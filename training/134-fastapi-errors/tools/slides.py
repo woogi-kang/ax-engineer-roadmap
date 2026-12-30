@@ -99,10 +99,10 @@ def lterm(x, y, w, lines, fs=21, title="서버 터미널 · uv run fastapi dev",
 
 def jsed(x, y, w, code, fs=22, attrs="", tid=None, fname="main.js"):
     lines = code.rstrip("\n").split("\n")
-    return Ed(x, y, w, lines, fname=fname, fs=fs, start=1, tid=tid, attrs=attrs, path="web › " + fname, lang="JS", min_fs=16)
+    return Ed(x, y, w, lines, fname=fname, fs=fs, start=1, tid=tid, attrs=attrs, path="http-lab › " + fname, lang="JS", min_fs=16)
 
 
-def nterm(x, y, w, out, fs=24, title="터미널 · web", attrs="", tid=None):
+def nterm(x, y, w, out, fs=24, title="터미널 · http-lab", attrs="", tid=None):
     rows = [("cmd", "node main.js")] + [("out", l) for l in out.split("\n")]
     return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid)
 

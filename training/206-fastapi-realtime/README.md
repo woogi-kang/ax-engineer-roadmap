@@ -147,7 +147,7 @@ curl localhost:8000/orders -H "Authorization: Bearer $BOSS"
 
 ### 2. 1초마다 숫자 보내기
 
-`Ctrl+C`로 서버를 종료하고, [슬라이드 6쪽](https://axroadmap.com/decks/206-fastapi-realtime/fastapi-realtime-slides.html#6)의 코드로 `tick.py`를 만들어요. `uv run fastapi dev tick.py`로 실행하고, 두 번째 터미널에서 `curl -N localhost:8000/tick`을 실행해요. 1초마다 한 줄씩 나와요. 확인했으면 서버를 종료하고 `tick.py`를 지운 다음, `uv run fastapi dev`로 쇼핑몰 서버를 다시 실행해요.
+`Ctrl+C`로 서버를 종료하고, [슬라이드 6쪽](https://axroadmap.com/decks/206-fastapi-realtime/fastapi-realtime-slides.html#6)에 있는 코드 13줄을 그대로 적어 `tick.py`를 만들어요. `uv run fastapi dev tick.py`로 실행하고, 두 번째 터미널에서 `curl -N localhost:8000/tick`을 실행해요. 1초마다 한 줄씩 나와요. 확인했으면 서버를 종료하고 `tick.py`를 지운 다음, `uv run fastapi dev`로 쇼핑몰 서버를 다시 실행해요.
 
 ### 3. 출고 화면에 새 주문 보내기
 
@@ -269,7 +269,7 @@ docker exec -it my-pg psql -U postgres -c "SELECT state, count(*) FROM pg_stat_a
 
 ### 6. 문의 대화방 만들기
 
-받은 메시지를 다시 보내는 작은 예제부터 실행해요. 서버를 종료하고, [슬라이드 23쪽](https://axroadmap.com/decks/206-fastapi-realtime/fastapi-realtime-slides.html#23)의 코드로 `echo.py`를 만들어요. `uv run fastapi dev echo.py`로 실행하고, 두 번째 터미널에서 `uv run websockets ws://localhost:8000/echo`로 연결해요. 메시지를 입력하고 Enter를 누르면 응답이 와요. `Ctrl+C`를 누르면 연결이 끝나요. 확인했으면 서버를 종료하고 `echo.py`를 지운 다음, 대화방 `chat.py`를 만들어요.
+받은 메시지를 다시 보내는 작은 예제부터 실행해요. 서버를 종료하고, [슬라이드 23쪽](https://axroadmap.com/decks/206-fastapi-realtime/fastapi-realtime-slides.html#23)에 있는 코드 14줄을 그대로 적어 `echo.py`를 만들어요. `uv run fastapi dev echo.py`로 실행하고, 두 번째 터미널에서 `uv run websockets ws://localhost:8000/echo`로 연결해요. 메시지를 입력하고 Enter를 누르면 응답이 와요. `Ctrl+C`를 누르면 연결이 끝나요. 확인했으면 서버를 종료하고 `echo.py`를 지운 다음, 대화방 `chat.py`를 만들어요.
 
 ```python
 import asyncio

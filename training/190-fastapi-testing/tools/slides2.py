@@ -23,7 +23,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{yy}px;width:172
          + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{RED};white-space:nowrap", "assert가 실패하면")
          + p(f"font-size:30px;line-height:1.45;color:{INK};word-break:keep-all", "함수가 그 줄에서 끝나요. 아래의 rollback()과 clear()는 실행되지 않고, 교체한 함수가 다음 테스트까지 남아요") + '</div>')
 o.append(caption(yy + 190, "준비와 정리 코드를 테스트 밖 한곳에 모으고, 테스트가 실패해도 정리 코드는 실행되게 해야 해요", 4, size=33))
-W("repeat", o, "두 번째 실행까지 통과하지만 코드가 길어졌어요. 확인하는 코드는 두세 줄인데, 연결을 열고 함수를 교체하는 준비 코드와 되돌리는 정리 코드를 테스트마다 다시 적었어요. 테스트가 14개로 늘면 14번 적어야 해요. 게다가 assert가 실패하면 함수가 그 줄에서 끝나요. with 블록은 오류로 끝나면서 연결을 되돌리고 닫지만, 블록 밖의 clear는 실행되지 않아요. 교체한 함수가 남아 있으면 다음 테스트가 닫힌 연결을 받을 수 있어요. 이 오류는 7파트에서 직접 확인해요. pytest의 fixture를 쓰면 준비와 정리 코드를 한곳에 모으고, 테스트가 실패해도 정리 코드를 실행해요.")
+W("repeat", o, "두 번째 실행까지 통과하지만 코드가 길어졌어요. 확인하는 코드는 두세 줄인데, 연결을 열고 함수를 교체하는 준비 코드와 되돌리는 정리 코드를 테스트마다 다시 적었어요. 6파트에서 테스트 함수가 9개로 늘면 아홉 번 적어야 해요. 게다가 assert가 실패하면 함수가 그 줄에서 끝나요. with 블록은 오류로 끝나면서 연결을 되돌리고 닫지만, 블록 밖의 clear는 실행되지 않아요. 교체한 함수가 남아 있으면 다음 테스트가 닫힌 연결을 받을 수 있어요. 이 오류는 7파트에서 직접 확인해요. pytest의 fixture를 쓰면 준비와 정리 코드를 한곳에 모으고, 테스트가 실패해도 정리 코드를 실행해요.")
 
 o = [sec("fx_first")] + head(P5, "fixture가 준비한 값을 매개변수 이름으로 받기")
 ed = SRC(96, 196, 1240, X.FIXTURE, "test_first.py", 8, None, fs=27)
@@ -264,20 +264,20 @@ o.append(t.html())
 o.append(caption(t.top + t.h + 34, "4,900원 이하 목록과 스프링노트 주문은 정상이지만, 두 파일에 고장이 하나씩 있어요", 4, size=34))
 W("x_change", o, "동료나 AI가 코드를 정리한 뒤의 상황이에요. products.py에서는 가격으로 거르는 SQL을, orders.py에서는 비슷해 보이는 if 두 개를 고쳤어요. 서버를 켜고 curl을 두 번 보냈더니 4,900원 이하 상품으로 스프링노트와 가위가 나오고, 스프링노트 주문도 저장됐어요. 하지만 두 파일에는 고장이 하나씩 있어요. 수강생에게 코드에서 찾아볼 시간을 준 다음 테스트를 실행해요.")
 
-o = [sec("x_red")] + head(P8, "테스트를 실행하자 0.30초 만에 두 곳이 실패했어요")
+o = [sec("x_red")] + head(P8, "테스트를 실행하자 0.17초 만에 두 곳이 실패했어요")
 o_red = run_of("x_change", 3)[1]
 E_ = lambda s: next(l for l in o_red if s in l)
-rows = [("cmd", UT), ("dim", "__ test_read_products_max_price __"), ("cmd0", E_('>       assert names')), ("err", E_("E       AssertionError: assert ['스프링노트']")), ("err", E_("Right contains one more")),
-        ("dim", "__ test_sold_out_is_400 __"), ("cmd0", E_('>       assert res.json()["detail"]')), ("err", E_("E         - 볼펜")), ("err", E_("E         + 2번")), ("err", o_red[-1])]
+rows = [("cmd", UT), ("dim", "__ test_sold_out_is_400 __"), ("cmd0", E_('>       assert res.json()["detail"]')), ("err", E_("E         - 볼펜")), ("err", E_("E         + 2번")),
+        ("dim", "__ test_read_products_max_price __"), ("cmd0", E_('>       assert names')), ("err", E_("E       AssertionError: assert ['스프링노트']")), ("err", E_("Right contains one more")), ("err", o_red[-1])]
 t = T(96, 196, 1728, rows, 28, "터미널 · shop-api")
 o.append(t.html())
-o.append(t.box(1, t.find("Right contains one more"), "'가위'", RED))
-o.append(tag(t.xs(4, t.lines[4][1]) + 40, t.y(4), "4,800원인 가위가 빠졌어요: <=를 <로 바꿨어요", lt(OR), 1, 27))
-o.append(t.box(2, 8, "2번 상품은 없어요", RED))
-o.append(tag(t.xs(8, t.lines[8][1]) + 40, t.y(8), "품절인데 없는 상품이라고 나와요. 상태 코드는 그대로예요", lt(OR), 2, 27))
+o.append(t.box(1, 4, "2번 상품은 없어요", RED))
+o.append(tag(t.xs(4, t.lines[4][1]) + 40, t.y(4), "품절인데 없는 상품이라고 나와요. 상태 코드는 그대로예요", lt(OR), 1, 27))
+o.append(t.box(2, t.find("Right contains one more"), "'가위'", RED))
+o.append(tag(t.xs(8, t.lines[8][1]) + 40, t.y(8), "4,800원인 가위가 빠졌어요: <=를 <로 바꿨어요", lt(OR), 2, 27))
 o.append(t.box(3, 9, "2 failed, 12 passed", RED))
 o.append(caption(t.top + t.h + 40, "-로 시작하는 줄은 테스트에 적은 문장이고, +로 시작하는 줄은 API가 보낸 문장이에요", 4, size=33))
-W("x_red", o, "14개 가운데 2개가 실패했어요. 첫 번째는 maxPrice 테스트예요. 오른쪽 목록에만 가위가 있다고 나오니, API가 가위를 빠뜨린 거예요. 가위는 4,800원이고 테스트도 4,800원 이하를 요청했어요. SQL의 이하가 미만으로 바뀌어서 가격이 같은 상품이 빠졌어요. curl로는 4900을 넣어서 알 수 없었어요. 두 번째는 품절 테스트예요. 상태 코드 400은 그대로인데 안내 문장이 달라져서, 고객은 품절된 볼펜을 없는 상품이라고 안내받아요. if 두 개를 합치면서 두 가지 이유를 같은 문장으로 보내게 됐어요. 테스트에서 detail까지 비교했기 때문에 찾을 수 있었어요. 테스트 이름 줄의 밑줄은 짧게 줄였어요.")
+W("x_red", o, "14개 가운데 2개가 실패했어요. 첫 번째는 품절 테스트예요. 상태 코드 400은 그대로인데 안내 문장이 달라져서, 고객은 품절된 볼펜을 없는 상품이라고 안내받아요. if 두 개를 합치면서 두 가지 이유를 같은 문장으로 보내게 됐어요. 테스트에서 detail까지 비교했기 때문에 찾을 수 있었어요. 두 번째는 maxPrice 테스트예요. 오른쪽 목록에만 가위가 있다고 나오니, API가 가위를 빠뜨린 거예요. 가위는 4,800원이고 테스트도 4,800원 이하를 요청했어요. SQL의 이하가 미만으로 바뀌어서 가격이 같은 상품이 빠졌어요. curl로는 4900을 넣어서 알 수 없었어요. 테스트 이름 줄의 밑줄은 짧게 줄였어요.")
 
 o = [sec("x_fix")] + head(P8, "한 곳씩 고치고 그때마다 테스트를 실행해요")
 gm, go_ = X.PRODUCTS.split("\n"), X.ORDERS.split("\n")

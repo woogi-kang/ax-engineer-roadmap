@@ -49,7 +49,7 @@ replay("setup", "setup_show", "fixture로 준비와 정리 묶기", "준비와 �
 replay("all", "all14", "테스트 14개로 늘리기", "14개를 모두 실행하고 상품 수 확인하기",
        step("final", 1), step("final", 2), step("final", 4, "상품 7개와 주문 7개예요."), step("final", 5), step("final", 6), step("final", 7, "두 데이터베이스 모두 상품이 네 개예요."))
 replay("find", "x_red", "실제 상황", "동료가 고친 코드에서 고장 찾기",
-       step("x_change", 0, "4,900원 이하 상품은 제대로 나와요."), step("x_change", 3, "가위가 빠졌고 품절 안내가 달라졌어요. E 줄과 요약만 옮겼어요.", E_),
+       step("x_change", 0, "4,900원 이하 상품은 제대로 나와요."), step("x_change", 3, "품절 안내가 달라졌고 목록에서 가위가 빠졌어요. E 줄과 요약만 옮겼어요.", E_),
        step("x_change", 4, "products.py의 <를 <=로 되돌리고 다시 실행했어요.", E_), step("x_change", 5, "orders.py의 if도 다시 둘로 나눴어요."))
 replay("commit", "x_commit", "실제 상황", "테스트는 통과하는데 상품이 저장되지 않는 서버",
        step("x_commit", 0, "get_conn에서 COMMIT이 빠졌는데도 14개가 통과해요."), step("x_commit", 1, "서버를 켜고 등록하면 201과 함께 5번 상품이 와요."), step("x_commit", 2, "바로 조회하면 없는 상품이에요. COMMIT하지 않아 저장되지 않았어요."))

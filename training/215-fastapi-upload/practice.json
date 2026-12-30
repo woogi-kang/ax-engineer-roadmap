@@ -23,8 +23,8 @@
      "cmd": "uv run make_photos.py",
      "out": [
       "samples/cut.jpg  1,094,563바이트",
-      "samples/pen.jpg  2,189,127바이트",
       "samples/note.png  33바이트",
+      "samples/pen.jpg  2,189,127바이트",
       "samples/wide.png  17,557바이트"
      ],
      "cwd": "~/shop-api",

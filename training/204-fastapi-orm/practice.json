@@ -99,8 +99,8 @@
       " Schema |      Name       | Type  |  Owner",
       "--------+-----------------+-------+----------",
       " public | alembic_version | table | postgres",
-      " public | products        | table | postgres",
       " public | orders          | table | postgres",
+      " public | products        | table | postgres",
       " public | users           | table | postgres",
       "(4 rows)"
      ],

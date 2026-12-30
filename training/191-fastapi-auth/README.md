@@ -23,7 +23,7 @@
 
 - [FastAPI 12강](../190-fastapi-testing)에서 완성한 `~/shop-api`를 이어서 써요. `conftest.py`, `test_products.py`, `test_orders.py`와 `shop_test` 데이터베이스가 있어야 해요.
 - `Depends`와 데이터베이스 오류를 `except`로 잡는 방법은 [8강](../136-fastapi-postgres), `.env`와 `Settings`는 [11강](../189-fastapi-structure)에서 배웠어요.
-- `my-pg` 컨테이너가 꺼져 있으면 `docker start my-pg`로 켜요. Windows에서는 Git Bash를 쓰세요. `openssl`도 Git Bash에 들어 있어요. 이 강의의 화면은 Mac에서 실행한 결과이고, Windows에서는 확인하지 못했어요.
+- `my-pg` 컨테이너가 꺼져 있으면 `docker start my-pg`로 켜요. Windows에서는 Git Bash를 쓰세요. `openssl`도 Git Bash에 들어 있어요. `uv run pytest` 화면은 Linux에서, 나머지는 Mac에서 실행한 결과예요. Windows에서는 확인하지 못했어요.
 - 실습 2번에서 새 `shop.sql`을 실행하면 앞에서 만든 상품과 주문이 지워져요. 필요한 데이터가 있으면 먼저 옮겨 두세요.
 
 ## 구성
@@ -101,7 +101,7 @@ JWT(JSON Web Token)는 점 두 개로 나뉜 헤더(header), 내용(payload), �
 
 로그인했는지만 확인하고 `WHERE user_id = %s`를 빠뜨리면 로그인한 고객 누구나 모든 주문을 봐요. 주문을 저장할 때도 본문의 `userId`는 쓰지 않고, 토큰에서 찾은 `user["id"]`를 넣어요. 9강의 my-shop 화면은 토큰을 보내지 않아서 이제 주문 버튼을 누르면 401을 받아요. 화면에 로그인을 추가하는 방법은 이 강의에서 다루지 않아요.
 
-### 장단점 (16, 23, 34쪽)
+### 장단점 (10, 23, 34쪽)
 
 | 방법 | 장점 | 단점 |
 | --- | --- | --- |
@@ -265,7 +265,7 @@ TOKEN=복사한_토큰
 curl localhost:8000/users/me -H "Authorization: Bearer $TOKEN"
 ```
 
-마지막 명령에서 `{"id":1,"name":"haneul","isAdmin":false}`가 나오면 성공이에요. `localhost:8000/docs`의 Authorize 버튼으로도 로그인해 보세요.
+마지막 명령에서 `{"id":1,"name":"haneul","isAdmin":false}`가 나오면 성공이에요. `localhost:8000/docs`의 Authorize 버튼으로도 로그인해 보세요. 9쪽의 `try_hash.py`와 14쪽의 `try_token.py`는 실습에 필요하지 않은 확인용 파일이에요. 실행해 보려면 화면의 코드를 직접 적고, `try_token.py`의 `token`에는 방금 받은 토큰을 넣어요. 확인한 뒤에는 두 파일을 지워요.
 
 ### 6. 상품과 주문에 권한 추가하기
 
@@ -383,7 +383,7 @@ python3 tools/gen.py slides && python3 tools/verify.py && node ../tools/build_pl
 ```
 
 - 완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s191`에 있어요. 같은 폴더의 `make_repo.sh`로 `SHOP_REPO` 저장소를 먼저 만들어요.
-- 기준 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pwdlib 0.4.2, PyJWT 2.15.1, pytest 9.2.0, PostgreSQL 18.6, curl 8.7.1. 2026년 12월 23일에 실행했어요. 실제 포트는 API 8043, PostgreSQL 55482이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
+- 기준 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pwdlib 0.4.2, PyJWT 2.15.1, pytest 9.2.0, PostgreSQL 18.6, curl 8.7.1. 2026년 12월 23일에 Mac에서 실행했고, 26쪽, 27쪽, 28쪽, 29쪽, 32쪽의 `uv run pytest` 화면만 12월 30일에 Linux에서 다시 실행했어요. 실제 포트는 API 8043, PostgreSQL 55482이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
 - `demo.py`는 `shop_demo`와 `shop_test`의 테이블을 지우고 다시 만들어요. 수업에 쓰는 컨테이너에서는 실행하지 마세요. 화면의 키와 토큰은 촬영할 때 만들고 버린 값이에요. 만료된 토큰은 같은 키로 지난 `exp`를 넣어 만들었어요.
 - 8쪽의 그대로 저장한 비밀번호는 `auth.py` 한 줄을 바꿔 실행한 결과예요. 5쪽, 19쪽, 34쪽은 설명용 그림이에요.
 - 보안 기준은 [FastAPI 공식 문서](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/), OWASP의 [Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [JSON Web Token](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html) Cheat Sheet를 2026년 12월 23일에 확인했어요.
