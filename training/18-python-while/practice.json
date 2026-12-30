@@ -6,25 +6,25 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "money = 10000\nfor cup in [1, 2, 3]:\n    money -= 4500\n    print(f\"{cup}잔째, 남은 돈 {money}원\")",
+   "code": "money = 10000\nfor n in [1, 2, 3]:\n    money -= 4500\n    print(f\"{n}개째, 남은 돈 {money}원\")",
    "expect": [
-    "1잔째, 남은 돈 5500원",
-    "2잔째, 남은 돈 1000원",
-    "3잔째, 남은 돈 -3500원"
+    "1개째, 남은 돈 5500원",
+    "2개째, 남은 돈 1000원",
+    "3개째, 남은 돈 -3500원"
    ],
    "page": 4,
-   "title": "몇 번 돌지 모르면 for로 쓰기 어려워요",
+   "title": "몇 번 반복할지 모르면 for로 쓰기 어려워요",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "money = 10000\ncups = 0\nwhile money >= 4500:\n    money -= 4500\n    cups += 1\nprint(f\"{cups}잔, 남은 돈 {money}원\")",
+   "code": "money = 10000\ncount = 0\nwhile money >= 4500:\n    money -= 4500\n    count += 1\nprint(f\"{count}개, 남은 돈 {money}원\")",
    "expect": [
-    "2잔, 남은 돈 1000원"
+    "2개, 남은 돈 1000원"
    ],
    "page": 6,
-   "title": "가장 짧은 while로 몇 잔인지 세요",
+   "title": "while로 몇 개 살 수 있는지 구해요",
    "part": "1. 왜 필요한가"
   },
   {
@@ -57,27 +57,27 @@
   {
    "id": "r2c3",
    "chain": "r2",
-   "code": "for i in range(3):\n    print(\"주문\", i)\nfor i in range(1, 4):\n    print(f\"{i}번 손님\")",
+   "code": "for i in range(3):\n    print(\"주문\", i)\nfor i in range(1, 4):\n    print(f\"{i}번 고객\")",
    "expect": [
     "주문 0",
     "주문 1",
     "주문 2",
-    "1번 손님",
-    "2번 손님",
-    "3번 손님"
+    "1번 고객",
+    "2번 고객",
+    "3번 고객"
    ],
    "page": 9,
-   "title": "for와 range로 정한 횟수만큼 돌아요",
+   "title": "for와 range로 정한 횟수만큼 반복해요",
    "part": "2. range와 번호"
   },
   {
    "id": "r2c4",
    "chain": "r2",
-   "code": "menus = [\"coffee\", \"latte\", \"cake\"]\nfor i in range(len(menus)):\n    print(i, menus[i])",
+   "code": "products = [\"note\", \"pen\", \"stamp\"]\nfor i in range(len(products)):\n    print(i, products[i])",
    "expect": [
-    "0 coffee",
-    "1 latte",
-    "2 cake"
+    "0 note",
+    "1 pen",
+    "2 stamp"
    ],
    "page": 10,
    "title": "번호와 값을 같이 쓰려면 range(len())",
@@ -86,11 +86,11 @@
   {
    "id": "r2c5",
    "chain": "r2",
-   "code": "i = 0\nfor m in menus:\n    print(i, m)\n    i += 1",
+   "code": "i = 0\nfor name in products:\n    print(i, name)\n    i += 1",
    "expect": [
-    "0 coffee",
-    "1 latte",
-    "2 cake"
+    "0 note",
+    "1 pen",
+    "2 stamp"
    ],
    "page": 10,
    "title": "번호와 값을 같이 쓰려면 range(len())",
@@ -99,28 +99,28 @@
   {
    "id": "r2c6",
    "chain": "r2",
-   "code": "for i, m in enumerate(menus):\n    print(i, m)\nfor i, m in enumerate(menus, 1):\n    print(f\"{i}. {m}\")",
+   "code": "for i, name in enumerate(products):\n    print(i, name)\nfor i, name in enumerate(products, 1):\n    print(f\"{i}. {name}\")",
    "expect": [
-    "0 coffee",
-    "1 latte",
-    "2 cake",
-    "1. coffee",
-    "2. latte",
-    "3. cake"
+    "0 note",
+    "1 pen",
+    "2 stamp",
+    "1. note",
+    "2. pen",
+    "3. stamp"
    ],
    "page": 11,
-   "title": "enumerate는 번호와 값을 한 쌍씩 줘요",
+   "title": "enumerate로 번호와 값을 함께 꺼내요",
    "part": "2. range와 번호"
   },
   {
    "id": "r2c7",
    "chain": "r2",
-   "code": "print(list(enumerate(menus)))",
+   "code": "print(list(enumerate(products)))",
    "expect": [
-    "[(0, 'coffee'), (1, 'latte'), (2, 'cake')]"
+    "[(0, 'note'), (1, 'pen'), (2, 'stamp')]"
    ],
    "page": 11,
-   "title": "enumerate는 번호와 값을 한 쌍씩 줘요",
+   "title": "enumerate로 번호와 값을 함께 꺼내요",
    "part": "2. range와 번호"
   },
   {
@@ -134,7 +134,7 @@
     "끝, count는 4"
    ],
    "page": 12,
-   "title": "while은 묻기, 실행, 값 바꾸기를 돌아요",
+   "title": "while은 조건 확인, 실행, 값 바꾸기를 반복해요",
    "part": "3. while"
   },
   {
@@ -175,7 +175,7 @@
     "3"
    ],
    "page": 15,
-   "title": "for와 while은 이럴 때 써요",
+   "title": "for와 while 고르기",
    "part": "3. while"
   },
   {
@@ -587,22 +587,22 @@
    "cut": 173022,
    "err": true,
    "page": 14,
-   "title": "값을 안 바꾸면 끝나지 않아요",
+   "title": "값을 바꾸지 않으면 반복이 끝나지 않아요",
    "part": "3. while",
    "diff": "끝나지 않는 반복이에요. 수업에서는 ■ 버튼으로 멈췄고, 여기서는 3,000줄이 넘으면 저절로 멈춰요."
   },
   {
    "id": "r5c1",
    "chain": "r5",
-   "code": "orders = [\"coffee\", \"cake\", \"latte\", \"tea\", \"cake\"]\nsoldout = [\"latte\"]\nfor o in orders:\n    if o in soldout:\n        print(f\"{o} 품절, 주문을 멈춰요\")\n        break\n    print(f\"{o} 주문 받았어요\")\nprint(\"끝\")",
+   "code": "orders = [\"note\", \"stamp\", \"pen\", \"scissors\", \"stamp\"]\nsoldout = [\"pen\"]\nfor o in orders:\n    if o in soldout:\n        print(f\"{o} 품절, 주문을 멈춰요\")\n        break\n    print(f\"{o} 주문 받았어요\")\nprint(\"끝\")",
    "expect": [
-    "coffee 주문 받았어요",
-    "cake 주문 받았어요",
-    "latte 품절, 주문을 멈춰요",
+    "note 주문 받았어요",
+    "stamp 주문 받았어요",
+    "pen 품절, 주문을 멈춰요",
     "끝"
    ],
    "page": 16,
-   "title": "break는 반복을 그 자리에서 끝내요",
+   "title": "break는 반복을 바로 끝내요",
    "part": "4. break와 continue"
   },
   {
@@ -610,15 +610,15 @@
    "chain": "r5",
    "code": "for o in orders:\n    if o in soldout:\n        print(f\"{o} 품절, 건너뛰어요\")\n        continue\n    print(f\"{o} 주문 받았어요\")\nprint(\"끝\")",
    "expect": [
-    "coffee 주문 받았어요",
-    "cake 주문 받았어요",
-    "latte 품절, 건너뛰어요",
-    "tea 주문 받았어요",
-    "cake 주문 받았어요",
+    "note 주문 받았어요",
+    "stamp 주문 받았어요",
+    "pen 품절, 건너뛰어요",
+    "scissors 주문 받았어요",
+    "stamp 주문 받았어요",
     "끝"
    ],
    "page": 17,
-   "title": "continue는 이번 차례만 건너뛰고 계속 돌아요",
+   "title": "continue는 이번 차례만 건너뛰고 계속 반복해요",
    "part": "4. break와 continue"
   },
   {
@@ -635,7 +635,7 @@
     "5"
    ],
    "page": 18,
-   "title": "화살표로 보면 어디로 가는지 보여요",
+   "title": "break와 continue 다음에 실행되는 줄",
    "part": "4. break와 continue"
   },
   {
@@ -643,15 +643,15 @@
    "chain": "r5",
    "code": "for o in orders:\n    if o in soldout:\n        print(f\"{o} 품절, 건너뛰어요\")\n    else:\n        print(f\"{o} 주문 받았어요\")\nprint(\"끝\")",
    "expect": [
-    "coffee 주문 받았어요",
-    "cake 주문 받았어요",
-    "latte 품절, 건너뛰어요",
-    "tea 주문 받았어요",
-    "cake 주문 받았어요",
+    "note 주문 받았어요",
+    "stamp 주문 받았어요",
+    "pen 품절, 건너뛰어요",
+    "scissors 주문 받았어요",
+    "stamp 주문 받았어요",
     "끝"
    ],
    "page": 19,
-   "title": "continue는 else로 길게 쓸 수도 있어요",
+   "title": "continue 대신 if, else로 쓸 수도 있어요",
    "part": "4. break와 continue"
   },
   {
@@ -665,7 +665,7 @@
     "재고가 떨어졌어요"
    ],
    "page": 20,
-   "title": "while True와 break로 \"될 때까지\" 돌아요",
+   "title": "while True와 break로 될 때까지 반복해요",
    "part": "4. break와 continue"
   },
   {
@@ -689,7 +689,7 @@
     "1"
    ],
    "page": 22,
-   "title": "조건에 맞는 것을 세고 모아요",
+   "title": "조건에 맞는 값을 세고 모아요",
    "part": "5. 쌓기와 겹친 반복"
   },
   {
@@ -701,7 +701,7 @@
     "2"
    ],
    "page": 22,
-   "title": "조건에 맞는 것을 세고 모아요",
+   "title": "조건에 맞는 값을 세고 모아요",
    "part": "5. 쌓기와 겹친 반복"
   },
   {
@@ -713,7 +713,7 @@
     "6500 4500"
    ],
    "page": 23,
-   "title": "가장 큰 값은 지금까지 1등과 비교해요",
+   "title": "가장 큰 값은 하나씩 비교해서 찾아요",
    "part": "5. 쌓기와 겹친 반복"
   },
   {
@@ -731,7 +731,7 @@
     "---"
    ],
    "page": 24,
-   "title": "반복 안에 반복을 넣으면 표를 만들어요",
+   "title": "반복 안에 반복을 넣어 표를 만들어요",
    "part": "5. 쌓기와 겹친 반복"
   },
   {
@@ -742,7 +742,7 @@
     "2행 0열: 60점"
    ],
    "page": 25,
-   "title": "3강의 성적표를 행과 열 번호로 돌아요",
+   "title": "3강의 성적표를 행과 열 번호로 확인해요",
    "part": "5. 쌓기와 겹친 반복"
   },
   {
@@ -764,23 +764,23 @@
   {
    "id": "r7c1",
    "chain": "r7",
-   "code": "orders = [\"tea\", \"tea\", \"coffee\", \"tea\", \"cake\"]\nfor o in orders:\n    if o == \"tea\":\n        orders.remove(o)\nprint(orders)",
+   "code": "orders = [\"pen\", \"pen\", \"note\", \"pen\", \"stamp\"]\nfor o in orders:\n    if o == \"pen\":\n        orders.remove(o)\nprint(orders)",
    "expect": [
-    "['coffee', 'tea', 'cake']"
+    "['note', 'pen', 'stamp']"
    ],
    "page": 27,
-   "title": "돌면서 같은 리스트를 지우면 하나를 놓쳐요",
+   "title": "반복 중인 리스트에서 지우면 하나를 놓쳐요",
    "part": "6. 함정과 실습"
   },
   {
    "id": "r7c2",
    "chain": "r7",
-   "code": "orders = [\"tea\", \"tea\", \"coffee\", \"tea\", \"cake\"]\nkeep = []\nfor o in orders:\n    if o != \"tea\":\n        keep.append(o)\nprint(keep)",
+   "code": "orders = [\"pen\", \"pen\", \"note\", \"pen\", \"stamp\"]\nkeep = []\nfor o in orders:\n    if o != \"pen\":\n        keep.append(o)\nprint(keep)",
    "expect": [
-    "['coffee', 'cake']"
+    "['note', 'stamp']"
    ],
    "page": 27,
-   "title": "돌면서 같은 리스트를 지우면 하나를 놓쳐요",
+   "title": "반복 중인 리스트에서 지우면 하나를 놓쳐요",
    "part": "6. 함정과 실습"
   },
   {
@@ -821,39 +821,39 @@
   {
    "id": "r7c6",
    "chain": "r7",
-   "code": "menus = [\"coffee\", \"latte\", \"cake\"]\nfor i in range(len(menus) + 1):\n    print(menus[i])",
+   "code": "products = [\"note\", \"pen\", \"stamp\"]\nfor i in range(len(products) + 1):\n    print(products[i])",
    "expect": [
-    "coffee",
-    "latte",
-    "cake",
+    "note",
+    "pen",
+    "stamp",
     "IndexError: list index out of range"
    ],
    "err": true,
    "page": 29,
-   "title": "range(len())에 1을 더하면 칸을 넘어가요",
+   "title": "range(len())에 1을 더하면 없는 번호를 꺼내요",
    "part": "6. 함정과 실습"
   },
   {
    "id": "r7c7",
    "chain": "r7",
-   "code": "print(list(range(1, 5)))\nprint(list(range(len(menus))))",
+   "code": "print(list(range(1, 5)))\nprint(list(range(len(products))))",
    "expect": [
     "[1, 2, 3, 4]",
     "[0, 1, 2]"
    ],
    "page": 29,
-   "title": "range(len())에 1을 더하면 칸을 넘어가요",
+   "title": "range(len())에 1을 더하면 없는 번호를 꺼내요",
    "part": "6. 함정과 실습"
   },
   {
    "id": "r8c1",
    "chain": "r8",
-   "code": "stock = 5\norders = [2, 1, 3, 1]\nsold = 0\ni = 0\nwhile i < len(orders):\n    want = orders[i]\n    if want > stock:\n        print(f\"{i + 1}번 손님 {want}잔: 재고가 {stock}잔뿐이에요\")\n        break\n    stock -= want\n    sold += want\n    print(f\"{i + 1}번 손님 {want}잔, 남은 재고 {stock}\")\n    i += 1\nprint(f\"판매 {sold}잔, 남은 재고 {stock}\")",
+   "code": "stock = 5\norders = [2, 1, 3, 1]\nsold = 0\ni = 0\nwhile i < len(orders):\n    want = orders[i]\n    if want > stock:\n        print(f\"{i + 1}번 고객 {want}개: 재고가 {stock}개뿐이에요\")\n        break\n    stock -= want\n    sold += want\n    print(f\"{i + 1}번 고객 {want}개, 남은 재고 {stock}\")\n    i += 1\nprint(f\"판매 {sold}개, 남은 재고 {stock}\")",
    "expect": [
-    "1번 손님 2잔, 남은 재고 3",
-    "2번 손님 1잔, 남은 재고 2",
-    "3번 손님 3잔: 재고가 2잔뿐이에요",
-    "판매 3잔, 남은 재고 2"
+    "1번 고객 2개, 남은 재고 3",
+    "2번 고객 1개, 남은 재고 2",
+    "3번 고객 3개: 재고가 2개뿐이에요",
+    "판매 3개, 남은 재고 2"
    ],
    "page": 30,
    "title": "재고가 모자랄 때까지 주문을 받아요",
@@ -862,13 +862,13 @@
   {
    "id": "r8c2",
    "chain": "r8",
-   "code": "stock = {\"coffee\": 2, \"latte\": 1, \"cake\": 3}\norders = [\"coffee\", \"latte\", \"coffee\", \"latte\", \"cake\"]\nfor o in orders:\n    if stock[o] == 0:\n        print(f\"{o} 품절이에요. 주문을 멈춰요\")\n        break\n    stock[o] -= 1\n    print(f\"{o} 나갔어요. 남은 수 {stock[o]}\")\nprint(stock)",
+   "code": "stock = {\"note\": 2, \"pen\": 1, \"stamp\": 3}\norders = [\"note\", \"pen\", \"note\", \"pen\", \"stamp\"]\nfor o in orders:\n    if stock[o] == 0:\n        print(f\"{o} 품절이에요. 주문을 멈춰요\")\n        break\n    stock[o] -= 1\n    print(f\"{o} 출고했어요. 남은 수 {stock[o]}\")\nprint(stock)",
    "expect": [
-    "coffee 나갔어요. 남은 수 1",
-    "latte 나갔어요. 남은 수 0",
-    "coffee 나갔어요. 남은 수 0",
-    "latte 품절이에요. 주문을 멈춰요",
-    "{'coffee': 0, 'latte': 0, 'cake': 3}"
+    "note 출고했어요. 남은 수 1",
+    "pen 출고했어요. 남은 수 0",
+    "note 출고했어요. 남은 수 0",
+    "pen 품절이에요. 주문을 멈춰요",
+    "{'note': 0, 'pen': 0, 'stamp': 3}"
    ],
    "page": 31,
    "title": "처음 품절이 나오면 주문을 멈춰요",
@@ -889,7 +889,7 @@
     "9단   9 18 27 36 45 54 63 72 81"
    ],
    "page": 32,
-   "title": "구구단 표를 한 번에 찍어요",
+   "title": "구구단 표를 한 번에 출력해요",
    "part": "6. 함정과 실습"
   },
   {
@@ -908,31 +908,31 @@
   {
    "id": "r9c1",
    "chain": "r9",
-   "code": "orders = [\"tea\", \"tea\", \"coffee\", \"tea\", \"cake\"]\nfor o in orders:\n    if o == \"tea\":\n        orders.remove(o)\n    print(o, orders)",
+   "code": "orders = [\"pen\", \"pen\", \"note\", \"pen\", \"stamp\"]\nfor o in orders:\n    if o == \"pen\":\n        orders.remove(o)\n    print(o, orders)",
    "expect": [
-    "tea ['tea', 'coffee', 'tea', 'cake']",
-    "coffee ['tea', 'coffee', 'tea', 'cake']",
-    "tea ['coffee', 'tea', 'cake']"
+    "pen ['pen', 'note', 'pen', 'stamp']",
+    "note ['pen', 'note', 'pen', 'stamp']",
+    "pen ['note', 'pen', 'stamp']"
    ],
    "page": 27,
-   "title": "돌면서 같은 리스트를 지우면 하나를 놓쳐요",
+   "title": "반복 중인 리스트에서 지우면 하나를 놓쳐요",
    "part": "6. 함정과 실습"
   },
   {
    "id": "r10c1",
    "chain": "r10",
-   "code": "stock = 5\norders = [2, 1, 3, 1]\ni = 0\nwhile i < len(orders):\n    want = orders[i]\n    if want > stock:\n        print(f\"{i + 1}번 손님 {want}잔: 재고가 모자라 건너뛰어요\")\n        continue\n    stock -= want\n    print(f\"{i + 1}번 손님 {want}잔, 남은 재고 {stock}\")\n    i += 1\nprint(\"남은 재고\", stock)",
+   "code": "stock = 5\norders = [2, 1, 3, 1]\ni = 0\nwhile i < len(orders):\n    want = orders[i]\n    if want > stock:\n        print(f\"{i + 1}번 고객 {want}개: 재고가 모자라 건너뛰어요\")\n        continue\n    stock -= want\n    print(f\"{i + 1}번 고객 {want}개, 남은 재고 {stock}\")\n    i += 1\nprint(\"남은 재고\", stock)",
    "expect": [
-    "1번 손님 2잔, 남은 재고 3",
-    "2번 손님 1잔, 남은 재고 2",
-    "3번 손님 3잔: 재고가 모자라 건너뛰어요",
-    "4번 손님 1잔, 남은 재고 1",
+    "1번 고객 2개, 남은 재고 3",
+    "2번 고객 1개, 남은 재고 2",
+    "3번 고객 3개: 재고가 모자라 건너뛰어요",
+    "4번 고객 1개, 남은 재고 1",
     "남은 재고 1"
    ],
    "page": 30,
    "title": "재고가 모자랄 때까지 주문을 받아요",
    "part": "6. 함정과 실습",
-   "diff": "3번 손님 줄만 되풀이하다가 3,000줄이 넘으면 저절로 멈춰요. continue가 어느 줄을 건너뛰는지 찾아서, 3번 손님은 건너뛰고 4번 손님까지 받도록 고쳐 보세요."
+   "diff": "3번 고객 줄만 되풀이하다가 3,000줄이 넘으면 저절로 멈춰요. continue가 어느 줄을 건너뛰는지 찾아서, 3번 고객은 건너뛰고 4번 고객까지 받도록 고쳐 보세요."
   }
  ]
 }

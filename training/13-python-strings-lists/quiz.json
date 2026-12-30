@@ -5,26 +5,26 @@
       "questions": [
         {
           "id": "s1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "word = \"coffee\"\nprint(word[1:4], word[-2:])",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "word = \"marker\"\nprint(word[1:4], word[-2:])",
           "choices": [
-            "`coff ee`",
-            "`offe ee`",
-            "`off ee`"
+            "`mark er`",
+            "`arke er`",
+            "`ark er`"
           ],
           "answer": 2,
           "notes": [
-            "번호를 1부터 센 결과예요. `c`가 0번이라 `[1:4]`는 `o`부터 시작해요.",
+            "번호를 1부터 센 결과예요. `m`이 0번이라 `[1:4]`는 `a`부터 시작해요.",
             "끝 번호 4의 글자 `e`까지 넣었어요. 끝 번호의 글자는 들어가지 않아요.",
             ""
           ],
-          "explain": "`[1:4]`는 1, 2, 3번 글자 `off`예요. `[-2:]`는 뒤에서 두 글자 `ee`예요.",
+          "explain": "`[1:4]`는 1, 2, 3번 글자 `ark`예요. `[-2:]`는 뒤에서 두 글자 `er`이에요.",
           "page": 7,
           "verify": "py"
         },
         {
           "id": "s2",
-          "q": "세 번 산 금액의 평균을 찍어요. 무엇이 나오나요?",
+          "q": "세 번 주문한 금액의 평균을 출력해요. 결과는 무엇인가요?",
           "code": "avg = 13700 / 3\nprint(f\"[{avg:10,.1f}]\")",
           "choices": [
             "`[   4,566.7]`",
@@ -34,7 +34,7 @@
           "answer": 0,
           "notes": [
             "",
-            "콜론 뒤 `10`이 없을 때 모양이에요. 전체 열 칸을 잡아서 앞에 빈칸 세 개가 붙어요.",
+            "콜론 뒤 `10`이 없을 때 모양이에요. 전체 열 칸을 잡아서 앞에 빈칸 세 개가 들어가요.",
             "소수점 아래를 자르지 않고 반올림해요. 4566.666…은 4,566.7이 돼요."
           ],
           "explain": "`10`은 전체 칸 수, `,`는 천 단위 콤마, `.1f`는 소수점 아래 한 자리예요. 콤마와 점도 한 칸씩 차지해요.",
@@ -55,7 +55,7 @@
             "",
             "`%d` 자리에도 글자는 못 들어가요. `TypeError`가 나요."
           ],
-          "explain": "`d`는 정수 모양이에요. `int()`로 숫자로 바꾸면 다섯 칸 오른쪽에 맞춰 찍혀요.",
+          "explain": "`d`는 정수 모양이에요. `int()`로 숫자로 바꾸면 다섯 칸 오른쪽에 맞춰 출력돼요.",
           "page": 17
         }
       ]
@@ -65,27 +65,27 @@
       "questions": [
         {
           "id": "l1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "cart = [\"tea\", \"latte\", \"tea\", \"cake\"]\ncart.remove(\"tea\")\nfirst = cart.pop(0)\nprint(cart, first)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "cart = [\"scissors\", \"pen\", \"scissors\", \"stamp\"]\ncart.remove(\"scissors\")\nfirst = cart.pop(0)\nprint(cart, first)",
           "choices": [
-            "`['cake'] latte`",
-            "`['tea', 'cake'] latte`",
-            "`['latte', 'tea'] cake`"
+            "`['stamp'] pen`",
+            "`['scissors', 'stamp'] pen`",
+            "`['pen', 'scissors'] stamp`"
           ],
           "answer": 1,
           "notes": [
-            "`remove(\"tea\")`가 tea를 모두 지웠다고 본 결과예요. 맨 앞 하나만 지워요.",
+            "`remove(\"scissors\")`가 scissors를 모두 지웠다고 본 결과예요. 맨 앞 하나만 지워요.",
             "",
             "괄호를 비운 `pop()`일 때 결과예요. `pop(0)`은 0번을 빼요."
           ],
-          "explain": "`remove(\"tea\")`는 맨 앞 tea 하나만 지워서 `['latte', 'tea', 'cake']`가 돼요. `pop(0)`이 latte를 빼서 `first`에 담아요.",
+          "explain": "`remove(\"scissors\")`는 맨 앞 scissors 하나만 지워서 `['pen', 'scissors', 'stamp']`가 돼요. `pop(0)`이 pen을 빼서 `first`에 담아요.",
           "page": 21,
           "verify": "py"
         },
         {
           "id": "l2",
-          "q": "오늘 주문을 백업해 두고 하나를 더했어요. 무엇이 찍히나요?",
-          "code": "today = [\"coffee\", \"latte\"]\nbackup = today\ntoday.append(\"cake\")\nprint(len(today), len(backup))",
+          "q": "오늘 주문을 백업해 두고 하나를 추가했어요. 무엇이 출력되나요?",
+          "code": "today = [\"note\", \"pen\"]\nbackup = today\ntoday.append(\"stamp\")\nprint(len(today), len(backup))",
           "choices": [
             "`3 2`",
             "`2 2`",
@@ -94,17 +94,17 @@
           "answer": 2,
           "notes": [
             "`backup = today.copy()`로 적었을 때 결과예요. `=`는 리스트를 복사하지 않아요.",
-            "`append`는 새 리스트를 만들지 않고 원래 리스트에 더해요. 그래서 `today`의 개수가 늘어요.",
+            "`append`는 새 리스트를 만들지 않고 원래 리스트에 추가해요. 그래서 `today`의 개수가 늘어요.",
             ""
           ],
-          "explain": "`backup = today`는 같은 리스트에 이름을 하나 더 붙여요. `today`로 더한 값이 `backup`에서도 보여요.",
+          "explain": "`backup = today`로 적으면 두 이름이 같은 리스트를 가리켜요. `today`에 추가한 값이 `backup`에도 있어요.",
           "page": 25,
           "verify": "py"
         },
         {
           "id": "l3",
-          "q": "합계를 구하려던 코드예요. 실행하면 무엇이 찍히나요?",
-          "code": "orders = [(\"tea\", 3000, 2), (\"cake\", 6500, 1)]\nfor menu, price, qty in orders:\n    total = 0\n    total += price * qty\nprint(\"합계:\", total)",
+          "q": "합계를 구하려던 코드예요. 실행하면 무엇이 출력되나요?",
+          "code": "orders = [(\"scissors\", 3000, 2), (\"stamp\", 6500, 1)]\nfor product, price, qty in orders:\n    total = 0\n    total += price * qty\nprint(\"합계:\", total)",
           "choices": [
             "`합계: 6500`",
             "`합계: 12500`",
@@ -123,20 +123,20 @@
       ]
     },
     {
-      "part": "영수증 만들기",
+      "part": "주문 내역 만들기",
       "questions": [
         {
           "id": "r1",
-          "q": "영수증에서 메뉴 이름 칸은 `{menu:<10}`이에요. 이름이 `치즈케이크`일 때 영어 메뉴 줄과 가격 자리를 맞추려면 어떻게 적나요?",
+          "q": "주문 내역에서 상품 이름은 `{product:<10}`으로 출력해요. 이름이 `스프링노트`일 때 이름이 영어인 줄과 가격 자리를 맞추려면 어떻게 적나요?",
           "choices": [
-            "`{menu:<10}`",
-            "`{menu:<15}`",
-            "`{menu:<5}`"
+            "`{product:<10}`",
+            "`{product:<15}`",
+            "`{product:<5}`"
           ],
           "answer": 2,
           "notes": [
             "파이썬은 다섯 글자에 빈칸 다섯 개를 더해요. 한글이 화면에서 두 칸씩이라 열다섯 칸을 차지해요.",
-            "빈칸을 더 붙이는 쪽이라 가격이 오른쪽으로 더 밀려요.",
+            "빈칸이 더 늘어나서 가격이 오른쪽으로 더 밀려요.",
             ""
           ],
           "explain": "한글 글자 수만큼 칸 수를 빼요. 다섯 글자라 10에서 5를 빼면 화면에서 딱 열 칸을 차지해요.",
@@ -144,8 +144,8 @@
         },
         {
           "id": "r2",
-          "q": "쉼표 뒤에 빈칸이 들어간 메모예요. 무엇이 찍히나요?",
-          "code": "memo = \"tea, cake, tea\"\nitems = memo.split(\",\")\nprint(items.count(\"tea\"))",
+          "q": "쉼표 뒤에 빈칸이 들어간 메모예요. 무엇이 출력되나요?",
+          "code": "memo = \"scissors, stamp, scissors\"\nitems = memo.split(\",\")\nprint(items.count(\"scissors\"))",
           "choices": [
             "`2`",
             "`1`",
@@ -153,11 +153,11 @@
           ],
           "answer": 1,
           "notes": [
-            "눈에는 tea가 두 번 보이지만 뒤쪽 값은 빈칸이 붙은 `\" tea\"`라서 `\"tea\"`와 달라요.",
+            "scissors를 두 번 적었지만 뒤쪽 값은 앞에 빈칸이 있는 `\" scissors\"`라서 `\"scissors\"`와 달라요.",
             "",
-            "`len(items)`의 값이에요. `count(\"tea\")`는 `\"tea\"`와 똑같은 값만 세요."
+            "`len(items)`의 값이에요. `count(\"scissors\")`는 `\"scissors\"`와 똑같은 값만 세요."
           ],
-          "explain": "`split(\",\")`은 쉼표에서만 잘라서 `['tea', ' cake', ' tea']`가 돼요. 빈칸까지 기준에 넣어 `memo.split(\", \")`으로 자르면 2가 나와요.",
+          "explain": "`split(\",\")`은 쉼표에서만 잘라서 `['scissors', ' stamp', ' scissors']`가 돼요. 빈칸까지 기준에 넣어 `memo.split(\", \")`으로 자르면 2가 나와요.",
           "page": 38,
           "verify": "py"
         }

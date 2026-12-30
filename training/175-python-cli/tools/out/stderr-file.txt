@@ -1,5 +1,5 @@
 $ uv run report.py wed.txt > wed-report.txt
-건너뜀: 모카 5500 두잔
+건너뜀: 필통 5500 두개
 $ cat wed-report.txt
-아메리카노 13500
-라떼 10000
+스프링노트 13500
+볼펜 10000

@@ -1,6 +1,6 @@
 # 파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문
 
-> 1강에서 변수, 타입, 계산, 비교를 봤어요. 이번에는 문자열을 자르고, 변수 값을 문장 안에 끼워 넣어 보기 좋게 출력해요. 그다음 주문 데이터를 리스트와 튜플에 담아 영수증 모양으로 찍고, `for`로 되풀이를 줄여요. 모든 예제는 1강에서 쓰던 노트북에 이어서 적고 실행해요.
+> 1강에서는 변수 하나에 값 하나를 저장하고 계산했어요. 이번 강의에서는 주문 확인 메일에 넣을 주문 내역을 만들면서, 문자열을 자르고 변수 값을 문장에 넣어 출력하는 방법을 배워요. 여러 주문을 리스트와 튜플에 담고, `for`로 하나씩 꺼내 금액과 합계를 구해요. 예제는 1강에서 쓰던 노트북에 이어서 실행하면 돼요.
 
 <!-- curriculum:top -->
 
@@ -12,19 +12,13 @@
 
 ## 학습 목표
 
-이 챕터를 마치면 다음을 할 수 있어요.
-
-- 문자열에서 `word[0]`, `word[0:2]`로 글자를 꺼내고, `print()`의 `sep`, `end`와 `\n`, `\t`를 써요.
-- 변수 값을 문자열에 끼워 넣는 세 방식(`%`, `format()`, f-string)을 읽고, 새 코드는 f-string으로 적어요.
-- 칸 수(`{42:5d}`), 소수점 자리(`{pi:.2f}`), 천 단위 콤마(`{price:,}`)를 정해 출력해요.
-- 값 여러 개를 리스트 `[ ]`와 튜플 `( )`에 담고, `orders[1][0]`처럼 번호 두 개로 꺼내요.
-- 리스트 메서드 `append` `insert` `remove` `pop` `count` `index` `sort` `extend` `reverse` `copy` `clear`와 튜플 메서드 `count` `index`를 써요.
-- `[시작:끝:간격]`으로 자르고(`[::2]`, `[::-1]`), `table[1][2]`처럼 안쪽 값을 꺼내요.
-- `split`으로 글자를 리스트로, `join`으로 리스트를 글자로 바꿔요.
-- `menu, price, qty = orders[2]`로 튜플 값을 변수 여러 개에 한 번에 꺼내 담아요.
-- `"=" * 33`, 머리글 맞춤, 콤마로 영수증 모양 출력을 만들어요.
-- `for menu, price, qty in orders:`로 주문을 하나씩 꺼내 되풀이하고, 합계를 쌓아요.
-- `IndexError`, `TypeError`, `ValueError`, `SyntaxError`, `IndentationError`의 마지막 줄을 읽고 고쳐요.
+- 문자열에서 글자를 꺼내고 자르며, `print()`의 `sep`, `end`와 `\n`, `\t`로 출력 모양을 바꿔요.
+- f-string으로 변수 값을 문장에 넣고, 칸 수와 소수점 자리, 천 단위 콤마를 정해요. `%`와 `format()`으로 적은 옛 코드도 읽어요.
+- 리스트에 값을 추가하고 삭제하고 정렬하며, 원본을 남겨야 할 때 복사본을 만들어요.
+- 바꾸지 않을 값을 튜플로 묶고, 변수 여러 개에 나눠 담아요.
+- `split`과 `join`으로 문자열과 리스트를 서로 바꿔요.
+- `for`로 주문을 하나씩 꺼내 주문 내역과 합계를 출력해요.
+- 오류 메시지의 마지막 줄을 읽고 `IndexError`, `TypeError`, `ValueError`, `SyntaxError`, `IndentationError`의 원인을 찾아요.
 
 ## 시작하기 전에
 
@@ -40,105 +34,149 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 1–4 | 표지, 오늘의 순서와 준비, 1강에서 배운 것만으로 찍은 주문 세 줄, 이번 챕터의 큰 그림 |
-| 1. 문자열과 출력 | 5–17 | 따옴표와 `len()`, 인덱스와 `IndexError`, 슬라이싱, `print()`의 `sep` `end`와 `\n` `\t`, 끼워 넣는 세 방식, `%s` `%d`와 f-string, `format()`의 `{0}` `{1}` `{2}`, 칸 수, 소수점, 천 단위 콤마, 표처럼 맞추기, 세 방식 한눈에, 포맷팅 오류 |
-| 2. 리스트, 튜플, for | 18–35 | `[ ]`로 담기, 꺼내기와 자르기, 값 바꾸기와 `sum` `max` `min`, 넣고 빼는 메서드, 찾고 세고 정렬하는 메서드, `[시작:끝:간격]`, 안쪽 리스트, `+` `*` `extend` `sorted` `reverse` `copy` `clear`, `split`과 `join`, 문자열과 리스트 비교, 튜플, 주문 데이터 `orders`, 꺼내 담기와 `a, b = b, a`, `for`로 하나씩 꺼내기, `for`로 합계 쌓기, 리스트 오류, 콜론과 들여쓰기 오류 |
-| 3. 영수증 만들기 | 36–38 | 주문 한 줄 칸 맞추기와 한글 머리글, `for`로 영수증 한 장, 주문 메모 정리하기 |
+| 들어가기 | 1–4 | 표지, 오늘의 순서와 준비, 1강에서 배운 것만으로 출력한 주문 세 줄, 주문 데이터를 주문 내역으로 만드는 순서 |
+| 1. 문자열과 출력 | 5–17 | 따옴표와 `len()`, 인덱스와 `IndexError`, 슬라이싱, `print()`의 `sep` `end`와 `\n` `\t`, 문장에 변수 값을 넣는 세 방식, `%s` `%d`와 f-string, `format()`의 `{0}` `{1}` `{2}`, 칸 수, 소수점, 천 단위 콤마, 표처럼 맞추기, 세 방식 비교, 포맷팅 오류 |
+| 2. 리스트, 튜플, for | 18–35 | `[ ]`로 담기, 꺼내기와 자르기, 값 바꾸기와 `sum` `max` `min`, 넣고 빼는 메서드, 찾고 세고 정렬하는 메서드, `[시작:끝:간격]`, 안쪽 리스트, `+` `*` `extend` `sorted` `reverse` `copy` `clear`, `split`과 `join`, 문자열과 리스트 비교, 튜플, 주문 데이터 `orders`, 나눠 담기와 `a, b = b, a`, `for`로 하나씩 꺼내기, `for`로 합계 구하기, 리스트 오류, 콜론과 들여쓰기 오류 |
+| 3. 주문 내역 만들기 | 36–38 | 주문 한 줄 칸 맞추기와 한글 머리글, `for`로 주문 내역 한 장, 주문 메모 고치기 |
 | 정리 | 39–40 | 막힐 때, 한 장 요약 |
 
 ## 핵심 개념
 
-### 문자열 꺼내기와 print
+### 실무 상황 (3쪽)
 
-`word = "python"`일 때 결과예요. 번호(인덱스)는 0부터 세요.
+주문이 들어오면 쇼핑몰은 고객에게 주문 확인 메일을 보내요. 인사말과 표의 모양은 모두 같고 고객 이름과 상품, 금액만 달라요. 지난 메일을 복사해서 고쳐 쓰면 앞 고객의 이름이나 금액이 남은 채로 나갈 수 있어요. 그래서 메일에 넣을 주문 내역을 코드로 출력하려는데, 1강에서 배운 방법만으로는 아래처럼 나와요.
 
-| 코드 | 결과 | 뜻 |
+```python
+print("note", 4500, 2, 4500 * 2)     # note 4500 2 9000
+print("pen", 5000, 1, 5000 * 1)      # pen 5000 1 5000
+print("stamp", 6500, 3, 6500 * 3)    # stamp 6500 3 19500
+```
+
+상품 이름의 길이가 달라서 숫자가 줄마다 다른 자리에 있어요. 주문이 열 건이면 `print`도 열 줄 써야 해요.
+
+### 배우는 내용 (4쪽)
+
+문자열(str)은 따옴표로 감싼 글자이고, 리스트(list)는 여러 값을 순서대로 담는 자료형이에요. `for`를 쓰면 리스트에서 값을 하나씩 꺼내 같은 코드를 반복해서 실행할 수 있어요. 문자열을 자르고 변수 값을 문장에 넣는 방법부터 익힌 뒤, 주문을 리스트와 튜플에 담고 `for`로 꺼내 합계까지 구해요.
+
+```python
+orders = [("note", 4500, 2), ("pen", 5000, 1), ("stamp", 6500, 3)]
+for product, price, qty in orders:
+    print(f"{product:<6}{price * qty:>7,}원")
+# note    9,000원
+# pen     5,000원
+# stamp  19,500원
+```
+
+### 필요한 이유
+
+주문 데이터와 출력하는 코드를 나누면 주문이 바뀌어도 코드는 고치지 않아요. 위 코드에서는 `orders`에 주문을 추가하면 출력도 한 줄 늘어나고, 수량을 고치면 금액이 다시 계산돼요. 칸 수도 정해 두었기 때문에 이름의 길이가 달라도 금액의 끝자리가 맞아요. 메일 말고도 보고서에 매출을 `1,234,567원`으로 적거나, 서버 기록에 시각과 요청 주소를 남기거나, 파일 이름에 날짜를 넣을 때 같은 방법을 써요.
+
+### 문자열 자르고 출력하기 (5~8쪽)
+
+`word = "python"`일 때의 결과예요. 번호는 0부터 세고, 이 번호를 인덱스라고 해요.
+
+| 코드 | 결과 | 설명 |
 | --- | --- | --- |
-| `word[0]` | `'p'` | 첫 글자 |
-| `word[-1]` | `'n'` | 뒤에서 첫 글자 |
-| `word[0:2]` | `'py'` | 0번부터 2번 앞까지 |
+| `word[0]`, `word[-1]` | `'p'`, `'n'` | 첫 글자와 마지막 글자. 음수는 뒤에서부터 세요 |
+| `word[0:2]` | `'py'` | 0번부터 2번 앞까지. 2번 글자는 들어가지 않아요 |
 | `word[2:]` | `'thon'` | 2번부터 끝까지 |
-| `word[6]` | `IndexError` | 0~5번까지만 있어요 |
+| `word[6]` | `IndexError` | 번호가 5번까지만 있어서 오류가 나요 |
 
-`print("kim", "lee", sep="-")`는 `kim-lee`, `print("hello", end=" ")`는 줄을 바꾸지 않고 한 칸 띄워요. 따옴표 안의 `\n`은 줄바꿈, `\t`는 탭이에요.
+주문 번호가 `"20261102-015"`라면 `[0:8]`로 잘라 날짜 `20261102`만 꺼낼 수 있어요. `print`는 값 사이에 빈칸을 넣고 줄을 바꾸는데, `sep="-"`로 사이에 넣을 글자를, `end=" "`로 줄 끝에 넣을 글자를 바꿔요. 따옴표 안의 `\n`은 줄바꿈, `\t`는 탭이에요.
 
-### 값을 끼워 넣는 세 방식
+### 문장에 변수 값 넣기 (9~17쪽)
 
-| 방식 | 예 | 언제 |
+`name = "kim"`, `count = 3`일 때 아래 세 코드의 결과는 모두 `kim님, 주문 3건`이에요.
+
+| 방식 | 코드 | 설명 |
 | --- | --- | --- |
-| `%` 포맷팅 | `"%s 님은 %d살" % (name, age)` | 가장 옛 방식. 옛 코드와 책에서 봐요 |
-| `format()` | `"{0} 님은 {1}살".format(name, age)` | 파이썬 2.6과 3.0부터. 번호로 값을 골라요 |
-| f-string | `f"{name} 님은 {age}살"` | 파이썬 3.6부터. 요즘 표준이라 새 코드는 이걸로 써요 |
+| `%` 포맷팅 | `"%s님, 주문 %d건" % (name, count)` | 가장 오래된 방식이에요. `%s`는 글자, `%d`는 정수 자리이고, 뒤 괄호의 값이 순서대로 들어가요 |
+| `format()` | `"{0}님, 주문 {1}건".format(name, count)` | 파이썬 2.6과 3.0부터 있어요. 0부터 세는 번호로 값을 고르고, 같은 번호를 여러 번 써도 돼요 |
+| f-string | `f"{name}님, 주문 {count}건"` | 파이썬 3.6부터 있어요. 변수 이름이나 계산식을 중괄호 안에 바로 적어요 |
 
-`format()`은 중괄호 번호로 값을 골라요. 번호는 0부터 세요. `"주문내역은 : {0}, {1}, {2}".format(cake, price, qty)`에서 `{0}`은 cake, `{1}`은 price, `{2}`는 qty예요. 번호를 바꾸면 순서를 바꿀 수 있고, `{0}`을 여러 번 써도 돼요.
+중괄호 안에 콜론을 적으면 칸 수와 소수점, 콤마를 정할 수 있어요. 콜론 뒤에 적는 모양은 `format()`과 f-string이 같아요. 아래는 `pi = 3.141592`, `price = 1234567`, `fee = 35000`일 때의 결과예요.
 
-콜론 뒤에 모양을 적어요. `format()`은 콜론 앞에 번호를, f-string은 이름을 적고, 콜론 뒤는 같아요.
-
-| `%` | f-string | 결과 | 뜻 |
+| f-string | `%` 포맷팅 | 결과 | 설명 |
 | --- | --- | --- | --- |
-| `"[%5d]" % 42` | `f"[{42:5d}]"` | `[   42]` | 다섯 칸 확보, 오른쪽 맞춤 |
-| `"[%-5d]" % 42` | `f"[{42:<5d}]"` | `[42   ]` | 왼쪽 맞춤 |
-| `"[%05d]" % 42` | `f"[{42:05d}]"` | `[00042]` | 빈칸을 0으로 |
-| `"%0.2f" % pi` | `f"{pi:.2f}"` | `3.14` | 소수점 두 자리 (`pi = 3.141592`) |
-| 없음 | `f"{price:,}"` | `1,234,567` | 천 단위 콤마 (`price = 1234567`) |
-| 없음 | `f"[{fee:8,}]"` | `[  35,000]` | 여덟 칸 확보와 콤마 (`fee = 35000`) |
+| `f"[{42:5d}]"` | `"[%5d]" % 42` | `[   42]` | 다섯 칸. 숫자는 오른쪽에 맞춰요 |
+| `f"[{42:<5d}]"` | `"[%-5d]" % 42` | `[42   ]` | 다섯 칸, 왼쪽 맞춤 |
+| `f"[{42:05d}]"` | `"[%05d]" % 42` | `[00042]` | 빈칸을 0으로 채워요 |
+| `f"[{'kim':>5}]"` | `"[%5s]" % "kim"` | `[  kim]` | 글자는 원래 왼쪽 맞춤이라 `>`로 오른쪽에 맞춰요 |
+| `f"{pi:.2f}"` | `"%.2f" % pi` | `3.14` | 소수점 아래 두 자리 |
+| `f"{price:,}"` | 없음 | `1,234,567` | 천 단위 콤마 |
+| `f"[{fee:8,}]"` | 없음 | `[  35,000]` | 콤마까지 합쳐 여덟 칸 |
 
-f-string에서 글자는 기본이 왼쪽 맞춤이에요. `f"[{'kim':5}]"`는 `[kim  ]`이고, 오른쪽으로 보내려면 `{'kim':>5}`처럼 `>`를 붙여요. `%` 방식에는 콤마 옵션이 없어서 `"%,d" % price`는 `ValueError`가 나요.
+### 리스트 만들고 고치기 (18~27쪽)
 
-### 리스트와 튜플
+`cart = ["note", "pen"]`에서 시작해 한 줄씩 이어서 실행한 결과예요. `append`처럼 리스트 이름 뒤에 점을 찍고 쓰는 함수를 메서드라고 해요.
 
-| 코드 | 결과 | 뜻 |
+| 코드 | 실행한 뒤의 `cart` | 하는 일 |
 | --- | --- | --- |
-| `prices = [4500, 5000, 6500]` | | 대괄호에 값 여러 개를 담은 리스트 |
-| `len(prices)` | `3` | 담긴 개수 |
-| `prices[0] = 4800` | | 0번 값을 바꿔요 |
-| `prices.append(3000)` | | 맨 뒤에 하나 더해요 |
-| `sum(prices)`, `max(prices)`, `min(prices)` | `19300`, `6500`, `3000` | 합계, 가장 큰 값, 가장 작은 값 |
-| `order = ("coffee", 4500, 2)` | | 소괄호로 묶은 튜플. 만든 뒤 못 바꿔요 |
+| `cart.append("stamp")` | `['note', 'pen', 'stamp']` | 맨 뒤에 추가해요 |
+| `cart.insert(0, "scissors")` | `['scissors', 'note', 'pen', 'stamp']` | 0번 자리에 넣고 나머지를 뒤로 밀어요 |
+| `cart.remove("pen")` | `['scissors', 'note', 'stamp']` | 맨 앞의 `pen` 하나를 지워요. 없으면 `ValueError`가 나요 |
+| `last = cart.pop()` | `['scissors', 'note']` | 맨 뒤 값을 빼서 `last`에 담아요. `pop(0)`은 0번 값을 빼요 |
+| `cart[0] = "tape"` | `['tape', 'note']` | 0번 값을 바꿔요 |
 
-리스트 이름 뒤에 점을 찍고 쓰는 함수를 메서드라고 불러요. `cart = ["coffee", "latte"]`, `scores = [70, 95, 80, 95]`일 때 결과예요.
+`len`은 개수, `sum`, `max`, `min`은 숫자의 합계와 최댓값, 최솟값을 구해요. `scores = [70, 95, 80, 95]`라면 95의 개수를 세는 `scores.count(95)`는 `2`, 80의 자리를 찾는 `scores.index(80)`은 `2`, 95가 있는지 확인하는 `95 in scores`는 `True`예요. 꺼내고 자르는 법은 문자열과 같고, 셋째 숫자로 간격도 정해요. `scores[::2]`는 `[70, 80]`, `scores[::-1]`은 거꾸로 꺼낸 `[95, 80, 95, 70]`이에요.
 
-| 메서드 | 결과 | 뜻 |
+`sort`, `append`, `extend`, `reverse`, `clear`처럼 원래 리스트를 바꾸는 메서드는 결과로 나오는 값이 없어요. `b = a.sort()`로 적으면 `a`만 정렬되고 `b`에는 값이 없다는 뜻의 `None`이 들어가요. 큰 수부터 정렬할 때는 `a.sort(reverse=True)`로 적고, 정렬하기 전의 순서도 필요하면 새 리스트를 만드는 `b = sorted(a)`를 써요. `a + b`와 `a * 2`도 새 리스트를 만들어요.
+
+`backup = cart`로 적으면 리스트가 복사되지 않고 두 이름이 같은 리스트를 가리켜요. `cart.clear()`로 비우면 `backup`도 비니까, 따로 남겨 두려면 `backup = cart.copy()`로 적어요.
+
+쉼표로 이어진 글자는 `"note,pen".split(",")`으로 잘라 `['note', 'pen']`으로 만들고, 리스트는 `" / ".join(cart)`로 이어 문자열 하나로 만들어요.
+
+### 주문 한 건을 튜플로 묶기 (28~30쪽)
+
+튜플은 `("note", 4500, 2)`처럼 소괄호로 묶고, 만든 뒤에는 값을 바꿀 수 없어요. 주문 여러 건은 튜플을 리스트에 담아요. 앞에서 만든 `orders`에서 `orders[1]`은 두 번째 주문이고, `orders[1][0]`은 그 주문의 0번 값인 `'pen'`이에요. 번호만으로는 가격인지 수량인지 알기 어려우니 `product, price, qty = orders[2]`처럼 변수에 나눠 담아요. 그러면 `price * qty`로 금액 `19500`을 구할 수 있어요.
+
+왼쪽의 변수 수와 튜플의 값 수가 다르면 `ValueError`가 나요. 같은 문법으로 `a, b = b, a`라고 적으면 두 변수의 값을 맞바꿔요.
+
+### for로 반복하기 (31~37쪽)
+
+`for product, price, qty in orders:`는 주문을 한 건씩 꺼내 변수 세 개에 나눠 담고, 아래에 네 칸 들여 쓴 줄을 반복해요. 고객 이름과 합계를 넣어 주문 확인 메일의 본문을 출력하면 다음과 같아요.
+
+```python
+name = "kim"
+total = 0
+print(f"{name}님, 주문해 주셔서 감사합니다.")
+for product, price, qty in orders:
+    print(f"{product:<10}{qty:>3}개{price * qty:>10,}원")
+    total += price * qty
+print(f"{'합계':<13}{total:>10,}원")
+# kim님, 주문해 주셔서 감사합니다.
+# note        2개     9,000원
+# pen         1개     5,000원
+# stamp       3개    19,500원
+# 합계               33,500원
+```
+
+`total = 0`은 `for` 앞에 한 번만 적어요. `for` 안에 넣으면 주문마다 0으로 돌아가서 합계가 마지막 주문 금액인 19,500원으로 나와요. 다른 고객의 메일을 만들 때는 `name`과 `orders`만 바꿔서 다시 실행해요.
+
+파이썬은 한글 한 글자를 한 칸으로 세지만 화면에서는 두 칸을 차지해요. 그래서 `합계`가 화면에서 15칸을 차지하게 하려면 글자 수 2를 빼고 `<13`으로 적어요.
+
+### 장단점
+
+| 방법 | 장점 | 단점 |
 | --- | --- | --- |
-| `cart.append("cake")` | `['coffee', 'latte', 'cake']` | 맨 뒤에 더하기 |
-| `cart.insert(0, "tea")` | `['tea', 'coffee', 'latte', 'cake']` | 그 자리에 끼우기 |
-| `cart.remove("latte")` | `['tea', 'coffee', 'cake']` | 값을 찾아 지우기. 같은 값이 여럿이면 맨 앞 하나만, 없으면 `ValueError` |
-| `cart.pop()` | `'cake'`를 돌려주고 `['tea', 'coffee']` | 맨 뒤를 빼서 돌려주기 |
-| `cart.pop(0)` | `'tea'`를 돌려주고 `['coffee']` | 0번을 빼서 돌려주기 |
-| `scores.count(95)` | `2` | 몇 개인지 |
-| `scores.index(80)` | `2` | 몇 번 자리인지. 같은 값이 여럿이면 맨 앞 번호 |
-| `95 in scores` | `True` | 들어 있는지 |
-| `scores.sort()` | `[70, 80, 95, 95]` | 작은 수부터. `reverse=True`면 큰 수부터 |
+| f-string | 값이 들어갈 자리에 변수 이름이 있어서 `%`처럼 값의 순서를 맞추지 않아도 돼요 | 그 줄을 실행할 때 값이 바로 들어가서, 문장의 틀만 먼저 저장해 둘 수 없어요 |
+| 리스트 | 값을 추가하고 지우고 정렬할 수 있어요 | `b = a`로 적으면 `b`를 고칠 때 `a`도 함께 바뀌어요 |
+| 튜플 | 값을 바꾸려고 하면 `TypeError`가 나서 주문 금액이 실수로 바뀌지 않아요 | 하나만 고치려 해도 `list()`로 바꾸거나 새로 만들어야 해요 |
 
-`sort`, `append`, `insert`, `remove`, `extend`, `reverse`, `clear`는 원래 리스트를 바꾸고 돌려주는 값이 없어요. 그래서 `b = a.sort()`로 받으면 `b`에는 `None`이 들어가요. `None`은 값이 없다는 뜻이에요. 원래 순서를 남기고 정렬한 결과만 받으려면 `b = sorted(a)`로 적어요.
+### 선택 기준
 
-`=`는 리스트를 복사하지 않아요. `c = a`는 같은 리스트에 이름을 하나 더 붙여서, `c.clear()`를 하면 `a`도 비어요. 따로 고칠 리스트가 필요하면 `c = a.copy()`로 적어요.
-
-자르기는 `[시작:끝:간격]`이에요. `nums = [10, 20, 30, 40, 50, 60]`이면 `nums[1:4]`는 `[20, 30, 40]`, `nums[-2:]`는 `[50, 60]`, `nums[::2]`는 `[10, 30, 50]`, `nums[::-1]`은 거꾸로 전부예요. 안쪽 리스트는 `table[1][2]`처럼 번호를 두 번 써요.
-
-| 더 쓰는 것 | 뜻 |
+| 하려는 일 | 쓰는 것 |
 | --- | --- |
-| `a + b`, `a * 2` | 이어 붙인 새 리스트, 반복한 새 리스트 |
-| `a.extend(b)` | a 뒤에 b를 이어 붙여요. a가 바뀌어요 |
-| `sorted(a)` | 정렬한 새 리스트. a는 그대로 |
-| `a.reverse()` | 순서만 거꾸로 |
-| `a.copy()`, `a.clear()` | 복사본 만들기, 전부 비우기 |
-| `"a,b".split(",")` | 글자를 잘라 리스트로 `['a', 'b']` |
-| `" / ".join(words)` | 리스트를 사이에 글자를 넣어 하나로 |
-
-문자열도 번호로 꺼내고 자르는 법은 리스트와 같지만, `word[0] = "P"`처럼 글자 하나를 바꾸면 `TypeError`가 나요.
-
-튜플은 바꾸는 메서드가 없고 `count`, `index`만 있어요. `year, month, day = (2026, 11, 2)`처럼 한 번에 꺼내 담고, `a, b = b, a`로 두 값을 맞바꿔요. 고쳐야 하면 `list(튜플)`로 바꿔서 고쳐요.
-
-주문 여러 건은 튜플을 리스트에 담아요. `orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]`에서 앞 번호는 몇째 주문, 뒤 번호는 그 안의 몇째 값이에요. `orders[1][0]`은 `'latte'`, `orders[2][1] * orders[2][2]`는 `19500`이에요. `menu, price, qty = orders[2]`처럼 쓰면 튜플 값이 순서대로 하나씩 들어가요. 왼쪽 이름 수와 값 수가 다르면 `ValueError`가 나요.
-
-글자도 `<` `>` `^`로 맞춰요. 파이썬은 한글 한 글자를 한 칸으로 세지만 화면에서는 두 칸 너비라서, 한글 머리글은 한글 글자 수만큼 칸 수를 빼요. 10칸짜리 `'메뉴명'`은 `{'메뉴명':<7}`이에요. 글꼴에 따라 조금 어긋나면 머리글을 영어로 써요.
-
-`for 이름 in 리스트:`는 리스트에서 값을 하나씩 꺼내 이름에 넣고, 아래 네 칸 들여 쓴 줄을 되풀이해요. `for menu, price, qty in orders:`처럼 이름 세 개를 적으면 주문 튜플 하나가 세 이름에 나눠 들어가요. 합계는 for 앞에서 `total = 0`으로 시작하고, 안쪽에서 `total += price * qty`로 쌓아요. 줄 끝 콜론을 빠뜨리면 `SyntaxError`, 들여 쓰지 않으면 `IndentationError`가 나요.
+| 장바구니처럼 개수와 내용이 계속 바뀌는 값 저장 | 리스트 |
+| 상품·가격·수량, 연·월·일처럼 함께 묶어 두고 바꾸지 않을 값 저장 | 튜플 |
+| 새 코드에서 변수 값을 문장에 넣기 | f-string |
+| 문장의 틀을 먼저 저장해 두고 값은 나중에 넣기 | `format()` |
+| 개수가 달라지는 값에 같은 작업 반복 | `for` |
+| 가격표처럼 상품 이름으로 찾을 값 저장 | 리스트 대신 4강에서 배울 딕셔너리 |
 
 ## 실습
 
-VS Code에서 `hello-uv` 폴더를 열고 1강에서 쓰던 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
+VS Code에서 `hello-uv` 폴더를 열고 1강에서 쓰던 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 확인한 뒤, 아래 코드를 셀 하나에 한 블록씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
 
 ### 1. 문자열과 출력
 
@@ -148,9 +186,7 @@ print(word[0])      # p
 print(word[-1])     # n
 print(word[0:2])    # py
 print(word[2:])     # thon
-```
 
-```python
 print("kim", "lee", sep="-")    # kim-lee
 print("hello", end=" ")
 print("world")                  # hello world
@@ -160,13 +196,13 @@ print("첫째 줄\n둘째 줄")
 ```
 
 ```python
-cake = "치즈케이크"
+product = "볼펜"
 price = 5000
 qty = 2
-print("주문내역은 : %s, %d, %d" % (cake, price, qty))          # 주문내역은 : 치즈케이크, 5000, 2
-print("주문내역은 : {0}, {1}, {2}".format(cake, price, qty))   # 주문내역은 : 치즈케이크, 5000, 2
-print(f"주문내역은 : {cake}, {price}, {qty}")                  # 주문내역은 : 치즈케이크, 5000, 2
-print(f"{cake} {qty}개, 합계 {price * qty:,}원")               # 치즈케이크 2개, 합계 10,000원
+print("주문내역은 : %s, %d, %d" % (product, price, qty))          # 주문내역은 : 볼펜, 5000, 2
+print("주문내역은 : {0}, {1}, {2}".format(product, price, qty))   # 주문내역은 : 볼펜, 5000, 2
+print(f"주문내역은 : {product}, {price}, {qty}")                  # 주문내역은 : 볼펜, 5000, 2
+print(f"{product} {qty}개, 합계 {price * qty:,}원")               # 볼펜 2개, 합계 10,000원
 ```
 
 ```python
@@ -175,9 +211,7 @@ print("%0.2f" % pi)       # 3.14
 print(f"{pi:.2f}")        # 3.14
 print("[%5d]" % 42)       # [   42]
 print(f"[{42:5d}]")       # [   42]
-```
 
-```python
 price = 1234567
 print(f"{price:,}원")     # 1,234,567원
 fee = 35000
@@ -187,15 +221,15 @@ print(f"[{fee:8,}]")      # [  35,000]
 ### 2. 리스트, 튜플, for
 
 ```python
-cart = ["coffee", "latte"]
-cart.append("cake")
-cart.insert(0, "tea")
-cart.remove("latte")
-print(cart)          # ['tea', 'coffee', 'cake']
+cart = ["note", "pen"]
+cart.append("stamp")
+cart.insert(0, "scissors")
+cart.remove("pen")
+print(cart)          # ['scissors', 'note', 'stamp']
 last = cart.pop()
 first = cart.pop(0)
-print(last, first)   # cake tea
-print(cart)          # ['coffee']
+print(last, first)   # stamp scissors
+print(cart)          # ['note']
 ```
 
 ```python
@@ -203,11 +237,9 @@ nums = [10, 20, 30, 40, 50, 60]
 print(nums[1:4])    # [20, 30, 40]
 print(nums[::2])    # [10, 30, 50]
 print(nums[::-1])   # [60, 50, 40, 30, 20, 10]
-words = "coffee,latte,cake".split(",")
-print(" / ".join(words))   # coffee / latte / cake
-```
+words = "note,pen,stamp".split(",")
+print(" / ".join(words))   # note / pen / stamp
 
-```python
 scores = [70, 95, 80, 95]
 print(scores.count(95))   # 2
 print(scores.index(80))   # 2
@@ -215,80 +247,76 @@ scores.sort(reverse=True)
 print(scores)             # [95, 95, 80, 70]
 ```
 
-`same = cart`와 `saved = cart.copy()`를 나란히 두고 `cart`에만 더해 봐요.
+`same = cart`와 `saved = cart.copy()`를 함께 적고 `cart`에만 값을 추가해 봐요.
 
 ```python
-cart = ["coffee", "latte"]
+cart = ["note", "pen"]
 same = cart
 saved = cart.copy()
-result = cart.append("cake")
-print(same)     # ['coffee', 'latte', 'cake']
-print(saved)    # ['coffee', 'latte']
+result = cart.append("stamp")
+print(same)     # ['note', 'pen', 'stamp']
+print(saved)    # ['note', 'pen']
 print(result)   # None
 ```
 
 ```python
-orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]
+orders = [("note", 4500, 2), ("pen", 5000, 1), ("stamp", 6500, 3)]
 print(len(orders))                    # 3
-print(orders[1][0])                   # latte
-menu, price, qty = orders[2]
-print(f"{menu} {qty}개, {price * qty:,}원")   # cake 3개, 19,500원
-```
+print(orders[1][0])                   # pen
+product, price, qty = orders[2]
+print(f"{product} {qty}개, {price * qty:,}원")   # stamp 3개, 19,500원
 
-주문을 하나씩 꺼내 합계를 쌓아요. `total = 0`은 for 앞에 한 번만 적어요.
-
-```python
 total = 0
-for menu, price, qty in orders:
+for product, price, qty in orders:
     total += price * qty
-    print(menu, total)
+    print(product, total)
 print("합계:", total)
-# coffee 9000
-# latte 14000
-# cake 33500
+# note 9000
+# pen 14000
+# stamp 33500
 # 합계: 33500
 ```
 
-### 3. 영수증 만들기
+### 3. 주문 내역 만들기
 
-주문 줄은 for 두 줄로 찍어요. 주문이 몇 건이든 셀은 그대로예요.
+`for` 안의 두 줄로 주문을 모두 출력해요. 주문이 늘어도 이 셀은 고치지 않아요.
 
 ```python
 print("=" * 33)
-print(f"{'우리 카페':^29}")
+print(f"{'우리 문구 주문 내역':^25}")
 print("=" * 33)
-print(f"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}")
+print(f"{'상품명':<7}{'단가':>6}{'수량':>3}{'금액':>8}")
 print("-" * 33)
 total = 0
-for menu, price, qty in orders:
-    print(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")
+for product, price, qty in orders:
+    print(f"{product:<10}{price:>8,}{qty:>5}{price * qty:>10,}")
     total += price * qty
 print("-" * 33)
 print(f"{'합계':<6}{total:>25,}")
 print("=" * 33)
 # =================================
-#             우리 카페
+#        우리 문구 주문 내역
 # =================================
-# 메뉴명        단가 수량      금액
+# 상품명        단가 수량      금액
 # ---------------------------------
-# coffee       4,500    2     9,000
-# latte        5,000    1     5,000
-# cake         6,500    3    19,500
+# note         4,500    2     9,000
+# pen          5,000    1     5,000
+# stamp        6,500    3    19,500
 # ---------------------------------
 # 합계                       33,500
 # =================================
 ```
 
-쉼표로 이어 적은 주문 메모를 리스트로 바꿔 고친 뒤 다시 글자로 합쳐요.
+쉼표로 이어 적은 주문 메모를 리스트로 바꿔 고친 뒤 다시 문자열 하나로 이어요.
 
 ```python
-memo = "latte,cake,latte,coffee,latte"
+memo = "pen,stamp,pen,note,pen"
 items = memo.split(",")
-items.remove("coffee")
-items.append("tea")
-print(f"주문 {len(items)}건, latte {items.count('latte')}잔")   # 주문 5건, latte 3잔
+items.remove("note")
+items.append("scissors")
+print(f"주문 {len(items)}건, pen {items.count('pen')}개")   # 주문 5건, pen 3개
 items.sort()
-print(" / ".join(items))   # cake / latte / latte / latte / tea
+print(" / ".join(items))   # pen / pen / pen / scissors / stamp
 ```
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
@@ -298,40 +326,33 @@ print(" / ".join(items))   # cake / latte / latte / latte / tea
 | 코드 | 하는 일 |
 | --- | --- |
 | `word[0:2]` | 0번부터 2번 앞까지 잘라요 |
-| `f"{price:,}원"` | 천 단위 콤마를 넣어 끼워요 |
-| `f"{pi:.2f}"` | 소수점 아래 두 자리까지 보여 줘요 |
-| `f"{menu:<10}{price:>8,}"` | 열 칸 왼쪽 맞춤, 여덟 칸 오른쪽 맞춤 |
-| `prices.append(3000)` | 맨 뒤에 하나 더해요 |
-| `cart.remove("latte")` | 처음 만난 `latte` 하나를 지워요 |
-| `cart.pop()` | 맨 뒤 값을 빼서 돌려줘요 |
-| `scores.sort()` | 원래 리스트를 작은 수부터 정렬해요 |
-| `sorted(scores)` | 정렬한 새 리스트를 돌려줘요 |
+| `f"{price:,}원"`, `f"{pi:.2f}"` | 천 단위 콤마를 넣거나 소수점 아래 두 자리까지 출력해요 |
+| `f"{product:<10}{price:>8,}"` | 이름은 열 칸 왼쪽 맞춤, 가격은 여덟 칸 오른쪽 맞춤으로 출력해요 |
+| `prices.append(3000)` | 맨 뒤에 하나 추가해요 |
+| `cart.remove("pen")`, `cart.pop()` | `remove`는 맨 앞의 `pen` 하나를 지우고, `pop`은 맨 뒤 값을 빼요 |
+| `scores.sort()`, `sorted(scores)` | `sort`는 원래 리스트를 작은 수부터 정렬하고, `sorted`는 정렬한 새 리스트를 만들어요 |
 | `cart.copy()` | 따로 고칠 복사본을 만들어요 |
-| `text.split(",")` | 쉼표에서 잘라 리스트로 바꿔요 |
-| `" / ".join(words)` | 리스트를 글자 하나로 이어요 |
-| `menu, price, qty = orders[2]` | 튜플 값을 이름 세 개에 나눠 담아요 |
-| `for menu, price, qty in orders:` | 주문을 한 건씩 꺼내 아래 줄을 되풀이해요 |
+| `text.split(",")`, `" / ".join(words)` | `split`은 쉼표에서 잘라 리스트로 바꾸고, `join`은 리스트의 값을 문자열 하나로 이어요 |
+| `product, price, qty = orders[2]` | 튜플 값을 변수 세 개에 나눠 담아요 |
+| `for product, price, qty in orders:` | 주문을 한 건씩 꺼내 들여 쓴 줄을 반복해요 |
 
 ## 문제 해결
 
 | 증상 | 원인과 해결 |
 | --- | --- |
-| `IndexError: string index out of range` | 없는 번호예요. 번호는 0부터 `len(값) - 1`까지예요 |
-| `TypeError: not enough arguments for format string` | `%` 자리 수와 값 수가 달라요. f-string으로 쓰면 이름을 바로 적어서 덜 틀려요 |
+| `IndexError: string index out of range`<br>`IndexError: list index out of range` | 없는 번호예요. 번호는 0부터 `len(값) - 1`까지라서 값이 세 개면 마지막 번호는 2예요 |
+| `TypeError: not enough arguments for format string` | `%` 자리 수와 값 수가 달라요. f-string으로 바꾸면 수를 맞출 필요가 없어요 |
 | `ValueError: unsupported format character ','` | `%`에는 콤마 옵션이 없어요. `f"{price:,}"`로 써요 |
 | `ValueError: list.remove(x): x not in list` | 리스트에 없는 값을 지우려 했어요. `값 in 리스트`로 먼저 확인해요 |
-| `ValueError: too many values to unpack (expected 2, got 3)` | 왼쪽 이름이 값보다 적어요. `menu, price, qty`처럼 이름 수를 맞춰요. 파이썬 3.13까지는 `got 3`이 안 보여요 |
-| `ValueError: not enough values to unpack (expected 3, got 2)` | 왼쪽 이름이 값보다 많아요. 튜플에 빠진 값이 있는지 봐요 |
-| `AttributeError: 'NoneType' object has no attribute 'append'` | `cart = cart.append("tea")`로 적어서 `cart`가 `None`이 됐어요. 앞의 `cart =`를 지워요 |
-| 한쪽 리스트만 고쳤는데 다른 쪽도 바뀌어요 | `c = a`는 이름만 하나 더 붙여요. `c = a.copy()`로 적어요 |
-| `IndexError: list index out of range` | 리스트에 없는 번호예요. 값이 세 개면 마지막 번호는 2 |
-| `TypeError: 'tuple' object does not support item assignment` | 튜플은 바꿀 수 없어요. 바꿀 값은 리스트에 담아요 |
-| `TypeError: 'str' object does not support item assignment` | 문자열도 글자 하나를 바꿀 수 없어요. 새 문자열을 만들어 담아요 |
+| `ValueError: too many values to unpack (expected 2, got 3)`<br>`ValueError: not enough values to unpack (expected 3, got 2)` | 왼쪽 변수의 수와 튜플의 값 수가 달라요. too many는 변수가, not enough는 값이 모자라요. `product, price, qty`처럼 수를 맞춰요. 첫 번째 메시지의 `got 3`은 파이썬 3.13까지는 안 보여요 |
+| `AttributeError: 'NoneType' object has no attribute 'append'` | `cart = cart.append("scissors")`로 적어서 `cart`가 `None`이 됐어요. 앞의 `cart =`를 지워요 |
+| 한쪽 리스트만 고쳤는데 다른 쪽도 바뀌어요 | `c = a`로 적으면 두 이름이 같은 리스트를 가리켜요. `c = a.copy()`로 적어요 |
+| `TypeError: 'tuple' object does not support item assignment`<br>`TypeError: 'str' object does not support item assignment` | 튜플과 문자열은 값을 바꿀 수 없어요. 바꿀 값은 리스트에 담고, 문자열은 새로 만들어요 |
 | `SyntaxError: expected ':'` | `for` 줄 끝에 콜론을 빠뜨렸어요 |
-| `IndentationError: expected an indented block after 'for' statement on line 1` | 되풀이할 줄을 네 칸 들여 써요 |
-| 합계가 쌓이지 않아요 | `total = 0`을 for 안에 넣었어요. for 앞으로 옮겨요 |
-| 한글 머리글만 칸이 밀려요 | 한글은 화면에서 두 칸이에요. 한글 글자 수만큼 칸 수를 빼거나 머리글을 영어로 |
-| `ValueError: Unknown format code 'd' for object of type 'str'` | 글자에 `d`(정수 모양)를 줬어요. 값의 타입을 확인해요 |
+| `IndentationError: expected an indented block after 'for' statement on line 1` | 반복할 줄을 네 칸 들여 써요 |
+| 합계가 마지막 주문 금액으로 나와요 | `total = 0`을 `for` 안에 넣었어요. `for` 앞으로 옮겨요 |
+| 한글 머리글만 자리가 밀려요 | 한글은 화면에서 두 칸을 차지해요. 한글 글자 수만큼 칸 수를 빼거나 머리글을 영어로 적어요 |
+| `ValueError: Unknown format code 'd' for object of type 'str'` | 글자에 `d`(정수 모양)를 적었어요. 값의 타입을 확인해요 |
 
 ## 강사용
 
@@ -347,14 +368,12 @@ tools/
   run_nb.py        cells.py의 셀을 파트마다 새 커널로 실행하고 outputs.json에 저장
   outputs.json     실제 실행 결과 (gen.py가 읽어요)
   demo.sh          hello-uv를 새로 만들고 run_nb.py로 셀을 실행
-  gen.py           모든 장과 deck.json 생성 (노트북 셀, 강조, 글자 칸, 리스트 칸, 영수증)
+  gen.py           모든 장과 deck.json 생성 (노트북 셀, 강조, 글자 칸, 리스트 칸, 주문 내역)
 python-strings-lists-slides.html  배포용 HTML
 python-strings-lists-slides.pdf   슬라이드 PDF
 ```
 
-검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
-
-슬라이드 HTML을 직접 고치지 말고 셀은 `cells.py`, 장은 `gen.py`를 고친 뒤 다시 만들어요. 셀을 고쳤으면 `demo.sh`부터 다시 돌려 `outputs.json`을 새로 만들어요.
+검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 실행해요. 슬라이드 HTML을 직접 고치지 말고 셀은 `cells.py`, 장은 `gen.py`를 고친 뒤 다시 만들어요. 셀을 고쳤으면 `demo.sh`부터 다시 돌려 `outputs.json`을 새로 만들어요.
 
 ```bash
 bash tools/demo.sh /tmp/strings-lists-demo > /tmp/strings-lists-demo.log 2>&1
@@ -364,11 +383,9 @@ node ../tools/build_player.js slides python-strings-lists-slides.html
 node ../tools/export.js slides python-strings-lists-slides.pdf
 ```
 
-셀 출력은 `tools/demo.sh`가 uv 0.11.32로 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 슬라이드의 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 위쪽 줄과 괄호 안의 위치 표시를 빼고 마지막 줄만 옮겼어요. demo.sh 환경의 커널은 Python 3.13이었어요. f-string은 이 챕터 1파트에서 처음 배우고, `for`는 2파트에서 처음 배워요. `input()`, `if`, `range()`는 아직 배우지 않아서 쓰지 않았어요. 영수증 출력의 한글은 슬라이드에서 영어 두 칸 너비로 그렸어요.
+셀 출력은 `tools/demo.sh`가 uv 0.11.32로 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 슬라이드의 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 위쪽 줄과 괄호 안의 위치 표시를 빼고 마지막 줄만 옮겼어요. demo.sh 환경의 커널은 Python 3.13이었어요. f-string은 이 챕터 1파트에서 처음 배우고, `for`는 2파트에서 처음 배워요. `input()`, `if`, `range()`는 아직 배우지 않아서 쓰지 않았어요. 주문 내역 출력의 한글은 슬라이드에서 영어 두 칸 너비로 그렸어요.
 
-2026-11-08에 덱을 다시 짰어요. 장 구성은 Stageshow 원칙(장마다 주인공 하나, 코드에 붙인 설명, 같은 색 짝, 값이 날아가는 움직임)을, 강조는 맨 위 `tools/HIGHLIGHT.md`를 따랐어요.
-
-2026-11-09에 새 플레이어의 강조 기법으로 다시 입혔어요. 줄 스포트라이트(인덱스, 콤마), 실행 막대(for 되풀이), 값 바뀜(리스트 칸, total), 흐리게 하기(메서드, 메모 예제), 흔들기(튜플 자물쇠, 오류), 키 누름(for 오류), 숫자 올라가기(영수증 합계), 같은 색 짝(포맷 자리와 값), 차례로 나오기(목차, 문제 해결 표)를 장마다 골라 썼어요. 글자가 한 자씩 찍히는 효과는 쓰지 않았어요.
+2026-11-08에 덱을 다시 짰어요. 장 구성은 Stageshow 원칙(장마다 주인공 하나, 코드에 붙인 설명, 같은 색 짝, 값이 날아가는 움직임)을, 강조는 맨 위 `tools/HIGHLIGHT.md`를 따랐어요. 2026-11-09에 새 플레이어의 강조 기법으로 다시 입혔어요. 줄 스포트라이트(인덱스, 콤마), 실행 막대(for 반복), 값 바뀜(리스트 칸, total), 흐리게 하기(메서드, 메모 예제), 흔들기(튜플 자물쇠, 오류), 키 누름(for 오류), 숫자 올라가기(주문 내역 합계), 같은 색 짝(포맷 자리와 값), 차례로 나오기(목차, 문제 해결 표)를 장마다 골라 썼어요. 글자가 한 자씩 찍히는 효과는 쓰지 않았어요.
 
 </details>
 

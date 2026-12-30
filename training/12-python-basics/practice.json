@@ -288,7 +288,7 @@
     "6"
    ],
    "page": 23,
-   "title": "섞여 있으면 한 계단씩 풀어요",
+   "title": "섞여 있으면 한 단계씩 풀어요",
    "part": "3. 사칙연산"
   },
   {
@@ -427,7 +427,7 @@
     "False"
    ],
    "page": 28,
-   "title": "비교하면 답은 True 아니면 False예요",
+   "title": "비교한 결과는 True 아니면 False예요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -438,7 +438,7 @@
     "False"
    ],
    "page": 29,
-   "title": "= 하나는 넣기, == 두 개는 묻기",
+   "title": "= 는 값을 넣고, == 는 비교해요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -449,7 +449,7 @@
     "30"
    ],
    "page": 29,
-   "title": "= 하나는 넣기, == 두 개는 묻기",
+   "title": "= 는 값을 넣고, == 는 비교해요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -559,26 +559,26 @@
   {
    "id": "r7c1",
    "chain": "r7",
-   "code": "americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\npaid = 20000\nprint(\"합계:\", total)\nprint(\"잔돈:\", paid - total)",
+   "code": "note = 4500\npen = 5000\ntotal = note * 2 + pen\ngift = 20000\nprint(\"합계:\", total)\nprint(\"잔액:\", gift - total)",
    "expect": [
     "합계: 14000",
-    "잔돈: 6000"
+    "잔액: 6000"
    ],
    "page": 36,
    "title": "가격에 이름을 붙이면 한 줄만 고쳐요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c2",
    "chain": "r7",
-   "code": "americano = 4800\ntotal = americano * 2 + latte\nprint(\"합계:\", total)\nprint(\"잔돈:\", paid - total)",
+   "code": "note = 4800\ntotal = note * 2 + pen\nprint(\"합계:\", total)\nprint(\"잔액:\", gift - total)",
    "expect": [
     "합계: 14600",
-    "잔돈: 5400"
+    "잔액: 5400"
    ],
    "page": 36,
    "title": "가격에 이름을 붙이면 한 줄만 고쳐요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c3",
@@ -591,7 +591,7 @@
    ],
    "page": 37,
    "title": "글자로 온 수량을 숫자로 바꿔 나눠 내요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c4",
@@ -603,20 +603,20 @@
    "err": true,
    "page": 37,
    "title": "글자로 온 수량을 숫자로 바꿔 나눠 내요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c5",
    "chain": "r7",
-   "code": "is_member = False\nhas_coupon = True\ntotal = 18500\nsize_up = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint(\"사이즈 업:\", size_up)\nprint(\"할인:\", discount)\nprint(\"비회원:\", not is_member)",
+   "code": "is_member = False\nhas_coupon = True\ntotal = 18500\nfree_ship = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint(\"무료 배송:\", free_ship)\nprint(\"할인:\", discount)\nprint(\"비회원:\", not is_member)",
    "expect": [
-    "사이즈 업: True",
+    "무료 배송: True",
     "할인: False",
     "비회원: True"
    ],
    "page": 38,
-   "title": "사이즈 업과 할인 조건을 and, or로 적어요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "title": "무료 배송과 할인 조건을 and, or로 적어요",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r8c1",
@@ -646,13 +646,13 @@
   {
    "id": "r10c1",
    "chain": "r10",
-   "code": "americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\nprint(\"합계:\", total)",
+   "code": "note = 4500\npen = 5000\ntotal = note * 2 + pen\n\n# 가격이 올랐어요\nnote = 4800\nprint(\"합계:\", total)",
    "expect": [
     "합계: 14600"
    ],
    "page": 36,
    "title": "직접 고치기 · 오른 가격으로 합계 다시 구하기",
-   "part": "5. 카페 주문으로 풀어 보기",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기",
    "diff": "가격을 4800원으로 바꿨는데 합계는 14000 그대로예요. 코드를 고쳐서 합계: 14600이 나오게 만들어 보세요. 비교를 누르면 고친 뒤에 나와야 할 출력이 보여요."
   }
  ]

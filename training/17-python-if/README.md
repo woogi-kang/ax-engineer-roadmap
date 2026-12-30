@@ -1,6 +1,6 @@
 # 파이썬 프로그래밍 6강 · 조건문 (if)
 
-> 지금까지 셀은 적은 줄을 위에서부터 모두 실행했어요. 이번에는 `if`로 조건에 따라 실행할 줄을 골라요. 1강의 비교와 `and`, `or`, `not`, 3강의 `in`을 조건으로 쓰고, 2강의 `for` 안에 `if`를 넣어 골라 담아요. 4, 5강에서 "참고, 읽기만"으로 둔 코드도 이번에 직접 쳐요. 같은 카페 예제를 7강까지 이어서 써요.
+> 쇼핑몰의 할인 기준이나 무료 배송 기준은 주문마다 다르게 적용돼요. 이번 강의에서는 조건에 따라 실행할 줄을 고르는 `if`를 배워요. 1강의 비교와 `and`, `or`, `not`, 3강의 `in`을 조건으로 쓰고, 2강의 `for` 안에 `if`를 넣어 조건에 맞는 값만 모아요. 4강과 5강에서 참고로 읽기만 했던 코드도 직접 적어요. 예제는 1~5강에서 쓰던 노트북에 이어서 실행하면 돼요.
 
 <!-- curriculum:top -->
 
@@ -15,13 +15,13 @@
 이 챕터를 마치면 다음을 할 수 있어요.
 
 - `if 조건:`과 4칸 들여쓰기로 조건이 True일 때만 실행할 줄을 정해요.
-- `else`로 False일 때 갈 길을, `elif`로 셋 이상의 갈림길을 만들어요.
-- `elif`는 위에서부터 처음 True인 하나만 실행해서 조건 순서가 중요하다는 걸 알아요.
+- 조건이 False일 때 실행할 줄은 `else`에 적고, 셋 이상 가운데 하나를 고를 때는 `elif`를 써요.
+- `elif`는 처음 True인 하나만 실행한다는 것을 알고, 범위가 겹치는 조건을 알맞은 순서로 적어요.
 - `and`, `or`, `not`, `not in`, `9 <= hour < 18`로 조건을 합쳐요.
-- `0`, `""`, `[]`, `{}`, `set()`, `None`은 False로 친다는 걸 `bool()`로 확인해요.
-- `for` 안에 `if`를 넣어 조건에 맞는 값을 골라 담고 세요.
-- 한 줄 `값1 if 조건 else 값2`, 4강의 `get`, 5강의 `discard`를 원래 `if` 코드와 나란히 읽어요.
-- `=`와 `==`, 콜론, 들여쓰기, `or` 함정, 글자와 숫자 비교 오류를 고쳐요.
+- `0`, `""`, `[]`, `{}`, `set()`, `None`을 False로 본다는 것을 `bool()`로 확인해요.
+- `for` 안에 `if`를 넣어 조건에 맞는 값을 모으고 개수를 세요.
+- 한 줄 `값1 if 조건 else 값2`, 4강의 `get`, 5강의 `discard`를 원래 `if` 코드로 풀어 써요.
+- `=`와 `==`, 콜론, 들여쓰기, `or` 뒤에 빠진 비교, 문자열과 숫자 비교에서 생긴 문제를 고쳐요.
 
 ## 시작하기 전에
 
@@ -33,7 +33,7 @@
 | 비교 `==` `>=`, `and` `or` `not`, `int()` | 1강 · 2, 4파트 |
 | 리스트, `for`, f-string과 칸 맞추기 | 2강 |
 | `in`과 `not in` | 3강 |
-| 딕셔너리 `menu`, `get`, `items()` | 4강 |
+| 딕셔너리 `prices`, `get`, `items()` | 4강 |
 | 집합, `discard` | 5강 |
 
 ## 구성
@@ -41,56 +41,171 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
-| 1. 참과 거짓으로 길 고르기 | 4–7 | 메뉴판에 없는 주문에서 나는 `KeyError`(왜 필요한가), 갈림길 그림(큰 그림), 가장 짧은 `if`와 콜론, 들여쓰기, 조건은 True나 False가 나오는 식 |
-| 2. if, else, elif | 8–13 | False면 건너뛰기, 들여쓴 줄까지가 if, `else`, `elif`와 할인율, 조건 순서를 바꾸면 달라지는 결과, `if` 여러 개와 `elif` 비교 |
+| 1. 참과 거짓으로 실행할 줄 고르기 | 4–7 | 가격표에 없는 주문에서 나는 `KeyError`, 실행 순서를 그린 흐름 그림, 가장 짧은 `if`와 콜론, 들여쓰기, 조건은 True나 False가 나오는 식 |
+| 2. if, else, elif | 8–13 | False면 건너뛰기, 들여쓰기로 정하는 `if`의 범위, `else`, `elif`와 할인율, 조건 순서를 바꾸면 달라지는 결과, `if` 여러 개와 `elif` 비교 |
 | 3. 조건 합치기 | 14–20 | 1강의 놀이기구 조건을 `and`로, if 안의 if를 `and`로 줄이기, `or`, `not`과 `not in`, 범위 `9 <= hour < 18`, 비어 있으면 False(`bool()`), `if orders:`와 `if len(orders) > 0:` |
-| 4. for와 함께, 줄여 쓰기 | 21–26 | for 안의 if로 골라 담기, 조건에 맞는 것 세기와 `count`, `items()`에서 찾기, 한 줄 `if else`, 4강의 `get` 풀어 읽기, 5강의 `discard`와 중복 없애기 긴 코드 직접 치기 |
-| 5. 자주 나는 오류 | 27–30 | `=`와 `==`(`SyntaxError`), 콜론과 들여쓰기(`IndentationError`), `or "latte"` 함정, `"4500" >= 4000`(`TypeError`) |
-| 6. 실습 | 31–34 | 장바구니 금액별 할인, 점수로 등급 매기기, 메뉴판에 없는 주문 빼고 계산하기, 어떤 모양을 쓸지 고르기 |
+| 4. for와 함께, 줄여 쓰기 | 21–26 | for 안의 if로 골라 담기, 조건에 맞는 값 세기와 `count`, `items()`에서 찾기, 한 줄 `if else`, 4강의 `get` 풀어 읽기, 5강의 `discard`와 중복 없애기를 긴 코드로 직접 적기 |
+| 5. 자주 나는 오류 | 27–30 | `=`와 `==`(`SyntaxError`), 콜론과 들여쓰기(`IndentationError`), 비교를 빠뜨린 `or "pen"`, `"4500" >= 4000`(`TypeError`) |
+| 6. 실습 | 31–34 | 장바구니 금액별 할인, 점수로 등급 매기기, 가격표에 없는 주문 빼고 계산하기, 조건에 맞는 모양 고르기 |
 | 정리 | 35–36 | 막힐 때, 한 장 요약 |
 
 ## 핵심 개념
 
-### if는 갈림길이에요
+### 실무 상황
+
+우리 문구는 주문 금액이 2만 원 이상이면 10%, 1만 원 이상이면 5%를 할인해요. 회원이거나 5만 원 이상 주문한 고객에게는 배송비도 받지 않아요. 문장으로는 간단하지만, 지금까지 쓴 코드로는 이 규칙을 옮길 수 없어요. 셀에 적은 줄은 모두 실행되기 때문에, 10%를 할인하는 줄을 적으면 3,000원짜리 주문까지 할인돼요.
+
+규칙을 코드로 옮긴 뒤에도 금액이 틀릴 수 있어요. 1만 원 조건을 먼저 확인하게 적었더니 25,000원 주문에 5%가 적용됐어요. 2,500원을 할인받아야 할 고객이 1,250원만 할인받은 거예요.
+
+### 배우는 내용
+
+조건문은 조건이 True인지 False인지에 따라 실행할 줄을 고르는 문법이에요. 파이썬에서는 `if`로 써요.
 
 ```python
-if money >= price:
-    print("주문할 수 있어요")   # 조건이 True일 때만
-print("다음 손님")              # if 밖이라 늘 실행
+total = 25000
+rate = 0
+if total >= 20000:
+    rate = 10
+print(f"할인 {total * rate // 100:,}원")    # 할인 2,500원
 ```
 
-`if` 뒤에 조건을 적고 콜론(`:`)으로 끝내요. 다음 줄을 4칸 들여쓰면 그 줄은 조건이 True일 때만 실행해요. 들여쓴 줄까지가 `if` 안이에요. VS Code에서 콜론 뒤 `Enter`를 치면 4칸이 저절로 들어가요.
+`total >= 20000`이 True라서 들여쓴 줄이 실행되고 할인율이 10이 됐어요. `total`이 3000이면 들여쓴 줄을 건너뛰어서 `할인 0원`이 나와요.
 
-| 모양 | 언제 |
-| --- | --- |
-| `if` | 조건이 맞을 때만 할 일이 있을 때 |
-| `if` … `else` | 둘 중 하나는 꼭 할 때 |
-| `if` … `elif` … `else` | 셋 이상 중 하나만 고를 때. 위에서부터 처음 True 하나만 실행해요 |
-| `if` 여러 개 | 각각 따로 확인할 때. 여러 개가 실행될 수 있어요 |
+이어서 `else`와 `elif`로 조건이 맞지 않을 때 실행할 줄을 정하고, 조건 여러 개를 하나로 합쳐요. 그다음 `for` 안에 `if`를 넣어 주문을 하나씩 확인하고, 가격표에 있는 상품만 계산해요.
+
+### 필요한 이유
+
+주문 목록에 가격표에 없는 상품이 하나라도 섞여 있으면 `prices[name]`에서 `KeyError`가 나고, 뒤에 있는 주문은 계산하지 못해요. 4강에서 배운 `prices.get(name, 0)`을 쓰면 멈추지는 않지만, 없는 상품이 0원으로 더해져서 무엇이 빠졌는지 알 수 없어요.
+
+`if name in prices:`로 먼저 확인하면 있는 상품은 금액을 더하고, 없는 상품은 따로 모아 고객에게 알릴 수 있어요. 실습에서는 주문 5개 가운데 가격표에 있는 3개를 더해 15,500원을 구하고, 나머지 두 상품의 이름을 출력해요.
+
+### if와 else 쓰기
+
+`if` 뒤에 조건을 적고 콜론(`:`)으로 끝내요. 조건이 True일 때 실행할 줄은 4칸 들여써요. VS Code에서는 콜론 뒤에서 `Enter`를 치면 4칸이 저절로 들어가요.
+
+```python
+price = 4500
+money = 3000
+if money >= price:
+    print("주문할 수 있어요")
+else:
+    print(f"{price - money}원 더 필요해요")    # 1500원 더 필요해요
+print("다음 고객")                            # 다음 고객
+```
+
+조건이 False라서 `else` 안의 줄을 실행했어요. 마지막 `print`는 들여쓰지 않아서 조건과 상관없이 실행돼요. `else`는 필요할 때만 적으면 돼요.
+
+들여쓰기로 `if`의 범위를 정하기 때문에 칸 수를 틀리면 결과가 달라져요. `print("상품을 보냈어요")`를 `if` 안에 넣으려다 들여쓰기를 빠뜨리면, 돈이 모자란 주문에도 상품을 보냈다고 나와요.
+
+### elif로 할인율 고르기
+
+셋 이상 가운데 하나를 고를 때는 `elif`를 추가해요. 위에서부터 조건을 확인하다가 처음 True인 곳만 실행하고, 나머지는 확인하지 않아요.
+
+```python
+total = 12000
+if total >= 20000:
+    print("10% 할인")
+elif total >= 10000:
+    print("5% 할인")
+else:
+    print("할인 없음")
+# 5% 할인
+```
+
+두 조건의 순서를 바꾸면 같은 금액에서도 결과가 달라져요.
+
+| `total` | `>= 20000`을 먼저 확인 | `>= 10000`을 먼저 확인 |
+| --- | --- | --- |
+| 25000 | 10% 할인 | 5% 할인 |
+| 12000 | 5% 할인 | 5% 할인 |
+| 3000 | 할인 없음 | 할인 없음 |
+
+25000은 10000 이상이기도 해서, 1만 원 조건이 위에 있으면 거기서 끝나요. 범위가 겹치는 조건은 좁은 쪽(금액이 큰 쪽)부터 적어요.
+
+`elif` 자리에 `if`를 쓰면 두 조건을 따로 확인해요. `total`이 25000일 때 `10% 할인`과 `5% 할인`이 모두 출력돼요. 회원 쿠폰과 생일 쿠폰처럼 함께 쓸 수 있는 혜택이라면 `if`를 여러 번 쓰는 쪽이 맞아요.
 
 ### 조건 합치기
 
 | 조건 | 뜻 |
 | --- | --- |
-| `a and b` | 둘 다 True |
-| `a or b` | 하나라도 True |
-| `not a`, `x not in menu` | 반대로 묻기 |
-| `9 <= hour < 18` | 범위. `hour >= 9 and hour < 18`과 같아요 |
+| `a and b` | 둘 다 True일 때 True |
+| `a or b` | 하나라도 True면 True |
+| `not a` | True와 False를 뒤집기 |
+| `name not in prices` | 가격표에 없을 때 True |
+| `9 <= hour < 18` | 9 이상이고 18 미만. `hour >= 9 and hour < 18`과 같아요 |
 
-`0`, `""`, `[]`, `{}`, `set()`, `None`은 False로 보고, 나머지는 True로 봐요. 그래서 `if orders:`는 "주문이 하나라도 있으면"이에요.
+회원이거나 5만 원 이상이면 무료 배송이라는 규칙은 `or`로 옮겨요.
 
-### 줄여 쓴 것과 원래 모양
+```python
+is_member = False
+total = 60000
+if is_member or total >= 50000:
+    print("배송비가 무료예요")    # 배송비가 무료예요
+```
 
-| 줄인 방법 | 원래 모양 |
+`or` 양쪽에는 비교를 각각 적어야 해요. `order == "note" or "pen"`은 `order`가 무엇이든 늘 True로 봐요. `or` 뒤에 비교 없이 적은 `"pen"`이 빈 문자열이 아니기 때문이에요. 할인 상품을 note와 pen으로 정하고 이 조건을 쓰면 stamp까지 할인돼요. `order == "note" or order == "pen"`이나 `order in ["note", "pen"]`으로 고쳐요.
+
+### 비어 있는지 확인하기
+
+`if` 뒤에는 비교식 없이 값만 적어도 돼요. `0`, `""`, `[]`, `{}`, `set()`, `None`은 False로 보고, 값이 들어 있는 문자열과 리스트는 True로 봐요. 그래서 `if orders:`는 주문이 하나라도 있는지 확인하는 코드이고, `if len(orders) > 0:`과 결과가 같아요.
+
+문자열 `"0"`은 True로 봐요. 0은 숫자일 때만 False예요. 헷갈리는 값은 `bool("0")`처럼 `bool()`에 넣어 확인해요.
+
+### 실무 예제
+
+`for` 안에 `if`를 넣으면 목록에서 조건에 맞는 것만 처리할 수 있어요. 5,000원 이하 상품만 추천 목록에 보여 주는 코드예요.
+
+```python
+prices = {"note": 4500, "pen": 5000, "stamp": 6500}
+cheap = []
+for name, price in prices.items():
+    if price <= 5000:
+        cheap.append(name)
+print(cheap)    # ['note', 'pen']
+```
+
+`if`는 `for` 안에 있어서 4칸, `append`는 `if` 안에 있어서 8칸 들여써요. 목록 대신 개수가 필요하면 `n = 0`에서 시작해 `if` 안에서 `n += 1`을 실행해요.
+
+### 짧은 코드와 원래 코드
+
+4강과 5강에서 배운 `get`과 `discard`는 `if`로 풀어 쓸 수 있어요. 원래 코드를 알면 결과가 예상과 다를 때 어느 조건부터 확인할지 알 수 있어요.
+
+| 짧은 코드 | 원래 코드가 하는 일 |
 | --- | --- |
-| `msg = "5% 할인" if total >= 10000 else "할인 없음"` | `if`, `else` 4줄로 `msg`에 넣기 |
-| `menu.get("cakee", 5000)` | `if "cakee" in menu:` 있으면 꺼내고, 없으면 5000 |
-| `menus.discard("juice")` | `if "juice" in menus:` 있으면 `remove` |
-| `orders.count("coffee")` | `for`와 `if o == "coffee":` 안에서 `n += 1` |
+| `msg = "5% 할인" if total >= 10000 else "할인 없음"` | 조건이 True면 앞의 값, False면 뒤의 값을 `msg`에 저장해요 |
+| `prices.get("stampp", 5000)` | `"stampp" in prices`가 True면 그 가격, False면 5000을 써요 |
+| `products.discard("tape")` | `"tape" in products`가 True일 때만 `remove`를 실행해요 |
+| `orders.count("note")` | `for`로 하나씩 꺼내 `"note"`와 같으면 1을 더해요 |
+
+### 장단점
+
+**장점**
+
+- 경우마다 실행할 줄을 여러 개 적을 수 있어요. `get`이나 한 줄 `if else`로는 값 하나만 고를 수 있어요.
+- 가격을 꺼내기 전에 상품이 있는지 확인해서, 잘못된 주문이 섞여 있어도 나머지를 계산해요.
+- `elif`를 쓰면 할인이 두 번 적용되지 않아요. 조건 여러 개가 맞아도 하나만 실행하기 때문이에요.
+
+**단점**
+
+- 할인 구간이 늘 때마다 `elif`를 추가하고 순서도 다시 확인해야 해요.
+- 순서나 들여쓰기가 틀려도 문법에 맞으면 그대로 실행돼요. 19,999원과 20,000원처럼 기준 바로 아래와 기준 금액을 넣어 직접 확인해야 해요.
+- `if` 안에 `if`를 계속 넣으면 어느 조건에 속한 줄인지 찾기 어려워요. 할 일이 한 군데뿐이면 `and`로 합쳐요.
+
+### 선택 기준
+
+| 하려는 일 | 쓸 것 | 예 |
+| --- | --- | --- |
+| 조건이 맞을 때만 실행하기 | `if` | 없는 상품이 있으면 알려 주기 |
+| 둘 중 하나는 꼭 실행하기 | `if`, `else` | 주문할 수 있음, 돈이 모자람 |
+| 셋 이상 가운데 하나만 실행하기 | `if`, `elif`, `else` | 할인율, 등급 |
+| 조건마다 따로 확인하기 | `if` 여러 번 | 함께 쓸 수 있는 쿠폰 |
+| 변수에 둘 중 하나를 저장하기 | 한 줄 `if else` | 안내 문구 고르기 |
+
+이름마다 값이 하나씩 정해져 있으면 `if`를 쓰지 않아요. 상품 이름으로 가격을 찾는 일을 `elif`로 적으면 상품이 100개일 때 조건도 100개가 필요해요. 이때는 4강의 딕셔너리에 가격을 저장하고 `prices[name]`으로 찾아요.
 
 ## 실습
 
-VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
+VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 확인한 뒤, 아래 코드를 한 묶음씩 셀에 적고 `Shift+Enter`로 실행해요. `#` 뒤에 적은 글은 실제로 실행한 출력이에요.
 
 ### 1. if, else, elif
 
@@ -115,7 +230,7 @@ else:
 # 5% 할인
 ```
 
-`total`을 25000, 3000으로 바꿔 실행하면 `10% 할인`, `할인 없음`이 나와요. 조건 순서도 중요해요. 아래처럼 10000 조건과 그 `print`를 함께 위로 옮기면 25000에서도 `5% 할인`이 나와요.
+`total`을 25000, 3000으로 바꿔 실행하면 `10% 할인`, `할인 없음`이 나와요. 아래처럼 10000 조건과 그 `print`를 함께 위로 옮기면 25000에서도 `5% 할인`이 나와요.
 
 ```python
 total = 25000
@@ -135,57 +250,57 @@ if height >= 120 and age >= 7:
     print("탈 수 있어요")       # 탈 수 있어요
 hour = 14
 if 9 <= hour < 18:
-    print("영업 중이에요")      # 영업 중이에요
+    print("상담할 수 있어요")   # 상담할 수 있어요
 print(bool(0), bool(4500))     # False True
-print(bool([]), bool(["tea"])) # False True
+print(bool([]), bool(["pen"])) # False True
 ```
 
 ### 3. for와 함께
 
 ```python
-menu = {"coffee": 4500, "latte": 5000, "cake": 6500}
-prices = [4500, 5000, 6500, 4000]
+prices = {"note": 4500, "pen": 5000, "stamp": 6500}
+price_list = [4500, 5000, 6500, 4000]
 cheap = []
-for p in prices:
+for p in price_list:
     if p <= 5000:
         cheap.append(p)
 print(cheap)                   # [4500, 5000, 4000]
-for name, price in menu.items():
+for name, price in prices.items():
     if price <= 5000:
         print(name, price)
-# coffee 4500
-# latte 5000
+# note 4500
+# pen 5000
 ```
 
 ```python
-if "cakee" in menu:
-    price = menu["cakee"]
+if "stampp" in prices:
+    price = prices["stampp"]
 else:
     price = 5000
-print(price)                   # 5000
-print(menu.get("cakee", 5000)) # 5000
+print(price)                        # 5000
+print(prices.get("stampp", 5000))   # 5000
 ```
 
-### 4. 실습: 메뉴판에 없는 주문 빼고 계산하기
+### 4. 실습: 가격표에 없는 주문 빼고 계산하기
 
 ```python
-orders = ["coffee", "tea", "cake", "coffee", "juice"]
+orders = ["note", "scissors", "stamp", "note", "tape"]
 total = 0
 skipped = []
 for o in orders:
-    if o in menu:
-        print(f"{o:<8}{menu[o]:>6,}원")
-        total += menu[o]
+    if o in prices:
+        print(f"{o:<8}{prices[o]:>6,}원")
+        total += prices[o]
     else:
         skipped.append(o)
 print(f"합계 {total:,}원")
 if skipped:
-    print("준비 중:", skipped)
-# coffee   4,500원
-# cake     6,500원
-# coffee   4,500원
+    print("없는 상품:", skipped)
+# note     4,500원
+# stamp    6,500원
+# note     4,500원
 # 합계 15,500원
-# 준비 중: ['tea', 'juice']
+# 없는 상품: ['scissors', 'tape']
 ```
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
@@ -195,26 +310,26 @@ if skipped:
 | 코드 | 하는 일 |
 | --- | --- |
 | `if 조건:` | 조건이 True면 들여쓴 줄을 실행 |
-| `else:` | 앞 조건이 모두 False일 때 |
-| `elif 조건:` | 앞 조건이 False일 때 다음 조건 묻기 |
-| `a and b`, `a or b`, `not a` | 둘 다, 하나라도, 반대로 |
+| `else:` | 앞 조건이 모두 False일 때 들여쓴 줄을 실행 |
+| `elif 조건:` | 앞 조건이 모두 False일 때 확인할 다음 조건 |
+| `a and b`, `a or b`, `not a` | 둘 다 True, 하나라도 True, 뒤집기 |
 | `x in d`, `x not in d` | 들어 있는지, 없는지 |
-| `9 <= hour < 18` | 범위 묻기 |
+| `9 <= hour < 18` | 범위 안에 있는지 확인 |
 | `bool(값)` | if에서 True로 볼지 False로 볼지 확인 |
-| `값1 if 조건 else 값2` | 둘 중 하나를 고르는 한 줄 모양 |
+| `값1 if 조건 else 값2` | 조건에 따라 두 값 중 하나를 고르는 한 줄 코드 |
 
 ## 문제 해결
 
 | 증상 | 원인과 해결 |
 | --- | --- |
-| `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?` | `if` 뒤에 `=` 하나를 썼어요. 묻기는 `==`예요 |
-| `SyntaxError: expected ':'` | `if`, `elif`, `else` 줄 끝에 콜론이 없어요. 콜론이 있는데도 나오면 `else if 조건:`이나 `else 조건:`으로 적었는지 봐요. 조건이 더 있으면 `elif 조건:`이에요 |
+| `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?` | `if` 뒤에 `=` 하나를 썼어요. 같은지 비교할 때는 `==`를 써요 |
+| `SyntaxError: expected ':'` | `if`, `elif`, `else` 줄 끝에 콜론이 없어요. 콜론이 있는데도 나오면 `else if 조건:`이나 `else 조건:`으로 적었는지 확인해요. 조건이 더 있으면 `elif 조건:`이에요 |
 | `IndentationError: expected an indented block after 'if' statement on line 1` | `if` 다음 줄을 들여쓰지 않았어요. 4칸 들여써요 |
-| `IndentationError: unexpected indent`, `IndentationError: unindent does not match any outer indentation level` | 같은 `if` 안에서 칸 수가 달라요. 앞은 더 들여썼을 때, 뒤는 덜 들여썼을 때 나와요. 4칸에 맞춰요 |
-| `TypeError: '>=' not supported between instances of 'str' and 'int'` | 따옴표 숫자(글자)와 숫자를 비교했어요. `int(price)`로 바꿔요 |
-| 조건이 늘 True예요 | `order == "coffee" or "latte"`처럼 `or` 뒤에 비교를 빼먹었어요. `order == "coffee" or order == "latte"` 또는 `order in ["coffee", "latte"]` |
+| `IndentationError: unexpected indent`, `IndentationError: unindent does not match any outer indentation level` | 같은 `if` 안에서 칸 수가 달라요. 앞의 오류는 4칸보다 더, 뒤의 오류는 덜 들여썼을 때 나요. 4칸에 맞춰요 |
+| `TypeError: '>=' not supported between instances of 'str' and 'int'` | 따옴표로 감싼 문자열과 숫자를 비교했어요. `int(price)`로 바꿔요 |
+| 조건이 늘 True예요 | `order == "note" or "pen"`처럼 `or` 뒤에 비교를 빠뜨렸어요. `order == "note" or order == "pen"`이나 `order in ["note", "pen"]`으로 고쳐요 |
 | 25000원인데 5% 할인이 나와요 | `elif` 순서가 바뀌었어요. 좁은 조건(큰 금액)을 위에 둬요 |
-| 돈이 모자란데 커피가 나와요 | 그 줄이 `if` 밖에 있어요. 들여쓰기를 맞춰요 |
+| 돈이 모자란데 `상품을 보냈어요`가 나와요 | 그 줄이 `if` 밖에 있어요. 4칸 들여써서 `if` 안에 넣어요 |
 
 ## 강사용
 
@@ -226,7 +341,7 @@ slides/
   deck.json        슬라이드 순서와 파트 구분 (gen.py가 만들어요)
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  gen.py           모든 장과 deck.json 생성 (노트북 셀, 실행한 줄 표시, 갈림길 그림)
+  gen.py           모든 장과 deck.json 생성 (노트북 셀, 실행한 줄 표시, 흐름 그림)
   demo.sh          hello-uv를 새로 만들고 노트북 셀을 실제로 실행해 출력 확인
   run_nb.py        셀을 프로젝트 커널로 실행 (demo.sh가 불러요)
 python-if-slides.html  배포용 HTML
@@ -247,9 +362,9 @@ node ../tools/export.js slides python-if-slides.pdf
 
 셀 출력은 `tools/demo.sh`가 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. 27쪽만 줄 번호를 읽는 법을 보여 주려고 `Cell In[1], line 2` 줄을 남겼어요. 11쪽 오른쪽 아래의 total 세 가지 결과와 13쪽 오른쪽 셀 [7]은 2파트 커널에서 같은 셀을 total만 바꿔 실행한 결과예요.
 
-코드 칸 위의 색 띠는 그 줄이 실행됐는지(초록), 건너뛰었는지(회색), 문제인지(빨강), 눈여겨볼 줄인지(파랑) 표시해요. 클릭할 때마다 하나씩 나타나요.
+코드 위의 색 띠는 그 줄이 실행됐는지(초록), 건너뛰었는지(회색), 문제인지(빨강), 눈여겨볼 줄인지(파랑) 표시해요. 클릭할 때마다 하나씩 나타나요.
 
-범위는 처음 제안한 열 묶음 그대로예요. `match`, `input()`, 바다코끼리 연산자 `:=`는 다루지 않아요. 27쪽의 오류 메시지에 `:=`가 나오지만 배우지 않은 기호라 넘어가도 된다고 적었어요. 4, 5강의 "참고, 읽기만" 코드는 4파트(25, 26쪽)에서 직접 치는 셀로 바꿨어요.
+범위는 처음 제안한 열 묶음 그대로예요. `match`, `input()`, 바다코끼리 연산자 `:=`는 다루지 않아요. 27쪽의 오류 메시지에 `:=`가 나오지만 배우지 않은 기호라 넘어가도 된다고 적었어요. 4, 5강에서 참고로 읽기만 한 코드는 4파트(25, 26쪽)에서 직접 적는 셀로 바꿨어요. 26쪽 오른쪽 셀은 5강과 결과를 비교하기 쉽게 5강의 주문 목록을 다시 만들어 써요.
 
 </details>
 

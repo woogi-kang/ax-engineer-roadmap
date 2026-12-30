@@ -1,6 +1,6 @@
 # 파이썬 프로그래밍 3강 · 2차원 리스트와 in 연산자
 
-> 2강에서 리스트와 튜플에 값을 담고 `for`로 하나씩 꺼냈어요. 이번에는 `in`과 `not in`으로 값이 들어 있는지 True, False로 물어요. 그다음 리스트 안에 리스트를 넣은 2차원 리스트로 성적표와 좌석표 같은 표 모양 데이터를 다뤄요. 마지막 파트에서 둘을 섞어 성적표, 좌석표, 카페 판매표를 만들어요. 모든 예제는 1, 2강에서 쓰던 노트북에 이어서 적고 실행해요.
+> 2강에서는 리스트와 튜플에 값을 저장하고 `for`로 하나씩 꺼냈어요. 이번 강의에서는 리스트 안에 리스트를 넣은 2차원 리스트로 행과 열이 있는 표를 다뤄요. `in`과 `not in`으로 값이 들어 있는지 확인하고, 성적표, 좌석표, 우리 문구 판매표를 만들어 합계를 구해요. 예제는 1, 2강에서 쓰던 노트북에 이어서 실행하면 돼요.
 
 <!-- curriculum:top -->
 
@@ -14,16 +14,14 @@
 
 이 챕터를 마치면 다음을 할 수 있어요.
 
-- `count`, `index` 대신 `in`으로 묻는 이유를 알아요.
-- 리스트, 튜플, 문자열에서 `in`과 `not in`으로 값이 들어 있는지 True, False로 물어요.
-- `in`의 결과를 `and`, `or`와 섞어 쓰고, 변수에 담아 둬요.
-- `in`은 바깥 한 겹만 본다는 걸 알고, 안쪽은 `orders[2]`처럼 꺼낸 뒤 물어요.
-- 2차원 리스트를 만들고 `scores[1]`(행), `scores[1][2]`(칸)로 꺼내요.
-- `len(scores)`로 행 수, `len(scores[0])`로 열 수를 세요.
+- 리스트, 튜플, 문자열에 값이 들어 있는지 `in`과 `not in`으로 확인하고, 결과를 `and`, `or`와 함께 써요.
+- `in`이 바깥 리스트의 값만 확인한다는 것을 알고, 안쪽 값은 `orders[2]`처럼 먼저 꺼낸 뒤 확인해요.
+- 2차원 리스트를 만들고 `scores[1]`로 행을, `scores[1][2]`로 값 하나를 꺼내요.
+- `len(scores)`로 행 수, `len(scores[0])`으로 열 수를 구해요.
 - `for row in scores:`로 행마다 `sum`, `max`를 구하고, `append`로 열 하나를 모아요.
-- 행을 더하고(`scores.append([...])`) 열을 더해요(`for` 안에서 `row.append(0)`).
-- `for name, kor, eng, math in students:`로 성적표를 찍고, `menu.index("latte")`로 찾은 번호로 판매표의 열 합계를 구해요.
-- `[[0] * 3] * 3` 함정을 알고, `IndexError`, `ValueError`의 마지막 줄을 읽고 고쳐요.
+- 행을 추가하고(`scores.append([...])`) 열을 추가해요(`for` 안에서 `row.append(0)`).
+- `for name, kor, eng, math in students:`로 성적표를 출력하고, `products.index("pen")`으로 찾은 번호로 판매표의 열 합계를 구해요.
+- `[[0] * 3] * 3`으로 만든 표에서 모든 행이 함께 바뀌는 이유를 설명하고, `IndexError`와 `ValueError`의 마지막 줄을 읽고 고쳐요.
 
 ## 시작하기 전에
 
@@ -41,61 +39,163 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
-| 1. in과 not in | 4–8 | `count`, `index`로 물을 때의 불편, 리스트에서 `in`과 `not in`, 튜플과 문자열의 `in`(숫자와 글자, 붙어 있는 글자 조각, 대소문자), `and` `or` `not`과 섞기, 한 겹만 보는 `in` |
-| 2. 2차원 리스트 | 9–21 | 왜 필요한가, 리스트 안의 리스트와 `len`, `[행][열]`로 꺼내기, 칸과 행 바꾸기, `for`로 행마다 `sum` `max`, 열 하나 모으기, 전체 합계와 평균, 행과 칸 자르기, 2차원 리스트의 `in`, 행과 열 더하기, 2강의 리스트와 비교, `[[0] * 3] * 3` 함정, 자주 나는 오류 |
-| 3. 실제로 써 보기 | 22–24 | 이름이 들어간 성적표, 좌석표, 카페 판매표 |
+| 1. in과 not in | 4–8 | `count`, `index`로 확인할 때의 불편한 점, 리스트에서 `in`과 `not in`, 튜플과 문자열의 `in`(숫자와 글자, 붙어 있는 글자, 대소문자), `and` `or` `not`과 함께 쓰기, 바깥 리스트의 값만 확인하는 `in` |
+| 2. 2차원 리스트 | 9–21 | 필요한 이유, 리스트 안의 리스트와 `len`, `[행][열]`로 꺼내기, 값과 행 바꾸기, `for`로 행마다 `sum` `max`, 열 하나 모으기, 전체 합계와 평균, 행과 열 자르기, 2차원 리스트의 `in`, 행과 열 추가하기, 2강의 리스트와 비교, `[[0] * 3] * 3`의 문제, 자주 나는 오류 |
+| 3. 실제로 써 보기 | 22–24 | 이름이 들어간 성적표, 좌석표, 우리 문구 판매표 |
 | 정리 | 25–26 | 막힐 때, 한 장 요약 |
 
 ## 핵심 개념
 
-### in과 not in
+### 실무 상황
 
-`in`은 왼쪽 값이 오른쪽에 들어 있는지 물어요. 답은 `True`나 `False`예요. `not in`은 반대예요.
+관리자가 월요일부터 수요일까지 상품별로 몇 개가 팔렸는지 엑셀로 정리해 보냈어요. 이 표에서 하루 합계와 상품별 합계를 구해야 해요.
 
-| 코드 | 결과 | 뜻 |
-| --- | --- | --- |
-| `"latte" in menu` | `True` | menu에 latte가 있어요 |
-| `"juice" not in menu` | `True` | menu에 juice가 없어요 |
-| `"4500" in ("coffee", 4500, 2)` | `False` | 글자 `"4500"`과 숫자 `4500`은 달라요 |
-| `"th" in "python"` | `True` | 문자열에서는 붙어 있는 글자 조각을 찾아요 |
-| `"P" in "python"` | `False` | 대문자와 소문자를 구분해요 |
-| `"cake" in orders` | `False` | 바깥에는 튜플만 있어요. 한 겹만 봐요 |
-| `"cake" in orders[2]` | `True` | 한 겹 꺼낸 뒤 물으면 찾아요 |
+| | note | pen | stamp |
+| --- | ---: | ---: | ---: |
+| 월 | 12 | 8 | 5 |
+| 화 | 10 | 9 | 7 |
+| 수 | 15 | 11 | 4 |
 
-`not "juice" in menu`도 결과는 같지만 `"juice" not in menu`가 읽기 쉬워요.
-
-### 2차원 리스트
+2강에서 배운 리스트로 옮기면 날짜마다 변수를 하나씩 만들게 돼요.
 
 ```python
-scores = [[90, 85, 77],
-          [70, 95, 88],
-          [60, 75, 99]]
+mon = [12, 8, 5]
+tue = [10, 9, 7]
+wed = [15, 11, 4]
+print(sum(mon), sum(tue), sum(wed))    # 25 26 30
 ```
 
-| 코드 | 결과 | 뜻 |
-| --- | --- | --- |
-| `scores[1]` | `[70, 95, 88]` | 1행 통째로 |
-| `scores[1][2]` | `88` | 1행의 2열. 앞 번호가 행, 뒤 번호가 열 |
-| `scores[-1][-1]` | `99` | 마지막 행의 마지막 열 |
-| `len(scores)` | `3` | 행 수 |
-| `len(scores[0])` | `3` | 열 수 |
-| `scores[:2]` | 0행, 1행 | 바깥을 자르면 행 |
-| `scores[1][:2]` | `[70, 95]` | 한 행을 꺼낸 뒤 칸을 잘라요 |
+사흘 치는 변수 세 개로 끝나지만, 30일 치 표를 받으면 변수를 30개 만들고 `sum`도 30번 적어야 해요. 볼펜(pen)이 모두 몇 개 팔렸는지 구할 때도 `mon[1] + tue[1] + wed[1]`처럼 모든 변수를 다시 적어야 해요.
 
-열 하나는 바로 꺼내는 문법이 없어서 `for`로 행마다 같은 번호를 모아요. 빈 표는 `[[0] * 3] * 3` 대신 행을 하나씩 직접 적어요. `* 3`으로 만들면 세 행이 같은 리스트라서 한 칸만 바꿔도 모든 행이 바뀌어요.
+### 배우는 내용
+
+2차원 리스트는 리스트 안에 리스트를 넣어 표 모양 데이터를 저장하는 방법이에요. 안쪽 리스트 하나가 표의 가로 한 줄이에요. 가로 줄을 행, 세로 줄을 열이라고 해요.
+
+```python
+products = ["note", "pen", "stamp"]
+sales = [[12, 8, 5],
+         [10, 9, 7],
+         [15, 11, 4]]
+```
+
+`sales`에서 값을 꺼내고 바꾸는 방법과 행, 열의 합계를 구하는 방법을 배워요. 찾는 상품이 목록에 있는지 확인하는 `in`과 `not in`도 함께 익혀요. 이번 강의에서는 엑셀 파일을 읽지 않고 표의 값을 코드에 옮겨 적어요.
+
+### 필요한 이유
+
+표 전체를 변수 하나에 저장하면 `for`로 한 행씩 꺼내 같은 계산을 할 수 있어요.
+
+```python
+for row in sales:
+    print(row, "하루 합계:", sum(row))
+# [12, 8, 5] 하루 합계: 25
+# [10, 9, 7] 하루 합계: 26
+# [15, 11, 4] 하루 합계: 30
+```
+
+목요일 판매량이 추가되면 `sales`에 행 하나만 더 적으면 돼요. 30일 치를 넣어도 합계를 구하는 `for` 두 줄은 고치지 않아요. 성적표나 좌석표처럼 행과 열이 있는 다른 데이터도 같은 방법으로 저장하고 계산해요.
+
+### 값이 있는지 확인하기
+
+`in`은 왼쪽 값이 오른쪽에 들어 있으면 `True`, 없으면 `False`예요. `not in`은 결과가 반대예요. 아래 표의 `orders`는 `[("note", 4500, 2), ("pen", 5000, 1), ("stamp", 6500, 3)]`이에요.
+
+| 코드 | 결과 | 설명 |
+| --- | --- | --- |
+| `"pen" in products` | `True` | 상품 목록에 pen이 있어요 |
+| `"tape" not in products` | `True` | 상품 목록에 tape가 없어요 |
+| `"4500" in ("note", 4500, 2)` | `False` | 글자 `"4500"`과 숫자 `4500`은 다른 값이에요 |
+| `"th" in "python"` | `True` | 문자열에서는 글자가 그 순서로 붙어 있는지 확인해요 |
+| `"P" in "python"` | `False` | 대문자와 소문자를 구분해요 |
+| `"stamp" in orders` | `False` | `orders`에 든 값은 튜플이라 글자와 같지 않아요 |
+| `"stamp" in orders[2]` | `True` | 튜플을 먼저 꺼내면 그 안의 값과 비교해요 |
+
+마지막 두 줄처럼 `in`은 바깥 리스트에 든 값하고만 비교해요. 2차원 리스트에서도 `9 in sales`는 `False`이고, 화요일 행을 꺼낸 `9 in sales[1]`은 `True`예요.
+
+### 행과 열 번호로 꺼내기
+
+| 코드 | 결과 | 설명 |
+| --- | --- | --- |
+| `sales[1]` | `[10, 9, 7]` | 1행 전체, 화요일 판매량 |
+| `sales[1][2]` | `7` | 1행의 2열, 화요일에 팔린 stamp |
+| `sales[-1][-1]` | `4` | 마지막 행의 마지막 열 |
+| `len(sales)` | `3` | 행 수 |
+| `len(sales[0])` | `3` | 0행에 든 값의 수, 곧 열 수 |
+| `sales[:2]` | `[[12, 8, 5], [10, 9, 7]]` | 0행과 1행 |
+| `sales[1][:2]` | `[10, 9]` | 1행의 0열과 1열 |
+
+앞 번호가 행, 뒤 번호가 열이에요. 엑셀은 행 번호를 1부터 매기지만 파이썬은 0부터 세기 때문에, 엑셀 화면의 번호를 그대로 옮기면 다른 행이 나와요.
+
+### 바꾸고 추가하기
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `sales[0][1] = 9` | 0행 1열의 값 하나를 바꿔요 |
+| `sales[2] = [16, 11, 4]` | 2행 전체를 바꿔요 |
+| `sales.append([9, 12, 6])` | 맨 아래에 행 하나를 추가해요 |
+| `for row in sales:` 안에서 `row.append(0)` | 모든 행의 끝에 0을 추가해서 열을 하나 늘려요 |
+
+`row`는 복사본이 아니라 `sales` 안에 있는 행이에요. 그래서 `row`에 값을 추가하면 `sales`도 바뀌어요.
+
+### 열 하나의 합계 구하기
+
+열은 번호 하나로 바로 꺼낼 수 없어서 행마다 같은 번호의 값을 모아요. 몇 번째 열인지는 `products`에서 `index`로 찾아요.
+
+```python
+col = products.index("pen")
+pen = []
+for row in sales:
+    pen.append(row[col])
+print("pen:", pen, "합계:", sum(pen))    # pen: [8, 9, 11] 합계: 28
+```
+
+이 코드는 `products`의 순서와 `sales`의 열 순서가 같아야 맞아요. `products`를 `["pen", "note", "stamp"]`로 잘못 적으면 `col`이 0이 되어 note 열을 더하고, 28개여야 할 볼펜 합계가 37개로 나와요.
+
+### 0으로 채운 표 만들기
+
+판매량을 채워 넣을 빈 표를 `[[0] * 3] * 3`으로 만들면 행 하나를 세 번 담은 리스트가 돼요. 세 행이 모두 같은 리스트라서 값 하나를 바꾸면 모든 행이 바뀌어요.
+
+```python
+board = [[0] * 3] * 3
+board[0][0] = 9
+print(board)    # [[9, 0, 0], [9, 0, 0], [9, 0, 0]]
+```
+
+`[[0, 0, 0], [0, 0, 0], [0, 0, 0]]`처럼 행을 하나씩 직접 적으면 행마다 다른 리스트가 만들어져서 `[[9, 0, 0], [0, 0, 0], [0, 0, 0]]`이 나와요.
+
+### 장단점
+
+**장점**
+
+- 날짜가 늘어도 변수를 새로 만들지 않고, 모든 행을 `for` 하나로 계산해요.
+- 줄을 맞춰 적으면 엑셀 표와 모양이 같아서, 옮겨 적은 값이 맞는지 대조하기 쉬워요.
+
+**단점**
+
+- `sales[1][2]`만 봐서는 화요일에 팔린 stamp의 개수라는 걸 알 수 없어요. 행과 열의 뜻을 주석이나 `products` 같은 리스트로 따로 남겨야 해요.
+- 행은 번호 하나로 꺼내지만 열은 `for`로 모아야 해요.
+- 행마다 값의 개수가 달라도 리스트를 만들 때는 오류가 나지 않아요. 값이 빠진 행은 나중에 그 열을 꺼낼 때 `IndexError`가 나요.
+
+### 선택 기준
+
+| 데이터의 특징 | 저장 방법 | 예 |
+| --- | --- | --- |
+| 한 줄로 이어지는 값 | 리스트 | 하루 동안의 주문 금액 |
+| 모든 행의 열 순서와 뜻이 같은 표 | 2차원 리스트 | 판매표, 성적표, 좌석표 |
+| 열이 많아서 번호만으로는 헷갈리는 표 | 딕셔너리를 담은 리스트(4강) | 받는 사람, 주소, 상품, 수량이 있는 주문 목록 |
+
+값을 찾을 때 있는지만 알면 되면 `in`, 몇 개인지 세려면 `count`, 몇 번째인지 알아야 하면 `index`를 써요. `index`는 없는 값을 찾으면 `ValueError`가 나기 때문에, 없을 수도 있는 값은 `in`으로 먼저 확인해요.
 
 ## 실습
 
-VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
+VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 확인한 뒤, 아래 코드를 블록마다 새 셀에 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
 
 ### 1. in과 not in
 
 ```python
-menu = ["coffee", "latte", "cake"]
-print("latte" in menu)          # True
-print("juice" in menu)          # False
-print("juice" not in menu)      # True
-print("latte" not in menu)      # False
+products = ["note", "pen", "stamp"]
+print("pen" in products)         # True
+print("tape" in products)        # False
+print("tape" not in products)    # True
+print("pen" not in products)     # False
 ```
 
 ```python
@@ -107,21 +207,21 @@ print("z" not in word)   # True
 ```
 
 ```python
-has_both = "latte" in menu and "cake" in menu
-print(has_both)                             # True
-print("juice" in menu or "tea" in menu)     # False
+has_both = "pen" in products and "stamp" in products
+print(has_both)                                         # True
+print("tape" in products or "scissors" in products)     # False
 ```
 
 ```python
-orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]
-print(("cake", 6500, 3) in orders)   # True
-print("cake" in orders)              # False
-print("cake" in orders[2])           # True
+orders = [("note", 4500, 2), ("pen", 5000, 1), ("stamp", 6500, 3)]
+print(("stamp", 6500, 3) in orders)   # True
+print("stamp" in orders)              # False
+print("stamp" in orders[2])           # True
 ```
 
 ```python
-print(menu.count("juice"))   # 0
-menu.index("juice")          # ValueError: list.index(x): x not in list
+print(products.count("tape"))   # 0
+products.index("tape")          # ValueError: list.index(x): x not in list
 ```
 
 ### 2. 2차원 리스트
@@ -193,7 +293,7 @@ print(len(seats) * len(seats[0]))   # 12
 ```
 
 ```python
-menu = ["coffee", "latte", "cake"]
+products = ["note", "pen", "stamp"]
 sales = [[12, 8, 5],
          [10, 9, 7],
          [15, 11, 4]]
@@ -202,11 +302,11 @@ for row in sales:
 # [12, 8, 5] 하루 합계: 25
 # [10, 9, 7] 하루 합계: 26
 # [15, 11, 4] 하루 합계: 30
-col = menu.index("latte")
-latte = []
+col = products.index("pen")
+pen = []
 for row in sales:
-    latte.append(row[col])
-print("latte:", latte, "합계:", sum(latte))   # latte: [8, 9, 11] 합계: 28
+    pen.append(row[col])
+print("pen:", pen, "합계:", sum(pen))   # pen: [8, 9, 11] 합계: 28
 ```
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
@@ -215,29 +315,29 @@ print("latte:", latte, "합계:", sum(latte))   # latte: [8, 9, 11] 합계: 28
 
 | 코드 | 하는 일 |
 | --- | --- |
-| `"latte" in menu` | 들어 있으면 `True` |
-| `"juice" not in menu` | 없으면 `True` |
-| `"cake" in orders[2]` | 한 겹 꺼낸 뒤 안쪽에서 찾아요 |
-| `scores[1]` | 1행을 통째로 꺼내요 |
-| `scores[1][2]` | 1행 2열 칸을 꺼내요 |
-| `len(scores)` | 행 수를 세요 |
-| `len(scores[0])` | 열 수를 세요 |
-| `scores.append([80, 70, 60])` | 맨 아래에 행 하나를 더해요 |
-| `for row in scores:` | 한 행씩 꺼내 아래 줄을 되풀이해요 |
+| `"pen" in products` | 들어 있으면 `True` |
+| `"tape" not in products` | 없으면 `True` |
+| `"stamp" in orders[2]` | 튜플을 꺼낸 뒤 그 안에 있는지 확인해요 |
+| `scores[1]` | 1행 전체를 꺼내요 |
+| `scores[1][2]` | 1행 2열의 값을 꺼내요 |
+| `len(scores)` | 행 수를 구해요 |
+| `len(scores[0])` | 열 수를 구해요 |
+| `scores.append([80, 70, 60])` | 맨 아래에 행 하나를 추가해요 |
+| `for row in scores:` | 한 행씩 꺼내 들여 쓴 줄을 반복해요 |
 | `eng.append(row[1])` | `for` 안에서 1열을 모아요 |
-| `menu.index("latte")` | latte가 몇 번째 열인지 찾아요 |
+| `products.index("pen")` | pen이 몇 번째 열인지 찾아요 |
 
 ## 문제 해결
 
 | 증상 | 원인과 해결 |
 | --- | --- |
-| `TypeError: 'in <string>' requires string as left operand, not int` | 문자열 안에 숫자가 있는지 물었어요. `"3" in word`처럼 글자로 물어요 |
-| `IndexError: list index out of range` | 행이나 열 번호가 넘쳤어요. 행 수는 `len(scores)`, 열 수는 `len(scores[0])`로 확인해요 |
-| `ValueError: too many values to unpack (expected 3, got 4)` | 변수는 세 개인데 행의 값은 네 개예요. 변수 개수를 값 개수에 맞춰요. 파이썬 3.13까지는 `got 4`가 안 보여요 |
-| `ValueError: list.index(x): x not in list` | 리스트에 없는 값의 번호를 물었어요. `"juice" in menu`로 먼저 확인해요. 파이썬 3.13까지는 `'juice' is not in list`로 나와요 |
-| 한 칸만 바꿨는데 모든 행이 바뀌어요 | `[[0] * 3] * 3`으로 만들었어요. 행을 하나씩 직접 적어요 |
-| `90 in students`가 `False`예요 | `in`은 바깥 한 겹만 봐요. `90 in students[0]`처럼 행을 꺼낸 뒤 물어요 |
-| `"P" in word`가 `False`예요 | 대문자와 소문자가 달라요 |
+| `TypeError: 'in <string>' requires string as left operand, not int` | 문자열에서 숫자를 찾으려고 했어요. `"3" in word`처럼 따옴표로 감싸요 |
+| `IndexError: list index out of range` | 행이나 열 번호가 범위를 넘었어요. 행 수는 `len(scores)`, 열 수는 `len(scores[0])`로 확인해요 |
+| `ValueError: too many values to unpack (expected 3, got 4)` | 변수는 세 개인데 행의 값은 네 개예요. 변수 개수를 값 개수에 맞춰요. 파이썬 3.13까지는 `got 4`가 나오지 않아요 |
+| `ValueError: list.index(x): x not in list` | 리스트에 없는 값을 `index`로 찾았어요. `"tape" in products`로 먼저 확인해요. 파이썬 3.13까지는 `'tape' is not in list`로 나와요 |
+| 값 하나만 바꿨는데 모든 행이 바뀌어요 | `[[0] * 3] * 3`으로 만들었어요. 행을 하나씩 직접 적어요 |
+| `90 in students`가 `False`예요 | `in`은 바깥 리스트의 값만 확인해요. `90 in students[0]`처럼 행을 꺼낸 뒤 확인해요 |
+| `"P" in word`가 `False`예요 | 대문자와 소문자를 구분해요. `"p" in word`로 적어요 |
 
 ## 강사용
 
@@ -268,7 +368,7 @@ node ../tools/build_player.js slides python-2d-lists-slides.html
 node ../tools/export.js slides python-2d-lists-slides.pdf
 ```
 
-셀 출력은 `tools/demo.sh`가 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 셀 번호가 파트마다 [1]부터 시작해요. 2파트는 앞 셀에서 바꾼 `scores`를 계속 써요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. `if`는 아직 배우지 않아서 쓰지 않았고, `zip`과 `range`도 쓰지 않았어요. 2강의 2파트 찾기 장에 나온 `in`을 이 챕터 1파트에서 `not in`과 함께 정리해요.
+셀 출력은 `tools/demo.sh`가 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 셀 번호가 파트마다 [1]부터 시작해요. 2파트는 앞 셀에서 바꾼 `scores`를 계속 써요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. `if`는 아직 배우지 않아서 쓰지 않았고, `zip`과 `range`도 쓰지 않았어요. 2강의 2파트 찾기 장에 나온 `in`을 이 챕터 1파트에서 `not in`과 함께 정리해요. 퀴즈 `r2`의 상품은 `note`, `pen`, `card`예요. `stamp`를 쓰면 정렬해도 순서가 그대로라서 문제가 성립하지 않아요.
 
 </details>
 

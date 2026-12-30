@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "i1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "email = \"kim@Example.com\"\nprint(\"example\" in email, \"kim@\" in email)",
           "choices": [
             "`True True`",
@@ -14,34 +14,34 @@
           ],
           "answer": 1,
           "notes": [
-            "`Example`의 `E`는 대문자예요. `in`은 대문자와 소문자를 다른 글자로 봐요.",
+            "`Example`의 `E`는 대문자예요. `in`은 대문자와 소문자를 구분해요.",
             "",
-            "`kim@`은 맨 앞에 네 글자가 그대로 붙어 있어서 찾아요."
+            "`kim@`은 맨 앞에 네 글자가 그대로 붙어 있어서 True예요."
           ],
-          "explain": "문자열의 `in`은 붙어 있는 글자 조각을 찾아요. 소문자 `example`은 없고 `kim@`은 있어요.",
+          "explain": "문자열에 `in`을 쓰면 글자가 그 순서로 붙어 있는지 확인해요. 소문자 `example`은 없고 `kim@`은 있어요.",
           "page": 6,
           "verify": "py"
         },
         {
           "id": "i2",
-          "q": "메뉴 이름이 담긴 리스트 `menu`에 tea와 juice 가운데 하나라도 있는지 묻고 싶어요. 어떤 식을 쓰나요?",
+          "q": "상품 이름을 담은 리스트 `products`에 scissors와 tape 가운데 하나라도 있는지 확인하려고 해요. 어떤 식을 쓰나요?",
           "choices": [
-            "`[\"tea\", \"juice\"] in menu`",
-            "`\"tea\" in menu and \"juice\" in menu`",
-            "`\"tea\" in menu or \"juice\" in menu`"
+            "`[\"scissors\", \"tape\"] in products`",
+            "`\"scissors\" in products and \"tape\" in products`",
+            "`\"scissors\" in products or \"tape\" in products`"
           ],
           "answer": 2,
           "notes": [
-            "리스트 하나가 통째로 들어 있는지 물어요. `menu`에는 글자만 있어서 늘 False예요.",
+            "이 리스트가 값 하나로 들어 있는지 확인하는 식이에요. `products`에는 문자열만 있어서 항상 False예요.",
             "둘 다 있어야 True예요. 하나만 있으면 False가 나와요.",
             ""
           ],
-          "explain": "값마다 `in`으로 따로 묻고, 하나만 있어도 되니까 `or`로 이어요.",
+          "explain": "값마다 `in`으로 따로 확인하고, 하나만 있어도 되니까 `or`로 이어요.",
           "page": 7
         },
         {
           "id": "i3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "students = [(\"kim\", 90), (\"lee\", 70)]\nprint(\"kim\" in students, \"kim\" in students[0], (\"lee\", 90) in students)",
           "choices": [
             "`False True False`",
@@ -51,10 +51,10 @@
           "answer": 0,
           "notes": [
             "",
-            "바깥 리스트에는 튜플 두 개만 있어요. 글자 `\"kim\"`은 한 겹 안에 있어서 첫째는 False예요.",
-            "튜플은 안의 값이 모두 같아야 찾아요. lee의 점수가 70이라 `(\"lee\", 90)`은 없어요."
+            "바깥 리스트에는 튜플 두 개만 있어요. 글자 `\"kim\"`은 튜플 안에 있어서 첫째는 False예요.",
+            "튜플은 안의 값이 모두 같아야 True예요. lee의 점수가 70이라 `(\"lee\", 90)`은 없어요."
           ],
-          "explain": "`in`은 바깥 한 겹만 봐요. 튜플을 물을 때는 이름과 점수가 모두 같아야 True예요.",
+          "explain": "`in`은 바깥 리스트의 값만 확인해요. 튜플을 찾을 때는 이름과 점수가 모두 같아야 True예요.",
           "page": 8,
           "verify": "py"
         }
@@ -65,7 +65,7 @@
       "questions": [
         {
           "id": "d1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "t = [[10, 20], [30, 40], [50, 60]]\nprint(t[1][0], len(t), len(t[0]))",
           "choices": [
             "`20 3 2`",
@@ -84,7 +84,7 @@
         },
         {
           "id": "d2",
-          "q": "한 칸을 바꾼 뒤 0행을 새 리스트로 바꿨어요. 무엇이 찍히나요?",
+          "q": "값 하나를 바꾼 뒤 0행을 새 리스트로 바꿨어요. 무엇이 출력되나요?",
           "code": "board = [[0] * 2] * 3\nboard[2][1] = 5\nboard[0] = [9, 9]\nprint(board)",
           "choices": [
             "`[[9, 9], [0, 5], [0, 5]]`",
@@ -97,13 +97,13 @@
             "행이 따로 있을 때 결과예요. `* 3`으로 만든 세 행은 같은 리스트라 5가 모든 행에 보여요.",
             "`board[0] = [9, 9]`는 0행 자리에 다른 리스트를 넣어요. 나머지 두 자리는 원래 행을 그대로 가리켜요."
           ],
-          "explain": "`board[2][1] = 5`는 셋이 같이 쓰는 행 하나를 고쳐서 모두 `[0, 5]`가 돼요. 그다음 0번 자리만 새 리스트로 바뀌어요.",
+          "explain": "`board[2][1] = 5`는 세 번호가 함께 가리키는 행 하나를 고쳐서 모두 `[0, 5]`가 돼요. 그다음 0번 자리만 새 리스트로 바뀌어요.",
           "page": 20,
           "verify": "py"
         },
         {
           "id": "d3",
-          "q": "행마다 합계를 덧붙이는 코드예요. 무엇이 찍히나요?",
+          "q": "행마다 합계를 끝에 추가하는 코드예요. 무엇이 출력되나요?",
           "code": "scores = [[90, 85], [70, 95]]\nfor row in scores:\n    row.append(sum(row))\nprint(scores[1])",
           "choices": [
             "`[70, 95]`",
@@ -112,11 +112,11 @@
           ],
           "answer": 1,
           "notes": [
-            "`row`는 복사본이 아니라 `scores` 안의 행 그 자체예요. `row`에 붙이면 `scores`도 바뀌어요.",
+            "`row`는 복사본이 아니라 `scores` 안의 행 그 자체예요. `row`에 추가하면 `scores`도 바뀌어요.",
             "",
             "340은 표 전체 합계예요. `sum(row)`는 지금 꺼낸 행 하나만 더해요."
           ],
-          "explain": "`for`가 행을 하나씩 꺼내고, 그 행의 합계를 맨 뒤에 붙여요. 1행은 70 + 95라서 165가 붙어요.",
+          "explain": "`for`가 행을 하나씩 꺼내고, 그 행의 합계를 맨 뒤에 추가해요. 1행은 70 + 95라서 165가 추가돼요.",
           "page": 18,
           "verify": "py"
         }
@@ -127,7 +127,7 @@
       "questions": [
         {
           "id": "r1",
-          "q": "찬 자리 `X`를 세려고 했어요. 무엇이 찍히나요?",
+          "q": "찬 자리 `X`를 세려고 했어요. 무엇이 출력되나요?",
           "code": "seats = [[\"O\", \"X\"], [\"X\", \"X\"], [\"O\", \"O\"]]\nprint(seats.count(\"X\"))",
           "choices": [
             "`3`",
@@ -140,14 +140,14 @@
             "",
             "1행 안의 X 개수예요. `seats[1].count(\"X\")`로 적었을 때 나와요."
           ],
-          "explain": "`count`도 `in`처럼 바깥 한 겹만 봐요. 바깥에는 행 리스트 세 개뿐이라 글자 `\"X\"`는 0개예요.",
+          "explain": "`count`도 `in`처럼 바깥 리스트의 값만 확인해요. 바깥에는 행 리스트 세 개만 있어서 글자 `\"X\"`는 0개예요.",
           "page": 23,
           "verify": "py"
         },
         {
           "id": "r2",
-          "q": "판매표를 만든 뒤 메뉴 이름만 이름순으로 정렬했어요. 무엇이 찍히나요?",
-          "code": "menu = [\"coffee\", \"latte\", \"cake\"]\nsales = [[12, 8, 5], [10, 9, 7]]\nmenu.sort()\ncol = menu.index(\"latte\")\nprint(sales[0][col])",
+          "q": "판매표를 만든 뒤 상품 이름만 이름순으로 정렬했어요. 무엇이 출력되나요?",
+          "code": "products = [\"note\", \"pen\", \"card\"]\nsales = [[12, 8, 5], [10, 9, 7]]\nproducts.sort()\ncol = products.index(\"pen\")\nprint(sales[0][col])",
           "choices": [
             "`5`",
             "`8`",
@@ -156,10 +156,10 @@
           "answer": 0,
           "notes": [
             "",
-            "정렬하기 전 latte의 열은 1이라 8이 맞아요. 정렬한 뒤에는 `index`가 2를 돌려줘요.",
-            "0열 coffee의 값이에요. `index(\"latte\")`는 0이 아니라 2예요."
+            "정렬하기 전에는 pen이 1열이라 8이 맞아요. 정렬한 뒤에는 `index`의 결과가 2예요.",
+            "0열 note의 값이에요. `index(\"pen\")`의 결과는 2예요."
           ],
-          "explain": "`menu.sort()` 뒤에는 `['cake', 'coffee', 'latte']`라서 `col`이 2가 돼요. `sales`의 열은 그대로라 cake의 5를 꺼내요. 이름 순서와 열 순서를 늘 같이 맞춰요.",
+          "explain": "`products.sort()` 뒤에는 `['card', 'note', 'pen']`이라서 `col`이 2가 돼요. `sales`의 열은 그대로라 card의 5를 꺼내요. 이름 순서를 바꿨다면 열 순서도 똑같이 바꿔야 해요.",
           "page": 24,
           "verify": "py"
         }

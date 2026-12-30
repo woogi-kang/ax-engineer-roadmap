@@ -15,14 +15,14 @@ function draw() {
   const out = [chip('매출 두 줄', false)], err = [];
   (way === 'out' ? out : err).unshift(chip('건너뜀: …', true));
   $('pl-ro').innerHTML = out.join('');
-  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 글이 없어요</p>';
+  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 내용이 없어요</p>';
   $('pl-tot').textContent = TO[end];
   const box = $('pl-term');
   while (box.children.length > 1) box.lastChild.remove();
   for (const t of RUNS[way + '|' + end]) {
     const cmd = t.startsWith('$ ');
     const red = /^(ValueError|건너뜀)/.test(t);
-    box.insertAdjacentHTML('beforeend', `<p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:${cmd ? '#F2C46D' : red ? '#FF9C94' : '#D8DEE9'}">${cmd ? '<span style="color:#8FB3FF">~/cafe-report $</span> ' + esc(t.slice(2)) : esc(t)}</p>`);
+    box.insertAdjacentHTML('beforeend', `<p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:${cmd ? '#F2C46D' : red ? '#FF9C94' : '#D8DEE9'}">${cmd ? '<span style="color:#8FB3FF">~/shop-report $</span> ' + esc(t.slice(2)) : esc(t)}</p>`);
   }
 }
 $('pl-way').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { way = b.dataset.v; draw(); } });

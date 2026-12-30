@@ -6,15 +6,15 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "print(\"coffee\", 4500, 2, 4500 * 2)\nprint(\"latte\", 5000, 1, 5000 * 1)\nprint(\"cake\", 6500, 3, 6500 * 3)\nprint(\"합계\", 4500 * 2 + 5000 * 1 + 6500 * 3)",
+   "code": "print(\"note\", 4500, 2, 4500 * 2)\nprint(\"pen\", 5000, 1, 5000 * 1)\nprint(\"stamp\", 6500, 3, 6500 * 3)\nprint(\"합계\", 4500 * 2 + 5000 * 1 + 6500 * 3)",
    "expect": [
-    "coffee 4500 2 9000",
-    "latte 5000 1 5000",
-    "cake 6500 3 19500",
+    "note 4500 2 9000",
+    "pen 5000 1 5000",
+    "stamp 6500 3 19500",
     "합계 33500"
    ],
    "page": 3,
-   "title": "1강에서 배운 것만으로 찍으면 칸이 들쭉날쭉해요",
+   "title": "1강에서 배운 것만 쓰면 숫자 자리가 안 맞아요",
    "part": "들어가기"
   },
   {
@@ -89,24 +89,24 @@
   {
    "id": "r2c6",
    "chain": "r2",
-   "code": "cake = \"치즈케이크\"\nprice = 5000\nqty = 2\nprint(\"주문: %s %d개\" % (cake, qty))\nprint(\"주문: {} {}개\".format(cake, qty))\nprint(f\"주문: {cake} {qty}개\")",
+   "code": "product = \"볼펜\"\nprice = 5000\nqty = 2\nprint(\"주문: %s %d개\" % (product, qty))\nprint(\"주문: {} {}개\".format(product, qty))\nprint(f\"주문: {product} {qty}개\")",
    "expect": [
-    "주문: 치즈케이크 2개",
-    "주문: 치즈케이크 2개",
-    "주문: 치즈케이크 2개"
+    "주문: 볼펜 2개",
+    "주문: 볼펜 2개",
+    "주문: 볼펜 2개"
    ],
    "page": 9,
-   "title": "값을 끼워 넣는 방법은 세 가지예요",
+   "title": "문장에 변수 값을 넣는 방법은 세 가지예요",
    "part": "1. 문자열과 출력"
   },
   {
    "id": "r2c7",
    "chain": "r2",
-   "code": "print(\"%s %d개\" % (cake, qty))\nprint(f\"{cake} {qty}개\")\nprint(f\"{cake} {qty + 1}개\")",
+   "code": "print(\"%s %d개\" % (product, qty))\nprint(f\"{product} {qty}개\")\nprint(f\"{product} {qty + 1}개\")",
    "expect": [
-    "치즈케이크 2개",
-    "치즈케이크 2개",
-    "치즈케이크 3개"
+    "볼펜 2개",
+    "볼펜 2개",
+    "볼펜 3개"
    ],
    "page": 10,
    "title": "%는 자리 순서대로, f-string은 이름을 바로 적어요",
@@ -115,11 +115,11 @@
   {
    "id": "r2c8",
    "chain": "r2",
-   "code": "print(\"{0} {1}원 {2}개\".format(cake, price, qty))\nprint(\"{0} {2}개, 하나에 {1}원\".format(cake, price, qty))\nprint(\"{0}, {0}\".format(cake))",
+   "code": "print(\"{0} {1}원 {2}개\".format(product, price, qty))\nprint(\"{0} {2}개, 하나에 {1}원\".format(product, price, qty))\nprint(\"{0}, {0}\".format(product))",
    "expect": [
-    "치즈케이크 5000원 2개",
-    "치즈케이크 2개, 하나에 5000원",
-    "치즈케이크, 치즈케이크"
+    "볼펜 5000원 2개",
+    "볼펜 2개, 하나에 5000원",
+    "볼펜, 볼펜"
    ],
    "page": 11,
    "title": "format()은 {0} {1} {2} 번호로 값을 골라요",
@@ -158,12 +158,12 @@
   {
    "id": "r2c11",
    "chain": "r2",
-   "code": "price = 1234567\nprint(f\"{price:,}원\")\nprint(f\"{1234567.891:,.2f}\")\nfee = 35000\nprint(f\"[{fee:8,}]\")\nprint(f\"{cake} {qty}개, 합계 {5000 * qty:,}원\")",
+   "code": "price = 1234567\nprint(f\"{price:,}원\")\nprint(f\"{1234567.891:,.2f}\")\nfee = 35000\nprint(f\"[{fee:8,}]\")\nprint(f\"{product} {qty}개, 합계 {5000 * qty:,}원\")",
    "expect": [
     "1,234,567원",
     "1,234,567.89",
     "[  35,000]",
-    "치즈케이크 2개, 합계 10,000원"
+    "볼펜 2개, 합계 10,000원"
    ],
    "page": 14,
    "title": "콜론 뒤 쉼표는 천 단위 콤마예요",
@@ -211,7 +211,7 @@
   {
    "id": "r2c15",
    "chain": "r2",
-   "code": "\"%s %d개\" % cake",
+   "code": "\"%s %d개\" % product",
    "expect": [
     "TypeError: not enough arguments for format string"
    ],
@@ -223,7 +223,7 @@
   {
    "id": "r2c16",
    "chain": "r2",
-   "code": "f\"{cake:d}\"",
+   "code": "f\"{product:d}\"",
    "expect": [
     "ValueError: Unknown format code 'd' for object of type 'str'"
    ],
@@ -260,11 +260,11 @@
   {
    "id": "r3c2",
    "chain": "r3",
-   "code": "menus = [\"coffee\", \"latte\", \"cake\"]\nprint(menus[0])\nprint(menus[-1])\nprint(menus[0:2])",
+   "code": "products = [\"note\", \"pen\", \"stamp\"]\nprint(products[0])\nprint(products[-1])\nprint(products[0:2])",
    "expect": [
-    "coffee",
-    "cake",
-    "['coffee', 'latte']"
+    "note",
+    "stamp",
+    "['note', 'pen']"
    ],
    "page": 19,
    "title": "꺼내고 자르는 법은 문자열과 같아요",
@@ -281,15 +281,15 @@
     "3000"
    ],
    "page": 20,
-   "title": "리스트는 값을 바꾸고 더할 수 있어요",
+   "title": "리스트는 값을 바꾸고 추가할 수 있어요",
    "part": "2. 리스트, 튜플, for"
   },
   {
    "id": "r3c4",
    "chain": "r3",
-   "code": "cart = [\"coffee\", \"latte\"]\ncart.append(\"cake\")\ncart.insert(0, \"tea\")\ncart.remove(\"latte\")\nlast = cart.pop()\nfirst = cart.pop(0)\nprint(cart, last, first)",
+   "code": "cart = [\"note\", \"pen\"]\ncart.append(\"stamp\")\ncart.insert(0, \"scissors\")\ncart.remove(\"pen\")\nlast = cart.pop()\nfirst = cart.pop(0)\nprint(cart, last, first)",
    "expect": [
-    "['coffee'] cake tea"
+    "['note'] stamp scissors"
    ],
    "page": 21,
    "title": "넣고 빼는 메서드: append, insert, remove, pop",
@@ -328,13 +328,13 @@
   {
    "id": "r3c7",
    "chain": "r3",
-   "code": "table = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(table[1])\nprint(table[1][2])\nprint(table[-1][-1])\nprint(menus[0][0])\nmixed = [\"coffee\", 4500, True]\nprint(mixed)",
+   "code": "table = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(table[1])\nprint(table[1][2])\nprint(table[-1][-1])\nprint(products[0][0])\nmixed = [\"note\", 4500, True]\nprint(mixed)",
    "expect": [
     "[4, 5, 6]",
     "6",
     "9",
-    "c",
-    "['coffee', 4500, True]"
+    "n",
+    "['note', 4500, True]"
    ],
    "page": 24,
    "title": "리스트 안의 리스트는 번호를 두 번 써요",
@@ -356,10 +356,10 @@
   {
    "id": "r3c9",
    "chain": "r3",
-   "code": "text = \"coffee,latte,cake\"\nwords = text.split(\",\")\nprint(words)\nprint(\" / \".join(words))\nprint(\"hello world\".split())\nprint(list(\"abc\"))",
+   "code": "text = \"note,pen,stamp\"\nwords = text.split(\",\")\nprint(words)\nprint(\" / \".join(words))\nprint(\"hello world\".split())\nprint(list(\"abc\"))",
    "expect": [
-    "['coffee', 'latte', 'cake']",
-    "coffee / latte / cake",
+    "['note', 'pen', 'stamp']",
+    "note / pen / stamp",
     "['hello', 'world']",
     "['a', 'b', 'c']"
    ],
@@ -383,9 +383,9 @@
   {
    "id": "r3c11",
    "chain": "r3",
-   "code": "order = (\"coffee\", 4500, 2)\nprint(order[0])\nprint(order[1] * order[2])\nprint(order[1:])\nprint(type(order))",
+   "code": "order = (\"note\", 4500, 2)\nprint(order[0])\nprint(order[1] * order[2])\nprint(order[1:])\nprint(type(order))",
    "expect": [
-    "coffee",
+    "note",
     "9000",
     "(4500, 2)",
     "<class 'tuple'>"
@@ -409,11 +409,11 @@
   {
    "id": "r3c13",
    "chain": "r3",
-   "code": "orders = [(\"coffee\", 4500, 2), (\"latte\", 5000, 1), (\"cake\", 6500, 3)]\nprint(len(orders))\nprint(orders[1])\nprint(orders[1][0])\nprint(orders[2][1] * orders[2][2])",
+   "code": "orders = [(\"note\", 4500, 2), (\"pen\", 5000, 1), (\"stamp\", 6500, 3)]\nprint(len(orders))\nprint(orders[1])\nprint(orders[1][0])\nprint(orders[2][1] * orders[2][2])",
    "expect": [
     "3",
-    "('latte', 5000, 1)",
-    "latte",
+    "('pen', 5000, 1)",
+    "pen",
     "19500"
    ],
    "page": 29,
@@ -423,61 +423,61 @@
   {
    "id": "r3c14",
    "chain": "r3",
-   "code": "menu, price, qty = orders[2]\nprint(menu, price, qty)\na, b = \"kim\", \"lee\"\na, b = b, a\nprint(a, b)\nprint(order.count(4500), order.index(2))\nprint(list(order))",
+   "code": "product, price, qty = orders[2]\nprint(product, price, qty)\na, b = \"kim\", \"lee\"\na, b = b, a\nprint(a, b)\nprint(order.count(4500), order.index(2))\nprint(list(order))",
    "expect": [
-    "cake 6500 3",
+    "stamp 6500 3",
     "lee kim",
     "1 2",
-    "['coffee', 4500, 2]"
+    "['note', 4500, 2]"
    ],
    "page": 30,
-   "title": "튜플 값을 변수 여러 개에 한 번에 꺼내 담아요",
+   "title": "튜플 값을 변수 여러 개에 한 번에 나눠 담아요",
    "part": "2. 리스트, 튜플, for"
   },
   {
    "id": "r3c15",
    "chain": "r3",
-   "code": "for menu in menus:\n    print(menu)",
+   "code": "for product in products:\n    print(product)",
    "expect": [
-    "coffee",
-    "latte",
-    "cake"
+    "note",
+    "pen",
+    "stamp"
    ],
    "page": 31,
-   "title": "for는 리스트에서 하나씩 꺼내 같은 일을 되풀이해요",
+   "title": "for는 리스트에서 하나씩 꺼내 같은 일을 반복해요",
    "part": "2. 리스트, 튜플, for"
   },
   {
    "id": "r3c16",
    "chain": "r3",
-   "code": "for menu, price, qty in orders:\n    print(menu, price, qty)",
+   "code": "for product, price, qty in orders:\n    print(product, price, qty)",
    "expect": [
-    "coffee 4500 2",
-    "latte 5000 1",
-    "cake 6500 3"
+    "note 4500 2",
+    "pen 5000 1",
+    "stamp 6500 3"
    ],
    "page": 32,
-   "title": "for로 주문 튜플을 꺼내 담으면서 되풀이해요",
+   "title": "for로 주문을 꺼내 변수 세 개에 나눠 담아요",
    "part": "2. 리스트, 튜플, for"
   },
   {
    "id": "r3c17",
    "chain": "r3",
-   "code": "total = 0\nfor menu, price, qty in orders:\n    total += price * qty\n    print(menu, total)\nprint(\"합계:\", total)",
+   "code": "total = 0\nfor product, price, qty in orders:\n    total += price * qty\n    print(product, total)\nprint(\"합계:\", total)",
    "expect": [
-    "coffee 9000",
-    "latte 14000",
-    "cake 33500",
+    "note 9000",
+    "pen 14000",
+    "stamp 33500",
     "합계: 33500"
    ],
    "page": 33,
-   "title": "for 앞에서 0으로 시작하고, 안에서 합계를 쌓아요",
+   "title": "for 앞에서 0으로 시작하고, 안에서 금액을 더해요",
    "part": "2. 리스트, 튜플, for"
   },
   {
    "id": "r3c18",
    "chain": "r3",
-   "code": "menus[3]",
+   "code": "products[3]",
    "expect": [
     "IndexError: list index out of range"
    ],
@@ -501,7 +501,7 @@
   {
    "id": "r3c20",
    "chain": "r3",
-   "code": "cart.remove(\"juice\")",
+   "code": "cart.remove(\"tape\")",
    "expect": [
     "ValueError: list.remove(x): x not in list"
    ],
@@ -513,7 +513,7 @@
   {
    "id": "r3c21",
    "chain": "r3",
-   "code": "for menu in menus\n    print(menu)",
+   "code": "for product in products\n    print(product)",
    "expect": [
     "SyntaxError: expected ':'"
    ],
@@ -525,7 +525,7 @@
   {
    "id": "r3c22",
    "chain": "r3",
-   "code": "for menu in menus:\nprint(menu)",
+   "code": "for product in products:\nprint(product)",
    "expect": [
     "IndentationError: expected an indented block after 'for' statement on line 1"
    ],
@@ -537,49 +537,49 @@
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "orders = [(\"coffee\", 4500, 2), (\"latte\", 5000, 1), (\"cake\", 6500, 3)]\nmenu, price, qty = orders[0]\nprint(f\"{'menu':<10}{'price':>8}{'qty':>5}{'amount':>10}\")\nprint(f\"{'메뉴명':<10}{'단가':>8}{'수량':>5}{'금액':>10}\")\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(f\"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}\")",
+   "code": "orders = [(\"note\", 4500, 2), (\"pen\", 5000, 1), (\"stamp\", 6500, 3)]\nproduct, price, qty = orders[0]\nprint(f\"{'product':<10}{'price':>8}{'qty':>5}{'amount':>10}\")\nprint(f\"{'상품명':<10}{'단가':>8}{'수량':>5}{'금액':>10}\")\nprint(f\"{'상품명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(f\"{product:<10}{price:>8,}{qty:>5}{price * qty:>10,}\")",
    "expect": [
-    "menu         price  qty    amount",
-    "메뉴명             단가   수량        금액",
-    "메뉴명        단가 수량      금액",
-    "coffee       4,500    2     9,000"
+    "product      price  qty    amount",
+    "상품명             단가   수량        금액",
+    "상품명        단가 수량      금액",
+    "note         4,500    2     9,000"
    ],
    "page": 36,
-   "title": "주문 한 줄을 칸에 맞춰 찍어요",
-   "part": "3. 영수증 만들기"
+   "title": "주문 한 줄을 칸에 맞춰 출력해요",
+   "part": "3. 주문 내역 만들기"
   },
   {
    "id": "r4c2",
    "chain": "r4",
-   "code": "print(\"=\" * 33)\nprint(f\"{'우리 카페':^29}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f\"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}\")\n    total += price * qty\nprint(\"-\" * 33)\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)",
+   "code": "print(\"=\" * 33)\nprint(f\"{'우리 문구 주문 내역':^25}\")\nprint(\"=\" * 33)\nprint(f\"{'상품명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\nfor product, price, qty in orders:\n    print(f\"{product:<10}{price:>8,}{qty:>5}{price * qty:>10,}\")\n    total += price * qty\nprint(\"-\" * 33)\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)",
    "expect": [
     "=================================",
-    "            우리 카페            ",
+    "       우리 문구 주문 내역       ",
     "=================================",
-    "메뉴명        단가 수량      금액",
+    "상품명        단가 수량      금액",
     "---------------------------------",
-    "coffee       4,500    2     9,000",
-    "latte        5,000    1     5,000",
-    "cake         6,500    3    19,500",
+    "note         4,500    2     9,000",
+    "pen          5,000    1     5,000",
+    "stamp        6,500    3    19,500",
     "---------------------------------",
     "합계                       33,500",
     "================================="
    ],
    "page": 37,
-   "title": "for 두 줄로 영수증 한 장을 찍어요",
-   "part": "3. 영수증 만들기"
+   "title": "for 두 줄로 주문 내역 한 장을 출력해요",
+   "part": "3. 주문 내역 만들기"
   },
   {
    "id": "r4c3",
    "chain": "r4",
-   "code": "memo = \"latte,cake,latte,coffee,latte\"\nitems = memo.split(\",\")\nitems.remove(\"coffee\")\nitems.append(\"tea\")\nprint(f\"주문 {len(items)}건, latte {items.count('latte')}잔\")\nitems.sort()\nprint(\" / \".join(items))",
+   "code": "memo = \"pen,stamp,pen,note,pen\"\nitems = memo.split(\",\")\nitems.remove(\"note\")\nitems.append(\"scissors\")\nprint(f\"주문 {len(items)}건, pen {items.count('pen')}개\")\nitems.sort()\nprint(\" / \".join(items))",
    "expect": [
-    "주문 5건, latte 3잔",
-    "cake / latte / latte / latte / tea"
+    "주문 5건, pen 3개",
+    "pen / pen / pen / scissors / stamp"
    ],
    "page": 38,
-   "title": "주문 메모 한 줄을 정리해서 다시 글자로",
-   "part": "3. 영수증 만들기"
+   "title": "주문 메모 한 줄을 고쳐서 다시 글자로",
+   "part": "3. 주문 내역 만들기"
   },
   {
    "id": "r5c1",
@@ -596,25 +596,25 @@
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "cart = [\"coffee\", \"latte\"]\nbackup = cart\ncart.clear()\nprint(\"백업:\", backup)",
+   "code": "cart = [\"note\", \"pen\"]\nbackup = cart\ncart.clear()\nprint(\"백업:\", backup)",
    "expect": [
-    "백업: ['coffee', 'latte']"
+    "백업: ['note', 'pen']"
    ],
    "page": 25,
    "title": "새 리스트를 만드는 것과 원래 리스트를 바꾸는 것",
    "part": "2. 리스트, 튜플, for",
-   "diff": "이대로 실행하면 백업까지 비어요. cart를 비워도 backup에 주문 두 개가 남도록 둘째 줄을 고쳐 보세요."
+   "diff": "이대로 실행하면 백업도 함께 비어요. cart를 비워도 backup에 주문 두 개가 남도록 둘째 줄을 고쳐 보세요."
   },
   {
    "id": "r7c1",
    "chain": "r7",
-   "code": "menu, price = (\"coffee\", 4500, 2)",
+   "code": "product, price = (\"note\", 4500, 2)",
    "expect": [
     "ValueError: too many values to unpack (expected 2, got 3)"
    ],
    "err": true,
    "page": 30,
-   "title": "튜플 값을 변수 여러 개에 한 번에 꺼내 담아요",
+   "title": "튜플 값을 변수 여러 개에 한 번에 나눠 담아요",
    "part": "2. 리스트, 튜플, for"
   }
  ]
