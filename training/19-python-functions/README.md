@@ -51,10 +51,11 @@
 
 ### 함수는 재료를 넣으면 결과가 나오는 상자
 
-```
-재료 ──▶ [ 함수 ] ──▶ 결과
-["coffee", "cake"] ──▶ [ len ] ──▶ 2
-2 ──▶ [ price_of ] ──▶ 9000
+```mermaid
+flowchart LR
+    A["재료"] --> F["함수"]:::hot --> B["결과"]
+    C["[#quot;coffee#quot;, #quot;cake#quot;]"] --> L["len"]:::hot --> D["2"]
+    E["2"] --> P["price_of"]:::hot --> G["9000"]
 ```
 
 2강에서 쓴 `len`, `sum`, `sorted`도 함수예요. 이번에는 이런 상자를 `def`로 직접 만들어요.

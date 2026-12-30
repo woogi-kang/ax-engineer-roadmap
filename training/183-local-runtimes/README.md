@@ -44,10 +44,11 @@
 
 ## 핵심 개념
 
-```
-Modelfile ──ollama create──▶ cafe-guide ◀── ollama run
-                                 ▲
-                                 └── http://localhost:11434/v1 ◀── curl, 파이썬
+```mermaid
+flowchart LR
+    M["Modelfile"] -->|"ollama create"| G["cafe-guide"]:::hot
+    R["터미널"] -->|"ollama run"| G
+    C["curl, 파이썬"] -->|"http://localhost:<br/>11434/v1"| G
 ```
 
 - **Modelfile**은 바탕 모델(`FROM`), 설정(`PARAMETER`), 질문보다 먼저 읽을 글(`SYSTEM`)을 적는 파일이에요. 모델을 새로 학습시키지는 않아요.

@@ -1,0 +1,126 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "218-fastapi-msa/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 실제로 돌린 결과예요.",
+ "cells": [
+  {
+   "id": "each",
+   "page": 17,
+   "part": "나빠진 것 재기",
+   "title": "메뉴마다 물으면 얼마나 걸릴까",
+   "steps": [
+    {
+     "cmd": "uv run measure.py http://localhost:8000/board",
+     "out": [
+      "가운데 시간 4.1ms"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "나누기 전이에요. SQL 한 번이에요."
+    },
+    {
+     "cmd": "uv run measure.py http://localhost:8000/board",
+     "out": [
+      "가운데 시간 110.5ms"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "메뉴 30개라 30번 다녀와요."
+    },
+    {
+     "cmd": "uv run measure.py http://localhost:8000/board",
+     "out": [
+      "가운데 시간 8.5ms"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "번호를 모아 한 번만 다녀와요."
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "page": 20,
+   "part": "나빠진 것 재기",
+   "title": "사진 서버를 끄고 메뉴판 열기",
+   "steps": [
+    {
+     "cmd": "curl -i localhost:8000/board",
+     "out": [
+      "HTTP/1.1 500 Internal Server Error",
+      "date: Wed, 30 Dec 2026 05:08:49 GMT",
+      "server: uvicorn",
+      "content-length: 71",
+      "content-type: application/json",
+      "x-request-id: 19278833",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"잠시 뒤에 다시 해 주세요. 문의 번호 19278833\"}"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "고치기 전이에요. 화면 전체를 못 줘요."
+    },
+    {
+     "cmd": "curl -s localhost:8000/board | head -c 170",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"photoIds\":[]},{\"id\":2,\"name\":\"라떼\",\"photoIds\":[]},{\"id\":3,\"name\":\"모카\",\"photoIds\":[]},{\"id\":4,\"name\":\"녹차\",\"photoIds\":[]},{\"id"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "고친 뒤예요. 사진만 비어요."
+    }
+   ]
+  },
+  {
+   "id": "orphan",
+   "page": 21,
+   "part": "나빠진 것 재기",
+   "title": "메뉴를 지우고 남은 사진 찾기",
+   "steps": [
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/menus/31 -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "HTTP/1.1 204 No Content",
+      "date: Wed, 30 Dec 2026 05:09:15 GMT",
+      "server: uvicorn",
+      "content-type: application/json",
+      "x-request-id: d4fa391f",
+      "vary: Origin",
+      ""
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "메뉴는 잘 지워졌어요."
+    },
+    {
+     "cmd": "uv run orphans.py",
+     "out": [
+      "사진 63장 가운데 메뉴가 없는 것 2장: [63, 64]"
+     ],
+     "cwd": "~/cafe-msa/apps/photo-api",
+     "note": "사진 서버는 아무 소식도 못 들었어요."
+    }
+   ]
+  },
+  {
+   "id": "apart",
+   "page": 23,
+   "part": "좋아진 것 재기",
+   "title": "사진 스무 장을 보내면서 메뉴판 열기",
+   "steps": [
+    {
+     "cmd": "uv run knock.py http://localhost:8080 8 20",
+     "out": [
+      "메뉴판  80번 가운데 0번 실패",
+      "사진    20장 가운데 20장 실패"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "사진 서버는 꺼졌는데 메뉴판은 다 떴어요."
+    },
+    {
+     "cmd": "uv run knock.py http://localhost:8080 10",
+     "out": [
+      "메뉴판  100번 가운데 0번 실패"
+     ],
+     "cwd": "~/cafe-msa/apps/cafe-api",
+     "note": "사진 서버를 껐다 켜는 동안에도 그대로예요."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "224-fullstack-e2e/tools/practice.py. 터미널 칸은 tools/demo.py가 Linux에서 실제로 돌린 출력이에요. 자바스크립트 칸은 이 실습을 위해 줄여 쓴 코드예요.",
+ "cells": [
+  {
+   "id": "green",
+   "page": 3,
+   "part": "따로는 모두 통과하는데",
+   "title": "두 폴더에서 테스트 돌리기",
+   "steps": [
+    {
+     "cmd": "npx vitest run",
+     "out": [
+      " ✓ src/components/Cart.test.tsx (2 tests) 78ms",
+      " ✓ src/App.test.tsx (6 tests) 206ms",
+      " Test Files  2 passed (2)",
+      "      Tests  8 passed (8)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "화면 테스트 여덟 개예요. 볼 줄만 옮겼어요."
+    },
+    {
+     "cmd": "uv run pytest -q",
+     "out": [
+      "..................................................................                                                                                                                               [100%]",
+      "66 passed in 10.28s"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "API 테스트 예순여섯 개예요."
+    }
+   ]
+  },
+  {
+   "id": "together",
+   "page": 4,
+   "part": "따로는 모두 통과하는데",
+   "title": "토큰 없이 주문하기",
+   "steps": [
+    {
+     "cmd": "curl -i localhost:5173/api/orders -H 'Content-Type: application/json' -d '{\"menuId\": 1, \"qty\": 1}'",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "vary: Origin",
+      "date: Wed, 30 Dec 2026 05:40:52 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 30",
+      "content-type: application/json",
+      "x-request-id: a6da68fb",
+      "connection: close",
+      "",
+      "{\"detail\":\"Not authenticated\"}"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "화면의 주문 버튼이 보내는 것과 같은 요청이에요. 토큰이 없어서 401이에요."
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "page": 11,
+   "part": "서버 둘을 켜고 한 번에",
+   "title": "데이터베이스를 만들고 안전장치 확인하기",
+   "steps": [
+    {
+     "cmd": "docker exec my-pg createdb -U postgres shop_e2e",
+     "out": [
+      ""
+     ],
+     "cwd": "~/cafe-api",
+     "note": "아무 말이 없으면 만들어진 거예요."
+    },
+    {
+     "cmd": "uv run e2e_reset.py",
+     "out": [
+      "테스트용 저장소가 아니라서 지우지 않았어요"
+     ],
+     "cwd": "~/cafe-api",
+     "note": ".env의 shop_demo를 보고 멈췄어요."
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "page": 12,
+   "part": "서버 둘을 켜고 한 번에",
+   "title": "서버 둘을 켜는 첫 테스트",
+   "steps": [
+    {
+     "cmd": "npx playwright test",
+     "out": [
+      "[WebServer] INFO:     Application startup complete.",
+      "[WebServer] INFO … GET /health 200 12ms",
+      "Running 1 test using 1 worker",
+      "  ✓  1 e2e/order.spec.ts:3:1 › 데이터베이스의 메뉴 네 개가 보여요 (231ms)",
+      "  1 passed (3.0s)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "서버를 켜고, 테스트하고, 끄는 것까지 한 번에 해요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
+    }
+   ]
+  },
+  {
+   "id": "header",
+   "page": 18,
+   "part": "테스트가 시키는 대로 로그인 붙이기",
+   "title": "주문에 토큰 실어 보내기",
+   "chain": "header",
+   "kind": "js",
+   "code": "let token = \"\";\n\nfunction saveToken(value) {\n  token = value;\n}\n\n// 토큰이 있을 때만 헤더를 줘요\nfunction authHeader() {\n  return token ? { Authorization: `Bearer ${token}` } : {};\n}\n\n// 서버예요. 여기는 고치지 않아요\nfunction order(headers) {\n  return headers.Authorization ? \"201 1번 주문을 받았어요\" : \"401 Not authenticated\";\n}\n\nsaveToken(\"haneul의-토큰\");\nconst headers = { \"Content-Type\": \"application/json\" };\nconsole.log(order(headers));\n",
+   "expect": [
+    "201 1번 주문을 받았어요"
+   ],
+   "diff": "토큰을 받아 놓고 안 보내서 401이에요. `headers`를 만드는 줄에 `...authHeader()`를 더해서 주문이 되게 해요."
+  },
+  {
+   "id": "forgot",
+   "page": 19,
+   "part": "테스트가 시키는 대로 로그인 붙이기",
+   "title": "토큰 보내기를 빼먹었을 때",
+   "steps": [
+    {
+     "cmd": "npx playwright test",
+     "out": [
+      "[WebServer] INFO … POST /token 200 52ms",
+      "[WebServer] INFO … POST /orders 401 1ms",
+      "  ✘  1 e2e/order.spec.ts:23:1 › 로그인한 손님은 주문할 수 있어요 (6.0s)",
+      "    Locator: getByText('1번 주문을 받았어요')",
+      "    Error: element(s) not found",
+      "  1 failed"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "LoginBox만 붙인 뒤예요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
+    },
+    {
+     "cmd": "npx playwright test",
+     "out": [
+      "[WebServer] INFO … POST /token 200 57ms",
+      "[WebServer] INFO … POST /orders 201 6ms",
+      "  ✓  1 e2e/order.spec.ts:23:1 › 로그인한 손님은 주문할 수 있어요 (1.0s)",
+      "  1 passed (3.7s)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "MenuCard까지 고친 뒤예요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
+    }
+   ]
+  },
+  {
+   "id": "fake",
+   "page": 26,
+   "part": "가짜 답이 가린 것",
+   "title": "진짜 답을 받아 보기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "category가 없어요. 이 모양을 테스트의 가짜 답에 붙여 넣어요."
+    },
+    {
+     "cmd": "npx vitest run",
+     "out": [
+      "   ✓ 주문하면 주문 번호가 나와요 21ms",
+      "   × 조건 지우기를 누르면 처음 목록으로 돌아가요 19ms",
+      "      Tests  1 failed | 7 passed (8)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "가짜 답에서 분류를 지운 뒤예요. 볼 줄만 옮겼어요."
+    }
+   ]
+  },
+  {
+   "id": "lost",
+   "page": 30,
+   "part": "어디가 고장인지 찾기",
+   "title": "사라진 주문 찾기",
+   "steps": [
+    {
+     "cmd": "npx playwright test",
+     "out": [
+      "Running 4 tests using 1 worker",
+      "  ✓  1 e2e/order.spec.ts:23:1 › 데이터베이스의 메뉴 네 개가 보여요 (865ms)",
+      "  ✓  2 e2e/order.spec.ts:30:1 › 로그인하지 않고 주문하면 안내가 나와요 (822ms)",
+      "[WebServer] WARNING rolling back returned connection: …",
+      "[WebServer] INFO … POST /orders 201 5ms",
+      "  ✘  3 e2e/order.spec.ts:36:1 › 손님의 주문이 주방에 뜨고, 완료하면 사라져요 (6.3s)",
+      "  ✘  4 e2e/order.spec.ts:58:1 › 보는 사이에 품절되면 까닭을 알려 줘요 (6.4s)",
+      "    Locator: getByText('1번 주문 · 메뉴 3번 1잔')",
+      "  2 failed",
+      "  2 passed (17.5s)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "db.py에서 COMMIT이 빠진 코드예요. 주문은 201인데 주방에 안 떠요. 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 번호는 뺐어요."
+    },
+    {
+     "cmd": "uv run pytest -q",
+     "out": [
+      "..................................................................                                                                                                                               [100%]",
+      "66 passed in 10.91s"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "같은 코드인데 API 테스트는 모두 통과해요."
+    }
+   ]
+  }
+ ]
+}

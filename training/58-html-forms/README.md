@@ -48,12 +48,10 @@
 
 ## 핵심 개념
 
-```
-contact.html                      보내기를 누르면                  thanks.html?name=...&email=...
-┌──────────────────────┐         1. 검사 (required, email, min)
-│ <form action="...">  │  ──▶    2. name이 있는 칸만 모으기   ──▶  주소 뒤 ?이름=값&이름=값
-│   칸, 칸, 칸, button │         3. &로 잇고 한글은 %로
-└──────────────────────┘         4. action 주소로 이동
+```mermaid
+flowchart TB
+    F["contact.html<br/>form action=#quot;...#quot;<br/>칸, 칸, 칸, button"] -->|"보내기를 누르면"| A["① 검사<br/>required, email, min"]:::hot
+    A --> B["② name이 있는 칸만 모으기"] --> C["③ &로 잇고 한글은 %로"] --> D["④ action 주소로 이동<br/>thanks.html?name=...&email=..."]
 ```
 
 | 칸 | 태그 | 주소에 실리는 값 |

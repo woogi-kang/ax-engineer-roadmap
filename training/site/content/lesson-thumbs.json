@@ -185,6 +185,13 @@
   "207-fastapi-redis": "gauge",
   "208-fastapi-job-queue": "list-ordered",
   "209-fastapi-deploy-ready": "heart-pulse",
+  "214-fastapi-slow-query": "search-check",
+  "215-fastapi-upload": "image-up",
+  "216-fastapi-bulk-upload": "gallery-thumbnails",
+  "217-fastapi-ci": "circle-check-big",
+  "218-fastapi-msa": "blocks",
+  "224-fullstack-e2e": "monitor-check",
+  "225-fastapi-load-test": "gauge",
   "179-classification-metrics": "clipboard-check",
   "180-why-local-llm": "wifi-off",
   "181-find-models": "search",
@@ -212,5 +219,9 @@
   "200-cloud-models": "brain",
   "201-cloud-agents": "bot",
   "202-cloud-agent-ops": "shield-check",
-  "203-cloud-choose": "scale"
+  "203-cloud-choose": "scale",
+  "219-fastapi-layers": "layers",
+  "220-next-layers": "folder-tree",
+  "221-agent-layers": "users-round",
+  "226-official-skills": "book-open-check"
 }

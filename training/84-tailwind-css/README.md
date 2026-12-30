@@ -43,10 +43,9 @@
 
 ## 핵심 개념
 
-```
-App.tsx                Tailwind (Vite 플러그인)          CSS 파일              브라우저
-className="p-6"   →    파일 글자를 훑어 이름을 찾아요   →   .p-6 {             →   규칙대로
-                                                            padding: 24px; }       화면을 그려요
+```mermaid
+flowchart LR
+    A["App.tsx<br/>className=#quot;p-6#quot;"] --> T["Tailwind (Vite 플러그인)<br/>파일 글자를 훑어<br/>이름을 찾아요"]:::hot --> C["CSS 파일<br/>.p-6 { padding: 24px; }"] --> B["브라우저<br/>규칙대로 화면을 그려요"]
 ```
 
 - Tailwind는 클래스 이름마다 CSS 규칙 하나를 미리 정해 둔 도구예요. `p-6`은 `padding: 24px`, `text-amber-900`은 진한 호박색 글자예요. 이름을 새로 짓지 않고 `App.css`도 만들지 않아요.

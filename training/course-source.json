@@ -197,6 +197,13 @@
     "207-fastapi-redis": "2026-12-28",
     "208-fastapi-job-queue": "2026-12-28",
     "209-fastapi-deploy-ready": "2026-12-28",
+    "214-fastapi-slow-query": "2026-12-30",
+    "215-fastapi-upload": "2026-12-30",
+    "216-fastapi-bulk-upload": "2026-12-30",
+    "217-fastapi-ci": "2026-12-30",
+    "218-fastapi-msa": "2026-12-30",
+    "224-fullstack-e2e": "2026-12-30",
+    "225-fastapi-load-test": "2026-12-30",
     "210-work-interview": "2026-12-28",
     "211-choose-task": "2026-12-28",
     "212-pass-conditions": "2026-12-28",
@@ -215,6 +222,10 @@
     "200-cloud-models": "2026-12-28",
     "201-cloud-agents": "2026-12-28",
     "202-cloud-agent-ops": "2026-12-28",
-    "203-cloud-choose": "2026-12-28"
+    "203-cloud-choose": "2026-12-28",
+    "219-fastapi-layers": "2026-12-30",
+    "220-next-layers": "2026-12-30",
+    "221-agent-layers": "2026-12-30",
+    "226-official-skills": "2026-12-30"
   }
 }

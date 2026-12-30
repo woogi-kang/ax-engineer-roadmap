@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { Inline } from "@/components/lesson/Inline";
+import { plainInline } from "@/lib/inline";
 
 export type Scenario = {
   page: number;
@@ -74,7 +76,7 @@ export default function Prediction({ data }: { data: Scenario }) {
                 type="button"
                 key={i}
                 data-step={i + 1}
-                aria-label={`${i + 1}단계 ${name}`}
+                aria-label={`${i + 1}단계 ${plainInline(String(name))}`}
                 aria-pressed={i === step}
                 onClick={() => go(i)}
               >
@@ -98,27 +100,27 @@ export default function Prediction({ data }: { data: Scenario }) {
           </div>
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <h3><span className="exp-step-tag">{step + 1}단계</span> {title}</h3>
+          <h3><span className="exp-step-tag">{step + 1}단계</span> <Inline>{String(title)}</Inline></h3>
           <div className="tiles" style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}>
             {labels.map((label, i) => {
               const changed = previous && previous[i] !== values[i];
               return (
                 <div key={i} className={changed ? "tile active is-moving" : "tile"}>
                   <div className="tile-head">
-                    <small>{label}</small>
+                    <small><Inline>{label}</Inline></small>
                     {changed && <span className="tile-diff">바뀜</span>}
                   </div>
-                  <b>{values[i]}</b>
+                  <b><Inline>{values[i]}</Inline></b>
                   {changed && (
                     <span className="deltaStack">
-                      이전 <del>{previous[i]}</del>
+                      이전 <del><Inline>{previous[i]}</Inline></del>
                     </span>
                   )}
                 </div>
               );
             })}
           </div>
-          <p>{note}</p>
+          <p><Inline>{String(note)}</Inline></p>
         </div>
         <div className="split">
           <div className="strip">
@@ -147,7 +149,7 @@ export default function Prediction({ data }: { data: Scenario }) {
       </div>
       <div className="question">
         <p className="exp-q-label">확인 질문</p>
-        <h3>{data.ask}</h3>
+        <h3><Inline>{data.ask}</Inline></h3>
         <div className="strip">
           {options.map((value) => (
             <button
@@ -157,13 +159,13 @@ export default function Prediction({ data }: { data: Scenario }) {
               className={choice === value ? (value === answer ? "ok" : "wrong") : ""}
               onClick={() => choose(value)}
             >
-              {value}
+              <Inline>{value}</Inline>
             </button>
           ))}
         </div>
         <p role="status" className={choice ? (choice === answer ? "exp-fb ok" : "exp-fb wrong") : ""}>
           {choice &&
-            (choice === answer ? "정답이에요. 어떤 값이 바뀌었는지 위의 단계에서 확인해 보세요." : `다시 생각해 보세요. ${data.hint}`)}
+            (choice === answer ? "정답이에요. 어떤 값이 바뀌었는지 위의 단계에서 확인해 보세요." : <Inline>{`다시 생각해 보세요. ${data.hint}`}</Inline>)}
         </p>
       </div>
       {data.lab && <LiveLab id={data.lab} />}

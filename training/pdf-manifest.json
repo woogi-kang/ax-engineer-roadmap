@@ -387,7 +387,7 @@
     "htmlSha256": "717e1c0a02da87ed372c59df96adc3a32e492b873c8424f63e5338454fbc02de"
   },
   "130-http-rest/http-rest-slides.pdf": {
-    "htmlSha256": "a2c75f881f1e04194975ac1d1e38fcd3c456d07486b8723c998d2b88d3a4ba1c"
+    "htmlSha256": "341bf983590642f33971fe6679aa720ba6d0e45421f7de759a8bd78e66a8e53d"
   },
   "extras/react-how-web-works/react-how-web-works-slides.pdf": {
     "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
@@ -552,7 +552,7 @@
     "htmlSha256": "bc31eeba2c47cc22efcae824cf9a8952f5f2378d006a99704f9ce83a5e5b9332"
   },
   "134-fastapi-errors/fastapi-errors-slides.pdf": {
-    "htmlSha256": "515a6d589668eeb4454d7e2fec01895cbfc6e08ba75709d7931c26c5666aff99"
+    "htmlSha256": "206dc0aa7edc06ad59822116a10998c3985f2c8b32025d2015dcee260552c88a"
   },
   "180-why-local-llm/why-local-llm-slides.pdf": {
     "htmlSha256": "0c4b4e2870946d481da107f276dcd0961a4e329e314dddf0cc9f38cea3bf4abb"
@@ -617,6 +617,15 @@
   "213-demo-handoff/demo-handoff-slides.pdf": {
     "htmlSha256": "d5a5f34c5a970b620f6df2b86b4d1d5d18e659d6430cc858c92641fc187828ec"
   },
+  "214-fastapi-slow-query/fastapi-slow-query-slides.pdf": {
+    "htmlSha256": "531e2473818f1171d96acc62acec814a852d7547e62d8cbe36ce1e07d5f8ef6f"
+  },
+  "215-fastapi-upload/fastapi-upload-slides.pdf": {
+    "htmlSha256": "b445f55aa703737348184c75725e9df706b247d455cfd0fca3c50aa8da50730c"
+  },
+  "216-fastapi-bulk-upload/fastapi-bulk-upload-slides.pdf": {
+    "htmlSha256": "ee18ed28c76cc9b224cd641a6ca77b670b9aeb81bbb294f8ee887e5504461d5e"
+  },
   "222-react-testing/react-testing-slides.pdf": {
     "htmlSha256": "06bb590001eaac21bcda558c027d903321edf9370f48f933056f68cc0461557e"
   },
@@ -658,6 +667,30 @@
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
+  },
+  "217-fastapi-ci/fastapi-ci-slides.pdf": {
+    "htmlSha256": "02acf344b09f9bc7c09b879e742e7c5d8b2083218f10761d3a1ffb34a8cf0d98"
+  },
+  "218-fastapi-msa/fastapi-msa-slides.pdf": {
+    "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
+  },
+  "220-next-layers/next-layers-slides.pdf": {
+    "htmlSha256": "c975e7176448e9de3a8483b0539508e392ade5e6b7162def2f8f7c72ac0dafca"
+  },
+  "221-agent-layers/agent-layers-slides.pdf": {
+    "htmlSha256": "39cd9ad9692862230ea8a59d0ab9ceca2aeb757f6e0ef0fc362c8fef67a8af63"
+  },
+  "226-official-skills/official-skills-slides.pdf": {
+    "htmlSha256": "1f370955d6628d7aaa89016a5b0d33b041a3ec86f078165d68dd9ded2703197c"
+  },
+  "219-fastapi-layers/fastapi-layers-slides.pdf": {
+    "htmlSha256": "3b3df0b0eabd120013117d34a785c6eccfe98cb48cdb64f3caadbfe6892372f1"
+  },
+  "224-fullstack-e2e/fullstack-e2e-slides.pdf": {
+    "htmlSha256": "3c20128c1bb0d5d870c95c6a4f2a0ddc4112b863951f668a12acdf576ace1580"
+  },
+  "225-fastapi-load-test/fastapi-load-test-slides.pdf": {
+    "htmlSha256": "f12edfb06051efe2daa487d457443c393f98668c7b4dcd4a6a335bd77aeb41a8"
   },
   "227-fastapi-status-codes/fastapi-status-codes-slides.pdf": {
     "htmlSha256": "0182770ed5c510c031a172194a3bbd49cb61bcefc394249ca3ae2ad3adba1be3"

@@ -1,6 +1,12 @@
 """Runs every command of FastAPI 27강 against real servers and saves what they printed to tools/out/*.txt (and shop_*.json).
 
 Needs its own database and Redis, because it stops the database (README, 강사용). Takes about a minute and a half.
+Setup, from the lesson folder:
+  docker run --name codes-pg -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55427:5432 -d postgres:18
+  docker run --name codes-redis -p 127.0.0.1:56327:6379 -d redis:8
+  for db in codes_demo codes_test; do docker exec codes-pg createdb -U postgres $db; docker exec -i codes-pg psql -U postgres -d $db < start/cafe.sql; done
+  (cd start && uv sync)
+  npm install --prefix /tmp/shop jsdom
 Usage: PG_PORT=55427 REDIS_PORT=56327 PG_CONTAINER=codes-pg PYTHON=/path/to/.venv/bin/python NODE_PATH=/path/node_modules python3 tools/demo.py
 """
 

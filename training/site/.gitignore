@@ -15,3 +15,5 @@ public/practice/
 .pyodide-packages/
 __pycache__/
 .venv/
+# flow-preview.mjs가 만드는 확인용 화면
+design-review/flow-preview.html

@@ -44,10 +44,11 @@
 
 ## 핵심 개념
 
-```
-1턴: [system] [user: 지민이에요. 라떼 두 잔]                         ──▶ 모델 ──▶ assistant 1
-2턴: [system] [user 1] [assistant 1] [user: 하나는 에이드로]           ──▶ 모델 ──▶ assistant 2
-3턴: [system] [user 1] [assistant 1] [user 2] [assistant 2] [user: 제 이름?] ──▶ 모델 ──▶ "지민 님이에요"
+```mermaid
+flowchart LR
+    A["1턴에 보내는 글<br/>system<br/>user 1: 지민이에요. 라떼 두 잔"] --> M1["모델"] --> R1["assistant 1"]
+    B["2턴에 보내는 글<br/>system<br/>user 1<br/>assistant 1<br/>user 2: 하나는 에이드로"] --> M2["모델"] --> R2["assistant 2"]
+    C["3턴에 보내는 글<br/>system<br/>user 1<br/>assistant 1<br/>user 2<br/>assistant 2<br/>user 3: 제 이름?"]:::hot --> M3["모델"] --> R3["#quot;지민 님이에요#quot;"]
 ```
 
 - 서버는 요청 하나하나를 처음 보는 일로 받아요. "기억"은 우리 코드가 리스트에 쌓아서 다시 보내는 것이에요.

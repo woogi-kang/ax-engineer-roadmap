@@ -45,15 +45,14 @@
 
 ## 핵심 개념
 
+```mermaid
+flowchart TB
+    B["브라우저"] -->|"사진 파일"| S["Next 서버<br/>createMenu"]:::hot
+    S -->|"supabase-js<br/>upload"| K[("Storage 버킷 menu-images<br/>storage.objects 정책이<br/>열고 막아요")]
+    S -->|"pg<br/>insert"| T[("menus 표<br/>image 칸 (주소 글자)")]
 ```
-브라우저 ──사진 파일──▶ Next 서버 (createMenu)
-                          │
-                          ├── supabase-js · upload ──▶ Storage 버킷 menu-images
-                          │                              (storage.objects 정책이 열고 막아요)
-                          └── pg · insert ───────────▶ menus 표의 image 칸 (주소 글자)
 
-/menu ── next/image ──▶ Next 서버가 menus.image의 주소로 Storage에서 사진을 받아 크기를 줄여 줘요
-```
+`/menu` 화면의 `next/image`는 Next 서버에 사진을 달라고 해요. Next 서버가 `menus.image`의 주소로 Storage에서 사진을 받아 크기를 줄여 줘요.
 
 - 버킷은 파일을 담는 곳이에요. 공개 버킷의 파일은 주소만 알면 누구나 열어요. 비공개 버킷의 파일은 정책이 허락한 사람이 만든 서명 주소로만 열려요.
 - 올린 파일 하나하나는 `storage.objects` 표의 한 줄이고, 이 표에는 RLS가 켜져 있어요. 버킷만 만들고 정책이 없으면 로그인해도 올리기가 막혀요.

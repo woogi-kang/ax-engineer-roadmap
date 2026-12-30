@@ -186,6 +186,10 @@ Check the following, then stop the dev server. Fix discrepancies at the source a
 - [ ] Inspect every page at 1920×1080. Compare the initial, intermediate and final states of animations with the PDF. Investigate layout warnings from `check.js` visually and check for `no text leaves its box` from `boxcheck.js`.
 - [ ] Follow the exercise from the student’s starting files. Test both answers and reproduce the error and fix. Show the instructor the same slide before and after edits.
 
+### Korean review
+
+Review every Korean text that goes on the site with the [humanizer-kr](https://github.com/hjongc/humanizer-kr) skill, pinned to commit `5e2dcf88d209214495077918f1c36a54f15542b3`. Use only its Clean up task, keep meaning, numbers, conditions, names, code and commands unchanged, and list the reviewed files and edits in the PR. The commands are in the [Korean guide](COURSE-WORKFLOW.md#한국어-검토).
+
 ## 5. Upload the reviewed PDF to R2
 
 Run this step for new lessons and changed HTML or PDFs. Skip to step 6 for commentary alone.

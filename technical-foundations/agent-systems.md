@@ -118,15 +118,15 @@ Agent Loop를 사용하기 전에 묻는다.
 stateDiagram-v2
     [*] --> SUBMITTED
     SUBMITTED --> WORKING : 워커 할당 · 실행 시작
-    WORKING --> INPUT_REQUIRED : 추가 입력 또는 담당자 승인 대기
-    INPUT_REQUIRED --> WORKING : 승인·입력 수신 (버전·만료 재검증 통과)
-    INPUT_REQUIRED --> CANCELLED : 승인 거절 · TTL 만료 · 취소 확인
-    WORKING --> RECONCILING : 쓰기 응답을 받지 못함 (결과 불명확)
-    RECONCILING --> WORKING : 원본 조회로 반영 여부 확정
-    RECONCILING --> FAILED : 기한 안에 확정 못 함 · 수동 대사로 인계
-    WORKING --> COMPLETED : 원본 최종 상태 대사 완료
-    WORKING --> FAILED : 예산·루프 초과 또는 복구 불가 오류
-    WORKING --> CANCELLED : 취소 요청 후 실제 중단 확인
+    WORKING --> INPUT_REQUIRED : 추가 입력 또는<br/>담당자 승인 대기
+    INPUT_REQUIRED --> WORKING : 승인·입력 수신<br/>(버전·만료 재검증 통과)
+    INPUT_REQUIRED --> CANCELLED : 승인 거절 · TTL 만료 ·<br/>취소 확인
+    WORKING --> RECONCILING : 쓰기 응답을 받지 못함<br/>(결과 불명확)
+    RECONCILING --> WORKING : 원본 조회로<br/>반영 여부 확정
+    RECONCILING --> FAILED : 기한 안에 확정 못 함 ·<br/>수동 대사로 인계
+    WORKING --> COMPLETED : 원본 최종 상태<br/>대사 완료
+    WORKING --> FAILED : 예산·루프 초과 또는<br/>복구 불가 오류
+    WORKING --> CANCELLED : 취소 요청 후<br/>실제 중단 확인
     COMPLETED --> [*]
     FAILED --> [*]
     CANCELLED --> [*]

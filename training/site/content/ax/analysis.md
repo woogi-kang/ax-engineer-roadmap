@@ -43,11 +43,10 @@ stateDiagram-v2
     APPROVED --> COMPLETED
     REJECTED --> COMPLETED
     COMPLETED --> [*]
-    classDef human stroke:#c2410c,stroke-width:3px
-    class PENDING_APPROVAL,APPROVED,REJECTED human
+    class PENDING_APPROVAL,APPROVED,REJECTED hot
 ```
 
-주황 테두리는 사람이 판단하는 단계예요.
+파란 칸은 사람이 판단하는 단계예요.
 
 ### 이름만 보고 사람인지 정하면 뚫려요
 

@@ -44,9 +44,18 @@
 
 ## 핵심 개념
 
-```
-curl ──HTTP──▶ FastAPI(main.py) ──conn.execute──▶ psycopg ──SQL──▶ PostgreSQL(my-pg, shop_demo)
-     ◀─JSON───                  ◀──딕셔너리──────          ◀─표의 줄─
+```mermaid
+sequenceDiagram
+    participant C as curl
+    participant F as FastAPI<br/>main.py
+    participant P as psycopg
+    participant D as PostgreSQL<br/>my-pg, shop_demo
+    C->>F: HTTP
+    F->>P: conn.execute
+    P->>D: SQL
+    D-->>P: 표의 줄
+    P-->>F: 딕셔너리
+    F-->>C: JSON
 ```
 
 ### 왜 리스트에 넣은 유자차가 사라지나요? (3~5쪽)

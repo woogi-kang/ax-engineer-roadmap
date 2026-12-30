@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>메뉴 사진 올리기</title>
+<style>
+  body { font: 18px/1.5 sans-serif; max-width: 720px; margin: 40px auto; }
+  li { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ddd; }
+  li span { flex: 1; }
+  img { height: 64px; border-radius: 6px; }
+  input, button { font: inherit; padding: 6px 12px; }
+</style>
+<h1>메뉴 사진 올리기</h1>
+<form id="login">
+  <input name="username" placeholder="이름" value="boss">
+  <input name="password" type="password" placeholder="비밀번호">
+  <button>로그인</button>
+</form>
+<form id="pick" hidden>
+  <input name="menu" type="number" min="1" value="1" style="width: 80px"> 번 메뉴
+  <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+  <button>올리기</button>
+</form>
+<p id="state">사장님으로 로그인해 주세요</p>
+<ul id="list"></ul>
+<script>
+  const TOGETHER = 4;
+  const find = (name) => document.querySelector(name);
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  let token = "";
+  let watching = false;
+  const rows = [];
+
+  function addRow(menu, file) {
+    const item = document.createElement("li");
+    const name = document.createElement("span");
+    const state = document.createElement("b");
+    name.textContent = file.name;
+    item.append(name, state);
+    find("#list").append(item);
+    const row = { menu, file, item, state, id: null };
+    rows.push(row);
+    return row;
+  }
+
+  function mark(row, text) {
+    row.state.textContent = text;
+    const sent = rows.filter((r) => r.id).length;
+    find("#state").textContent = `${rows.length}장 가운데 ${sent}장을 보냈어요`;
+  }
+
+  async function send(row) {
+    mark(row, "보내는 중");
+    const form = new FormData();
+    form.append("file", row.file);
+    try {
+      const res = await fetch(`/menus/${row.menu}/photos`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: form,
+      });
+      const body = await res.json().catch(() => ({}));
+      const why = res.status === 413 ? "10MB까지 올릴 수 있어요" : body.detail;
+      if (!res.ok) throw new Error(typeof why === "string" ? why : "올리지 못했어요");
+      row.id = body.id;
+      mark(row, body.status);
+      watch();
+    } catch (error) {
+      mark(row, error.message);
+      const again = document.createElement("button");
+      again.textContent = "다시";
+      again.onclick = () => { again.remove(); send(row); };
+      row.item.append(again);
+    }
+  }
+
+  async function sendAll(rows) {
+    const waiting = [...rows];
+    async function sendNext() {
+      while (waiting.length > 0) await send(waiting.shift());
+    }
+    await Promise.all(Array.from({ length: TOGETHER }, sendNext));
+  }
+
+  async function watch() {
+    if (watching) return;
+    watching = true;
+    while (rows.some((row) => row.id && row.state.textContent === "줄이는 중")) {
+      await wait(1000);
+      for (const menu of new Set(rows.map((row) => row.menu))) {
+        const res = await fetch(`/menus/${menu}/photos`).catch(() => null);
+        if (!res?.ok) continue;
+        for (const photo of await res.json()) {
+          const row = rows.find((r) => r.id === photo.id);
+          if (!row || row.state.textContent === photo.status) continue;
+          mark(row, photo.status === "실패" ? "사진을 열 수 없어요" : photo.status);
+          if (photo.status === "완료") {
+            const small = document.createElement("img");
+            small.src = `/photos/${photo.id}`;
+            row.item.prepend(small);
+          }
+        }
+      }
+    }
+    watching = false;
+  }
+
+  find("#login").onsubmit = async (event) => {
+    event.preventDefault();
+    const res = await fetch("/token", { method: "POST", body: new URLSearchParams(new FormData(event.target)) });
+    const body = await res.json();
+    if (!res.ok) {
+      find("#state").textContent = body.detail;
+      return;
+    }
+    token = body.access_token;
+    event.target.remove();
+    find("#pick").hidden = false;
+    find("#state").textContent = "사진을 여러 장 골라 주세요";
+  };
+
+  find("#pick").onsubmit = (event) => {
+    event.preventDefault();
+    const { menu, photos } = event.target.elements;
+    const added = [...photos.files].map((file) => addRow(menu.value, file));
+    for (const row of added) mark(row, "기다리는 중");
+    sendAll(added);
+    photos.value = "";
+  };
+</script>
+</html>
