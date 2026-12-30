@@ -164,7 +164,7 @@ npx vitest run
    Duration  1.06s (environment 81%, setup 9%, transform 6%, tests 3%, import 1%)
 ```
 
-통과했으면 `Cart.tsx`의 `c.price * c.qty`에서 `* c.qty`를 지우고 다시 돌려요. 화면 내용 가운데 합계가 10000으로 나와요. 확인했으면 되돌려요.
+통과했으면 `Cart.tsx`에서 `total`을 계산하는 줄의 `* c.qty`를 지우고 다시 돌려요. 화면 내용 가운데 합계가 10000으로 나와요. 확인했으면 되돌려요.
 
 ### 3. 빼기를 눌러요 (13~15쪽)
 
@@ -280,7 +280,7 @@ test("조건 지우기를 누르면 처음 목록으로 돌아가요", async () 
 | --- | --- | --- |
 | 1 | `App.tsx` | `qty: c.qty + 1`을 `qty: c.qty`로 |
 | 2 | `MenuList.tsx` | `reset`에서 `setCategory("전체");` 지우기 |
-| 3 | `Cart.tsx` | `c.price * c.qty`를 `c.price`로 |
+| 3 | `Cart.tsx` | `total` 줄의 `c.price * c.qty`를 `c.price`로 |
 | 4 | `MenuList.tsx` | `if (!res.ok)`를 `if (false)`로 |
 | 5 | `MenuList.tsx` | `/api/menus.json`을 `/api/menu.json`으로 |
 | 6 | `MenuCard.tsx` | 담기 버튼 `className` 맨 앞에 `hidden ` 넣기 |

@@ -467,7 +467,7 @@ d.cheatsheet("E2E 테스트 한 장 요약", ("명령과 파일", TEST, [
         ("browser.newPage()", "다른 사람의 브라우저예요"), ("test.beforeEach", "테스트마다 먼저 해요")]),
     "한 장으로 모았어요. 왼쪽 아래의 webServer는 설정 파일의 칸 이름이고, 점 세 개는 npx playwright 부분을 줄인 거예요. 실패하면 이름, 기다린 글, 멈춘 줄, 기록 순서로 봐요. 새 길을 쓸 때는 손님이 누르는 순서를 먼저 말로 적고, 한 줄씩 코드로 옮겨요.", kw=(350, 350))
 
-pg = d.finish(ORDER, [("Warning", ERR, "빌드는 되는데", "broke", "big"), ("Browser", BL, "브라우저를 여는 테스트", "install", "timeline"), ("Activity", OR, "손님 한 명의 길", "path1", "visible"),
+pg = d.finish(ORDER, [("Warning", ERR, "빌드는 되는데", "broke", "big"), ("Play", BL, "브라우저를 여는 테스트", "install", "timeline"), ("Activity", OR, "손님 한 명의 길", "path1", "visible"),
                       ("Database", PUR, "테스트끼리 안 섞이게", "second", "parallel"), ("Users", TEAL, "손님이 가는 다른 길", "empty", "server"), ("Star", GR, "실제 상황", "caught", "howmany")],
               "오늘의 순서예요. 1파트에서 빌드는 되는데 주문이 안 되는 장면을 봐요. 2파트에서 Playwright를 깔고 첫 테스트를 돌려요. 3파트에서 손님 한 명이 주문하는 길을 끝까지 걸어요. 4파트는 테스트가 남긴 주문이 다음 테스트에 섞이는 문제예요. 5파트에서 다른 길 두 개를 더하고, 6파트에서 처음의 고장을 잡아 기록을 열어 봐요.")
 if "-p" in sys.argv:
