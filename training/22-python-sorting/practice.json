@@ -6,23 +6,23 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15}\nprint(sorted(sales))\nprint(max(sales))",
+   "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"scissors\": 15}\nprint(sorted(sales))\nprint(max(sales))",
    "expect": [
-    "['cake', 'coffee', 'latte', 'tea']",
-    "tea"
+    "['note', 'pen', 'scissors', 'stamp']",
+    "stamp"
    ],
    "page": 4,
-   "title": "가장 많이 팔린 메뉴를 물었는데 tea가 나와요",
+   "title": "가장 많이 팔린 상품을 물었는데 stamp가 나와요",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "names = [\"latte\", \"tea\", \"coffee\"]\nprint(sorted(names))\nprint(sorted(names, key=len))\nprint(max(sales, key=sales.get))",
+   "code": "names = [\"pen\", \"scissors\", \"note\"]\nprint(sorted(names))\nprint(sorted(names, key=len))\nprint(max(sales, key=sales.get))",
    "expect": [
-    "['coffee', 'latte', 'tea']",
-    "['tea', 'latte', 'coffee']",
-    "latte"
+    "['note', 'pen', 'scissors']",
+    "['pen', 'note', 'scissors']",
+    "pen"
    ],
    "page": 6,
    "title": "가장 짧은 key: 이름을 길이순으로",
@@ -61,16 +61,16 @@
     "[6500, 5000, 4500]"
    ],
    "page": 9,
-   "title": "큰 것부터 세우려면 reverse=True",
+   "title": "큰 것부터 정렬하려면 reverse=True",
    "part": "2. sorted, sort, key"
   },
   {
    "id": "r2c4",
    "chain": "r2",
-   "code": "print(sorted([\"Latte\", \"cake\", \"Tea\", \"coffee\"]))\nprint(sorted([\"라떼\", \"커피\", \"녹차\"]))\nprint(sorted([\"10\", \"9\", \"100\"]))",
+   "code": "print(sorted([\"Pen\", \"stamp\", \"Scissors\", \"note\"]))\nprint(sorted([\"볼펜\", \"스프링노트\", \"가위\"]))\nprint(sorted([\"10\", \"9\", \"100\"]))",
    "expect": [
-    "['Latte', 'Tea', 'cake', 'coffee']",
-    "['녹차', '라떼', '커피']",
+    "['Pen', 'Scissors', 'note', 'stamp']",
+    "['가위', '볼펜', '스프링노트']",
     "['10', '100', '9']"
    ],
    "page": 10,
@@ -80,11 +80,11 @@
   {
    "id": "r2c5",
    "chain": "r2",
-   "code": "names = [\"latte\", \"tea\", \"coffee\", \"mocha\"]\nprint(list(map(len, names)))\nprint(sorted(names, key=len))\nprint(sorted(names, key=len, reverse=True))",
+   "code": "names = [\"pen\", \"scissors\", \"note\", \"case\"]\nprint(list(map(len, names)))\nprint(sorted(names, key=len))\nprint(sorted(names, key=len, reverse=True))",
    "expect": [
-    "[5, 3, 6, 5]",
-    "['tea', 'latte', 'mocha', 'coffee']",
-    "['coffee', 'latte', 'mocha', 'tea']"
+    "[3, 8, 4, 4]",
+    "['pen', 'note', 'case', 'scissors']",
+    "['scissors', 'note', 'case', 'pen']"
    ],
    "page": 11,
    "title": "key=len: 길이를 재서 비교해요",
@@ -93,10 +93,10 @@
   {
    "id": "r2c6",
    "chain": "r2",
-   "code": "print(\"Latte\".lower())\nprint(sorted([\"Latte\", \"cake\", \"Tea\", \"coffee\"], key=str.lower))\nprint(sorted([\"10\", \"9\", \"100\"], key=int))",
+   "code": "print(\"Pen\".lower())\nprint(sorted([\"Pen\", \"stamp\", \"Scissors\", \"note\"], key=str.lower))\nprint(sorted([\"10\", \"9\", \"100\"], key=int))",
    "expect": [
-    "latte",
-    "['cake', 'coffee', 'Latte', 'Tea']",
+    "pen",
+    "['note', 'Pen', 'Scissors', 'stamp']",
     "['9', '10', '100']"
    ],
    "page": 12,
@@ -106,62 +106,62 @@
   {
    "id": "r3c1",
    "chain": "r3",
-   "code": "items = [(\"latte\", 5000), (\"cake\", 6500), (\"coffee\", 4500), (\"cake\", 6000)]\nprint(sorted(items))",
+   "code": "products = [(\"pen\", 5000), (\"marker\", 6500), (\"note\", 4500), (\"marker\", 6000)]\nprint(sorted(products))",
    "expect": [
-    "[('cake', 6000), ('cake', 6500), ('coffee', 4500), ('latte', 5000)]"
+    "[('marker', 6000), ('marker', 6500), ('note', 4500), ('pen', 5000)]"
    ],
    "page": 13,
-   "title": "튜플은 앞 칸부터 비교해요",
+   "title": "튜플은 첫 번째 값부터 비교해요",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
    "id": "r3c2",
    "chain": "r3",
-   "code": "items = [(\"latte\", 5000), (\"cake\", 6500), (\"coffee\", 4500)]\nprint(sorted(items, key=lambda m: m[1]))\nprint(sorted(items, key=lambda m: m[1], reverse=True))",
+   "code": "products = [(\"pen\", 5000), (\"marker\", 6500), (\"note\", 4500)]\nprint(sorted(products, key=lambda m: m[1]))\nprint(sorted(products, key=lambda m: m[1], reverse=True))",
    "expect": [
-    "[('coffee', 4500), ('latte', 5000), ('cake', 6500)]",
-    "[('cake', 6500), ('latte', 5000), ('coffee', 4500)]"
+    "[('note', 4500), ('pen', 5000), ('marker', 6500)]",
+    "[('marker', 6500), ('pen', 5000), ('note', 4500)]"
    ],
    "page": 14,
-   "title": "key=lambda m: m[1]로 둘째 칸 기준",
+   "title": "key=lambda m: m[1]로 두 번째 값 기준",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
    "id": "r3c3",
    "chain": "r3",
-   "code": "sales = [(\"latte\", 30), (\"cake\", 8), (\"coffee\", 30), (\"tea\", 15)]\nprint(sorted(sales, key=lambda m: m[1], reverse=True))\nprint(list(map(lambda m: (-m[1], m[0]), sales)))\nprint(sorted(sales, key=lambda m: (-m[1], m[0])))",
+   "code": "sales = [(\"pen\", 30), (\"marker\", 8), (\"note\", 30), (\"scissors\", 15)]\nprint(sorted(sales, key=lambda m: m[1], reverse=True))\nprint(list(map(lambda m: (-m[1], m[0]), sales)))\nprint(sorted(sales, key=lambda m: (-m[1], m[0])))",
    "expect": [
-    "[('latte', 30), ('coffee', 30), ('tea', 15), ('cake', 8)]",
-    "[(-30, 'latte'), (-8, 'cake'), (-30, 'coffee'), (-15, 'tea')]",
-    "[('coffee', 30), ('latte', 30), ('tea', 15), ('cake', 8)]"
+    "[('pen', 30), ('note', 30), ('scissors', 15), ('marker', 8)]",
+    "[(-30, 'pen'), (-8, 'marker'), (-30, 'note'), (-15, 'scissors')]",
+    "[('note', 30), ('pen', 30), ('scissors', 15), ('marker', 8)]"
    ],
    "page": 15,
-   "title": "판매량 많은 순, 같으면 이름순으로 세워요",
+   "title": "판매량 많은 순, 같으면 이름순으로 정렬해요",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
    "id": "r3c4",
    "chain": "r3",
-   "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15}\nprint(sorted(sales))\nprint(sorted(sales.values()))\nprint(sorted(sales.items()))",
+   "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"scissors\": 15}\nprint(sorted(sales))\nprint(sorted(sales.values()))\nprint(sorted(sales.items()))",
    "expect": [
-    "['cake', 'coffee', 'latte', 'tea']",
+    "['note', 'pen', 'scissors', 'stamp']",
     "[8, 12, 15, 30]",
-    "[('cake', 8), ('coffee', 12), ('latte', 30), ('tea', 15)]"
+    "[('note', 12), ('pen', 30), ('scissors', 15), ('stamp', 8)]"
    ],
    "page": 16,
-   "title": "딕셔너리는 키, 값, 짝 중 무엇을 줄 세울지 골라요",
+   "title": "딕셔너리는 키, 값, 쌍 중 무엇을 정렬할지 골라요",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
    "id": "r3c5",
    "chain": "r3",
-   "code": "rank = sorted(sales.items(), key=lambda kv: kv[1], reverse=True)\nprint(rank)\nfor name, n in rank:\n    print(f\"{name:<7}{n:>3}잔\")",
+   "code": "rank = sorted(sales.items(), key=lambda kv: kv[1], reverse=True)\nprint(rank)\nfor name, n in rank:\n    print(f\"{name:<9}{n:>3}개\")",
    "expect": [
-    "[('latte', 30), ('tea', 15), ('coffee', 12), ('cake', 8)]",
-    "latte   30잔",
-    "tea     15잔",
-    "coffee  12잔",
-    "cake     8잔"
+    "[('pen', 30), ('scissors', 15), ('note', 12), ('stamp', 8)]",
+    "pen       30개",
+    "scissors  15개",
+    "note      12개",
+    "stamp      8개"
    ],
    "page": 17,
    "title": "items()에 key=lambda kv: kv[1]로 판매 순위",
@@ -170,11 +170,11 @@
   {
    "id": "r3c6",
    "chain": "r3",
-   "code": "print(sales.get(\"latte\"))\nprint(sorted(sales, key=sales.get))\nprint(sorted(sales, key=sales.get, reverse=True))",
+   "code": "print(sales.get(\"pen\"))\nprint(sorted(sales, key=sales.get))\nprint(sorted(sales, key=sales.get, reverse=True))",
    "expect": [
     "30",
-    "['cake', 'coffee', 'tea', 'latte']",
-    "['latte', 'tea', 'coffee', 'cake']"
+    "['stamp', 'note', 'scissors', 'pen']",
+    "['pen', 'scissors', 'note', 'stamp']"
    ],
    "page": 18,
    "title": "키만 필요하면 key=sales.get",
@@ -183,11 +183,11 @@
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "prices = [4500, 5000, 6500, 3000]\nprint(max(prices), min(prices))\nnames = [\"latte\", \"tea\", \"coffee\"]\nprint(max(names), min(names))\nprint(max(names, key=len))",
+   "code": "prices = [4500, 5000, 6500, 3000]\nprint(max(prices), min(prices))\nnames = [\"pen\", \"scissors\", \"stamp\"]\nprint(max(names), min(names))\nprint(max(names, key=len))",
    "expect": [
     "6500 3000",
-    "tea coffee",
-    "coffee"
+    "stamp pen",
+    "scissors"
    ],
    "page": 19,
    "title": "max와 min도 key를 받아요",
@@ -196,15 +196,15 @@
   {
    "id": "r4c2",
    "chain": "r4",
-   "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15}\nprint(max(sales))\nprint(max(sales, key=sales.get))\nprint(min(sales, key=sales.get))\nprint(max(sales.items(), key=lambda kv: kv[1]))",
+   "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"scissors\": 15}\nprint(max(sales))\nprint(max(sales, key=sales.get))\nprint(min(sales, key=sales.get))\nprint(max(sales.items(), key=lambda kv: kv[1]))",
    "expect": [
-    "tea",
-    "latte",
-    "cake",
-    "('latte', 30)"
+    "stamp",
+    "pen",
+    "stamp",
+    "('pen', 30)"
    ],
    "page": 20,
-   "title": "가장 많이 팔린 메뉴는 max(sales, key=sales.get)",
+   "title": "가장 많이 팔린 상품은 max(sales, key=sales.get)",
    "part": "4. max와 min"
   },
   {
@@ -238,7 +238,7 @@
    "expect": [
     "65 4",
     "16.25",
-    "['latte', 'tea', 'coffee']"
+    "['pen', 'scissors', 'note']"
    ],
    "page": 22,
    "title": "sum, len, 자르기와 같이 써요",
@@ -270,7 +270,7 @@
   {
    "id": "r5c3",
    "chain": "r5",
-   "code": "print(sorted([\"latte\", \"tea\"], key=len()))",
+   "code": "print(sorted([\"pen\", \"scissors\"], key=len()))",
    "expect": [
     "TypeError: len() takes exactly one argument (0 given)"
    ],
@@ -282,7 +282,7 @@
   {
    "id": "r5c4",
    "chain": "r5",
-   "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15}\nprint(sorted(sales, key=sales.get()))",
+   "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"scissors\": 15}\nprint(sorted(sales, key=sales.get()))",
    "expect": [
     "TypeError: get expected at least 1 argument, got 0"
    ],
@@ -318,11 +318,11 @@
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15, \"juice\": 15}\nrank = sorted(sales.items(), key=lambda kv: (-kv[1], kv[0]))\nfor i, kv in enumerate(rank[:3], 1):\n    print(f\"{i}위 {kv[0]:<6}{kv[1]:>3}잔\")",
+   "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"tape\": 15, \"scissors\": 15}\nrank = sorted(sales.items(), key=lambda kv: (-kv[1], kv[0]))\nfor i, kv in enumerate(rank[:3], 1):\n    print(f\"{i}위 {kv[0]:<9}{kv[1]:>3}개\")",
    "expect": [
-    "1위 latte  30잔",
-    "2위 juice  15잔",
-    "3위 tea    15잔"
+    "1위 pen       30개",
+    "2위 scissors  15개",
+    "3위 tape      15개"
    ],
    "page": 26,
    "title": "판매 순위표 3위까지 찍기",
@@ -331,29 +331,29 @@
   {
    "id": "r6c2",
    "chain": "r6",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500, \"tea\": 4000}\nhi = max(menu, key=menu.get)\nlo = min(menu, key=menu.get)\nprint(f\"가장 비싼 메뉴 {hi} {menu[hi]:,}원\")\nprint(f\"가장 싼 메뉴 {lo} {menu[lo]:,}원\")\nfor m in sorted(menu, key=menu.get):\n    print(f\"{m:<7}{menu[m]:>6,}원\")",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500, \"scissors\": 4000}\nhi = max(prices, key=prices.get)\nlo = min(prices, key=prices.get)\nprint(f\"가장 비싼 상품 {hi} {prices[hi]:,}원\")\nprint(f\"가장 싼 상품 {lo} {prices[lo]:,}원\")\nfor name in sorted(prices, key=prices.get):\n    print(f\"{name:<9}{prices[name]:>6,}원\")",
    "expect": [
-    "가장 비싼 메뉴 cake 6,500원",
-    "가장 싼 메뉴 tea 4,000원",
-    "tea     4,000원",
-    "coffee  4,500원",
-    "latte   5,000원",
-    "cake    6,500원"
+    "가장 비싼 상품 stamp 6,500원",
+    "가장 싼 상품 scissors 4,000원",
+    "scissors  4,000원",
+    "note      4,500원",
+    "pen       5,000원",
+    "stamp     6,500원"
    ],
    "page": 27,
-   "title": "가장 비싼 메뉴, 가장 싼 메뉴, 가격순 메뉴판",
+   "title": "가장 비싼 상품, 가장 싼 상품, 가격순 목록",
    "part": "6. 실습"
   },
   {
    "id": "r6c3",
    "chain": "r6",
-   "code": "names = [\"mocha\", \"tea\", \"latte\", \"americano\", \"cake\"]\nprint(sorted(names, key=len))\nprint(sorted(names, key=lambda n: (len(n), n)))",
+   "code": "names = [\"note\", \"scissors\", \"pen\", \"case\", \"stamp\"]\nprint(sorted(names, key=len))\nprint(sorted(names, key=lambda n: (len(n), n)))",
    "expect": [
-    "['tea', 'cake', 'mocha', 'latte', 'americano']",
-    "['tea', 'cake', 'latte', 'mocha', 'americano']"
+    "['pen', 'note', 'case', 'stamp', 'scissors']",
+    "['pen', 'case', 'note', 'stamp', 'scissors']"
    ],
    "page": 28,
-   "title": "메뉴판을 이름 길이순, 같으면 abc 순으로",
+   "title": "상품 이름을 길이순, 같으면 abc 순으로",
    "part": "6. 실습"
   },
   {
@@ -369,7 +369,7 @@
     "평균: 78.5"
    ],
    "page": 29,
-   "title": "성적표를 점수순으로 세우고 1등과 평균 구하기",
+   "title": "성적표를 점수순으로 정렬하고 1등과 평균 구하기",
    "part": "6. 실습"
   }
  ]

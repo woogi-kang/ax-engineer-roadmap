@@ -27,21 +27,21 @@
         {
           "id": "w2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "names = [\"latte\", \"tea\", \"coffee\"]\nprint(sorted(names, key=len))",
+          "code": "names = [\"pen\", \"scissors\", \"note\"]\nprint(sorted(names, key=len))",
           "choices": [
-            "`['coffee', 'latte', 'tea']`",
-            "`['tea', 'latte', 'coffee']`",
-            "`[3, 5, 6]`",
-            "`['coffee', 'tea', 'latte']`"
+            "`['note', 'pen', 'scissors']`",
+            "`['pen', 'note', 'scissors']`",
+            "`[3, 4, 8]`",
+            "`['note', 'scissors', 'pen']`"
           ],
           "answer": 1,
           "notes": [
             "`key`가 없을 때의 abc 순이에요. `key=len`을 주면 길이로 비교해요.",
             "",
             "비교할 때 쓰는 값이에요. 결과에는 원래 이름이 들어가요.",
-            "긴 것부터 세운 순서도, abc 순도 아니에요. 길이가 3인 tea가 맨 앞이에요."
+            "긴 것부터 정렬한 순서도, abc 순도 아니에요. 길이가 3인 pen이 맨 앞이에요."
           ],
-          "explain": "`key=len`이 값마다 길이 5, 3, 6을 만들고 그 값으로 줄을 세워요. 결과에는 숫자가 아니라 원래 이름이 들어가요.",
+          "explain": "`key=len`이 이름마다 길이 3, 8, 4를 만들고 그 값으로 정렬해요. 결과에는 길이 대신 원래 이름이 들어가요.",
           "page": 6,
           "verify": "py"
         }
@@ -53,27 +53,27 @@
         {
           "id": "s1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "names = [\"tea\", \"cake\", \"latte\"]\nfirst = names.sort()\nprint(first, names[0])",
+          "code": "names = [\"scissors\", \"stamp\", \"pen\"]\nfirst = names.sort()\nprint(first, names[0])",
           "choices": [
-            "`cake cake`",
-            "`None tea`",
-            "`['cake', 'latte', 'tea'] cake`",
-            "`None cake`"
+            "`pen pen`",
+            "`None scissors`",
+            "`['pen', 'scissors', 'stamp'] pen`",
+            "`None pen`"
           ],
           "answer": 3,
           "notes": [
             "`sort`는 첫 값을 돌려주지 않아요. `first`라는 이름을 붙여도 마찬가지예요.",
-            "`names`는 줄이 바뀌었어요. `sort`가 원본을 바꿔서 맨 앞이 cake예요.",
-            "줄 세운 새 리스트를 돌려주는 건 `sorted(names)`예요.",
+            "`names`는 순서가 바뀌었어요. `sort`가 원본을 바꿔서 맨 앞이 pen이에요.",
+            "정렬한 새 리스트를 돌려주는 건 `sorted(names)`예요.",
             ""
           ],
-          "explain": "`sort`는 원본을 줄 세우기만 하고 돌려주는 값이 없어요. 그래서 `first`는 `None`이고 `names`는 abc 순이에요.",
+          "explain": "`sort`는 원본을 정렬하기만 하고 돌려주는 값이 없어요. 그래서 `first`는 `None`이고 `names`는 abc 순이에요.",
           "page": 8,
           "verify": "py"
         },
         {
           "id": "s2",
-          "q": "파일 이름을 줄 세웠어요. 무엇이 찍히나요?",
+          "q": "파일 이름을 정렬했어요. 무엇이 찍히나요?",
           "code": "files = [\"img2\", \"img10\", \"img1\"]\nprint(sorted(files))",
           "choices": [
             "`['img1', 'img10', 'img2']`",
@@ -85,29 +85,29 @@
           "notes": [
             "",
             "2와 10을 숫자로 비교하지 않아요. 글자라서 `2`와 `1`을 먼저 비교해요.",
-            "짧은 이름부터 세우는 건 `key=len`을 줬을 때예요.",
-            "처음 적은 순서예요. `sorted`는 abc 순으로 다시 세워요."
+            "짧은 이름부터 정렬하는 건 `key=len`을 줬을 때예요.",
+            "처음 적은 순서예요. `sorted`는 abc 순으로 다시 정렬해요."
           ],
-          "explain": "`img`까지는 같고 넷째 글자에서 갈려요. `1`이 `2`보다 앞이라 `img10`이 `img2`보다 먼저 와요.",
+          "explain": "`img`까지는 같고 넷째 글자가 달라요. `1`이 `2`보다 앞이라 `img10`이 `img2`보다 먼저 와요.",
           "page": 10,
           "verify": "py"
         },
         {
           "id": "s3",
-          "q": "대소문자와 상관없이 abc 순으로 세웠어요. 무엇이 찍히나요?",
-          "code": "print(sorted([\"Latte\", \"cake\", \"Tea\", \"coffee\"], key=str.lower))",
+          "q": "대소문자와 상관없이 abc 순으로 정렬했어요. 무엇이 찍히나요?",
+          "code": "print(sorted([\"Pen\", \"stamp\", \"Scissors\", \"note\"], key=str.lower))",
           "choices": [
-            "`['Latte', 'Tea', 'cake', 'coffee']`",
-            "`['cake', 'coffee', 'latte', 'tea']`",
-            "`['cake', 'coffee', 'Latte', 'Tea']`",
-            "`['Tea', 'Latte', 'coffee', 'cake']`"
+            "`['Pen', 'Scissors', 'note', 'stamp']`",
+            "`['note', 'pen', 'scissors', 'stamp']`",
+            "`['note', 'Pen', 'Scissors', 'stamp']`",
+            "`['stamp', 'Scissors', 'Pen', 'note']`"
           ],
           "answer": 2,
           "notes": [
             "`key`가 없을 때의 결과예요. 대문자가 소문자보다 앞에 와요.",
             "소문자로 바꾸는 건 비교할 때뿐이에요. 결과에는 원래 글자가 남아요.",
             "",
-            "거꾸로 세운 순서예요. 거꾸로 세우려면 `reverse=True`를 줘야 해요."
+            "거꾸로 정렬한 순서예요. 이렇게 하려면 `reverse=True`를 줘야 해요."
           ],
           "explain": "`key=str.lower`는 비교할 때만 소문자로 바꿔요. 그래서 대소문자와 상관없이 abc 순이 돼요.",
           "page": 12,
@@ -120,7 +120,7 @@
       "questions": [
         {
           "id": "t1",
-          "q": "(월, 일) 튜플을 줄 세웠어요. 무엇이 찍히나요?",
+          "q": "(월, 일) 튜플을 정렬했어요. 무엇이 찍히나요?",
           "code": "days = [(12, 3), (3, 20), (12, 1)]\nprint(sorted(days))",
           "choices": [
             "`[(3, 20), (12, 3), (12, 1)]`",
@@ -129,32 +129,32 @@
           ],
           "answer": 1,
           "notes": [
-            "첫 칸만 비교했을 때의 순서예요. 12가 같으면 둘째 칸 3과 1도 비교해요.",
+            "첫 번째 값만 비교했을 때의 순서예요. 12가 같으면 두 번째 값 3과 1도 비교해요.",
             "",
-            "둘째 칸만 비교한 순서예요. 그렇게 세우려면 `key=lambda d: d[1]`을 줘요."
+            "두 번째 값만 비교한 순서예요. 이렇게 정렬하려면 `key=lambda d: d[1]`을 줘요."
           ],
-          "explain": "튜플은 첫 칸부터 비교하고, 같으면 둘째 칸을 비교해요. (월, 일)로 적어 두면 날짜순이 돼요.",
+          "explain": "튜플은 첫 번째 값부터 비교하고, 같으면 두 번째 값을 비교해요. (월, 일)로 적어 두면 날짜순이 돼요.",
           "page": 13,
           "verify": "py"
         },
         {
           "id": "t2",
-          "q": "판매량 많은 순, 같으면 이름순으로 세웠어요. 무엇이 찍히나요?",
-          "code": "sales = [(\"latte\", 30), (\"cake\", 8), (\"coffee\", 30), (\"tea\", 15)]\nprint(sorted(sales, key=lambda m: (-m[1], m[0])))",
+          "q": "판매량 많은 순, 같으면 이름순으로 정렬했어요. 무엇이 찍히나요?",
+          "code": "sales = [(\"pen\", 30), (\"marker\", 8), (\"note\", 30), (\"scissors\", 15)]\nprint(sorted(sales, key=lambda m: (-m[1], m[0])))",
           "choices": [
-            "`[('latte', 30), ('coffee', 30), ('tea', 15), ('cake', 8)]`",
-            "`[('cake', 8), ('tea', 15), ('coffee', 30), ('latte', 30)]`",
-            "`[('coffee', 30), ('latte', 30), ('tea', 15), ('cake', 8)]`",
-            "`[(-30, 'coffee'), (-30, 'latte'), (-15, 'tea'), (-8, 'cake')]`"
+            "`[('pen', 30), ('note', 30), ('scissors', 15), ('marker', 8)]`",
+            "`[('marker', 8), ('scissors', 15), ('note', 30), ('pen', 30)]`",
+            "`[('note', 30), ('pen', 30), ('scissors', 15), ('marker', 8)]`",
+            "`[(-30, 'note'), (-30, 'pen'), (-15, 'scissors'), (-8, 'marker')]`"
           ],
           "answer": 2,
           "notes": [
-            "30끼리 원래 순서가 남았어요. 둘째 칸에 이름을 넣었으니 coffee가 먼저예요.",
-            "적은 것부터 세운 순서예요. `-`를 붙여서 많이 팔린 메뉴가 앞에 와요.",
+            "30끼리 원래 순서가 남았어요. 두 번째에 이름을 넣었으니 note가 먼저예요.",
+            "적은 것부터 정렬한 순서예요. `-`를 붙여서 많이 팔린 상품이 앞에 와요.",
             "",
             "비교할 때 쓰는 값이에요. 결과에는 원래 튜플이 들어가요."
           ],
-          "explain": "`key`가 `(-판매량, 이름)`을 돌려줘서 -30이 가장 앞에 서요. -30이 같은 둘은 이름으로 비교해요.",
+          "explain": "`key`가 `(-판매량, 이름)`을 돌려줘서 -30이 가장 앞에 와요. -30이 같은 둘은 이름으로 비교해요.",
           "page": 15,
           "verify": "py"
         },
@@ -171,7 +171,7 @@
           "answer": 0,
           "notes": [
             "",
-            "줄 서는 건 키예요. 기온은 비교하는 데만 쓰고 결과에는 이름이 들어가요.",
+            "정렬하는 대상은 키예요. 기온은 비교하는 데만 쓰고 결과에는 이름이 들어가요.",
             "`reverse=True`가 없으니 낮은 기온이 앞에 와요.",
             "순서가 바뀌었어요. 앞이 기온순, 뒤가 이름순이에요."
           ],
@@ -227,19 +227,19 @@
         {
           "id": "x3",
           "q": "이름과 판매량을 같이 받으려고 했어요. 무엇이 찍히나요?",
-          "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15}\nprint(max(sales.items(), key=lambda kv: kv[1]))",
+          "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"scissors\": 15}\nprint(max(sales.items(), key=lambda kv: kv[1]))",
           "choices": [
-            "`latte`",
-            "`('latte', 30)`",
+            "`pen`",
+            "`('pen', 30)`",
             "`30`",
-            "`('tea', 15)`"
+            "`('stamp', 8)`"
           ],
           "answer": 1,
           "notes": [
             "이름만 받으려면 `max(sales, key=sales.get)`을 써요. 여기서는 `items()`를 넘겼어요.",
             "",
             "판매량은 비교하는 데만 써요. 돌아오는 것은 비교한 튜플이에요.",
-            "`key`가 없을 때의 결과예요. 첫 칸인 이름을 비교해서 tea가 나와요."
+            "`key`가 없을 때의 결과예요. 첫 번째 값인 이름을 비교해서 stamp가 나와요."
           ],
           "explain": "`items()`를 넘기면 `(키, 값)` 튜플이 하나씩 들어가고, `kv[1]`인 판매량으로 비교해요. 결과는 튜플 하나예요.",
           "page": 20,
@@ -252,20 +252,20 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`sorted([4500, \"latte\"], key=int)`를 치면 어떻게 되나요?",
+          "q": "`sorted([4500, \"pen\"], key=int)`를 치면 어떻게 되나요?",
           "code": null,
           "choices": [
-            "`[4500, 'latte']`가 나와요",
+            "`[4500, 'pen']`이 나와요",
             "`TypeError: '<' not supported between instances of 'str' and 'int'`",
-            "`ValueError: invalid literal for int() with base 10: 'latte'`",
-            "`['latte', 4500]`이 나와요"
+            "`ValueError: invalid literal for int() with base 10: 'pen'`",
+            "`['pen', 4500]`이 나와요"
           ],
           "answer": 2,
           "notes": [
-            "`int`로 바꾸지 못하면 비교할 값이 없어요. 줄을 세우기 전에 멈춰요.",
-            "`key` 없이 그대로 비교할 때 나는 오류예요. 여기서는 `int(\"latte\")`가 먼저 실패해요.",
+            "`int`로 바꾸지 못하면 비교할 값이 없어요. 정렬하기 전에 멈춰요.",
+            "`key` 없이 그대로 비교할 때 나는 오류예요. 여기서는 `int(\"pen\")`이 먼저 실패해요.",
             "",
-            "글자를 앞에 두는 규칙은 없어요. `int(\"latte\")`에서 멈춰요."
+            "글자를 앞에 두는 규칙은 없어요. `int(\"pen\")`에서 멈춰요."
           ],
           "explain": "`key=int`는 `\"5000\"`처럼 숫자 모양인 글자에만 통해요. 이름이 섞였으면 리스트에서 먼저 빼요.",
           "page": 23
@@ -283,15 +283,15 @@
           "notes": [
             "",
             "`key`에 괄호를 붙이면 함수가 먼저 실행돼요. 키가 없어서 다른 `TypeError`가 나요.",
-            "줄 세울 `sales`가 빠졌어요. 함수는 줄 세울 수 없어서 `TypeError`가 나요.",
+            "정렬할 `sales`가 빠졌어요. 함수는 정렬할 수 없어서 `TypeError`가 나요.",
             "`key=`도 없고 괄호도 붙었어요. `sales.get()`이 먼저 실행되다 멈춰요."
           ],
-          "explain": "`sorted`는 줄 세울 값 하나만 위치로 받고, key는 키워드 인자로만 받아요. `key=`를 붙이고 함수는 괄호 없이 넘겨요.",
+          "explain": "`sorted`는 정렬할 값 하나만 위치로 받고, key는 키워드 인자로만 받아요. `key=`를 붙이고 함수는 괄호 없이 넘겨요.",
           "page": 25
         },
         {
           "id": "e3",
-          "q": "`sorted([\"latte\", \"tea\"], key=len())`을 치면 어떤 오류가 나요?",
+          "q": "`sorted([\"pen\", \"scissors\"], key=len())`을 치면 어떤 오류가 나요?",
           "choices": [
             "`NameError: name 'len' is not defined`",
             "`SyntaxError: invalid syntax`",
@@ -325,10 +325,10 @@
           ],
           "answer": 2,
           "notes": [
-            "짧은 것부터 세운 순서예요. 길이에 `-`를 붙여서 긴 이름이 앞에 와요.",
-            "길이만 비교하면 이 순서예요. 길이가 같으면 둘째 칸 이름을 비교해요.",
+            "짧은 것부터 정렬한 순서예요. 길이에 `-`를 붙여서 긴 이름이 앞에 와요.",
+            "길이만 비교하면 이 순서예요. 길이가 같으면 두 번째 값인 이름을 비교해요.",
             "",
-            "이름만 비교한 순서예요. 첫 칸이 길이라서 길이를 먼저 봐요."
+            "이름만 비교한 순서예요. 첫 번째 값이 길이라서 길이를 먼저 봐요."
           ],
           "explain": "비교할 값은 (-길이, 이름)이에요. -5인 apple이 맨 앞이고, -4가 같은 둘은 이름순이라 kiwi가 plum보다 앞이에요.",
           "page": 28,
@@ -337,21 +337,21 @@
         {
           "id": "p2",
           "q": "판매 순위 3위까지 잘랐어요. 무엇이 찍히나요?",
-          "code": "sales = {\"coffee\": 12, \"latte\": 30, \"cake\": 8, \"tea\": 15, \"juice\": 15}\nrank = sorted(sales.items(), key=lambda kv: (-kv[1], kv[0]))\nprint(rank[:3])",
+          "code": "sales = {\"note\": 12, \"pen\": 30, \"stamp\": 8, \"tape\": 15, \"scissors\": 15}\nrank = sorted(sales.items(), key=lambda kv: (-kv[1], kv[0]))\nprint(rank[:3])",
           "choices": [
-            "`[('latte', 30), ('tea', 15), ('juice', 15)]`",
-            "`[('latte', 30), ('juice', 15), ('tea', 15)]`",
-            "`[('cake', 8), ('coffee', 12), ('juice', 15)]`",
-            "`[('latte', 30), ('juice', 15), ('tea', 15), ('coffee', 12)]`"
+            "`[('pen', 30), ('tape', 15), ('scissors', 15)]`",
+            "`[('pen', 30), ('scissors', 15), ('tape', 15)]`",
+            "`[('stamp', 8), ('note', 12), ('scissors', 15)]`",
+            "`[('pen', 30), ('scissors', 15), ('tape', 15), ('note', 12)]`"
           ],
           "answer": 1,
           "notes": [
-            "15잔끼리 원래 순서가 남았어요. 둘째 기준이 이름이라 juice가 먼저예요.",
+            "15개끼리 원래 순서가 남았어요. 둘째 기준이 이름이라 scissors가 먼저예요.",
             "",
-            "적게 팔린 순서예요. `-kv[1]`이라 많이 팔린 메뉴가 앞에 와요.",
+            "적게 팔린 순서예요. `-kv[1]`이라 많이 팔린 상품이 앞에 와요.",
             "`[:3]`은 0번부터 2번까지예요. 네 번째는 들어가지 않아요."
           ],
-          "explain": "많은 순으로 세우고 15잔끼리는 이름순이에요. `[:3]`이 앞 3개만 잘라요.",
+          "explain": "많은 순으로 정렬하고 15개끼리는 이름순이에요. `[:3]`이 앞 3개만 잘라요.",
           "page": 26,
           "verify": "py"
         },
@@ -369,7 +369,7 @@
           "notes": [
             "`r[1]`로 비교하니 이름이나 적은 순서는 보지 않아요. kim은 17초로 가장 느려요.",
             "기록은 `[1]`이에요. 여기서는 뒤에 `[0]`을 붙였어요.",
-            "`min`이 돌려준 튜플 그대로예요. 뒤의 `[0]`이 첫 칸만 꺼내요.",
+            "`min`이 돌려준 튜플 그대로예요. 뒤의 `[0]`이 이름만 꺼내요.",
             ""
           ],
           "explain": "빠를수록 초가 작아서 `min`을 써요. `min`이 튜플을 통째로 주면 `[0]`으로 이름만 꺼내요.",

@@ -26,16 +26,16 @@
         },
         {
           "id": "s2",
-          "q": "빈 집합을 만들려고 `cart = {}`를 적고 `cart.add(\"coffee\")`를 쳤더니 오류가 났어요. 어떤 오류이고 어떻게 고치나요?",
+          "q": "빈 집합을 만들려고 `cart = {}`를 적고 `cart.add(\"note\")`를 실행했더니 오류가 났어요. 어떤 오류이고 어떻게 고치나요?",
           "choices": [
-            "`KeyError: 'coffee'`, `cart[\"coffee\"]`로 고쳐요",
+            "`KeyError: 'note'`, `cart[\"note\"]`로 고쳐요",
             "`TypeError: cannot use 'list' as a set element (unhashable type: 'list')`, 튜플로 고쳐요",
             "`AttributeError: 'dict' object has no attribute 'add'`, `cart = set()`으로 고쳐요",
-            "오류가 아니라 `{'coffee'}`가 돼요"
+            "오류가 아니라 `{'note'}`가 돼요"
           ],
           "answer": 2,
           "notes": [
-            "`KeyError`는 `cart[\"coffee\"]`처럼 없는 키를 꺼낼 때 나요. 여기서는 `add`를 불렀어요.",
+            "`KeyError`는 `cart[\"note\"]`처럼 없는 키를 꺼낼 때 나요. 여기서는 `add`를 불렀어요.",
             "집합에 리스트를 넣을 때 나는 오류예요. 넣으려던 값은 문자열이에요.",
             "",
             "`cart`가 집합일 때의 결과예요. `{}`로 만들면 딕셔너리라서 `add`가 없어요."
@@ -90,16 +90,16 @@
         },
         {
           "id": "b2",
-          "q": "`menus`에 juice가 들어 있는지 모르는 채로 빼려고 해요. 없어도 셀이 멈추지 않게 하려면 무엇을 쓰나요?",
+          "q": "`products`에 tape가 들어 있는지 모르는 채로 빼려고 해요. 없어도 셀이 멈추지 않게 하려면 무엇을 쓰나요?",
           "choices": [
-            "`menus.remove(\"juice\")`",
-            "`menus.pop(\"juice\")`",
-            "`menus.discard(\"juice\")`",
-            "`del menus[\"juice\"]`"
+            "`products.remove(\"tape\")`",
+            "`products.pop(\"tape\")`",
+            "`products.discard(\"tape\")`",
+            "`del products[\"tape\"]`"
           ],
           "answer": 2,
           "notes": [
-            "`remove`는 없는 값을 빼면 `KeyError: 'juice'`가 나고 셀이 멈춰요.",
+            "`remove`는 없는 값을 빼면 `KeyError: 'tape'`가 나고 셀이 멈춰요.",
             "집합의 `pop`은 아무거나 하나 빼요. 괄호 안에 값을 적으면 `TypeError`가 나요.",
             "",
             "`del`로 키를 지우는 건 딕셔너리예요. 집합에 쓰면 `TypeError`가 나요."
@@ -110,21 +110,21 @@
         {
           "id": "b3",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "orders = [\"tea\", \"cake\", \"tea\",\n          \"coffee\", \"cake\"]\nprint(sorted(set(orders)))",
+          "code": "orders = [\"tape\", \"stamp\", \"tape\",\n          \"note\", \"stamp\"]\nprint(sorted(set(orders)))",
           "choices": [
-            "`['cake', 'coffee', 'tea']`",
-            "`['cake', 'cake', 'coffee', 'tea', 'tea']`",
-            "`{'cake', 'coffee', 'tea'}`",
-            "`['tea', 'cake', 'coffee']`"
+            "`['note', 'stamp', 'tape']`",
+            "`['note', 'stamp', 'stamp', 'tape', 'tape']`",
+            "`{'note', 'stamp', 'tape'}`",
+            "`['tape', 'stamp', 'note']`"
           ],
           "answer": 0,
           "notes": [
             "",
-            "`sorted(orders)`의 결과예요. `set()`을 거치면 겹친 cake와 tea가 하나씩만 남아요.",
+            "`sorted(orders)`의 결과예요. `set()`을 거치면 겹친 stamp와 tape가 하나씩만 남아요.",
             "값은 맞지만 괄호가 달라요. `sorted()`는 집합을 받아도 리스트를 돌려줘요.",
             "주문에 처음 나온 순서예요. `sorted()`를 거치면 abc 순서로 바뀌어요."
           ],
-          "explain": "`set()`으로 겹친 주문을 없애고 `sorted()`로 abc 순서로 줄 세워요. `sorted()`의 결과는 집합이 아니라 리스트라서 대괄호로 나와요.",
+          "explain": "`set()`으로 겹친 주문을 없애고 `sorted()`로 abc 순서로 정렬해요. `sorted()`의 결과는 집합이 아니라 리스트라서 대괄호로 나와요.",
           "page": 19,
           "verify": "py"
         }
@@ -145,7 +145,7 @@
           ],
           "answer": 3,
           "notes": [
-            "어느 쪽이든 있는 값을 모두 모은 합집합 `a | b`예요.",
+            "한쪽에라도 있는 값을 모두 모은 합집합 `a | b`예요.",
             "`b`에만 있는 값이에요. `b - a`의 결과예요.",
             "`a`에만 있는 값이에요. `a - b`의 결과예요.",
             ""
@@ -156,7 +156,7 @@
         },
         {
           "id": "o2",
-          "q": "어제 온 손님과 오늘 온 손님이에요. 오늘 처음 온 사람만 찾으려면 어떻게 적나요?",
+          "q": "어제 주문한 고객과 오늘 주문한 고객이에요. 오늘 새로 주문한 고객만 찾으려면 어떻게 적나요?",
           "code": "yesterday = {\"kim\", \"lee\", \"park\"}\ntoday = {\"lee\", \"choi\", \"jung\"}",
           "choices": [
             "`yesterday - today`",
@@ -166,12 +166,12 @@
           ],
           "answer": 1,
           "notes": [
-            "앞뒤가 바뀌었어요. 어제만 오고 오늘은 안 온 kim과 park이 나와요.",
+            "앞뒤가 바뀌었어요. 어제만 주문한 kim과 park이 나와요.",
             "",
-            "`&`는 이틀 다 온 사람이에요. lee만 나와요.",
-            "`|`는 하루라도 온 사람 모두예요. 다섯 명이 나와요."
+            "`&`는 이틀 모두 주문한 사람이에요. lee만 나와요.",
+            "`|`는 하루라도 주문한 사람 모두예요. 다섯 명이 나와요."
           ],
-          "explain": "차집합은 앞 집합에서 뒤 집합에 있는 값을 빼요. 오늘 온 손님에서 어제 온 손님을 빼면 choi와 jung이 남아요.",
+          "explain": "차집합은 앞 집합에서 뒤 집합에 있는 값을 빼요. 오늘 주문한 고객에서 어제 주문한 고객을 빼면 choi와 jung이 남아요.",
           "page": 24
         },
         {
@@ -221,7 +221,7 @@
         },
         {
           "id": "e2",
-          "q": "메뉴판처럼 메뉴 이름으로 가격을 찾을 값은 어디에 담나요?",
+          "q": "가격표처럼 상품 이름으로 가격을 찾을 데이터는 어떤 자료형에 저장하나요?",
           "choices": [
             "리스트",
             "튜플",
@@ -230,22 +230,22 @@
           ],
           "answer": 3,
           "notes": [
-            "번호로만 꺼낼 수 있어서 메뉴 이름으로 바로 찾지 못해요.",
+            "번호로만 꺼낼 수 있어서 상품 이름으로 바로 찾지 못해요.",
             "튜플도 번호로 꺼내요. 가격이 바뀌어도 고칠 수 없어요.",
-            "집합에는 이름만 담겨요. 이름 옆에 가격을 붙여 둘 자리가 없어요.",
+            "집합에는 이름만 담겨요. 이름마다 가격을 함께 저장할 수 없어요.",
             ""
           ],
-          "explain": "이름으로 값을 찾을 때는 딕셔너리예요. 집합은 중복 없애기, 들어 있는지 묻기, 겹침 찾기에 써요.",
+          "explain": "이름으로 값을 찾을 때는 딕셔너리를 써요. 집합은 중복을 없애거나, 값이 있는지 확인하거나, 두 목록에서 겹치는 값을 찾을 때 써요.",
           "page": 27
         },
         {
           "id": "e3",
-          "q": "`menus[0]`으로 집합의 첫 값을 꺼내려다 `TypeError: 'set' object is not subscriptable`가 났어요. 어떻게 고치나요?",
+          "q": "`products[0]`으로 집합의 첫 값을 꺼내려다 `TypeError: 'set' object is not subscriptable`가 났어요. 어떻게 고치나요?",
           "choices": [
-            "`menus.sort()` 뒤 `menus[0]`",
-            "`sorted(menus)[0]`",
-            "`menus.get(0)`",
-            "`menus[1]`"
+            "`products.sort()` 뒤 `products[0]`",
+            "`sorted(products)[0]`",
+            "`products.get(0)`",
+            "`products[1]`"
           ],
           "answer": 1,
           "notes": [
@@ -305,10 +305,10 @@
         },
         {
           "id": "p3",
-          "q": "하루 주문 리스트 `orders`에서 메뉴별로 몇 잔 팔렸는지 셀 때 무엇을 쓰나요?",
+          "q": "하루 주문 리스트 `orders`에서 상품별로 몇 개 팔렸는지 셀 때 무엇을 쓰나요?",
           "choices": [
-            "`set(orders).count(m)`",
-            "`orders.count(m)`",
+            "`set(orders).count(name)`",
+            "`orders.count(name)`",
             "`len(set(orders))`",
             "`sorted(set(orders))`"
           ],
@@ -316,10 +316,10 @@
           "notes": [
             "집합에는 `count`가 없어요. 겹친 주문도 이미 하나로 줄었어요.",
             "",
-            "메뉴가 몇 가지인지 세요. 메뉴마다 몇 잔인지는 나오지 않아요.",
-            "팔린 메뉴 이름을 줄 세울 뿐 잔 수는 나오지 않아요."
+            "상품이 몇 가지인지 세는 코드예요. 상품마다 몇 개 팔렸는지는 나오지 않아요.",
+            "팔린 상품 이름을 정렬한 리스트예요. 개수는 나오지 않아요."
           ],
-          "explain": "종류는 집합으로 뽑고, 잔 수는 원래 리스트에서 `count`로 세요.",
+          "explain": "상품 종류는 집합으로 구하고, 개수는 원래 리스트에서 `count`로 세요.",
           "page": 30
         }
       ]
