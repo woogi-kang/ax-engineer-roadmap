@@ -108,7 +108,7 @@
    "title": "주문에 토큰 실어 보내기",
    "chain": "header",
    "kind": "js",
-   "code": "let token = \"\";\n\nfunction saveToken(value) {\n  token = value;\n}\n\n// 토큰이 있을 때만 헤더을 줘요\nfunction authHeader() {\n  return token ? { Authorization: `Bearer ${token}` } : {};\n}\n\n// 서버예요. 여기는 고치지 않아요\nfunction order(headers) {\n  return headers.Authorization ? \"201 1번 주문을 받았어요\" : \"401 Not authenticated\";\n}\n\nsaveToken(\"haneul의-토큰\");\nconst headers = { \"Content-Type\": \"application/json\" };\nconsole.log(order(headers));\n",
+   "code": "let token = \"\";\n\nfunction saveToken(value) {\n  token = value;\n}\n\n// 토큰이 있을 때만 헤더를 줘요\nfunction authHeader() {\n  return token ? { Authorization: `Bearer ${token}` } : {};\n}\n\n// 서버예요. 여기는 고치지 않아요\nfunction order(headers) {\n  return headers.Authorization ? \"201 1번 주문을 받았어요\" : \"401 Not authenticated\";\n}\n\nsaveToken(\"haneul의-토큰\");\nconst headers = { \"Content-Type\": \"application/json\" };\nconsole.log(order(headers));\n",
    "expect": [
     "201 1번 주문을 받았어요"
    ],

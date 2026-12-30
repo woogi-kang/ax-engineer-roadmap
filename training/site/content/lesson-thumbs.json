@@ -191,6 +191,7 @@
   "217-fastapi-ci": "circle-check-big",
   "218-fastapi-msa": "blocks",
   "224-fullstack-e2e": "monitor-check",
+  "225-fastapi-load-test": "gauge",
   "179-classification-metrics": "clipboard-check",
   "180-why-local-llm": "wifi-off",
   "181-find-models": "search",

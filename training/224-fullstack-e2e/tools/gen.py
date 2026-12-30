@@ -109,7 +109,7 @@ yy = max(c1.top + c1.h, c2.top + c2.h) + 44
 o.append(note_box(96, yy, 844, "화면 테스트에서는 " + b("서버가 늘 받아 줘요", UI) + ". 토큰이 있는지 묻지 않아요.", UI, 1, 35))
 o.append(note_box(980, yy, 844, "API 테스트에서는 " + b("손님이 늘 토큰을 들고 와요", API) + ". 진짜 화면이 그러는지는 몰라요.", API, 2, 35))
 o.append(caption(yy + 190, "가짜로 둔 상대가 진짜와 다르면, 둘 다 통과하고 함께 고장 나요", 3, size=40))
-d.save("faked", o, "왜 못 잡았는지 테스트 코드를 봐요. 왼쪽은 화면 테스트예요. fetch를 가짜로 바꿔서 메뉴가 아니면 무엇을 보내도 201을 줘요. 토큰을 안 보내도 받아 줘요. 오른쪽은 API 테스트예요. guest는 가입하고 로그인까지 마친 손님의 헤더이에요. 주문을 보낼 때 그 헤더을 테스트가 직접 넣어 줘요. 그래서 API 테스트의 손님은 처음부터 로그인한 손님이에요. 틀린 테스트는 아니에요. 자기 쪽만 빠르게 보려고 상대를 가짜로 둔 거예요. 대신 가짜가 진짜와 같은지는 누가 봐 줘야 해요.")
+d.save("faked", o, "왜 못 잡았는지 테스트 코드를 봐요. 왼쪽은 화면 테스트예요. fetch를 가짜로 바꿔서 메뉴가 아니면 무엇을 보내도 201을 줘요. 토큰을 안 보내도 받아 줘요. 오른쪽은 API 테스트예요. guest는 가입하고 로그인까지 마친 손님의 헤더예요. 주문을 보낼 때 그 헤더를 테스트가 직접 넣어 줘요. 그래서 API 테스트의 손님은 처음부터 로그인한 손님이에요. 틀린 테스트는 아니에요. 자기 쪽만 빠르게 보려고 상대를 가짜로 둔 거예요. 대신 가짜가 진짜와 같은지는 누가 봐 줘야 해요.")
 
 o = d.page("path", P1, "주문 하나가 지나는 칸을 전부 켜 봐요")
 ST = [("브라우저", "버튼, 로그인", UI), ("Vite", "/api를 떼요", UI), ("FastAPI", "토큰, 품절", API), ("PostgreSQL", "저장", DB)]
@@ -248,7 +248,7 @@ MC = CODE["end/src/components/MenuCard.tsx"]
 FE = MC[MC.index('      const res = await fetch("/api/orders"'):MC.index("        body: JSON")] + "        // …\n      });\n      // …\n" + MC[MC.index("      if (!res.ok) {"):MC.index("      setMessage(`")].rstrip()
 c2 = ts(96, c1.top + c1.h + 30, 1728, "\n".join(l[6:] for l in FE.split("\n")), "MenuCard.tsx", 24, "my-cafe › src › components", lh=1.3)
 o += [c1.html(), c2.html(), c1.box(1, None, "Authorization: `Bearer ${token}`", SRV), c2.box(2, None, "...authHeader()", SRV), c2.box(3, None, "로그인하고 주문해 주세요", UI)]
-d.save("header", o, "token.ts는 토큰을 변수 하나에 들고 있어요. authHeader를 부르면 토큰이 있을 때는 Authorization 헤더을, 없을 때는 빈 객체를 줘요. MenuCard에서는 헤더 자리에 점 세 개를 붙여 펼쳐 넣어요. 객체를 펼쳐서 합치는 문법은 React 10강에서 장바구니를 고칠 때 썼어요. 그리고 401일 때는 Not authenticated라는 영어 대신 우리말로 무엇을 하면 되는지 알려 줘요. 나머지 오류는 서버가 적어 준 글을 그대로 보여 줘요. 품절이에요 같은 글이에요.")
+d.save("header", o, "token.ts는 토큰을 변수 하나에 들고 있어요. authHeader를 부르면 토큰이 있을 때는 Authorization 헤더를, 없을 때는 빈 객체를 줘요. MenuCard에서는 헤더 자리에 점 세 개를 붙여 펼쳐 넣어요. 객체를 펼쳐서 합치는 문법은 React 10강에서 장바구니를 고칠 때 썼어요. 그리고 401일 때는 Not authenticated라는 영어 대신 우리말로 무엇을 하면 되는지 알려 줘요. 나머지 오류는 서버가 적어 준 글을 그대로 보여 줘요. 품절이에요 같은 글이에요.")
 
 o = d.page("forgot", P3, "토큰 보내기를 빼먹으면 바로 알려 줘요")
 t1 = T(96, 200, 1728, lines("no_header", ("out", "POST /token 200"), ("err", "POST /orders 401"), ("err", "✘"), ("dim", "…"), ("out", "Locator:"), ("err", "element(s) not found"), ("dim", "…"), ("err", "1 failed")), 27, "LoginBox만 붙이고 MenuCard는 그대로", lh=1.62)
@@ -315,7 +315,7 @@ o.append(step_on(260, 1172, 700, "PATCH /orders/1 · 완료", SRV, 4)); o.append
 r_ = lines("kitchen", ("ok", "✓"), ("ok", "1 passed"))
 t1 = T(96, 826, 1728, r_, 26, lh=1.5)
 o.append(f'<div{rise(5)} style="position:absolute;left:0;top:0">{t1.html()}</div>')
-d.save("sequence", o, "방금 테스트가 도는 동안 오간 것을 그렸어요. 주방은 먼저 연결해 두고 기다려요. 16강에서 배운 SSE예요. 서버가 10초마다 답을 마치면 화면이 바로 다시 이어요. 손님이 주문하면 데이터베이스에 저장되고 손님은 바로 번호를 받아요. 서버는 1초마다 새 주문을 찾아서 주방에 흘려보내요. 그래서 주방에는 최대 1초쯤 뒤에 떠요. 테스트에 1초를 쉬라고 적지 않았어요. toBeVisible이 나타날 때까지 기다리니까요. 마지막으로 주방에서 완료를 누르면 상태가 바뀌고 줄이 사라져요. 두 화면이 데이터베이스를 거쳐 이어져 있어서, 진짜로 저장되지 않으면 이 테스트는 통과할 수 없어요." + RUN + CUT)
+d.save("sequence", o, "방금 테스트가 도는 동안 오간 것을 그렸어요. 주방은 먼저 연결해 두고 기다려요. 16강에서 배운 SSE예요. 서버가 10초마다 답을 마치면 화면이 1초 쉬고 다시 이어요. 손님이 주문하면 데이터베이스에 저장되고 손님은 바로 번호를 받아요. 서버는 1초마다 새 주문을 찾아서 주방에 흘려보내요. 그래서 주방에는 보통 1초 안팎이면 떠요. 테스트에 1초를 쉬라고 적지 않았어요. toBeVisible이 나타날 때까지 기다리니까요. 마지막으로 주방에서 완료를 누르면 상태가 바뀌고 줄이 사라져요. 두 화면이 데이터베이스를 거쳐 이어져 있어서, 진짜로 저장되지 않으면 이 테스트는 통과할 수 없어요." + RUN + CUT)
 
 # ================================================================ part 5
 o = d.page("coffee", P5, "커피 버튼을 누르면 아무것도 없어요")

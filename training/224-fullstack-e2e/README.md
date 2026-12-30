@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.html) · [PDF 받기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.pdf) | [FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.html) · [PDF 받기](https://axroadmap.com/decks/224-fullstack-e2e/fullstack-e2e-slides.pdf) | [FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) | [FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) |
 
 <!-- /curriculum:top -->
 
@@ -25,7 +25,7 @@
 - [React 15강](../222-react-testing)의 Vitest와 [Next.js 21강](../223-next-e2e)의 Playwright가 다시 나와요. 안 들었어도 따라올 수 있게 필요한 만큼 다시 적었어요.
 - `my-pg`와 `my-redis` 컨테이너를 켜요. **켜 둔 `fastapi dev`와 `npm run dev`는 꺼요.** 테스트가 직접 켜고 꺼요.
 - `cafe-api/.env`의 `DSN`에 `dbname=shop_demo`가 있어야 해요.
-- Windows는 Git Bash에서 치고 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
+- Windows는 Git Bash에서 쳐요.
 - 다루지 않아요: GitHub Actions에서 E2E 돌리기, 화면 사진 비교, 로그인을 쿠키로 바꾸기, 배포한 화면 확인하기.
 
 ## 구성
@@ -275,6 +275,8 @@ test("로그인하지 않고 주문하면 안내가 나와요", async ({ page })
 });
 ```
 
+`npx playwright test`를 치면 `3 passed`가 나와요.
+
 ### 6. 가짜 답을 진짜로 바꾸기 (25~28쪽)
 
 `npm run dev`와 서버를 켜고 커피 버튼을 누르면 "찾는 메뉴가 없어요"가 떠요. `curl localhost:8000/menus`의 답에는 `category`가 없어요. 두 서버를 다시 끄고, `App.test.tsx`의 `menus`를 진짜 모양으로 고쳐요.
@@ -306,7 +308,7 @@ const menus = [
   category?: string;
 ```
 
-"조건 지우기" 테스트는 분류 대신 품절 빼기를 써요. 테스트의 셋째 줄과 넷째 줄을 바꿔요.
+"조건 지우기" 테스트는 분류 대신 품절 빼기를 써요. `name: "차"` 버튼을 누르는 줄과 바로 아래 `1개`를 확인하는 줄을 이 두 줄로 바꿔요.
 
 ```tsx
   await userEvent.click(screen.getByLabelText("품절 빼기"));
@@ -344,11 +346,11 @@ npx playwright test
 
 `~/cafe-api`에서 `uv run pytest -q`를, `~/my-cafe`에서 `npx playwright test`를 돌려 견줘 봐요.
 
-실패 메시지 끝에 나오는 `npx playwright show-trace …`를 그대로 복사해서 쳐요. Network에서 `orders`의 상태 코드를 봐요. 다 봤으면 **`db.py`를 원래대로 되돌리고** 네 개가 통과하는지 확인해요.
+실패 메시지 끝에 나오는 `npx playwright show-trace …`를 그대로 복사해서 쳐요. Network의 `orders`는 32쪽과 달리 201이에요. 받았다고 답했는데 저장이 안 된 거예요. 다 봤으면 **`db.py`를 원래대로 되돌리고** 네 개가 통과하는지 확인해요.
 
 ### 변형: 완료한 주문은 다시 안 떠요
 
-주방에서 완료를 누르고, 주방 화면을 새로 열어도 그 주문이 안 나와야 해요. 5번 테스트의 `kitchen.close()` 앞에 이어 써 봐요.
+주방에서 완료를 누르고, 주방 화면을 새로 열어도 그 주문이 안 나와야 해요. 실습 5번에서 쓴 주방 테스트의 `kitchen.close()` 앞에 이어 써 봐요.
 
 - 주문을 하나 더 넣고 `kitchen.reload()`로 새로 연 다음, 다시 로그인해요.
 - `2번 주문`이 보일 때까지 기다린 뒤에 `1번 주문`이 0개인지 봐요. 먼저 0개부터 보면 목록이 오기 전에 통과해 버려요.
@@ -359,7 +361,6 @@ npx playwright test
 | 명령이나 코드 | 하는 일 |
 | --- | --- |
 | `npx playwright test` | 서버 둘을 켜고 E2E를 모두 돌린 다음 끄기 |
-| `npx playwright test -g "주방"` | 이름에 그 글자가 든 테스트만 돌리기 |
 | `npx playwright show-trace 파일` | 실패한 순간의 화면과 요청 보기 |
 | `await browser.newPage()` | 다른 사람의 브라우저 열기 |
 
@@ -373,7 +374,6 @@ npx playwright test
 | `database "shop_e2e" does not exist` | 데이터베이스를 안 만들었어요 | 실습 2번의 `createdb`를 쳐요 |
 | `테스트용 저장소가 아니라서 지우지 않았어요`가 나오며 서버가 안 켜져요 | `.env`의 이름이 `shop_demo`가 아니에요 | `DSN`에 `dbname=shop_demo`가 있는지 봐요 |
 | `Playwright Test did not expect test() to be called here` | Vitest가 `e2e` 폴더를 돌렸어요 | `vite.config.ts`에 `include` 적기 |
-| `waiting for getByLabel('이름')` | 로그인 칸이 없어요 | `App.tsx`에 `<LoginBox />`가 있는지 봐요 |
 
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
@@ -395,6 +395,6 @@ CAFE_API=~/cafe-api node tools/shots.js && python3 tools/gen.py slides && python
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) · [커리큘럼](../README.md) · [다음: FastAPI 26강 · 부하 테스트 →](../225-fastapi-load-test)
 
 <!-- /curriculum:nav -->

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
+| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
 
 <!-- /curriculum:top -->
 
@@ -270,6 +270,6 @@ node ../tools/export.js slides why-local-llm-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
+[← 이전: FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
 
 <!-- /curriculum:nav -->

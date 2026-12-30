@@ -675,6 +675,9 @@
     "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
   },
   "224-fullstack-e2e/fullstack-e2e-slides.pdf": {
-    "htmlSha256": "ed6eff9157a8c15e0e36dbaa83f0298621343995e80af0c8f65d4025199c53dd"
+    "htmlSha256": "b786fed7191484b6e58220e4728f4daf090745cab8a54dce2a84b417a0d27e1b"
+  },
+  "225-fastapi-load-test/fastapi-load-test-slides.pdf": {
+    "htmlSha256": "321a71fadbf6e195fb2aadd22557cd468461d196b17666af07fbe6a77dfc02b2"
   }
 }

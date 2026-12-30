@@ -36,7 +36,7 @@ function saveToken(value) {
   token = value;
 }
 
-// 토큰이 있을 때만 헤더을 줘요
+// 토큰이 있을 때만 헤더를 줘요
 function authHeader() {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
