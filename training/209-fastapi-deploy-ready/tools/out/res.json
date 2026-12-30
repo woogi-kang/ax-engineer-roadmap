@@ -35,17 +35,17 @@
   "before": [
    {
     "cmd": "uv run load.py 1 10 /products/1",
-    "out": "받은 응답      200 10번\n걸린 시간    0.1초, 1초에 69번\n가운데 고객  13ms\n느린 5%      31ms부터",
+    "out": "받은 응답    200 10번\n걸린 시간    0.1초, 1초에 69번\n가운데 고객  13ms\n느린 5%      31ms부터",
     "server": []
    },
    {
     "cmd": "uv run load.py 50 1500 /products/1",
-    "out": "받은 응답      200 1500번\n걸린 시간    7.2초, 1초에 209번\n가운데 고객  233ms\n느린 5%      303ms부터",
+    "out": "받은 응답    200 1500번\n걸린 시간    7.2초, 1초에 209번\n가운데 고객  233ms\n느린 5%      303ms부터",
     "server": []
    },
    {
     "cmd": "uv run load.py 150 1500 /products/1",
-    "out": "받은 응답      200 1019번, 500 250번, ReadError 231번\n걸린 시간    6.7초, 1초에 224번\n가운데 고객  798ms\n느린 5%      1046ms부터",
+    "out": "받은 응답    200 1019번, 500 250번, ReadError 231번\n걸린 시간    6.7초, 1초에 224번\n가운데 고객  798ms\n느린 5%      1046ms부터",
     "server": []
    }
   ],
@@ -66,70 +66,70 @@
   "pool_only": [
    {
     "cmd": "uv run load.py 10 10 /products/1",
-    "out": "받은 응답      200 10번\n걸린 시간    0.0초, 1초에 209번\n가운데 고객  31ms\n느린 5%      39ms부터",
+    "out": "받은 응답    200 10번\n걸린 시간    0.0초, 1초에 209번\n가운데 고객  31ms\n느린 5%      39ms부터",
     "server": []
    },
    {
     "cmd": "uv run load.py 40 40 /products/1",
-    "out": "받은 응답      200 40번\n걸린 시간    0.1초, 1초에 280번\n가운데 고객  91ms\n느린 5%      123ms부터",
+    "out": "받은 응답    200 40번\n걸린 시간    0.1초, 1초에 280번\n가운데 고객  91ms\n느린 5%      123ms부터",
     "server": []
    },
    {
     "cmd": "uv run load.py 60 60 /products/1",
-    "out": "받은 응답      500 40번, 200 20번\n걸린 시간    5.2초, 1초에 11번\n가운데 고객  5140ms\n느린 5%      5211ms부터",
+    "out": "받은 응답    500 40번, 200 20번\n걸린 시간    5.2초, 1초에 11번\n가운데 고객  5140ms\n느린 5%      5211ms부터",
     "server": []
    }
   ],
   "turn": [
    {
     "cmd": "uv run load.py 60 60 /products/1",
-    "out": "받은 응답      200 60번\n걸린 시간    0.2초, 1초에 269번\n가운데 고객  141ms\n느린 5%      198ms부터",
+    "out": "받은 응답    200 60번\n걸린 시간    0.2초, 1초에 269번\n가운데 고객  141ms\n느린 5%      198ms부터",
     "server": []
    },
    {
     "cmd": "uv run load.py 50 1500 /products/1",
-    "out": "받은 응답      200 1500번\n걸린 시간    4.6초, 1초에 325번\n가운데 고객  153ms\n느린 5%      171ms부터",
+    "out": "받은 응답    200 1500번\n걸린 시간    4.6초, 1초에 325번\n가운데 고객  153ms\n느린 5%      171ms부터",
     "server": []
    },
    {
     "cmd": "uv run load.py 150 1500 /products/1",
-    "out": "받은 응답      200 1500번\n걸린 시간    4.5초, 1초에 330번\n가운데 고객  445ms\n느린 5%      486ms부터",
+    "out": "받은 응답    200 1500번\n걸린 시간    4.5초, 1초에 330번\n가운데 고객  445ms\n느린 5%      486ms부터",
     "server": []
    }
   ],
   "client_each": [
    {
     "cmd": "uv run ask.py 50 /delivery-fees",
-    "out": "가장 빠른 답  200  1.1초\n가장 늦은 응답  200  1.3초",
+    "out": "가장 빠른 응답  200  1.1초\n가장 늦은 응답  200  1.3초",
     "server": []
    },
    {
     "cmd": "uv run ask.py 100 /delivery-fees",
-    "out": "가장 빠른 답  200  1.1초\n가장 늦은 응답  200  1.7초",
+    "out": "가장 빠른 응답  200  1.1초\n가장 늦은 응답  200  1.7초",
     "server": []
    }
   ],
   "client_default": [
    {
     "cmd": "uv run ask.py 50 /delivery-fees",
-    "out": "가장 빠른 답  200  1.0초\n가장 늦은 응답  200  2.1초",
+    "out": "가장 빠른 응답  200  1.0초\n가장 늦은 응답  200  2.1초",
     "server": []
    },
    {
     "cmd": "uv run ask.py 100 /delivery-fees",
-    "out": "가장 빠른 답  200  1.0초\n가장 늦은 응답  200  3.1초",
+    "out": "가장 빠른 응답  200  1.0초\n가장 늦은 응답  200  3.1초",
     "server": []
    }
   ],
   "client_one": [
    {
     "cmd": "uv run ask.py 50 /delivery-fees",
-    "out": "가장 빠른 답  200  1.0초\n가장 늦은 응답  200  1.1초",
+    "out": "가장 빠른 응답  200  1.0초\n가장 늦은 응답  200  1.1초",
     "server": []
    },
    {
     "cmd": "uv run ask.py 100 /delivery-fees",
-    "out": "가장 빠른 답  200  1.0초\n가장 늦은 응답  200  1.2초",
+    "out": "가장 빠른 응답  200  1.0초\n가장 늦은 응답  200  1.2초",
     "server": []
    }
   ],
@@ -494,14 +494,14 @@
   "back_no_check": [
    {
     "cmd": "uv run load.py 20 200 /products/1",
-    "out": "받은 응답      200 190번, 500 10번\n걸린 시간    0.6초, 1초에 335번\n가운데 고객  54ms\n느린 5%      95ms부터",
+    "out": "받은 응답    200 190번, 500 10번\n걸린 시간    0.6초, 1초에 335번\n가운데 고객  54ms\n느린 5%      95ms부터",
     "server": []
    }
   ],
   "back_check": [
    {
     "cmd": "uv run load.py 20 200 /products/1",
-    "out": "받은 응답      200 200번\n걸린 시간    0.7초, 1초에 302번\n가운데 고객  62ms\n느린 5%      82ms부터",
+    "out": "받은 응답    200 200번\n걸린 시간    0.7초, 1초에 302번\n가운데 고객  62ms\n느린 5%      82ms부터",
     "server": []
    }
   ],
@@ -582,7 +582,7 @@
   "workers": [
    {
     "cmd": "uv run load.py 150 1500 /products/1",
-    "out": "받은 응답      200 1500번\n걸린 시간    1.6초, 1초에 910번\n가운데 고객  107ms\n느린 5%      424ms부터",
+    "out": "받은 응답    200 1500번\n걸린 시간    1.6초, 1초에 910번\n가운데 고객  107ms\n느린 5%      424ms부터",
     "server": []
    }
   ],
@@ -832,7 +832,7 @@
   ]
  },
  "code": {
-  "load.py": "\"\"\"여러 고객이 동시에 요청을 보내는 상황을 만들고, 응답과 걸린 시간을 재요. 코드는 읽지 않아도 돼요.\n\n사용법: uv run load.py 150 1500 /products/1     고객 150명이 모두 합쳐 1,500번 요청해요\n내 컴퓨터에서 실행한 서버에만 쓰세요.\n\"\"\"\n\nimport asyncio\nimport sys\nimport time\nfrom collections import Counter\n\nimport httpx2\n\npeople, total, path = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]\nanswers, times = Counter(), []\n\n\nasync def customer(client, numbers):\n    for _ in numbers:\n        start = time.perf_counter()\n        try:\n            answers[(await client.get(path)).status_code] += 1\n        except httpx2.HTTPError as error:\n            answers[type(error).__name__] += 1\n        times.append(time.perf_counter() - start)\n\n\nasync def main():\n    numbers = iter(range(total))\n    limits = httpx2.Limits(max_connections=people)\n    async with httpx2.AsyncClient(base_url=\"http://127.0.0.1:8000\", limits=limits, timeout=20) as client:\n        start = time.perf_counter()\n        await asyncio.gather(*[customer(client, numbers) for _ in range(people)])\n        seconds = time.perf_counter() - start\n    times.sort()\n    print(\"받은 응답     \", \", \".join(f\"{answer} {count}번\" for answer, count in answers.most_common()))\n    print(f\"걸린 시간    {seconds:.1f}초, 1초에 {total / seconds:.0f}번\")\n    print(f\"가운데 고객  {times[total // 2] * 1000:.0f}ms\")\n    print(f\"느린 5%      {times[total * 95 // 100] * 1000:.0f}ms부터\")\n\n\nasyncio.run(main())\n",
+  "load.py": "\"\"\"여러 고객이 동시에 요청을 보내는 상황을 만들고, 응답과 걸린 시간을 재요. 코드는 읽지 않아도 돼요.\n\n사용법: uv run load.py 150 1500 /products/1     고객 150명이 모두 합쳐 1,500번 요청해요\n내 컴퓨터에서 실행한 서버에만 쓰세요.\n\"\"\"\n\nimport asyncio\nimport sys\nimport time\nfrom collections import Counter\n\nimport httpx2\n\npeople, total, path = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]\nanswers, times = Counter(), []\n\n\nasync def customer(client, numbers):\n    for _ in numbers:\n        start = time.perf_counter()\n        try:\n            answers[(await client.get(path)).status_code] += 1\n        except httpx2.HTTPError as error:\n            answers[type(error).__name__] += 1\n        times.append(time.perf_counter() - start)\n\n\nasync def main():\n    numbers = iter(range(total))\n    limits = httpx2.Limits(max_connections=people)\n    async with httpx2.AsyncClient(base_url=\"http://127.0.0.1:8000\", limits=limits, timeout=20) as client:\n        start = time.perf_counter()\n        await asyncio.gather(*[customer(client, numbers) for _ in range(people)])\n        seconds = time.perf_counter() - start\n    times.sort()\n    print(\"받은 응답   \", \", \".join(f\"{answer} {count}번\" for answer, count in answers.most_common()))\n    print(f\"걸린 시간    {seconds:.1f}초, 1초에 {total / seconds:.0f}번\")\n    print(f\"가운데 고객  {times[total // 2] * 1000:.0f}ms\")\n    print(f\"느린 5%      {times[total * 95 // 100] * 1000:.0f}ms부터\")\n\n\nasyncio.run(main())\n",
   "s209/cache.py": "import json\n\nimport redis\n\nfrom logs import log\nfrom settings import settings\n\nstore = redis.Redis.from_url(\n    settings.redis_url, decode_responses=True, socket_timeout=1, retry=None\n)\n\n\ndef load(key):\n    try:\n        saved = store.get(key)\n    except redis.RedisError as error:\n        log.warning(\"Redis에서 오류가 났어요 %s\", error)\n        return None\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    try:\n        store.set(key, json.dumps(value), ex=seconds)\n    except redis.RedisError as error:\n        log.warning(\"Redis에서 오류가 났어요 %s\", error)\n\n\ndef forget(key):\n    try:\n        store.delete(key)\n    except redis.RedisError as error:\n        log.warning(\"Redis에서 오류가 났어요 %s\", error)\n\n\ndef count_up(key, seconds):\n    try:\n        with store.pipeline() as pipe:\n            pipe.incr(key)\n            pipe.expire(key, seconds, nx=True)\n            return pipe.execute()[0]\n    except redis.RedisError as error:\n        log.warning(\"Redis에서 오류가 났어요 %s\", error)\n        return 0\n",
   "s209/conftest.py": "from contextlib import nullcontext\n\nimport psycopg\nimport pytest\nimport redis\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nimport cache\nimport chat\nimport jobs\nimport packing\nimport products\nimport receipt\nfrom db import get_conn, open_pool\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn, monkeypatch):\n    def get_test_conn():\n        return conn\n\n    monkeypatch.setattr(settings, \"redis_url\", \"redis://localhost:6379/1\")\n    store = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n    store.flushdb()\n    monkeypatch.setattr(cache, \"store\", store)\n    monkeypatch.setattr(jobs, \"store\", store)\n    app.dependency_overrides[get_conn] = get_test_conn\n    app.dependency_overrides[open_pool] = lambda: None\n    monkeypatch.setattr(products, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(receipt, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(packing, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(chat, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(packing, \"SECONDS\", 1)\n    with TestClient(app) as client:\n        yield client\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"shop-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"shop-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef customer(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef admin(client, conn):\n    headers = login(client, \"관리자\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"관리자\",))\n    return headers\n",
   "s209/db.py": "import asyncio\n\nfrom fastapi import Depends\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nPRODUCT_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, product_id AS \"productId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn=Depends(wait_turn, scope=\"function\")):\n    with connect() as conn:\n        yield conn\n",

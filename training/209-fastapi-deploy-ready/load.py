@@ -33,7 +33,7 @@ async def main():
         await asyncio.gather(*[customer(client, numbers) for _ in range(people)])
         seconds = time.perf_counter() - start
     times.sort()
-    print("받은 응답     ", ", ".join(f"{answer} {count}번" for answer, count in answers.most_common()))
+    print("받은 응답   ", ", ".join(f"{answer} {count}번" for answer, count in answers.most_common()))
     print(f"걸린 시간    {seconds:.1f}초, 1초에 {total / seconds:.0f}번")
     print(f"가운데 고객  {times[total // 2] * 1000:.0f}ms")
     print(f"느린 5%      {times[total * 95 // 100] * 1000:.0f}ms부터")
