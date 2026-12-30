@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { advanced, lessons, projects } from "@/lib/ax";
+import { postHref, posts } from "@/lib/blog";
 import { load, news } from "@/lib/content";
 import { changedOn, changedSince, latest } from "@/lib/lastmod";
 import { library } from "@/lib/library";
@@ -42,9 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fails = lib.fails.map((f) => [`/library/failures/${f.id}/`, lib.failMeta.checked] as const);
   const templates = rm.templates.map((t) => [`/library/templates/${t.slug}/`, changedOn(t.path)] as const);
   const updates = content.updates.map((u) => [`/updates/${u.dir}/`, changedSince(u.date, `training/updates/${u.dir}/README.md`)] as const);
+  const blog = posts().map((p) => [postHref(p), p.updated ?? p.date] as const);
 
   const dates = (rows: ReadonlyArray<readonly [string, string | null | undefined]>) => rows.map(([, d]) => d);
-  const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...cases, ...pub, ...fails, ...templates, ...updates];
+  const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...cases, ...pub, ...fails, ...templates, ...updates, ...blog];
 
   add("/", news()[0]?.date);
   list("/roadmap/", dates(topics));
@@ -60,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   list("/library/templates/", dates(templates));
   add("/library/jobs/", changedOn("research/hiring-signals.json", "research/hiring-additions.json"));
   add("/updates/", news()[0]?.date);
+  list("/blog/", dates(blog));
   list("/lectures/projects/", dates(minis));
   add("/ax/lab/");
   add("/ax/workbench/");

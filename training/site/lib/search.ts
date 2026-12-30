@@ -1,5 +1,6 @@
 import { lessons, projects, advanced } from "./ax";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
+import { postHref, posts } from "./blog";
 import { load } from "./content";
 import { roadmap, readRm } from "./roadmap";
 import { MORE_LINKS, LIB_GROUP, LIB_HREF, LIB_NAME, stageShort } from "./site";
@@ -57,5 +58,6 @@ export function searchItems(): SearchItem[] {
     ...r.templates.map((t) => ({ t: t.t, s: LIB_NAME.templates, h: `/library/templates/${t.slug}/`, k: t.when })),
     ...glossary().map((g) => ({ t: plain(g.term), s: "용어 사전", h: `/glossary/#${g.id}`, k: plain(g.mean) })),
     ...updates.map((u) => ({ t: u.title, s: `소식 · ${u.date}`, h: `/updates/${u.dir}/`, k: u.summary })),
+    ...posts().map((p) => ({ t: p.title, s: `블로그 · ${p.category}`, h: postHref(p), k: p.summary })),
   ];
 }

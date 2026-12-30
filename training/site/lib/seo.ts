@@ -86,6 +86,10 @@ export type PageMetaOptions = {
   section?: string;
   tags?: string[];
   noindex?: boolean;
+  /** 글쓴이 GitHub 아이디. 없으면 사이트 저작권자예요 */
+  author?: string;
+  /** 이 화면에서 구독할 RSS. alternates는 화면 값이 레이아웃 값을 통째로 덮어써서 여기서 같이 넣어요 */
+  feed?: { url: string; title: string };
 };
 
 /** 페이지별 canonical, Open Graph, Twitter Card, robots 메타데이터를 일관되게 만들어요. */
@@ -126,7 +130,7 @@ export function pageMeta(opts: PageMetaOptions): Metadata {
           ...(opts.modifiedTime ? { modifiedTime: isoDate(opts.modifiedTime) } : {}),
           ...(opts.section ? { section: opts.section } : {}),
           ...(opts.tags?.length ? { tags: opts.tags } : {}),
-          authors: [COPYRIGHT],
+          authors: [opts.author ?? COPYRIGHT],
         }
       : {
           ...baseOg,
@@ -138,7 +142,7 @@ export function pageMeta(opts: PageMetaOptions): Metadata {
     description,
     ...(opts.keywords?.length ? { keywords: opts.keywords } : {}),
     // 페이지가 alternates를 적으면 layout의 값이 통째로 바뀌어서 RSS 주소도 여기에 같이 적어요.
-    alternates: { canonical, types: FEED_TYPES },
+    alternates: { canonical, types: opts.feed ? { "application/rss+xml": [...FEED_TYPES["application/rss+xml"], opts.feed] } : FEED_TYPES },
     openGraph,
     twitter: {
       card: "summary_large_image",
@@ -304,6 +308,7 @@ export function articleJsonLd(opts: {
   dateModified?: string | null;
   section?: string;
   keywords?: string[];
+  author?: { name: string; url: string };
 }) {
   return {
     "@context": "https://schema.org",
@@ -315,7 +320,7 @@ export function articleJsonLd(opts: {
     inLanguage: "ko",
     isAccessibleForFree: true,
     license: LICENSE_URL,
-    author: providerRef,
+    author: opts.author ? { "@type": "Person", ...opts.author } : providerRef,
     publisher: providerRef,
     image: absUrl(opts.image ?? DEFAULT_OG_IMAGE),
     ...(opts.datePublished ? { datePublished: isoDate(opts.datePublished) } : {}),
