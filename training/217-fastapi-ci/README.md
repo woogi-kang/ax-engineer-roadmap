@@ -222,7 +222,7 @@ gh pr checks --watch
 `uv sync` 줄과 `pytest` 줄 사이에는 테이블과 비밀 키를 만드는 단계를 추가해요.
 
 ```yaml
-      - name: 표 만들기
+      - name: 테이블 만들기
         run: |
           for file in shop.sql indexes.sql photos.sql photos_status.sql; do
             psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d shop_test -f $file
@@ -364,7 +364,7 @@ ruff는 코드를 실행하지 않고 안 쓰는 `import`나 정의하지 않은
 | --- | --- | --- |
 | Actions 탭에 아무것도 나오지 않아요 | 워크플로 폴더 이름이 달라요 | 파일을 `.github/workflows/`로 옮기기 |
 | `Connection refused`, 5432 | `services`나 `--health-cmd` 줄이 없어요 | `postgres`의 `options` 확인하기 |
-| `relation "photos" does not exist` | 워크플로의 목록에 SQL 파일이 빠졌어요 | `표 만들기` 단계에 파일 이름 추가하기 |
+| `relation "photos" does not exist` | 워크플로의 목록에 SQL 파일이 빠졌어요 | `테이블 만들기` 단계에 파일 이름 추가하기 |
 | `repository name must be lowercase` | 아이디나 레포 이름에 대문자가 있어요 | `tags`에 소문자로 직접 적기 |
 | `docker compose pull`이 `denied` | 이미지가 비공개예요 | 공개로 바꾸거나 `docker login ghcr.io` 실행하기 |
 | 병합 규칙의 목록에 `test`가 없어요 | 최근 7일 안에 통과한 적이 없어요 | 워크플로를 먼저 한 번 통과시키기 |

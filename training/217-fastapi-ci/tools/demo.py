@@ -124,7 +124,7 @@ lab.put("Dockerfile", ".dockerignore")
 i, j = END.index("    services:"), END.index("    env:\n      DSN")
 k, l_ = END.index("    env:\n      DSN"), END.index("    steps:")
 SERVICES, ENV = END[i:j], END[k:l_]
-SQL = END[END.index("      - name: 표 만들기"):END.index("      - run: echo")]
+SQL = END[END.index("      - name: 테이블 만들기"):END.index("      - run: echo")]
 KEY = '      - run: echo "SECRET_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"\n'
 IMAGE = END[END.index("\n  image:"):]
 ONLY = END.replace(IMAGE, "\n")

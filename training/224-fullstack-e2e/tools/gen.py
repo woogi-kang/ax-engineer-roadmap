@@ -233,11 +233,11 @@ HL = LB[LB.index("  async function handleLogin"):LB.index("  if (name)")].rstrip
 c1 = ts(96, 190, 1080, "\n".join(l[2:] for l in HL.split("\n")), "LoginBox.tsx", 25, "my-shop › src › components", lh=1.36)
 o.append(c1.html())
 o += [c1.box(1, None, "new URLSearchParams({ username, password })", OR), c1.box(2, None, "saveToken(data.access_token)", SRV)]
-s_, h_ = shot("login", 1180, 190, 644, (180, 420, 1340, 960))
+s_, h_ = shot("login", 1206, 190, 618, (180, 420, 1340, 960))
 o.append(s_)
-o.append(note_box(1180, 190 + h_ + 40, 644, "13강의 " + m("/token", API) + "은 JSON 대신 " + b("폼 형식", OR) + "으로 받아요.", OR, 1, 33))
-o.append(note_box(1180, 190 + h_ + 190, 644, "받은 토큰은 " + m("token.ts", SRV) + "에 저장해요.", SRV, 2, 33))
-c2 = ts(1180, 190 + h_ + 290, 644, "<LoginBox />\n<ProductList onAdd={handleAdd} />", "App.tsx", 27, "src")
+o.append(note_box(1206, 190 + h_ + 40, 618, "13강의 " + m("/token", API) + "은 JSON 대신 " + b("폼 형식", OR) + "으로 받아요.", OR, 1, 33))
+o.append(note_box(1206, 190 + h_ + 190, 618, "받은 토큰은 " + m("token.ts", SRV) + "에 저장해요.", SRV, 2, 33))
+c2 = ts(1206, 190 + h_ + 290, 618, "<LoginBox />\n<ProductList onAdd={handleAdd} />", "App.tsx", 27, "src")
 o.append(f'<div{rise(3)} style="position:absolute;left:0;top:0">{c2.html()}</div>')
 d.save("loginbox", o, "받아 둔 LoginBox를 App.tsx의 상품 목록 위에 추가해요. import 한 줄과 태그 한 줄이면 돼요. LoginBox의 코드에서는 두 곳을 봐요. 첫째는 요청 형식이에요. 13강의 로그인은 OAuth2PasswordRequestForm을 써서 JSON 대신 폼 형식으로 받아요. body에 URLSearchParams를 넣으면 브라우저가 폼 형식으로 보내요. 비밀번호가 틀리면 서버가 보낸 이름이나 비밀번호가 달라요라는 메시지를 그대로 보여 줘요. 둘째는 로그인에 성공했을 때예요. 받은 토큰을 token.ts에 저장하고 이름을 화면에 보여 줘요.")
 

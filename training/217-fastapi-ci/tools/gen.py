@@ -50,7 +50,7 @@ def btn(x, y, w, t, color, fg="#FFFFFF", order=None, h=64):
     return f'<div{fade(order) if order else ""} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:10px;background:{color};display:flex;align-items:center;justify-content:center">' + p(f"font-size:27px;font-weight:700;color:{fg}", t) + "</div>"
 
 
-NAMES = {"actions/checkout@v7": "코드 받기", "uv --version": "uv 준비", "uv sync --locked": "uv sync", "표 만들기": "표 만들기", "uv run pytest -q": "uv run pytest"}
+NAMES = {"actions/checkout@v7": "코드 받기", "uv --version": "uv 준비", "uv sync --locked": "uv sync", "테이블 만들기": "테이블 만들기", "uv run pytest -q": "uv run pytest"}
 
 
 def jobsteps(name, x, y, w, lh=62, order=1, job="test"):
@@ -202,7 +202,7 @@ ns = log("no_sql")
 t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("err", next(l for l in ns if "UndefinedTable" in l)), ("dim", "… (생략)"), ("err", ns[-1])], 30, "SQL 파일을 실행하지 않았을 때", lh=1.7)
 o.append(t1.html())
 o.append(t1.box(1, 1, 'relation "users" does not exist', RED))
-c1 = C(96, t1.top + t1.h + 36, 1130, seg("      - name: 표 만들기", "      - run: echo"), "test.yml, uv sync 다음", 20, lh=1.73, lang="yml", attrs=fade(2))
+c1 = C(96, t1.top + t1.h + 36, 1130, seg("      - name: 테이블 만들기", "      - run: echo"), "test.yml, uv sync 다음", 20, lh=1.73, lang="yml", attrs=fade(2))
 o.append(c1.html())
 o.append(c1.box(3, 3, "ON_ERROR_STOP=1", OR))
 o.append(note_box(1280, c1.top + 10, 544, "지금까지 쓴 SQL 파일 네 개를 " + b("배운 순서대로", DB) + " 실행해요. photos는 products가 있어야 만들어져요.", DB, 2, 32))
@@ -392,7 +392,7 @@ yy = 700
 o.append(note_box(96, yy, 830, "22강의 " + m("photos_status.sql", DB) + "은 기본값이 있는 열을 추가해요. 이전 코드와 새 코드가 모두 동작해요.", SRV, 2, 35))
 o.append(note_box(990, yy, 834, "열은 " + b("두 번에 나눠", OR) + " 지워요. 그 열을 쓰지 않는 코드를 먼저 배포하고, 며칠 뒤에 열을 지워요.", OR, 3, 35))
 o.append(caption(yy + 190, "테이블을 바꾸는 SQL은 새 이미지를 실행하기 전에 직접 실행해요", 4, size=38))
-d.save("tables", o, "이미지는 태그만 바꾸면 이전 버전으로 돌아가지만, 데이터베이스는 하나라서 바뀐 상태 그대로예요. 그래서 테이블은 이전 코드와 새 코드가 모두 동작하도록 바꿔요. 기본값이 있는 열을 추가하면 이전 코드에 영향이 없지만, 열의 이름을 바꾸거나 지우면 이전 코드에서 오류가 나요. 배포하는 동안에는 이전 서버와 새 서버가 잠깐 함께 실행되기도 하니, 되돌릴 일이 없어도 이 규칙을 지켜요. 오늘 만든 흐름에서는 실제 데이터베이스에 SQL을 자동으로 실행하지 않아요. compose도 대신해 주지 않으니 새 이미지를 실행하기 전에 직접 실행해요. 테스트용 데이터베이스에서는 워크플로의 표 만들기 단계가 SQL을 실행해요. 14강의 Alembic을 쓰면 어디까지 적용했는지 데이터베이스에 기록돼서 관리하기 쉬워요.")
+d.save("tables", o, "이미지는 태그만 바꾸면 이전 버전으로 돌아가지만, 데이터베이스는 하나라서 바뀐 상태 그대로예요. 그래서 테이블은 이전 코드와 새 코드가 모두 동작하도록 바꿔요. 기본값이 있는 열을 추가하면 이전 코드에 영향이 없지만, 열의 이름을 바꾸거나 지우면 이전 코드에서 오류가 나요. 배포하는 동안에는 이전 서버와 새 서버가 잠깐 함께 실행되기도 하니, 되돌릴 일이 없어도 이 규칙을 지켜요. 오늘 만든 흐름에서는 실제 데이터베이스에 SQL을 자동으로 실행하지 않아요. compose도 대신해 주지 않으니 새 이미지를 실행하기 전에 직접 실행해요. 테스트용 데이터베이스에서는 워크플로의 테이블 만들기 단계가 SQL을 실행해요. 14강의 Alembic을 쓰면 어디까지 적용했는지 데이터베이스에 기록돼서 관리하기 쉬워요.")
 
 o = d.page("more", P6, "팀이 커지면 추가하는 자동 작업")
 MORE = [("코드 검사", "ruff로 안 쓰는 import와 정의하지 않은 이름을 테스트보다 먼저 찾아요", CLI), ("패키지 캐시", "setup-uv가 받은 패키지를 저장해 둬서 다음 실행은 더 빨라요", SRV), ("버전 올리기", "Dependabot이 새 버전으로 바꾸는 PR을 올리면 우리 테스트로 확인해요", PUR), ("화면 테스트", "브라우저를 조작하는 테스트도 PR마다 실행해요. 25강에서 만들어요", OR), ("알림", "main에서 테스트가 실패하면 팀 채팅에 알리고 가장 먼저 고쳐요", RED)]
@@ -403,7 +403,7 @@ for k, (n, s_, c_) in enumerate(MORE):
 o.append(caption(910, "PR마다 테스트를 실행하는 것부터 시작하고, 나머지는 필요할 때 추가해요", 4, size=38))
 d.save("more", o, "오늘 만든 워크플로에 이런 작업을 하나씩 더해요. 코드 검사는 몇 초면 끝나니 맨 앞에서 실행해요. setup-uv에는 받은 패키지를 저장해 두고 다시 쓰는 기능이 처음부터 켜져 있어요. Dependabot은 GitHub의 기능이고, 우리가 쓰는 패키지에 새 버전이 나오면 PR을 올려요. 이 PR에서도 테스트가 실행되니 결과를 보고 병합해요. 결과가 나오는 데 10분이 넘으면 기다리지 않는 사람이 늘어서, 오래 걸리는 테스트는 병합한 뒤에 따로 실행하기도 해요.")
 
-d.trouble([("Actions 탭에 아무것도 안 나와요", "폴더 이름이 달라요", ".github/workflows/ 안에 두기"), ("Field required (dsn, secret_key)", "러너에는 .env가 없어요", "env와 비밀 키 만드는 줄 추가하기"), ("Connection refused, 5432", "services나 --health 줄이 없어요", "postgres의 options 확인하기"), ('relation "photos" does not exist', "목록에 SQL 파일이 빠졌어요", "표 만들기 단계에 파일 이름 추가하기"),
+d.trouble([("Actions 탭에 아무것도 안 나와요", "폴더 이름이 달라요", ".github/workflows/ 안에 두기"), ("Field required (dsn, secret_key)", "러너에는 .env가 없어요", "env와 비밀 키 만드는 줄 추가하기"), ("Connection refused, 5432", "services나 --health 줄이 없어요", "postgres의 options 확인하기"), ('relation "photos" does not exist', "목록에 SQL 파일이 빠졌어요", "테이블 만들기 단계에 파일 이름 추가하기"),
            ("repository name must be lowercase", "아이디나 레포 이름에 대문자가 있어요", "tags에 소문자로 직접 적기"), ("denied (docker compose pull)", "이미지가 비공개예요", "Change visibility 또는 docker login"), ("병합 규칙 목록에 test가 없어요", "최근 7일 안에 통과한 적이 없어요", "워크플로를 먼저 한 번 통과시키기")],
           "오늘 실습에서 자주 나는 오류예요. Actions 탭에 아무것도 없으면 파일 위치부터 확인해요. 폴더 이름은 점으로 시작하는 .github이고, workflows에는 끝에 s가 있어요. yml의 들여쓰기가 틀리면 Actions 탭에 워크플로 파일이 잘못됐다는 오류가 나와요. 이미지 이름에 대문자가 있으면 이미지를 만드는 단계에서 실패해요. 이때는 github.repository 자리에 소문자로 아이디/shop-api를 직접 적어요. pull에서 denied가 나오면 이미지가 아직 비공개이거나 이름이 틀린 거예요.")
 d.recap([("PR마다 자동으로 테스트할 때", "on: pull_request", ".github/workflows/test.yml", CLI),

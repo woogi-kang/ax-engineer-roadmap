@@ -171,10 +171,10 @@ TS = FIRST[FIRST.index("    @task(6)"):].rstrip()
 c1 = C(96, 196, 1140, "\n".join(l[4:] for l in TS.split("\n")), "locustfile.py", 25, lh=1.5)
 o.append(c1.html())
 o += [c1.box(1, None, "@task(6)", CLI), c1.box(1, None, "@task(3)", CLI), c1.box(1, None, "@task(1)", SRV), c1.box(2, None, 'name="/products/{id}"', OR)]
-o.append(say(1250, 206, "열 번에 실행하는 횟수", INK, 34, 574, 1))
+o.append(say(1272, 206, "열 번에 실행하는 횟수", INK, 34, 552, 1))
 for k, (n_, t_, c_) in enumerate(((6, "상품 목록 보기", CLI), (3, "상품 하나 보기", CLI), (1, "주문하고 내 주문 보기", SRV))):
-    o.append(block(1250, 276 + k * 84, 46 * n_ + 8, 62, str(n_), c_, 1, 30)); o.append(say(1250 + 46 * n_ + 26, 284 + k * 84, t_, INK, 29, None, 1))
-o.append(note_box(1250, 570, 574, "번호가 든 주소는 " + b("이름 하나로", OR) + " 묶어요. 묶지 않으면 상품마다 결과가 따로 나와요.", OR, 2, 33))
+    o.append(block(1272, 276 + k * 84, 46 * n_ + 8, 62, str(n_), c_, 1, 30)); o.append(say(1272 + 46 * n_ + 26, 284 + k * 84, t_, INK, 29, None, 1))
+o.append(note_box(1272, 570, 552, "번호가 든 주소는 " + b("이름 하나로", OR) + " 묶어요. 묶지 않으면 상품마다 결과가 따로 나와요.", OR, 2, 33))
 yy = c1.top + c1.h + 44
 o.append(caption(yy, "이 비율은 실제 서버 로그에서 주소별 요청 수를 세어 맞춰요", 3, size=40))
 d.save("weights", o, "@task 옆의 숫자는 그 함수를 고르는 비율이에요. 6, 3, 1이면 열 번에 여섯 번은 상품 목록을 보고, 세 번은 상품을 하나 열어 보고, 한 번은 주문해요. 주문한 고객은 내 주문 목록도 봐요. 여기 적은 비율은 짐작으로 정한 값이에요. 운영 중인 쇼핑몰이라면 19강에서 남긴 서버 로그에서 주소마다 몇 번씩 요청이 왔는지 세어서 맞춰요. name은 결과를 묶는 이름이에요. products/1, products/2를 따로 세면 결과가 여러 줄로 나뉘고, 한 줄에 몇 번 안 되는 숫자로는 판단하기 어려워요.")
