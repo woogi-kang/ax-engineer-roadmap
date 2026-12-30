@@ -48,16 +48,17 @@
 
 ## 핵심 개념
 
-```
-office.csv ──▶ X = office[["area"]]   (200, 1) 표
-               y = office["price"]    (200,)   한 줄
-                    │
-model = LinearRegression()   빈 모델 (붕어빵 틀로 찍은 붕어빵)
-model.fit(X, y)              오차 제곱 합이 가장 작은 직선을 한 번에 계산
-                    │
-coef_ 465.67  intercept_ 4727.98     (데이터 분석 3강의 정답 450, 5000)
-                    │
-model.predict(표) ──▶ 예측 ──▶ 채점(정답, 예측): MAE 2,510  RMSE 4,207  R² 0.80
+```mermaid
+flowchart TB
+    O["office.csv"] --> X["X = office[[#quot;area#quot;]]<br/>(200, 1) 표"]
+    O --> Y["y = office[#quot;price#quot;]<br/>(200,) 한 줄"]
+    M["model = LinearRegression()<br/>빈 모델 (붕어빵 틀로<br/>찍은 붕어빵)"]
+    X --> F["model.fit(X, y)<br/>오차 제곱 합이 가장 작은<br/>직선을 한 번에 계산"]:::hot
+    Y --> F
+    M --> F
+    F --> C["coef_ 465.67, intercept_ 4727.98<br/>데이터 분석 3강의 정답은 450, 5000"]
+    C -->|"model.predict(표)"| P["예측"]
+    P -->|"채점(정답, 예측)"| S["MAE 2,510<br/>RMSE 4,207<br/>R² 0.80"]
 ```
 
 - 선형 회귀는 `가격 = w × 면적 + b`의 직선을 찾아요. `LinearRegression`은 오차 제곱 합이 가장 작은 w와 b를 한 번에 계산해요. 조금씩 고쳐 가며 찾는 방법은 2강에서 봐요. w는 면적이 1 늘 때 오르는 가격, b는 면적이 0일 때의 가격이에요.

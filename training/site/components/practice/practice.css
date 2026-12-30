@@ -41,6 +41,10 @@
 .pc-ed .tok-typeName, .pc-ed .tok-className, .pc-ed .tok-namespace { color: var(--syn-type); }
 .pc-ed .tok-punctuation, .pc-ed .tok-operator { color: var(--syn-pn); }
 .pc-html { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+/* 고치는 코드가 미리보기보다 길어요. 코드 한 칸과 미리보기 한 칸이면 코드에 더 줘요. */
+@container lesson (width >= 760px) {
+  .pc-html:has(> .pc-ed:first-child + iframe:last-child) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
 .pc-html .pc-ed { min-width: 0; }
 .pc-html .cm-editor { height: 100%; }
 .pc-html .tok-typeName, .pc-html .tok-tagName { color: var(--syn-kw); }

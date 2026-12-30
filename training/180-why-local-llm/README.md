@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
+| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
 
 <!-- /curriculum:top -->
 
@@ -43,10 +43,17 @@
 
 ## 핵심 개념
 
-```
-챗봇 사이트   내 컴퓨터 ──질문──▶ 회사 서버의 모델 ──답──▶ 내 컴퓨터
-로컬 LLM      Ollama 라이브러리 ──모델 파일(한 번)──▶ 내 컴퓨터
-              내 컴퓨터 안에서 질문하고 답해요
+```mermaid
+flowchart TB
+    subgraph S["챗봇 사이트"]
+        direction LR
+        A["내 컴퓨터"] -->|"질문"| B["회사 서버의 모델"] -->|"답"| C["내 컴퓨터"]
+    end
+    subgraph L["로컬 LLM"]
+        direction LR
+        O["Ollama 라이브러리"] -->|"모델 파일 (한 번)"| P["내 컴퓨터<br/>안에서 질문하고 답해요"]:::hot
+    end
+    S ~~~ L
 ```
 
 - **LLM**은 글을 이어 쓰는 모델이에요. 답을 만드는 원리는 다음 과목인 LLM API와 프롬프팅 1강에서 봐요.
@@ -270,6 +277,6 @@ node ../tools/export.js slides why-local-llm-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
+[← 이전: FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
 
 <!-- /curriculum:nav -->

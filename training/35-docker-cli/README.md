@@ -51,14 +51,14 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 
 ### 명령 지도
 
-```
-Docker Hub ── docker pull ──▶ 이미지 postgres:18 (붕어빵 틀)
-                                   │ docker run
-                                   ▼
-내 폴더 ~/shop-demo ── docker cp / exec -i < ──▶ 컨테이너 my-pg (붕어빵) ◀── docker exec -it
-  ├ shop_demo.sql                                   │ /var/lib/postgresql
-  └ compose.yaml ── docker compose up -d            ▼
-                                              볼륨 pgdata (붕어빵 밖 보관함)
+```mermaid
+flowchart LR
+    H["Docker Hub"] -->|"docker pull"| I["이미지 postgres:18<br/>붕어빵 틀"]
+    I -->|"docker run"| C["컨테이너 my-pg<br/>붕어빵"]:::hot
+    F["내 폴더 ~/shop-demo<br/>shop_demo.sql"] -->|"docker cp<br/>exec -i #lt;"| C
+    Y["compose.yaml"] -->|"docker compose up -d"| C
+    T["내 터미널"] -->|"docker exec -it"| C
+    C -->|"/var/lib/<br/>postgresql"| V[("볼륨 pgdata<br/>붕어빵 밖 보관함")]
 ```
 
 ### SQL 파일을 컨테이너에 건네는 두 방법

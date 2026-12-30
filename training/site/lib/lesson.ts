@@ -185,7 +185,8 @@ function parseFlowDiagram(text: string): ParsedFlow | null {
     lines.slice(1).every((l) => /^\s*[├└]─\s+/.test(l))
   ) {
     const firstSteps = splitHorizontalLine(lines[0]);
-    if (firstSteps && firstSteps.length >= 2) {
+    // 줄기에서 갈라지는 그림(─┬)은 한 줄로 펴면 갈래가 사라져서 원문을 보여요.
+    if (firstSteps && firstSteps.length >= 2 && !/[┬┴┼]/.test(lines[0])) {
       const subItems = lines
         .slice(1)
         .map((l) => l.replace(/^\s*[├└]─\s+/, "").replace(/\s{2,}/g, " — ").trim());
@@ -226,6 +227,8 @@ function parseFlowDiagram(text: string): ParsedFlow | null {
     }
   }
   if (cuts.length < 1 || cuts.length > 4) return null;
+  // 어느 줄이든 글자가 칸 경계에 걸리면 낱말이 잘려요. 되돌아오는 화살표(◀)도 카드로는 못 그려요. 이럴 때는 원문을 보여요.
+  if (/◀/.test(text) || lines.some((l) => cuts.some(([s, e]) => !/^[\s─▶]*$/.test(sliceByWidth(l, s, e))))) return null;
 
   const ranges: [number, number][] = [];
   let prev = 0;

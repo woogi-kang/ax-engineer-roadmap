@@ -1,8 +1,13 @@
 /* 강의 화면(/chapters/, /extras/)의 탭 안쪽: 강의, 슬라이드, 실습, 확인 문제.
    틀(띠, 과목 목차, 차례)은 reading-frame.css, 탭 줄은 chapter-tabs.css에 있어요.
-   값은 tokens.css 이름만 써요. 글로 읽는 부분은 같은 폭(--w-read)과 같은 왼쪽 선에 맞춰요. */
+   값은 tokens.css 이름만 써요. 모두 같은 왼쪽 선에서 시작해요. 코드, 표, 그림, 실습은 칸(--w-wide)을 다 쓰고,
+   이어지는 글은 칸이 넓을 때만 --w-prose에서 줄을 바꿔요. */
 .chapter-reading { min-width: 0; overflow-wrap: anywhere; }
-.chapter-reading > :is(#panel-lesson, #panel-steps) { max-width: var(--w-read); }
+.chapter-reading > [role="tabpanel"] { container: lesson / inline-size; }
+/* 칸과 글줄의 폭이 비슷하면 오른쪽 끝이 어긋나 보여서, 100px 넘게 차이 날 때만 글줄을 줄여요. */
+@container lesson (width >= 960px) {
+  .lesson .prose > :is(p, ul, ol, blockquote), .lesson-show > :not(section), .deck-notes p, .fold-b, .qz-ask, .qz-fb p, .pc > p, .practice .pc-lead, #interactive :is(p, h2) { max-width: var(--w-prose); }
+}
 
 /* 슬라이드: 화면, 이전과 다음, 크게 보기와 받기, 발표자 노트, 목차 */
 .chapter-reading .player { margin-top: 28px; border: 1px solid var(--line); box-shadow: none; }
@@ -34,6 +39,8 @@
 .lesson .prose { font-size: var(--fs-read); line-height: var(--lh-read); color: var(--sub); }
 .lesson .prose :is(h2, h3, h4, strong, b, th) { color: var(--ink); }
 .lesson .prose p { margin: 0 0 18px; }
+/* 첫 제목이 숨겨진 글은 위 칸과 붙지 않게 띄워요 */
+.lesson .prose .lesson-hide + :is(p, ul, ol, .table-wrap) { margin-top: var(--sp-6); }
 .lesson .prose li { margin: 6px 0; }
 .lesson .prose .table-wrap { margin: var(--sp-4) 0 var(--sp-6); }
 .lesson .prose .table-wrap td { color: var(--sub); line-height: 1.55; }

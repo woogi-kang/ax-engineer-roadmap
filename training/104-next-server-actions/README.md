@@ -47,16 +47,12 @@
 
 ## 핵심 개념
 
-```
-브라우저 /admin              Next 서버                          data/menus.json
-┌─────────────────┐  POST   ┌───────────────────────────┐ 쓰기 ┌──────────────┐
-│ <form action=   │ ──────▶ │ createMenu(formData)      │ ───▶ │ [ ... 5번 ]  │
-│   {createMenu}> │         │   "use server"            │      └──────────────┘
-│ name · price    │ ◀────── │   addMenu · updateTag     │
-└─────────────────┘ 새 화면 └───────────────────────────┘
-                                 │ 공지는 그대로
-                                 ▼
-                         파이썬 서버 :8000 /api/notice.json
+```mermaid
+flowchart LR
+    B["브라우저 /admin<br/>form action={createMenu}<br/>name, price"] -->|"POST"| S["Next 서버<br/>createMenu(formData)<br/>#quot;use server#quot;"]:::hot
+    S -->|"쓰기"| D[("data/menus.json<br/>5번 메뉴까지")]
+    S -->|"addMenu, updateTag<br/>뒤에 새 화면"| B
+    S -->|"공지는 그대로"| P["파이썬 서버 :8000<br/>/api/notice.json"]
 ```
 
 - Server Action은 Next 서버에서 도는 `async` 함수예요. 폼의 `action`에 넣으면 누를 때 브라우저가 POST를 보내고, Next가 그 함수를 불러 줘요. 브라우저는 함수 몸통 대신 번호(`$ACTION_ID_...`)만 받아요.

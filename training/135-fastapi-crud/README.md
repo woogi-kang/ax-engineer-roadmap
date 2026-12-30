@@ -43,11 +43,21 @@
 
 ## 핵심 개념
 
-```
-관리 화면(손님)                                  서버(main.py)
-  더하기  ── POST   /menus          ──▶   create_menu   ─ menus.append(new)   ─▶ 201
-  바꾸기  ── PUT    /menus/2        ──▶   replace_menu  ─ menu.update(...)    ─▶ 200
-  내리기  ── DELETE /menus/4        ──▶   delete_menu   ─ menus.remove(menu)  ─▶ 204
+```mermaid
+flowchart LR
+    subgraph C["관리 화면 (손님)"]
+        A1["더하기"]
+        A2["바꾸기"]
+        A3["내리기"]
+    end
+    subgraph S["서버 (main.py)"]
+        B1["create_menu<br/>menus.append(new)"]
+        B2["replace_menu<br/>menu.update(...)"]
+        B3["delete_menu<br/>menus.remove(menu)"]
+    end
+    A1 -->|"POST /menus"| B1 --> R1["201"]
+    A2 -->|"PUT /menus/2"| B2 --> R2["200"]
+    A3 -->|"DELETE /menus/4"| B3 --> R3["204"]
 ```
 
 ### 메뉴를 바꿀 때마다 왜 코드를 고치면 안 되나요?

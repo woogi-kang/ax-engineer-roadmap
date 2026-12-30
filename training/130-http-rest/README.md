@@ -47,10 +47,12 @@
 
 ## 핵심 개념
 
-```
-손님(curl, 브라우저, fetch)                      서버(nginx, http.server, Next, FastAPI)
-        ── 요청: POST /orders + 헤더 + 본문 ──────▶
-        ◀────── 응답: 201 Created + 헤더 + 본문 ──
+```mermaid
+sequenceDiagram
+    participant C as 손님<br/>curl, 브라우저, fetch
+    participant S as 서버<br/>nginx, http.server, Next, FastAPI
+    C->>S: 요청: POST /orders + 헤더 + 본문
+    S-->>C: 응답: 201 Created + 헤더 + 본문
 ```
 
 - 요청 하나에 응답 하나예요. 손님과 서버가 무엇이든 오가는 말의 모양은 같아요. 그 약속이 HTTP(HyperText Transfer Protocol)예요.
