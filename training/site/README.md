@@ -29,6 +29,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 
 저장소 루트에 로드맵과 강의 자료를 함께 체크아웃해요. 사이트의 작업 디렉터리는 `training/site`, 빌드 명령은 `npm run build`, 결과 폴더는 작업 디렉터리 기준 `out`이에요. Node.js 26을 사용하세요. Pages 환경에서는 Python으로 퀴즈 정답을 실행하는 단계만 건너뛰므로 병합 전 GitHub Actions의 `Validate training site` 결과를 확인하세요.
 
+Pages는 레포의 마지막 커밋만 받아요. `sitemap.xml`과 구조화 데이터의 수정일은 Git 기록에서 읽으므로 빌드를 시작할 때 `scripts/fetch-history.mjs`가 기록을 채워요. 파일 내용은 빼고 받아요. 기록을 받지 못하면 수정일을 비워 둔 채 빌드하고 경고를 남겨요.
+
 새 강의 표시는 `training/course-source.json`의 `published`에 기록한 최초 공개일을 기준으로 7일 동안 붙어요.
 
 슬라이드와 PDF는 모두 이 사이트의 `/decks/`에서 열려요. 미리보기와 운영 환경에 R2 바인딩 `COURSE_PDFS`를 설정하고 `functions/`도 함께 배포하세요. [강의 한 편을 만드는 법](../COURSE-WORKFLOW.md)에서 교안 제작부터 PDF 업로드와 운영 확인까지 순서대로 볼 수 있어요. 전환 전에는 미리보기에서 슬라이드 목차와 특정 쪽 링크, 플레이어 안팎의 PDF 버튼, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요.
