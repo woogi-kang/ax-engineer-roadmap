@@ -1,0 +1,2 @@
+$ aws s3 presign s3://club-files/photos/poster.txt --expires-in 600
+http://localhost:5055/club-files/photos/poster.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=test%2F20261228%2Fap-northeast-2%2Fs3%2Faws4_request&X-Amz-Date=20261228T044005Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=525ae8d0a75dcadca6720bf76d7d6b701cd5b74bcf09aafedabcb2669db01546

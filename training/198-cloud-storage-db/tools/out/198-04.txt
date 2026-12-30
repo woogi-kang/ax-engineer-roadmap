@@ -1,0 +1,2 @@
+$ curl -s "$(aws s3 presign s3://club-files/photos/poster.txt --expires-in 600)"
+동아리 모집 포스터

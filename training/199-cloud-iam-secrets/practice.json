@@ -1,0 +1,152 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.sh로 권한 검사를 켠 흉내 AWS에서 실제로 받은 출력(2026-12-28)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 6,
+   "title": "지금 누구인지 물어요",
+   "part": "2. 읽기만 되는 신분 만들기",
+   "steps": [
+    {
+     "cmd": "aws sts get-caller-identity --query Arn --output text",
+     "out": [
+      "arn:aws:iam::123456789012:user/kim"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 kim일 때의 답이에요."
+  },
+  {
+   "id": "a2",
+   "page": 9,
+   "title": "에이전트의 신분을 만들고 권한을 붙여요",
+   "part": "2. 읽기만 되는 신분 만들기",
+   "steps": [
+    {
+     "cmd": "aws iam create-user --user-name club-agent --query User.Arn --output text",
+     "out": [
+      "arn:aws:iam::123456789012:user/club-agent"
+     ]
+    },
+    {
+     "cmd": "aws iam put-user-policy --user-name club-agent --policy-name read-club-files --policy-document file://agent-policy.json",
+     "out": []
+    }
+   ],
+   "diff": "둘째 명령은 잘되면 아무것도 찍지 않아요."
+  },
+  {
+   "id": "b1",
+   "page": 10,
+   "title": "에이전트로 되는 일을 해 봐요",
+   "part": "3. 되는 것과 막히는 것",
+   "steps": [
+    {
+     "cmd": "aws sts get-caller-identity --query Arn --output text",
+     "out": [
+      "arn:aws:iam::123456789012:user/club-agent"
+     ]
+    },
+    {
+     "cmd": "aws s3 ls s3://club-files",
+     "out": [
+      "2026-12-28 04:37:59         17 2027-form.csv"
+     ]
+    },
+    {
+     "cmd": "aws s3 cp s3://club-files/2027-form.csv -",
+     "out": [
+      "이름,연락처"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 agent일 때의 답이에요."
+  },
+  {
+   "id": "b2",
+   "page": 11,
+   "title": "적지 않은 세 가지를 해 봐요",
+   "part": "3. 되는 것과 막히는 것",
+   "steps": [
+    {
+     "cmd": "aws s3 rm s3://club-files/2027-form.csv",
+     "out": [
+      "delete failed: s3://club-files/2027-form.csv An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied"
+     ]
+    },
+    {
+     "cmd": "aws s3 ls s3://club-private",
+     "out": [
+      "aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied"
+     ]
+    },
+    {
+     "cmd": "aws iam list-users",
+     "out": [
+      "aws: [ERROR]: An error occurred (AccessDenied) when calling the ListUsers operation: User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: iam:ListUsers"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 agent일 때의 답이에요."
+  },
+  {
+   "id": "c1",
+   "page": 13,
+   "title": "비밀번호를 금고에 넣고 꺼내요",
+   "part": "4. 비밀번호는 금고에",
+   "steps": [
+    {
+     "cmd": "aws secretsmanager create-secret --name club/db-password --secret-string cafe1234 --query Name --output text",
+     "out": [
+      "club/db-password"
+     ]
+    },
+    {
+     "cmd": "aws secretsmanager get-secret-value --secret-id club/db-password --query SecretString --output text",
+     "out": [
+      "cafe1234"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 kim일 때의 답이에요."
+  },
+  {
+   "id": "c2",
+   "page": 16,
+   "title": "앱의 신분으로 꺼내고, 파일도 봐요",
+   "part": "4. 비밀번호는 금고에",
+   "steps": [
+    {
+     "cmd": "aws secretsmanager get-secret-value --secret-id club/db-password --query SecretString --output text",
+     "out": [
+      "cafe1234"
+     ]
+    },
+    {
+     "cmd": "aws s3 ls s3://club-files",
+     "out": [
+      "aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 app일 때의 답이에요."
+  },
+  {
+   "id": "d1",
+   "page": 18,
+   "title": "지운 키로 다시 불러요",
+   "part": "5. 키가 새어 나갔어요",
+   "steps": [
+    {
+     "cmd": "aws s3 ls s3://club-files",
+     "out": [
+      "aws: [ERROR]: An error occurred (InvalidAccessKeyId) when calling the ListObjectsV2 operation: The AWS Access Key Id you provided does not exist in our records."
+     ]
+    }
+   ],
+   "diff": "관리자가 이 키를 지운 뒤예요. AWS_PROFILE은 agent예요."
+  }
+ ]
+}

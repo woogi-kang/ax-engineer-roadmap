@@ -1,0 +1,11 @@
+$ 43.07  NAT 게이트웨이 | tutorial-vpc | 지나간 데이터 0GB
+$ 16.43  로드 밸런서 ALB | first-try | 뒤에 서버 없음
+$  9.49  가상 컴퓨터 t3.micro | club-web | 켜짐
+$  9.12  디스크 gp3 | old-test | 꺼진 서버에 연결됨
+$  4.56  디스크 gp3 | 이름 없음 | 연결 안 됨
+$  3.65  공인 IPv4 | club-web | 연결됨
+$  3.65  공인 IPv4 | 이름 없음 | 연결 안 됨
+$  0.91  디스크 gp3 | club-web | 연결됨
+$  0.50  파일 보관 S3 | club-files | 사용 중
+$  0.00  가상 컴퓨터 t3.large | old-test | 꺼짐
+$ 91.38  합계

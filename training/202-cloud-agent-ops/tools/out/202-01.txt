@@ -1,0 +1,2 @@
+$ bash setup.sh
+준비됐어요. 관리자는 kim, 에이전트는 agent 프로필이에요.

@@ -1,0 +1,6 @@
+$ bash fill.sh
+서버 두 대와 공인 IP 두 개를 만들었어요
+$ aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,Tags[0].Value,State.Name]' --output text
+i-8e0aeb66a734b4cd0	club-web	terminated
+i-edc08ca8cb1d57410	club-web	running
+i-2e708448918d60c11	old-test	stopped

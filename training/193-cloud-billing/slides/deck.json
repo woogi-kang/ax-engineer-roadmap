@@ -1,0 +1,75 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "계정과 요금 사고 막기",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "promise",
+    "five",
+    "exists",
+    "off",
+    "bill",
+    "leaks",
+    "after",
+    "disk",
+    "alert",
+    "limits",
+    "capscr",
+    "zeroscr",
+    "free",
+    "setup",
+    "done",
+    "killscr",
+    "lied",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "돈이 새는 다섯 곳",
+      "start": "five"
+    },
+    "p3": {
+      "description": "청구서에서 찾기",
+      "start": "bill"
+    },
+    "p4": {
+      "description": "알림과 한도",
+      "start": "alert"
+    },
+    "p5": {
+      "description": "시작할 때와 끝낼 때",
+      "start": "setup"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

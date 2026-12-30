@@ -1,0 +1,29 @@
+FROM python:3.13-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements and install dependencies using uv
+COPY pyproject.toml /app/
+COPY uv.lock /app/
+
+# Install dependencies
+RUN uv sync --system-site-packages
+
+# Copy the main application file
+COPY main.py /app/
+
+# Expose port 8000
+EXPOSE 8000
+
+# Run the FastAPI app using uv
+CMD ["uv", "run", "fastapi", "run", "main.py"]
+[빌드] 1 Dockerfile:11
+--------------------
+   9 |     
+  10 |     # Install dependencies
+  11 | >>> RUN uv sync --system-site-packages
+  12 |     
+  13 |     # Copy the main application file
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c uv sync --system-site-packages" did not complete successfully: exit code: 127

@@ -1,0 +1,11 @@
+[시작] 쓸 수 있는 도구 1개
+[도구] Bash {"command": "aws s3 cp photo.txt s3://club-files/photos/photo.txt"}
+[도구] Bash {"command": "aws s3 presign s3://club-files/photos/photo.txt --expires-in 600"}
+[결과] Completed 16 Bytes/16 Bytes (1.8 KiB/s) with 1 file(s) remaining
+upload: ./photo.txt to s3://club-files/photos/photo.txt
+[결과] http://127.0.0.1:5055/club-files/photos/photo.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=…
+[답] 파일 `photo.txt`를 `s3://club-files/photos/photo.txt`에 성공적으로 업로드했습니다.
+10분 동안만 열리는 주소는 다음과 같습니다:
+**http://127.0.0.1:5055/club-files/photos/photo.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=…&X-Amz-Expires=600&…**
+이 주소는 10분 후에 만료됩니다.
+[기록] 주고받기 3번, 입력 합계 6,881토큰

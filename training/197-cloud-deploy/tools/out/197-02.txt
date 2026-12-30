@@ -1,0 +1,6 @@
+{"server":"02d4","memory":1,"file":1}
+{"server":"b357","memory":1,"file":1}
+{"server":"302a","memory":4,"file":4}
+{"server":"302a","memory":5,"file":5}
+{"server":"02d4","memory":2,"file":2}
+{"server":"b357","memory":2,"file":2}

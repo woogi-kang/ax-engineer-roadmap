@@ -1,0 +1,1 @@
+$ DB_HOST=cloud-db docker compose -f compose.db.yaml up -d --wait

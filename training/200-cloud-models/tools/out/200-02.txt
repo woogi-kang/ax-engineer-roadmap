@@ -1,0 +1,2 @@
+$ uv run --env-file wrong.env ask.py
+openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b' not found
