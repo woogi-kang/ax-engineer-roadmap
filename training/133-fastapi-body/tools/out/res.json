@@ -62,7 +62,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:34 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 92\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"productId\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:34 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 95\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"productId\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
      " ▕  127.0.0.1:54528 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -83,7 +83,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 48\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:54615 - \"POST /orders HTTP/1.1\" 200"
     ]
@@ -223,7 +223,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:48 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 96\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"productId\"],\"msg\":\"Field required\",\"input\":{\"qty\":2}}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:48 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 99\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"productId\"],\"msg\":\"Field required\",\"input\":{\"qty\":2}}]}",
     "server": [
      " ▕  127.0.0.1:55136 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -244,7 +244,7 @@
    },
    {
     "cmd": "curl -i -X POST -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"productId\\\": 1, \\\"qty\\\": 2}\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 177\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"productId\\\": 1, \\\"qty\\\": 2}\"}]}",
     "server": [
      " ▕  127.0.0.1:55153 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -437,7 +437,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:12 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:12 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 48\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56239 - \"POST /orders HTTP/1.1\" 200"
     ]
@@ -541,7 +541,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:23 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:23 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 48\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:56513 - \"POST /orders HTTP/1.1\" 200"
     ]
@@ -674,7 +674,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:10 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 108\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"product_id\"],\"msg\":\"Field required\",\"input\":{\"productId\":1,\"qty\":2}}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:10 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 114\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"product_id\"],\"msg\":\"Field required\",\"input\":{\"productId\":1,\"qty\":2}}]}",
     "server": [
      " ▕  127.0.0.1:56131 - \"POST /orders HTTP/1.1\" 422"
     ]
@@ -695,7 +695,7 @@
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}' localhost:8000/orders",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 48\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
      " ▕  127.0.0.1:55889 - \"POST /orders HTTP/1.1\" 200"
     ]
@@ -1035,7 +1035,7 @@
  "from130": {
   "post201": {
    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
-   "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+   "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 56\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}",
    "server": [
     "127.0.0.1 - - [19/Dec/2026 16:23:57] \"POST /orders HTTP/1.1\" 201 -"
    ]

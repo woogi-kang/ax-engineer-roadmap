@@ -44,7 +44,7 @@ def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
     t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
-    t = re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", "(가려 둔 출입증)", t)
+    t = re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", "(가려 둔 토큰)", t)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = t.replace(UV, "uv").replace(os.path.expanduser("~"), HOME_SHOW)

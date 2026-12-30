@@ -1,7 +1,87 @@
 [
-{"step":"login","status":200,"says":["상품을 골라 주세요"],"product":["스프링노트 4500원","볼펜 (품절) [못 골라요]","필통 5500원","가위 4800원","지우개 5200원"],"login":false,"order":true,"button":true},
-{"step":"ok","status":201,"says":["4번 주문을 받았어요"],"product":["스프링노트 4500원","볼펜 (품절) [못 골라요]","필통 5500원","가위 4800원","지우개 5200원"],"login":false,"order":true,"button":true},
-{"step":"sold_out","status":400,"says":["주문을 고쳐 주세요"],"product":["스프링노트 4500원","볼펜 (품절) [못 골라요]","필통 5500원","가위 4800원","지우개 5200원"],"login":false,"order":true,"button":true},
-{"step":"qty","status":422,"says":["주문을 고쳐 주세요"],"product":["스프링노트 4500원","볼펜 (품절) [못 골라요]","필통 5500원","가위 4800원","지우개 5200원"],"login":false,"order":true,"button":true},
-{"step":"old_token","status":401,"says":["주문을 고쳐 주세요"],"product":["스프링노트 4500원","볼펜 (품절) [못 골라요]","필통 5500원","가위 4800원","지우개 5200원"],"login":false,"order":true,"button":true}
+ {
+  "step": "login",
+  "status": 200,
+  "says": [
+   "상품을 골라 주세요"
+  ],
+  "product": [
+   "스프링노트 4500원",
+   "볼펜 (품절) [못 골라요]",
+   "필통 5500원",
+   "가위 4800원",
+   "지우개 5200원"
+  ],
+  "login": false,
+  "order": true,
+  "button": true
+ },
+ {
+  "step": "ok",
+  "status": 201,
+  "says": [
+   "4번 주문을 받았어요"
+  ],
+  "product": [
+   "스프링노트 4500원",
+   "볼펜 (품절) [못 골라요]",
+   "필통 5500원",
+   "가위 4800원",
+   "지우개 5200원"
+  ],
+  "login": false,
+  "order": true,
+  "button": true
+ },
+ {
+  "step": "sold_out",
+  "status": 400,
+  "says": [
+   "주문을 고쳐 주세요"
+  ],
+  "product": [
+   "스프링노트 4500원",
+   "볼펜 (품절) [못 골라요]",
+   "필통 5500원",
+   "가위 4800원",
+   "지우개 5200원"
+  ],
+  "login": false,
+  "order": true,
+  "button": true
+ },
+ {
+  "step": "qty",
+  "status": 422,
+  "says": [
+   "주문을 고쳐 주세요"
+  ],
+  "product": [
+   "스프링노트 4500원",
+   "볼펜 (품절) [못 골라요]",
+   "필통 5500원",
+   "가위 4800원",
+   "지우개 5200원"
+  ],
+  "login": false,
+  "order": true,
+  "button": true
+ },
+ {
+  "step": "old_token",
+  "status": 401,
+  "says": [
+   "주문을 고쳐 주세요"
+  ],
+  "product": [
+   "스프링노트 4500원",
+   "볼펜 (품절) [못 골라요]",
+   "필통 5500원",
+   "가위 4800원",
+   "지우개 5200원"
+  ],
+  "login": false,
+  "order": true,
+  "button": true
+ }
 ]

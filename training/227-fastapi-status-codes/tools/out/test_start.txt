@@ -12,9 +12,9 @@ test_chat.py ...                                                                
 test_delivery.py ....                                                                        [ 43%]
 test_health.py ..                                                                            [ 47%]
 test_jobs.py .....                                                                           [ 58%]
-test_packing.py ....                                                                         [ 66%]
-test_products.py .......                                                                        [ 81%]
-test_orders.py .......                                                                       [ 95%]
+test_orders.py .......                                                                       [ 72%]
+test_packing.py ....                                                                         [ 81%]
+test_products.py .......                                                                     [ 95%]
 test_report.py ..                                                                            [100%]
 
-======================================= 48 passed in 15.48s ========================================
+======================================== 48 passed in 8.39s ========================================

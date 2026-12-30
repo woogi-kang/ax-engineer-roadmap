@@ -205,7 +205,7 @@
    },
    {
     "cmd": "curl -i localhost:8000/products/abc",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:44 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:44 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 155\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
      " ▕  127.0.0.1:50048 - \"GET /products/abc HTTP/1.1\" 422"
     ]
@@ -219,7 +219,7 @@
    },
    {
     "cmd": "curl -i localhost:8000/products/2.5",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:45 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"2.5\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:45 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 155\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"2.5\"}]}",
     "server": [
      " ▕  127.0.0.1:50063 - \"GET /products/2.5 HTTP/1.1\" 422"
     ]
@@ -512,7 +512,7 @@
    },
    {
     "cmd": "curl -i localhost:8000/products/3",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 93\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"product_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 96\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"product_id\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
      " ▕  127.0.0.1:51006 - \"GET /products/3 HTTP/1.1\" 422"
     ]

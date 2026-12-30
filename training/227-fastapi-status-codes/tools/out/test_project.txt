@@ -13,9 +13,9 @@ test_codes.py .............                                                     
 test_delivery.py ....                                                                        [ 55%]
 test_health.py ..                                                                            [ 59%]
 test_jobs.py .....                                                                           [ 67%]
-test_packing.py ....                                                                         [ 73%]
-test_products.py .......                                                                        [ 85%]
-test_orders.py .......                                                                       [ 96%]
+test_orders.py .......                                                                       [ 78%]
+test_packing.py ....                                                                         [ 85%]
+test_products.py .......                                                                     [ 96%]
 test_report.py ..                                                                            [100%]
 
-======================================= 61 passed in 14.79s ========================================
+======================================== 61 passed in 8.86s ========================================

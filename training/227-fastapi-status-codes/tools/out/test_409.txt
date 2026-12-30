@@ -12,15 +12,15 @@ test_chat.py ...                                                                
 test_delivery.py ....                                                                        [ 43%]
 test_health.py ..                                                                            [ 47%]
 test_jobs.py .....                                                                           [ 58%]
-test_packing.py ....                                                                         [ 66%]
-test_products.py .......                                                                        [ 81%]
-test_orders.py .F....F                                                                       [ 95%]
+test_orders.py .F....F                                                                       [ 72%]
+test_packing.py ....                                                                         [ 81%]
+test_products.py .......                                                                     [ 95%]
 test_report.py ..                                                                            [100%]
 
 ============================================= FAILURES =============================================
 ______________________________________ test_same_name_is_400 _______________________________________
 
-client = <starlette.testclient.TestClient object at 0x7fd5bdbb9480>
+client = <starlette.testclient.TestClient object at 0x7ff0fa217a80>
 customer = {'Authorization': 'Bearer …'}
 
     def test_same_name_is_400(client, customer):
@@ -31,18 +31,18 @@ E        +  where 409 = <Response [409 Conflict]>.status_code
 
 test_auth.py:28: AssertionError
 -------------------------------------- Captured stderr setup ---------------------------------------
-2026-12-30 05:40:40,021 INFO dc2ac667 testclient POST /users 201 100ms
-2026-12-30 05:40:40,103 INFO a74bc436 testclient POST /token 200 79ms
+2026-12-30 11:55:15,370 INFO e9bf0cae testclient POST /users 201 53ms
+2026-12-30 11:55:15,427 INFO d66ea626 testclient POST /token 200 56ms
 ---------------------------------------- Captured log setup ----------------------------------------
-INFO     shop:logs.py:22 dc2ac667 testclient POST /users 201 100ms
-INFO     shop:logs.py:22 a74bc436 testclient POST /token 200 79ms
+INFO     shop:logs.py:22 e9bf0cae testclient POST /users 201 53ms
+INFO     shop:logs.py:22 d66ea626 testclient POST /token 200 56ms
 --------------------------------------- Captured stderr call ---------------------------------------
-2026-12-30 05:40:40,160 INFO e35796b8 testclient POST /users 409 55ms
+2026-12-30 11:55:15,481 INFO 3e3c4ae4 testclient POST /users 409 52ms
 ---------------------------------------- Captured log call -----------------------------------------
-INFO     shop:logs.py:22 e35796b8 testclient POST /users 409 55ms
+INFO     shop:logs.py:22 3e3c4ae4 testclient POST /users 409 52ms
 _______________________________________ test_sold_out_is_400 _______________________________________
 
-client = <starlette.testclient.TestClient object at 0x7fd5bd9d7570>
+client = <starlette.testclient.TestClient object at 0x7ff0fa0d45a0>
 customer = {'Authorization': 'Bearer …'}
 
     def test_sold_out_is_400(client, customer):
@@ -53,18 +53,18 @@ E        +  where 409 = <Response [409 Conflict]>.status_code
 
 test_orders.py:13: AssertionError
 -------------------------------------- Captured stderr setup ---------------------------------------
-2026-12-30 05:40:50,446 INFO 417067f0 testclient POST /users 201 94ms
-2026-12-30 05:40:50,534 INFO 1c7e12b8 testclient POST /token 200 85ms
+2026-12-30 11:55:18,948 INFO 430d2bcd testclient POST /users 201 52ms
+2026-12-30 11:55:19,003 INFO 1b226aea testclient POST /token 200 53ms
 ---------------------------------------- Captured log setup ----------------------------------------
-INFO     shop:logs.py:22 417067f0 testclient POST /users 201 94ms
-INFO     shop:logs.py:22 1c7e12b8 testclient POST /token 200 85ms
+INFO     shop:logs.py:22 430d2bcd testclient POST /users 201 52ms
+INFO     shop:logs.py:22 1b226aea testclient POST /token 200 53ms
 --------------------------------------- Captured stderr call ---------------------------------------
-2026-12-30 05:40:50,541 INFO ca488423 testclient POST /orders 409 4ms
+2026-12-30 11:55:19,007 INFO 58a4eb87 testclient POST /orders 409 2ms
 ---------------------------------------- Captured log call -----------------------------------------
-INFO     shop:logs.py:22 ca488423 testclient POST /orders 409 4ms
-_______________________________ test_ordered_product_cannot_be_deleted ________________________________
+INFO     shop:logs.py:22 58a4eb87 testclient POST /orders 409 2ms
+______________________________ test_ordered_product_cannot_be_deleted ______________________________
 
-client = <starlette.testclient.TestClient object at 0x7fd5bd989370>
+client = <starlette.testclient.TestClient object at 0x7ff0fa0d7570>
 customer = {'Authorization': 'Bearer …'}
 admin = {'Authorization': 'Bearer …'}
 
@@ -77,23 +77,23 @@ E        +  where 409 = <Response [409 Conflict]>.status_code
 
 test_orders.py:27: AssertionError
 -------------------------------------- Captured stderr setup ---------------------------------------
-2026-12-30 05:40:51,521 INFO b230ac07 testclient POST /users 201 80ms
-2026-12-30 05:40:51,610 INFO 151dfab6 testclient POST /token 200 86ms
-2026-12-30 05:40:51,695 INFO 266cdec8 testclient POST /users 201 82ms
-2026-12-30 05:40:51,782 INFO 4ed99a2f testclient POST /token 200 84ms
+2026-12-30 11:55:19,585 INFO 8c0403d2 testclient POST /users 201 51ms
+2026-12-30 11:55:19,640 INFO 83fb52ed testclient POST /token 200 53ms
+2026-12-30 11:55:19,696 INFO 746776ef testclient POST /users 201 54ms
+2026-12-30 11:55:19,750 INFO aac69676 testclient POST /token 200 53ms
 ---------------------------------------- Captured log setup ----------------------------------------
-INFO     shop:logs.py:22 b230ac07 testclient POST /users 201 80ms
-INFO     shop:logs.py:22 151dfab6 testclient POST /token 200 86ms
-INFO     shop:logs.py:22 266cdec8 testclient POST /users 201 82ms
-INFO     shop:logs.py:22 4ed99a2f testclient POST /token 200 84ms
+INFO     shop:logs.py:22 8c0403d2 testclient POST /users 201 51ms
+INFO     shop:logs.py:22 83fb52ed testclient POST /token 200 53ms
+INFO     shop:logs.py:22 746776ef testclient POST /users 201 54ms
+INFO     shop:logs.py:22 aac69676 testclient POST /token 200 53ms
 --------------------------------------- Captured stderr call ---------------------------------------
-2026-12-30 05:40:51,790 INFO c09b4813 testclient POST /orders 201 4ms
-2026-12-30 05:40:51,796 INFO bea24475 testclient DELETE /products/1 409 3ms
+2026-12-30 11:55:19,755 INFO 07176c5b testclient POST /orders 201 3ms
+2026-12-30 11:55:19,759 INFO 73b2c1f7 testclient DELETE /products/1 409 2ms
 ---------------------------------------- Captured log call -----------------------------------------
-INFO     shop:logs.py:22 c09b4813 testclient POST /orders 201 4ms
-INFO     shop:logs.py:22 bea24475 testclient DELETE /products/1 409 3ms
+INFO     shop:logs.py:22 07176c5b testclient POST /orders 201 3ms
+INFO     shop:logs.py:22 73b2c1f7 testclient DELETE /products/1 409 2ms
 ===================================== short test summary info ======================================
 FAILED test_auth.py::test_same_name_is_400 - assert 409 == 400
 FAILED test_orders.py::test_sold_out_is_400 - assert 409 == 400
 FAILED test_orders.py::test_ordered_product_cannot_be_deleted - assert 409 == 400
-================================== 3 failed, 45 passed in 12.71s ===================================
+=================================== 3 failed, 45 passed in 8.26s ===================================

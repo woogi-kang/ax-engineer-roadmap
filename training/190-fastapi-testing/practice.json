@@ -286,15 +286,15 @@
         {
           "cmd": "uv run pytest -q",
           "out": [
-            "E       AssertionError: assert ['스프링노트'] == ['스프링노트', '가위']",
-            "E         Right contains one more item: '가위'",
-            "E         Use -v to get more diff",
             "E       AssertionError: assert '2번 상품은 없어요' == '볼펜 상품은 품절이에요'",
             "E         - 볼펜 상품은 품절이에요",
             "E         + 2번 상품은 없어요",
-            "FAILED test_products.py::test_read_products_max_price - AssertionError: assert ['스프링노트...",
+            "E       AssertionError: assert ['스프링노트'] == ['스프링노트', '가위']",
+            "E         Right contains one more item: '가위'",
+            "E         Use -v to get more diff",
             "FAILED test_orders.py::test_sold_out_is_400 - AssertionError: assert '2번 상품은 없어...",
-            "2 failed, 12 passed in 0.30s"
+            "FAILED test_products.py::test_read_products_max_price - AssertionError: assert ['스프...",
+            "2 failed, 12 passed in 0.17s"
           ],
           "cwd": "~/shop-api",
           "note": "가위가 빠졌고 품절 안내가 달라졌어요. E 줄과 요약만 옮겼어요."
@@ -306,7 +306,7 @@
             "E         - 볼펜 상품은 품절이에요",
             "E         + 2번 상품은 없어요",
             "FAILED test_orders.py::test_sold_out_is_400 - AssertionError: assert '2번 상품은 없어...",
-            "1 failed, 13 passed in 0.25s"
+            "1 failed, 13 passed in 0.16s"
           ],
           "cwd": "~/shop-api",
           "note": "products.py의 <를 <=로 되돌리고 다시 실행했어요."

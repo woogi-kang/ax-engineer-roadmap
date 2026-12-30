@@ -240,7 +240,7 @@ curl -i -X POST -H "Content-Type: application/json" -d '{"productId": 1, "qty": 
 HTTP/1.1 200 OK
 date: Mon, 21 Dec 2026 06:16:04 GMT
 server: uvicorn
-content-length: 45
+content-length: 48
 content-type: application/json
 
 {"id":1,"productId":1,"qty":2,"status":"접수"}

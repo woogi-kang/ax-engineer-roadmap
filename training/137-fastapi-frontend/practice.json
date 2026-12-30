@@ -136,7 +136,7 @@
      "out": [
       "HTTP/1.1 400 Bad Request",
       "vary: Origin",
-      "content-length: 38",
+      "content-length: 45",
       "content-type: application/json",
       "",
       "{\"detail\":\"볼펜 상품은 품절이에요\"}"
