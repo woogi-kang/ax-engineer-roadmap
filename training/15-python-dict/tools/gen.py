@@ -683,7 +683,7 @@ o = [sec("x-for")] + head(EB4, "for로 주문을 하나씩 꺼내요", K4)
 cr = {"id": "c-r", "lines": ["for order in orders:", '    print(order["product"], order["price"] * order["qty"])'], "n": 3, "out": ["note 9000", "pen 5000", "stamp 19500"],
       "oattrs": {j: bi("rise", j + 1) for j in range(3)}}
 RT = 200
-o += cell(cr, 96, RT, 1180, sel=True)
+o += cell(cr, 96, RT, 1180, sel=True, fs=27)
 o.append(name_label("orders", 1320, 200, K4))
 o += order_rows("fr", 1300, 250, ORD3, w=146, h=104, rgap=124)
 for i, (m_, pr, q) in enumerate([("note", 4500, 2), ("pen", 5000, 1), ("stamp", 6500, 3)]):
