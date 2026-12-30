@@ -20,8 +20,7 @@
 
 ## 시작하기 전에
 
-- 실습 앱은 앞 강의부터 이어 온 주문 앱이에요. 다른 서비스를 만들고 있어도 방법은 같아요.
-- FastAPI 23강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`가 `66 passed`인 상태면 돼요. 24강의 `~/cafe-msa`는 쓰지 않아요.
+- 실습 앱은 앞 강의부터 이어 온 주문 앱이에요. 다른 서비스를 만들고 있어도 방법은 같아요. FastAPI 23강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`가 `66 passed`인 상태면 돼요. 24강의 `~/cafe-msa`는 쓰지 않아요.
 - [FastAPI 9강](../137-fastapi-frontend)에서 고친 `~/my-cafe`가 `~/cafe-api`와 **나란히** 있어야 해요. 폴더가 없으면 [9강의 시작하기 전에](../137-fastapi-frontend)에 적힌 대로 먼저 만들어요.
 - [React 15강](../222-react-testing)의 Vitest와 [Next.js 21강](../223-next-e2e)의 Playwright가 다시 나와요. 안 들었어도 따라올 수 있게 필요한 만큼 다시 적었어요.
 - `my-pg`와 `my-redis` 컨테이너를 켜요. **켜 둔 `fastapi dev`와 `npm run dev`는 꺼요.** 테스트가 직접 켜고 꺼요.
@@ -32,6 +31,7 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
+| 들어가기 | 1~2 | 표지, 오늘의 순서 |
 | 1 · 따로는 모두 통과하는데 | 3~6 | 74개 통과, `Not authenticated`, 가짜로 둔 상대, E2E가 지나는 칸 |
 | 2 · 서버 둘을 켜고 한 번에 | 7~13 | Playwright, `webServer` 두 칸, `shop_e2e`, `e2e_reset.py`, 첫 테스트, Vitest의 `include` |
 | 3 · 테스트가 시키는 대로 로그인 붙이기 | 14~21 | 테스트 먼저, `LoginBox`, `token.ts`, 빼먹은 토큰, 새로고침 |
