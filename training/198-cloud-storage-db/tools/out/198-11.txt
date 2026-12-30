@@ -1,0 +1,8 @@
+$ docker compose -f compose.db.yaml exec -T local-db pg_dump -U postgres shop_demo > backup.sql
+$ docker compose -f compose.db.yaml exec -T cloud-db psql -q -U postgres -d shop_demo < backup.sql >/dev/null
+$ docker compose -f compose.db.yaml exec -T cloud-db psql -U postgres -d shop_demo -c 'SELECT count(*) FROM menus'
+ count 
+-------
+     5
+(1 row)
+

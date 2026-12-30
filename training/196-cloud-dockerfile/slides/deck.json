@@ -1,0 +1,82 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "앱을 이미지로 묶기",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "when",
+    "first_file",
+    "build",
+    "dev_fail",
+    "loopback",
+    "run_ok",
+    "db_err",
+    "secret",
+    "ignore",
+    "noenv",
+    "compose",
+    "compose_ok",
+    "slow",
+    "reorder",
+    "fast",
+    "port",
+    "arch",
+    "registry",
+    "agent_two",
+    "three",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "첫 이미지",
+      "start": "first_file"
+    },
+    "p3": {
+      "description": "비밀 값과 데이터베이스",
+      "start": "db_err"
+    },
+    "p4": {
+      "description": "빠르게 다시 만들기",
+      "start": "slow"
+    },
+    "p5": {
+      "description": "올리기 전에",
+      "start": "port"
+    },
+    "p6": {
+      "description": "에이전트에게 맡기면",
+      "start": "agent_two"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,4 @@
+$ gcloud storage ls gs://club-files/photos/
+gs://club-files/photos/poster.txt
+$ gcloud storage cat gs://club-files/photos/poster.txt
+동아리 모집 포스터

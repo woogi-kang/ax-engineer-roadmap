@@ -136,5 +136,16 @@
     "steps": ["문단: 조각 15개, 통째로 든 문장 29/29", "저장한 줄: 16", "refund.md#3, classes.md#3, firing.md#2", "시험 7/7", "찾기 5/8 · 없음 0/2 · 답하기 5/10", "찾기 5/8 · 없음 2/2 · 답하기 7/10", "찾기 7/8 · 없음 1/2 · 답하기 8/10", "찾기 8/8 · 없음 2/2 · 답하기 9/10"],
     "files": ["data/manual/", "eval_set.py", "fake_model.py", "chunks.py", "store.py", "search.py", "rag.py", "eval_bot.py"],
     "more": true
+  },
+  "recruit-cloud": {
+    "lede": "동아리 신청 서비스를 AWS와 GCP로 각각 설계해, 견적과 권한을 견줘 한쪽을 골라요.",
+    "run": {
+      "cmd": "bash check.sh",
+      "outLabel": "나오는 글 일부",
+      "out": "통과  club-app: 포스터 올리기 (됨, 바라는 결과는 됨)\n통과  club-agent: 포스터 지우기 (막힘, 바라는 결과는 막힘)\n통과  club-agent: 비밀번호 꺼내기 (막힘, 바라는 결과는 막힘)\n10/10 통과"
+    },
+    "steps": ["빈칸 열두 개", "합계 $33.65", "10/10 통과", "다섯 줄 모두에 까닭과 고친 문장", "끝나는 날과 지울 사람의 이름"],
+    "files": ["plan.json", "app-policy.json", "agent-policy.json", "design.md", ["draft.md", "고쳐요"], "prices.json", "quote.py", "check.sh"],
+    "more": true
   }
 }

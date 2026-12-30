@@ -165,7 +165,7 @@ for (const { slug, hex, path: shape } of [siOllama, siModelcontextprotocol, siLa
   files++;
 }
 // 선으로 그린 과목 그림은 어두운 화면에서 밝은 강조색으로 바꿔 보여 줘요.
-for (const name of ["compare", "rag", "ops", "agent"]) {
+for (const name of ["compare", "rag", "ops", "agent", "cloud"]) {
   const svg = fs.readFileSync(path.join(SITE, "assets", "logos", name + ".svg"), "utf8");
   if (!svg.includes("#1D4FD7")) throw new Error(name + ".svg의 선 색이 달라요.");
   fs.writeFileSync(path.join(PUB, "img", "logos", name + "-dark.svg"), svg.replaceAll("#1D4FD7", "#A3C0FF"));

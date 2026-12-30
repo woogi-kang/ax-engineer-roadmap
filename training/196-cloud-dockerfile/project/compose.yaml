@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    image: cafe-api
+    ports:
+      - "8000:8000"
+    env_file: api.env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18
+    env_file: db.env
+    volumes:
+      - ./cafe.sql:/docker-entrypoint-initdb.d/cafe.sql:ro
+    healthcheck:
+      test: pg_isready -U postgres -d shop_demo -h localhost
+      interval: 2s
+      retries: 15

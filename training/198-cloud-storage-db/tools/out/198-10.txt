@@ -1,0 +1,5 @@
+$ docker compose -f compose.db.yaml exec -T local-db psql -q -U postgres -d shop_demo -c "INSERT INTO menus (name, price) VALUES ('쑥라떼', 5800)"
+$ curl -s 'http://localhost:8000/menus?maxPrice=6000' | grep -o 쑥라떼
+쑥라떼
+$ docker compose -f compose.db.yaml exec -T cloud-db psql -U postgres -d shop_demo -c '\dt'
+Did not find any tables.

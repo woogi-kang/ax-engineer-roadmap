@@ -1,0 +1,10 @@
+[시작] 쓸 수 있는 도구 8개
+[도구] mcp__aws__aws___search_documentation {"search_phrase": "Session Manager no open inbound ports no SSH keys", "topics": ["general"]}
+[결과] {"content":{"result":[{"rank_order":1,"title":"How can I use an SSH tunnel through Systems Manager to access my private 
+[답] Session Manager를 사용하면 EC2 인스턴스에 SSH 키나 22번 포트를 열 필요가 없습니다. Session Manager는 인스턴스와의 보안된 연결을 관리하여, 인스턴스에 들어가는 데 있어서 외부 포트를 열거나 SSH 키를 유지할 필요가 없습니다.
+
+문서에서 못 찾았어요
+
+- 제목: How can I use an SSH tunnel through Systems Manager to access my private VPC resources?
+- 주소: https://repost.aws/knowledge-center/systems-manager-ssh-vpc-resources
+[기록] 주고받기 2번, 입력 합계 12,574토큰

@@ -1,0 +1,5 @@
+$ bash setup.sh
+make_bucket: club-files
+make_bucket: club-private
+kim
+{"status": "ok", "PREVIOUS_INITIAL_NO_AUTH_ACTION_COUNT": "inf"} 권한 검사를 켰어요

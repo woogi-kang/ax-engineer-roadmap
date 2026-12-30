@@ -1,0 +1,40 @@
+Running 1 test using 1 worker
+
+  ✘  1 e2e/order.spec.ts:8:1 › 아메리카노 담기 (975ms)
+
+
+  1) e2e/order.spec.ts:8:1 › 아메리카노 담기 ──────────────────────────────────────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: '+' }) resolved to 3 elements:
+        1) <button class="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white">+</button> aka getByRole('button', { name: '+' }).first()
+        2) <button class="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white">+</button> aka getByRole('button', { name: '+' }).nth(1)
+        3) <button class="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white">+</button> aka getByRole('button', { name: '+' }).nth(2)
+
+    Call log:
+      - waiting for getByRole('button', { name: '+' })
+
+
+       8 | test("아메리카노 담기", async ({ page }) => {
+       9 |   await page.goto("/menu");
+    > 10 |   await page.getByRole("button", { name: "+" }).click();
+         |                                                 ^
+      11 | });
+      12 |
+        at /home/me/next-cafe/e2e/order.spec.ts:10:49
+
+    Error Context: test-results/order-아메리카노-담기/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-아메리카노-담기/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-아메리카노-담기/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/order.spec.ts:8:1 › 아메리카노 담기 ───────────────────────────────────────────────────────────────
+(node:7858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[exit 1]

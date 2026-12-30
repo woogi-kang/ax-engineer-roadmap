@@ -1,0 +1,80 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ✓ src/components/Cart.test.tsx (2 tests) 130ms
+ ❯ src/App.test.tsx (5 tests | 1 failed) 1338ms
+   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 214ms
+   ✓ 품절 메뉴에는 담기 버튼이 없어요 24ms
+   ✓ 이름으로 찾으면 맞는 메뉴만 남아요 37ms
+   × 서버가 500이면 안내와 다시 시도가 나와요 1011ms
+   ✓ 조건 지우기를 누르면 처음 목록으로 돌아가요 49ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+     Errors  1 error
+   Start at  03:18:59
+   Duration  2.33s (tests 47%, environment 37%, setup 7%, transform 6%, import 3%)
+
+stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
+An error occurred in the <MenuList> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
+TestingLibraryElementError: Unable to find role="button" and name "다시 시도"
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div />
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:48:30
+     46|   );
+     47|   render(<App />);
+     48|   const retry = await screen.findByRole("button", { name: "다시 시도" });
+       |                              ^
+     49|   expect(screen.getByText("메뉴를 불러오지 못했어요")).toBeInTheDocument();
+     50|   await userEvent.click(retry);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+TypeError: menus.filter is not a function
+ ❯ MenuList src/components/MenuList.tsx:24:23
+     22|   const [tryCount, setTryCount] = useState(0);
+     23|
+     24|   const shown = menus.filter((m) => {
+       |                       ^
+     25|     const matchName = m.name.includes(keyword.trim());
+     26|     const matchCategory = category === "전체" || m.category === category;
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+This error originated in "src/App.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "서버가 500이면 안내와 다시 시도가 나와요". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+[exit 1]

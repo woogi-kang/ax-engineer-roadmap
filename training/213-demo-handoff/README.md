@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/213-demo-handoff/demo-handoff-slides.html) · [PDF 받기](https://axroadmap.com/decks/213-demo-handoff/demo-handoff-slides.pdf) | [AI 에이전트 실무 3강 · 요구사항을 통과 조건으로 바꾸기](../212-pass-conditions) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/213-demo-handoff/demo-handoff-slides.html) · [PDF 받기](https://axroadmap.com/decks/213-demo-handoff/demo-handoff-slides.pdf) | [AI 에이전트 실무 3강 · 요구사항을 통과 조건으로 바꾸기](../212-pass-conditions) | [AWS와 GCP 1강 · 클라우드는 무엇을 빌려주나요](../192-cloud-intro) |
 
 <!-- /curriculum:top -->
 
@@ -355,6 +355,6 @@ node ../tools/export.js slides demo-handoff-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: AI 에이전트 실무 3강 · 요구사항을 통과 조건으로 바꾸기](../212-pass-conditions) · [커리큘럼](../README.md)
+[← 이전: AI 에이전트 실무 3강 · 요구사항을 통과 조건으로 바꾸기](../212-pass-conditions) · [커리큘럼](../README.md) · [다음: AWS와 GCP 1강 · 클라우드는 무엇을 빌려주나요 →](../192-cloud-intro)
 
 <!-- /curriculum:nav -->

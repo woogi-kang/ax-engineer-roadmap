@@ -1,0 +1,30 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ❯ src/components/Class.test.tsx (2 tests | 1 failed) 98ms
+   × 클래스로 찾기 31ms
+   ✓ 역할과 글자로 찾기 66ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:18:50
+   Duration  853ms (environment 68%, tests 14%, setup 11%, transform 6%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/Class.test.tsx > 클래스로 찾기
+Error: expect(received).toBeInTheDocument()
+
+received value must be an HTMLElement or an SVGElement.
+Received has type:  Null
+Received has value: null
+ ❯ src/components/Class.test.tsx:9:52
+      7|     <MenuCard id={1} name="아메리카노" price={4500} soldOut={false} onAdd={…
+      8|   );
+      9|   expect(container.querySelector(".bg-green-700")).toBeInTheDocument();
+       |                                                    ^
+     10| });
+     11|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+[exit 1]

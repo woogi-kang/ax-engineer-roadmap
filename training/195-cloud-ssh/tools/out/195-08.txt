@@ -1,0 +1,3 @@
+-rw-r--r-- 1 student student 148 Dec 28 04:19 status.sh
+디스크: 40% 사용
+켜진 시간: 45 min

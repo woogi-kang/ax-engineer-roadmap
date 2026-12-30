@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "재생형 칸은 tools/demo.sh로 Ollama 0.40.26에서 받은 출력(2026-12-28과 12-30), 파이썬 칸은 모델을 부르지 않고 실행한 출력",
+ "cells": [
+  {
+   "id": "r1",
+   "kind": "replay",
+   "page": 7,
+   "title": "로컬 모델에게 물어요",
+   "part": "2. 세 가지를 코드 밖으로",
+   "steps": [
+    {
+     "cmd": "uv run --env-file local.env ask.py",
+     "out": [
+      "모집은 3월 13일까지예요.",
+      "57 15"
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 답이 조금 달라질 수 있어요. 여기서는 수업에서 받은 답을 보여 줘요."
+  },
+  {
+   "id": "r2",
+   "kind": "replay",
+   "page": 8,
+   "title": "파일을 안 주고 실행해 봐요",
+   "part": "2. 세 가지를 코드 밖으로",
+   "steps": [
+    {
+     "cmd": "uv run ask.py",
+     "out": [
+      "KeyError: 'MODEL_URL'"
+     ]
+    }
+   ],
+   "diff": "긴 오류에서 마지막 줄만 남겼어요."
+  },
+  {
+   "id": "r3",
+   "kind": "replay",
+   "page": 10,
+   "title": "모델 이름만 틀려 봐요",
+   "part": "3. 클라우드로 바꾸면",
+   "steps": [
+    {
+     "cmd": "uv run --env-file wrong.env ask.py",
+     "out": [
+      "openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b' not found"
+     ]
+    }
+   ],
+   "diff": "wrong.env는 local.env에서 MODEL_NAME만 openai.gpt-oss-120b로 바꾼 파일이에요. 긴 오류에서 마지막 줄만 남겼어요."
+  },
+  {
+   "id": "p1",
+   "chain": "p1",
+   "code": "SERVERS = {\n    \"http://localhost:11434/v1\": [\"qwen3:4b-instruct-2507-q4_K_M\"],\n    \"https://bedrock-mantle.ap-northeast-1.api.aws/v1\": [\"openai.gpt-oss-120b\"],\n}\n\ndef call(env):\n    \"\"\"모델 자리에 둔 함수예요. 주소와 모델 이름이 짝이 맞는지만 봐요\"\"\"\n    models = SERVERS[env[\"MODEL_URL\"]]\n    if env[\"MODEL_NAME\"] not in models:\n        return f\"404 model '{env['MODEL_NAME']}' not found\"\n    return \"답이 왔어요\"\n\nenv = {\"MODEL_URL\": \"http://localhost:11434/v1\", \"MODEL_KEY\": \"ollama\", \"MODEL_NAME\": \"qwen3:4b-instruct-2507-q4_K_M\"}\nprint(call(env))\n\nenv[\"MODEL_URL\"] = \"https://bedrock-mantle.ap-northeast-1.api.aws/v1\"  # 주소만 바꿨어요\nprint(call(env))",
+   "expect": [
+    "답이 왔어요",
+    "답이 왔어요"
+   ],
+   "page": 11,
+   "title": "주소와 모델 이름의 짝을 맞춰요",
+   "part": "3. 클라우드로 바꾸면",
+   "diff": "고쳐 보는 칸이에요. 모델은 부르지 않고 짝만 보는 함수를 넣었어요. 주소를 바꾼 줄 아래에 한 줄을 더해서 두 번 모두 답이 오게 해 보세요."
+  },
+  {
+   "id": "p2",
+   "chain": "p2",
+   "code": "MODELS = [  # 연습용으로 지은 모델 목록이에요\n    {\"name\": \"가\", \"where\": [\"전역\"], \"price\": 1},\n    {\"name\": \"나\", \"where\": [\"지역 묶음\", \"전역\"], \"price\": 2},\n    {\"name\": \"다\", \"where\": [\"리전 안\", \"지역 묶음\"], \"price\": 4},\n]\n\ndef pick(need):\n    \"\"\"처리 지역을 먼저 보고, 남은 것 가운데 싼 것을 골라요\"\"\"\n    ok = [m for m in MODELS if need in m[\"where\"]]\n    return min(ok, key=lambda m: m[\"price\"])[\"name\"]\n\nfor need in [\"리전 안\", \"지역 묶음\", \"전역\"]:\n    print(need + \":\", pick(need))",
+   "expect": [
+    "리전 안: 다",
+    "지역 묶음: 나",
+    "전역: 가"
+   ],
+   "page": 16,
+   "title": "처리 지역으로 먼저 추리고 골라요",
+   "part": "4. 어느 나라에서 처리되나요"
+  },
+  {
+   "id": "p3",
+   "chain": "p3",
+   "code": "import os\n\nos.environ[\"AWS_BEARER_TOKEN_BEDROCK\"] = \"practice-key\"  # 연습용 값이에요\n\nkey = \"${AWS_BEARER_TOKEN_BEDROCK}\"  # 이 줄을 고쳐요\nprint(\"보낼 키:\", key)",
+   "expect": [
+    "보낼 키: practice-key"
+   ],
+   "page": 22,
+   "title": "글자가 아니라 값을 꺼내요",
+   "part": "6. 같은 일을 에이전트에게",
+   "diff": "고쳐 보는 칸이에요. 지금은 ${…} 글자가 그대로 나와요. practice-key가 나오게 고쳐 보세요."
+  }
+ ]
+}

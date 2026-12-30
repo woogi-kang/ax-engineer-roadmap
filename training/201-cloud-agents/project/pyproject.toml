@@ -1,0 +1,8 @@
+[project]
+name = "recruit-agent"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard]>=0.169.1",
+    "openai>=3.76.1",
+]

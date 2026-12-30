@@ -1,0 +1,17 @@
+$ docker compose up -d
+ Network cafe-lab_default Creating 
+ Network cafe-lab_default Created 
+ Container cafe-lab-db-1 Creating 
+ Container cafe-lab-db-1 Created 
+ Container cafe-lab-api-1 Creating 
+ Container cafe-lab-api-1 Created 
+ Container cafe-lab-db-1 Starting 
+ Container cafe-lab-db-1 Started 
+ Container cafe-lab-db-1 Waiting 
+ Container cafe-lab-db-1 Healthy 
+ Container cafe-lab-api-1 Starting 
+ Container cafe-lab-api-1 Started
+$ docker compose ps --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}'
+SERVICE   STATUS                   PORTS
+api       Up Less than a second    0.0.0.0:8000->8000/tcp
+db        Up 3 seconds (healthy)   5432/tcp

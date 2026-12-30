@@ -1,0 +1,6 @@
+$ aws s3 rb s3://club-files
+remove_bucket failed: s3://club-files An error occurred (BucketNotEmpty) when calling the DeleteBucket operation: The bucket you tried to delete is not empty
+$ aws s3 rm s3://club-files/photos/poster.txt
+delete: s3://club-files/photos/poster.txt
+$ aws s3 rb s3://club-files
+remove_bucket: club-files

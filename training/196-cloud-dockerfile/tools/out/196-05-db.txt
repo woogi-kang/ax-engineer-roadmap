@@ -1,0 +1,5 @@
+$ curl -s http://localhost:8000/menus
+Internal Server Error
+$ docker logs cafe
+INFO:     172.17.0.1:58888 - "GET /menus HTTP/1.1" 500 Internal Server Error
+psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
