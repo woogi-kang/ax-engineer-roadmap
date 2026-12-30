@@ -1,14 +1,14 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "131-fastapi-first/tools/out/res.json(tools/demo.py로 실제 실행한 화면). 파이썬 칸은 맞는 답을 파이썬 3.14로 실행한 출력이에요.",
+ "source": "131-fastapi-first/tools/out/res.json(tools/demo.py로 실제 실행한 화면). 파이썬 셀의 expect는 고친 코드를 파이썬 3.14로 실행한 출력이에요.",
  "cells": [
   {
    "id": "files",
    "kind": "replay",
    "page": 3,
-   "part": "1 · 왜 API 서버인가요",
-   "title": "파일을 주는 서버에 주문 보내기",
+   "part": "1 · API 서버가 필요한 이유",
+   "title": "파일을 보내는 서버에 주문 보내기",
    "steps": [
     {
      "cmd": "curl localhost:8000/api/products.json",
@@ -21,7 +21,7 @@
       "]"
      ],
      "cwd": "~",
-     "note": "React 13강의 http.server예요. 폴더에 있는 파일은 그대로 줘요."
+     "note": "React 13강의 파이썬 서버예요. 폴더에 있는 파일을 그대로 보내요."
     },
     {
      "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
@@ -34,7 +34,7 @@
       "Content-Length: 482"
      ],
      "cwd": "~",
-     "note": "주문은 받을 줄 몰라요. 아래에 이어지는 HTML 본문은 줄였어요."
+     "note": "주문은 처리하지 못해서 501이 와요. 뒤에 이어지는 HTML 본문은 줄였어요."
     }
    ]
   },
@@ -43,7 +43,7 @@
    "kind": "replay",
    "page": 8,
    "part": "2 · 프로젝트 만들기",
-   "title": "대괄호가 든 이름 설치하기",
+   "title": "대괄호가 있는 패키지 설치하기",
    "steps": [
     {
      "cmd": "uv init --no-package shop-api",
@@ -63,7 +63,7 @@
       "zsh: no matches found: fastapi[standard]"
      ],
      "cwd": "~/shop-api",
-     "note": "Mac의 zsh가 막았어요. uv는 실행되지도 않았어요. 따옴표로 감싸서 다시 쳐요."
+     "note": "Mac의 zsh가 대괄호를 파일 이름 패턴으로 읽어서 uv는 실행되지 않았어요. 큰따옴표로 감싸서 다시 입력해요."
     },
     {
      "cmd": "uv add \"fastapi[standard]\"",
@@ -102,7 +102,7 @@
    "kind": "replay",
    "page": 14,
    "part": "3 · 가장 작은 서버",
-   "title": "서버를 켜고 첫 요청 보내기",
+   "title": "서버를 실행하고 첫 요청 보내기",
    "steps": [
     {
      "cmd": "uv run fastapi dev",
@@ -129,7 +129,7 @@
       " ▕  Application startup complete."
      ],
      "cwd": "~/shop-api",
-     "note": "여기까지 터미널 1이에요. 다음 명령은 터미널을 하나 더 열어서 쳐요."
+     "note": "여기까지 터미널 1이에요. 다음 명령은 터미널을 하나 더 열어 입력해요."
     },
     {
      "cmd": "curl localhost:8000/",
@@ -137,7 +137,7 @@
       "{\"message\":\"우리 문구 API예요\"}"
      ],
      "cwd": "~",
-     "note": "터미널 1에는 \"GET / HTTP/1.1\" 200 줄이 쌓여요."
+     "note": "터미널 1에는 \"GET / HTTP/1.1\" 200 로그가 추가돼요."
     },
     {
      "cmd": "curl -i localhost:8000/",
@@ -159,13 +159,13 @@
    "kind": "python",
    "chain": "json",
    "page": 17,
-   "part": "4 · 상품 주소 더하기",
+   "part": "4 · 상품 주소 추가하기",
    "title": "원하는 JSON이 나오게 파이썬 값 고치기",
-   "code": "import json\n\nshop = {\n    \"name\": \"우리 문구\",\n    \"openNow\": \"true\",\n    \"holiday\": \"null\",\n    \"seats\": \"[2, 4, 4]\",\n}\n\nprint(json.dumps(shop, ensure_ascii=False))",
+   "code": "import json\n\nshop = {\n    \"name\": \"우리 문구\",\n    \"openNow\": \"true\",\n    \"holiday\": \"null\",\n    \"hours\": \"[9, 18]\",\n}\n\nprint(json.dumps(shop, ensure_ascii=False))",
    "expect": [
-    "{\"name\": \"우리 문구\", \"openNow\": true, \"holiday\": null, \"seats\": [2, 4, 4]}"
+    "{\"name\": \"우리 문구\", \"openNow\": true, \"holiday\": null, \"hours\": [9, 18]}"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 세 값이 모두 따옴표에 싸인 글자로 나가요. 앱이 참과 거짓, 빈 값, 목록으로 받도록 파이썬 값을 바꿔요. FastAPI는 `return`한 딕셔너리를 이렇게 바꿔 보내요."
+   "diff": "고쳐 보는 칸이에요. 지금은 세 값이 모두 따옴표로 감싼 문자열이에요. JSON에 참, 빈 값, 배열로 나오게 파이썬 값을 바꿔요. FastAPI도 `return`한 딕셔너리를 같은 규칙으로 바꿔요."
   },
   {
    "id": "log",
@@ -179,7 +179,7 @@
     "404 GET /products/2 HTTP/1.1",
     "405 POST /products HTTP/1.1"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 200인 줄도 나와요. `if` 줄을 고쳐 실패한 두 줄만 남겨요. `status`가 글자인지 숫자인지 보세요. 네 줄은 수업 서버가 실제로 남긴 로그예요."
+   "diff": "고쳐 보는 칸이에요. 지금은 상태 코드가 200인 줄도 출력돼요. `if` 줄을 고쳐 실패한 요청 두 줄만 남겨요. `status`가 문자열인지 숫자인지 확인하세요. 로그 네 줄은 수업 서버에서 가져왔어요."
   },
   {
    "id": "route",
@@ -187,15 +187,15 @@
    "chain": "route",
    "page": 21,
    "part": "5 · curl로 응답 읽기",
-   "title": "주소가 없을 때와 메서드가 없을 때 가르기",
-   "code": "routes = {\n    \"/\": {\"GET\": \"home\"},\n    \"/products\": {\"GET\": \"read_products\"},\n}\n\n\ndef answer(method, path):\n    if path not in routes or method not in routes[path]:\n        return \"404 Not Found\"\n    return \"200 \" + routes[path][method]\n\n\nprint(answer(\"GET\", \"/products\"))\nprint(answer(\"GET\", \"/products\"))\nprint(answer(\"POST\", \"/products\"))\nprint(answer(\"POST\", \"/products\"))",
+   "title": "404와 405 구분하기",
+   "code": "routes = {\n    \"/\": {\"GET\": \"home\"},\n    \"/products\": {\"GET\": \"read_products\"},\n}\n\n\ndef answer(method, path):\n    if path not in routes or method not in routes[path]:\n        return \"404 Not Found\"\n    return \"200 \" + routes[path][method]\n\n\nprint(answer(\"GET\", \"/products\"))\nprint(answer(\"GET\", \"/product\"))\nprint(answer(\"POST\", \"/products\"))\nprint(answer(\"POST\", \"/product\"))",
    "expect": [
     "200 read_products",
     "404 Not Found",
     "405 Method Not Allowed",
     "404 Not Found"
    ],
-   "diff": "고쳐 보는 칸이에요. FastAPI가 요청마다 하는 일을 딕셔너리로 줄여 봤어요. 주소는 있는데 메서드만 없는 요청에는 405가 나쇼핑몰 해요. 어느 쪽을 먼저 볼지도 정해야 해요."
+   "diff": "고쳐 보는 칸이에요. FastAPI가 요청에 맞는 함수를 고르는 과정을 딕셔너리로 줄여 적었어요. 주소는 있는데 메서드만 없는 요청에는 405를 반환하게 고쳐요. 주소와 메서드 가운데 무엇을 먼저 확인할지도 정해야 해요."
   },
   {
    "id": "docs",
@@ -209,14 +209,14 @@
     "GET / Home",
     "GET /products Read Products"
    ],
-   "diff": "고쳐 보는 칸이에요. /docs에서 본 것처럼 메서드는 대문자로, 설명은 `Home`과 `Read Products`로 나오게 해요. `text`는 수업 서버가 준 `openapi.json`이고, 읽기 좋게 줄만 나눴어요."
+   "diff": "고쳐 보는 칸이에요. /docs처럼 메서드는 대문자로, 설명은 `Home`과 `Read Products`로 출력되게 고쳐요. `text`는 수업 서버의 `/openapi.json`에서 가져왔고, 읽기 쉽게 줄만 나눴어요."
   },
   {
    "id": "conn",
    "kind": "replay",
    "page": 28,
    "part": "8 · 자주 나는 오류",
-   "title": "연결부터 안 될 때",
+   "title": "서버에 연결되지 않을 때",
    "steps": [
     {
      "cmd": "curl localhost:8000/products",
@@ -224,7 +224,7 @@
       "curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server"
      ],
      "cwd": "~",
-     "note": "상태 코드가 없어요. 요청이 서버까지 가지 못했어요. 서버를 켜고 다시 보내요."
+     "note": "상태 코드가 없으니 요청이 서버에 도착하지 못했어요. 서버를 실행하고 다시 보내요."
     },
     {
      "cmd": "uv run fastapi dev",
@@ -251,7 +251,7 @@
       " ▕  Application startup complete."
      ],
      "cwd": "~/shop-api",
-     "note": "여기까지 터미널 1이에요. 다음 명령은 터미널 2에서 쳐요."
+     "note": "여기까지 터미널 1이에요. 다음 명령은 터미널 2에 입력해요."
     },
     {
      "cmd": "curl localhost:8000/products",
@@ -268,19 +268,19 @@
    "chain": "null",
    "page": 31,
    "part": "8 · 자주 나는 오류",
-   "title": "고객에게 null이 가는 함수 고치기",
-   "code": "import json\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_names():\n    names = [m[\"name\"] for m in products if not m[\"soldOut\"]]\n    print(names)\n\n\nbody = read_names()\nprint(\"응답 본문:\", json.dumps(body, ensure_ascii=False))",
+   "title": "본문이 null로 가는 함수 고치기",
+   "code": "import json\n\nproducts = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_names():\n    names = [p[\"name\"] for p in products if not p[\"soldOut\"]]\n    print(names)\n\n\nbody = read_names()\nprint(\"응답 본문:\", json.dumps(body, ensure_ascii=False))",
    "expect": [
     "응답 본문: [\"스프링노트\", \"필통\", \"가위\"]"
    ],
-   "diff": "고쳐 보는 칸이에요. 첫 줄은 서버 터미널에, 응답 본문은 고객에게 가는 글이에요. 고객이 목록을 받게 한 줄을 고쳐요."
+   "diff": "고쳐 보는 칸이에요. 첫 줄은 서버 터미널에 출력되고, `응답 본문:` 뒤의 값이 클라이언트로 가요. 상품 이름 목록이 응답으로 가게 한 줄을 고쳐요."
   },
   {
    "id": "same",
    "kind": "replay",
    "page": 33,
    "part": "9 · 실제 상황",
-   "title": "2강의 요청을 우리 서버에 그대로 보내기",
+   "title": "2강의 요청을 오늘 서버에 그대로 보내기",
    "steps": [
     {
      "cmd": "curl \"localhost:8000/products?maxPrice=5000\"",
@@ -288,7 +288,7 @@
       "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
      "cwd": "~",
-     "note": "5500원 필통도 왔어요. 함수가 받겠다고 적지 않은 쿼리라서 그냥 지나쳤어요."
+     "note": "5,500원인 필통도 왔어요. FastAPI가 함수에 적지 않은 쿼리를 무시했어요."
     },
     {
      "cmd": "curl localhost:8000/products/2",
@@ -296,7 +296,7 @@
       "{\"detail\":\"Not Found\"}"
      ],
      "cwd": "~",
-     "note": "4강에서 채울 주소예요."
+     "note": "아직 등록하지 않은 주소예요. 4강에서 만들어요."
     },
     {
      "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
@@ -304,7 +304,7 @@
       "{\"detail\":\"Not Found\"}"
      ],
      "cwd": "~",
-     "note": "5강에서 채울 주소예요."
+     "note": "5강에서 만들 주소예요."
     }
    ]
   }

@@ -268,7 +268,7 @@ def run():
     scene("e422", FINAL, [post('{"qty": 2}', i=True), post('{"productId": 1, "qty": "두 개"}'),
                           post("{'productId': 1, 'qty': 2}", q='"'), post('{"productId": 1, "qty": 2}', i=True, ct=False),
                           post('{"productId": 1, "qty": "2"}'), "curl localhost:8000/orders",
-                          post('{"productId": 1, "qty": 2.5}'), post('{"productId": 1, "qty": 2, "memo": "얼음 많이"}'),
+                          post('{"productId": 1, "qty": 2.5}'), post('{"productId": 1, "qty": 2, "memo": "선물 포장"}'),
                           "curl -X POST localhost:8000/orders"])
     scene("params", FINAL, ["curl localhost:8000/products/abc", 'curl "localhost:8000/products?maxPrice=abc"'])
     # /docs reads openapi.json; keep both

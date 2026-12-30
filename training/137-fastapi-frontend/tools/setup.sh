@@ -2,9 +2,9 @@
 # Makes the three projects tools/demo.py runs, in $WORK (default /tmp/l137). Run once; demo.py reuses them.
 #   shop-api   s136 of 131's shop-api-steps (pyproject.toml, uv.lock), uv sync
 #   my-shop    create-vite 9.4.0 react-ts (React 2강), Tailwind 4.3 (React 5강), src = React 14강's last shape
-#              (start/my-shop: 93-react-loading-error/start with its README's steps 1~6 applied)
+#              (start/my-shop: 93-react-loading-error/start with its README's steps 1~6 applied, renamed to the shop)
 #   next-shop  create-next-app 16.5.1 with the recommended defaults (Next.js 2강), app/components/data = Next.js 6강's
-#              last shape (start/next-shop, copied from 99's tools/pages/route)
+#              last shape (start/next-shop, copied from 99's tools/pages/route and renamed to the shop)
 # Needs Node.js 26 and uv on PATH (UV overrides uv).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

@@ -157,7 +157,7 @@ BAD_PUT = swap(PRODUCTS, ("sold_out = %s WHERE id = %s\n", "sold_out = %s\n"),
 T_PUT = '''def test_put_changes_one_product(client):
     client.put("/products/3", json={"name": "필통", "price": 5800})
     products = client.get("/products").json()
-    assert [m["name"] for m in products] == ["스프링노트", "볼펜", "필통", "가위"]
+    assert [p["name"] for p in products] == ["스프링노트", "볼펜", "필통", "가위"]
 '''
 # get_conn that forgets to COMMIT: the tests never call it
 NO_COMMIT = swap(DB, ('''    with psycopg.connect(settings.dsn, row_factory=dict_row) as conn:

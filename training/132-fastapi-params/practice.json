@@ -1,14 +1,14 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "132-fastapi-params/tools/out/res.json(tools/demo.py로 실제 실행한 화면). 파이썬 칸은 맞는 답을 파이썬 3.14로 실행한 출력이에요.",
+ "source": "132-fastapi-params/tools/out/res.json(tools/demo.py로 실제 실행한 화면). 파이썬 코드의 예상 출력은 완성한 답을 파이썬 3.14로 실행한 결과예요.",
  "cells": [
   {
    "id": "why",
    "kind": "replay",
    "page": 3,
-   "part": "1 · 왜 매개변수가 필요한가요",
-   "title": "상품마다 함수를 하나씩 달면",
+   "part": "1 · 매개변수가 필요한 이유",
+   "title": "상품마다 함수를 하나씩 만들기",
    "steps": [
     {
      "cmd": "curl localhost:8000/products/1",
@@ -16,7 +16,7 @@
       "{\"detail\":\"Not Found\"}"
      ],
      "cwd": "~",
-     "note": "3강 끝 서버예요. 1번과 2번 상품에 함수를 하나씩 달고 다시 보내요."
+     "note": "3강 끝 코드로 실행한 서버예요. 이제 1번과 2번 상품을 보내는 함수를 하나씩 추가하고 다시 요청해요."
     },
     {
      "cmd": "curl localhost:8000/products/1",
@@ -38,7 +38,7 @@
       "{\"detail\":\"Not Found\"}"
      ],
      "cwd": "~",
-     "note": "함수를 달지 않은 번호는 여전히 404예요."
+     "note": "3번 상품을 보내는 함수는 없어서 여전히 404예요."
     }
    ]
   },
@@ -48,14 +48,14 @@
    "chain": "byid",
    "page": 8,
    "part": "2 · 경로 매개변수",
-   "title": "자리가 아니라 id로 상품 찾기",
+   "title": "id로 상품 찾기",
    "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800},\n]\n\n\ndef read_product(product_id):\n    return products[product_id - 1]\n\n\nprint(read_product(1))\nprint(read_product(3))\nprint(read_product(9))",
    "expect": [
     "{'id': 1, 'name': '스프링노트', 'price': 4500}",
     "{'id': 3, 'name': '필통', 'price': 5500}",
     "{'message': '9번 상품은 없어요'}"
    ],
-   "diff": "고쳐 보는 칸이에요. 2번 상품을 지운 목록이라 자리와 번호가 어긋나요. 3번을 부르면 필통이, 없는 9번을 부르면 안내가 나오게 `read_product`를 고쳐요."
+   "diff": "코드를 고쳐 보세요. 2번 상품을 지운 목록이라 리스트의 순서와 상품 번호가 달라요. 3번을 찾으면 필통이, 없는 9번을 찾으면 안내 메시지가 나오도록 `read_product`를 고쳐요."
   },
   {
    "id": "text",
@@ -63,20 +63,20 @@
    "chain": "text",
    "page": 11,
    "part": "3 · 타입 힌트가 하는 일",
-   "title": "주소에서 꺼낸 번호의 타입 맞추기",
-   "code": "path = \"/products/3\"\nproduct_id = path.split(\"/\")[2]\nprint(product_id, type(product_id))\n\nfor m in [{\"id\": 1, \"name\": \"스프링노트\"}, {\"id\": 3, \"name\": \"필통\"}]:\n    if m[\"id\"] == product_id:\n        print(\"찾았어요:\", m[\"name\"])",
+   "title": "주소에서 꺼낸 번호를 정수로 바꾸기",
+   "code": "path = \"/products/3\"\nproduct_id = path.split(\"/\")[2]\nprint(product_id, type(product_id))\n\nfor p in [{\"id\": 1, \"name\": \"스프링노트\"}, {\"id\": 3, \"name\": \"필통\"}]:\n    if p[\"id\"] == product_id:\n        print(\"찾았어요:\", p[\"name\"])",
    "expect": [
     "3 <class 'int'>",
     "찾았어요: 필통"
    ],
-   "diff": "고쳐 보는 칸이에요. 3번 필통이 있는데 찾지 못해요. 주소는 글자라서 꺼낸 `3`도 글자예요. 둘째 줄을 고쳐요. FastAPI에서는 `product_id: int`가 이 일을 해요."
+   "diff": "코드를 고쳐 보세요. 주소에서 꺼낸 `3`이 문자열이라 3번 필통을 찾지 못해요. 둘째 줄에서 정수로 바꾸세요. FastAPI에서는 `product_id: int`라고 적으면 이 변환을 대신 해요."
   },
   {
    "id": "e422",
    "kind": "replay",
    "page": 14,
-   "part": "4 · 422 읽기",
-   "title": "숫자 자리에 글자를 넣어 보기",
+   "part": "4 · 422 응답 읽기",
+   "title": "번호 자리에 abc 보내기",
    "steps": [
     {
      "cmd": "curl localhost:8000/products/3",
@@ -91,13 +91,13 @@
       "HTTP/1.1 422 Unprocessable Content",
       "date: Mon, 21 Dec 2026 06:16:44 GMT",
       "server: uvicorn",
-      "content-length: 152",
+      "content-length: 155",
       "content-type: application/json",
       "",
       "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}"
      ],
      "cwd": "~",
-     "note": "우리 함수는 실행되지 않았어요. loc에서 어느 칸인지, input에서 보낸 값을 봐요."
+     "note": "read_product 함수는 실행되지 않았어요. loc에서 틀린 위치를, input에서 보낸 값을 확인하세요."
     },
     {
      "cmd": "curl \"localhost:8000/products?maxPrice=abc\"",
@@ -105,7 +105,7 @@
       "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}"
      ],
      "cwd": "~",
-     "note": "쿼리에서 틀리면 loc가 query로 시작해요."
+     "note": "쿼리에 틀린 값이 있으면 loc의 첫 번째 값이 query예요."
     }
    ]
   },
@@ -114,21 +114,21 @@
    "kind": "python",
    "chain": "detail",
    "page": 15,
-   "part": "4 · 422 읽기",
-   "title": "422 본문에서 틀린 칸 꺼내기",
+   "part": "4 · 422 응답 읽기",
+   "title": "422 본문에서 틀린 값 꺼내기",
    "code": "import json\n\nbodies = [\n    '{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}',\n    '{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}',\n]\n\nfor text in bodies:\n    data = json.loads(text)\n    error = data[\"detail\"]\n    print(error[\"loc\"][1], \"칸에 보낸 값:\", error[\"input\"])",
    "expect": [
     "product_id 칸에 보낸 값: abc",
     "maxPrice 칸에 보낸 값: abc"
    ],
-   "diff": "고쳐 보는 칸이에요. 오류는 한 번에 여러 개일 수 있어서 `detail`이 목록이에요. 한 곳을 고쳐 두 줄이 나오게 해요. 두 본문은 수업 서버가 실제로 보낸 422예요."
+   "diff": "코드를 고쳐 보세요. 틀린 값이 여러 개일 수 있어서 `detail`은 목록이에요. 한 곳을 고쳐 두 줄이 출력되게 하세요. 두 본문은 수업 서버가 실제로 보낸 422 응답이에요."
   },
   {
    "id": "query",
    "kind": "replay",
    "page": 19,
    "part": "5 · 쿼리 매개변수",
-   "title": "쿼리로 가격을 바꿔 가며 부르기",
+   "title": "maxPrice를 바꿔 가며 요청하기",
    "steps": [
     {
      "cmd": "curl localhost:8000/products",
@@ -136,7 +136,7 @@
       "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
      "cwd": "~",
-     "note": "쿼리가 없으면 네 개가 다 와요."
+     "note": "쿼리를 생략하면 상품 네 개가 모두 와요."
     },
     {
      "cmd": "curl \"localhost:8000/products?maxPrice=5000\"",
@@ -158,7 +158,7 @@
       "[]"
      ],
      "cwd": "~",
-     "note": "0원 이하 상품은 없어서 빈 목록이에요."
+     "note": "0원 이하인 상품이 없어서 빈 목록이 와요."
     }
    ]
   },
@@ -168,21 +168,21 @@
    "chain": "none",
    "page": 19,
    "part": "5 · 쿼리 매개변수",
-   "title": "0원과 쿼리 없음 가르기",
-   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_products(maxPrice=None):\n    if not maxPrice:\n        return products\n    return [m for m in products if m[\"price\"] <= maxPrice]\n\n\nfor maxPrice in (None, 4800, 0):\n    print(maxPrice, [m[\"name\"] for m in read_products(maxPrice)])",
+   "title": "0을 보냈을 때와 생략했을 때 구분하기",
+   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_products(maxPrice=None):\n    if not maxPrice:\n        return products\n    return [p for p in products if p[\"price\"] <= maxPrice]\n\n\nfor maxPrice in (None, 4800, 0):\n    print(maxPrice, [p[\"name\"] for m in read_products(maxPrice)])",
    "expect": [
     "None ['스프링노트', '볼펜', '필통', '가위']",
     "4800 ['스프링노트', '가위']",
     "0 []"
    ],
-   "diff": "고쳐 보는 칸이에요. 0원 이하를 달라고 했는데 네 개가 다 나와요. 쿼리를 안 보냈을 때만 전부 돌려주게 해요."
+   "diff": "코드를 고쳐 보세요. 0원 이하를 요청했는데 상품 네 개가 모두 나와요. 쿼리를 생략했을 때만 전체 목록을 반환하게 하세요."
   },
   {
    "id": "split",
    "kind": "python",
    "chain": "split",
    "page": 22,
-   "part": "6 · 경로와 쿼리 나눠 쓰기",
+   "part": "6 · 경로와 쿼리 구분하기",
    "title": "주소에서 경로와 쿼리 나누기",
    "code": "for url in [\"/products?maxPrice=5000\", \"/products/3\", \"/products/3?maxPrice=5000\"]:\n    parts = url.split(\"?\")\n    print(\"경로\", parts[0], \"| 쿼리\", parts[1])",
    "expect": [
@@ -190,20 +190,20 @@
     "경로 /products/3 | 쿼리 없음",
     "경로 /products/3 | 쿼리 maxPrice=5000"
    ],
-   "diff": "고쳐 보는 칸이에요. 둘째 주소에는 물음표가 없어서 멈춰요. 쿼리가 없으면 `없음`이라고 나오게 해요."
+   "diff": "코드를 고쳐 보세요. 둘째 주소에는 물음표가 없어서 `IndexError`가 나요. 쿼리가 없으면 `없음`이라고 출력하게 하세요."
   },
   {
    "id": "slash",
    "kind": "replay",
    "page": 26,
    "part": "7 · 자주 나는 오류와 함정",
-   "title": "주소 끝에 빗금을 붙이면",
+   "title": "주소 끝에 /를 붙였을 때",
    "steps": [
     {
      "cmd": "curl localhost:8000/products/",
      "out": [],
      "cwd": "~",
-     "note": "아무것도 안 나와요. 상태 줄을 봐요."
+     "note": "아무것도 출력되지 않아요. -i를 붙여 상태 줄을 확인하세요."
     },
     {
      "cmd": "curl -i localhost:8000/products/",
@@ -215,7 +215,7 @@
       "location: http://localhost:8000/products"
      ],
      "cwd": "~",
-     "note": "빗금이 없는 주소로 다시 가라는 답이에요. 본문은 비어 있어요."
+     "note": "끝에 /가 없는 주소로 다시 요청하라는 응답이에요. 본문은 비어 있어요."
     },
     {
      "cmd": "curl -L localhost:8000/products/",
@@ -230,8 +230,8 @@
    "id": "mix",
    "kind": "replay",
    "page": 30,
-   "part": "8 · 실제 상황",
-   "title": "싼 상품을 고르고 하나를 자세히 보기",
+   "part": "8 · 실무 예제",
+   "title": "목록에서 고른 상품을 번호로 조회하기",
    "steps": [
     {
      "cmd": "curl \"localhost:8000/products?maxPrice=5000\"",
@@ -246,7 +246,7 @@
       "{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}"
      ],
      "cwd": "~",
-     "note": "목록에서 고른 4번이에요."
+     "note": "목록에서 고른 4번 상품이에요."
     },
     {
      "cmd": "curl \"localhost:8000/products/3?maxPrice=5000\"",
@@ -254,7 +254,7 @@
       "{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false}"
      ],
      "cwd": "~",
-     "note": "5500원인데 왔어요. read_product는 maxPrice를 받지 않아요."
+     "note": "5,500원인데도 와요. read_product 함수에는 maxPrice 매개변수가 없어서 조건이 무시됐어요."
     }
    ]
   }

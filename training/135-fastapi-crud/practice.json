@@ -1,13 +1,13 @@
 {
  "v": 1,
  "kind": "python",
- "source": "터미널 칸은 tools/demo.py가 실제 서버에 curl로 보내 tools/out/res.json에 모은 출력이에요(date와 server 줄은 뺐어요). 파이썬 칸은 맞는 답을 파이썬 3.14로 실행한 출력이에요.",
+ "source": "터미널 셀은 tools/demo.py에서 실제 서버에 curl로 요청을 보내 tools/out/res.json에 저장한 출력이에요(date와 server 줄은 뺐어요). 파이썬 셀은 정답 코드를 파이썬 3.14로 실행한 출력이에요.",
  "cells": [
   {
    "id": "post",
    "kind": "replay",
    "page": 8,
-   "part": "2 · POST로 상품 더하기",
+   "part": "2 · POST로 상품 등록하기",
    "title": "지우개를 등록하고 목록에서 확인하기",
    "steps": [
     {
@@ -27,7 +27,7 @@
       "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"지우개\",\"price\":5200,\"soldOut\":false}]"
      ],
      "cwd": "~",
-     "note": "맨 끝에 5번 지우개가 있어요. 서버가 다시 켜지기 전까지만 남아요."
+     "note": "맨 끝에 5번 지우개가 있어요. 서버를 다시 시작하면 사라져요."
     }
    ]
   },
@@ -35,21 +35,21 @@
    "id": "put",
    "chain": "put",
    "page": 12,
-   "title": "바꿨는데 상품 목록이 그대로인 PUT 고치기",
-   "part": "3 · PUT으로 통째로 바꾸기",
-   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef find_product(product_id):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return None\n\n\ndef replace_product(product_id, body):\n    product = find_product(product_id)\n    product = body\n    return product\n\n\nprint(replace_product(2, {\"name\": \"볼펜\", \"price\": 5000, \"soldOut\": False}))\nprint(products[1])",
+   "title": "수정한 뒤에도 상품 목록이 그대로인 코드 고치기",
+   "part": "3 · PUT으로 상품 수정하기",
+   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef find_product(product_id):\n    for p in products:\n        if p[\"id\"] == product_id:\n            return p\n    return None\n\n\ndef replace_product(product_id, body):\n    product = find_product(product_id)\n    product = body\n    return product\n\n\nprint(replace_product(2, {\"name\": \"볼펜\", \"price\": 5000, \"soldOut\": False}))\nprint(products[1])",
    "expect": [
     "{'id': 2, 'name': '볼펜', 'price': 5000, 'soldOut': False}",
     "{'id': 2, 'name': '볼펜', 'price': 5000, 'soldOut': False}"
    ],
-   "diff": "고쳐 보는 칸이에요. 고객은 품절이 풀렸다는 답을 받았는데 상품 목록의 볼펜은 품절 그대로예요. `product = body` 한 줄을 고쳐서 두 줄 모두 `soldOut`이 False가 되게 해요. id 2도 그대로 남아야 해요."
+   "diff": "직접 고쳐 보는 코드예요. `replace_product`는 품절이 해제된 볼펜을 반환하는데, 상품 목록의 볼펜은 아직 품절이에요. `product = body`를 고쳐서 두 줄 모두 `soldOut`이 `False`로 나오게 만드세요. 볼펜의 id 2도 그대로 남아 있어야 해요."
   },
   {
    "id": "missing",
    "kind": "replay",
    "page": 14,
-   "part": "3 · PUT으로 통째로 바꾸기",
-   "title": "PUT에 soldOut만 보내 보기",
+   "part": "3 · PUT으로 상품 수정하기",
+   "title": "PUT에 soldOut만 보내기",
    "steps": [
     {
      "cmd": "curl -i -X PUT localhost:8000/products/2 -H \"Content-Type: application/json\" -d '{\"soldOut\": false}'",
@@ -61,7 +61,7 @@
       "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"name\"],\"msg\":\"Field required\",\"input\":{\"soldOut\":false}},{\"type\":\"missing\",\"loc\":[\"body\",\"price\"],\"msg\":\"Field required\",\"input\":{\"soldOut\":false}}]}"
      ],
      "cwd": "~",
-     "note": "빠진 칸이 name과 price 둘이라 detail에도 두 개가 와요."
+     "note": "name과 price가 빠져서 detail에 항목이 두 개 나와요."
     }
    ]
   },
@@ -69,8 +69,8 @@
    "id": "delete",
    "kind": "replay",
    "page": 17,
-   "part": "4 · DELETE로 내리기",
-   "title": "가위를 지우고 한 번 더 지우기",
+   "part": "4 · DELETE로 상품 삭제하기",
+   "title": "가위를 두 번 삭제하기",
    "steps": [
     {
      "cmd": "curl -i -X DELETE localhost:8000/products/4",
@@ -79,7 +79,7 @@
       "content-type: application/json"
      ],
      "cwd": "~",
-     "note": "204는 본문이 없어요. HTTP/1.1 줄과 헤더만 와요."
+     "note": "204에는 본문이 없어서 상태 줄과 헤더만 와요."
     },
     {
      "cmd": "curl -i -X DELETE localhost:8000/products/4",
@@ -91,7 +91,7 @@
       "{\"detail\":\"4번 상품은 없어요\"}"
      ],
      "cwd": "~",
-     "note": "이미 없어서 404예요. 상품이 없는 상태는 한 번 지웠을 때와 같아요."
+     "note": "4번이 이미 없어서 404가 와요. 상품 목록은 한 번 삭제했을 때와 같아요."
     }
    ]
   },
@@ -99,34 +99,34 @@
    "id": "dup",
    "chain": "dup",
    "page": 19,
-   "title": "지운 뒤에 번호가 겹치는 코드 고치기",
-   "part": "4 · DELETE로 내리기",
-   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef next_product_id():\n    return len(products) + 1\n\n\ndef create_product(name, price):\n    new = {\"name\": name, \"price\": price, \"soldOut\": False}\n    new[\"id\"] = next_product_id()\n    products.append(new)\n\n\ncreate_product(\"지우개\", 5200)\ndel products[3]  # 가위 4번을 내려요\ncreate_product(\"마스킹테이프\", 5500)\nprint([m[\"id\"] for m in products])",
+   "title": "삭제한 뒤에 번호가 겹치는 코드 고치기",
+   "part": "4 · DELETE로 상품 삭제하기",
+   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef next_product_id():\n    return len(products) + 1\n\n\ndef create_product(name, price):\n    new = {\"name\": name, \"price\": price, \"soldOut\": False}\n    new[\"id\"] = next_product_id()\n    products.append(new)\n\n\ncreate_product(\"지우개\", 5200)\ndel products[3]  # 4번 가위를 삭제해요\ncreate_product(\"마스킹테이프\", 5500)\nprint([p[\"id\"] for p in products])",
    "expect": [
     "[1, 2, 3, 5, 6]"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 5번이 둘이에요. `next_product_id()`가 가장 큰 id에 1을 더해 돌려주게 고쳐서 `[1, 2, 3, 5, 6]`이 나오게 해요."
+   "diff": "직접 고쳐 보는 코드예요. 지금은 5번 상품이 두 개 나와요. `next_product_id()`가 가장 큰 id에 1을 더해 반환하도록 고쳐서 `[1, 2, 3, 5, 6]`이 나오게 만드세요."
   },
   {
    "id": "none",
    "chain": "none",
    "page": 24,
-   "title": "없는 번호를 지우면 멈추는 코드 고치기",
+   "title": "없는 번호를 삭제할 때 멈추는 코드 고치기",
    "part": "6 · 자주 나는 오류",
-   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef find_product(product_id):\n    for m in products:\n        if m[\"id\"] == product_id:\n            return m\n    return None\n\n\ndef delete_product(product_id):\n    product = find_product(product_id)\n    products.remove(product)\n    return 204, None\n\n\nprint(delete_product(4))\nprint(delete_product(4))\nprint(len(products))",
+   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef find_product(product_id):\n    for p in products:\n        if p[\"id\"] == product_id:\n            return p\n    return None\n\n\ndef delete_product(product_id):\n    product = find_product(product_id)\n    products.remove(product)\n    return 204, None\n\n\nprint(delete_product(4))\nprint(delete_product(4))\nprint(len(products))",
    "expect": [
     "(204, None)",
     "(404, '4번 상품은 없어요')",
     "3"
    ],
-   "diff": "고쳐 보는 칸이에요. 같은 가위를 두 번 지우면 `ValueError`가 나요. 실제 서버라면 500이에요. `remove` 앞에 두 줄을 넣어 두 번째에는 `(404, '4번 상품은 없어요')`가 나오게 해요. 여기서는 서버 대신 상태 코드와 본문을 짝으로 돌려줘요."
+   "diff": "직접 고쳐 보는 코드예요. 가위를 한 번 더 삭제하면 `ValueError`가 나요. 실제 서버에서는 500 응답이 와요. `remove` 앞에 두 줄을 추가해서 두 번째에는 `(404, '4번 상품은 없어요')`가 나오게 만드세요. 여기서는 서버를 실행하지 않고 상태 코드와 본문을 튜플로 반환해요."
   },
   {
    "id": "order",
    "kind": "replay",
    "page": 28,
-   "part": "7 · 실제 상황",
-   "title": "품절을 푼 볼펜과 내린 가위를 주문하기",
+   "part": "7 · 상품 관리에 적용하기",
+   "title": "품절을 해제한 볼펜과 삭제한 가위 주문하기",
    "steps": [
     {
      "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 2, \"qty\": 1}'",
@@ -134,7 +134,7 @@
       "{\"id\":1,\"productId\":2,\"qty\":1,\"status\":\"접수\"}"
      ],
      "cwd": "~",
-     "note": "PUT으로 품절을 풀었으니 주문이 들어가요."
+     "note": "PUT으로 품절을 해제해서 주문이 접수됐어요."
     },
     {
      "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 4, \"qty\": 1}'",
@@ -142,7 +142,7 @@
       "{\"detail\":\"4번 상품은 없어요\"}"
      ],
      "cwd": "~",
-     "note": "6강의 create_order는 그대로인데 리스트에 가위가 없어요. -i를 붙이면 상태 코드 400도 보여요."
+     "note": "create_order는 6강 코드 그대로예요. 리스트에 가위가 없어서 오류가 와요. curl에 -i를 붙이면 상태 코드 400도 나와요."
     }
    ]
   }

@@ -51,9 +51,9 @@ MIN, MOUT, MID = BODY, RESP, SRV                              # ProductIn, Produ
 CW = "#F6F5F1"
 VER = (f"FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, {V['python']}, "
        f"{V['uv'].split(' (')[0]}, {V['curl'].split(' (')[0]}")
-REALN = f" 출력은 {VER}로 실제로 실행한 결과예요. 서버는 uv run fastapi dev로 켰고, 경로는 /Users/haneul로 맞췄어요."
-SPLITN = " 한 줄로 오는 JSON은 상품마다 줄을 나눠 보여 줬어요. 실제 터미널에서는 한 줄로 길게 나와요."
-CUTN = " 응답 헤더 줄은 줄여서 보여 줬어요."
+REALN = f" 강의에 나오는 출력은 모두 {VER}에서 실제로 실행한 결과예요. 서버는 uv run fastapi dev로 실행했고, 경로는 /Users/haneul로 맞췄어요."
+SPLITN = " 상품 목록의 JSON은 읽기 쉽게 상품마다 줄을 나눴어요. 실제 터미널에는 한 줄로 길게 나와요."
+CUTN = " 슬라이드에서는 응답 헤더를 생략했어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -239,7 +239,7 @@ def fit(lines, w, fs, min_fs=15):
     return fs
 
 
-CLIENT = "터미널 · 고객"
+CLIENT = "요청을 보내는 터미널"
 SERVER = "서버 터미널 · uv run fastapi dev"
 
 

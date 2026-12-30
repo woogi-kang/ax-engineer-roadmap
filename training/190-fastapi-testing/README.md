@@ -236,7 +236,7 @@ def test_read_products(client):
 
 def test_read_products_max_price(client):
     res = client.get("/products?maxPrice=4800")
-    names = [m["name"] for m in res.json()]
+    names = [p["name"] for p in res.json()]
     assert names == ["스프링노트", "가위"]
 
 
@@ -325,7 +325,7 @@ curl localhost:8000/products
 def test_put_changes_one_product(client):
     client.put("/products/3", json={"name": "필통", "price": 5800})
     products = client.get("/products").json()
-    assert [m["name"] for m in products] == ["스프링노트", "볼펜", "필통", "가위"]
+    assert [p["name"] for p in products] == ["스프링노트", "볼펜", "필통", "가위"]
 ```
 
 `['필통', '필통', '필통', '필통']`로 실패하는 것을 본 다음, 지운 두 곳을 되돌려 `15 passed`를 확인해요. 13강은 14개에서 시작해요. 개수까지 똑같이 맞추려면 `test_put.py`를 지우고, 남겨 두면 13강에서 나오는 개수에 하나를 더해 읽어요.

@@ -3,7 +3,7 @@
 Story: the shop-api of 8강 (FastAPI + PostgreSQL, tag s136) is done, and React 13~14강's my-shop still reads
 products.json from the Python file server through Vite's proxy. Pointing the React fetch straight at
 http://localhost:8000/products fails in the browser with a CORS error while the server log shows 200: the server answered,
-the browser held the answer back. Part 1: that scene. Part 2: the big picture (browser 5173, FastAPI 8000, Next server
+the browser held the response back. Part 1: that scene. Part 2: the big picture (browser 5173, FastAPI 8000, Next server
 3000; only the browser checks a cross-origin request), what an origin is, the allow header. Part 3: path one, Vite's
 proxy with a rewrite (/api/products -> /products). Part 4: path two, CORSMiddleware (tag s137), the header for one origin
 and not for others, the preflight OPTIONS. Part 5: the two paths side by side. Part 6: an order button in ProductCard
@@ -13,14 +13,14 @@ FastAPI with no CORS at all. Part 8: errors. Part 9: real situations. Then troub
 Every terminal line is real: tools/demo.py ran FastAPI 0.168.3 (uv run fastapi dev, Uvicorn 0.58.0, Python 3.15.3,
 uv 0.14.0) on a postgres:18 container (PostgreSQL 18.6), Vite 8.4.5 (Node v26.14.0) and Next.js 16.5.1, and sent curl
 8.7.1 requests; it saved tools/out/res.json. The servers ran in pseudo terminals, so FastAPI's log has fastapi dev's level
-bar (▕). The browser windows and Chrome's Console are drawn here from the real responses and the React code (they say
-"재구성 그림" in the notes).
+bar (▕). The browser windows and Chrome's Console are drawn here from the real responses and the React code (they carry
+the label "재구성 그림").
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, the same as 130):
 1. one focal object per slide: the diagram, the terminal or the code; everything else is a satellite
 2. terms are labelled with leader tags and pen marks, not in cards
 3. say it once: notes carry the explanation, the slide keeps one line
-4. one color per role on every slide: browser (고객) blue, FastAPI (서버) green, the screen servers (Vite 5173 and
+4. one color per role on every slide: browser blue, FastAPI (server) green, the screen servers (Vite 5173 and
    the Next server 3000) brown, request orange, response teal, headers (Origin, access-control-allow-origin) purple,
    body magenta, errors red
 5. a comparison changes one thing (with and without the header, proxy and CORS, server and client component)
@@ -52,11 +52,9 @@ RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, MID, REQ, RESP, HDR, BODY = BL, GR, BRN, OR, TEAL, PUR, MAG   # one color per role on every slide
 CW = "#F6F5F1"
 V = RES["versions"]
-CURLN = (" 출력은 tools/demo.py로 FastAPI 0.168.3(uv run fastapi dev, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0)를 켜고 curl 8.7.1로 실제로 보낸 결과예요."
-         " 데이터베이스는 postgres:18 컨테이너(PostgreSQL 18.6)이고, 경로는 /Users/haneul로 맞췄어요.")
-VITEN = " Vite 쪽은 Vite 8.4.5를 Node.js v26.14.0에서 실제로 켜고 5173번으로 보낸 결과예요."
-NEXTN = " Next 쪽은 Next.js 16.5.1(Turbopack)을 Node.js v26.14.0에서 실제로 켜고 3000번에 보낸 결과예요."
-DRAWN = " 브라우저 창과 Console은 실제 응답과 코드로 다시 그린 재구성 그림이에요. 고르기 버튼과 장바구니 목록은 빼고 그렸어요."
+# Said once, in the notes of the first content slide (why): where the outputs and the drawn screens come from.
+RUNN = (" 이 덱의 터미널 출력은 모두 서버를 실제로 실행해서 받은 결과예요. 버전은 FastAPI 0.168.3, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.7.1, Vite 8.4.5, Next.js 16.5.1, Node.js v26.14.0이고,"
+        " 데이터베이스는 PostgreSQL 18.6 컨테이너예요. 경로는 /Users/haneul로 맞췄어요. 브라우저 창과 Console은 실제 응답과 코드를 보고 다시 그렸고, 분류 버튼과 장바구니 목록은 뺐어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -224,13 +222,13 @@ def fit(lines, w, fs, min_fs=16):
     return fs
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18):
+def T(x, y, w, rows, fs=24, title="터미널 · curl", attrs="", tid=None, min_fs=18):
     """A terminal: shrink the font down to min_fs, then wrap what still does not fit."""
     f = fit(rows, w, fs, min_fs)
     return Term(x, y, w, wrap(rows, w, f), f, title, attrs, tid)
 
 
-def cterm(x, y, w, scene, i, fs=24, title="터미널 · 고객", attrs="", tid=None, keep=None, min_fs=18):
+def cterm(x, y, w, scene, i, fs=24, title="터미널 · curl", attrs="", tid=None, keep=None, min_fs=18):
     cmd, out, _ = cmdout(scene, i)
     rows = [("cmd", cmd)] + (kinds(out) if out else [])
     if keep:
@@ -359,7 +357,7 @@ class Page:
         y = 40
         self.add("h1", 40, y, 480, 40, f'<p style="font-size:36px;line-height:40px;font-weight:700;color:{AM900};text-align:center">우리 문구 상품</p>')
         y += 48
-        self.add("sub", 40, y, 480, 24, f'<p style="font-size:16px;line-height:24px;color:{AM700};text-align:center">매일 9시부터 21시까지 열어요</p>')
+        self.add("sub", 40, y, 480, 24, f'<p style="font-size:16px;line-height:24px;color:{AM700};text-align:center">고객센터는 매일 9시부터 21시까지 열어요</p>')
         y += 48
         self.add("cart", 88, y, 384, 60, f'<p style="height:60px;box-sizing:border-box;padding:16px;border-radius:12px;background:{AM900};color:#FFFFFF;font-size:18px;line-height:28px;font-weight:700;text-align:center">장바구니 {count}개</p>')
         y += 84
@@ -458,7 +456,7 @@ def cards(products, msgs=None, errs=None):
 
 
 def products_from(out):
-    return [(m["name"], m["price"], m["soldOut"]) for m in json.loads(out)]
+    return [(p["name"], p["price"], p["soldOut"]) for p in json.loads(out)]
 
 
 exec(open(os.path.join(HERE, "slides.py")).read())

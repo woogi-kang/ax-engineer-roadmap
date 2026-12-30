@@ -356,7 +356,7 @@ o = d.page("fixui", P5, "분류가 없으면 분류 버튼도 안 보여 줘요"
 ML = CODE["end/src/components/ProductList.tsx"].split("\n")
 i_ = next(k for k, l in enumerate(ML) if "hasCategory && (" in l)
 c1 = ts(96, 196, 1100, "\n".join([next(l for l in ML if "const hasCategory" in l).strip(), "// …"] + [l[6:] for l in ML[i_:i_ + 13]]), "ProductList.tsx", 24, "my-shop › src › components", lh=1.36)
-o += [c1.html(), c1.box(1, 0, "products.some((m) => m.category)", SRV), c1.box(2, 2, "hasCategory", SRV)]
+o += [c1.html(), c1.box(1, 0, "products.some((p) => p.category)", SRV), c1.box(2, 2, "hasCategory", SRV)]
 o.append(note_box(1250, 220, 574, "분류가 적힌 상품이 " + b("하나라도", SRV) + " 있는지 봐요.", SRV, 1, 34))
 o.append(note_box(1250, 390, 574, "없으면 버튼 줄을 " + b("통째로", SRV) + " 안 그려요. 테스트도 분류 대신 " + b("품절 빼기", TEST) + "로 바꿔요.", SRV, 2, 34))
 o.append(note_box(1250, 600, 574, m("Product", UI) + "의 " + m("category", UI) + "에도 물음표를 붙여요. 없을 수 있다는 뜻이에요.", UI, 3, 34))

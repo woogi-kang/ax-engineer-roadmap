@@ -53,8 +53,8 @@ PATHC, QRYC, HINT = OR, PUR, MAG      # path part / path parameter, query part /
 CW = "#F6F5F1"
 V = {k: v for k, v in (l.split()[:2] for l in RES["versions"]["packages"])}
 VERS = f"FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, uv 0.14.0, Python 3.15.3, curl 8.5.0"
-CURLN = f" 출력은 uv run fastapi dev로 켠 서버에 curl을 실제로 보낸 결과예요({VERS}). 경로는 /Users/haneul/shop-api로 맞췄어요."
-ONELINE = " 응답은 원래 한 줄로 와요. 화면 폭에 맞춰 쉼표 뒤에서 줄을 나눴고 글자는 그대로예요."
+CURLN = f" 터미널 출력은 uv run fastapi dev로 실행한 서버에 curl을 실제로 보내서 받은 결과예요({VERS}). 프로젝트 경로만 /Users/haneul/shop-api로 바꿨고, 뒤에 나오는 터미널도 같은 방법으로 실행했어요."
+ONELINE = " 응답 본문은 원래 한 줄인데 화면 폭에 맞춰 쉼표 뒤에서 줄을 나눴어요. 뒤에 나오는 긴 응답도 같은 방법으로 나눴어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -234,7 +234,7 @@ def out_rows(out, w, fs):
     return rows
 
 
-def cterm(x, y, w, scene, cmd, fs=24, title="터미널 · 고객", attrs="", tid=None, keep=None, nth=0, min_fs=18):
+def cterm(x, y, w, scene, cmd, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, keep=None, nth=0, min_fs=18):
     """A terminal with one real command and its output (long JSON broken after commas, say so in the notes)."""
     c, out, _ = cmdout(scene, cmd, nth)
     rows = None

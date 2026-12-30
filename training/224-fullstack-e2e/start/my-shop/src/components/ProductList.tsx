@@ -21,14 +21,14 @@ function ProductList({ onAdd }: ProductListProps) {
   const [error, setError] = useState<string | null>(null);
   const [tryCount, setTryCount] = useState(0);
 
-  const shown = products.filter((m) => {
-    const matchName = m.name.includes(keyword.trim());
-    const matchCategory = category === "전체" || m.category === category;
-    const matchSold = !hideSold || !m.soldOut;
-    const matchPrice = m.price <= maxPrice;
+  const shown = products.filter((p) => {
+    const matchName = p.name.includes(keyword.trim());
+    const matchCategory = category === "전체" || p.category === category;
+    const matchSold = !hideSold || !p.soldOut;
+    const matchPrice = p.price <= maxPrice;
     return matchName && matchCategory && matchSold && matchPrice;
   });
-  const picks = products.filter((m) => !m.soldOut && m.price <= 4500);
+  const picks = products.filter((p) => !p.soldOut && p.price <= 4500);
 
   function reset() {
     setKeyword("");
@@ -66,7 +66,7 @@ function ProductList({ onAdd }: ProductListProps) {
   return (
     <section>
       <p className="mx-auto mt-4 max-w-sm rounded-xl bg-amber-100 px-4 py-2 text-center font-bold text-amber-900">
-        오늘의 추천: {picks.map((m) => m.name).join(", ")}
+        오늘의 추천: {picks.map((p) => p.name).join(", ")}
       </p>
       <SearchBox keyword={keyword} onSearch={setKeyword} />
       <div className="mt-4 flex justify-center gap-2">
@@ -128,14 +128,14 @@ function ProductList({ onAdd }: ProductListProps) {
       {!loading && !error && shown.length === 0 && (
         <p className="mt-4 text-center text-amber-700">찾는 상품이 없어요</p>
       )}
-      {shown.map((m) => (
+      {shown.map((p) => (
         <ProductCard
-          key={m.id}
-          id={m.id}
-          name={m.name}
-          price={m.price}
-          soldOut={m.soldOut}
-          onAdd={() => onAdd(m)}
+          key={p.id}
+          id={p.id}
+          name={p.name}
+          price={p.price}
+          soldOut={p.soldOut}
+          onAdd={() => onAdd(p)}
         />
       ))}
     </section>

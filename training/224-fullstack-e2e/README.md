@@ -300,7 +300,7 @@ const products = [
 `npx vitest run`을 치면 "조건 지우기" 테스트가 실패해요. 고객이 화면에서 겪는 것과 같은 문제예요. `ProductList.tsx`의 `const picks` 위에 한 줄을 더해요.
 
 ```tsx
-  const hasCategory = products.some((m) => m.category);
+  const hasCategory = products.some((p) => p.category);
 ```
 
 분류 버튼을 그리는 `<div>`부터 `</div>`까지를 이 두 줄 사이에 넣어요.

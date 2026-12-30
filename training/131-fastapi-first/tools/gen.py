@@ -48,10 +48,8 @@ RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per role on every slide (as in 2강)
 FN = SLATE         # the Python function that makes the answer (new role in this deck)
 CW = "#F6F5F1"
+# used once, in the note of page 3 (every terminal line in the deck is real)
 VER = "FastAPI 0.168.3(fastapi-cli 0.0.34, Uvicorn 0.58.0)"
-CURLN = f" 출력은 {VER}을 uv 0.14.0과 Python 3.15.3으로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul로 맞췄고, date 헤더는 그때 시각이에요."
-DEVN = f" 서버 화면은 {VER}의 uv run fastapi dev를 100칸 터미널에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 맞췄고, 괄호 안의 프로세스 번호는 켤 때마다 달라요."
-UVN = " 출력은 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 결과이고, 경로는 /Users/haneul로 맞췄어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 

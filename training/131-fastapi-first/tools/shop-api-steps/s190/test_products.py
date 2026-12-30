@@ -9,7 +9,7 @@ def test_read_products(client):
 
 def test_read_products_max_price(client):
     res = client.get("/products?maxPrice=4800")
-    names = [m["name"] for m in res.json()]
+    names = [p["name"] for p in res.json()]
     assert names == ["스프링노트", "가위"]
 
 

@@ -41,17 +41,17 @@ PRODUCTS_Q = '''@app.get("/products")
 def read_products(maxPrice: int | None = None):
     if maxPrice is None:
         return products
-    return [m for m in products if m["price"] <= maxPrice]
+    return [p for p in products if p["price"] <= maxPrice]
 '''
 PRODUCTS_NOT = '''@app.get("/products")
 def read_products(maxPrice: int | None = None):
     if not maxPrice:
         return products
-    return [m for m in products if m["price"] <= maxPrice]
+    return [p for p in products if p["price"] <= maxPrice]
 '''
 PRODUCTS_REQ = '''@app.get("/products")
 def read_products(maxPrice: int):
-    return [m for m in products if m["price"] <= maxPrice]
+    return [p for p in products if p["price"] <= maxPrice]
 '''
 ONE_BY_ONE = '''
 
@@ -72,9 +72,9 @@ def one(hint, show=False, path="{product_id}"):
 
 @app.get("/products/{path}")
 def read_product(product_id{hint}):
-{pr}    for m in products:
-        if m["id"] == product_id:
-            return m
+{pr}    for p in products:
+        if p["id"] == product_id:
+            return p
     return {{"message": f"{{product_id}}번 상품은 없어요"}}
 '''
 

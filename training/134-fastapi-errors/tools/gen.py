@@ -49,9 +49,9 @@ RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY, MDL = BL, GR, OR, TEAL, PUR, MAG, BRN   # one color per role on every slide
 SHOTS = None
 CURLN = (f" 출력은 shop-api를 uv 0.14.0, Python {V['python']}, FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}"
-         f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul/shop-api로 맞췄어요.")
-NODEN = (f" 출력은 Node {V['node']}에서 ~/web의 node main.js를 실제로 실행한 결과예요."
-         f" 코드는 저장할 때 Prettier {V['prettier']}가 정리한 모양이에요.")
+         f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 실행하고 curl 8.5.0으로 요청을 보낸 결과예요. 경로는 /Users/haneul/shop-api로 맞췄어요.")
+NODEN = (f" 출력은 ~/web 폴더에서 Node {V['node']}로 node main.js를 실행한 결과이고,"
+         f" 코드는 저장할 때 Prettier {V['prettier']}가 정리했어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -202,7 +202,7 @@ def drop_headers(rows):
     return [r for r in rows if r[0] != "hdr"]
 
 
-def cterm(x, y, w, scene, i, fs=24, title="터미널 · 고객", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
+def cterm(x, y, w, scene, i, fs=24, title="터미널 · 요청 보내기", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
     """A terminal with one real command and its output, soft-wrapped at the window's width."""
     c, out, _ = cmdout(scene, i)
     rows = [("cmd", cmd or c)] + (kinds(out) if out else [])
@@ -211,7 +211,7 @@ def cterm(x, y, w, scene, i, fs=24, title="터미널 · 고객", attrs="", tid=N
     return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid, lh)
 
 
-def multi(x, y, w, items, fs=22, title="터미널 · 고객", attrs="", tid=None, lh=1.5):
+def multi(x, y, w, items, fs=22, title="터미널 · 요청 보내기", attrs="", tid=None, lh=1.5):
     """One terminal with several real commands one after another. items: (scene, i) or ('blank',)."""
     rows = []
     for it in items:

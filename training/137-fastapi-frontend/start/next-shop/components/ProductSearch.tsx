@@ -9,7 +9,7 @@ type ProductSearchProps = {
 
 export default function ProductSearch({ products }: ProductSearchProps) {
   const [keyword, setKeyword] = useState("");
-  const shown = products.filter((m) => m.name.includes(keyword));
+  const shown = products.filter((p) => p.name.includes(keyword));
 
   return (
     <div>
@@ -20,12 +20,12 @@ export default function ProductSearch({ products }: ProductSearchProps) {
         placeholder="상품 이름으로 찾기"
       />
       <ul className="mt-4">
-        {shown.map((m) => (
+        {shown.map((p) => (
           <li
-            key={m.id}
+            key={p.id}
             className="border-b border-amber-200 py-2 text-lg text-amber-900"
           >
-            {m.name} {m.price}원
+            {p.name} {p.price}원
           </li>
         ))}
       </ul>

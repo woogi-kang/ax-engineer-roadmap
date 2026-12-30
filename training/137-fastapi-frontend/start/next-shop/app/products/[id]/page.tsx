@@ -9,13 +9,13 @@ export default async function ProductDetail({
 }) {
   const { id } = await params;
   const products = await getProducts();
-  const product = products.find((m) => m.id === Number(id));
+  const product = products.find((p) => p.id === Number(id));
 
   if (!product) {
     notFound();
   }
 
-  const next = products.find((m) => m.id === product.id + 1);
+  const next = products.find((p) => p.id === product.id + 1);
 
   return (
     <main className="p-10">

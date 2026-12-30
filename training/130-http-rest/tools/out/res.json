@@ -147,7 +147,7 @@
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
-    "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:57 GMT\r\n\u001b[1mLocation\u001b[0m: \u001b]8;;http://localhost:8000/orders/1\u001b\\/orders/1\r\n\u001b]8;;\u001b\\\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 56\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:23:57] \"POST /orders HTTP/1.1\" 201 -"
     ]
@@ -168,7 +168,7 @@
    },
    {
     "cmd": "curl -i -X PATCH localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:58 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"완료\"}",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:58 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 56\r\n\r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"완료\"}",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:23:58] \"PATCH /orders/1 HTTP/1.1\" 200 -"
     ]
@@ -182,7 +182,7 @@
    },
    {
     "cmd": "curl -i -X PUT localhost:8000/orders/1 -H \"Content-Type: application/json\" -d '{\"productId\": 3, \"qty\": 1}'",
-    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:59 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 53\r\n\r\n{\"id\": 1, \"productId\": 3, \"qty\": 1, \"status\": \"접수\"}",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:59 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 56\r\n\r\n{\"id\": 1, \"productId\": 3, \"qty\": 1, \"status\": \"접수\"}",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:23:59] \"PUT /orders/1 HTTP/1.1\" 200 -"
     ]
@@ -203,7 +203,7 @@
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/products",
-    "out": "HTTP/1.1 405 Method Not Allowed\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:00 GMT\r\n\u001b[1mAllow\u001b[0m: GET\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 54\r\n\r\n{\"error\": \"/products에는 DELETE를 쓸 수 없어요\"}",
+    "out": "HTTP/1.1 405 Method Not Allowed\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:00 GMT\r\n\u001b[1mAllow\u001b[0m: GET\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 57\r\n\r\n{\"error\": \"/products에는 DELETE를 쓸 수 없어요\"}",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:24:00] \"DELETE /products HTTP/1.1\" 405 -"
     ]
@@ -238,7 +238,7 @@
   "verbose": [
    {
     "cmd": "curl -v -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
-    "out": "Note: Unnecessary use of -X or --request, POST is already inferred.\n* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> POST /orders HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Accept: */*\r\n> Content-Type: application/json\r\n> Content-Length: 23\r\n> \r\n< HTTP/1.1 201 Created\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:24:01 GMT\r\n< Location: /orders/1\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 53\r\n< \r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}\n* Connection #0 to host localhost left intact",
+    "out": "Note: Unnecessary use of -X or --request, POST is already inferred.\n* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> POST /orders HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Accept: */*\r\n> Content-Type: application/json\r\n> Content-Length: 26\r\n> \r\n< HTTP/1.1 201 Created\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:24:01 GMT\r\n< Location: /orders/1\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 56\r\n< \r\n{\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}\n* Connection #0 to host localhost left intact",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:24:01] \"POST /orders HTTP/1.1\" 201 -"
     ]
@@ -252,7 +252,7 @@
    },
    {
     "cmd": "curl -v --json '{\"productId\": 4, \"qty\": 1}' localhost:8000/orders",
-    "out": "* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> POST /orders HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Content-Type: application/json\r\n> Accept: application/json\r\n> Content-Length: 23\r\n> \r\n< HTTP/1.1 201 Created\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:24:02 GMT\r\n< Location: /orders/3\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 53\r\n< \r\n{\"id\": 3, \"productId\": 4, \"qty\": 1, \"status\": \"접수\"}\n* Connection #0 to host localhost left intact",
+    "out": "* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> POST /orders HTTP/1.1\r\n> Host: localhost:8000\r\n> User-Agent: curl/8.5.0\r\n> Content-Type: application/json\r\n> Accept: application/json\r\n> Content-Length: 26\r\n> \r\n< HTTP/1.1 201 Created\r\n< Server: BaseHTTP Python/3.15.3\r\n< Date: Sat, 19 Dec 2026 16:24:02 GMT\r\n< Location: /orders/3\r\n< Content-Type: application/json; charset=utf-8\r\n< Content-Length: 56\r\n< \r\n{\"id\": 3, \"productId\": 4, \"qty\": 1, \"status\": \"접수\"}\n* Connection #0 to host localhost left intact",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:24:02] \"POST /orders HTTP/1.1\" 201 -"
     ]
@@ -304,10 +304,10 @@
     "server": []
    },
    {
-    "cmd": "curl -i localhost:8000/products",
-    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:05 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 39\r\n\r\n{\"error\": \"/products 주소가 없어요\"}",
+    "cmd": "curl -i localhost:8000/product",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mServer\u001b[0m: BaseHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:24:05 GMT\r\n\u001b[1mContent-Type\u001b[0m: application/json; charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 42\r\n\r\n{\"error\": \"/product 주소가 없어요\"}",
     "server": [
-     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"GET /products HTTP/1.1\" 404 -"
+     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"GET /product HTTP/1.1\" 404 -"
     ]
    },
    {
@@ -325,7 +325,7 @@
      "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -",
      "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -",
      "127.0.0.1 - - [19/Dec/2026 16:24:04] \"POST /orders HTTP/1.1\" 400 -",
-     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"GET /products HTTP/1.1\" 404 -",
+     "127.0.0.1 - - [19/Dec/2026 16:24:05] \"GET /product HTTP/1.1\" 404 -",
      "127.0.0.1 - - [19/Dec/2026 16:24:05] \"POST /orders HTTP/1.1\" 400 -",
      "",
      "서버를 껐어요."

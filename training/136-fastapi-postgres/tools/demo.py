@@ -294,7 +294,7 @@ def main():
                           "    INSERT INTO products (name, price, sold_out) VALUES ('{body.name}', {body.price}, {body.soldOut})"),
                    ("    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()", "    return conn.execute(sql).fetchone()"))
     RES["code"]["fstring"] = fstr
-    QUOTE = '{"name": "유자\\u0027차", "price": 5200}'
+    QUOTE = '{"name": "만년\\u0027필", "price": 5200}'
     scene("fstring", fstr, ["curl -i -X POST localhost:8000/products " + J(ERASER), "curl -i -X POST localhost:8000/products " + J(QUOTE)])
     scene("percent", s136, ["curl -i -X POST localhost:8000/products " + J(QUOTE), "psql:-c 'SELECT * FROM products WHERE id = 5'"])
 

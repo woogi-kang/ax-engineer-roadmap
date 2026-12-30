@@ -83,8 +83,8 @@ FIND = rep(BODY400, CHECKS, "")
 # step 2: what runs after raise (a middle step, prints around it)
 AFTER = rep(FIND, RAISE404, '        print("없는 번호:", product_id)\n' + RAISE404 + '\n        print("이 줄은 실행되지 않아요")')
 # response model jobs: an extra key that the model leaves out, a typo that the model catches
-MEMO_NO = rep(S201, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "원두 주문하기"},')
-MEMO_YES = rep(FINAL, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "원두 주문하기"},')
+MEMO_NO = rep(S201, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "노트 발주하기"},')
+MEMO_YES = rep(FINAL, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "노트 발주하기"},')
 PRISE = rep(FINAL, '{"id": 3, "name": "필통", "price": 5500', '{"id": 3, "name": "필통", "prise": 5500')
 # pitfalls
 RET_NO = rep(rep(FINAL, RAISE404, RAISE404.replace("raise", "return")), "def read_product(product_id: int) -> Product:", "def read_product(product_id: int):")
@@ -95,9 +95,9 @@ NOIMPORT = rep(FINAL, "from fastapi import FastAPI, HTTPException", "from fastap
 # the first step really is 5강's code plus find_product and the raise (nothing else moved)
 _back = rep(rep(FIND, "from fastapi import FastAPI, HTTPException", "from fastapi import FastAPI"),
             '''def find_product(product_id: int) -> dict | None:
-    for m in products:
-        if m["id"] == product_id:
-            return m
+    for p in products:
+        if p["id"] == product_id:
+            return p
     return None
 
 
@@ -106,9 +106,9 @@ _back = rep(_back, '''    product = find_product(product_id)
     if product is None:
 ''' + RAISE404 + '''
     return product
-''', '''    for m in products:
-        if m["id"] == product_id:
-            return m
+''', '''    for p in products:
+        if p["id"] == product_id:
+            return p
     return {"message": f"{product_id}번 상품은 없어요"}
 ''')
 assert _back == START, "FIND is not s133 + find_product + raise"
@@ -311,7 +311,7 @@ def run():
     scene("prise", PRISE, ["curl -i localhost:8000/products/3", "curl -i localhost:8000/products/1", "curl -i localhost:8000/products"])
     # ---- the end code, every request of the deck ----
     scene("final", FINAL, ["curl -i localhost:8000/products/9", "curl -i localhost:8000/products/2", "curl -i localhost:8000/products/abc",
-                           "curl -i localhost:8000/products/9", P99, P2, P1, P0, "curl localhost:8000/orders",
+                           "curl -i localhost:8000/product/9", P99, P2, P1, P0, "curl localhost:8000/orders",
                            'curl "localhost:8000/products?maxPrice=5000"', "curl -i -X DELETE localhost:8000/products/1",
                            """curl -i -X POST -d '{"productId": 1, "qty": 2}' localhost:8000/orders""", ("openapi", "final")])
     scene("final_js", FINAL, [("node", "product9_final", PRODUCT9), ("node", "order_final", ORDER_JS), "curl localhost:8000/orders"])

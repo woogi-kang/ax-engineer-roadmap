@@ -1,7 +1,7 @@
 <section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
 <p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 7강</p>
 <h1 id="cov-h1" data-build-in="slam order 1" style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">상품 CRUD와<br>REST</h1>
-<p style="font-size:38px;line-height:1.45;color:#BFC6D4">상품을 더하고, 바꾸고, 내리는<br>주소를 서버에 만들어요</p>
+<p style="font-size:38px;line-height:1.45;color:#BFC6D4">상품을 등록하고 수정하고 삭제하는<br>API를 만들어요</p>
 <p data-build-in="fade order 2" data-delay="0" style="position:absolute;left:1130px;top:220px;width:90px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:84px;font-weight:900;line-height:110px;color:#F6F5F1;text-align:center">C</p>
 <p data-build-in="fade order 2" data-delay="60" style="position:absolute;left:1250px;top:250px;width:170px;padding:6px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#1D2330">POST</p>
 <p data-build-in="fade order 2" data-delay="60" style="position:absolute;left:1446px;top:256px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;color:#BFC6D4;white-space:nowrap">/products</p>
@@ -14,5 +14,5 @@
 <p data-build-in="fade order 2" data-delay="360" style="position:absolute;left:1130px;top:670px;width:90px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:84px;font-weight:900;line-height:110px;color:#F6F5F1;text-align:center">D</p>
 <p data-build-in="fade order 2" data-delay="420" style="position:absolute;left:1250px;top:700px;width:170px;padding:6px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#1D2330">DELETE</p>
 <p data-build-in="fade order 2" data-delay="420" style="position:absolute;left:1446px;top:706px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;color:#BFC6D4;white-space:nowrap">/products/{product_id}</p>
-<aside>오늘은 상품을 바꾸는 API를 만들어요. 6강까지 우리 서버는 상품을 보여 주기만 했어요. 오늘은 상품을 더하고, 고치고, 내리는 주소를 서버에 붙여요. 데이터로 하는 네 가지 일, Create, Read, Update, Delete의 첫 글자를 따서 CRUD라고 불러요. 2강에서 배운 REST 규칙대로 주소는 /products와 /products/{product_id} 두 개만 쓰고, 할 일은 메서드로 나눠요. 끝에는 서버를 다시 켜면 바꾼 상품이 모두 사라지는 장면을 보고, 8강의 PostgreSQL로 넘어가요.</aside>
+<aside>6강까지 만든 서버에서는 상품을 조회만 할 수 있어요. 여기에 상품을 등록하고 수정하고 삭제하는 API를 추가해요. 데이터를 다루는 네 가지 작업인 Create, Read, Update, Delete의 첫 글자를 모아 CRUD라고 불러요. 주소는 2강의 REST 규칙에 따라 /products와 /products/{product_id} 두 개만 쓰고, 어떤 작업인지는 메서드로 구분해요. 마지막에는 서버를 다시 시작하면 바꾼 상품이 모두 사라지는 것을 확인해요. 이 문제는 8강에서 상품을 PostgreSQL에 저장해서 해결해요.</aside>
 </section>

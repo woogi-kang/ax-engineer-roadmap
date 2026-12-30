@@ -46,8 +46,6 @@ MAG, SLATE = "#A23B72", "#3F5873"
 RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per role on every slide
 CW = "#F6F5F1"
-CURLN = " 출력은 연습 서버(shop_server.py)를 uv 0.14.0과 Python 3.15.3으로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. Mac의 curl은 버전이 달라서 -v의 * 줄이 조금 다를 수 있어요."
-NODEN = " 출력은 Node 26.15.1에서 node main.js를 실제로 실행한 결과이고, 코드는 저장할 때 Prettier가 정리한 모양이에요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 

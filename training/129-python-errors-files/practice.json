@@ -7,22 +7,22 @@
    "id": "t1",
    "chain": "t1",
    "page": 8,
-   "title": "틀린 주문만 안내하고 끝까지 받기",
+   "title": "수량이 잘못된 주문만 건너뛰기",
    "part": "2 · try와 except",
-   "code": "qtys = [\"2\", \"두 개\", \"1\"]\nfor q in qtys:\n    print(int(q), \"잔 접수\")\nprint(\"오늘 주문 끝\")",
+   "code": "qtys = [\"2\", \"두 개\", \"1\"]\nfor q in qtys:\n    print(int(q), \"개 접수\")\nprint(\"오늘 주문 끝\")",
    "expect": [
     "2 개 접수",
     "숫자가 아니에요: 두 개",
     "1 개 접수",
     "오늘 주문 끝"
    ],
-   "diff": "고쳐 보는 칸이에요. 두 개에서 멈추지 않고 \"숫자가 아니에요: 두 개\"을 찍은 뒤 1 개 접수와 오늘 주문 끝까지 나오면 돼요."
+   "diff": "지금은 두 번째 수량에서 멈춰요. \"숫자가 아니에요: 두 개\"를 출력하고 \"1 개 접수\"와 \"오늘 주문 끝\"까지 나오게 고치세요."
   },
   {
    "id": "t2",
    "chain": "t2",
    "page": 11,
-   "title": "없는 상품도 받기",
+   "title": "가격표에 없는 상품도 처리하기",
    "part": "2 · try와 except",
    "code": "product = {\"스프링노트\": 4500, \"볼펜\": 5000}\norders = [(\"볼펜\", \"2\"), (\"필통\", \"1\"), (\"볼펜\", \"두 개\")]\nfor name, q in orders:\n    try:\n        print(name, product[name] * int(q), \"원\")\n    except ValueError as e:\n        print(\"수량 오류:\", e)",
    "expect": [
@@ -30,21 +30,21 @@
     "없는 상품: '필통'",
     "수량 오류: invalid literal for int() with base 10: '두 개'"
    ],
-   "diff": "고쳐 보는 칸이에요. 필통에서 멈추지 않고 \"없는 상품: '필통'\"를 찍은 뒤 수량 오류까지 나오면 돼요."
+   "diff": "필통에서 멈추지 않게 고치세요. \"없는 상품: '필통'\"이 나오고, 이어서 수량 오류도 나와야 해요."
   },
   {
    "id": "t3",
    "chain": "t3",
    "page": 13,
-   "title": "100개가 넘는 주문도 막기",
+   "title": "100개가 넘는 주문 막기",
    "part": "2 · try와 except",
-   "code": "def check_qty(qty):\n    if qty < 1:\n        raise ValueError(\"수량은 1개 이상이에요\")\n    return qty\n\n\nfor qty in [2, 0, 101]:\n    try:\n        print(check_qty(qty), \"잔 접수\")\n    except ValueError as e:\n        print(\"접수 안 함:\", e)",
+   "code": "def check_qty(qty):\n    if qty < 1:\n        raise ValueError(\"수량은 1개 이상이에요\")\n    return qty\n\n\nfor qty in [2, 0, 101]:\n    try:\n        print(check_qty(qty), \"개 접수\")\n    except ValueError as e:\n        print(\"접수 안 함:\", e)",
    "expect": [
     "2 개 접수",
     "접수 안 함: 수량은 1개 이상이에요",
     "접수 안 함: 한 번에 100개까지예요"
    ],
-   "diff": "고쳐 보는 칸이에요. 101개가 오면 \"접수 안 함: 한 번에 100개까지예요\"가 나오게 check_qty에 조건을 하나 더해요."
+   "diff": "check_qty에 조건을 하나 추가하세요. 수량이 101이면 \"접수 안 함: 한 번에 100개까지예요\"가 나와야 해요."
   },
   {
    "id": "f0",
@@ -59,7 +59,7 @@
    "id": "f1",
    "chain": "f",
    "page": 18,
-   "title": "있던 두 줄 뒤에 필통 더하기",
+   "title": "있던 두 줄 뒤에 필통 추가하기",
    "part": "3 · 파일 읽고 쓰기",
    "code": "with open(\"orders.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"필통 1\\n\")\n\nwith open(\"orders.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
    "expect": [
@@ -67,7 +67,7 @@
     "볼펜 1",
     "필통 1"
    ],
-   "diff": "고쳐 보는 칸이에요. orders.txt에는 스프링노트 2와 볼펜 1이 이미 있어요. 세 줄이 모두 나오면 돼요."
+   "diff": "orders.txt에는 스프링노트 2와 볼펜 1이 이미 적혀 있어요. 필통을 추가한 뒤 세 줄이 모두 나오게 고치세요."
   },
   {
    "id": "g0",
@@ -84,11 +84,11 @@
    "page": 19,
    "title": "파일에서 읽은 수량 더하기",
    "part": "3 · 파일 읽고 쓰기",
-   "code": "total = 0\nwith open(\"orders.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        product, qty = line.strip().split()\n        total = total + qty\nprint(\"모두\", total, \"잔\")",
+   "code": "total = 0\nwith open(\"orders.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        product, qty = line.strip().split()\n        total = total + qty\nprint(\"모두\", total, \"개\")",
    "expect": [
     "모두 6 개"
    ],
-   "diff": "고쳐 보는 칸이에요. orders.txt에는 스프링노트 2, 볼펜 1, 필통 3이 있어요. \"모두 6 개\"이 나오면 돼요."
+   "diff": "orders.txt에는 스프링노트 2, 볼펜 1, 필통 3이 적혀 있어요. \"모두 6 개\"가 나오게 고치세요."
   },
   {
    "id": "j0",
@@ -103,7 +103,7 @@
    "id": "j1",
    "chain": "j",
    "page": 25,
-   "title": "orders.json에 이어 적기",
+   "title": "orders.json에 주문 추가하기",
    "part": "4 · JSON 파일",
    "code": "import json\n\norders = []\norders.append({\"product\": \"필통\", \"qty\": 1})\n\nwith open(\"orders.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(orders, f, ensure_ascii=False, indent=2)\n\nprint(\"지금까지\", len(orders), \"건\")\nfor o in orders:\n    print(o[\"product\"], o[\"qty\"])",
    "expect": [
@@ -112,19 +112,19 @@
     "볼펜 1",
     "필통 1"
    ],
-   "diff": "고쳐 보는 칸이에요. orders.json에는 주문 두 건이 이미 있어요. 먼저 읽고 더해서 \"지금까지 3 건\"과 세 상품이 나오면 돼요."
+   "diff": "orders.json에는 주문 두 건이 이미 저장돼 있어요. \"지금까지 3 건\"과 세 상품이 모두 나오게 고치세요."
   },
   {
    "id": "h1",
    "chain": "h1",
    "page": 26,
-   "title": "힌트에 맞는 값으로 바꿔 넘기기",
+   "title": "타입 힌트에 맞는 값 넣기",
    "part": "5 · 타입 힌트",
    "code": "def total(price: int, qty: int) -> int:\n    return price * qty\n\n\nline = \"가위 4800\"\nproduct, price = line.split()\nprint(product, total(price, 2), \"원\")",
    "expect": [
     "가위 9600 원"
    ],
-   "diff": "고쳐 보는 칸이에요. 힌트는 int인데 글자가 들어가도 파이썬은 막지 않아요. \"가위 9600 원\"이 나오게 넘기는 값을 바꿔요."
+   "diff": "price의 힌트는 int인데 문자열이 들어가고 있어요. \"가위 9600 원\"이 나오게 total에 넣는 값을 고치세요."
   }
  ]
 }

@@ -17,9 +17,9 @@ export default function KioskBoard() {
 
   return (
     <ul className="mt-6 space-y-2 text-xl text-amber-900">
-      {products.map((m) => (
-        <li key={m.id}>
-          {m.name} {m.price}원
+      {products.map((p) => (
+        <li key={p.id}>
+          {p.name} {p.price}원
         </li>
       ))}
     </ul>

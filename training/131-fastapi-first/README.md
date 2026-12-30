@@ -1,6 +1,6 @@
 # FastAPI 3강 · 첫 FastAPI 서버
 
-> React 13강의 `http.server`에 주문을 보내면 `501 Unsupported method`로 막히고, 2강의 연습 서버는 주문을 받지만 191줄 코드를 읽은 적이 없어요. 이번 챕터는 같은 일을 하는 서버를 FastAPI로 직접 만들어요. `uv init --no-package shop-api`로 프로젝트를 만들고 `uv add "fastapi[standard]"`로 설치한 뒤, `main.py` 20줄에 `app = FastAPI()`, `@app.get("/products")`, `return products`를 써요. `uv run fastapi dev`로 켜서 curl, 서버 터미널, `/docs`로 응답을 확인하고, 저장하면 서버가 스스로 다시 켜지는 것까지 봐요.
+> `main.py` 20줄로 상품 네 개를 JSON으로 보내는 서버를 만들어요. uv로 `shop-api` 프로젝트를 만들어 FastAPI를 설치하고, 주소마다 실행할 함수를 적은 뒤 `uv run fastapi dev`로 실행해요. curl과 서버 로그로 응답을 확인하고, FastAPI가 코드를 읽어 만든 API 문서도 브라우저에서 열어요. 완성한 코드에는 4강부터 상품 조회와 주문 받기를 추가해요.
 
 <!-- curriculum:top -->
 
@@ -12,136 +12,170 @@
 
 ## 학습 목표
 
-- 파일을 내주는 서버(`http.server`, nginx)와 함수가 답을 만드는 API 서버가 어떻게 다른지 말할 수 있어요.
-- `uv init --no-package shop-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, zsh에서 큰따옴표가 왜 필요한지 설명해요.
-- `from fastapi import FastAPI`, `app = FastAPI()`, `@app.get("/")`, `def`, `return`이 각각 무슨 일을 하는지 한 줄씩 읽어요.
-- `uv run fastapi dev`로 서버를 켜고, 출력에서 앱을 찾은 줄, 서버 주소, 문서 주소, 지켜보기 줄을 찾아요. `Ctrl+C`로 꺼요.
-- 함수가 돌려준 딕셔너리와 리스트가 JSON 본문이 된다는 것을 `curl -i`로 확인해요(`True`는 `true`, `None`은 `null`).
-- 서버 터미널의 줄 하나에서 보낸 곳, 요청 첫 줄, 상태 코드를 읽고, 만들지 않은 주소의 404와 다른 메서드의 405를 구별해요.
-- `main.py`를 저장하면 서버가 스스로 다시 켜진다는 것을 로그와 curl 결과로 확인해요.
-- `/docs`와 `/openapi.json`이 우리 코드에서 저절로 만들어진다는 것을 알아요.
+- 파일을 보내는 웹 서버와 코드를 실행해 응답을 만드는 앱 서버의 차이를 설명해요.
+- `uv init --no-package`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, zsh에서 큰따옴표가 필요한 이유를 알아요.
+- `app = FastAPI()`와 `@app.get("/products")`로 주소와 함수를 연결하고, 함수가 반환한 값을 JSON으로 받아요.
+- `uv run fastapi dev`로 서버를 실행하고, 출력에서 앱 이름, 서버 주소, 문서 주소를 찾아요.
+- `curl -i`와 서버 로그에서 상태 코드를 읽고 404와 405를 구분해요.
+- `main.py`를 저장한 뒤 앱이 다시 시작되는 것을 확인하고, `/docs`에서 API 목록을 보고 요청을 보내요.
 
 ## 시작하기 전에
 
-- FastAPI 1강(`uv init --no-package`, `~/shop-orders`, `json.dumps`), 2강(curl `-i` `-v`, 요청과 응답의 네 칸, 상태 코드, 연습 서버 `shop_server.py`)을 배운 것으로 써요.
-- 터미널과 Git 10강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 클래스로 객체 만들기, 16강의 `@property`, 17강의 `from 모듈 import 이름`을 이어서 써요.
-- React 13강의 `~/cafe-server`와 `uv run python -m http.server 8000`, 자바스크립트 7강의 JSON, Docker와 데이터베이스 3강의 웹 서버와 앱 서버(nginx)를 비교에 써요.
-- 시작 코드는 없어요. 홈 폴더에서 새 프로젝트 `~/shop-api`를 만들어요. 이 폴더를 이번 과목 13강까지 계속 키워요.
-- 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 고객 역할로 curl을 쳐요. React 13강의 `http.server`나 2강의 연습 서버가 켜져 있으면 먼저 `Ctrl+C`로 꺼요. 같은 8000번이라, Mac에서는 오류 없이 같이 켜져서 엉뚱한 서버가 답할 수 있어요.
-- Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령이라 옵션이 달라요.
+- FastAPI 1강의 `uv init --no-package`와 `json.dumps`, 2강의 `curl -i`, 상태 코드, 연습 서버 `shop_server.py`를 다시 써요.
+- 터미널과 Git 10강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 객체 만들기, 17강의 `from 모듈 import 이름`을 알고 있어야 해요.
+- React 13강의 파이썬 서버(`uv run python -m http.server 8000`)와 Docker와 데이터베이스 3강의 nginx를 오늘 만드는 서버와 비교해요. 3쪽의 상품 목록은 2강 실습 1번에서 `~/cafe-server/api`에 받은 `products.json`이에요.
+- 시작 파일은 없어요. 홈 폴더에 새 프로젝트 `~/shop-api`를 만들고, 다음 강의에서도 이 폴더를 이어서 써요. 터미널은 서버용과 요청용으로 두 개를 열어요.
+- React 13강의 파이썬 서버나 2강의 연습 서버가 켜져 있으면 `Ctrl+C`로 먼저 꺼요. 세 서버가 모두 8000번 포트를 쓰는데, Mac에서는 오류 없이 함께 실행돼서 다른 서버의 응답을 받을 수 있어요.
+- Windows에서는 Git Bash를 써요. PowerShell에서 `curl`은 다른 명령이라 옵션이 달라요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 왜 API 서버인가요 | 3~6 | React 13강의 서버에 주문을 보내면 501, 연습 서버 191줄과 main.py 20줄, 큰 그림, 이번 과목의 API 표 |
-| 2 · 프로젝트 만들기 | 7~10 | `uv init --no-package shop-api`, zsh와 대괄호, `uv add "fastapi[standard]"`로 들어온 것, pyproject.toml과 uv.lock |
-| 3 · 가장 작은 서버 | 11~15 | `FastAPI()`와 `app`, `@app.get("/")`, `uv run fastapi dev` 출력 읽기, 첫 curl과 서버 로그, `Ctrl+C` |
-| 4 · 상품 주소 더하기 | 16~17 | 상품 리스트, `GET /products`와 JSON으로 바뀌는 값 |
-| 5 · curl로 응답 읽기 | 18~22 | `curl -i`의 네 칸, 서버 로그 한 줄, 404와 `detail`, 405와 `allow`, 저장하면 다시 켜지는 서버 |
+| 1 · API 서버가 필요한 이유 | 3~6 | 파이썬 서버에 주문을 보내고 받은 501, 연습 서버 191줄과 `main.py` 20줄, 요청이 함수에 도착하는 순서, 9강까지 만들 API 표 |
+| 2 · 프로젝트 만들기 | 7~10 | `uv init --no-package shop-api`, zsh와 대괄호, `uv add "fastapi[standard]"`로 설치되는 패키지, `pyproject.toml`과 `uv.lock` |
+| 3 · 가장 작은 서버 | 11~15 | `FastAPI()`와 `app`, `@app.get("/")`, `uv run fastapi dev`의 출력, 첫 요청과 서버 로그, `Ctrl+C` |
+| 4 · 상품 주소 추가하기 | 16~17 | 상품 리스트, `GET /products`, 파이썬 값이 JSON으로 바뀌는 규칙 |
+| 5 · curl로 응답 읽기 | 18~22 | `curl -i`의 상태 줄과 헤더와 본문, 서버 로그 한 줄, 404와 `detail`, 405와 `allow`, 저장하면 다시 시작하는 서버 |
 | 6 · /docs와 openapi.json | 23~25 | Swagger UI, `/openapi.json`, Try it out과 Execute |
-| 7 · 앞 강의와 비교 | 26~27 | http.server, 연습 서버, FastAPI 비교, 웹 서버와 앱 서버 |
-| 8 · 자주 나는 오류 | 28~32 | Failed to connect, Address already in use, 파일을 못 찾는 fastapi dev, `null` 본문, 문법 오류 |
-| 9 · 실제 상황 | 33~35 | 2강의 curl을 그대로 보내기, 볼펜 품절 풀기, 9강 예고 |
-| 정리 | 36~38 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 7 · 앞 강의와 비교 | 26~27 | `http.server`, 연습 서버, FastAPI 비교, 웹 서버와 앱 서버 |
+| 8 · 자주 나는 오류 | 28~32 | Failed to connect, Address already in use, `main.py`를 찾지 못한 오류, `null` 본문, 문법 오류 |
+| 9 · 실제 상황 | 33~35 | 2강의 요청을 그대로 보내기, 볼펜 품절 풀기, 9강에서 연결할 화면 |
+| 정리 | 36~38 | 오류 메시지별 해결 방법, 하려는 일과 쓰는 코드, 한 장 요약 |
 
 ## 핵심 개념
 
+### 실무 상황 (3쪽)
+
+우리 문구의 상품 목록은 고객이 보는 웹 화면과 휴대폰 앱, 직원이 쓰는 사내 화면에 모두 나와요. 화면마다 상품 파일을 하나씩 복사해 뒀더니, 볼펜이 품절된 날 웹과 사내 화면의 파일만 고치고 앱은 빠뜨렸어요. 앱에서는 볼펜이 여전히 판매 중이라, 보낼 물건이 없는 주문이 계속 들어왔어요.
+
+파일을 서버 한 곳에 두고 세 화면이 받아 가게 하면 한 번만 고치면 돼요. React 13강에서 실행한 파이썬 서버로도 상품 목록을 받는 데까지는 문제가 없어요. 하지만 같은 서버에 주문을 보내면 `501 Unsupported method ('POST')`가 와요. 폴더에 있는 파일을 그대로 보내기만 하고, 받은 주문을 읽어 처리하지는 못하는 서버이기 때문이에요.
+
+### 배우는 내용 (5~6쪽)
+
+정해 둔 주소로 요청을 받아 데이터를 응답하는 서버를 API 서버라고 해요. FastAPI는 API 서버를 만들 때 쓰는 파이썬 프레임워크예요. 주소마다 실행할 함수를 적어 두면, FastAPI가 요청에 맞는 함수를 실행하고 반환값을 JSON으로 바꿔 보내요.
+
 ```mermaid
 sequenceDiagram
-    participant C as 고객<br/>curl, 브라우저<br/>(9강부터 React와 Next.js)
-    participant U as uvicorn<br/>8000번에서 받기
-    participant A as FastAPI app<br/>경로와 메서드로 함수 고르기
+    participant C as 클라이언트<br/>curl, 브라우저
+    participant U as uvicorn<br/>8000번 포트
+    participant A as FastAPI app<br/>함수 고르기
     participant F as read_products()
     C->>U: GET /products
     U->>A: 요청 넘기기
-    A->>F: 함수 부르기
-    F-->>A: return products (리스트)
-    A-->>C: 200 + JSON 배열
+    A->>F: 함수 실행
+    F-->>A: 상품 리스트 반환
+    A-->>C: 200, JSON 배열
 ```
 
-### 1파트 · 파이썬 서버가 이미 있는데 왜 또 만드나요?
+클라이언트는 요청을 보내는 프로그램이에요. 오늘은 curl과 브라우저를 쓰고, 9강에서는 React와 Next.js 화면이 같은 주소로 요청해요. uvicorn은 포트에서 기다리다가 요청을 받는 서버 프로그램으로, FastAPI와 함께 설치해요. 직접 적는 코드는 `app`을 만드는 줄과 주소마다 실행할 함수예요. 9강까지 같은 프로젝트에 아래 기능을 하나씩 추가해요.
 
-React 13강의 `uv run python -m http.server 8000`은 폴더에 있는 파일을 찾아 그대로 내주는 서버예요. 그래서 상품 파일은 주지만, 주문을 POST로 보내면 `501 Unsupported method ('POST')`가 와요. 받은 내용을 보고 답을 만드는 일은 할 줄 몰라요.
-
-2강의 연습 서버 `shop_server.py`는 주문을 받아요. 하지만 주소 나누기, 본문 읽기, 헤더 붙이기를 표준 라이브러리로 하나하나 짠 191줄이고, 수업에서는 받아서 켜기만 했어요. FastAPI로 같은 상품을 내주는 `main.py`는 20줄이에요. 주소를 나누고 JSON으로 바꾸는 일은 FastAPI가 맡고, 우리는 어느 주소에 무엇을 돌려줄지만 적어요.
-
-API 서버는 2강에서 말한 대로 정해 둔 주소에 약속한 모양으로 답하는 서버예요. 이번 과목은 아래 표를 한 줄씩 채워요.
-
-| 주소 | 답 | 언제 |
+| 주소 | 응답 | 강의 |
 | --- | --- | --- |
 | `GET /`, `GET /products` | 인사말, 상품 네 개 | 3강 · 오늘 |
 | `GET /products/{product_id}`, `GET /products?maxPrice=5000` | 상품 하나, 가격으로 거른 상품 | 4강 |
-| `POST /orders` | 주문 받기 | 5강 |
-| 오류일 때 | 404, 201 같은 알맞은 번호 | 6강 |
-| `POST`·`PUT`·`DELETE /products` | 상품 더하고 고치고 지우기 | 7강 |
-| 그대로 | PostgreSQL에 저장, React와 Next.js에서 부르기 | 8강, 9강 |
+| `POST /orders` | 접수한 주문 | 5강 |
+| 위와 같은 주소 | 404, 201 등 상황에 맞는 상태 코드 | 6강 |
+| `POST`·`PUT`·`DELETE /products` | 상품 등록, 수정, 삭제 | 7강 |
+| 위와 같은 주소 | PostgreSQL에 저장하고, React와 Next.js에서 요청 | 8강, 9강 |
 
-### 2파트 · 왜 `fastapi[standard]`를 큰따옴표로 감싸나요?
+### 필요한 이유 (4, 26쪽)
 
-대괄호 안의 `standard`는 같이 설치할 묶음 이름이에요. 이 묶음에 서버 프로그램 uvicorn, `fastapi dev` 명령(fastapi-cli), 저장을 지켜보는 watchfiles가 들어 있어요. Mac의 zsh는 대괄호를 파일 이름 패턴으로 읽어서, 따옴표 없이 치면 `zsh: no matches found: fastapi[standard]`가 나고 uv는 실행되지도 않아요. 2강에서 `?`가 든 주소를 큰따옴표로 감싼 것과 같은 이유예요.
+지금까지 8000번 포트에서 실행한 두 서버와 오늘 만들 서버에 같은 주문을 보냈어요.
 
-`uv add`는 패키지 59개를 설치하고 `pyproject.toml`에 `"fastapi[standard]>=0.168.3"` 한 줄을 적어요. 정확한 버전은 `uv.lock`에 남아요. `pyproject.toml`, `uv.lock`, `.python-version`은 Git에 올리고 `.venv`는 올리지 않아요.
+| | React 13강의 `http.server` | 2강의 연습 서버 | 오늘 만드는 서버 |
+| --- | --- | --- | --- |
+| 응답을 만드는 방법 | 폴더의 파일을 그대로 보내요 | 표준 라이브러리로 쓴 코드 | 함수의 반환값 |
+| `POST /orders` | `501` | `201 Created` | `404` (5강에서 만들어요) |
+| `server` 헤더 | `SimpleHTTP Python/3.15.3` | `BaseHTTP Python/3.15.3` | `uvicorn` |
+| 파이썬 코드 | 표준 라이브러리에 있어요 | 191줄 | 20줄 |
 
-### 3파트 · `@app.get("/")` 한 줄은 무슨 일을 하나요?
+연습 서버는 주문을 받지만, 2강에서는 실행만 하고 코드는 읽지 않았어요. 주소를 나누고, 본문을 읽고, 헤더를 쓰는 코드까지 모두 적혀 있어서 길어요. FastAPI를 쓰면 이 일은 FastAPI가 맡고, 우리는 주소마다 반환할 값만 적어요. 연습 서버에는 주문을 받고 수정하고 삭제하는 기능도 들어 있으니, 줄 수의 차이가 모두 FastAPI 덕분은 아니에요.
+
+### 프로젝트 만들고 설치하기 (7~10쪽)
+
+`uv init --no-package shop-api`로 `main.py` 하나짜리 프로젝트를 만들고 `uv add "fastapi[standard]"`로 설치해요. 대괄호 안의 `standard`는 함께 설치할 패키지 묶음의 이름이에요. 서버 프로그램 uvicorn, `fastapi dev` 명령이 있는 fastapi-cli, 파일이 바뀌었는지 확인하는 watchfiles가 이 묶음에 들어 있어요.
+
+Mac의 zsh는 대괄호를 파일 이름 패턴으로 읽어요. 따옴표 없이 입력하면 `zsh: no matches found: fastapi[standard]`가 나오고 uv는 실행되지 않아요. 2강에서 `?`가 있는 주소를 감쌌던 것처럼 큰따옴표로 감싸야 이름이 그대로 전달돼요.
+
+설치가 끝나면 `pyproject.toml`에는 `"fastapi[standard]>=0.168.3"`이 추가되고, `uv.lock`에는 설치한 패키지 59개의 정확한 버전이 남아요. 두 파일과 `.python-version`은 Git에 올리고 `.venv`는 올리지 않아요. 레포를 받은 팀원은 `uv sync`로 같은 버전을 설치해요.
+
+### 주소와 함수 연결하기 (11~17쪽)
 
 ```python
-from fastapi import FastAPI
-
 app = FastAPI()
 
-
-@app.get("/")
-def home():
-    return {"message": "우리 문구 API예요"}
+@app.get("/products")
+def read_products():
+    return products
 ```
 
-- `from fastapi import FastAPI`는 설치한 패키지에서 `FastAPI`를 가져와요(파이썬 프로그래밍 17강).
-- `app = FastAPI()`는 앱 하나를 만들어요. 파이썬 프로그래밍 13강에서 틀로 붕어빵을 찍은 모양이고, 이 `app`이 서버 전체예요.
-- `@app.get("/")`는 `GET /`가 오면 바로 아래 함수를 부르라고 `app`에 적어 두는 표시예요. `@`로 시작하는 이 줄을 데코레이터라고 불러요. 안에서 어떻게 동작하는지는 이 과목에서 다루지 않아요.
-- `home()`이 return한 딕셔너리가 응답 본문이 돼요.
+`FastAPI()`는 앱 객체를 만들어요. 파이썬 프로그래밍 13강에서 `Product("연필", 1000)`으로 상품 객체를 만들 때와 같은 문법이에요. `@app.get("/products")`는 `GET /products` 요청이 오면 바로 아래 함수를 실행하도록 이 앱에 등록해요. `@`로 시작하는 줄은 데코레이터라고 하고, 아래 함수에 기능을 추가할 때 써요. 함수 이름은 주소와 달라도 돼요.
 
-`uv run fastapi dev`는 `main.py`에서 `app`을 찾아(`Using import string: main:app`) `http://127.0.0.1:8000`에서 켜요. `Documentation at`은 6파트의 문서 주소, `Will watch for changes`는 저장하면 다시 켜겠다는 뜻, `Application startup complete.`는 요청을 받을 준비가 끝났다는 뜻이에요. 서버 터미널은 요청을 기다리느라 다른 명령을 받지 않으니, 고객 역할은 터미널을 하나 더 열어서 해요. 끌 때는 서버 터미널에서 `Ctrl+C`예요(Mac도 control).
+`uv run fastapi dev`를 실행하면 `main.py`에서 `app`을 찾아 `http://127.0.0.1:8000`에서 서버를 시작해요. 출력에 `Application startup complete.`가 나오면 요청을 받을 준비가 끝난 거예요. 서버를 실행한 터미널에는 다른 명령을 입력할 수 없으니 터미널을 하나 더 열어 요청을 보내고, 종료할 때는 서버 터미널에서 `Ctrl+C`를 눌러요.
 
-### 4파트 · 함수가 돌려준 파이썬 값은 어떻게 JSON이 되나요?
+함수의 반환값은 FastAPI가 JSON으로 바꿔요. 1강에서 `json.dumps`로 하던 변환이에요. 딕셔너리는 객체, 리스트는 배열이 되고 `True`는 `true`, `None`은 `null`로 바뀌어요.
 
-딕셔너리는 JSON 객체, 리스트는 배열, `True`와 `False`는 `true`와 `false`, `None`은 `null`이 돼요. `read_products()`가 `return products`를 하면 FastAPI가 리스트를 JSON 배열로 바꿔 보내요. FastAPI 1강에서 `json.dumps`로 직접 하던 일이에요. 띄어쓰기 없이 한 줄로 붙여 보내서, 터미널에서는 긴 줄이 접혀 보여요. 상품 네 개는 2강 연습 서버와 같은 `id`, `name`, `price`, `soldOut`이에요.
+### 응답과 로그 읽기 (18~22쪽)
 
-### 5파트 · curl 결과와 서버 터미널은 어떻게 읽나요?
+`curl -i`로 요청하면 2강에서 본 순서대로 상태 줄, 헤더, 빈 줄, 본문이 나와요. `server: uvicorn`은 요청을 받은 프로그램이고, `content-type: application/json`은 본문이 JSON이라는 뜻이에요. uvicorn은 헤더 이름을 소문자로 보내는데, 헤더 이름은 대소문자를 구분하지 않아서 뜻은 같아요.
 
-`curl -i`로 보면 2강의 네 칸(상태 줄, 헤더, 빈 줄, 본문)이 그대로예요. `server: uvicorn`은 요청을 받은 프로그램, `content-type: application/json`은 본문이 JSON이라는 뜻이에요. uvicorn은 헤더 이름을 소문자로 보내요. 헤더 이름은 대소문자를 가리지 않아요.
+서버 터미널에는 요청마다 `▕  127.0.0.1:40300 - "GET / HTTP/1.1" 200` 같은 로그가 한 줄씩 남아요. 맨 앞 막대는 등급이고(청록 INFO, 노랑 WARNING, 빨강 ERROR), 이어서 요청을 보낸 주소와 포트, 요청의 첫 줄, 상태 코드가 나와요. 여기서 40300은 curl이 쓴 포트라서 요청할 때마다 바뀌어요.
 
-서버 터미널의 줄 `▕  127.0.0.1:40300 - "GET / HTTP/1.1" 200`은 앞에서부터 기록 등급(막대 색: 청록 INFO, 노랑 WARNING, 빨강 ERROR), 보낸 곳과 그쪽 포트, 받은 요청의 첫 줄, 상태 코드예요.
-
-| 보낸 요청 | 상태 | 본문 | 왜 |
+| 보낸 요청 | 상태 코드 | 본문 | 원인 |
 | --- | --- | --- | --- |
-| `curl -i localhost:8000/products/2` | 404 | `{"detail":"Not Found"}` | 그 주소에 함수를 달지 않았어요(4강) |
-| `curl -i -X POST localhost:8000/products` | 405, `allow: GET` | `{"detail":"Method Not Allowed"}` | 주소는 있는데 `GET`만 달았어요 |
+| `GET /products/2` | 404 | `{"detail":"Not Found"}` | 등록하지 않은 주소예요. 4강에서 만들어요 |
+| `POST /products` | 405, `allow: GET` | `{"detail":"Method Not Allowed"}` | 주소는 있지만 `GET`만 등록했어요 |
 
-2강 연습 서버는 오류 이유를 `error`에, FastAPI는 `detail`에 담아요. 서버를 켜 둔 채로 `main.py`를 저장하면 노란 막대의 `WatchFiles detected changes in 'main.py'. Reloading...` 줄이 찍히고 앱이 새 코드로 다시 켜져요. 끄고 다시 켤 필요가 없어요.
+오류 이유는 `detail` 키에 들어 있어요. 2강 연습 서버는 `error` 키를 썼어요.
 
-### 6파트 · `/docs`는 누가 만드나요?
+서버를 켜 둔 채로 `main.py`를 저장하면 `WatchFiles detected changes in 'main.py'. Reloading...`이 나오고 앱이 새 코드로 다시 시작해요. 노란 WARNING이지만 오류가 난 것은 아니에요.
 
-브라우저에서 `http://127.0.0.1:8000/docs`를 열면 Swagger UI가 우리 주소 두 개를 `GET /`(Home), `GET /products`(Read Products)로 보여 줘요. 설명 글자는 함수 이름에서 왔어요. 이 화면은 `/openapi.json`이라는 JSON을 읽어 그려요. 그 JSON은 FastAPI가 우리 코드의 주소, 메서드, 함수 이름을 모아 만들어요. 주소를 하나 더 달면 둘 다 저절로 늘어요. Try it out과 Execute를 누르면 브라우저가 진짜 요청을 보내고, 서버 터미널에도 같은 줄이 찍혀요.
+### API 문서 보기 (23~25쪽)
 
-### 7파트 · nginx, http.server, 연습 서버와 무엇이 다른가요?
+브라우저에서 `http://127.0.0.1:8000/docs`를 열면 등록한 주소가 `GET /`(Home)과 `GET /products`(Read Products)로 나와요. 이름은 함수 이름 `home`과 `read_products`에서 왔어요. Swagger UI라는 이 화면은 FastAPI가 주소, 메서드, 함수 이름을 모아 만든 `/openapi.json`을 읽어 그려요. 주소를 추가하면 문서에도 함께 추가돼요. Try it out과 Execute를 차례로 누르면 브라우저가 서버에 요청을 보내고, 서버 터미널에도 curl로 요청했을 때와 같은 로그가 남아요.
 
-같은 `POST /orders`를 보내면 React 13강의 `http.server`는 501, 2강 연습 서버는 201, 오늘 서버는 아직 함수가 없어서 404예요. `server` 헤더도 `SimpleHTTP Python/3.15.3`, `BaseHTTP Python/3.15.3`, `uvicorn`으로 달라요.
+### 원인을 좁히는 순서 (28~33쪽)
 
-Docker와 데이터베이스 3강의 말로 하면 nginx와 `http.server`는 있는 파일을 주는 웹 서버, FastAPI는 요청마다 코드를 실행해 답을 만드는 앱 서버예요. 실제 서비스에서는 nginx를 앞에 두고 `/api` 같은 주소를 뒤의 FastAPI에 넘겨요. 배포는 이 과목에서 다루지 않아요.
+| 받은 결과 | 뜻 | 확인할 곳 |
+| --- | --- | --- |
+| `curl: (7) Failed to connect` | 요청이 서버에 도착하지 못했어요 | 서버가 실행 중인지 |
+| 404나 405 | 주소나 메서드를 등록하지 않았어요 | `@app.get`에 적은 주소와 메서드 |
+| 200인데 본문이 `null` | 함수가 `None`을 반환했어요 | 함수에 `return`이 있는지 |
+| 응답이 오지 않고 멈춰요 | 앱이 시작되지 않았을 수 있어요 | 서버 터미널 맨 아래의 `SyntaxError`와 줄 번호 |
 
-### 8파트 · 서버가 답을 안 하면 어디부터 보나요?
+상태 코드가 없으면 서버부터, 있으면 코드부터 확인해요. 앞 강의의 서버를 끄지 않았을 때는 `server` 헤더에 `uvicorn`이 아닌 이름이 나와요.
 
-상태 코드가 없으면(`curl: (7)`) 요청이 서버까지 가지 못한 거예요. 서버 터미널이 켜져 있는지부터 봐요. 상태 코드가 있으면 서버는 동작한 거라서, 404면 주소, 405면 메서드, 200인데 `null`이면 `return` 줄을 봐요. 저장한 뒤 curl이 멈춰 있으면 서버 터미널 맨 아래의 `SyntaxError`와 줄 번호를 봐요.
+원하는 결과가 아닌데 200이 올 때도 있어요. 오늘 서버에 `GET /products?maxPrice=5000`을 보내면 5,500원인 필통까지 네 개가 모두 와요. FastAPI가 함수에 적지 않은 쿼리를 무시하기 때문이고, 4강에서 `maxPrice`를 함수로 받으면 연습 서버처럼 세 개만 와요.
 
-### 9파트 · 2강의 요청을 그대로 보내면 어떻게 되나요?
+### 장단점
 
-상품 목록과 `/products`의 405는 연습 서버와 같은 답이에요. `?maxPrice=5000`을 붙이면 오류 없이 네 개가 다 와요. FastAPI는 함수가 받겠다고 적지 않은 쿼리를 그냥 지나쳐요. `/products/2`와 `POST /orders`는 404예요. 4강과 5강에서 이 줄을 채우면 연습 서버와 같은 답이 와요.
+**장점**
+
+- 404와 405 응답, JSON 변환, API 문서를 FastAPI가 만들어서 직접 적는 코드는 20줄이면 돼요.
+- 문서를 코드에서 만들기 때문에, 주소를 추가할 때 문서를 따로 고치지 않아도 돼요.
+- 개발할 때는 파일을 저장하기만 해도 새 코드로 다시 시작돼요.
+
+**단점**
+
+- `http.server`는 파이썬만 있으면 실행되지만, FastAPI를 쓰려면 패키지 59개를 설치하고 버전을 관리해야 해요.
+- `return`을 빠뜨리거나 받지 않는 쿼리를 보내도 200이 와요. 상태 코드만 보지 말고 본문도 확인해야 해요.
+- 오늘 만든 서버는 상품이 코드에 들어 있어서, 품절 하나를 풀 때도 `main.py`를 고쳐야 해요. 7강과 8강에서 요청으로 수정하고 데이터베이스에 저장하도록 바꿔요.
+
+### 선택 기준 (27쪽)
+
+| 보낼 것 | 쓸 서버 | 예 |
+| --- | --- | --- |
+| 누가 요청해도 같은 파일 | nginx 같은 웹 서버 | 로고 그림, 빌드한 화면 파일 |
+| 요청할 때마다 달라질 수 있는 값 | FastAPI 같은 앱 서버 | 품절 여부, 주문 내역, 가격으로 거른 상품 |
+| 화면 파일과 데이터 모두 | 웹 서버와 앱 서버를 함께 | nginx가 화면 파일을 보내고 `/api` 요청은 FastAPI로 넘기기 |
+
+세 번째는 Docker와 데이터베이스 3강에서 본 리버스 프록시 구조예요. 운영 환경에 올리기 전에 서버에서 준비할 것은 19강에서 다뤄요.
 
 ## 실습
 
-수정할 파일은 `~/shop-api/main.py` 하나예요. 터미널 1은 서버, 터미널 2는 고객이에요.
+고칠 파일은 `~/shop-api/main.py` 하나예요. 터미널 1에서 서버를 실행하고, 터미널 2에서 요청을 보내요.
 
 ### 1. 프로젝트 만들고 설치하기 (터미널 1)
 
@@ -154,14 +188,10 @@ uv add "fastapi[standard]"
 
 ```
 Initialized project `shop-api` at `/Users/haneul/shop-api`
-```
-
-```
 Using CPython 3.15.3
 Creating virtual environment at: .venv
 Resolved 62 packages in 395ms
 Installed 59 packages in 18ms
- + agent-detector==2.0.0
  ...
  + fastapi==0.168.3
  + fastapi-cli==0.0.34
@@ -170,11 +200,11 @@ Installed 59 packages in 18ms
  ...
 ```
 
-설치 목록은 59줄이라 가운데를 줄였어요. 이 출력은 받아 둔 캐시가 있을 때라서 빨리 끝났어요. 처음 설치할 때는 내려받는 시간이 더 걸려요.
+설치 목록 59줄은 세 줄만 남겼어요. 내려받아 둔 캐시가 있어서 빨리 끝났고, 처음 설치할 때는 시간이 더 걸려요.
 
-### 2. 가장 작은 서버 켜기
+### 2. 가장 작은 서버 실행하기
 
-`main.py`의 내용을 모두 지우고 아래 8줄을 써요.
+`main.py`의 예시 코드를 모두 지우고 아래 8줄을 적어요.
 
 ```python
 from fastapi import FastAPI
@@ -195,26 +225,18 @@ uv run fastapi dev
  ⚡️ Starting FastAPI in development mode
 
  🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)
-
- 💡 You can configure an entrypoint in pyproject.toml for this app with:
-
-    [tool.fastapi]
-    entrypoint = "main:app"
-
+ ...
  🌐 Server started at http://127.0.0.1:8000
     Documentation at http://127.0.0.1:8000/docs
 
   Logs:
 
  ▕  Will watch for changes in these directories: ['/Users/haneul/shop-api']
- ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
- ▕  Started reloader process [21789] using WatchFiles
- ▕  Started server process [21791]
- ▕  Waiting for application startup.
+ ...
  ▕  Application startup complete.
 ```
 
-터미널 2를 열어 요청을 보내요.
+`...`로 표시한 곳은 줄였어요. `Application startup complete.`가 나오면 터미널 2를 열어 첫 요청을 보내요.
 
 ```bash
 curl localhost:8000/
@@ -224,17 +246,13 @@ curl localhost:8000/
 {"message":"우리 문구 API예요"}
 ```
 
-Mac에서는 본문 끝에 색이 뒤집힌 `%`가 하나 붙어 보여요. FastAPI는 본문 끝에 줄바꿈을 넣지 않고, zsh는 줄바꿈 없이 끝난 출력 뒤에 이 표시를 붙여요. 응답에 든 글자가 아니에요.
+Mac에서는 본문 끝에 색이 뒤집힌 `%`가 하나 보여요. 줄바꿈 없이 끝난 출력 뒤에 zsh가 붙이는 표시이고, 응답에 들어 있는 글자는 아니에요.
 
-터미널 1에는 이 줄이 쌓여요.
+터미널 1에는 `▕  127.0.0.1:40300 - "GET / HTTP/1.1" 200`처럼 로그가 한 줄 추가돼요. 40300은 요청할 때마다 바뀌어요.
 
-```
- ▕  127.0.0.1:40300 - "GET / HTTP/1.1" 200
-```
+### 3. 상품 주소 추가하기
 
-### 3. 상품 주소 더하기
-
-서버를 켜 둔 채로 `main.py`를 아래처럼 고치고 저장해요. 이 20줄이 오늘의 끝 코드예요.
+서버를 켜 둔 채로 `main.py`를 아래처럼 고치고 저장해요. 이 20줄이 오늘 완성할 코드예요.
 
 ```python
 from fastapi import FastAPI
@@ -273,110 +291,85 @@ content-type: application/json
 [{"id":1,"name":"스프링노트","price":4500,"soldOut":false},{"id":2,"name":"볼펜","price":5000,"soldOut":true},{"id":3,"name":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
 ```
 
-`date`는 보낸 시각이라 화면마다 달라요. 만들지 않은 주소와 다른 메서드도 보내 봐요.
+`date`는 응답한 시각이라 화면마다 달라요. 이번에는 아직 등록하지 않은 주소와 메서드로 요청해요.
 
 ```bash
 curl -i localhost:8000/products/2
+curl -i -X POST localhost:8000/products
 ```
 
-```
-HTTP/1.1 404 Not Found
-date: Mon, 21 Dec 2026 06:27:09 GMT
-server: uvicorn
-content-length: 22
-content-type: application/json
+첫 번째 요청에는 `404 Not Found`와 `{"detail":"Not Found"}`가, 두 번째 요청에는 `405 Method Not Allowed`와 `allow: GET` 헤더, `{"detail":"Method Not Allowed"}`가 와요.
 
-{"detail":"Not Found"}
-```
+브라우저에서도 확인해요. `http://127.0.0.1:8000/docs`를 열어 `GET /products`를 펼친 다음 Try it out과 Execute를 차례로 눌러요.
 
-`curl -i -X POST localhost:8000/products`는 `405 Method Not Allowed`와 `allow: GET` 헤더, `{"detail":"Method Not Allowed"}`가 와요.
+### 4. 변형: 저장해서 서버 다시 시작하기
 
-브라우저로 `http://127.0.0.1:8000/docs`를 열어 `GET /products`를 펼치고 Try it out, Execute를 눌러 봐요.
-
-### 4. 변형: 저장하면 다시 켜지는 서버
-
-`products`의 가위 줄 아래에 한 줄을 더하고 저장해요.
+`products`의 가위 줄 아래에 지우개를 추가하고 저장해요.
 
 ```python
     {"id": 5, "name": "지우개", "price": 5200, "soldOut": False},
 ```
 
-터미널 1에 노란 막대 줄과 다시 켜는 줄이 찍혀요.
+터미널 1에 노란 막대로 시작하는 로그가 나오고 앱이 다시 시작돼요.
 
 ```
  ▕  WatchFiles detected changes in 'main.py'. Reloading...
-
- ▕  Shutting down
- ▕  Waiting for application shutdown.
- ▕  Application shutdown complete.
- ▕  Finished server process [21799]
- ▕  Started server process [21827]
- ▕  Waiting for application startup.
+ ...
  ▕  Application startup complete.
 ```
 
-```bash
-curl localhost:8000/products
-```
+터미널 2에서 `curl localhost:8000/products`를 다시 보내면 지우개까지 다섯 개가 오고, 마지막에 `{"id":5,"name":"지우개","price":5200,"soldOut":false}`가 있어요.
 
-```
-[{"id":1,"name":"스프링노트","price":4500,"soldOut":false},{"id":2,"name":"볼펜","price":5000,"soldOut":true},{"id":3,"name":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false},{"id":5,"name":"지우개","price":5200,"soldOut":false}]
-```
-
-확인했으면 지우개 줄을 지우고 저장해서 3번의 20줄로 되돌려요. 4강은 상품 네 개에서 시작해요. 다 했으면 터미널 1에서 `Ctrl+C`로 서버를 꺼요.
+확인했으면 지우개 줄을 지우고 저장해서 3번의 20줄로 되돌려요. 4강은 상품 네 개로 시작해요. 실습이 끝나면 터미널 1에서 `Ctrl+C`를 눌러 서버를 종료해요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `uv init --no-package shop-api` | `main.py` 하나로 시작하는 프로젝트 만들기 |
-| `uv add "fastapi[standard]"` | FastAPI와 서버 프로그램, `fastapi dev` 명령 설치 |
-| `uv run fastapi dev` | `main.py`의 `app`을 8000번에서 켜기(저장하면 다시 켜져요) |
-| `uv run fastapi dev server.py` | 다른 이름의 파일에서 앱 켜기 |
-| `curl localhost:8000/products` | 본문만 보기 |
-| `curl -i localhost:8000/products` | 상태 줄과 헤더까지 보기 |
-| `curl localhost:8000/openapi.json` | FastAPI가 만든 API 설명 JSON 보기 |
-| `wc -l main.py` | 파일의 줄 수 세기 |
-| `@app.get("/products")` | `GET /products`가 오면 아래 함수 부르기 |
-| `return products` | 돌려준 값이 JSON 응답 본문이 돼요 |
+| `uv init --no-package shop-api` | `main.py` 하나로 시작하는 프로젝트를 만들어요 |
+| `uv add "fastapi[standard]"` | FastAPI, uvicorn, `fastapi dev` 명령을 설치해요 |
+| `uv run fastapi dev` | `main.py`의 `app`을 8000번 포트에서 실행하고, 파일을 저장하면 다시 시작해요 |
+| `curl localhost:8000/products` | 응답 본문을 봐요 |
+| `curl -i localhost:8000/products` | 상태 줄과 헤더까지 봐요 |
+| `curl localhost:8000/openapi.json` | FastAPI가 만든 API 설명을 JSON으로 봐요 |
+| `wc -l main.py` | 파일의 줄 수를 세요 |
 
 ## 문제 해결
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `zsh: no matches found: fastapi[standard]` | zsh가 대괄호를 파일 이름 패턴으로 읽어요 | `uv add "fastapi[standard]"`처럼 큰따옴표로 감싸요 |
-| `curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server` | 서버가 꺼져 있어요 | 터미널 1에서 `uv run fastapi dev`를 치고 `Application startup complete.`를 본 뒤 보내요 |
-| `[Errno 98] Address already in use` (Mac은 `[Errno 48]`) | 다른 터미널에서 `fastapi dev`를 이미 켰어요 | 먼저 켠 터미널에서 `Ctrl+C`로 끄고 다시 켜요 |
-| 오류 없이 켰는데 `curl -i localhost:8000/products`가 `404 File not found`이고 `Server: SimpleHTTP`예요 | React 13강의 `http.server`가 같이 켜져 있어요(Mac) | `http.server`를 켠 터미널에서 `Ctrl+C`로 꺼요. `server: uvicorn`이 나오면 우리 서버예요 |
-| `Could not find a default file to run, please provide an explicit path` | 폴더에 `main.py`(또는 `app.py`, `api.py`)가 없어요 | 파일 이름을 `main.py`로 두거나 `uv run fastapi dev 파일이름.py`로 켜요 |
-| `{"detail":"Not Found"}` (404) | 함수를 달지 않은 주소예요 | `@app.get`의 주소와 curl의 주소를 한 글자씩 비교해요 |
-| `{"detail":"Method Not Allowed"}` (405) | 그 주소에 없는 메서드예요 | 응답의 `allow` 헤더를 봐요 |
-| curl 본문 끝에 `%`가 붙어 보여요(Mac) | 본문이 줄바꿈 없이 끝나서 zsh가 붙인 표시예요 | 고칠 것이 없어요. 응답에 든 글자가 아니에요 |
-| 200인데 본문이 `null` | 함수에 `return`이 없어서 `None`이 갔어요 | `return products`처럼 돌려줄 값을 적어요 |
-| `SyntaxError: expected ':'`, curl이 답 없이 멈춰요 | 문법 오류로 앱이 다시 뜨지 못했어요 | 서버 터미널 맨 아래 줄과 줄 번호를 보고 고친 뒤 저장해요. curl은 `Ctrl+C`로 멈춰요 |
+| `zsh: no matches found: fastapi[standard]` | zsh가 대괄호를 파일 이름 패턴으로 읽었어요 | `uv add "fastapi[standard]"`처럼 큰따옴표로 감싸요 |
+| `curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server` | 서버가 꺼져 있어요 | 터미널 1에서 `uv run fastapi dev`를 실행하고 `Application startup complete.`가 나온 뒤 요청해요 |
+| `[Errno 98] Address already in use` (Mac은 `[Errno 48]`) | 다른 터미널에서 `fastapi dev`를 이미 실행했어요 | 먼저 실행한 터미널에서 `Ctrl+C`로 종료하고 다시 실행해요 |
+| 서버는 오류 없이 실행됐는데 `curl -i localhost:8000/products`에 `404 File not found`와 `Server: SimpleHTTP`가 와요 | React 13강의 파이썬 서버가 함께 실행 중이에요(Mac) | 그 서버를 실행한 터미널에서 `Ctrl+C`를 눌러요. `server: uvicorn`이 나오면 오늘 만든 서버의 응답이에요 |
+| `Could not find a default file to run, please provide an explicit path` | 폴더에 `main.py`, `app.py`, `api.py`가 모두 없어요 | 파일 이름을 `main.py`로 바꾸거나 `uv run fastapi dev 파일이름.py`로 실행해요 |
+| `{"detail":"Not Found"}` (404) | 등록하지 않은 주소예요 | `@app.get`에 적은 주소와 요청한 주소를 비교해요 |
+| `{"detail":"Method Not Allowed"}` (405) | 그 주소에서 쓸 수 없는 메서드예요 | 응답의 `allow` 헤더에 나온 메서드로 요청해요 |
+| 200인데 본문이 `null` | 함수에 `return`이 없어서 `None`을 반환했어요 | `return products`처럼 반환할 값을 적어요 |
+| `SyntaxError: expected ':'`가 나오고 curl은 응답 없이 멈춰요 | 문법 오류 때문에 앱이 다시 시작되지 못했어요 | curl은 `Ctrl+C`로 중단해요. 서버 터미널 맨 아래의 줄 번호를 보고 고친 뒤 저장해요 |
 
-고친 뒤에는 같은 curl을 다시 보내 상품 네 개가 오는지 봐요.
+고친 뒤 같은 요청을 다시 보내 상품 네 개가 오는지 확인하세요.
 
 ## 강사용
 
 <details>
 <summary>파일 구조, 다시 만드는 법, 쓴 버전</summary>
 
-3~9강(131~137)의 예제 코드는 강의마다 앞 강의 끝 코드에서 시작해요. 강의별 끝 코드는 `tools/shop-api-steps/s131`~`s137`에 있고, 각 강의의 `tools/demo.py`는 이것을 태그로 단 git 저장소를 읽어요. `bash tools/shop-api-steps/make_repo.sh ~/w/shop-api`로 만든 뒤 demo.py가 읽는 환경 변수(이 강의는 `SHOP_API_REPO`)에 그 경로를 넣어요.
+3~9강(131~137)의 예제는 앞 강의에서 완성한 코드로 시작해요. 강의마다 완성한 코드는 `tools/shop-api-steps/s131`~`s137`에 있고, 각 강의의 `tools/demo.py`는 이 코드에 태그를 단 git 저장소를 읽어요. `bash tools/shop-api-steps/make_repo.sh ~/w/shop-api`로 저장소를 만든 뒤, `demo.py`가 읽는 환경 변수(이 강의는 `SHOP_API_REPO`)에 그 경로를 넣어요.
 
 ```
 slides/
   deck.json           슬라이드 순서와 파트 구분 (38장)
   *.html              한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  demo.py             모든 장면을 실제로 실행해 out/res.json에 모아요
+  demo.py             모든 명령을 실제로 실행해 out/res.json에 저장해요
   out/res.json        실제 출력
   gen.py              장 생성과 배치 검사(base.py, slides.py, slides2.py를 읽어요)
 fastapi-first-slides.html  배포용 HTML
 fastapi-first-slides.pdf   슬라이드 PDF
 ```
 
-출력은 `tools/demo.py`가 가상 터미널(100칸, 색 켬)에서 실제로 실행해서 모아요. uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, fastapi-cli 0.0.34, Uvicorn 0.58.0, Starlette 1.11.2, Pydantic 2.14.4, curl 8.5.0, zsh 5.9예요. 홈 폴더는 같은 길이의 임시 경로에서 실행하고 `/Users/haneul`로 바꿔 적었어요. 끝 코드는 3강 끝 코드(`main.py`, `pyproject.toml`, `.python-version`)과 글자까지 같은지 스크립트가 확인해요. 8000번은 다른 강의 스크립트와 같이 쓰니 락으로 감싸서 돌려요.
+`tools/demo.py`는 가로 100자, 색을 켠 가상 터미널에서 명령을 실행해요. 연습 서버의 출력도 같은 환경에서 2강의 `shop_server.py`를 실행해 받았어요. 쓴 버전은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, fastapi-cli 0.0.34, Uvicorn 0.58.0, Starlette 1.11.2, Pydantic 2.14.4, curl 8.5.0, zsh 5.9예요. 홈 폴더는 같은 길이의 임시 경로에서 실행하고 `/Users/haneul`로 바꿔 적었어요. 스크립트는 마지막에 `main.py`, `pyproject.toml`, `.python-version`이 `s131`의 코드와 같은지 확인해요. 8000번 포트는 다른 강의의 스크립트도 쓰니 `flock`으로 잠그고 실행해요.
 
 ```bash
 flock /tmp/cafe-8000.lock python3 tools/demo.py
@@ -387,13 +380,11 @@ node ../tools/build_player.js slides fastapi-first-slides.html
 node ../tools/export.js slides fastapi-first-slides.pdf
 ```
 
-- fastapi-cli 0.0.34의 `fastapi dev`는 로그 앞에 `INFO:` 글자 대신 색 막대(`▕`, 청록 INFO, 노랑 WARNING, 빨강 ERROR)를 찍어요. 슬라이드의 막대 색은 실제 출력의 색 코드에서 가져왔어요.
-- `[Errno 98] Address already in use`는 Linux 번호예요. Mac에서는 `[Errno 48]`로 나와요.
-- 3쪽의 501 응답 아래 HTML 18줄, `uv add`의 설치 목록(59줄 중 6줄만), `fastapi dev` 출력의 빈 줄, 문법 오류 Traceback의 가운데 줄은 줄였고, 줄인 곳마다 장에 적었어요.
-- 연습 서버 출력은 2강의 `shop_server.py`를 이번에 같은 방법으로 켜서 받았어요.
-- 문법 오류 장의 curl은 4초 기다린 뒤 `Ctrl+C`로 멈췄어요. `curl -m 5`로 보내면 `curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received`가 나와요(노트에 적었어요).
-- 재구성 그림: 23쪽 `/docs`, 25쪽 Try it out(실제 `/openapi.json`, curl로 받은 본문과 헤더, 서버 로그로 다시 그렸어요. 주소 목록과 Curl 칸은 Mac 브라우저의 실제 `/docs`와 맞춰 봤어요), 27쪽 웹 서버와 앱 서버 그림, 35쪽 9강 예고 그림(실행 결과 아님).
-- Mac에서 2강 연습 서버나 `http.server`를 켜 둔 채 `fastapi dev`를 켜면 `[Errno 48]` 없이 같이 켜져요. 앞의 둘은 모든 주소에서, uvicorn은 `127.0.0.1`에서만 기다려서예요. `http.server`는 IPv6 주소에서도 기다려서 `curl localhost`에 먼저 답했고, 연습 서버일 때는 uvicorn이 답했어요.
+- fastapi-cli 0.0.34의 `fastapi dev`는 로그 앞에 `INFO:` 글자 대신 색 막대(`▕`, 청록 INFO, 노랑 WARNING, 빨강 ERROR)를 출력해요. 슬라이드의 막대 색은 실제 출력의 색 코드에서 가져왔어요.
+- 3쪽의 501 응답 아래 HTML 18줄, `uv add`의 설치 목록(59줄 중 6줄만), `fastapi dev` 출력의 빈 줄, 문법 오류 Traceback의 가운데 줄은 줄였어요. 줄인 곳은 화면이나 노트에 적었어요.
+- 32쪽의 curl은 4초 기다린 뒤 `Ctrl+C`로 중단했어요. `curl -m 5`로 보내면 `curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received`가 나와요. 이 내용은 노트에 있어요.
+- 재구성 그림: 23쪽 `/docs`, 25쪽 Try it out(실제 `/openapi.json`, curl로 받은 본문과 헤더, 서버 로그로 다시 그렸어요. 주소 목록과 Curl 명령은 Mac 브라우저의 `/docs`와 비교해 확인했어요), 27쪽 웹 서버와 앱 서버 그림, 35쪽 9강에서 연결할 화면(실행 결과가 아니에요).
+- Mac에서 2강 연습 서버나 `http.server`를 켜 둔 채 `fastapi dev`를 실행하면 `[Errno 48]` 없이 함께 실행돼요. 앞의 두 서버는 모든 주소에서 요청을 기다리고, uvicorn은 `127.0.0.1`에서만 기다리기 때문이에요. `http.server`는 IPv6 주소에서도 기다려서 `curl localhost`에 먼저 응답했고, 연습 서버와 함께 실행했을 때는 uvicorn이 응답했어요.
 
 </details>
 

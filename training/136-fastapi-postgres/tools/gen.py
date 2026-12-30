@@ -50,11 +50,9 @@ CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per ro
 CONN, DB = "#56657A", "#8C5A2B"                               # new in this deck: the psycopg connection, the database and SQL
 CW = "#F6F5F1"
 V = RES["versions"]
-REALN = (" 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10으로 서버를 켜고 curl 8.7.1로 실제로 보낸 결과예요."
-         " 데이터베이스는 postgres:18 컨테이너(PostgreSQL 18.6)예요. 경로는 /Users/haneul로 바꿔 적었어요.")
-REAL7 = " 출력은 7강 코드를 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3으로 켜고 curl 8.7.1로 실제로 보낸 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-UVN = " 출력은 uv 0.14.0으로 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.6)에서 docker exec으로 실제로 실행한 결과예요."
+# said once, on slide 3
+REALN = (" 이 덱의 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10, curl 8.7.1과 postgres:18 컨테이너(PostgreSQL 18.6)로"
+         " 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -210,7 +208,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1

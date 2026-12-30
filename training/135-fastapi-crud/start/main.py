@@ -33,9 +33,9 @@ class Order(BaseModel):
 
 
 def find_product(product_id: int) -> dict | None:
-    for m in products:
-        if m["id"] == product_id:
-            return m
+    for p in products:
+        if p["id"] == product_id:
+            return p
     return None
 
 
@@ -48,7 +48,7 @@ def home():
 def read_products(maxPrice: int | None = None) -> list[Product]:
     if maxPrice is None:
         return products
-    return [m for m in products if m["price"] <= maxPrice]
+    return [p for p in products if p["price"] <= maxPrice]
 
 
 @app.get("/products/{product_id}")

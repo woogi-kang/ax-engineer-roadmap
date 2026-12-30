@@ -268,7 +268,7 @@ o = [sec("x_red")] + head(P8, "테스트를 돌리면 1초도 안 걸려 두 곳
 o_red = run_of("x_change", 3)[1]
 E_ = lambda s: next(l for l in o_red if s in l)
 rows = [("cmd", UT), ("dim", "__ test_read_products_max_price __"), ("cmd0", E_('>       assert names')), ("err", E_("E       AssertionError: assert ['스프링노트']")), ("err", E_("Right contains one more")),
-        ("dim", "__ test_sold_out_is_400 __"), ("cmd0", E_('>       assert res.json()["detail"]')), ("err", E_("E         - 볼펜은")), ("err", E_("E         + 2번")), ("err", o_red[-1])]
+        ("dim", "__ test_sold_out_is_400 __"), ("cmd0", E_('>       assert res.json()["detail"]')), ("err", E_("E         - 볼펜")), ("err", E_("E         + 2번")), ("err", o_red[-1])]
 t = T(96, 196, 1728, rows, 28, "터미널 · shop-api")
 o.append(t.html())
 o.append(t.box(1, t.find("Right contains one more"), "'가위'", RED))

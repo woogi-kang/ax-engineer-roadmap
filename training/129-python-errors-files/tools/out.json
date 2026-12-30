@@ -26,7 +26,7 @@
      "2 개 접수",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/shop-orders/main.py\", line 3, in <module>",
-     "    print(int(q), \"잔 접수\")",
+     "    print(int(q), \"개 접수\")",
      "          ~~~^^^",
      "ValueError: invalid literal for int() with base 10: '두 개'"
     ]
@@ -94,7 +94,7 @@
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/shop-orders/main.py\", line 4, in <module>",
      "    price = product[\"필통\"]",
-     "            ~~~~^^^^^^^^",
+     "            ~~~~~~~^^^^^^^^",
      "KeyError: '필통'"
     ]
    }
@@ -120,17 +120,17 @@
     "cmd": "uv run main.py",
     "out": [
      "10000 원",
-     "진동벨을 드려요",
+     "기록을 남겨요",
      "다시 적어 주세요: 두 개",
-     "진동벨을 드려요",
-     "진동벨을 드려요",
+     "기록을 남겨요",
+     "기록을 남겨요",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/shop-orders/main.py\", line 15, in <module>",
      "    take(\"필통\", \"1\")",
      "    ~~~~^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-orders/main.py\", line 6, in take",
      "    print(product[name] * int(q), \"원\")",
-     "          ~~~~^^^^^^",
+     "          ~~~~~~~^^^^^^",
      "KeyError: '필통'"
     ]
    }
@@ -143,16 +143,16 @@
     "cmd": "uv run main.py",
     "out": [
      "10000 원",
-     "진동벨을 드려요",
+     "기록을 남겨요",
      "다시 적어 주세요: 두 개",
-     "진동벨을 드려요",
+     "기록을 남겨요",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/shop-orders/main.py\", line 14, in <module>",
      "    take(\"필통\", \"1\")",
      "    ~~~~^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-orders/main.py\", line 6, in take",
      "    print(product[name] * int(q), \"원\")",
-     "          ~~~~^^^^^^",
+     "          ~~~~~~~^^^^^^",
      "KeyError: '필통'"
     ]
    }
@@ -337,7 +337,7 @@
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/shop-orders/main.py\", line 8, in <module>",
      "    print(back[\"product\"])",
-     "          ~~~~^^^^^^^^",
+     "          ~~~~^^^^^^^^^^^",
      "TypeError: string indices must be integers, not 'str'"
     ]
    }
@@ -367,7 +367,7 @@
    }
   ],
   "files": {
-   "orders.json": "[{\"product\": \"\\uc544\\uba54\\ub9ac\\uce74\\ub178\", \"qty\": 2}, {\"product\": \"\\ub77c\\ub5bc\", \"qty\": 1}]"
+   "orders.json": "[{\"product\": \"\\uc2a4\\ud504\\ub9c1\\ub178\\ud2b8\", \"qty\": 2}, {\"product\": \"\\ubcfc\\ud39c\", \"qty\": 1}]"
   }
  },
  "j-load": {
@@ -449,7 +449,7 @@
     "out": [
      "5000 None",
      "볼펜 1개",
-     "볼펜 2개 (얼음 적게)"
+     "볼펜 2개 (문 앞 배송)"
     ]
    }
   ],
@@ -571,7 +571,7 @@
      "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/decoder.py\", line 374, in raw_decode",
      "    obj, end = self.scan_once(s, idx)",
      "               ~~~~~~~~~~~~~~^^^^^^^^",
-     "json.decoder.JSONDecodeError: Illegal trailing comma before end of array: line 1 column 26 (char 25)"
+     "json.decoder.JSONDecodeError: Illegal trailing comma before end of array: line 1 column 29 (char 28)"
     ]
    }
   ],
@@ -673,7 +673,7 @@
    {
     "cmd": "uv run summary.py",
     "out": [
-     "orders.json이 깨졌어요: Illegal trailing comma before end of array: line 5 column 27 (char 118)"
+     "orders.json이 깨졌어요: Illegal trailing comma before end of array: line 5 column 30 (char 130)"
     ]
    }
   ],

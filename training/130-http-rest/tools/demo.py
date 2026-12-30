@@ -174,7 +174,7 @@ def main():
         "curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2,}'),
         "curl -i -X POST localhost:8000/orders " + J('{"productId": 9, "qty": 2}'),
         "curl localhost:8001/products",
-        "curl -i localhost:8000/products",
+        "curl -i localhost:8000/product",
         "curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": "2"}'),
     ])
     scene("twice", [

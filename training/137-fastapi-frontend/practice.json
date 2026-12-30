@@ -1,13 +1,13 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "터미널 칸은 tools/demo.py가 실제 서버에 curl로 보내 tools/out/res.json에 모은 출력이에요(date, server, connection 줄은 뺐어요). 파이썬 칸은 파이썬 3.14, 자바스크립트 칸은 Node.js 26으로 맞는 답을 실행한 출력이에요.",
+ "source": "터미널 칸은 tools/demo.py가 실제 서버에 curl로 요청해서 tools/out/res.json에 저장한 결과예요(date, server, connection 헤더는 생략). 파이썬 칸은 파이썬 3.14, 자바스크립트 칸은 Node.js 26에서 정답 코드를 실행한 출력이에요.",
  "cells": [
   {
    "id": "why",
    "kind": "replay",
    "page": 4,
-   "part": "1 · 왜 막히나요",
+   "part": "1 · CORS로 막힌 화면",
    "title": "브라우저가 보낸 요청을 curl로 똑같이 보내기",
    "steps": [
     {
@@ -20,7 +20,7 @@
       "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
      "cwd": "~",
-     "note": "200이고 상품도 왔어요. 그런데 access-control-allow-origin 줄이 없어서 브라우저는 코드에 넘기지 않아요."
+     "note": "200과 상품이 왔지만 access-control-allow-origin 헤더가 없어서, 브라우저는 이 응답을 화면 코드에 넘기지 않아요. 화면에서도 확인하려면 README 실습 1의 명령으로 ~/my-shop을 새로 만들고, 시작 파일을 cp -R shop-start/my-shop/. my-shop/으로 덮어쓰세요. ~/my-cafe는 고치지 않아요."
     }
    ]
   },
@@ -28,8 +28,8 @@
    "id": "origin",
    "chain": "origin",
    "page": 6,
-   "title": "출처를 비교하는 함수 고치기",
-   "part": "2 · 큰 그림",
+   "title": "두 주소의 출처를 비교하는 함수 고치기",
+   "part": "2 · 출처와 CORS 검사",
    "code": "from urllib.parse import urlsplit\n\n\ndef origin(url):\n    u = urlsplit(url)\n    return u.hostname\n\n\nscreen = \"http://localhost:5173/products\"\nfor url in (\n    \"http://localhost:5173/api/products\",\n    \"http://localhost:8000/products\",\n    \"http://127.0.0.1:5173/api/products\",\n    \"https://localhost:5173/api/products\",\n):\n    print(url, \"같은 출처\" if origin(url) == origin(screen) else \"다른 출처\")",
    "expect": [
     "http://localhost:5173/api/products 같은 출처",
@@ -37,30 +37,30 @@
     "http://127.0.0.1:5173/api/products 다른 출처",
     "https://localhost:5173/api/products 다른 출처"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 호스트만 봐서 8000번과 https도 같은 출처라고 해요. `return` 줄에서 출처의 세 칸을 모두 돌려주게 해요. `u.scheme`은 프로토콜, `u.port`는 포트예요.",
+   "diff": "고쳐 보는 칸이에요. 지금은 호스트만 비교해서 8000번과 https 주소도 같은 출처로 나와요. `return` 줄이 프로토콜, 호스트, 포트를 모두 반환하게 고치세요. 프로토콜은 `u.scheme`, 포트는 `u.port`예요.",
    "kind": "python"
   },
   {
    "id": "rewrite",
    "chain": "rewrite",
    "page": 9,
-   "title": "FastAPI에 없는 주소로 넘기는 proxy 고치기",
-   "part": "3 · 길 하나: Vite proxy",
+   "title": "404가 나오는 proxy의 rewrite 고치기",
+   "part": "3 · 방법 1: Vite proxy",
    "code": "const proxy = {\n  target: \"http://localhost:8000\",\n  rewrite: (path) => path,\n};\n\nfor (const path of [\"/api/products\", \"/api/products/2\", \"/api/orders\"]) {\n  console.log(proxy.target + proxy.rewrite(path));\n}",
    "expect": [
     "http://localhost:8000/products",
     "http://localhost:8000/products/2",
     "http://localhost:8000/orders"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 `/api/products`를 그대로 넘겨서 FastAPI가 404를 보내요. `rewrite` 줄을 고쳐서 앞의 `/api`만 떼요.",
+   "diff": "고쳐 보는 칸이에요. 지금은 `/api/products`를 그대로 전달해서 FastAPI가 404를 보내요. `rewrite` 줄을 고쳐서 앞의 `/api`만 빼세요.",
    "kind": "js"
   },
   {
    "id": "preflight",
    "kind": "replay",
    "page": 13,
-   "part": "4 · 길 둘: CORSMiddleware",
-   "title": "진짜 POST 앞에 가는 OPTIONS 보내기",
+   "part": "4 · 방법 2: CORSMiddleware",
+   "title": "POST보다 먼저 가는 OPTIONS 요청 보내기",
    "steps": [
     {
      "cmd": "curl -i -X OPTIONS localhost:8000/orders -H 'Origin: http://localhost:5173' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'",
@@ -77,7 +77,7 @@
       "OK"
      ],
      "cwd": "~",
-     "note": "5173번은 allow_origins에 있어서 POST를 보내도 된다고 답해요."
+     "note": "5173번은 allow_origins에 있어서 POST를 보내도 된다고 응답해요."
     },
     {
      "cmd": "curl -i -X OPTIONS localhost:8000/orders -H 'Origin: http://localhost:3000' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'",
@@ -93,7 +93,7 @@
       "Disallowed CORS origin"
      ],
      "cwd": "~",
-     "note": "목록에 없는 출처예요. 브라우저였다면 POST는 보내지도 않아요."
+     "note": "allow_origins에 없는 출처라 400이 와요. 브라우저라면 여기서 멈추고 POST를 보내지 않아요."
     }
    ]
   },
@@ -101,14 +101,14 @@
    "id": "noreturn",
    "chain": "noreturn",
    "page": 15,
-   "title": "품절인데 주문했다는 글자도 뜨는 버튼 고치기",
+   "title": "품절인데 주문 완료 문구도 나오는 버튼 고치기",
    "part": "6 · 주문 보내기",
-   "code": "// 볼펜(2번)는 품절이라 400, 나머지는 201이 와요\nasync function fakeFetch(productId) {\n  if (productId === 2) {\n    return { ok: false, json: async () => ({ detail: \"볼펜 상품은 품절이에요\" }) };\n  }\n  return { ok: true, json: async () => ({ id: 1, productId }) };\n}\n\nasync function handleOrder(productId) {\n  const res = await fakeFetch(productId);\n  const data = await res.json();\n  if (!res.ok) {\n    console.log(\"빨간 칸:\", data.detail);\n  }\n  console.log(`${data.id}번 주문을 받았어요`);\n}\n\nawait handleOrder(1);\nawait handleOrder(2);",
+   "code": "// 볼펜(2번)은 품절이라 400, 나머지는 201이 와요\nasync function fakeFetch(productId) {\n  if (productId === 2) {\n    return { ok: false, json: async () => ({ detail: \"볼펜 상품은 품절이에요\" }) };\n  }\n  return { ok: true, json: async () => ({ id: 1, productId }) };\n}\n\nasync function handleOrder(productId) {\n  const res = await fakeFetch(productId);\n  const data = await res.json();\n  if (!res.ok) {\n    console.log(\"오류 안내:\", data.detail);\n  }\n  console.log(`${data.id}번 주문을 받았어요`);\n}\n\nawait handleOrder(1);\nawait handleOrder(2);",
    "expect": [
     "1번 주문을 받았어요",
-    "빨간 칸: 볼펜 상품은 품절이에요"
+    "오류 안내: 볼펜 상품은 품절이에요"
    ],
-   "diff": "고쳐 보는 칸이에요. 볼펜은 품절인데 `undefined번 주문을 받았어요`가 같이 나와요. `if` 안에 한 줄을 넣어 볼펜에는 빨간 칸의 글자만 남겨요. 스프링노트의 `1번 주문을 받았어요`는 그대로 나와야 해요. 진짜 서버 대신 정해 둔 답을 돌려주는 `fakeFetch`를 써요.",
+   "diff": "고쳐 보는 칸이에요. 볼펜은 품절인데 `undefined번 주문을 받았어요`까지 나와요. `if` 안에 한 줄을 추가해서 볼펜에는 오류 안내만 나오게 하세요. 스프링노트의 `1번 주문을 받았어요`는 그대로 나와야 해요. `fakeFetch`는 서버 대신 미리 정한 응답을 반환하는 함수예요.",
    "kind": "js"
   },
   {
@@ -116,7 +116,7 @@
    "kind": "replay",
    "page": 17,
    "part": "6 · 주문 보내기",
-   "title": "주문 성공과 품절의 답 비교하기",
+   "title": "주문 성공과 품절의 응답 비교하기",
    "steps": [
     {
      "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 1}'",
@@ -129,7 +129,7 @@
       "{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\"}"
      ],
      "cwd": "~",
-     "note": "화면은 이 id로 \"1번 주문을 받았어요\"를 그려요."
+     "note": "화면은 이 id를 넣어 \"1번 주문을 받았어요\"를 보여 줘요."
     },
     {
      "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"productId\": 2, \"qty\": 1}'",
@@ -142,7 +142,7 @@
       "{\"detail\":\"볼펜 상품은 품절이에요\"}"
      ],
      "cwd": "~",
-     "note": "화면은 detail 글자를 빨간 칸에 그대로 보여 줘요."
+     "note": "화면은 detail을 고치지 않고 카드의 오류 안내로 보여 줘요."
     }
    ]
   },
@@ -151,7 +151,7 @@
    "kind": "replay",
    "page": 20,
    "part": "7 · Next.js 서버 컴포넌트",
-   "title": "Next.js 화면에 FastAPI의 상품이 있는지 찾기",
+   "title": "Next.js가 만든 HTML에서 상품 이름 찾기",
    "steps": [
     {
      "cmd": "curl -s localhost:3000/products | grep -o \"가위\"",
@@ -160,7 +160,7 @@
       "가위"
      ],
      "cwd": "~",
-     "note": "하나는 화면에 그린 글자, 하나는 브라우저가 이어받을 데이터예요. CORSMiddleware가 없는 8강 서버로 받은 결과예요."
+     "note": "하나는 화면에 보이는 상품 이름이고, 다른 하나는 브라우저가 이어서 쓸 데이터에 있어요. CORSMiddleware가 없는 8강 서버로 받은 결과예요. 직접 해 보려면 README 실습 6의 명령으로 ~/next-shop을 새로 만들고, 시작 파일을 cp -R shop-start/next-shop/. next-shop/으로 덮어쓰세요. ~/next-cafe는 고치지 않아요."
     }
    ]
   },
@@ -168,14 +168,14 @@
    "id": "slash",
    "chain": "slash",
    "page": 23,
-   "title": "허락했는데 표시가 안 붙는 출처 고치기",
+   "title": "허용한 출처인데 헤더가 붙지 않는 설정 고치기",
    "part": "8 · 자주 나는 오류",
-   "code": "allow_origins = [\"http://localhost:5173/\"]\n\n\ndef allow_header(origin):\n    if origin in allow_origins:\n        return f\"access-control-allow-origin: {origin}\"\n    return \"허락 표시 없음\"\n\n\nprint(allow_header(\"http://localhost:5173\"))\nprint(allow_header(\"http://localhost:3000\"))",
+   "code": "allow_origins = [\"http://localhost:5173/\"]\n\n\ndef allow_header(origin):\n    if origin in allow_origins:\n        return f\"access-control-allow-origin: {origin}\"\n    return \"허용 헤더 없음\"\n\n\nprint(allow_header(\"http://localhost:5173\"))\nprint(allow_header(\"http://localhost:3000\"))",
    "expect": [
     "access-control-allow-origin: http://localhost:5173",
-    "허락 표시 없음"
+    "허용 헤더 없음"
    ],
-   "diff": "고쳐 보는 칸이에요. 5173번을 적었는데도 허락 표시가 없어요. 첫 줄만 고쳐서 5173번에만 표시가 붙게 해요. `CORSMiddleware`가 `Origin` 글자를 그대로 견주는 것만 흉내 낸 코드예요.",
+   "diff": "고쳐 보는 칸이에요. 5173번을 적었는데도 허용 헤더가 붙지 않아요. 첫 줄만 고쳐서 5173번에만 헤더가 붙게 하세요. `CORSMiddleware`가 출처를 문자 그대로 비교하는 부분만 따라 만든 코드예요.",
    "kind": "python"
   }
  ]

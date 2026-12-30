@@ -29,7 +29,7 @@
     "fx_client",
     "setup_show",
     "conftest",
-    "t_menus",
+    "t_products",
     "t_orders",
     "all14",
     "id_trap",
@@ -69,7 +69,7 @@
     },
     "p6": {
       "description": "테스트 14개로 늘리기",
-      "start": "t_menus"
+      "start": "t_products"
     },
     "p7": {
       "description": "자주 나는 오류",

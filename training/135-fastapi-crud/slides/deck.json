@@ -42,23 +42,23 @@
   ],
   "sections": {
     "p1": {
-      "description": "왜 상품 API가 필요한가요",
+      "description": "상품 API가 필요한 이유",
       "start": "why"
     },
     "p2": {
-      "description": "POST로 상품 더하기",
+      "description": "POST로 상품 등록하기",
       "start": "models"
     },
     "p3": {
-      "description": "PUT으로 통째로 바꾸기",
+      "description": "PUT으로 상품 수정하기",
       "start": "put_code"
     },
     "p4": {
-      "description": "DELETE로 내리기",
+      "description": "DELETE로 상품 삭제하기",
       "start": "delete_code"
     },
     "p5": {
-      "description": "주소표 한눈에 보기",
+      "description": "완성한 API 확인하기",
       "start": "pattern"
     },
     "p6": {
@@ -66,7 +66,7 @@
       "start": "e_price"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "상품 관리에 적용하기",
       "start": "x_admin"
     },
     "wrap": {

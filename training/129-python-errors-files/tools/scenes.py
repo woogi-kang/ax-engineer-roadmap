@@ -30,7 +30,7 @@ S("w-lost", M(W_LOST), [RUN, RUN])
 
 W_CRASH = '''qtys = ["2", "두 개", "1"]
 for q in qtys:
-    print(int(q), "잔 접수")
+    print(int(q), "개 접수")
 print("오늘 주문 끝")
 '''
 S("w-crash", M(W_CRASH), [RUN])
@@ -48,7 +48,7 @@ S("w-type", M(W_TYPE), [RUN])
 T_MIN = '''qtys = ["2", "두 개", "1"]
 for q in qtys:
     try:
-        print(int(q), "잔 접수")
+        print(int(q), "개 접수")
     except ValueError:
         print("숫자가 아니에요:", q)
 print("오늘 주문 끝")
@@ -97,7 +97,7 @@ def take(name, q):
     except ValueError:
         print("다시 적어 주세요:", q)
     finally:
-        print("진동벨을 드려요")
+        print("기록을 남겨요")
 
 
 take("볼펜", "2")
@@ -106,7 +106,7 @@ take("필통", "1")
 '''
 S("t-finally", M(T_FINALLY), [RUN])
 # the same print without finally, right after the try box: the last call stops before it
-T_FINALLY_OFF = T_FINALLY.replace("    finally:\n        print(\"진동벨을 드려요\")", "    print(\"진동벨을 드려요\")")
+T_FINALLY_OFF = T_FINALLY.replace("    finally:\n        print(\"기록을 남겨요\")", "    print(\"기록을 남겨요\")")
 S("t-finally-off", M(T_FINALLY_OFF), [RUN])
 
 T_RAISE = '''def check_qty(qty):
@@ -117,7 +117,7 @@ T_RAISE = '''def check_qty(qty):
 
 for qty in [2, 0, -3]:
     try:
-        print(check_qty(qty), "잔 접수")
+        print(check_qty(qty), "개 접수")
     except ValueError as e:
         print("접수 안 함:", e)
 '''
@@ -218,8 +218,8 @@ J_LOAD = '''import json
 with open("orders.json", encoding="utf-8") as f:
     orders = json.load(f)
 print(type(orders))
-print(orders[1]["product"], orders[1]["qty"], "잔")
-print("모두", sum([o["qty"] for o in orders]), "잔")
+print(orders[1]["product"], orders[1]["qty"], "개")
+print("모두", sum([o["qty"] for o in orders]), "개")
 '''
 S("j-load", {"main.py": J_LOAD, "orders.json": ORD_JSON}, [RUN])
 
@@ -261,10 +261,10 @@ S("h-min", M(H_MIN), [RUN])
 
 H_TYPES = '''name: str = "볼펜"
 price: int = 5000
-hot: bool = True
+in_stock: bool = True
 products: list[str] = ["스프링노트", "볼펜"]
 stock: dict[str, int] = {"스프링노트": 30, "볼펜": 12}
-print(name, price, hot)
+print(name, price, in_stock)
 print(products, stock)
 '''
 S("h-types", M(H_TYPES), [RUN])
@@ -285,7 +285,7 @@ def order_line(product: str, qty: int = 1, memo: str | None = None) -> str:
 
 print(find_price("볼펜"), find_price("필통"))
 print(order_line("볼펜"))
-print(order_line("볼펜", 2, "얼음 적게"))
+print(order_line("볼펜", 2, "문 앞 배송"))
 '''
 S("h-none", M(H_NONE), [RUN])
 

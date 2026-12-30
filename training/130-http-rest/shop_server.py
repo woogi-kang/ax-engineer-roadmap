@@ -1,13 +1,13 @@
 """FastAPI 2강 HTTP와 REST 기초에서 쓰는 연습용 쇼핑몰 서버예요.
 
-수업에서 이 코드를 읽거나 고치지 않아요. 이런 서버를 직접 짤 때 FastAPI 같은 도구를 써요.
-켜기: uv run shop_server.py   멈추기: Ctrl+C    설치할 패키지는 없어요.
+수업에서 이 코드를 읽거나 고치지 않아요. 이런 서버를 직접 만들 때는 FastAPI 같은 도구를 써요.
+실행: uv run shop_server.py   종료: Ctrl+C   설치할 패키지는 없어요.
 
-주소                 메서드
-/products               GET (?maxPrice=5000 으로 가격 거르기)
-/products/번호          GET
-/orders              GET, POST
-/orders/번호         GET, PUT, PATCH, DELETE
+주소              메서드
+/products         GET (?maxPrice=5000으로 가격 거르기)
+/products/번호    GET
+/orders           GET, POST
+/orders/번호      GET, PUT, PATCH, DELETE
 """
 
 import json
@@ -26,7 +26,7 @@ NEXT_ID = [1]
 
 
 def to_json(data):
-    """목록은 한 줄에 하나씩 적어서 터미널에서 읽기 쉽게 보내요(줄바꿈이 있어도 같은 JSON이에요)."""
+    """목록은 터미널에서 읽기 쉽게 한 줄에 하나씩 적어 보내요(줄바꿈이 있어도 같은 JSON이에요)."""
     one = lambda x: json.dumps(x, ensure_ascii=False)
     if isinstance(data, list) and data:
         return "[\n" + ",\n".join("  " + one(x) for x in data) + "\n]\n"
@@ -36,7 +36,7 @@ def to_json(data):
 class Shop(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
-    # ---------- 답 보내기 ----------
+    # ---------- 응답 보내기 ----------
     def send(self, status, data=None, headers=None):
         body = b"" if data is None else to_json(data).encode("utf-8")
         self.send_response(status)
@@ -68,7 +68,7 @@ class Shop(BaseHTTPRequestHandler):
             return None
         return data
 
-    # ---------- 주소 고르기 ----------
+    # ---------- 주소와 메서드에 맞는 함수 찾기 ----------
     def route(self, method):
         url = urlsplit(self.path)
         path = url.path.rstrip("/") or "/"
@@ -183,7 +183,7 @@ class Shop(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("", 8000), Shop)  # 포트부터 열어요
+    server = ThreadingHTTPServer(("", 8000), Shop)  # 포트를 먼저 열어요
     print("쇼핑몰 연습 서버를 켰어요: http://localhost:8000/products (멈추기: Ctrl+C)", flush=True)
     try:
         server.serve_forever()

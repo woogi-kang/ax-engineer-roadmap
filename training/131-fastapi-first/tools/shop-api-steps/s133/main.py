@@ -27,14 +27,14 @@ def home():
 def read_products(maxPrice: int | None = None):
     if maxPrice is None:
         return products
-    return [m for m in products if m["price"] <= maxPrice]
+    return [p for p in products if p["price"] <= maxPrice]
 
 
 @app.get("/products/{product_id}")
 def read_product(product_id: int):
-    for m in products:
-        if m["id"] == product_id:
-            return m
+    for p in products:
+        if p["id"] == product_id:
+            return p
     return {"message": f"{product_id}번 상품은 없어요"}
 
 

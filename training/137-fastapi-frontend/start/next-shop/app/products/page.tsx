@@ -9,13 +9,13 @@ export default async function ProductPage() {
       <h1 className="text-4xl font-bold text-amber-900">상품</h1>
       <div className="mt-6 space-y-3">
         <Notice />
-        {list.map((m) => (
+        {list.map((p) => (
           <ProductCard
-            key={m.id}
-            id={m.id}
-            name={m.name}
-            price={m.price}
-            soldOut={m.soldOut}
+            key={p.id}
+            id={p.id}
+            name={p.name}
+            price={p.price}
+            soldOut={p.soldOut}
           />
         ))}
       </div>
