@@ -51,9 +51,10 @@
 | ③ | 내 저장소 (Local Repository) | `.git` 폴더 |
 | ④ | 원격 저장소 (Remote) | GitHub |
 
-```
-① 작업 폴더 --add--> ② 대기실 --commit--> ③ 내 저장소 --push origin main--> ④ GitHub
-① 작업 폴더 <------------------ pull origin main ------------------------- ④ GitHub
+```mermaid
+flowchart TB
+    W["① 작업 폴더"] -->|"git add"| S["② 대기실"] -->|"git commit"| R["③ 내 저장소"]:::hot -->|"git push origin main"| G["④ GitHub"]
+    G -->|"git pull origin main"| W
 ```
 
 ### 파일 상태

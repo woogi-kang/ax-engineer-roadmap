@@ -44,14 +44,19 @@
 
 ## 핵심 개념
 
-```
-브라우저 (next-cafe 화면, 웹 SDK `firebase`)
-   │  addDoc, getDocs …
-   ▼
-Firebase 프로젝트 ─┬─ 보안 규칙 firestore.rules ─▶ Firestore      컬렉션과 문서     1강~4강
-                   ├─ Authentication                                가입과 로그인     3강
-                   └─ (이름만) Storage, Hosting, App Hosting, Functions
-Next 서버 ── Admin SDK `firebase-admin` (규칙을 건너뛰어요) ──▶ Firestore            2강
+```mermaid
+flowchart LR
+    B["브라우저<br/>next-cafe 화면<br/>웹 SDK firebase"]
+    N["Next 서버<br/>Admin SDK<br/>firebase-admin"]
+    subgraph P["Firebase 프로젝트"]
+        A["Authentication<br/>가입과 로그인 · 3강"]
+        R["보안 규칙<br/>firestore.rules"]:::hot --> F[("Firestore<br/>컬렉션과 문서<br/>1강~4강")]
+        O["이름만 봐요<br/>Storage, Hosting,<br/>App Hosting, Functions"]:::off
+    end
+    B --> A
+    B -->|"addDoc, getDocs …"| R
+    B ~~~ O
+    N -->|"규칙을 건너뛰어요 · 2강"| F
 ```
 
 - Firebase 콘솔에서 프로젝트를 하나 만들면 그 안에 여러 제품이 같이 있어요. 이 과정은 Firestore와 Authentication만 써요.

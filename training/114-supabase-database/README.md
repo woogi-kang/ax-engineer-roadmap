@@ -46,16 +46,16 @@
 
 ## 핵심 개념
 
-```
-브라우저 ──GET /menu──▶ Next 서버
-                         app/menu/page.tsx      getMenus() 그대로
-                         data/menus.ts          함수 속만 SQL로
-                         lib/db.ts              Pool 하나, server-only
-                              │ DATABASE_URL
-                              ▼
-                         Supabase Postgres      menus 표, RLS 켜짐, 정책 없음
-                              ▲
-브라우저 ··publishable 키··▶ Data API ··········  표를 못 읽어요  (이 과정은 쓰지 않아요)
+```mermaid
+flowchart LR
+    B["브라우저"] -->|"GET /menu"| N
+    subgraph N["Next 서버"]
+        direction TB
+        P["app/menu/page.tsx<br/>getMenus() 그대로"] --> M["data/menus.ts<br/>함수 속만 SQL로"]:::hot --> L["lib/db.ts<br/>Pool 하나, server-only"]
+    end
+    N -->|"DATABASE_URL"| D[("Supabase Postgres<br/>menus 표, RLS 켜짐,<br/>정책 없음")]
+    B -.->|"publishable 키"| A["Data API<br/>이 과정은 쓰지 않아요"]:::off
+    A -.->|"표를 못 읽어요"| D
 ```
 
 - 표는 서버의 `pg`로만 읽고 써요. `DATABASE_URL`의 사용자는 `postgres` 역할이고 표의 주인이라서 RLS를 건너뛰어요. 누가 무엇을 할 수 있는지는 서버 코드가 정해요.

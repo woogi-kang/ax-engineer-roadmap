@@ -47,13 +47,20 @@
 
 ## 핵심 개념
 
-```
-브라우저 ──이메일·비밀번호──▶ Next 서버 (Server Action) ──▶ Supabase Auth
-   ▲                            │                              │
-   └──────── 쿠키(토큰) ◀───────┴────────── 토큰 ◀────────────┘
-
-다음 요청마다: 쿠키 ▶ proxy.ts(getClaims, 토큰 새로 고침) ▶ page
-주문 읽기와 쓰기: page, Server Action ▶ data/orders.ts ▶ pg ▶ orders 표
+```mermaid
+sequenceDiagram
+    participant B as 브라우저
+    participant N as Next 서버
+    participant A as Supabase Auth
+    participant D as orders 표
+    B->>N: 이메일과 비밀번호<br/>(Server Action)
+    N->>A: 로그인
+    A-->>N: 토큰
+    N-->>B: 쿠키 (토큰)
+    Note over B,N: 다음 요청마다 쿠키가 따라가요
+    B->>N: 쿠키와 함께 page 요청
+    N->>A: proxy.ts: getClaims,<br/>토큰 새로 고침
+    N->>D: page, Server Action:<br/>data/orders.ts와<br/>pg로 읽고 쓰기
 ```
 
 역할은 이렇게 나눠요.

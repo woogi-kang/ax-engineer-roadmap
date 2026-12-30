@@ -101,7 +101,7 @@ LLM은 확률적으로 결과를 생성한다. 입력 형식과 모델 이름만
 사내 규정·계약·CS 문서 검색은 의미 유사도(벡터 검색)만 쓰면 조항 번호, 상품 코드, 고유명사 검색이 약해진다. 키워드(BM25)와 벡터 검색을 결합해 RRF(`score = Σ 1 / (k + rank)`, 보통 `k = 60`)로 재정렬하되, **점수 계산 이전(Pre-Retrieval)에 사용자 권한(ACL)과 최신본·시행일 필터를 반드시 적용한다.**
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["사용자 질의 + 역할(role) + 기준일(as_of)"] --> F["사전 필터(Pre-Retrieval)<br/>ACL 권한 · is_latest=1 · 시행일 유효"]
     F --> B["BM25 키워드 검색"]
     F --> V["Dense 벡터 검색"]

@@ -47,10 +47,10 @@
 
 ### 주소 하나에서 값을 어떻게 꺼내나요? (1~2파트)
 
-```
-localhost:8000/menus/3              → def read_menu(menu_id: int)        menu_id = 3
-localhost:8000/menus?maxPrice=5000  → def read_menus(maxPrice: ...)      maxPrice = 5000
-               └ 경로 칸 ┘└ 쿼리 칸 ┘
+```mermaid
+flowchart LR
+    A["localhost:8000<br/>/menus/3"] -->|"경로 칸의 3"| B["def read_menu(<br/>menu_id: int)"] --> C["menu_id = 3"]:::hot
+    D["localhost:8000<br/>/menus?maxPrice=5000"] -->|"쿼리 칸의 5000"| E["def read_menus(<br/>maxPrice: ...)"] --> F["maxPrice = 5000"]:::hot
 ```
 
 2강에서 주소를 조각으로 나눠 읽었어요. 경로는 무엇을, 물음표 뒤의 쿼리는 어떤 조건으로를 말해요. FastAPI는 주소를 잘라서 이 값을 함수의 매개변수에 넣어 줘요. 우리는 함수에 매개변수를 적기만 하면 돼요.

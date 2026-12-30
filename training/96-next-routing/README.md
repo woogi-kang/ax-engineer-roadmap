@@ -44,10 +44,9 @@
 
 ## 핵심 개념
 
-```
-localhost:3000/menu/2
-               │    │
-app ─▶ menu ─▶ [id] ─▶ page.tsx      (id = "2")
+```mermaid
+flowchart LR
+    A["app<br/>localhost:3000"] --> B["menu<br/>/menu"] --> C["[id]<br/>/2 (id = #quot;2#quot;)"]:::hot --> D["page.tsx"]
 ```
 
 - 주소를 열면 Next.js는 `app` 폴더에서 출발해서 `/`로 나뉜 조각마다 폴더를 하나씩 내려가요. 마지막 폴더의 `page.tsx`가 화면이 돼요.

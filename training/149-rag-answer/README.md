@@ -46,14 +46,11 @@
 
 ## 핵심 개념
 
-```
-질문 ──search()──▶ 조각 3개 ──build_prompt()──▶ [역할][지시][자료: <doc id=…>…][질문]
-                                                        │
-                                       ollama.chat(format=Answer 스키마)
-                                                        │
-                                   {"answer": "...", "sources": ["seats.md#1"]}
-                                                        │
-                                          check() ──▶ 문제가 있으면 [확인 필요]
+```mermaid
+flowchart TB
+    Q["질문"] -->|"search()"| C["조각 3개"] -->|"build_prompt()"| P["역할, 지시, 자료(doc id), 질문"]
+    P -->|"ollama.chat()<br/>format=Answer 스키마"| A["answer: ...<br/>sources: seats.md#1"]:::hot
+    A -->|"check()"| K["문제가 있으면 확인 필요"]
 ```
 
 - **출처**는 손님과 직원이 답을 믿어도 되는지 확인하는 길이에요. 조각마다 붙인 꼬리표(3강의 `source`, `no`)를 `id`로 써요.
