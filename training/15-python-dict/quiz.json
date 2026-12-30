@@ -1,24 +1,24 @@
 {
   "parts": [
     {
-      "part": "만들고 꺼내기",
+      "part": "만들고 조회하기",
       "questions": [
         {
           "id": "m1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "menu = {\"coffee\": 4500, \"latte\": 5000}\norder = \"latte\"\nprint(menu[order] * 2)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "prices = {\"note\": 4500, \"pen\": 5000}\norder = \"pen\"\nprint(prices[order] * 2)",
           "choices": [
             "`KeyError: 'order'`",
-            "`lattelatte`",
+            "`penpen`",
             "`10000`"
           ],
           "answer": 2,
           "notes": [
-            "따옴표 없이 적은 `order`는 변수예요. 키 이름을 `\"order\"`로 적었을 때 나는 오류예요.",
-            "`order`에 든 글자를 두 번 이은 값이에요. `menu[order]`는 그 글자를 키로 써서 가격을 꺼내요.",
+            "`prices[\"order\"]`로 적었을 때 나는 오류예요. 따옴표 없이 적은 `order`는 변수라서 그 안의 `\"pen\"`이 키가 돼요.",
+            "`order * 2`의 결과예요. `prices[order]`는 `order`에 담긴 `\"pen\"`을 키로 써서 가격을 조회해요.",
             ""
           ],
-          "explain": "`menu[order]`는 `menu[\"latte\"]`와 같아요. 5000에 2를 곱해 10000이에요.",
+          "explain": "`prices[order]`는 `prices[\"pen\"]`과 같아서 값이 5000이고, 2를 곱하면 10000이에요.",
           "page": 7,
           "verify": "py"
         },
@@ -27,23 +27,23 @@
           "q": "전화번호로 이름을 찾으려고 아래처럼 적었어요. 실행하면 어떻게 되나요?",
           "code": "phone = {\"kim\": \"010-1111\", \"lee\": \"010-2222\"}\nprint(phone[\"010-2222\"])",
           "choices": [
-            "`lee`가 찍혀요",
+            "`lee`가 출력돼요",
             "`KeyError: '010-2222'`가 나요",
-            "`None`이 찍혀요"
+            "`None`이 출력돼요"
           ],
           "answer": 1,
           "notes": [
-            "대괄호에는 키만 넣을 수 있어요. 여기서 키는 이름이고 전화번호는 값이에요.",
+            "대괄호에는 키를 적어야 해요. 이 딕셔너리에서는 이름이 키이고 전화번호는 값이에요.",
             "",
-            "없는 키에 `None`을 주는 건 `get`이에요. 대괄호는 오류를 내고 멈춰요."
+            "없는 키에서 `None`이 나오는 것은 `get`이에요. 대괄호로 조회하면 오류가 나고 멈춰요."
           ],
-          "explain": "딕셔너리는 키로 값을 찾아요. 전화번호로 이름을 찾으려면 `{\"010-2222\": \"lee\"}`처럼 전화번호를 키로 담아요.",
+          "explain": "딕셔너리는 키로 값을 찾아요. 전화번호로 이름을 찾으려면 `{\"010-2222\": \"lee\"}`처럼 전화번호를 키로 저장해요.",
           "page": 7
         },
         {
           "id": "m3",
-          "q": "재고를 적은 딕셔너리예요. latte는 아직 세지 않아서 값이 `None`이에요. 무엇이 찍히나요?",
-          "code": "stock = {\"latte\": None, \"cake\": 2}\nprint(stock.get(\"latte\", 0), stock.get(\"tea\", 0))",
+          "q": "상품별 재고를 저장한 딕셔너리예요. pen은 아직 수량을 세지 않아서 값이 `None`이에요. 무엇이 출력되나요?",
+          "code": "stock = {\"pen\": None, \"stamp\": 2}\nprint(stock.get(\"pen\", 0), stock.get(\"scissors\", 0))",
           "choices": [
             "`None 0`",
             "`0 0`",
@@ -52,10 +52,10 @@
           "answer": 0,
           "notes": [
             "",
-            "latte 키는 있어요. 기본값 0은 키가 없을 때만 써요.",
-            "tea는 키가 없어서 기본값 0을 받아요."
+            "pen은 값이 `None`이지만 키는 있어요. 기본값 0은 키가 없을 때만 나와요.",
+            "scissors는 키가 없으니 `None`이 아니라 기본값 0이 나와요."
           ],
-          "explain": "`get`은 키가 있으면 값이 `None`이어도 그대로 줘요. 키가 없는 tea에서만 0을 줘요.",
+          "explain": "키가 있으면 저장된 값이 `None`이어도 그 값이 나와요. 기본값 0은 키가 없는 scissors에서만 나와요.",
           "page": 9,
           "verify": "py"
         }
@@ -66,8 +66,8 @@
       "questions": [
         {
           "id": "c1",
-          "q": "라떼 가격을 올리려던 코드예요. 무엇이 찍히나요?",
-          "code": "menu = {\"coffee\": 4500, \"latte\": 5000}\nmenu[\"Latte\"] = 5500\nprint(len(menu), menu[\"latte\"])",
+          "q": "볼펜 가격을 5500으로 올리려고 적은 코드예요. 무엇이 출력되나요?",
+          "code": "prices = {\"note\": 4500, \"pen\": 5000}\nprices[\"Pen\"] = 5500\nprint(len(prices), prices[\"pen\"])",
           "choices": [
             "`2 5500`",
             "`3 5500`",
@@ -75,36 +75,36 @@
           ],
           "answer": 2,
           "notes": [
-            "`Latte`와 `latte`를 같은 키로 봤어요. 대문자와 소문자가 다르면 다른 키예요.",
-            "칸이 하나 늘어난 건 맞지만, 5500은 `Latte` 칸에 들어갔어요.",
+            "`Pen`과 `pen`이 같은 키일 때 나올 결과예요. 키는 대문자와 소문자를 구분해요.",
+            "항목이 하나 늘어난 것은 맞지만, 5500은 `pen`이 아니라 `Pen`에 저장됐어요.",
             ""
           ],
-          "explain": "`Latte`는 없던 키라 새 칸이 생겨요. 원래 `latte`의 값은 5000 그대로예요.",
+          "explain": "`Pen`은 없던 키라서 새 항목으로 추가돼요. `pen`의 값은 5000 그대로예요.",
           "page": 10,
           "verify": "py"
         },
         {
           "id": "c2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "stock = {\"coffee\": 3, \"latte\": 2, \"cake\": 1}\nleft = stock.pop(\"latte\")\nprint(left, \"latte\" in stock)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "stock = {\"note\": 3, \"pen\": 2, \"stamp\": 1}\nleft = stock.pop(\"pen\")\nprint(left, \"pen\" in stock)",
           "choices": [
             "`2 False`",
-            "`latte False`",
+            "`pen False`",
             "`2 True`"
           ],
           "answer": 0,
           "notes": [
             "",
-            "`pop`은 키가 아니라 그 칸의 값을 돌려줘요.",
-            "`pop`은 값을 꺼내면서 칸도 지워요. 값만 보려면 `stock[\"latte\"]`로 꺼내요."
+            "`left`에는 지운 키가 아니라 지운 값이 담겨요.",
+            "`pop`을 실행하면 항목이 지워져요. 지우지 않고 값만 보려면 `stock[\"pen\"]`으로 조회해요."
           ],
-          "explain": "`pop(\"latte\")`은 2를 돌려주고 latte 칸을 지워요. 그래서 `\"latte\" in stock`은 False예요.",
+          "explain": "`stock.pop(\"pen\")`은 pen 항목을 지우고, 지운 값 2가 `left`에 담겨요. 키가 없어졌으니 `\"pen\" in stock`은 False예요.",
           "page": 12,
           "verify": "py"
         },
         {
           "id": "c3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "score = {\"kim\": 90, \"lee\": 85}\nprint(90 in score, \"kim\" in score.values(), 90 in score.values())",
           "choices": [
             "`True False True`",
@@ -113,41 +113,41 @@
           ],
           "answer": 1,
           "notes": [
-            "90은 값이에요. 딕셔너리에 `in`을 쓰면 키만 봐서 첫째는 False예요.",
+            "첫 번째가 틀렸어요. 딕셔너리에 `in`을 쓰면 키만 확인하는데 90은 값이에요.",
             "",
-            "`\"kim\"`은 키예요. `values()`에는 90과 85만 있어서 둘째는 False예요."
+            "두 번째가 틀렸어요. `\"kim\"`은 키이고, `values()`에는 90과 85만 있어요."
           ],
-          "explain": "`in score`는 키 쪽을, `in score.values()`는 값 쪽을 봐요.",
+          "explain": "`in score`는 키에서, `in score.values()`는 값에서 찾아요.",
           "page": 13,
           "verify": "py"
         }
       ]
     },
     {
-      "part": "둘러보기",
+      "part": "모든 항목 다루기",
       "questions": [
         {
           "id": "l1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "menu = {\"latte\": 5000, \"cake\": 6500}\nmenu[\"coffee\"] = 4500\nmenu[\"latte\"] = 5500\nprint(list(menu.keys())[0])",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "prices = {\"pen\": 5000, \"stamp\": 6500}\nprices[\"note\"] = 4500\nprices[\"pen\"] = 5500\nprint(list(prices.keys())[0])",
           "choices": [
-            "`latte`",
-            "`coffee`",
-            "`cake`"
+            "`pen`",
+            "`note`",
+            "`stamp`"
           ],
           "answer": 0,
           "notes": [
             "",
-            "abc 순으로 정렬한 첫 번째예요. 정렬하려면 `sorted(menu)`를 써요.",
-            "latte를 고칠 때 맨 뒤로 옮겨진다고 본 결과예요. 값을 고쳐도 자리는 그대로예요."
+            "키를 abc 순으로 정렬했을 때 첫 번째예요. `keys()`는 정렬하지 않아요.",
+            "값을 수정한 키가 맨 뒤로 옮겨진다면 나올 결과예요. pen의 자리는 수정한 뒤에도 바뀌지 않아요."
           ],
-          "explain": "딕셔너리는 넣은 순서를 지켜요. latte를 맨 먼저 넣었고, 나중에 값을 고쳐도 첫 자리에 남아요.",
+          "explain": "키는 추가한 순서대로 나와요. pen은 맨 먼저 저장했고, 나중에 값을 수정해도 자리는 그대로예요.",
           "page": 15,
           "verify": "py"
         },
         {
           "id": "l2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "settings = {\"name\": \"kim\"}\nlang = settings.get(\"lang\", \"ko\")\nprint(lang, len(settings))",
           "choices": [
             "`ko 2`",
@@ -156,41 +156,41 @@
           ],
           "answer": 1,
           "notes": [
-            "`get`은 꺼내기만 해요. 기본값을 딕셔너리에 넣지는 않아요.",
+            "`get`은 조회만 해요. 기본값이 `settings`에 저장되지 않으니 항목은 1개예요.",
             "",
-            "둘째 자리에 `\"ko\"`를 적어서 `None` 대신 ko를 받아요."
+            "기본값을 적지 않았을 때 나오는 결과예요. 여기서는 두 번째에 `\"ko\"`를 적었어요."
           ],
-          "explain": "`lang`에는 기본값 ko가 담기고 `settings`는 그대로예요. 넣으려면 `settings[\"lang\"] = \"ko\"`로 적어요.",
+          "explain": "변수 `lang`에는 기본값 ko가 담기고 `settings`는 바뀌지 않아요. 설정에도 저장하려면 `settings[\"lang\"] = \"ko\"`로 적어요.",
           "page": 18,
           "verify": "py"
         },
         {
           "id": "l3",
-          "q": "개수를 세는 코드에서 기본값을 1로 잘못 적었어요. 무엇이 찍히나요?",
-          "code": "count = {}\nfor w in \"tea cake tea\".split():\n    count[w] = count.get(w, 1) + 1\nprint(count)",
+          "q": "개수를 세는 코드에서 기본값을 1로 잘못 적었어요. 무엇이 출력되나요?",
+          "code": "count = {}\nfor w in \"scissors stamp scissors\".split():\n    count[w] = count.get(w, 1) + 1\nprint(count)",
           "choices": [
-            "`{'tea': 2, 'cake': 1}`",
-            "`{'tea': 2, 'cake': 2}`",
-            "`{'tea': 3, 'cake': 2}`"
+            "`{'scissors': 2, 'stamp': 1}`",
+            "`{'scissors': 2, 'stamp': 2}`",
+            "`{'scissors': 3, 'stamp': 2}`"
           ],
           "answer": 2,
           "notes": [
-            "기본값을 0으로 적었을 때 나오는 맞는 개수예요.",
-            "tea가 두 번째로 나왔을 때 2에 1을 더해서 3이 돼요.",
+            "기본값을 0으로 적었을 때 나오는 결과예요.",
+            "scissors는 두 번 나와요. 처음에 2가 저장되고, 두 번째에 1을 더해 3이 돼요.",
             ""
           ],
-          "explain": "처음 나온 단어가 1 + 1로 2부터 시작해서 모두 하나씩 많아요. 0부터 세려면 `count.get(w, 0) + 1`로 적어요.",
+          "explain": "처음 나온 단어가 1 + 1인 2부터 시작해서 개수가 모두 하나씩 많아요. `count.get(w, 0) + 1`로 고치면 1부터 세요.",
           "page": 19,
           "verify": "py"
         }
       ]
     },
     {
-      "part": "리스트와 섞기",
+      "part": "리스트와 함께 쓰기",
       "questions": [
         {
           "id": "x1",
-          "q": "lee의 점수를 하나 더했어요. 무엇이 찍히나요?",
+          "q": "lee의 점수를 하나 추가했어요. 무엇이 출력되나요?",
           "code": "scores = {\"kim\": [90, 85], \"lee\": [70, 95]}\nscores[\"lee\"].append(88)\nprint(len(scores), len(scores[\"lee\"]))",
           "choices": [
             "`3 3`",
@@ -199,8 +199,8 @@
           ],
           "answer": 2,
           "notes": [
-            "`append`는 lee의 리스트에 더해요. 학생이 늘지 않아서 바깥은 2예요.",
-            "`scores[\"lee\"]`는 복사본이 아니라 안에 든 리스트 그 자체라서 88이 남아요.",
+            "`append`로 lee의 점수가 하나 늘었을 뿐이고 학생 수는 그대로 2예요.",
+            "`append`한 88이 `scores` 안의 리스트에 저장돼서 lee의 점수는 3개예요.",
             ""
           ],
           "explain": "`len(scores)`는 학생 수 2, `len(scores[\"lee\"])`는 lee의 점수 개수 3이에요.",
@@ -209,7 +209,7 @@
         },
         {
           "id": "x2",
-          "q": "`orders`는 `{\"menu\": \"latte\", \"qty\": 1}` 같은 주문 딕셔너리를 담은 리스트예요. 둘째 주문의 수량을 3으로 고치려면 어떻게 적나요?",
+          "q": "`orders`는 `{\"product\": \"pen\", \"qty\": 1}` 같은 주문 딕셔너리를 담은 리스트예요. 두 번째 주문의 수량을 3으로 고치려면 어떻게 적나요?",
           "choices": [
             "`orders[1][\"qty\"] = 3`",
             "`orders[\"qty\"][1] = 3`",
@@ -218,10 +218,10 @@
           "answer": 0,
           "notes": [
             "",
-            "바깥은 리스트라 번호부터 적어요. 이대로 실행하면 `TypeError`가 나요.",
-            "안쪽은 딕셔너리라 자리 번호가 없어요. 오류 없이 키가 1인 칸이 새로 생겨요."
+            "바깥이 리스트라서 번호부터 적어야 해요. 키부터 적으면 `TypeError`가 나요.",
+            "안쪽은 딕셔너리라서 1을 키로 써요. 수량은 그대로이고 키가 1인 항목이 추가돼요."
           ],
-          "explain": "바깥 리스트는 번호, 안쪽 딕셔너리는 키로 꺼내요. 있는 키에 값을 넣으면 수정이에요.",
+          "explain": "바깥 리스트에는 번호를, 안쪽 딕셔너리에는 키를 적어요. `qty`는 이미 있는 키라서 값이 수정돼요.",
           "page": 21
         }
       ]
@@ -231,54 +231,54 @@
       "questions": [
         {
           "id": "p1",
-          "q": "줄 선 순서대로 부를 손님 이름과, 이름으로 찾을 전화번호를 담으려고 해요. 어디에 담으면 되나요?",
+          "q": "상담을 신청한 고객에게 신청한 순서대로 전화하려고 해요. 전화번호는 고객 이름으로 찾아요. 이름의 순서와 전화번호를 각각 어디에 저장하면 되나요?",
           "choices": [
             "이름 순서는 딕셔너리, 전화번호는 리스트",
-            "둘 다 리스트에 담고 같은 번호끼리 맞춰요",
+            "둘 다 리스트에 담고 같은 번호끼리 연결",
             "이름 순서는 리스트, 전화번호는 딕셔너리"
           ],
           "answer": 2,
           "notes": [
-            "서로 바뀌었어요. 줄은 몇 번째인지가 중요하고, 전화번호는 이름으로 찾아요.",
-            "한쪽에서 한 명을 빼거나 정렬하면 이름과 번호가 어긋나요.",
+            "서로 바뀌었어요. 신청한 순서는 번호로, 전화번호는 이름으로 찾아야 해요.",
+            "한쪽 리스트에서만 한 명을 빼거나 정렬하면 다른 고객의 전화번호와 연결돼요.",
             ""
           ],
-          "explain": "순서대로 번호로 꺼낼 값은 리스트, 이름으로 찾을 값은 딕셔너리에 담아요.",
+          "explain": "신청한 순서대로 하나씩 꺼낼 이름은 리스트에, 이름으로 찾을 전화번호는 딕셔너리에 저장해요.",
           "page": 23
         },
         {
           "id": "p2",
-          "q": "장바구니에 메뉴판에 없는 tea가 들어올 수 있어요. 가격이 빠진 걸 바로 알아채려면 가격을 어떻게 꺼내나요?",
+          "q": "가격표에 없는 scissors가 장바구니에 담길 수 있어요. 가격이 빠졌다는 것을 바로 알려면 가격을 어떻게 조회하나요?",
           "choices": [
-            "`price = menu.get(name, 0)`",
-            "`price = menu[name]`",
-            "`price = menu.get(name)`"
+            "`price = prices.get(name, 0)`",
+            "`price = prices[name]`",
+            "`price = prices.get(name)`"
           ],
           "answer": 1,
           "notes": [
-            "tea를 0원으로 더하고 오류 없이 끝나요. 합계가 모자란 걸 알기 어려워요.",
+            "scissors가 0원으로 계산되고 끝까지 실행돼요. 합계가 scissors 금액만큼 적게 나와요.",
             "",
-            "`None`에 수량을 곱하다가 `TypeError`가 나요. 메시지에 tea가 안 나와서 어느 메뉴가 빠졌는지 다시 찾아야 해요."
+            "이 줄에서는 멈추지 않고, 다음에 `None`과 수량을 곱할 때 `TypeError`가 나요. 오류 문구에 상품 이름도 나오지 않아요."
           ],
-          "explain": "`menu[name]`은 `KeyError: 'tea'`로 멈춰요. 마지막 줄에 빠진 메뉴 이름이 그대로 나와요.",
+          "explain": "`KeyError: 'scissors'`가 나고 바로 멈춰요. 오류 문구에 가격이 빠진 상품 이름이 함께 나와요.",
           "page": 26
         },
         {
           "id": "p3",
-          "q": "메뉴별로 몇 개 팔렸는지 세려던 코드예요. 무엇이 찍히나요?",
-          "code": "orders = [{\"menu\": \"tea\", \"qty\": 2}, {\"menu\": \"cake\", \"qty\": 1}, {\"menu\": \"tea\", \"qty\": 4}]\nsold = {}\nfor order in orders:\n    sold[order[\"menu\"]] = order[\"qty\"]\nprint(sold)",
+          "q": "상품별 판매 수량을 구하려고 적은 코드예요. 무엇이 출력되나요?",
+          "code": "orders = [{\"product\": \"scissors\", \"qty\": 2}, {\"product\": \"stamp\", \"qty\": 1}, {\"product\": \"scissors\", \"qty\": 4}]\nsold = {}\nfor order in orders:\n    sold[order[\"product\"]] = order[\"qty\"]\nprint(sold)",
           "choices": [
-            "`{'tea': 4, 'cake': 1}`",
-            "`{'tea': 6, 'cake': 1}`",
-            "`{'tea': 2, 'cake': 1}`"
+            "`{'scissors': 4, 'stamp': 1}`",
+            "`{'scissors': 6, 'stamp': 1}`",
+            "`{'scissors': 2, 'stamp': 1}`"
           ],
           "answer": 0,
           "notes": [
             "",
-            "`sold.get(이름, 0) + 수량`으로 더했을 때 결과예요. 이 코드는 더하지 않고 넣기만 해요.",
-            "있는 키에 다시 넣으면 새 값으로 바뀌어요. 먼저 넣은 2는 남지 않아요."
+            "`sold.get(이름, 0) + 수량`으로 적었을 때 나오는 결과예요. 이 코드에는 더하는 부분이 없어요.",
+            "이미 있는 키에 다시 저장하면 나중 값으로 바뀌어요. 첫 주문의 2는 남지 않아요."
           ],
-          "explain": "둘째 tea 주문이 첫 주문의 2를 4로 덮어써요. 모으려면 지금까지의 값에 더해서 넣어요.",
+          "explain": "두 번째 scissors 주문의 4가 첫 주문의 2를 덮어써요. 두 주문을 합치려면 지금까지 저장된 값에 새 수량을 더해서 저장해요.",
           "page": 27,
           "verify": "py"
         }

@@ -56,33 +56,33 @@ print(list(map(lambda p: p * 9 // 10, filter(lambda p: p >= 5000, prices))))''',
 print([p if p >= 5000 else 0 for p in prices])'''])
 
 print("=== 3. 여러 데이터에 쓰기")
-run(['''names = ["latte", "tea", "coffee"]
-print([len(m) for m in names])
-print([m[0] for m in names])
-print([c for c in "tea"])
+run(['''names = ["pen", "scissors", "note"]
+print([len(name) for name in names])
+print([name[0] for name in names])
+print([c for c in "pen"])
 print([n * n for n in range(1, 6)])''',
-     '''orders = [("kim", "latte", 2), ("lee", "cake", 1), ("park", "coffee", 3), ("kim", "tea", 1)]
+     '''orders = [("kim", "pen", 2), ("lee", "stamp", 1), ("park", "note", 3), ("kim", "scissors", 1)]
 print([o[0] for o in orders])
-print([menu_name for name, menu_name, qty in orders if qty >= 2])''',
-     '''menu = {"coffee": 4500, "latte": 5000, "cake": 6500}
-print({m: p * 11 // 10 for m, p in menu.items()})
-stock = {"coffee": 3, "latte": 0, "cake": 2}
-print({m: n for m, n in stock.items() if n > 0})
-print([m for m in stock if stock[m] == 0])''',
+print([product for buyer, product, qty in orders if qty >= 2])''',
+     '''prices = {"note": 4500, "pen": 5000, "stamp": 6500}
+print({name: p * 11 // 10 for name, p in prices.items()})
+stock = {"note": 3, "pen": 0, "stamp": 2}
+print({name: n for name, n in stock.items() if n > 0})
+print([name for name in stock if stock[name] == 0])''',
      '''buyers = {o[0] for o in orders}
 print(len(buyers))
 print(sorted(buyers))'''])
 
 print("=== 4. 함수와 함께 쓰기")
-run(['''menu = {"coffee": 4500, "latte": 5000, "cake": 6500, "tea": 4000}
-cart = ["coffee", "cake", "latte", "latte"]
-print(sum([menu[m] for m in cart]))
-print(max([len(m) for m in menu]))''',
-     '''stock = {"coffee": 3, "latte": 0, "cake": 2, "tea": 5}
-ok = [m for m in menu if stock[m] > 0]
+run(['''prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}
+cart = ["note", "stamp", "pen", "pen"]
+print(sum([prices[name] for name in cart]))
+print(max([len(name) for name in prices]))''',
+     '''stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 5}
+ok = [name for name in prices if stock[name] > 0]
 print(ok)
-print(sorted(ok, key=menu.get))
-print(min(ok, key=menu.get))''',
+print(sorted(ok, key=prices.get))
+print(min(ok, key=prices.get))''',
      '''scores = [[90, 80], [70, 60]]
 print([x for row in scores
        for x in row])'''])
@@ -90,24 +90,24 @@ print([x for row in scores
 print("=== 5. 오류와 함정")
 run(['''prices = [4500, 5000, 6500, 3000]
 print([p for p in prices if p >= 5000 else 0])''',
-     '''[print(m) for m in ["latte", "tea"]]''',
+     '''[print(name) for name in ["pen", "note"]]''',
      '''prices = [4500, 5000, 6500, 3000]
 print((p + 500 for p in prices))
 print(list(p + 500 for p in prices))''',
      '''print([x + 10 for p in prices])'''])
 
 print("=== 6. 실습")
-run(['''menu = {"coffee": 4500, "latte": 5000, "cake": 6500}
-cart = ["latte", "cake", "coffee"]
-lines = [f"{m:<7}{menu[m]:>6,}원" for m in cart]
+run(['''prices = {"note": 4500, "pen": 5000, "stamp": 6500}
+cart = ["pen", "stamp", "note"]
+lines = [f"{name:<7}{prices[name]:>6,}원" for name in cart]
 print("\\n".join(lines))
-print(f"합계   {sum([menu[m] for m in cart]):>6,}원")''',
-     '''menu = {"coffee": 4500, "latte": 5000, "cake": 6500, "tea": 4000}
-stock = {"coffee": 3, "latte": 0, "cake": 2, "tea": 0}
-soldout = [m for m in stock if stock[m] == 0]
+print(f"합계   {sum([prices[name] for name in cart]):>6,}원")''',
+     '''prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}
+stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 0}
+soldout = [name for name in stock if stock[name] == 0]
 print("품절:", ", ".join(soldout))
-board = {m: menu[m] * 11 // 10 for m in menu if stock[m] > 0}
-print(board)''',
+new_prices = {name: prices[name] * 11 // 10 for name in prices if stock[name] > 0}
+print(new_prices)''',
      '''scores = [["kim", 92], ["lee", 78], ["park", 85], ["choi", 59]]
 print([name for name, score in scores if score >= 80])
 print(["합격" if score >= 60 else "재시험" for name, score in scores])

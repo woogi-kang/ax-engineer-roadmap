@@ -33,55 +33,55 @@
     "htmlSha256": "bea1e4d33e48b3b276f3e624a53ea719ae564a3d345a2acb307941404b694358"
   },
   "12-python-basics/python-basics-slides.pdf": {
-    "htmlSha256": "0b63f27e52eec7ed73fec2275177baf7f986218f28c057d1e995baf2cfb5a671"
+    "htmlSha256": "569fe8a3c9f86f5e0fd7020c80d086645561a9d54effa395fa78e80a74186797"
   },
   "13-python-strings-lists/python-strings-lists-slides.pdf": {
-    "htmlSha256": "646caf651c0b5f621d4d9e349f031d283e6b278d66d4e98be102c2c9ebf05c57"
+    "htmlSha256": "b10a713d44ea35426eb3183395e83841a1915bb93965096ab3e271abedb6d1b4"
   },
   "14-python-2d-lists/python-2d-lists-slides.pdf": {
-    "htmlSha256": "4cde7e2ef050dc16df5f05aa8244b4fc9c5c02db8b52b2e788cded5c961d1b42"
+    "htmlSha256": "6dec51503a1840f8b79fd5d69f11fa18b3052c416c0a5491a6587cabca3345ea"
   },
   "15-python-dict/python-dict-slides.pdf": {
-    "htmlSha256": "28d5738b29b2c2e0767f9922f6d21be7684a58215eba8ff2f713c040bb427726"
+    "htmlSha256": "c3bd2afb432337e49615f35b84e855022a643c5ab2ece3cec514f38c05cc39c3"
   },
   "16-python-sets/python-sets-slides.pdf": {
-    "htmlSha256": "7aca2f2cf15403a7cb81527f4b9eab0dc86aed7b793e6733f3ddc31b976a4403"
+    "htmlSha256": "26ca2fea8e1a647a26fdaa7f90dd8def36c86fc4ad43dc5af1d409f06970f222"
   },
   "17-python-if/python-if-slides.pdf": {
-    "htmlSha256": "d1d932b9ea3daa81593baa83c9e014132dfa7e8f7437b27944901570ff899807"
+    "htmlSha256": "04ee67c725795b115762cd7adda141dd83e504ab5c79037326bfd00ee6a77f93"
   },
   "18-python-while/python-while-slides.pdf": {
-    "htmlSha256": "c9aa7073ffcbaccc45168b3b6f58f34f076526573e3e3b3d698cc208662c3ef3"
+    "htmlSha256": "26fcb156412c84fe495aac6fbb0d00d1b51d4b8c96cfe36c08993ec25f8caec2"
   },
   "19-python-functions/python-functions-slides.pdf": {
-    "htmlSha256": "cfe0825c26dae3d4ea6a32f71550e3a7e15ec848a931ab185b70092188ae9e3b"
+    "htmlSha256": "3bd3309797f8ddece908f13445f957eb060b8b02b514a3d43b36170ec57edc47"
   },
   "20-python-scope/python-scope-slides.pdf": {
-    "htmlSha256": "785a396773ad74c96525acd8042304e147ba3a4363d26dbd390b91cbadc5f023"
+    "htmlSha256": "942b26e1017b141ca30fcfea90b942005044549eef565e841e652e07d5b0d824"
   },
   "21-python-lambda/python-lambda-slides.pdf": {
-    "htmlSha256": "018b59de2284222625cd4bb4ee8cb9ad104d27e5118617f189cdff7784388a7c"
+    "htmlSha256": "021be6423fb9e7f2b00292be356130a1369918efc4f086d1d2990ce0df9a9fa3"
   },
   "22-python-sorting/python-sorting-slides.pdf": {
-    "htmlSha256": "6cfa272fd2cb2985b15af29ad97e86bc96b47515f9a78186990c95bf873ac044"
+    "htmlSha256": "9ae6284cc8bcaef4f53eb65a71c01f10910fd665b656b3683ff055530c4f42e7"
   },
   "23-python-comprehension/python-comprehension-slides.pdf": {
-    "htmlSha256": "08c7f3f27e72d3167dbc84b898119ac04154d0ae450285844985f208cbd9418e"
+    "htmlSha256": "8ad240fc931fda5b6308a3ff4f5041d97dc092dc01bb9d963f2228e3f0ba0f11"
   },
   "24-python-class/python-class-slides.pdf": {
-    "htmlSha256": "dad86321967ddb3115caebf2867e685725815c872c99aa6cc0d1c8a9a04eec1f"
+    "htmlSha256": "095696abffa369c2b34b96393651a9cb74e2e092c1f6f2ab76bd066e332c2994"
   },
   "25-python-str-repr/python-str-repr-slides.pdf": {
-    "htmlSha256": "dcbed188d9b042f198a7f0d680e76f3547d2bb74ac5a8610d79d58ef80f59169"
+    "htmlSha256": "f748a959e5a8a97a96997bd1be25f69bb9e7c86c9d91dd3b8c4f91aa06fb92ac"
   },
   "26-python-inheritance/python-inheritance-slides.pdf": {
-    "htmlSha256": "8a56322ef2b7c8103185032eb2e930c784fc512b88dd3b6cf1527c55145fdef0"
+    "htmlSha256": "effb2a373a406dcca43528d0fb0a9abdf49ac84fe3df800fffe61de96dfe62c3"
   },
   "27-python-encapsulation/python-encapsulation-slides.pdf": {
-    "htmlSha256": "60e4916e01a853219d5079b1da224da8f291568a8310bb387dd18c1b76e1a1cb"
+    "htmlSha256": "1a100a10c2dd1d99670a485b27481a460fd705c71f269b2feff94cea5cfde9e9"
   },
   "28-python-modules/python-modules-slides.pdf": {
-    "htmlSha256": "e37572a569788b0b666eea87375b539d924b231c0698c597ea48441250a0a134"
+    "htmlSha256": "1e2401ddf9ba2e01916a71ac30f16fe0024632e7f05bdafdf81a91bcf9f213b7"
   },
   "29-docker-basics/docker-basics-slides.pdf": {
     "htmlSha256": "6a68cf25ada2934e04dfe566a954b2f9486abaac71d4ac5c578e97ed8ac702c8"
@@ -516,10 +516,10 @@
     "htmlSha256": "2910b876f9771e5cd1b57712cd268a887e6c803969dd136d23c7ca38e3a703c0"
   },
   "175-python-cli/python-cli-slides.pdf": {
-    "htmlSha256": "065af168854a6c9abe950f55572dfbf6b9549fda25925af7642495e9c5f25418"
+    "htmlSha256": "ad64d76499665876815720663319c406933a304dea30c2de6b8f15304d2313cf"
   },
   "176-pytest/pytest-slides.pdf": {
-    "htmlSha256": "edf639e1163d5b0bc3fedea0cde8f2d2f686136f187d3fad6ca6fdc512593bfd"
+    "htmlSha256": "0ef3401c5d87202c594b455c5695fc8e55c9c4d825211afc942505bac15c3aff"
   },
   "177-auth-session/auth-session-slides.pdf": {
     "htmlSha256": "4ba0292453a75ee46f23d1c948b4d606addb721ac5b91a41acf44260ae7e9862"

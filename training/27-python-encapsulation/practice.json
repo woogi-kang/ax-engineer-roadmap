@@ -6,45 +6,45 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "class Card:\n    def __init__(self, name):\n        self.name = name\n        self.stamps = 0\n\n    def add(self):\n        self.stamps = self.stamps + 1\n\nkim = Card(\"kim\")\nkim.add()\nkim.stamps = 100\nprint(kim.name, kim.stamps)",
+   "code": "class Member:\n    def __init__(self, name):\n        self.name = name\n        self.points = 0\n\n    def add(self):\n        self.points = self.points + 1\n\nkim = Member(\"kim\")\nkim.add()\nkim.points = 100\nprint(kim.name, kim.points)",
    "expect": [
     "kim 100"
    ],
    "page": 4,
-   "title": "도장 수를 밖에서 아무 값으로나 바꿀 수 있어요",
+   "title": "클래스 밖에서 포인트를 직접 바꾸면 음수도 저장돼요",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "kim.stamps = -5\nprint(kim.name, kim.stamps)",
+   "code": "kim.points = -5\nprint(kim.name, kim.points)",
    "expect": [
     "kim -5"
    ],
    "page": 4,
-   "title": "도장 수를 밖에서 아무 값으로나 바꿀 수 있어요",
+   "title": "클래스 밖에서 포인트를 직접 바꾸면 음수도 저장돼요",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r2c1",
    "chain": "r2",
-   "code": "class Card:\n    def __init__(self, name):\n        self.name = name\n        self._stamps = 0\n\n    def add(self):\n        self._stamps = self._stamps + 1\n\n    def count(self):\n        return self._stamps\n\nkim = Card(\"kim\")\nkim.add()\nkim.add()\nprint(kim.count())",
+   "code": "class Member:\n    def __init__(self, name):\n        self.name = name\n        self._points = 0\n\n    def add(self):\n        self._points = self._points + 1\n\n    def count(self):\n        return self._points\n\nkim = Member(\"kim\")\nkim.add()\nkim.add()\nprint(kim.count())",
    "expect": [
     "2"
    ],
    "page": 6,
-   "title": "밑줄 하나로 시작하는 칸은 안에서만 써요",
+   "title": "밑줄 하나로 시작하는 속성은 클래스 안에서만 써요",
    "part": "2. 밑줄 하나 `_`"
   },
   {
    "id": "r2c2",
    "chain": "r2",
-   "code": "kim._stamps = 100\nprint(kim.count())",
+   "code": "kim._points = 100\nprint(kim.count())",
    "expect": [
     "100"
    ],
    "page": 8,
-   "title": "밖에서 _stamps에 넣어도 오류가 나지 않아요",
+   "title": "밖에서 _points를 바꿔도 오류가 나지 않아요",
    "part": "2. 밑줄 하나 `_`"
   },
   {
@@ -56,7 +56,7 @@
    ],
    "err": true,
    "page": 9,
-   "title": "밑줄 두 개로 시작하는 칸은 밖에서 이름으로 못 찾아요",
+   "title": "밖에서 mypass.__password를 읽으면 AttributeError가 나요",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -68,7 +68,7 @@
     "False"
    ],
    "page": 10,
-   "title": "클래스 안의 메서드는 self.__password를 그대로 써요",
+   "title": "클래스 안의 메서드에서는 self.__password를 그대로 읽어요",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -79,7 +79,7 @@
     "{'_Secret__password': 1234}"
    ],
    "page": 11,
-   "title": "파이썬이 __password를 _Secret__password로 바꿔 둬요",
+   "title": "저장된 속성 이름은 _Secret__password",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -90,7 +90,7 @@
     "1234"
    ],
    "page": 12,
-   "title": "바뀐 이름을 알면 밖에서도 꺼내고 바꿀 수 있어요",
+   "title": "저장된 이름을 알면 밖에서도 읽고 바꿀 수 있어요",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -101,7 +101,7 @@
     "True"
    ],
    "page": 12,
-   "title": "바뀐 이름을 알면 밖에서도 꺼내고 바꿀 수 있어요",
+   "title": "저장된 이름을 알면 밖에서도 읽고 바꿀 수 있어요",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -113,7 +113,7 @@
     "1234"
    ],
    "page": 13,
-   "title": "저장된 이름 견주기: self.password",
+   "title": "저장된 이름 비교: self.password",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -164,7 +164,7 @@
     "1234"
    ],
    "page": 13,
-   "title": "저장된 이름 견주기: self._password",
+   "title": "저장된 이름 비교: self._password",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -215,7 +215,7 @@
     "1234"
    ],
    "page": 13,
-   "title": "저장된 이름 견주기: self.__password",
+   "title": "저장된 이름 비교: self.__password",
    "part": "3. 밑줄 두 개 `__`"
   },
   {
@@ -265,7 +265,7 @@
     "1234"
    ],
    "page": 14,
-   "title": "꺼내는 문은 getter, 넣는 문은 setter예요",
+   "title": "값을 읽는 getter와 검사하고 바꾸는 setter",
    "part": "4. getter와 setter"
   },
   {
@@ -278,7 +278,7 @@
     "5678"
    ],
    "page": 15,
-   "title": "setter가 검사해서 틀린 값은 안 넣어요",
+   "title": "setter는 검사를 통과한 값만 저장해요",
    "part": "4. getter와 setter"
   },
   {
@@ -289,7 +289,7 @@
     "1234"
    ],
    "page": 16,
-   "title": "@property를 붙이면 괄호 없이 꺼내요",
+   "title": "@property를 붙이면 괄호 없이 읽어요",
    "part": "4. getter와 setter"
   },
   {
@@ -302,7 +302,7 @@
     "5678"
    ],
    "page": 17,
-   "title": "@password.setter를 붙이면 = 으로 넣어도 검사해요",
+   "title": "@password.setter를 붙이면 =로 저장할 때도 검사해요",
    "part": "4. getter와 setter"
   },
   {
@@ -323,49 +323,49 @@
     "{'_Secret__password': 1234, '__password': 0}"
    ],
    "page": 19,
-   "title": "밖에서 mypass.__password = 0 이라고 적으면 새 칸이 생겨요",
+   "title": "밖에서 mypass.__password = 0을 실행하면 새 속성이 생겨요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r9c2",
    "chain": "r9",
-   "code": "class Card:\n    def __init__(self, name):\n        self.name = name\n        self.__stamps = 0\n\n    def add(self):\n        self.__stamps = self.__stamps + 1\n\nclass VipCard(Card):\n    def add(self):\n        self.__stamps = self.__stamps + 2\n\nlee = VipCard(\"lee\")\nlee.add()",
+   "code": "class Member:\n    def __init__(self, name):\n        self.name = name\n        self.__points = 0\n\n    def add(self):\n        self.__points = self.__points + 1\n\nclass VipMember(Member):\n    def add(self):\n        self.__points = self.__points + 2\n\nlee = VipMember(\"lee\")\nlee.add()",
    "expect": [
-    "AttributeError: 'VipCard' object has no attribute '_VipCard__stamps'"
+    "AttributeError: 'VipMember' object has no attribute '_VipMember__points'"
    ],
    "err": true,
    "page": 20,
-   "title": "자식 틀에서 부모의 __stamps를 쓰면 이름이 달라서 못 찾아요",
+   "title": "자식 클래스에서는 부모의 __points를 찾지 못해요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r9c3",
    "chain": "r9",
-   "code": "class Card:\n    def __init__(self, name):\n        self.name = name\n        self.__stamps = 0\n\n    @property\n    def stamps(self):\n        return self.__stamps\n\nkim = Card(\"kim\")\nprint(kim.stamps())",
+   "code": "class Member:\n    def __init__(self, name):\n        self.name = name\n        self.__points = 0\n\n    @property\n    def points(self):\n        return self.__points\n\nkim = Member(\"kim\")\nprint(kim.points())",
    "expect": [
     "TypeError: 'int' object is not callable"
    ],
    "err": true,
    "page": 21,
-   "title": "property에 괄호를 붙이면 'int' object is not callable",
+   "title": "property에 괄호를 붙였을 때의 TypeError",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r9c4",
    "chain": "r9",
-   "code": "kim.stamps = 100",
+   "code": "kim.points = 100",
    "expect": [
-    "AttributeError: property 'stamps' of 'Card' object has no setter"
+    "AttributeError: property 'points' of 'Member' object has no setter"
    ],
    "err": true,
    "page": 22,
-   "title": "setter가 없는 property에 넣으면 has no setter",
+   "title": "setter가 없는 property에는 값을 저장하지 못해요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r9c5",
    "chain": "r9",
-   "code": "class Card:\n    def __init__(self, name):\n        self.name = name\n        self._stamps = 0\n\n    def add(self):\n        self._stamps = self._stamps + 1\n\nclass VipCard(Card):\n    def add(self):\n        self._stamps = self._stamps + 2\n\nlee = VipCard(\"lee\")\nlee.add()\nprint(lee._stamps)",
+   "code": "class Member:\n    def __init__(self, name):\n        self.name = name\n        self._points = 0\n\n    def add(self):\n        self._points = self._points + 1\n\nclass VipMember(Member):\n    def add(self):\n        self._points = self._points + 2\n\nlee = VipMember(\"lee\")\nlee.add()\nprint(lee._points)",
    "expect": [
     "2"
    ],
@@ -374,37 +374,37 @@
   {
    "id": "r10c1",
    "chain": "r10",
-   "code": "class Card:\n    goal = 10\n\n    def __init__(self, name):\n        self.name = name\n        self.__stamps = 0\n\n    def add(self):\n        if self.__stamps < Card.goal:\n            self.__stamps = self.__stamps + 1\n\n    @property\n    def stamps(self):\n        return self.__stamps\n\n    def __str__(self):\n        return f\"{self.name}: 도장 {self.__stamps}/{Card.goal}\"",
+   "code": "class Member:\n    goal = 10\n\n    def __init__(self, name):\n        self.name = name\n        self.__points = 0\n\n    def add(self):\n        if self.__points < Member.goal:\n            self.__points = self.__points + 1\n\n    @property\n    def points(self):\n        return self.__points\n\n    def __str__(self):\n        return f\"{self.name}: 적립 {self.__points}/{Member.goal}점\"",
    "expect": [],
    "page": 23,
-   "title": "도장 카드 ①: 열 개에서 멈추고, 읽기만 열어 두기",
+   "title": "회원 포인트 ①: 10점까지만 적립하고, 밖에서는 읽기만 하기",
    "part": "6. 실습"
   },
   {
    "id": "r10c2",
    "chain": "r10",
-   "code": "kim = Card(\"kim\")\nfor i in range(12):\n    kim.add()\nprint(kim)\nprint(kim.stamps)",
+   "code": "kim = Member(\"kim\")\nfor i in range(12):\n    kim.add()\nprint(kim)\nprint(kim.points)",
    "expect": [
-    "kim: 도장 10/10",
+    "kim: 적립 10/10점",
     "10"
    ],
    "page": 24,
-   "title": "도장 카드 ②: 열두 번 찍어도 열 개",
+   "title": "회원 포인트 ②: 열두 번 적립해도 10점이에요",
    "part": "6. 실습"
   },
   {
    "id": "r10c3",
    "chain": "r10",
-   "code": "class Kiosk:\n    def __init__(self, password):\n        self.__password = password\n\n    def login(self, pw):\n        if pw == self.__password:\n            print(\"관리자 화면을 열어요\")\n        else:\n            print(\"비밀번호가 틀렸어요\")\n\n    def change(self, old, new):\n        if old == self.__password:\n            self.__password = new\n            print(\"비밀번호를 바꿨어요\")\n        else:\n            print(\"지금 비밀번호가 틀려서 못 바꿔요\")",
+   "code": "class Admin:\n    def __init__(self, password):\n        self.__password = password\n\n    def login(self, pw):\n        if pw == self.__password:\n            print(\"관리자 화면을 열어요\")\n        else:\n            print(\"비밀번호가 틀렸어요\")\n\n    def change(self, old, new):\n        if old == self.__password:\n            self.__password = new\n            print(\"비밀번호를 바꿨어요\")\n        else:\n            print(\"지금 비밀번호가 틀려서 못 바꿔요\")",
    "expect": [],
    "page": 25,
-   "title": "키오스크 비밀번호 ①: 옛 번호를 알아야 바꿔요",
+   "title": "관리자 비밀번호 ①: 지금 비밀번호를 알아야 바꿔요",
    "part": "6. 실습"
   },
   {
    "id": "r10c4",
    "chain": "r10",
-   "code": "k = Kiosk(1234)\nk.login(1111)\nk.change(1111, 5678)\nk.change(1234, 5678)\nk.login(5678)",
+   "code": "admin = Admin(1234)\nadmin.login(1111)\nadmin.change(1111, 5678)\nadmin.change(1234, 5678)\nadmin.login(5678)",
    "expect": [
     "비밀번호가 틀렸어요",
     "지금 비밀번호가 틀려서 못 바꿔요",
@@ -412,7 +412,7 @@
     "관리자 화면을 열어요"
    ],
    "page": 26,
-   "title": "키오스크 비밀번호 ②: 틀리면 안 열리고 안 바뀌어요",
+   "title": "관리자 비밀번호 ②: 틀린 번호로는 바꾸지 못해요",
    "part": "6. 실습"
   }
  ]

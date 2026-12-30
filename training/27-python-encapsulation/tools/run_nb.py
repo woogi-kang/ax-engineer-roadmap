@@ -27,41 +27,41 @@ def run(cells, timeout=None):
 
 
 
-C0 = '''class Card:
+C0 = '''class Member:
     def __init__(self, name):
         self.name = name
-        self.stamps = 0
+        self.points = 0
 
     def add(self):
-        self.stamps = self.stamps + 1
+        self.points = self.points + 1
 '''
 
 print("=== 1. 왜 필요한가")
 run([C0 + '''
-kim = Card("kim")
+kim = Member("kim")
 kim.add()
-kim.stamps = 100
-print(kim.name, kim.stamps)''',
-     '''kim.stamps = -5
-print(kim.name, kim.stamps)'''])
+kim.points = 100
+print(kim.name, kim.points)''',
+     '''kim.points = -5
+print(kim.name, kim.points)'''])
 
 print("=== 2. 밑줄 하나")
-run(['''class Card:
+run(['''class Member:
     def __init__(self, name):
         self.name = name
-        self._stamps = 0
+        self._points = 0
 
     def add(self):
-        self._stamps = self._stamps + 1
+        self._points = self._points + 1
 
     def count(self):
-        return self._stamps
+        return self._points
 
-kim = Card("kim")
+kim = Member("kim")
 kim.add()
 kim.add()
 print(kim.count())''',
-     '''kim._stamps = 100
+     '''kim._points = 100
 print(kim.count())'''])
 
 S1 = '''class Secret:
@@ -172,72 +172,72 @@ mypass = Secret()
 mypass.__password = 0
 print(mypass.check(1234))
 print(mypass.__dict__)''',
-     '''class Card:
+     '''class Member:
     def __init__(self, name):
         self.name = name
-        self.__stamps = 0
+        self.__points = 0
 
     def add(self):
-        self.__stamps = self.__stamps + 1
+        self.__points = self.__points + 1
 
-class VipCard(Card):
+class VipMember(Member):
     def add(self):
-        self.__stamps = self.__stamps + 2
+        self.__points = self.__points + 2
 
-lee = VipCard("lee")
+lee = VipMember("lee")
 lee.add()''',
-     '''class Card:
+     '''class Member:
     def __init__(self, name):
         self.name = name
-        self.__stamps = 0
+        self.__points = 0
 
     @property
-    def stamps(self):
-        return self.__stamps
+    def points(self):
+        return self.__points
 
-kim = Card("kim")
-print(kim.stamps())''',
-     '''kim.stamps = 100''',
-     '''class Card:
+kim = Member("kim")
+print(kim.points())''',
+     '''kim.points = 100''',
+     '''class Member:
     def __init__(self, name):
         self.name = name
-        self._stamps = 0
+        self._points = 0
 
     def add(self):
-        self._stamps = self._stamps + 1
+        self._points = self._points + 1
 
-class VipCard(Card):
+class VipMember(Member):
     def add(self):
-        self._stamps = self._stamps + 2
+        self._points = self._points + 2
 
-lee = VipCard("lee")
+lee = VipMember("lee")
 lee.add()
-print(lee._stamps)'''])
+print(lee._points)'''])
 
 print("=== 6. 실습")
-run(['''class Card:
+run(['''class Member:
     goal = 10
 
     def __init__(self, name):
         self.name = name
-        self.__stamps = 0
+        self.__points = 0
 
     def add(self):
-        if self.__stamps < Card.goal:
-            self.__stamps = self.__stamps + 1
+        if self.__points < Member.goal:
+            self.__points = self.__points + 1
 
     @property
-    def stamps(self):
-        return self.__stamps
+    def points(self):
+        return self.__points
 
     def __str__(self):
-        return f"{self.name}: 도장 {self.__stamps}/{Card.goal}"''',
-     '''kim = Card("kim")
+        return f"{self.name}: 적립 {self.__points}/{Member.goal}점"''',
+     '''kim = Member("kim")
 for i in range(12):
     kim.add()
 print(kim)
-print(kim.stamps)''',
-     '''class Kiosk:
+print(kim.points)''',
+     '''class Admin:
     def __init__(self, password):
         self.__password = password
 
@@ -253,8 +253,8 @@ print(kim.stamps)''',
             print("비밀번호를 바꿨어요")
         else:
             print("지금 비밀번호가 틀려서 못 바꿔요")''',
-     '''k = Kiosk(1234)
-k.login(1111)
-k.change(1111, 5678)
-k.change(1234, 5678)
-k.login(5678)'''])
+     '''admin = Admin(1234)
+admin.login(1111)
+admin.change(1111, 5678)
+admin.change(1234, 5678)
+admin.login(5678)'''])

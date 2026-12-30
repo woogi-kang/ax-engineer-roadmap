@@ -1,7 +1,7 @@
 """Generates every slide of the shopping-cart deck (28) and slides/deck.json.
 
 Story: the class's mini project (product.py, cart.py) holds three things students mix up. Part 2 reads indentation
-as boxes inside boxes (class, def, if/for) on cart.py itself. Part 3 starts from a, b = (1, 2) and walks to
+as nested blocks (class, def, if/for) on cart.py itself. Part 3 starts from a, b = (1, 2) and walks to
 for p, q in self.items.items(). Part 4 asks why the code is split into files and shows import, from x import y, z,
 as, and their errors. Part 5 finds cart.py's unguarded test code printing inside main.py and fixes it with
 if __name__ == "__main__":. Part 6 runs a whole order from main.py and adds a coupon.py module.
@@ -37,12 +37,11 @@ K3, K3BG = TEAL, "#E2F2F3"
 K4, K4BG = "#A23B72", "#F6E7EF"
 K5, K5BG = RED, "#F8E6E6"
 K6, K6BG = PUR, "#ECE7F8"
-BR, BRBG = "#9A5B13", "#FBF0E0"      # 붕어빵 (an object)
-MD, MDBG = "#5B4636", "#EFE8DF"      # 틀 (the class)
-CR, CRBG = "#2F7D6B", "#E3F2EE"      # 슈크림 붕어빵 (child class)
+BR, BRBG = "#9A5B13", "#FBF0E0"      # an object
+MD, MDBG = "#5B4636", "#EFE8DF"      # a class
+CR, CRBG = "#2F7D6B", "#E3F2EE"      # a child class
 W_ = "#E6E9EF"
 KO = lambda s: any('가' <= ch <= '힣' for ch in s)
-REAL = " 출력은 실제로 실행한 결과예요."
 
 
 def e(s):
@@ -64,8 +63,9 @@ def W(sid, parts, notes, section=None):
         f.write("\n".join(parts) + f"\n<aside>{e(notes)}</aside>\n</section>\n")
 
 
+# geometricPrecision: exact glyph widths (0.6em), so tints, frames and underlines stay on their letters on every screen
 def sec(sid, transition="fade", bg="#F6F5F1"):
-    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">'
+    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">'
 
 
 def head(eyebrow, title, color):
@@ -232,8 +232,8 @@ def mfix(left, top, sid, bad, good, order, size=30, label=None):
     return "".join(o)
 
 
-def obj(name, rows, left, top, w=440, color=BR, bg=BRBG, cls="Bread", attrs="", sid=None, rh=60, empty=None, fs=28, vid=None, kw="44%"):
-    """A 붕어빵 (object) as a card: its name on a band, one line per attribute.
+def obj(name, rows, left, top, w=440, color=BR, bg=BRBG, cls="Product", attrs="", sid=None, rh=60, empty=None, fs=28, vid=None, kw="44%"):
+    """An object as a card: its name on a band, one line per attribute.
     rows: (attribute, value) or (attribute, value, row background). value None draws an empty dashed slot."""
     idp = f' id="{sid}"' if sid else ""
     vid = vid or {}
@@ -260,12 +260,12 @@ def obj_h(n, rh=60):
 
 
 def mold(left, top, w, title, lines, attrs="", color=MD, bg=MDBG, fs=30, tfs=34, sid=None, h=None):
-    """A 붕어빵 틀 (class): a thick dashed frame, the class line on top, what it holds inside."""
+    """A class: a thick dashed frame, the class line on top, what it holds inside."""
     idp = f' id="{sid}"' if sid else ""
     hh = f"height:{h}px;" if h else ""
     body = "".join(p(f"font-family:{MONO};font-size:{fs}px;font-weight:700;line-height:1.5;color:{INK};white-space:pre", e(l) if l else "&#160;") for l in lines)
     return (f'<div{idp}{attrs} style="position:absolute;left:{left}px;top:{top}px;width:{w}px;{hh}background:{bg};border:6px dashed {color};border-radius:30px;padding:24px 34px;display:flex;flex-direction:column;gap:10px">'
-            + '<div style="display:flex;flex-direction:row;align-items:center;gap:14px">' + p(f"font-size:22px;font-weight:700;color:#FFFFFF;background:{color};border-radius:10px;padding:4px 14px", "틀")
+            + '<div style="display:flex;flex-direction:row;align-items:center;gap:14px">' + p(f"font-size:22px;font-weight:700;color:#FFFFFF;background:{color};border-radius:10px;padding:4px 14px", "클래스")
             + p(f"font-family:{MONO};font-size:{tfs}px;font-weight:700;color:{color};white-space:pre", e(title)) + '</div>'
             + f'<div style="display:flex;flex-direction:column">{body}</div></div>')
 
@@ -300,7 +300,7 @@ def rows_list(left, top, w, rows, widths, order0=1, rh=78, head_=None, fs=28, co
 
 def finish(parts, toc_note, title):
     page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
          f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
     t.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
     for i, (c, h, s, a, b) in enumerate(parts):
@@ -325,7 +325,7 @@ def finish(parts, toc_note, title):
 
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
-    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
+    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
            f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 17강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
@@ -400,7 +400,6 @@ def spot_block(order, left, top, i, n, w=1728):
 # ================= chapter 28 =================
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTS = json.load(open(os.path.join(HERE, "out.json")))
-REAL = " 출력은 tools/demo.sh로 실제로 실행한 결과예요."
 
 
 def out(scene, k=0):
@@ -429,7 +428,8 @@ def ded(lines, n):
 
 
 def etw(s, fs):
-    return sum(fs * (1.0 if '가' <= ch <= '힣' else 0.6) for ch in s)
+    """Width of a code string: Hangul falls back to Noto Sans KR (0.92em), the rest is 0.6em."""
+    return sum(fs * (0.92 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
 TABH = 56
@@ -535,7 +535,7 @@ def qnum(i, color, size=44):
 
 
 EB1 = "1. 왜 필요한가"
-EB2 = "2. 들여쓰기는 상자"
+EB2 = "2. 들여쓰기와 블록"
 EB3 = "3. for p, q in items()"
 EB4 = "4. 모듈과 import"
 EB5 = '5. if __name__ == "__main__"'
@@ -551,10 +551,10 @@ LV = ["#2459C9", "#1F8A4C", "#B26A00", "#A23B72"]   # indentation levels 1-4
 cover([("from product import Product", "#C7B8F2"), ("", W_), ("class Cart:", W_), ("    def show(self):", W_),
        ("        for p, q in self.items.items():", "#8FD8DE"), ("            print(p.name, q)", W_), ("", W_), ('if __name__ == "__main__":', "#F2C48D"), ("    cart.show()", W_)],
       "미니 프로젝트<br>장바구니 만들기", "들여쓰기, items(),<br>모듈과 import",
-      "오늘은 장바구니 프로젝트를 만들고, 그 코드로 세 가지를 봐요. 줄마다 들여쓰기가 무슨 뜻인지, for p, q in self.items.items()에 무엇이 담기는지, 파일을 나누고 import하는 이유예요. 예제는 모두 강의 폴더 examples/shopping-cart의 product.py와 cart.py에서 가져왔어요. 오른쪽 코드의 색칠한 세 줄이 오늘 풀 세 가지예요.", h1size=92)
+      "오늘은 쇼핑몰 장바구니를 파일 세 개로 나눠 만들고 import로 연결해요. 그 코드를 읽으려면 들여쓰기를 보고 줄이 어느 블록에 속하는지 알아야 하고, for p, q in self.items.items()에서 p와 q에 무엇이 들어가는지도 알아야 해요. 오른쪽 코드에서 색칠한 줄이 import, items(), __name__을 쓰는 줄이에요. 예제는 강의 폴더 examples/shopping-cart의 product.py와 cart.py를 바탕으로 만들었어요.", h1size=92)
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "오늘은 shopping-cart 폴더를 만들어서 해요", CM)
+o = [sec("ready")] + head("들어가기", "오늘 새로 만드는 shopping-cart 폴더", CM)
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (a_, b_) in enumerate([("a, b, c = 튜플로 꺼내 담기", "2강"), ("딕셔너리 items(), for k, v", "4강"), ("if와 4칸 들여쓰기", "6강"), ("def, return", "8강"), ("class, __init__, 메서드, __str__", "13·14강"), ("클래스 변수 Product.next_id", "15강")]):
     o.append(f'<div style="position:absolute;left:96px;top:{220 + i * 110}px;width:780px;height:96px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
@@ -564,7 +564,7 @@ for i, (a_, b_) in enumerate([("a, b, c = 튜플로 꺼내 담기", "2강"), ("�
 o.append('</div>')
 FX, FY, FWD = 1000, 220, 824
 o.append(p(f"position:absolute;left:{FX}px;top:{FY}px;font-family:{MONO};font-size:30px;font-weight:700;color:{GRAY}", "shopping-cart/", at(2, "fade")))
-FILES = [("product.py", "상품 틀 Product", CP), ("cart.py", "장바구니 틀 Cart", CC), ("main.py", "uv init이 만든 파일", CM), ("pyproject.toml", "uv 프로젝트 설정", GRAY)]
+FILES = [("product.py", "상품 클래스 Product", CP), ("cart.py", "장바구니 클래스 Cart", CC), ("main.py", "uv init이 만든 파일", CM), ("pyproject.toml", "uv 프로젝트 설정", GRAY)]
 o.append(f'<div{STAGGER(2, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (f_, d_, c_) in enumerate(FILES):
     o.append(f'<div style="position:absolute;left:{FX}px;top:{FY + 64 + i * 92}px;width:{FWD}px;height:80px;display:flex;flex-direction:row;align-items:center;gap:22px;border-bottom:2px solid {LINE}">'
@@ -574,17 +574,17 @@ for i, (f_, d_, c_) in enumerate(FILES):
 o.append('</div>')
 t_, g_ = term("rd-term", [("uv run cart.py", [])], FX, 720, FWD, fs=30, attrs=at(3))
 o.append(t_)
-o.append(p(f"position:absolute;left:{FX}px;top:{720 + g_['h'] + 20:.0f}px;width:{FWD}px;font-size:28px;color:{SUB}", "교안 실습 1~5번에서 두 파일을 채우면 이렇게 실행돼요.", at(3, "fade")))
-W("ready", o, "오늘은 shopping-cart 폴더를 새로 만들어요. 교안 실습 1번에서 uv init으로 폴더를 만들어 VS Code로 열고, 2~5번에서 product.py에 상품 틀 Product, cart.py에 장바구니 틀 Cart를 채워요. main.py는 uv init이 처음 만들어 준 파일이에요. 파일을 실행할 때는 터미널에서 uv run 파일이름을 쳐요. 왼쪽 목록은 오늘 다시 꺼내 쓸 내용이고, 옆 숫자가 배운 챕터예요. 슬라이드의 코드는 강의 폴더 examples/shopping-cart의 완성 코드 그대로이고, 출력은 tools/demo.sh가 같은 파일을 uv로 실제로 실행한 결과예요.")
+o.append(p(f"position:absolute;left:{FX}px;top:{720 + g_['h'] + 20:.0f}px;width:{FWD}px;font-size:28px;color:{SUB}", "교안 실습 1~5번에서 두 파일을 작성하고 이 명령으로 실행해요.", at(3, "fade")))
+W("ready", o, "오늘은 shopping-cart 폴더를 새로 만들어요. 교안 실습 1번에서 uv init으로 폴더를 만들어 VS Code로 열고, 2~5번에서 product.py에 상품 클래스 Product를, cart.py에 장바구니 클래스 Cart를 작성해요. main.py는 uv init이 만들어 준 파일이고, 터미널에서 uv run 파일이름으로 실행해요. 왼쪽 목록은 앞에서 배운 내용 중 오늘 다시 쓰는 것이에요. 기억나지 않으면 옆에 적힌 강의를 찾아보면 돼요. 슬라이드의 코드는 강의 폴더 examples/shopping-cart의 완성 코드이고, 출력은 tools/demo.sh에서 같은 파일을 uv로 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
-o = [sec("w-why")] + head(EB1, "장바구니 코드에서 자주 막히는 세 곳이에요", K1)
+o = [sec("w-why")] + head(EB1, "장바구니 코드에서 자주 막히는 세 곳", K1)
 WL = rng(CL, 1, 1) + [""] + rng(CL, 3, 6) + ["⋮"] + rng(CL, 9, 13) + ["⋮"] + rng(CL, 59, 59) + ["⋮"] + rng(CL, 66, 68)
 WN = ["1", "2"] + [str(i) for i in range(3, 7)] + [""] + [str(i) for i in range(9, 14)] + [""] + ["59"] + [""] + ["66", "67", "68"]
 ed, g = editor("ww-ed", "cart.py", WL, 96, T, 1110, fs=25, nums=WN, color=CC)
 o.append(ed)
 QX = 1260
-QS = [(WL.index(rng(CL, 13, 13)[0]), "이 return은 어느 줄 소속일까요?", "2파트 들여쓰기", K2, rng(CL, 11, 13), 11, 13),
+QS = [(WL.index(rng(CL, 13, 13)[0]), "이 return은 어느 블록에 있을까요?", "2파트 들여쓰기", K2, rng(CL, 11, 13), 11, 13),
       (WL.index(rng(CL, 66, 66)[0]), "p와 q에는 무엇이 들어갈까요?", "3파트 items()", K3, rng(CL, 66, 66), 66, 66),
       (0, "이 줄은 왜 맨 위에 있을까요?", "4파트 import", K4, rng(CL, 1, 1), 1, 1)]
 for k, (i, q, part, col, src_, a_, b_) in enumerate(QS):
@@ -598,10 +598,10 @@ for k, (i, q, part, col, src_, a_, b_) in enumerate(QS):
     yq = T + 110 + k * 190
     o.append(f'<div{at(k + 1, "fade")}{DIM("wq")} style="position:absolute;left:{QX}px;top:{yq - 60:.0f}px;width:564px;height:120px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + qnum(k + 1, col, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:30px;font-weight:700;line-height:1.35;color:{INK}", e(q)) + p(f"font-size:24px;font-weight:700;color:{col}", e(part)) + '</div></div>')
-o.append(caption("파트마다 한 곳씩 풀어요.", 972, 4))
-W("w-why", o, "오늘 만든 cart.py에서 질문이 가장 많이 나온 세 곳이에요. 첫째, add 안의 return이 if 안에 있는지 밖에 있는지는 들여쓰기만 보고 알아야 해요. 둘째, show 안의 for p, q in self.items.items()에서 p와 q에 무엇이 담기는지예요. 셋째, 맨 위의 from product import Product가 왜 필요한지예요. 세 가지는 주제가 달라 보여도 모두 이 프로젝트를 읽는 데 필요해요. 파트마다 하나씩 풀어요.", ("p1", "왜 필요한가"))
+o.append(caption("세 곳을 이해하면 cart.py를 읽을 수 있어요.", 972, 4))
+W("w-why", o, "cart.py를 읽을 때 자주 막히는 세 곳이에요. 첫째는 add 안의 return이 if 안에 있는지 밖에 있는지인데, 파이썬에서는 들여쓰기를 보고 구분해요. 둘째는 show 안의 for p, q in self.items.items()예요. p와 q에 무엇이 들어가는지 알아야 해요. 셋째는 맨 위의 from product import Product예요. 이 줄이 없으면 왜 안 되는지 4파트에서 설명해요. 세 가지를 모두 써야 장바구니가 동작하니 파트를 나눠 차례로 배워요.", ("p1", "왜 필요한가"))
 
-o = [sec("w-big")] + head(EB1, "세 가지는 모두 장바구니 프로젝트 안에 있어요", K1)
+o = [sec("w-big")] + head(EB1, "들여쓰기, items(), import를 쓰는 파일", K1)
 BY = 250
 cards = [("product.py", CP, CPBG, ["class Product:", "    def __init__(...):", "    def is_sold_out(self):", "    def __str__(self):"], 96),
          ("cart.py", CC, CCBG, ["class Cart:", "    def add(...):", "        if ...:", "            return", "    def show(self):", "        for p, q in ..."], 716),
@@ -627,15 +627,15 @@ o.append(harrow(96 + CWD + 12, AY, 716 - 96 - CWD - 24, K4, WIPE(4)))
 o.append(harrow(716 + CWD + 12, AY, 1336 - 716 - CWD - 24, K4, WIPE(4)))
 o.append(p(f"position:absolute;left:{96 + CWD - 40}px;top:{AY - 66}px;width:220px;text-align:center;font-size:24px;font-weight:700;color:{K4}", "import", at(4, "fade") + DELAY(250)))
 o.append(p(f"position:absolute;left:{716 + CWD - 40}px;top:{AY - 66}px;width:220px;text-align:center;font-size:24px;font-weight:700;color:{K4}", "import", at(4, "fade") + DELAY(250)))
-LG = [("2파트 들여쓰기", "파일 안에서 줄이 어느 상자 소속인지", K2), ("3파트 items()", "장바구니 딕셔너리를 한 쌍씩 꺼내기", K3), ("4·5파트 import", "파일과 파일을 잇기, 테스트 코드 막기", K4)]
+LG = [("2파트 들여쓰기", "줄이 어느 블록에 속하는지 구분하기", K2), ("3파트 items()", "장바구니에서 상품과 수량을 한 쌍씩 꺼내기", K3), ("4·5파트 import", "파일을 서로 연결하고 테스트 코드 분리하기", K4)]
 for i, (k, d, c) in enumerate(LG):
     o.append(f'<div{at(2 + i)}{DIM("lg")} style="position:absolute;left:96px;top:{640 + i * 100}px;width:1728px;height:100px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
              + p(f"width:340px;flex:none;font-size:32px;font-weight:700;color:{c}", e(k)) + p(f"font-size:32px;font-weight:700;color:{INK}", e(d)) + '</div>')
-W("w-big", o, "세 가지가 프로젝트의 어디에 있는지 그림으로 먼저 봐요. 들여쓰기는 파일 하나 안에서 줄이 어느 상자 소속인지 정해요. items()는 cart.py 안의 장바구니 딕셔너리를 한 쌍씩 꺼낼 때 써요. import는 파일과 파일 사이를 이어서 product.py의 Product를 cart.py에서, cart.py의 Cart를 main.py에서 쓰게 해 줘요. 파트 순서도 이 그림처럼 파일 안에서 파일 밖으로 넓혀 가요.")
+W("w-big", o, "방금 본 세 가지를 어느 파일에서 쓰는지 볼게요. 들여쓰기는 모든 파일에 나오고, 각 줄이 어느 블록에 속하는지 정해요. items()는 cart.py에서 장바구니 딕셔너리의 상품과 수량을 한 쌍씩 꺼낼 때 써요. import는 다른 파일의 코드를 가져올 때 써요. cart.py는 product.py의 Product를, main.py는 cart.py의 Cart를 가져와요. 파일 안에서 쓰는 들여쓰기와 items()를 먼저 배우고, 그다음 파일을 연결하는 import로 넘어가요.")
 
 
 # ---------- part 2: indentation ----------
-o = [sec("i-box")] + head(EB2, "4칸 들어간 줄은 바로 위 상자 안에 있어요", K2)
+o = [sec("i-box")] + head(EB2, "콜론 다음에 4칸 들여쓴 줄이 한 블록이에요", K2)
 IB = rng(CL, 3, 13)
 ed, g = editor("ib-ed", "cart.py", IB, 96, T, 1100, fs=32, start=3, color=CC)
 o.append(ed)
@@ -644,16 +644,16 @@ for order, col, i0, i1, lab, lv in BOXES:
     o.append(ibox(order, g, col, i0, i1, LV[lv]))
     o.append(p(f"position:absolute;left:{96 + 1100 - 300}px;top:{gtop(g, i0) + 2:.0f}px;width:270px;text-align:right;font-size:26px;font-weight:700;line-height:{g['lh'] - 4:.0f}px;color:{LV[lv]}", e(lab), at(order, "fade") + DELAY(150)))
 RX = 1250
-RULES = [("콜론(:) 다음 줄은", "4칸 더 들어가요"), ("같은 칸에서 시작하는 줄은", "같은 상자예요"), ("왼쪽으로 나오면", "그 상자가 끝나요")]
+RULES = [("콜론(:) 다음 줄은", "4칸 더 들여써요"), ("이어서 같은 칸에 둔 줄은", "같은 블록이에요"), ("왼쪽으로 나오면", "그 블록이 끝나요")]
 o.append(f'<div{STAGGER(4, 120)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (a_, b_) in enumerate(RULES):
     o.append(f'<div style="position:absolute;left:{RX}px;top:{T + i * 170}px;width:574px;height:150px;display:flex;flex-direction:row;align-items:center;gap:22px;border-bottom:2px solid {LINE}">'
              + num(i + 1, K2, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:28px;color:{SUB}", e(a_)) + p(f"font-size:32px;font-weight:700;color:{INK}", e(b_)) + '</div></div>')
 o.append('</div>')
-o.append(caption("파이썬은 중괄호 대신 칸 수로 상자를 나눠요.", 900, 4))
-W("i-box", o, "들여쓰기는 상자 안의 상자예요. class Cart: 아래 4칸 들어간 줄은 모두 Cart 상자 안이에요. def add 아래 8칸 들어간 줄은 add 상자 안이고, if 아래 12칸 들어간 두 줄은 if 상자 안이에요. 규칙은 오른쪽 세 줄이 전부예요. 콜론으로 끝난 줄 다음은 4칸 더 들어가고, 같은 칸에서 시작하면 같은 상자예요. 왼쪽으로 나오면 그 상자가 끝나요. 6강에서 if의 범위를 들여쓰기로 정한 것과 같은 규칙이 class와 def에도 그대로 쓰여요.", ("p2", "들여쓰기는 상자"))
+o.append(caption("파이썬은 들여쓴 칸 수로 블록을 구분해요.", 900, 4))
+W("i-box", o, "들여쓰기로 묶인 줄을 블록이라고 하고, 블록 안에 또 블록이 들어가기도 해요. class Cart: 아래에서 4칸 들여쓴 줄은 Cart 블록이고, def add 아래에서 8칸 들여쓴 줄은 add 블록이에요. if 아래에서 12칸 들여쓴 두 줄은 if 블록이고요. 읽을 때는 오른쪽 규칙 세 가지를 봐요. 콜론으로 끝난 줄 다음은 4칸 더 들여쓰고, 이어서 같은 칸에 둔 줄은 같은 블록이에요. 그러다 왼쪽으로 나오면 그 블록이 끝나요. 6강에서 if에 쓴 규칙과 같고, class와 def도 똑같이 읽어요.", ("p2", "들여쓰기와 블록"))
 
-o = [sec("i-show")] + head(EB2, "print(line) 한 줄의 칸 수만 다른데 출력이 달라요", K2)
+o = [sec("i-show")] + head(EB2, "print(line)을 4칸 더 들여쓰면 출력이 달라져요", K2)
 SA = ded(rng(GL, 66, 70), 8)
 SB = ded(rng(L(SHOW_IN), 66, 69), 8)
 CW_ = 846
@@ -670,7 +670,7 @@ for k, (code, nm, sc, x, title_, col) in enumerate([(SA, "for 밖", "show-ok", 9
         for j in (4, 6):
             o.append(f'<div{at(3, "fade")} style="position:absolute;left:{x + 8}px;top:{gtop(tg, j + 1):.0f}px;width:{CW_ - 16}px;height:{tg["lh"]:.0f}px;background:{OR}55;border-radius:6px"></div>')
         o.append(tag(x + 22 + etw("-" * 40, 21) + 24, gly(tg, 6), "상품마다 한 줄씩", OR, 3, size=26))
-W("i-show", o, "show()의 print(line)은 칸 수에 따라 for 상자 안에도, 밖에도 들어갈 수 있어요. 왼쪽은 수업 코드처럼 for와 같은 칸에 둬서 for가 다 끝난 뒤 한 번만 실행돼요. 오른쪽은 4칸 더 넣어서 for 상자 안으로 들어갔어요. 그래서 상품을 한 줄 찍을 때마다 줄도 한 번씩 찍혀요. 오류는 나지 않으니 출력을 보고서야 알아채요. 슬라이드에서는 show() 안쪽만 보이게 앞의 8칸을 덜어 냈어요. 테스트 코드는 if __name__ 안으로 옮긴 판이라, 5파트에서 왜 그렇게 했는지 봐요." + REAL)
+W("i-show", o, "show()의 print(line)을 for 밖에 둘 때와 안에 둘 때를 비교해요. 왼쪽은 수업 코드예요. print(line)이 for와 같은 칸에 있어서 반복이 모두 끝난 뒤 한 번 실행돼요. 오른쪽은 4칸 더 들여써서 for 블록에 들어갔고, 상품을 출력할 때마다 줄도 하나씩 출력돼요. 오른쪽도 오류는 나지 않으니 잘못 들여쓴 것은 출력을 봐야 알아요. 슬라이드에는 show() 안쪽만 보이도록 앞의 8칸을 뺐어요. 이 장부터는 테스트 코드를 if __name__ 안으로 옮긴 cart.py를 쓰고, 옮긴 이유는 5파트에서 설명해요.")
 
 o = [sec("i-return")] + head(EB2, "return이 if 밖으로 나오면 아무것도 담기지 않아요", K2)
 RL = ded(rng(L(RET_OUT), 9, 24), 4)
@@ -685,34 +685,34 @@ o.append(lband(2, g, 4, 1, "err"))
 o.append(tag(gend(g, [RL[4]]), gly(g, 4), "if 밖이라 언제나 실행돼요", RED, 2, size=26))
 o.append(run_off(3))
 o.append(lband(3, g, 6, 10, "skip"))
-o.append(tag(gend(g, [RL[6]], 30), gly(g, 6), "여기까지 못 와요", GRAY, 3, size=26))
+o.append(tag(gend(g, [RL[6]], 30), gly(g, 6), "실행되지 않아요", GRAY, 3, size=26))
 tt, tg = term("ir-t", [(cmd("ret-out"), out("ret-out"))], 1196, T, 628, fs=20, attrs=at(3))
 o.append(tt)
 FXL = ded(rng(CL, 11, 13), 4)
-o.append(p(f"position:absolute;left:1196px;top:{int(tg['top'] + tg['h'] + 60)}px;font-size:28px;font-weight:700;color:{GR}", "고치기: return을 if 안으로 4칸 더", at(4, "fade")))
+o.append(p(f"position:absolute;left:1196px;top:{int(tg['top'] + tg['h'] + 60)}px;font-size:28px;font-weight:700;color:{GR}", "고치기: return을 4칸 더 들여써요", at(4, "fade")))
 ed2, g2 = editor("ir-ed2", "cart.py  add()", FXL, 1196, int(tg['top'] + tg['h'] + 110), 628, fs=24, start=11, color=CC, attrs=at(4))
 o.append(ed2)
 o.append(ibox(4, g2, 8, 1, 2, GR))
-W("i-return", o, "add()의 return을 한 칸 단계 밖으로 꺼낸 코드예요. 이제 return은 if 상자 밖, add 상자 바로 안에 있어요. 텀블러는 품절이 아니라서 if 안의 print는 건너뛰어요. 그런데 return은 if와 상관없이 언제나 실행돼서 add()가 바로 끝나요. 그 아래 담는 코드까지 가지 못하니 장바구니가 비어 있다고 나와요. return을 if 안으로 4칸 넣으면, 품절일 때만 멈춰요. 8강에서 return을 만나면 함수가 바로 끝난다고 배웠던 그 규칙이에요." + REAL)
+W("i-return", o, "add()의 return을 왼쪽으로 4칸 꺼낸 코드예요. return이 if 블록에서 빠져나와 add 블록에 바로 속해요. 텀블러는 품절이 아니라서 if 안의 print는 건너뛰지만, return은 조건과 관계없이 실행되기 때문에 add()가 여기서 끝나요. 아래에 있는 담는 코드까지 가지 못해서 장바구니가 비어 있어요. return을 다시 4칸 들여써서 if 안에 넣으면 품절일 때만 끝나요. 8강에서 배운 대로 함수는 return을 만나면 바로 끝나니, return이 어느 블록에 있는지 꼭 확인해요.")
 
-o = [sec("i-oneline")] + head(EB2, "콜론 뒤를 한 줄에 붙인 if도 같은 상자예요", K2)
+o = [sec("i-oneline")] + head(EB2, "한 줄로 줄여 쓴 if 읽기", K2)
 QS1 = f"font-family:{MONO};font-size:44px;font-weight:700;line-height:1.45;white-space:pre;color:{INK}"
 o.append(p(f"position:absolute;left:96px;top:{T}px;font-size:28px;font-weight:700;color:{SUB}", "cart.py 51번 줄"))
 o.append(p(f"position:absolute;left:96px;top:{T + 60}px;{QS1}", tok("i", "if self.is_empty():") + " " + tok("r", "return 0"), ' id="io-a"' + at(0, "fade") + MORPH_FROM()))
 o.append(p(f"position:absolute;left:96px;top:{T + 60}px;{QS1}", tok("i", "if self.is_empty():") + "\n    " + tok("r", "return 0", f"color:{K2}"), MORPH(1, "io-a")))
-o.append(tag(980, T + 60 + 32, "콜론 뒤 한 줄을 붙여 썼을 뿐이에요", K2, 1))
-o.append(tag(980, T + 60 + 96, "두 줄로 풀면 4칸 들어간 if 상자예요", K2, 1, ex=DELAY(200)))
+o.append(tag(980, T + 60 + 32, "실행할 코드를 콜론 뒤에 이어 썼어요", K2, 1))
+o.append(tag(980, T + 60 + 96, "두 줄로 풀면 4칸 들여쓴 if 블록이에요", K2, 1, ex=DELAY(200)))
 YB = T + 240
 o.append(p(f"position:absolute;left:96px;top:{YB}px;font-size:28px;font-weight:700;color:{SUB}", "cart.py 52번 줄", at(2, "fade")))
 o.append(p(f"position:absolute;left:96px;top:{YB + 60}px;{QS1}", "return " + f'<span{MARK(2)} style="color:{GR}">0</span>' + " if self.subtotal() >= 30_000 else " + f'<span{MARK(2)} style="color:{OR}">3_000</span>', at(2, "fade")))
-o.append(tag(96, YB + 170, "이건 6강의 한 줄 if else예요. 둘 중 값 하나를 골라 돌려줘요", INK, 2, lead=False, size=30))
+o.append(tag(96, YB + 170, "6강에서 배운 한 줄 if else예요. 조건에 따라 둘 중 하나를 반환해요", INK, 2, lead=False, size=30))
 o += table(96, YB + 240, 1100, [["15,000원", "3,000원"], ["193,000원", "0원"]], [500, 500], mono=(0, 1), order0=3, rh=70, head_=["상품 합계 (uv run cart.py)", "배송비"], fs=32, colors=[INK, None])
-o.append(caption("수업 예제는 두 줄로 적어요. 붙여 쓴 코드를 만나면 두 줄로 풀어 읽어요.", 960, 4))
-W("i-oneline", o, "cart.py 51번 줄의 if self.is_empty(): return 0은 두 줄 if를 한 줄에 붙인 모양이에요. 콜론 뒤에 실행할 줄이 하나뿐이면 이렇게 붙여 쓸 수 있어요. 두 줄로 풀면 return 0이 if 상자 안에 4칸 들어간 모양이에요. 52번 줄은 다르게 생겼어요. 6강에서 배운 한 줄 if else라서, 조건에 따라 0과 3_000 중 하나를 골라 돌려줘요. 아래 표는 1파트의 uv run cart.py 출력에서 가져온 배송비예요. 상품 합계가 3만 원보다 적으면 3,000원, 많으면 0원이에요.")
+o.append(caption("한 줄로 쓴 if는 두 줄로 풀어서 읽으면 이해하기 쉬워요.", 960, 4))
+W("i-oneline", o, "cart.py 51번 줄의 if self.is_empty(): return 0은 두 줄짜리 if를 한 줄에 쓴 코드예요. if 안에서 실행할 코드가 한 줄뿐이면 콜론 뒤에 이어 써도 돼요. 두 줄로 풀면 return 0이 if 아래에 4칸 들여쓴 모양이 돼요. 52번 줄은 6강에서 배운 한 줄 if else이고, 조건에 따라 0과 3_000 중 하나를 반환해요. 표의 배송비는 uv run cart.py를 실행한 출력에서 가져왔어요. 상품 합계가 15,000원이면 3,000원, 기준인 3만 원을 넘긴 193,000원이면 0원이에요.")
 
-o = [sec("i-error")] + head(EB2, "칸이 안 맞으면 IndentationError가 나요", K2)
-for k, (sc, lnum, why, fixs, col) in enumerate([("err-noindent", "43", "42번 줄 def 다음 줄이 안으로 안 들어갔어요", "43번 줄 앞에 4칸 더 넣어요", RED),
-                                              ("err-unindent", "39", "39번 줄만 10칸이라 맞는 상자가 없어요", "위 줄과 같은 12칸으로 맞춰요", RED)]):
+o = [sec("i-error")] + head(EB2, "들여쓰기가 맞지 않으면 IndentationError가 나요", K2)
+for k, (sc, lnum, why, fixs, col) in enumerate([("err-noindent", "43", "42번 줄 def 다음 줄을 들여쓰지 않았어요", "43번 줄을 4칸 더 들여써요", RED),
+                                              ("err-unindent", "39", "39번 줄만 10칸이라 맞는 블록이 없어요", "위 줄과 같은 12칸으로 맞춰요", RED)]):
     y0 = T + k * 330
     tt, tg = term(f"ie-t{k}", [(cmd(sc), out(sc))], 96, y0, 1160, fs=22, attrs=at(1 + 2 * k) if k else "")
     o.append(tt)
@@ -723,10 +723,10 @@ for k, (sc, lnum, why, fixs, col) in enumerate([("err-noindent", "43", "42번 �
     o.append(f'<div{at(2 + 2 * k)} style="position:absolute;left:1296px;top:{y0 + 20}px;width:528px;display:flex;flex-direction:column;gap:16px">'
              + p(f"font-size:28px;font-weight:700;line-height:1.4;color:{INK}", e(why))
              + p(f"font-size:28px;font-weight:700;line-height:1.4;color:{GR};background:#E6F4EC;border-radius:12px;padding:10px 18px", e(fixs)) + '</div>')
-o.append(caption("오류 줄에 적힌 줄 번호부터 가서 위 줄과 칸을 비교해요.", 950, 4))
-W("i-error", o, "칸이 맞지 않으면 파이썬은 실행하기 전에 IndentationError를 내요. 위는 def is_empty 다음 줄을 안으로 넣지 않았을 때예요. 콜론 다음에는 안으로 들어간 줄이 있어야 한다고 알려 줘요. 아래는 12칸이어야 할 줄을 10칸으로 적었을 때예요. 10칸에서 시작하는 상자가 없어서 어디에 붙일지 모른다는 뜻이에요. 두 오류 모두 메시지에 줄 번호가 있으니 그 줄로 가서 위 줄과 칸을 비교해요." + REAL)
+o.append(caption("오류에 적힌 줄 번호로 가서 위 줄과 칸 수를 비교해요.", 950, 4))
+W("i-error", o, "들여쓰기가 맞지 않으면 파이썬은 코드를 한 줄도 실행하지 않고 IndentationError를 내요. 위는 def is_empty 다음 줄을 들여쓰지 않은 경우예요. 콜론 다음에는 들여쓴 줄이 있어야 한다는 메시지가 나와요. 아래는 12칸이어야 할 줄을 10칸으로 적은 경우예요. 위쪽 코드에 10칸에서 시작한 블록이 없어서 어느 블록에 속하는지 정할 수 없다는 뜻이에요. 두 오류 모두 줄 번호가 나오니, 그 줄로 가서 위 줄과 칸 수를 비교해요.")
 
-o = [sec("i-keys")] + head(EB2, "VS Code에서는 Tab과 Shift+Tab으로 칸을 맞춰요", K2)
+o = [sec("i-keys")] + head(EB2, "VS Code에서 Tab과 Shift+Tab으로 칸 맞추기", K2)
 KL = rng(CL, 9, 13)
 KA = KL[:4] + [KL[4][4:]]
 
@@ -750,18 +750,18 @@ ed2, g2 = editor("ik-ed2", "cart.py", KA, 1010, int(g["top"] + g["h"] + 76), 814
 o.append(ed2)
 o += [x.replace('<div style', f'<div{at(3)} style', 1) for x in guides(g2, KA)]
 o.append(lband(3, g2, 4, 1, "err"))
-o.append(tag(1010, int(g2["top"] + g2["h"] + 34), "return만 if 상자 밖으로 나와요. 8쪽의 실수예요", RED, 3, lead=False, size=26))
+o.append(tag(1010, int(g2["top"] + g2["h"] + 34), "return만 if 블록 밖으로 나와요. 8쪽의 실수예요", RED, 3, lead=False, size=26))
 KR = [("Tab", "고른 줄을 4칸 안으로"), ("Shift+Tab", "고른 줄을 4칸 밖으로")]
 for i, (k_, d_) in enumerate(KR):
     y = T + i * 190
     o.append(keys(2 + i, 96, y + 10, k_, 34))
     o.append(p(f"position:absolute;left:96px;top:{y + 100}px;font-size:32px;font-weight:700;color:{INK}", e(d_), at(2 + i, "fade") + DELAY(250)))
 o.append(p(f"position:absolute;left:96px;top:{T + 400}px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};background:#E3E6EB;border:2px solid #C9CED8;border-radius:8px;padding:6px 16px", "Spaces: 4", at(4)))
-o.append(p(f"position:absolute;left:96px;top:{T + 470}px;width:860px;font-size:28px;line-height:1.45;color:{INK}", "VS Code 맨 아래 막대 오른쪽에 보여요. Tab 한 번이 빈칸 4개예요.", at(4, "fade") + DELAY(200)))
+o.append(p(f"position:absolute;left:96px;top:{T + 470}px;width:860px;font-size:28px;line-height:1.45;color:{INK}", "VS Code 맨 아래에 나와요. Tab을 한 번 누르면 빈칸 4개가 들어가요.", at(4, "fade") + DELAY(200)))
 o.append(p(f"position:absolute;left:96px;top:{T + 570}px;width:860px;font-size:28px;font-weight:700;line-height:1.45;color:{INK}", "한 줄이면 줄 번호를 눌러 줄 전체를 골라요", at(1, "fade")))
-o.append(p(f"position:absolute;left:96px;top:{T + 616}px;width:860px;font-size:26px;line-height:1.45;color:{SUB}", "커서를 줄 맨 앞에 두고 눌러도 돼요. 글자만 고르면 Tab에 지워져요.", at(1, "fade")))
-o.append(caption("스페이스를 하나씩 세지 말고 Tab과 Shift+Tab을 써요.", 960, 5))
-W("i-keys", o, "VS Code에서는 칸을 직접 세지 않아도 돼요. 줄을 고르고 Tab을 누르면 4칸 안으로, Shift+Tab을 누르면 4칸 밖으로 움직여요. 한 줄만 옮길 때는 줄 번호를 눌러 줄 전체를 고르거나, 커서를 줄 맨 앞에 두고 눌러요. return 글자만 골라 놓고 Tab을 누르면 글자가 지워지고 빈칸이 들어가요. 오른쪽처럼 13번 줄만 골라 Shift+Tab을 누르면 return이 if 상자 밖으로 나와요. 8쪽에서 본 실수가 이렇게 생기니, 누른 뒤에는 상자를 다시 확인해요. 12번과 13번 줄을 같이 골라 빼면 if 안이 비어서 10쪽의 IndentationError가 나요. 그때는 두 줄이 골라진 채로 Tab을 눌러 되돌려요. 맥과 윈도우 모두 같은 키예요. 코드 왼쪽의 세로 안내선은 상자의 경계라서 칸을 비교할 때 도움이 돼요. 화면 맨 아래 막대 오른쪽에 Spaces: 4가 보이면 Tab 한 번이 빈칸 네 개로 들어가요. 다른 숫자가 보이면 눌러서 4로 바꿔요.")
+o.append(p(f"position:absolute;left:96px;top:{T + 616}px;width:860px;font-size:26px;line-height:1.45;color:{SUB}", "커서를 줄 맨 앞에 두고 눌러도 돼요. 글자만 고르고 Tab을 누르면 지워져요.", at(1, "fade")))
+o.append(caption("스페이스를 하나씩 누르지 말고 Tab과 Shift+Tab을 써요.", 960, 5))
+W("i-keys", o, "VS Code에서는 칸을 직접 세지 않아도 돼요. 줄을 고르고 Tab을 누르면 4칸 안으로, Shift+Tab을 누르면 4칸 밖으로 움직여요. 맥과 윈도우 모두 같은 키예요. 한 줄만 옮길 때는 줄 번호를 눌러 줄 전체를 고르거나, 커서를 줄 맨 앞에 두고 눌러요. return 글자만 골라 놓고 Tab을 누르면 글자가 지워지고 빈칸이 들어가니 조심해요. 오른쪽처럼 13번 줄만 골라 Shift+Tab을 누르면 return이 if 블록 밖으로 나와서 8쪽과 같은 실수가 돼요. 12번과 13번 줄을 같이 밖으로 옮기면 if 블록이 비어서 10쪽의 IndentationError가 나요. 그때는 두 줄을 고른 채로 Tab을 눌러 되돌려요. 코드 왼쪽의 세로 안내선을 보면 블록이 어디까지인지 알 수 있어요. 화면 맨 아래 상태 표시줄에 Spaces: 4가 보이면 Tab을 한 번 누를 때 빈칸이 네 개 들어가요. 다른 숫자가 보이면 눌러서 4로 바꿔요.")
 
 
 # ---------- part 3: items() ----------
@@ -776,7 +776,7 @@ def slot(sid, label, value, x, y, w, color, attrs="", vattrs="", fs=34, h=84):
             + p(f"position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;font-family:{MONO};font-size:{fs}px;font-weight:700;line-height:{h}px;text-align:center;color:{INK};white-space:nowrap", e(value), f' id="{sid}"' + vattrs))
 
 
-o = [sec("u-tuple")] + head(EB3, "a, b = (1, 2)는 두 값을 두 칸에 나눠 담아요", K3)
+o = [sec("u-tuple")] + head(EB3, "a, b = (1, 2)는 두 값을 두 변수에 나눠 담아요", K3)
 UT = code_lines("tuple", "play.py")
 ed, g = editor("ut-ed", "play.py", UT, 96, T, 880, fs=30, color=GRAY)
 o.append(ed)
@@ -799,10 +799,10 @@ def tuple_row(y, vals, pre, order, names, col):
 
 o += tuple_row(T + 10, ["1", "2"], "ta", 1, ["a", "b"], K3)
 o += tuple_row(T + 340, ['"텀블러"', "1"], "tb", 2, ["name", "qty"], K3)
-o.append(caption("2강에서 배운 꺼내 담기예요. 왼쪽 이름 수와 오른쪽 값 수가 같아야 해요.", 950, 3))
-W("u-tuple", o, "for p, q를 이해하려면 이 한 줄부터 봐요. a, b = (1, 2)는 오른쪽 튜플의 첫 값을 a에, 두 번째 값을 b에 담아요. 2강에서 a, b, c = 튜플로 꺼내 담기를 배웠어요. 오른쪽 그림처럼 값이 순서대로 칸에 들어가요. 두 번째 줄은 장바구니에 어울리게 상품 이름과 수량을 담았어요. 왼쪽 이름 수와 오른쪽 값 수가 같아야 한다는 것만 기억하면 돼요. play.py는 연습용으로 만든 새 파일이에요." + REAL, ("p3", "for p, q in items()"))
+o.append(caption("2강에서 배운 꺼내 담기예요. 변수의 수와 값의 수가 같아야 해요.", 950, 3))
+W("u-tuple", o, "for p, q를 이해하려면 a, b = (1, 2)부터 보는 편이 쉬워요. 등호 오른쪽 튜플의 첫 번째 값은 a에, 두 번째 값은 b에 담겨요. 2강에서 a, b, c = 튜플로 값을 나눠 담았던 코드와 같아요. 두 번째 예는 장바구니처럼 상품 이름과 수량을 담았어요. 등호 왼쪽 변수의 수와 오른쪽 값의 수가 같아야 해요. play.py는 연습용으로 새로 만든 파일이에요.", ("p3", "for p, q in items()"))
 
-o = [sec("u-pairs")] + head(EB3, "items()는 키와 값을 튜플 한 쌍씩 묶어 줘요", K3)
+o = [sec("u-pairs")] + head(EB3, "items()는 키와 값을 한 쌍씩 튜플로 묶어요", K3)
 UP = code_lines("pairs", "play.py")
 ed, g = editor("up-ed", "play.py", UP, 96, T, 1000, fs=28, color=GRAY)
 o.append(ed)
@@ -818,10 +818,10 @@ o.append(f'<div{STAGGER(2, 160)} style="position:absolute;left:0;top:0;width:192
 for i, pr in enumerate(["('텀블러', 1)", "('무선 이어폰', 2)"]):
     o.append(p(f"position:absolute;left:{DX}px;top:{T + 360 + i * 110}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:1.3;color:{INK};background:{K3BG};border:3px solid {K3};border-radius:16px;padding:10px 22px;white-space:pre", e(pr), f' id="up-p{i}"'))
 o.append('</div>')
-o.append(caption("한 쌍이 튜플이니, 앞 장의 a, b = 튜플처럼 두 칸에 나눠 담을 수 있어요.", 950, 4))
-W("u-pairs", o, "딕셔너리의 items()는 키와 값을 튜플 한 쌍으로 묶어서 줘요. 4강에서 본 dict_items 모양이에요. list()로 바꿔 보면 괄호로 묶인 쌍이 두 개 들어 있어요. ('텀블러', 1) 하나가 앞 장의 (1, 2)와 같은 튜플이에요. 그러니 이 한 쌍도 이름 두 개에 나눠 담을 수 있어요. 다음 장에서 for가 이 쌍을 하나씩 꺼내요." + REAL)
+o.append(caption("한 쌍이 튜플이니, 앞 장의 a, b = 튜플처럼 두 변수에 나눠 담을 수 있어요.", 950, 4))
+W("u-pairs", o, "4강에서 배운 딕셔너리의 items()는 키와 값을 한 쌍씩 튜플로 묶어서 반환해요. 그대로 출력하면 앞에 dict_items가 나오고, list()로 바꾸면 괄호로 묶인 쌍 두 개가 든 리스트가 돼요. ('텀블러', 1)은 앞 장의 (1, 2)와 같은 튜플이에요. 그래서 앞 장처럼 변수 두 개에 나눠 담을 수 있어요.")
 
-o = [sec("u-for")] + head(EB3, "for가 한 쌍씩 꺼내서 name과 qty에 나눠 담아요", K3)
+o = [sec("u-for")] + head(EB3, "for로 한 쌍씩 꺼내 name과 qty에 나눠 담기", K3)
 UF = code_lines("for", "play.py")
 ed, g = editor("uf-ed", "play.py", UF, 96, T, 1000, fs=32, color=GRAY)
 o.append(ed)
@@ -847,10 +847,10 @@ o.append(text(1, "uf-n", '&quot;텀블러&quot;'))
 o.append(text(1, "uf-q", "1"))
 o.append(text(3, "uf-n", '&quot;무선 이어폰&quot;'))
 o.append(text(3, "uf-q", "2"))
-o.append(tag(PX2, T + 700, "쌍이 두 개라 두 번 돌아요", INK, 5, lead=False, size=30))
-W("u-for", o, "for name, qty in cart_items.items():는 앞 장의 쌍을 하나씩 꺼내서, 꺼낸 쌍을 name과 qty 두 칸에 나눠 담아요. 첫 바퀴에는 ('텀블러', 1)이 와서 name은 텀블러, qty는 1이 돼요. print가 한 줄을 찍고, 두 번째 바퀴에는 ('무선 이어폰', 2)가 와요. 쌍이 두 개라 두 번 돌고 끝나요. 매 바퀴마다 a, b = 튜플을 한 번씩 하는 것과 같아요." + REAL)
+o.append(tag(PX2, T + 700, "쌍이 두 개라 두 번 반복해요", INK, 5, lead=False, size=30))
+W("u-for", o, "for name, qty in cart_items.items():는 앞 장에서 본 쌍을 하나씩 꺼내 name과 qty에 나눠 담아요. 첫 번째 반복에서는 ('텀블러', 1)이 나와서 name은 텀블러, qty는 1이 되고, print가 한 줄을 출력해요. 두 번째 반복에서는 ('무선 이어폰', 2)가 나와요. 쌍이 두 개라서 두 번 반복하고 끝나요. 반복할 때마다 name, qty = 튜플을 한 번씩 실행하는 셈이에요.")
 
-o = [sec("u-long")] + head(EB3, "for 옆에 이름 두 개는 pair[0], pair[1]을 줄인 모양이에요", K3)
+o = [sec("u-long")] + head(EB3, "for에 변수를 두 개 적으면 pair[0], pair[1]이 필요 없어요", K3)
 QL = f"font-family:{MONO};font-size:38px;font-weight:700;line-height:1.5;white-space:pre;color:{INK}"
 LX, LY = 96, T + 40
 o.append(p(f"position:absolute;left:{LX}px;top:{LY - 50}px;font-size:28px;font-weight:700;color:{SUB}", "긴 방법"))
@@ -861,17 +861,17 @@ SY = LY + 380
 o.append(p(f"position:absolute;left:{LX}px;top:{SY - 50}px;font-size:28px;font-weight:700;color:{K3}", "짧은 방법", at(2, "fade")))
 o.append(p(f"position:absolute;left:{LX}px;top:{SY}px;{QL}",
            "for " + f'<span style="color:{BL}">name</span>, <span style="color:{OR}">qty</span>' + " in cart_items.items():\n    print(name, qty)", at(2)))
-o.append(tag(LX, SY + 156, "for에서 바로 두 칸에 나눠 담아요. 수업 코드는 이 모양이에요", K3, 2, lead=False, size=28))
+o.append(tag(LX, SY + 156, "for에서 바로 두 변수에 나눠 담아요. 수업 코드도 이 방법이에요", K3, 2, lead=False, size=28))
 RX3 = 1250
 for k, (sc, nm, order) in enumerate([("long", "긴 방법", None), ("for", "짧은 방법", 2)]):
     y = T + k * 330
     o.append(p(f"position:absolute;left:{RX3}px;top:{y}px;font-size:26px;font-weight:700;color:{SUB}", e(nm), at(order, "fade") if order else ""))
     tt, tg = term(f"ul-t{k}", [(cmd(sc), out(sc))], RX3, y + 46, 574, fs=26, attrs=at(order) if order else "")
     o.append(tt)
-o.append(caption("출력이 똑같아요. pair[0]이 name, pair[1]이 qty예요.", 950, 3))
-W("u-long", o, "for 옆에 이름을 두 개 적는 건 긴 방법을 줄인 모양이에요. 긴 방법은 한 쌍을 pair라는 이름 하나로 받고, pair[0]과 pair[1]로 하나씩 꺼내요. 짧은 방법은 for에서 바로 두 칸에 나눠 담아요. 오른쪽 출력처럼 결과는 똑같아요. 수업 코드의 for p, q in self.items.items()도 이 짧은 방법이에요. 2강에서 튜플을 번호 두 개로 꺼냈던 것과 a, b = 튜플로 꺼내 담았던 것을 떠올려요." + REAL)
+o.append(caption("두 방법의 출력이 같아요. pair[0]이 name, pair[1]이 qty예요.", 950, 3))
+W("u-long", o, "같은 딕셔너리를 두 가지 방법으로 꺼냈어요. 위는 한 쌍을 pair 하나로 받고, 2강에서 배운 대로 pair[0], pair[1]처럼 번호로 값을 꺼내요. 아래는 for에 변수를 두 개 적어서 바로 나눠 담아요. 오른쪽 출력을 보면 결과가 같아요. 수업 코드의 for p, q in self.items.items()는 아래 방법으로 쓴 거예요.")
 
-o = [sec("u-two")] + head(EB3, "cart.items는 칸 이름, .items()는 딕셔너리 메서드예요", K3)
+o = [sec("u-two")] + head(EB3, "cart.items는 속성, .items()는 딕셔너리 메서드예요", K3)
 U2 = code_lines("twoitems", "play.py")
 ed, g = editor("u2-ed", "play.py", U2, 96, T, 1000, fs=26, color=GRAY)
 o.append(ed)
@@ -891,14 +891,14 @@ for i, (nm, pr, q) in enumerate([("텀블러", "15000", "1"), ("무선 이어폰
     o.append(f'<div{at(1)} id="u2-k{i}" style="position:absolute;left:{CX + 54}px;top:{y}px;width:380px;height:106px;background:{CARD};border:3px solid {CP};border-radius:14px;display:flex;flex-direction:column;justify-content:center;padding:0 18px">'
              + p(f"font-size:22px;font-weight:700;color:{CP}", "Product") + p(f"font-size:28px;font-weight:700;color:{INK}", e(f"{nm}  {int(pr):,}원")) + '</div>')
     o.append(p(f"position:absolute;left:{CX + 450}px;top:{y + 26}px;font-family:{MONO};font-size:40px;font-weight:700;color:{INK}", ": " + q, at(1)))
-o.append(tag(CX, CY2 + 510, "cart.items: Cart 안의 딕셔너리 칸", K1, 1, lead=False, size=28))
+o.append(tag(CX, CY2 + 510, "cart.items: 딕셔너리가 들어 있는 속성", K1, 1, lead=False, size=28))
 o.append(tag(CX, CY2 + 560, ".items(): 딕셔너리를 한 쌍씩 꺼내는 메서드", GR, 2, lead=False, size=28))
 o.append(tag(CX, CY2 + 640, "키가 Product 객체라서 p.name, p.price를 써요", CP, 3, lead=False, size=28, w=664))
-o.append(tag(CX, CY2 + 700, "앞에 영수증이 더 나오면 정상이에요. 5파트에서 막아요", SUB, 3, lead=False, size=26, w=664))
+o.append(tag(CX, CY2 + 700, "테스트 주문 내역이 먼저 나와도 5파트에서 고쳐요", SUB, 3, lead=False, size=26, w=664))
 o.append(pulse(3, "u2-k0"))
-W("u-two", o, "수업 코드에서 items가 두 번 나와서 헷갈렸을 거예요. 앞의 cart.items는 Cart의 __init__에서 self.items = {}로 만든 칸 이름이에요. 장바구니 딕셔너리가 이 칸에 들어 있어요. 뒤의 .items()는 그 딕셔너리의 메서드예요. 칸 이름을 basket처럼 지었다면 cart.basket.items()가 됐을 거예요. 또 하나, 이 딕셔너리의 키는 글자가 아니라 Product 객체예요. 그래서 p에는 상품 객체가 담기고 p.name, p.price로 꺼내요. q에는 수량이 담겨요. 내 cart.py의 테스트 코드가 아직 if __name__ 밖에 있으면 이 네 줄 앞에 영수증이 먼저 찍혀요. 17쪽과 18쪽도 같아요. 5파트에서 막는 법을 배워요." + REAL)
+W("u-two", o, "수업 코드에는 items가 두 번 나와서 헷갈리기 쉬워요. 앞의 cart.items는 Cart의 __init__에서 self.items = {}로 만든 속성이고, 장바구니 딕셔너리가 들어 있어요. 뒤의 .items()는 그 딕셔너리의 메서드예요. 속성 이름을 basket으로 지었다면 cart.basket.items()라고 썼을 거예요. 이 딕셔너리의 키는 문자열이 아니라 Product 객체예요. 그래서 p에는 상품 객체가 담기고, 이름과 가격은 p.name, p.price로 조회해요. q에는 수량이 담겨요. 내 cart.py의 테스트 코드가 아직 if __name__ 밖에 있으면 이 네 줄 앞에 테스트 주문 내역이 먼저 출력돼요. 17쪽과 18쪽도 마찬가지이고, 5파트에서 고쳐요.")
 
-o = [sec("u-sum")] + head(EB3, "합계는 for로 쌓아도, sum에 넘겨도 같아요", K3)
+o = [sec("u-sum")] + head(EB3, "장바구니 합계를 구하는 세 가지 방법", K3)
 US = code_lines("subtotal", "play.py")
 ed, g = editor("us-ed", "play.py", US, 96, T, 1060, fs=23, color=GRAY)
 o.append(ed)
@@ -914,12 +914,12 @@ for i, (a_, b_, c_) in enumerate(RB):
 SL = [rng(CL, 47, 47)[0]]
 ed2, g2 = editor("us-ed2", "cart.py", SL, 96, 870, 1728, fs=26, start=47, color=CC, attrs=at(4))
 o.append(ed2)
-o.append(tag(gend(g2, SL, 20), gly(g2, 0), "[ ] 없는 모양은 제너레이터, 결과는 같아요", K3, 4, size=26))
-W("u-sum", o, "장바구니 합계를 세 가지로 구해 봤어요. 첫째는 7강에서 배운 대로 total = 0에서 시작해 for로 하나씩 더해요. 둘째는 12강의 컴프리헨션으로 금액 리스트를 만들어 sum에 넘겨요. 셋째는 수업 코드의 subtotal() 메서드예요. 셋 다 193000이에요. 아래 cart.py 47번 줄은 sum 안에 대괄호가 없어요. 12강에서 이름만 본 제너레이터라는 모양이고, 리스트를 만들지 않을 뿐 결과는 같아요. 수업 예제에서는 대괄호를 넣은 둘째 모양으로 읽어도 돼요." + REAL)
+o.append(tag(gend(g2, SL, 20), gly(g2, 0), "[ ]가 없으면 제너레이터예요. 결과는 같아요", K3, 4, size=26))
+W("u-sum", o, "장바구니 합계를 세 가지 방법으로 구했어요. 첫째는 7강에서 배운 대로 total = 0에서 시작해 for로 하나씩 더해요. 둘째는 12강의 컴프리헨션으로 금액 리스트를 만들어 sum에 넣어요. 셋째는 수업 코드의 subtotal() 메서드예요. 셋 다 193000이 나와요. 아래에 있는 cart.py 47번 줄을 보면 sum 안에 대괄호가 없어요. 12강에서 이름만 본 제너레이터인데, 리스트를 따로 만들지 않는 점만 다르고 결과는 같아요. 대괄호가 있는 둘째 코드라고 생각하고 읽어도 돼요.")
 
-o = [sec("u-error")] + head(EB3, ".items()를 빠뜨리면 키만 나와서 둘로 못 나눠요", K3)
-for k, (sc, why, fixs, y0) in enumerate([("err-noitems", "cart.items를 돌면 키인 Product 하나씩 나와요. 하나를 둘로 못 나눠요", "for p, q in cart.items.items():", T),
-                                         ("err-str", "글자 키 \"텀블러\"가 세 글자로 쪼개져요.", "for name, qty in cart_items.items():", T + 380)]):
+o = [sec("u-error")] + head(EB3, ".items()를 빠뜨리면 키만 나와서 오류가 나요", K3)
+for k, (sc, why, fixs, y0) in enumerate([("err-noitems", "키인 Product만 하나씩 나와서 두 변수에 나눠 담을 수 없어요", "for p, q in cart.items.items():", T),
+                                         ("err-str", "문자열 키 \"텀블러\"가 한 글자씩 나뉘어 값이 세 개예요", "for name, qty in cart_items.items():", T + 380)]):
     tt, tg = term(f"ue-t{k}", [(cmd(sc), out(sc))], 96, y0, 1060, fs=22, attrs=at(1 + 2 * k) if k else "")
     o.append(tt)
     last = out(sc)[-1]
@@ -927,8 +927,8 @@ for k, (sc, why, fixs, y0) in enumerate([("err-noitems", "cart.items를 돌면 �
     o.append(f'<div{at(2 + 2 * k)} style="position:absolute;left:1196px;top:{y0 + 20}px;width:628px;display:flex;flex-direction:column;gap:16px">'
              + p(f"font-size:28px;font-weight:700;line-height:1.4;color:{INK}", e(why))
              + p(f"font-family:{MONO};font-size:24px;font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;border:3px solid {GR};border-radius:12px;padding:10px 18px;white-space:pre", e(fixs)) + '</div>')
-o.append(caption("딕셔너리를 for로 돌면 키만 나와요. 키와 값이 같이 필요하면 .items()를 붙여요.", 950, 4))
-W("u-error", o, "items()를 빠뜨렸을 때 나는 오류 두 가지예요. 딕셔너리를 그냥 for로 돌면 키만 하나씩 나와요. 위는 키가 Product 객체라서 하나를 p와 q 둘로 나눌 수 없다는 TypeError예요. 아래는 키가 글자라서 \"텀블러\"가 글자 세 개로 쪼개졌어요. 칸은 두 개인데 값이 세 개라 ValueError가 나요. 키가 두 글자였다면 오류 없이 엉뚱한 값이 담겼을 거예요. 키와 값이 같이 필요하면 꼭 .items()를 붙여요." + REAL)
+o.append(caption("딕셔너리를 for에 그대로 넣으면 키만 나와요. 값도 필요하면 .items()를 써요.", 950, 4))
+W("u-error", o, ".items()를 빠뜨렸을 때 나는 오류 두 가지예요. 딕셔너리를 for에 그대로 넣으면 키만 하나씩 나와요. 위는 키가 Product 객체인 경우예요. 객체 하나를 p와 q 둘로 나눌 수 없어서 TypeError가 나요. 아래는 키가 문자열인 경우예요. \"텀블러\"가 한 글자씩 세 개로 나뉘는데 변수는 두 개라서 ValueError가 나요. 키가 두 글자였다면 오류 없이 한 글자씩 담겨서 엉뚱한 값이 출력됐을 거예요. 키와 값이 모두 필요하면 .items()를 써요.")
 
 
 # ---------- part 4: modules ----------
@@ -950,7 +950,7 @@ def paint(g_, i, pre, word, color, order, bg=None):
     return p(f"position:absolute;left:{gx(g_, pre):.1f}px;top:{gtop(g_, i):.1f}px;font-family:{MONO};font-size:{g_['fs']}px;line-height:{g_['lh']:.2f}px;white-space:pre;color:{color};{b}", e(word), MARK(order))
 
 
-o = [sec("m-why")] + head(EB4, "파일을 나누면 찾기, 같이 쓰기, 나눠 일하기가 쉬워요", K4)
+o = [sec("m-why")] + head(EB4, "파일을 나누면 고칠 곳을 찾기 쉽고 충돌이 줄어요", K4)
 BX0, BY0, BW0, BH0 = 96, 230, 520, 340
 o.append(f'<div style="position:absolute;left:{BX0}px;top:{BY0}px;width:{BW0}px;height:{BH0}px;background:{CARD};border:3px solid {GRAY};border-radius:22px;overflow:hidden">'
          + f'<div style="height:58px;background:#EEF0F3;border-bottom:2px solid {LINE};display:flex;align-items:center;padding:0 22px">' + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "shop.py") + '<div style="flex:1"></div>' + p(f"font-size:22px;font-weight:700;color:{GRAY}", "한 파일 139줄") + '</div>'
@@ -966,16 +966,16 @@ for i, (f_, d_, c_, b_, who, wc) in enumerate(FILES2):
 o.append('</div>')
 for i, (f_, d_, c_, b_, who, wc) in enumerate(FILES2):
     o.append(p(f"position:absolute;left:{FXX + 500}px;top:{BY0 + i * 116 + 28}px;font-family:{MONO};font-size:28px;font-weight:700;color:#FFFFFF;background:{wc};border-radius:22px;padding:4px 22px", who, at(4, "fade") + DELAY(i * 100)))
-RS = [("찾기", "상품을 고칠 땐 product.py만 열어요. 139줄을 뒤지지 않아요", K4), ("같이 쓰기", "Product 하나를 cart.py와 main.py가 import해서 같이 써요. 복사하지 않아요", K4), ("나눠 일하기", "터미널과 Git 7강처럼 여럿이 일할 때 각자 다른 파일을 고쳐서 충돌이 줄어요", K4)]
+RS = [("찾기", "상품을 고칠 때는 139줄 대신 35줄짜리 product.py만 열어요", K4), ("같이 쓰기", "cart.py와 main.py가 같은 Product를 import해요. 복사하지 않아도 돼요", K4), ("나눠 일하기", "터미널과 Git 7강처럼 여럿이 일할 때 파일을 나눠 맡으면 충돌이 줄어요", K4)]
 for i, (t_, d_, c_) in enumerate(RS):
     o.append(f'<div{at(2 + i)}{DIM("mw")} style="position:absolute;left:{96 + i * 592}px;top:640px;width:552px;height:300px;display:flex;flex-direction:column;gap:14px;border-top:4px solid {c_};padding-top:22px">'
              + '<div style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(i + 1, c_, 36) + p(f"font-size:34px;font-weight:700;color:{INK}", e(t_)) + '</div>'
              + p(f"font-size:28px;line-height:1.5;color:{INK}", e(d_)) + '</div>')
 o.append(pulse(3, "mw-0"))
-o.append(caption("나눈 파일은 import로 다시 이어서 써요.", 950, 5))
-W("m-why", o, "파일을 나누는 이유는 세 가지예요. 첫째, 찾기 쉬워요. 상품 코드를 고칠 땐 product.py만 열면 되고, 139줄짜리 한 파일을 뒤지지 않아도 돼요. 둘째, 같이 쓸 수 있어요. Product는 cart.py에서도 main.py에서도 필요한데, 복사해 붙이지 않고 import로 불러 써요. 복사해 두면 고칠 때 두 곳을 다 고쳐야 해요. 셋째, 나눠 일하기 좋아요. 터미널과 Git 7강의 팀 레포처럼 kim은 product.py, lee는 cart.py를 맡으면 같은 줄을 동시에 고칠 일이 줄어서 충돌이 덜 나요.", ("p4", "모듈과 import"))
+o.append(caption("나눈 파일은 import로 연결해서 써요.", 950, 5))
+W("m-why", o, "파일을 나누면 좋은 점을 볼게요. 먼저 고칠 곳을 찾기 쉬워요. 상품 코드를 고칠 때 139줄짜리 파일 대신 35줄짜리 product.py만 열면 돼요. 코드를 복사하지 않아도 돼요. Product는 cart.py와 main.py에 모두 필요한데, 복사해 두면 고칠 때마다 두 곳을 다 고쳐야 해요. import로 가져오면 product.py만 고치면 돼요. 여럿이 나눠서 작업하기도 좋아요. 터미널과 Git 7강의 팀 레포처럼 kim은 product.py, lee는 cart.py를 맡으면, 같은 줄을 동시에 고칠 일이 줄어서 충돌도 덜 나요.", ("p4", "모듈과 import"))
 
-o = [sec("m-file")] + head(EB4, "파일 하나가 모듈 하나예요. 이름은 .py를 뺀 부분이에요", K4)
+o = [sec("m-file")] + head(EB4, "파일 하나가 모듈 하나, 이름은 .py를 뺀 부분", K4)
 for i, (f_, c_, b_) in enumerate([("product", CP, CPBG), ("cart", CC, CCBG), ("coupon", CU, CUBG)]):
     y = T + 20 + i * 140
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-family:{MONO};font-size:48px;font-weight:700;line-height:1.4;color:{c_};white-space:pre", e(f_) + f'<span{MARK(1)} style="color:#B8BDC7;text-decoration:line-through;text-decoration-thickness:4px">.py</span>'))
@@ -983,17 +983,17 @@ for i, (f_, c_, b_) in enumerate([("product", CP, CPBG), ("cart", CC, CCBG), ("c
     o.append(p(f"position:absolute;left:720px;top:{y}px;font-family:{MONO};font-size:48px;font-weight:700;line-height:1.4;color:{INK};white-space:pre", "import " + f'<span style="color:{c_}">{e(f_)}</span>', at(2, "fade") + DELAY(200)))
 o.append(p(f"position:absolute;left:96px;top:{T + 470}px;font-size:28px;font-weight:700;color:{SUB}", "터미널과 Git 10강에서 본 import도 같은 문법이에요", at(3, "fade")))
 o.append(p(f"position:absolute;left:96px;top:{T + 520}px;font-family:{MONO};font-size:40px;font-weight:700;line-height:1.4;color:{INK};white-space:pre", "import fastapi", at(3)))
-o.append(tag(520, T + 548, "uv add로 받아 온 남의 모듈", GRAY, 3, size=28))
+o.append(tag(520, T + 548, "uv add로 설치한 모듈", GRAY, 3, size=28))
 o.append(f'<div{at(4)} style="position:absolute;left:1240px;top:{T + 20}px;width:584px;display:flex;flex-direction:column;gap:18px;border-left:4px solid {K4};padding-left:30px">'
          + p(f"font-size:32px;font-weight:700;color:{INK}", "모듈 이름 짓기")
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "영문 소문자와 밑줄(_)로 지어요.")
          + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{GR}", "shop_cart.py")
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "띄어쓰기와 -는 쓸 수 없어요.")
          + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{RED};text-decoration:line-through", "shop-cart.py") + '</div>')
-o.append(caption("실행한 파일과 같은 폴더에 있는 모듈은 이름만 적으면 찾아요.", 950, 5))
-W("m-file", o, "파이썬 파일 하나를 모듈이라고 불러요. 모듈 이름은 파일 이름에서 .py를 뺀 부분이에요. product.py는 product 모듈이라서 import product로 불러요. 터미널과 Git 10강에서 uv add fastapi 뒤에 import fastapi를 쳤던 것도 같은 문법이에요. 그때는 남이 만든 모듈을 받아 왔고, 오늘은 내가 만든 파일을 불러요. import 뒤에는 변수 이름처럼 적어야 해서, 파일 이름은 영문 소문자와 밑줄로 지어요. 띄어쓰기나 -가 들어간 파일은 import할 수 없어요.")
+o.append(caption("실행한 파일과 같은 폴더에 있는 모듈은 이름만 적으면 가져와요.", 950, 5))
+W("m-file", o, "파이썬 파일 하나를 모듈이라고 불러요. 모듈 이름은 파일 이름에서 .py를 뺀 부분이라서, product.py는 import product로 가져와요. 터미널과 Git 10강에서 uv add fastapi 뒤에 import fastapi를 실행했던 것도 같은 문법이에요. 그때는 설치한 모듈을 가져왔고, 오늘은 직접 만든 파일을 가져와요. import 뒤에는 변수 이름으로 쓸 수 있는 이름만 적을 수 있어요. 파일 이름에 띄어쓰기나 -가 들어가면 이 문법으로 import할 수 없으니, 영문 소문자와 밑줄로 지어요.")
 
-o = [sec("m-import")] + head(EB4, "import product는 모듈을 통째로 불러와요", K4)
+o = [sec("m-import")] + head(EB4, "import product로 모듈 전체를 가져와요", K4)
 MI = code_lines("import", "main.py")
 ed, g = editor("mi-ed", "main.py", MI, 96, T, 980, fs=30, color=CM)
 o.append(ed)
@@ -1003,34 +1003,34 @@ o.append(tt)
 o.append(tint(3, g, 3, 1, CM))
 o.append(tint(3, tg, 1, 1, CM, dark=True))
 o.append(modbox("mi-mod", "product", 1200, T + 40, 624, 300, CP, CPBG, attrs=at(1)))
-o.append(fchip("mi-cls", "Product", 1250, T + 110, 300, CP, CARD, attrs=at(1), sub="상품 틀", h=100))
+o.append(fchip("mi-cls", "Product", 1250, T + 110, 300, CP, CARD, attrs=at(1), sub="상품 클래스", h=100))
 o.append(p(f"position:absolute;left:1250px;top:{T + 240}px;font-size:26px;color:{SUB}", "product.py 안의 모든 이름", at(1, "fade")))
-o.append(tag(1200, T + 400, "꺼낼 때는 모듈 이름.안의 이름", CP, 2, lead=False, size=30))
+o.append(tag(1200, T + 400, "모듈 이름, 점, 안에 있는 이름 순서로 적어요", CP, 2, lead=False, size=30))
 o.append(code_big(1200, T + 460, "product.Product(...)", 38, INK, at(2)))
-o.append(tag(1200, T + 560, "어느 파일에서 온 이름인지 코드에 보여요", INK, 2, lead=False, size=28, ex=DELAY(200)))
-o.append(caption("점(.)은 '그 안의'라는 뜻이에요. 객체의 메서드를 부를 때와 같아요.", 950, 4))
-W("m-import", o, "import product는 product.py를 통째로 불러와서 product라는 이름으로 묶어 둬요. 안에 있는 Product를 쓰려면 product.Product처럼 모듈 이름 뒤에 점을 찍고 적어요. 8강에서 함수를 부르고 13강에서 객체의 메서드를 점으로 불렀던 것처럼, 모듈 안의 이름도 점으로 꺼내요. 코드를 읽는 사람은 Product가 product.py에서 왔다는 걸 바로 알 수 있어요. 출력은 Product의 __str__이 만든 한 줄이에요. 15_000은 15000과 같은 숫자예요. 읽기 쉽게 끊어 적은 거예요." + REAL)
+o.append(tag(1200, T + 560, "Product가 어느 파일에 있는지 알 수 있어요", INK, 2, lead=False, size=28, ex=DELAY(200)))
+o.append(caption("객체의 메서드를 호출할 때도 점(.) 뒤에 이름을 적었어요.", 950, 4))
+W("m-import", o, "import product를 실행하면 product.py를 product라는 이름으로 쓸 수 있어요. 안에 있는 Product를 쓰려면 product.Product처럼 모듈 이름 뒤에 점을 찍고 적어요. 13강에서 객체의 메서드를 점으로 호출했던 것과 비슷해요. 모듈 이름이 앞에 있어서 Product가 product.py에 있다는 것도 바로 알 수 있어요. 출력은 Product의 __str__이 만든 한 줄이에요. 15_000은 읽기 쉽게 끊어 적은 것이고 15000과 같은 숫자예요.")
 
-o = [sec("m-from")] + head(EB4, "from product import Product는 하나만 꺼내 와요", K4)
+o = [sec("m-from")] + head(EB4, "from product import Product로 하나만 가져와요", K4)
 MF = code_lines("from", "main.py")
 ed, g = editor("mf-ed", "main.py", MF, 96, T, 980, fs=30, color=CM)
 o.append(ed)
 tt, tg = term("mf-t", [(cmd("from"), out("from"))], 96, int(T + g["h"] + 30), 980, fs=30)
 o.append(tt)
 o.append(modbox("mf-mod", "product", 1200, T + 40, 624, 220, CP, CPBG))
-o.append(fchip("mf-src", "Product", 1250, T + 100, 300, CP, CARD, sub="상품 틀", h=100))
+o.append(fchip("mf-src", "Product", 1250, T + 100, 300, CP, CARD, sub="상품 클래스", h=100))
 o.append(f'<div style="position:absolute;left:1200px;top:{T + 380}px;width:624px;height:250px;background:{CMBG};border:3px solid {CM};border-radius:24px"></div>')
 o.append(p(f"position:absolute;left:1224px;top:{T + 358}px;font-family:{MONO};font-size:28px;font-weight:700;color:#FFFFFF;background:{CM};border-radius:10px;padding:2px 16px", "main.py"))
 o.append(f'<div data-build-in="fly order 1" data-from="mf-src" style="position:absolute;left:1250px;top:{T + 450}px;width:300px;height:100px;background:{CARD};border:3px solid {CP};border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:0 24px">'
-         + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{CP}", "Product") + p(f"font-size:24px;color:{SUB}", "이름만 써요") + '</div>')
+         + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{CP}", "Product") + p(f"font-size:24px;color:{SUB}", "이름만 적어요") + '</div>')
 o.append(lband(1, g, 0, 1, "mark"))
 o.append(lband(2, g, 2, 1, "mark"))
-o.append(tag(gend(g, [MF[0]], 24), gly(g, 0), "Product 하나만 꺼내요", CM, 1, size=28))
+o.append(tag(gend(g, [MF[0]], 24), gly(g, 0), "Product 하나만 가져와요", CM, 1, size=28))
 o.append(paint(g, 2, "tumbler = ", "Product", CP, 2, CPBG))
-o.append(caption("수업 코드 cart.py 1번 줄이 바로 이 모양이에요.", 950, 3))
-W("m-from", o, "from product import Product는 product 모듈에서 Product 하나만 꺼내 와서 main.py에 놓아 둬요. 그래서 product.를 붙이지 않고 Product라고만 써요. 출력은 앞 장과 똑같아요. 수업 코드 cart.py 1번 줄이 바로 이 모양이에요. cart.py는 Product를 여러 번 쓰니까 짧게 부를 수 있는 쪽을 골랐어요." + REAL)
+o.append(caption("수업 코드 cart.py 1번 줄도 이 방법으로 가져와요.", 950, 3))
+W("m-from", o, "from product import Product는 product 모듈에서 Product만 가져와요. 그래서 앞에 product.를 적지 않고 Product라고 써요. 출력은 앞 장과 같아요. 수업 코드 cart.py 1번 줄도 이 방법이에요. 테스트 코드에서 Product를 여러 번 쓰기 때문에 짧게 적는 쪽을 골랐어요.")
 
-o = [sec("m-many")] + head(EB4, "from coupon import COUPONS, discount로 여러 개를 꺼내요", K4)
+o = [sec("m-many")] + head(EB4, "쉼표로 이어서 여러 이름 가져오기", K4)
 CPL = L(COUPON)
 ed, g = editor("mm-ed1", "coupon.py", CPL, 96, T, 900, fs=26, color=CU)
 o.append(ed)
@@ -1049,12 +1049,12 @@ o.append(tt)
 o.append(modbox("mm-mod", "coupon", 1060, T + 330, 764, 170, CU, CUBG, attrs=at(2)))
 o.append(fchip("mm-c1", "COUPONS", 1100, T + 380, 300, CU, CARD, attrs=at(2), h=80))
 o.append(fchip("mm-c2", "discount", 1440, T + 380, 300, OR, CARD, attrs=at(2), h=80))
-o.append(tag(1060, T + 560, "쉼표로 이어서 필요한 것만 꺼내요", K4, 2, lead=False, size=30))
-o.append(tag(1060, T + 620, "딕셔너리 칸도, 함수도 꺼낼 수 있어요", INK, 2, lead=False, size=28, ex=DELAY(200)))
-o.append(caption("없는 쿠폰 HELLO는 get의 기본값 0이 나와요.", 950, 4))
-W("m-many", o, "쿠폰 기능을 coupon.py라는 새 모듈로 만들었어요. 쿠폰 표 딕셔너리 COUPONS와 할인 금액을 돌려주는 함수 discount가 들어 있어요. main.py에서 둘 다 쓰고 싶으면 import 뒤에 쉼표로 이어서 적어요. 같은 색끼리 짝이에요. 꺼낸 이름은 main.py에서 바로 쓸 수 있어요. 없는 쿠폰은 4강에서 배운 get의 기본값 0이 돌아와요." + REAL)
+o.append(tag(1060, T + 560, "쉼표로 이어서 필요한 것만 가져와요", K4, 2, lead=False, size=30))
+o.append(tag(1060, T + 620, "딕셔너리도 함수도 가져올 수 있어요", INK, 2, lead=False, size=28, ex=DELAY(200)))
+o.append(caption("없는 쿠폰 HELLO를 넣으면 get의 기본값 0이 나와요.", 950, 4))
+W("m-many", o, "쿠폰 기능을 coupon.py라는 새 모듈로 만들었어요. 쿠폰 할인표인 딕셔너리 COUPONS와 할인 금액을 반환하는 함수 discount가 들어 있어요. main.py에서 둘 다 쓰려면 import 뒤에 쉼표로 이어 적어요. 두 파일에서 같은 색으로 칠한 이름을 짝지어 보세요. 가져온 이름은 main.py에서 바로 쓸 수 있어요. 할인표에 없는 쿠폰 HELLO를 넣으면 4강에서 배운 get의 기본값 0이 나와요.")
 
-o = [sec("m-as")] + head(EB4, "as로 모듈에 짧은 별명을 붙여요", K4)
+o = [sec("m-as")] + head(EB4, "as로 모듈에 짧은 별명 정하기", K4)
 MA = code_lines("as", "main.py")
 ed, g = editor("ma-ed", "main.py", MA, 96, T, 980, fs=34, color=CM)
 o.append(ed)
@@ -1064,27 +1064,27 @@ tt, tg = term("ma-t", [(cmd("as"), out("as"))], 96, int(T + g["h"] + 30), 980, f
 o.append(tt)
 o.append(modbox("ma-mod", "cp", 1200, T + 40, 624, 200, CU, CUBG, nid="ma-name\" data-start=\"coupon"))
 o.append(text(1, "ma-name", "cp"))
-o.append(p(f"position:absolute;left:1240px;top:{T + 120}px;font-size:28px;color:{SUB}", "coupon.py를 cp라는 이름으로"))
-o.append(tag(1200, T + 330, "이름이 길 때 줄여 불러요", K4, 2, lead=False, size=30))
+o.append(p(f"position:absolute;left:1240px;top:{T + 120}px;font-size:28px;color:{SUB}", "coupon 대신 cp라고 써요"))
+o.append(tag(1200, T + 330, "모듈 이름이 길 때 짧게 줄여요", K4, 2, lead=False, size=30))
 o.append(code_big(1200, T + 390, "import pandas as pd", 34, GRAY, at(2)))
-o.append(tag(1200, T + 460, "나중에 데이터 다룰 때 자주 보는 모양이에요", GRAY, 2, lead=False, size=26, ex=DELAY(200)))
+o.append(tag(1200, T + 460, "나중에 데이터를 다룰 때 자주 봐요", GRAY, 2, lead=False, size=26, ex=DELAY(200)))
 o.append(f'<div{at(3)} style="position:absolute;left:96px;top:800px;width:1728px;display:flex;flex-direction:row;align-items:center;gap:28px;border-top:2px solid {LINE};padding-top:30px">'
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{RED};text-decoration:line-through;text-decoration-thickness:3px;white-space:pre", "from coupon import *")
-         + p(f"font-size:30px;font-weight:700;line-height:1.4;color:{INK}", "*는 모든 이름을 가져와요. 무엇이 들어왔는지 안 보여서 쓰지 않아요.") + '</div>')
-W("m-as", o, "import 뒤에 as를 붙이면 모듈에 별명을 지어 줄 수 있어요. import coupon as cp라고 쓰면 coupon 대신 cp로 불러요. 이름이 길 때 줄이려고 써요. 나중에 데이터를 다룰 때 import pandas as pd 같은 모양을 자주 볼 거예요. 아래 별표 모양은 모듈 안의 모든 이름을 한꺼번에 가져와요. 코드만 보고는 어떤 이름이 들어왔는지 알 수 없고, 내 변수와 이름이 겹치면 덮어써져서 쓰지 않아요." + REAL)
+         + p(f"font-size:30px;font-weight:700;line-height:1.4;color:{INK}", "*는 이름을 모두 가져와요. 어떤 이름인지 코드에서 알 수 없으니 쓰지 마세요.") + '</div>')
+W("m-as", o, "import 뒤에 as를 적으면 모듈에 별명을 정할 수 있어요. import coupon as cp라고 쓰면 그 뒤로는 coupon 대신 cp를 써요. 모듈 이름이 길 때 줄이려고 쓰는데, 나중에 데이터를 다룰 때 보게 될 import pandas as pd가 대표적이에요. 아래의 별표는 모듈 안의 이름을 모두 가져와요. 코드만 보고는 어떤 이름을 가져왔는지 알 수 없고, 앞에서 만든 변수와 이름이 겹치면 그 값을 덮어쓰기 때문에 쓰지 마세요.")
 
-o = [sec("m-table")] + head(EB4, "모양마다 쓰는 법과 고르는 때가 달라요", K4)
-MT = [["import product", "product.Product(...)", "어느 모듈 것인지 보이게"], ["from product import Product", "Product(...)", "하나를 여러 번 쓸 때"],
-      ["from coupon import COUPONS, discount", "discount(\"VIP\")", "몇 개만 골라 쓸 때"], ["import coupon as cp", "cp.discount(\"VIP\")", "모듈 이름이 길 때"], ["from coupon import *", "쓰지 않아요", "무엇이 왔는지 안 보여요"]]
-o += table(96, T + 10, 1728, MT, [700, 480, 500], mono=(0, 1), rh=118, head_=["모양", "쓰는 법", "고르는 때"], fs=30, colors=[INK, None, None])
+o = [sec("m-table")] + head(EB4, "import를 쓰는 다섯 가지 방법", K4)
+MT = [["import product", "product.Product(...)", "모듈 이름을 함께 적고 싶을 때"], ["from product import Product", "Product(...)", "하나를 여러 번 쓸 때"],
+      ["from coupon import COUPONS, discount", "discount(\"VIP\")", "몇 개만 골라 쓸 때"], ["import coupon as cp", "cp.discount(\"VIP\")", "모듈 이름이 길 때"], ["from coupon import *", "쓰지 마세요", "어떤 이름인지 알 수 없어요"]]
+o += table(96, T + 10, 1728, MT, [700, 480, 500], mono=(0, 1), rh=118, head_=["import 문", "쓰는 법", "쓰는 경우"], fs=30, colors=[INK, None, None])
 for i in range(5):
     o.append(spot(1 + i, 96, T + 10 + 52 + i * 118, 1728, 118, pad=4, r=10, dim=0.45))
 o.append(spot_off(6))
 o.append(caption("헷갈리면 수업 코드처럼 from 파일 import 이름부터 써요.", 950, 6))
-W("m-table", o, "import 모양 다섯 가지를 한 표로 모았어요. 어느 모듈 것인지 코드에 드러내고 싶으면 import product, 하나를 여러 번 쓰면 from product import Product예요. 몇 개만 골라 쓰면 쉼표로 이어요. 모듈 이름이 길면 as로 줄여요. 별표는 쓰지 않아요. 오늘 장바구니 프로젝트에서는 수업 코드처럼 from 파일 import 이름 모양을 기본으로 쓰면 돼요.")
+W("m-table", o, "앞에서 본 import 방법을 한 표에 모았어요. 어느 모듈의 이름인지 함께 적고 싶으면 import product를, 이름 하나를 여러 번 쓰면 from product import Product를 써요. 몇 개만 필요하면 쉼표로 이어 적고, 모듈 이름이 길면 as로 줄여요. 별표는 쓰지 마세요. 오늘 프로젝트에서는 수업 코드처럼 from 파일 import 이름을 기본으로 써요.")
 
 o = [sec("m-error")] + head(EB4, "이름이 틀리면 ModuleNotFoundError, ImportError가 나요", K4)
-for k, (sc, why, fixs, y0) in enumerate([("err-typo", "prodcut.py라는 파일이 없어요. 파일 이름의 오타예요", "import product", T),
+for k, (sc, why, fixs, y0) in enumerate([("err-typo", "prodcut.py라는 파일이 없어요. 모듈 이름에 오타가 있어요", "import product", T),
                                          ("err-name", "product.py 안에 소문자 product가 없어요. 대소문자가 달라요", "from product import Product", T + 370)]):
     tt, tg = term(f"me-t{k}", [(cmd(sc), out(sc))], 96, y0, 1728, fs=22, attrs=at(1 + 2 * k) if k else "")
     o.append(tt)
@@ -1095,10 +1095,10 @@ for k, (sc, why, fixs, y0) in enumerate([("err-typo", "prodcut.py라는 파일�
     o.append(f'<div{at(2 + 2 * k)} style="position:absolute;left:96px;top:{y0 + tg["h"] + 20:.0f}px;width:1728px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + p(f"font-size:28px;font-weight:700;color:{INK}", e(why))
              + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK};background:#E6F4EC;border:3px solid {GR};border-radius:12px;padding:6px 18px;white-space:pre", e(fixs)) + '</div>')
-o.append(caption("파일 이름과 대소문자를 먼저 봐요. Did you mean이 보이면 그 이름이 정답 후보예요.", 950, 5))
-W("m-error", o, "import에서 나는 오류 두 가지예요. 위는 모듈 이름에 오타가 있을 때예요. prodcut이라는 모듈을 못 찾았다는 ModuleNotFoundError가 나요. 아래는 모듈은 찾았는데 그 안에 그런 이름이 없을 때예요. 클래스 이름은 대문자 P로 시작하는데 소문자로 적었어요. 파이썬 3.14는 Did you mean으로 비슷한 이름을 알려 줘요. 오류에 적힌 경로는 실습 폴더라서 수강생 화면에서는 다르게 보여요." + REAL)
+o.append(caption("파일 이름과 대소문자를 먼저 확인해요. Did you mean 뒤에 비슷한 이름이 나와요.", 950, 5))
+W("m-error", o, "import에서 자주 나는 오류 두 가지예요. 위는 모듈 이름에 오타가 있는 경우예요. prodcut이라는 모듈을 찾지 못해서 ModuleNotFoundError가 나요. 아래는 모듈은 찾았는데 그 안에 적은 이름이 없는 경우예요. 클래스 이름은 대문자 P로 시작하는데 소문자로 적어서 ImportError가 났어요. 파이썬 3.14는 Did you mean 뒤에 비슷한 이름을 알려 줘요. 오류에 적힌 경로는 실습 폴더의 위치라서 수강생 화면에서는 다르게 보여요.")
 
-o = [sec("m-error2")] + head(EB4, "import product만 하고 Product라고 쓰면 NameError예요", K4)
+o = [sec("m-error2")] + head(EB4, "import product만 하고 Product라고 쓰면 NameError가 나요", K4)
 sc = "err-noname"
 NN = code_lines(sc, "main.py")
 ed, g = editor("mn-ed", "main.py", NN, 96, T, 1000, fs=32, color=CM)
@@ -1110,9 +1110,9 @@ last = out(sc)[-1]
 o.append(underline(1, tg["tx"], tg["tx"] + etw(last.split(":")[0], 24), gly(tg, len(out(sc))) + 18, RED))
 o.append(underline(2, tg["tx"] + etw(last[:last.index("Did")], 24), tg["tx"] + etw(last, 24), gly(tg, len(out(sc))) + 18, OR))
 FY2 = int(tg["top"] + tg["h"] + 44)
-o.append(fixv(96, FY2, 820, "", "product.Product(...)", 3, size=30, label="고치기 1: 점을 찍어 써요"))
-o.append(fixv(960, FY2, 864, "", "from product import Product", 4, size=30, label="고치기 2: 맨 위를 바꿔요"))
-W("m-error2", o, "import product는 모듈을 product라는 이름으로 불러올 뿐, Product라는 이름을 main.py에 놓아 주지 않아요. 그래서 Product라고만 쓰면 그런 이름이 없다는 NameError가 나요. 파이썬이 Did you mean: 'product'?로 힌트를 줘요. 고치는 방법은 둘이에요. product.Product로 점을 찍어 쓰거나, 맨 위를 from product import Product로 바꿔요." + REAL)
+o.append(fixv(96, FY2, 820, "", "product.Product(...)", 3, size=30, label="고치기 1: 모듈 이름까지 적어요"))
+o.append(fixv(960, FY2, 864, "", "from product import Product", 4, size=30, label="고치기 2: import 줄을 바꿔요"))
+W("m-error2", o, "import product로 가져오면 main.py에는 product라는 모듈 이름만 생기고 Product라는 이름은 생기지 않아요. 그래서 Product라고만 쓰면 그런 이름이 없다는 NameError가 나요. Did you mean: 'product'?는 비슷한 이름이 있다고 알려 주는 말인데, 소문자로 바꾼다고 해결되지는 않아요. product.Product처럼 모듈 이름까지 적거나, 맨 위를 from product import Product로 바꿔요.")
 
 # ---------- part 5: __name__ ----------
 o = [sec("n-leak")] + head(EB5, "cart.py를 import했더니 테스트 출력이 먼저 나와요", K5)
@@ -1123,7 +1123,7 @@ TL = rng(CL, 94, 104)
 ed2, g2 = editor("nl-ed2", "cart.py", TL, 96, int(T + g["h"] + 30), 760, fs=22, start=94, color=CC)
 o.append(ed2)
 o.append(ibox(2, g2, 0, 0, len(TL) - 1, RED))
-o.append(tag(96, g2["top"] + g2["h"] + 34, "if 없이 파일 맨 아래에 그냥 있어요", RED, 2, lead=False, size=26))
+o.append(tag(96, g2["top"] + g2["h"] + 34, "if 없이 파일 맨 아래에 적혀 있어요", RED, 2, lead=False, size=26))
 LO = out("leak")
 TH = 1000 - T
 tt, tg = term("nl-t", [(cmd("leak"), LO)], 900, T, 924, fs=22, h=TH, inner="nl-in", attrs=at(1))
@@ -1134,7 +1134,7 @@ shift = int((len(LO) + 1 - vis) * tg["lh"]) + 8
 o.append(f'<div{at(2, "fade")} style="position:absolute;left:908px;top:{gtop(tg, 1):.0f}px;width:908px;height:{(len(LO) - 1) * tg["lh"]:.0f}px;background:{RED}30;border-radius:8px"></div>' if False else "")
 o.append(pan(3, "nl-in", -shift))
 o.append(p(f"position:absolute;left:1120px;top:{T + TH - 64}px;font-size:26px;font-weight:700;color:#FFFFFF;background:{GR};border-radius:10px;padding:4px 16px", "← main.py의 첫 출력은 맨 끝", at(3, "fade") + DELAY(1800)))
-W("n-leak", o, "main.py에서 from cart import Cart 한 줄만 적고 실행했어요. 그런데 cart.py 맨 아래의 테스트 코드가 먼저 실행돼서 장바구니 출력이 줄줄이 나와요. import는 그 파일을 위에서부터 한 번 실행해서 이름을 만들어요. 그래서 파일 맨 아래에 그냥 적어 둔 코드도 같이 실행돼요. main.py의 첫 출력은 터미널 맨 끝에 가서야 보여요. 다음 장에서 파이썬이 '직접 실행'과 'import'를 어떻게 구별하는지 봐요." + REAL, ("p5", '__name__ == "__main__"'))
+W("n-leak", o, "main.py에는 from cart import Cart와 출력하는 줄, 장바구니를 만드는 줄만 있어요. 그런데 실행하면 cart.py 맨 아래의 테스트 코드가 먼저 실행돼서 테스트 주문 내역이 나와요. import가 cart.py를 위에서부터 한 번 실행하기 때문이에요. 이때 클래스를 정의하는 코드뿐 아니라 맨 아래에 적어 둔 코드도 함께 실행돼요. main.py가 출력한 줄은 터미널 맨 끝에 있어요. 이 출력을 막으려면 파일을 직접 실행했는지 import했는지 코드에서 구별해야 해요.", ("p5", '__name__ == "__main__"'))
 
 o = [sec("n-name")] + head(EB5, "직접 실행한 파일만 __name__이 \"__main__\"이에요", K5)
 NM = code_lines("name", "main.py")
@@ -1155,8 +1155,8 @@ o.append(p(f"position:absolute;left:{tg2['tx'] + etw(v2[:v2.rindex('cart')], 26)
 o.append(zoom(2, 1060, tg2["top"], 764, tg2["h"]))
 o.append(zoom_off(3))
 TY3 = int(tg2["top"] + tg2["h"] + 50)
-o += table(96, max(TY3, int(g2["top"] + g2["h"] + 50)), 1728, [["uv run cart.py로 직접 실행", '"__main__"'], ["다른 파일이 import로 부름", '"cart" (모듈 이름)']], [900, 700], mono=(1,), order0=3, rh=84, head_=["cart.py가 실행된 방법", "cart.py의 __name__"], fs=30)
-W("n-name", o, "파이썬은 파일마다 __name__이라는 이름을 하나씩 만들어 둬요. cart.py 맨 아래에 __name__을 찍는 줄을 넣고 두 번 실행해 봤어요. uv run cart.py로 직접 실행하면 __name__은 \"__main__\"이에요. uv run main.py로 실행하면 main.py가 \"__main__\"이 되고, import로 불려 온 cart.py는 자기 모듈 이름 \"cart\"가 돼요. 이 차이로 직접 실행한 건지, import로 불린 건지 구별할 수 있어요." + REAL)
+o += table(96, max(TY3, int(g2["top"] + g2["h"] + 50)), 1728, [["uv run cart.py로 직접 실행", '"__main__"'], ["다른 파일에서 import", '"cart" (모듈 이름)']], [900, 700], mono=(1,), order0=3, rh=84, head_=["cart.py가 실행된 방법", "cart.py의 __name__"], fs=30)
+W("n-name", o, "파이썬은 파일마다 __name__이라는 변수를 만들어요. 값을 보려고 cart.py 맨 아래에 __name__을 출력하는 줄을 넣고 두 가지 방법으로 실행했어요. uv run cart.py로 직접 실행하면 __name__은 \"__main__\"이에요. uv run main.py로 실행하면 main.py의 __name__이 \"__main__\"이 되고, import한 cart.py의 __name__은 모듈 이름인 \"cart\"가 돼요. 이 값을 보면 직접 실행했는지 import했는지 구별할 수 있어요.")
 
 o = [sec("n-fix")] + head(EB5, "테스트 코드는 if __name__ == \"__main__\": 안에 넣어요", K5)
 GT = rng(GL, len(L(CART_BODY)) + 3, len(GL))
@@ -1168,17 +1168,17 @@ o.append(ibox(1, g, 4, gi + 1, len(GT) - 1, K5))
 o.append(tag(gend(g, [GT[gi]], 24), gly(g, gi), "직접 실행할 때만 True", K5, 1, size=26))
 t1, tg1 = term("nf-t1", [(cmd("guarded", 0), out("guarded", 0))], 1060, T, 764, fs=24, attrs=at(2))
 o.append(t1)
-o.append(tag(1060, int(tg1["top"] + tg1["h"] + 36), "import할 때는 테스트가 안 돌아요", GR, 2, lead=False, size=26))
+o.append(tag(1060, int(tg1["top"] + tg1["h"] + 36), "import할 때는 테스트가 실행되지 않아요", GR, 2, lead=False, size=26))
 t2, tg2 = term("nf-t2", [(cmd("guarded", 1), out("guarded", 1))], 1060, int(tg1["top"] + tg1["h"] + 80), 764, fs=19, attrs=at(3))
 o.append(t2)
-o.append(p(f"position:absolute;left:96px;top:{int(g['top'] + g['h'] + 40)}px;width:900px;font-size:28px;line-height:1.5;color:{INK}", "완성 파일 product.py는 26번 줄에 이미 이 줄이 있어요. 내 product.py에는 테스트 코드가 없으니 넣을 것도 없어요.", at(4)))
+o.append(p(f"position:absolute;left:96px;top:{int(g['top'] + g['h'] + 40)}px;width:900px;font-size:28px;line-height:1.5;color:{INK}", "완성 파일 product.py에는 26번 줄에 이미 있어요. 실습에서 만든 product.py에는 테스트 코드가 없으니 그대로 둬요.", at(4)))
 ed3, g3 = editor("nf-ed3", "product.py", [PL[25]], 96, int(g['top'] + g['h'] + 150), 900, fs=26, start=26, color=CP, attrs=at(4))
 o.append(ed3)
-W("n-fix", o, "테스트 코드를 if __name__ == \"__main__\": 아래로 4칸 들여 넣었어요. cart.py를 직접 실행하면 __name__이 \"__main__\"이라 조건이 True가 되고 테스트가 돌아요. main.py가 import하면 __name__이 \"cart\"라서 False가 되고 건너뛰어요. 오른쪽 위 터미널처럼 main.py의 출력만 깔끔하게 나와요. 완성 파일 product.py는 26번 줄에 이미 이 줄이 있어요. 실습에서 만든 내 product.py에는 테스트 코드가 없으니 넣을 것도 없어요. 파일을 import할 일이 있으면 테스트 코드는 언제나 이 안에 둬요. 슬라이드의 테스트 코드는 담고 보여 주는 부분만 남겨 짧게 줄였어요." + REAL)
+W("n-fix", o, "테스트 코드를 if __name__ == \"__main__\": 아래에 4칸 들여썼어요. cart.py를 직접 실행하면 __name__이 \"__main__\"이라 조건이 True이고 테스트가 실행돼요. main.py에서 import하면 __name__이 \"cart\"라서 조건이 False이고 테스트를 건너뛰어요. 그래서 오른쪽 위 터미널에는 main.py의 출력만 나와요. 다른 파일에서 import할 파일이라면 테스트 코드는 이 조건 안에 넣어요. 완성 파일 product.py에는 26번 줄에 이미 이 조건이 있어요. 실습에서 만든 product.py에는 테스트 코드가 없으니 추가하지 않아도 돼요. 슬라이드의 cart.py 테스트 코드는 상품을 담고 출력하는 부분만 남겨 짧게 줄였어요.")
 
 
 # ---------- part 6: practice ----------
-o = [sec("x-shop")] + head(EB6, "main.py에서 상품과 장바구니를 불러 주문해요", K6)
+o = [sec("x-shop")] + head(EB6, "main.py에서 상품과 장바구니를 가져와 주문하기", K6)
 XS = L(MAIN_SHOP)
 ed, g = editor("xs-ed", "main.py", XS, 96, T, 920, fs=25, color=CM)
 o.append(ed)
@@ -1194,15 +1194,15 @@ o.append(tag(gend(g, [XS[pi]], 24), gly(g, pi), "재고 0이라 품절", RED, 2,
 ci = XS.index("cart.checkout()")
 o.append(tint(3, g, ci, 1, GR))
 o.append(tint(3, tg, 4, 9, GR, dark=True))
-o.append(tag(gend(g, [XS[ci]], 24), gly(g, ci), "영수증을 찍어요", GR, 3, size=26))
+o.append(tag(gend(g, [XS[ci]], 24), gly(g, ci), "주문 내역을 출력해요", GR, 3, size=26))
 ti = XS.index("print(tumbler)")
 o.append(tint(4, g, ti, 2, BL))
 o.append(tint(4, tg, len(XO) - 1, 2, BL, dark=True))
 o.append(tag(tg["left"], int(tg["top"] + tg["h"] + 36), "텀블러 재고가 10개에서 8개로 줄었어요", BL, 4, lead=False, size=26))
-o.append(caption("상품은 product.py, 장바구니는 cart.py, 주문은 main.py가 맡아요.", 950, 5))
-W("x-shop", o, "이제 main.py에서 두 모듈을 불러 실제로 주문해 봐요. 맨 위 두 줄로 Product와 Cart를 꺼내 와요. 텀블러 2개와 이어폰 1개는 담기고, 재고가 0인 마우스패드는 품절이라 안 담겨요. checkout()이 영수증을 찍고 재고를 줄여서, 마지막에 텀블러 재고가 10개에서 8개가 됐어요. cart.py는 테스트 코드를 if __name__ 안에 넣은 판이라 테스트 출력이 섞이지 않아요. 상품 번호 1, 2는 15강에서 배운 클래스 변수 next_id가 매겨 줬어요." + REAL, ("p6", "실습"))
+o.append(caption("상품은 product.py, 장바구니는 cart.py, 주문은 main.py에 적어요.", 950, 5))
+W("x-shop", o, "main.py에서 두 모듈을 가져와 주문해 봐요. 맨 위 두 줄에서 Product와 Cart를 가져와요. 텀블러 2개와 이어폰 1개는 담기고, 재고가 0인 마우스패드는 품절이라 담기지 않아요. checkout()이 주문 내역을 출력하고 재고를 줄여서, 마지막에 출력한 텀블러 재고는 10개에서 8개가 됐어요. cart.py는 테스트 코드를 if __name__ 안에 넣은 파일이라 테스트 출력이 섞이지 않아요. 상품 번호 1, 2는 15강에서 배운 클래스 변수 next_id로 매겼어요.", ("p6", "실습"))
 
-o = [sec("x-coupon")] + head(EB6, "coupon.py를 더해 세 가지를 한 번에 써요", K6)
+o = [sec("x-coupon")] + head(EB6, "coupon.py를 추가해 쿠폰 할인 적용하기", K6)
 XC = L(MAIN_COUPON)
 ed, g = editor("xc-ed", "main.py", XC, 96, T, 950, fs=24, color=CM)
 o.append(ed)
@@ -1228,16 +1228,16 @@ for i, (a_, b_, c_) in enumerate(TP):
     o.append(f'<div style="position:absolute;left:{96 + i * 592}px;top:{int(g["top"] + g["h"] + 40)}px;width:552px;display:flex;flex-direction:column;gap:8px;border-top:4px solid {c_};padding-top:14px">'
              + p(f"font-size:28px;font-weight:700;color:{c_}", e(a_)) + p(f"font-family:{MONO if b_.isascii() else SANS};font-size:22px;font-weight:700;color:{INK};white-space:pre", e(b_)) + '</div>')
 o.append('</div>')
-W("x-coupon", o, "마지막으로 앞 장의 coupon.py를 더해 쿠폰을 써요. main.py 맨 위에서 세 모듈을 불러와요. 쿠폰 목록은 COUPONS.items()로 코드와 할인 금액을 한 쌍씩 꺼내서 찍어요. 텀블러 3개는 45,000원이라 배송비가 없고, VIP 쿠폰 5,000원을 빼서 40,000원이에요. 아래 세 칸처럼 오늘 본 세 가지가 이 짧은 파일에 다 들어 있어요. 직접 쿠폰을 하나 더 넣고, discount에 그 코드를 넘겨 보세요." + REAL)
+W("x-coupon", o, "마지막으로 coupon.py를 추가해 쿠폰을 써요. main.py 맨 위에서 세 모듈을 가져오고, COUPONS.items()로 쿠폰 코드와 할인 금액을 한 쌍씩 꺼내 출력해요. 텀블러 3개는 45,000원이라 배송비가 없고, VIP 쿠폰 5,000원을 빼면 40,000원이에요. 아래에 적은 것처럼 이 예제에는 들여쓰기, items(), import가 모두 나와요. 직접 해 볼 때는 쿠폰을 하나 더 추가하고, discount에 그 쿠폰 코드를 넣어 보세요.")
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
-TR = [("IndentationError: expected an indented block", "콜론 다음 줄이 안으로 안 들어갔어요", "4칸 넣기"),
-      ("IndentationError: unindent does not match ...", "위 줄들과 칸 수가 안 맞아요", "Tab, Shift+Tab"),
-      ("TypeError: cannot unpack non-iterable Product object", "딕셔너리를 .items() 없이 돌았어요", ".items()"),
+TR = [("IndentationError: expected an indented block", "콜론 다음 줄을 들여쓰지 않았어요", "4칸 들여쓰기"),
+      ("IndentationError: unindent does not match ...", "위 줄들과 칸 수가 맞지 않아요", "Tab, Shift+Tab"),
+      ("TypeError: cannot unpack non-iterable Product object", "for에 딕셔너리를 .items() 없이 넣었어요", ".items()"),
       ("ModuleNotFoundError: No module named ...", "파일 이름 오타이거나 모듈 파일이 다른 폴더에 있어요", "파일 이름 확인"),
       ("error: Failed to spawn: main.py", "터미널이 프로젝트 폴더 밖에 있어요", "cd ~/shopping-cart"),
-      ("ImportError: cannot import name ...", "모듈 안에 그 이름이 없어요. 대소문자", "Did you mean"),
+      ("ImportError: cannot import name ...", "모듈 안에 그 이름이 없어요. 대소문자를 확인해요", "Did you mean"),
       ("import했더니 테스트 출력이 나와요", "테스트 코드가 if __name__ 밖에 있어요", 'if __name__ == "__main__":')]
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (q, a_, c_) in enumerate(TR):
@@ -1246,13 +1246,13 @@ for i, (q, a_, c_) in enumerate(TR):
              + '<div style="flex:1;display:flex;flex-direction:column;gap:2px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(q)) + p(f"font-size:24px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:24px;' if c_.replace(',', '').replace(' ', '').isascii() else 'font-size:25px;'}font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;padding:6px 18px;border-radius:12px;white-space:pre", e(c_)) + '</div>')
 o.append('</div>')
-o.append(caption("uv run은 프로젝트 폴더(shopping-cart) 안에서 쳐요.", 920, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번과 2번은 들여쓰기예요. 오류에 나온 줄 번호로 가서 위 줄과 칸을 맞춰요. 3번은 딕셔너리를 .items() 없이 돌았을 때예요. 4번과 6번은 import 이름이 틀렸을 때예요. 파이썬은 실행한 파일이 있는 폴더에서 모듈을 찾으니, 4번이 나면 두 파일이 같은 폴더에 있는지도 봐요. 5번은 실행할 파일을 못 찾은 거예요. 터미널을 프로젝트 폴더로 옮겨요. 7번은 오류는 없지만 테스트 출력이 섞이는 경우예요.", ("trouble", "정리"))
+o.append(caption("uv run은 프로젝트 폴더(shopping-cart) 안에서 실행해요.", 920, 2))
+W("trouble", o, "오늘 자주 만나는 문제를 모았어요. 1번과 2번은 들여쓰기 오류예요. 오류에 나온 줄 번호로 가서 위 줄과 칸 수를 맞춰요. 3번은 for에 딕셔너리를 .items() 없이 넣은 경우예요. 4번과 6번은 import에 적은 이름이 틀린 경우예요. 파이썬은 실행한 파일이 있는 폴더에서 모듈을 찾으니, 4번이 나면 두 파일이 같은 폴더에 있는지도 확인해요. 5번은 실행할 파일을 찾지 못한 경우라서 터미널에서 프로젝트 폴더로 이동하면 돼요. 7번은 오류 메시지 없이 테스트 출력이 섞이는 경우예요. 테스트 코드를 if __name__ == \"__main__\": 안에 넣어요.", ("trouble", "정리"))
 
-o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
-CH = [[("콜론(:) 다음 줄", "4칸 더 들어가서 그 상자 안", K2), ("Tab / Shift+Tab", "고른 줄을 4칸 안으로, 밖으로", K2), ("a, b = (1, 2)", "튜플을 두 칸에 나눠 담기", K3), ("for p, q in d.items():", "키와 값을 한 쌍씩 꺼내기", K3)],
-      [("import product", "product.Product(...)로 쓰기", K4), ("from product import Product", "Product(...)로 바로 쓰기", K4), ("from coupon import A, B", "쉼표로 여러 개, as로 별명", K4), ('if __name__ == "__main__":', "직접 실행할 때만 테스트", K5)]]
+CH = [[("콜론(:) 다음 줄", "4칸 들여써서 블록 만들기", K2), ("Tab / Shift+Tab", "고른 줄을 4칸 안으로, 밖으로", K2), ("a, b = (1, 2)", "튜플을 두 변수에 나눠 담기", K3), ("for p, q in d.items():", "키와 값을 한 쌍씩 꺼내기", K3)],
+      [("import product", "product.Product(...)로 쓰기", K4), ("from product import Product", "Product(...)로 바로 쓰기", K4), ("from coupon import A, B", "쉼표로 여러 개 가져오기", K4), ('if __name__ == "__main__":', "직접 실행할 때만 테스트", K5)]]
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for col, items in enumerate(CH):
     for i, (k, d, c) in enumerate(items):
@@ -1260,15 +1260,14 @@ for col, items in enumerate(CH):
                  + p(f"{'font-family:' + MONO + ';' if k.isascii() else ''}font-size:32px;font-weight:700;color:{c};white-space:pre", e(k))
                  + p(f"font-size:28px;color:{INK}", e(d)) + '</div>')
 o.append('</div>')
-o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "파일 안은 들여쓰기로, 파일 사이는 import로 나눠요.", at(2)))
-o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "다음 미니 프로젝트에서도 파일을 나누고 import로 이어 붙여요.", at(2)))
-W("cheatsheet", o, "이번 챕터를 한 장에 모았어요. 들여쓰기는 콜론 다음 줄을 4칸 넣어 상자를 만들고, VS Code에서는 Tab과 Shift+Tab으로 맞춰요. 딕셔너리는 .items()로 키와 값을 한 쌍씩 꺼내고, for 옆 이름 두 칸에 나눠 담아요. 파일은 역할마다 나누고 import로 이어요. import할 파일의 테스트 코드는 if __name__ == \"__main__\": 안에 둬요. 장바구니에 기능을 더할 때도 새 파일을 만들어 import로 붙여 보세요.")
+o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "들여쓰기로 블록을 구분하고, import로 다른 파일의 코드를 가져와요.", at(2)))
+W("cheatsheet", o, "오늘 배운 문법을 한 장에 모았어요. 콜론 다음 줄은 4칸 들여써서 블록을 만들고, VS Code에서는 Tab과 Shift+Tab으로 칸을 맞춰요. 딕셔너리는 .items()로 키와 값을 한 쌍씩 꺼내 변수 두 개에 나눠 담아요. 코드는 상품, 장바구니처럼 하는 일에 따라 파일로 나누고 import로 연결해요. import할 파일의 테스트 코드는 if __name__ == \"__main__\": 안에 넣어요.")
 
-finish([(K1, "왜 필요한가", "자주 막히는 세 곳, 프로젝트 안의 위치", "w-why", "w-big"),
-        (K2, "들여쓰기는 상자", "상자 안의 상자, for 안과 밖, return, 오류, Tab", "i-box", "i-keys"),
-        (K3, "for p, q in items()", "튜플 나눠 담기, 한 쌍씩, 긴 방법, 합계, 오류", "u-tuple", "u-error"),
-        (K4, "모듈과 import", "나누는 이유, import 모양 다섯 가지, 오류", "m-why", "m-error2"),
-        (K5, "if __name__", "섞여 나오는 테스트 출력, __name__, 고치기", "n-leak", "n-fix"),
-        (K6, "실습", "main.py에서 주문하기, 쿠폰 모듈 더하기", "x-shop", "x-coupon")],
-       "여섯 파트로 나눴어요. 1파트는 장바구니 코드에서 막히는 세 곳과 큰 그림이에요. 2파트는 들여쓰기, 3파트는 items()와 for p, q예요. 4파트는 파일을 나누는 이유와 import 쓰는 법, 5파트는 import할 때 섞여 나오는 테스트 출력을 막는 법이에요. 6파트에서 main.py로 주문하고 쿠폰 모듈을 더해요.",
+finish([(K1, "왜 필요한가", "자주 막히는 세 곳과 그 문법을 쓰는 파일", "w-why", "w-big"),
+        (K2, "들여쓰기와 블록", "블록 안의 블록, for 안과 밖, return, 오류, Tab", "i-box", "i-keys"),
+        (K3, "for p, q in items()", "튜플 나눠 담기, 한 쌍씩 꺼내기, 합계, 오류", "u-tuple", "u-error"),
+        (K4, "모듈과 import", "나누는 이유, import 다섯 가지, 오류", "m-why", "m-error2"),
+        (K5, "if __name__", "테스트 출력이 먼저 나오는 이유와 고치는 방법", "n-leak", "n-fix"),
+        (K6, "실습", "main.py에서 주문하기, 쿠폰 모듈 추가하기", "x-shop", "x-coupon")],
+       "1파트에서는 장바구니 코드에서 자주 막히는 세 곳을 보고, 그 문법을 어느 파일에서 쓰는지 확인해요. 2파트는 들여쓰기, 3파트는 items()와 for p, q예요. 4파트에서는 파일을 나누는 이유와 import 쓰는 법을, 5파트에서는 import할 때 테스트 코드가 실행되지 않게 하는 방법을 배워요. 6파트에서는 main.py에서 주문하고 쿠폰 모듈을 추가해요.",
        "미니 프로젝트: 장바구니 만들기")

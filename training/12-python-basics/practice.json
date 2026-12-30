@@ -11,7 +11,7 @@
     "14000"
    ],
    "page": 3,
-   "title": "숫자만 적으면 무슨 계산인지 잊어요",
+   "title": "숫자만 적으면 무슨 계산인지 알기 어려워요",
    "part": "들어가기"
   },
   {
@@ -22,7 +22,7 @@
     "6000"
    ],
    "page": 3,
-   "title": "숫자만 적으면 무슨 계산인지 잊어요",
+   "title": "숫자만 적으면 무슨 계산인지 알기 어려워요",
    "part": "들어가기"
   },
   {
@@ -54,7 +54,7 @@
     "나이: 25"
    ],
    "page": 7,
-   "title": "넣은 값은 두 가지 방법으로 봐요",
+   "title": "값을 확인하는 방법은 두 가지예요",
    "part": "1. 변수에 값 넣기"
   },
   {
@@ -137,7 +137,7 @@
     "<class 'str'>"
    ],
    "page": 13,
-   "title": "타입은 이름이 아니라 값을 따라가요",
+   "title": "넣은 값이 바뀌면 타입도 바뀌어요",
    "part": "2. 변수 타입"
   },
   {
@@ -151,7 +151,7 @@
     "251"
    ],
    "page": 14,
-   "title": "따옴표 하나로 숫자가 글자가 돼요",
+   "title": "25와 \"25\"는 타입이 달라요",
    "part": "2. 변수 타입"
   },
   {
@@ -177,7 +177,7 @@
    ],
    "err": true,
    "page": 16,
-   "title": "숫자로 못 읽는 글자는 ValueError가 나요",
+   "title": "정수로 바꿀 수 없으면 ValueError가 나요",
    "part": "2. 변수 타입"
   },
   {
@@ -189,7 +189,7 @@
    ],
    "err": true,
    "page": 16,
-   "title": "숫자로 못 읽는 글자는 ValueError가 나요",
+   "title": "정수로 바꿀 수 없으면 ValueError가 나요",
    "part": "2. 변수 타입"
   },
   {
@@ -277,7 +277,7 @@
     "6"
    ],
    "page": 22,
-   "title": "같은 순위끼리는 왼쪽부터 풀어요",
+   "title": "순위가 같으면 왼쪽부터 계산해요",
    "part": "3. 사칙연산"
   },
   {
@@ -288,7 +288,7 @@
     "6"
    ],
    "page": 23,
-   "title": "섞여 있으면 한 계단씩 풀어요",
+   "title": "섞인 식은 한 단계씩 계산해요",
    "part": "3. 사칙연산"
   },
   {
@@ -354,7 +354,7 @@
     "'kimlee'"
    ],
    "page": 27,
-   "title": "글자에도 + 와 * 를 써요",
+   "title": "문자열에도 + 와 * 를 써요",
    "part": "3. 사칙연산"
   },
   {
@@ -365,7 +365,7 @@
     "'hahaha'"
    ],
    "page": 27,
-   "title": "글자에도 + 와 * 를 써요",
+   "title": "문자열에도 + 와 * 를 써요",
    "part": "3. 사칙연산"
   },
   {
@@ -376,7 +376,7 @@
     "'33'"
    ],
    "page": 27,
-   "title": "글자에도 + 와 * 를 써요",
+   "title": "문자열에도 + 와 * 를 써요",
    "part": "3. 사칙연산"
   },
   {
@@ -388,7 +388,7 @@
    ],
    "err": true,
    "page": 27,
-   "title": "글자에도 + 와 * 를 써요",
+   "title": "문자열에도 + 와 * 를 써요",
    "part": "3. 사칙연산"
   },
   {
@@ -411,7 +411,7 @@
     "512"
    ],
    "page": 20,
-   "title": "거듭제곱끼리는 오른쪽부터 풀어요",
+   "title": "거듭제곱끼리는 오른쪽부터 계산해요",
    "part": "3. 사칙연산"
   },
   {
@@ -427,7 +427,7 @@
     "False"
    ],
    "page": 28,
-   "title": "비교하면 답은 True 아니면 False예요",
+   "title": "비교한 결과는 True 아니면 False예요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -438,7 +438,7 @@
     "False"
    ],
    "page": 29,
-   "title": "= 하나는 넣기, == 두 개는 묻기",
+   "title": "= 는 값을 넣고, == 는 비교해요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -449,7 +449,7 @@
     "30"
    ],
    "page": 29,
-   "title": "= 하나는 넣기, == 두 개는 묻기",
+   "title": "= 는 값을 넣고, == 는 비교해요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -534,7 +534,7 @@
     "True"
    ],
    "page": 35,
-   "title": "계산, 비교, not, and, or 순서로 풀어요",
+   "title": "계산, 비교, not, and, or 순서로 처리해요",
    "part": "4. 비교와 논리연산"
   },
   {
@@ -559,26 +559,26 @@
   {
    "id": "r7c1",
    "chain": "r7",
-   "code": "americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\npaid = 20000\nprint(\"합계:\", total)\nprint(\"잔돈:\", paid - total)",
+   "code": "note = 4500\npen = 5000\ntotal = note * 2 + pen\ngift = 20000\nprint(\"합계:\", total)\nprint(\"잔액:\", gift - total)",
    "expect": [
     "합계: 14000",
-    "잔돈: 6000"
+    "잔액: 6000"
    ],
    "page": 36,
-   "title": "가격에 이름을 붙이면 한 줄만 고쳐요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "title": "가격이 올라도 한 줄만 고쳐요",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c2",
    "chain": "r7",
-   "code": "americano = 4800\ntotal = americano * 2 + latte\nprint(\"합계:\", total)\nprint(\"잔돈:\", paid - total)",
+   "code": "note = 4800\ntotal = note * 2 + pen\nprint(\"합계:\", total)\nprint(\"잔액:\", gift - total)",
    "expect": [
     "합계: 14600",
-    "잔돈: 5400"
+    "잔액: 5400"
    ],
    "page": 36,
-   "title": "가격에 이름을 붙이면 한 줄만 고쳐요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "title": "가격이 올라도 한 줄만 고쳐요",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c3",
@@ -590,8 +590,8 @@
     "남는 돈: 2"
    ],
    "page": 37,
-   "title": "글자로 온 수량을 숫자로 바꿔 나눠 내요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "title": "문자열로 들어온 수량을 숫자로 바꿔요",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c4",
@@ -602,21 +602,21 @@
    ],
    "err": true,
    "page": 37,
-   "title": "글자로 온 수량을 숫자로 바꿔 나눠 내요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "title": "문자열로 들어온 수량을 숫자로 바꿔요",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r7c5",
    "chain": "r7",
-   "code": "is_member = False\nhas_coupon = True\ntotal = 18500\nsize_up = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint(\"사이즈 업:\", size_up)\nprint(\"할인:\", discount)\nprint(\"비회원:\", not is_member)",
+   "code": "is_member = False\nhas_coupon = True\ntotal = 18500\nfree_ship = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint(\"무료 배송:\", free_ship)\nprint(\"할인:\", discount)\nprint(\"비회원:\", not is_member)",
    "expect": [
-    "사이즈 업: True",
+    "무료 배송: True",
     "할인: False",
     "비회원: True"
    ],
    "page": 38,
-   "title": "사이즈 업과 할인 조건을 and, or로 적어요",
-   "part": "5. 카페 주문으로 풀어 보기"
+   "title": "무료 배송과 할인 조건을 and, or로 적어요",
+   "part": "5. 쇼핑몰 주문으로 풀어 보기"
   },
   {
    "id": "r8c1",
@@ -646,14 +646,14 @@
   {
    "id": "r10c1",
    "chain": "r10",
-   "code": "americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\nprint(\"합계:\", total)",
+   "code": "note = 4500\npen = 5000\ntotal = note * 2 + pen\n\n# 가격이 올랐어요\nnote = 4800\nprint(\"합계:\", total)",
    "expect": [
     "합계: 14600"
    ],
    "page": 36,
    "title": "직접 고치기 · 오른 가격으로 합계 다시 구하기",
-   "part": "5. 카페 주문으로 풀어 보기",
-   "diff": "가격을 4800원으로 바꿨는데 합계는 14000 그대로예요. 코드를 고쳐서 합계: 14600이 나오게 만들어 보세요. 비교를 누르면 고친 뒤에 나와야 할 출력이 보여요."
+   "part": "5. 쇼핑몰 주문으로 풀어 보기",
+   "diff": "가격을 4800원으로 바꿨는데도 합계가 14000으로 나와요. 합계: 14600이 나오도록 코드를 고쳐 보세요. 비교를 누르면 고친 뒤에 나와야 할 출력이 보여요."
   }
  ]
 }

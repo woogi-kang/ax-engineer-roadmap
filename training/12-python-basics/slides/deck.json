@@ -73,8 +73,8 @@
       "description": "비교와 논리연산",
       "start": "compare"
     },
-    "cafe": {
-      "description": "카페 주문으로 풀어 보기",
+    "shop": {
+      "description": "쇼핑몰 주문으로 풀어 보기",
       "start": "ex-order"
     },
     "trouble": {

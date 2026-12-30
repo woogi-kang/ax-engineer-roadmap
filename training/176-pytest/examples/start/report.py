@@ -15,23 +15,23 @@ def read_orders(lines):
     return orders, bad
 
 
-def sales_by_menu(orders):
+def sales_by_product(orders):
     sales = {}
-    for menu, price, qty in orders:
-        sales[menu] = sales.get(menu, 0) + price * qty
+    for product, price, qty in orders:
+        sales[product] = sales.get(product, 0) + price * qty
     return sales
 
 
 def at_least(sales, minimum):
-    return {menu: won for menu, won in sales.items() if won >= minimum}
+    return {product: won for product, won in sales.items() if won >= minimum}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="주문 파일을 읽어 메뉴별 매출을 찍어요")
+    parser = argparse.ArgumentParser(description="주문 파일을 읽어 상품별 매출을 출력해요")
     parser.add_argument("file", help="주문 파일 이름. -를 적으면 파이프로 받아요")
     parser.add_argument("--min", type=int, default=os.environ.get("REPORT_MIN", "0"),
-                        help="이 금액 이상 판 메뉴만 찍어요")
-    parser.add_argument("--total", action="store_true", help="합계만 찍어요")
+                        help="이 금액 이상 팔린 상품만 출력해요")
+    parser.add_argument("--total", action="store_true", help="합계만 출력해요")
     args = parser.parse_args()
 
     if args.file == "-":
@@ -46,12 +46,12 @@ def main():
     for line in bad:
         print("건너뜀:", line, file=sys.stderr)
 
-    sales = at_least(sales_by_menu(orders), args.min)
+    sales = at_least(sales_by_product(orders), args.min)
     if args.total:
         print(sum(sales.values()))
     else:
-        for menu, won in sales.items():
-            print(menu, won)
+        for product, won in sales.items():
+            print(product, won)
 
 
 if __name__ == "__main__":
