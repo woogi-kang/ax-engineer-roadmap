@@ -1,0 +1,257 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "220-next-layers/tools/practice.py. 출력은 tools/demo.py가 Linux에서 Next.js 앱과 FastAPI 서버에 실제로 보낸 결과예요.",
+ "cells": [
+  {
+   "id": "leak",
+   "page": 4,
+   "part": "규칙이 두 벌일 때",
+   "title": "주문 API로 99잔 보내기",
+   "steps": [
+    {
+     "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":99}]}'",
+     "out": [
+      "{\"id\":3,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":99}],\"total\":544500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T03:09:26.082Z\"}",
+      "HTTP 201"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "장바구니에만 max(10)을 적은 때예요. 201이고 합계가 544,500원이에요."
+    }
+   ]
+  },
+  {
+   "id": "schemas",
+   "page": 5,
+   "part": "규칙이 두 벌일 때",
+   "title": "같은 검사가 몇 벌인지 찾기",
+   "steps": [
+    {
+     "cmd": "grep -rn 'const OrderSchema' app",
+     "out": [
+      "app/api/orders/route.ts:5:const OrderSchema = z.object({",
+      "app/cart/actions.ts:6:const OrderSchema = z.object({"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "두 파일에서 나와요."
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "page": 13,
+   "part": "세 칸으로 나누기",
+   "title": "규칙을 모은 뒤 다시 보내기",
+   "steps": [
+    {
+     "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":99}]}'",
+     "out": [
+      "{\"error\":\"주문 내용을 확인해 주세요\"}",
+      "HTTP 400"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "조금 전과 같은 명령이에요. 이제 400이에요."
+    },
+    {
+     "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":2}]}'",
+     "out": [
+      "{\"id\":4,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":2}],\"total\":11000,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T03:09:29.403Z\"}",
+      "HTTP 201"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "2잔은 전처럼 받아요."
+    },
+    {
+     "cmd": "grep -rn 'const OrderSchema' app rules",
+     "out": [
+      "rules/order.ts:15:export const OrderSchema = z.object({"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "검사는 한 벌이에요."
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "page": 19,
+   "part": "규칙만 따로 시험하기",
+   "title": "규칙만 시험하기",
+   "steps": [
+    {
+     "cmd": "node --test rules/",
+     "out": [
+      "(node:4242) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/haneul/practice/next-layers/rules/order.test.ts is not specified and it doesn't parse as CommonJS.",
+      "Reparsing as ES module because module syntax was detected. This incurs a performance overhead.",
+      "To eliminate this warning, add \"type\": \"module\" to /Users/haneul/practice/next-layers/package.json.",
+      "(Use `node --trace-warnings ...` to show where the warning was created)",
+      "✔ 품절이면 막아요 (0.917967ms)",
+      "✔ 가격은 메뉴에서 채워요 (0.178667ms)",
+      "✔ 11잔은 막아요 (2.702255ms)",
+      "ℹ tests 3",
+      "ℹ suites 0",
+      "ℹ pass 3",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 279.312613"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "package.json에 type을 적기 전이에요. 돌지만 경고가 나와요."
+    },
+    {
+     "cmd": "npm test",
+     "out": [
+      "> next-layers@0.1.0 test",
+      "> node --test rules/",
+      "",
+      "✔ 품절이면 막아요 (0.938949ms)",
+      "✔ 가격은 메뉴에서 채워요 (0.137263ms)",
+      "✔ 11잔은 막아요 (2.305592ms)",
+      "ℹ tests 3",
+      "ℹ suites 0",
+      "ℹ pass 3",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 222.87067"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "type을 module로 적은 뒤예요."
+    }
+   ]
+  },
+  {
+   "id": "lint",
+   "page": 22,
+   "part": "규칙만 따로 시험하기",
+   "title": "규칙 파일에서 바깥을 불러 보기",
+   "steps": [
+    {
+     "cmd": "npx eslint rules",
+     "out": [
+      "/Users/haneul/practice/next-layers/rules/order.ts",
+      "  1:1   error    'next/cache' import is restricted from being used by a pattern. 규칙은 화면과 저장을 몰라요  no-restricted-imports",
+      "  1:10  warning  'updateTag' is defined but never used                                            @typescript-eslint/no-unused-vars",
+      "",
+      "✖ 2 problems (1 error, 1 warning)"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "맨 위에 next/cache를 불렀을 때예요."
+    },
+    {
+     "cmd": "npx eslint rules",
+     "out": [
+      "/Users/haneul/practice/next-layers/rules/order.ts",
+      "  1:1   error    '../data/menus' import is restricted from being used by a pattern. 규칙은 화면과 저장을 몰라요  no-restricted-imports",
+      "  1:10  warning  'getMenus' is defined but never used                                                @typescript-eslint/no-unused-vars",
+      "",
+      "✖ 2 problems (1 error, 1 warning)"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "../data/menus를 불러도 막아요."
+    }
+   ]
+  },
+  {
+   "id": "openapi",
+   "page": 24,
+   "part": "저장만 바꾸기",
+   "title": "카페 API의 모양 받아 오기",
+   "steps": [
+    {
+     "cmd": "curl -s localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "카페 API가 켜져 있는지 먼저 봐요."
+    },
+    {
+     "cmd": "npx openapi-typescript http://127.0.0.1:8000/openapi.json -o lib/cafe-api.d.ts",
+     "out": [
+      "openapi-typescript 7.13.0",
+      "http://127.0.0.1:8000/openapi.json → lib/cafe-api.d.ts [159.1ms]"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "lib/cafe-api.d.ts가 생겨요."
+    }
+   ]
+  },
+  {
+   "id": "image",
+   "page": 26,
+   "part": "저장만 바꾸기",
+   "title": "사진 칸이 빠졌을 때",
+   "steps": [
+    {
+     "cmd": "npx tsc --noEmit",
+     "out": [
+      "data/menus.ts(32,3): error TS2322: Type '{ id: number; name: string; price: number; soldOut: boolean; }[]' is not assignable to type 'Menu[]'.",
+      "  Property 'image' is missing in type '{ id: number; name: string; price: number; soldOut: boolean; }' but required in type 'Menu'."
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "API가 준 메뉴를 그대로 돌려줬을 때예요."
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "page": 27,
+   "part": "저장만 바꾸기",
+   "title": "카페 API의 값 바꾸고 주문하기",
+   "steps": [
+    {
+     "cmd": "docker exec my-pg psql -U postgres -d layers_demo -c \"UPDATE menus SET price = 6000 WHERE name = '모카'\"",
+     "out": [
+      "UPDATE 1"
+     ],
+     "cwd": "~/practice/next-layers"
+    },
+    {
+     "cmd": "docker exec my-redis redis-cli -n 2 del menus",
+     "out": [
+      "1"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "카페 API가 담아 둔 메뉴를 비워요."
+    },
+    {
+     "cmd": "curl -s localhost:3000/api/revalidate/menus",
+     "out": [
+      "{\"revalidated\":true}"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "Next.js가 담아 둔 메뉴를 비워요."
+    },
+    {
+     "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":2}]}'",
+     "out": [
+      "{\"id\":7,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":6000,\"qty\":2}],\"total\":12000,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T03:10:11.152Z\"}",
+      "HTTP 201"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "6,000원 두 잔이에요. 확인했으면 5500으로 되돌려요."
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "page": 30,
+   "part": "저장만 바꾸기",
+   "title": "두 앱의 상태 이름 견주기",
+   "steps": [
+    {
+     "cmd": "npx tsc --noEmit",
+     "out": [
+      "data/order-status.ts(7,3): error TS2322: Type 'OrderStatus' is not assignable to type '\"접수\" | \"완료\"'.",
+      "  Type '\"준비 중\"' is not assignable to type '\"접수\" | \"완료\"'."
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "준비 중을 접수로 바꿔 주지 않았을 때예요."
+    }
+   ]
+  }
+ ]
+}

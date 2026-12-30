@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-30",
+ "tool": "Claude Code 2.1.358, Ollama 0.40.26, qwen3 4B Instruct 2507 Q4_K_M, --tools Skill",
+ "ask": "FastAPI로 메뉴 이름을 찾는 GET /menus/search 함수를 써 주세요. 쿼리 q는 없어도 되는 값이고, 있으면 한 글자 이상이어야 해요. 파일은 고치지 말고 코드만 답해 주세요.",
+ "runs": [
+  {
+   "name": "natural.1",
+   "input_tokens": 4031,
+   "signature": "async def search_menus(q: str = Query(None, min_length=1, description=\"Search query for menu items\")):",
+   "answer": "```python\nfrom fastapi import FastAPI, Query, HTTPException\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass MenuSearchRequest(BaseModel):\n    q: str = None  # Optional query parameter, must be at least one character if provided\n\n@app.get(\"/menus/search\")\nasync def search_menus(q: str = Query(None, min_length=1, description=\"Search query for menu items\")):\n    # Example logic: if q is provided, search for items matching q\n    if q is not None:\n        # Simulate search results based on query\n        results = [item for item in [\"Pizza\", \"Burger\", \"Pasta\", \"Sushi\", \"Sandwich\"] if q.lower() in item.lower()]\n        if not results:\n            raise HTTPException(status_code=404, detail=\"No menu items found matching the query\")\n        return {\"results\": results}\n    else:\n        # Return all menu items if no query is provided\n        return {\"results\": [\"Pizza\", \"Burger\", \"Pasta\", \"Sushi\", \"Sandwich\"]}\n```\n\nThis `GET /menus/search` endpoint allows searching menu items by a query string (`q`). The query is optional, but if provided, it must be at least one character long. If a query is provided, it returns only those menu items that match the query (case-insensitive). If no query is provided, it returns all menu items.\n\nThe code is updated to meet your requirement — it doesn't modify the file structure, only adds the function as requested."
+  },
+  {
+   "name": "slash.1",
+   "input_tokens": 5236,
+   "signature": "async def search_menus(q: Optional[str] = Query(None, min_length=1)) -> List[str]:",
+   "answer": "```python\nfrom fastapi import FastAPI, Query, HTTPException\nfrom pydantic import BaseModel\nfrom typing import List, Optional\n\napp = FastAPI()\n\nclass MenuSearchQuery(BaseModel):\n    q: Optional[str] = Query(None, min_length=1)\n\n@app.get(\"/menus/search\")\nasync def search_menus(q: Optional[str] = Query(None, min_length=1)) -> List[str]:\n    if q is None:\n        return [\"All menus\", \"Welcome\", \"Home\", \"About\"]\n    else:\n        # Simulate a search result based on the query\n        results = [f\"Menu: {q}\", f\"Category: {q}\", f\"Item: {q}\"]\n        return results\n```\n\nThis code defines a FastAPI route `/menus/search` that allows searching for menus based on a query parameter `q`. The query parameter is optional and, if provided, must have at least one character. If no query is provided, it returns a list of default menu items. If a query is provided, it returns a list of results that include the query term.\n\nThe code does not modify the existing file (`main.py`) — it only provides the new code as requested. You can integrate this directly into your existing project."
+  },
+  {
+   "name": "slash.2",
+   "input_tokens": 5236,
+   "signature": "def search_menus(q: str = Query(None, min_length=1)):",
+   "answer": "GET /menus/search 함수를 작성하기 위해 `main.py` 파일을 수정하지 않고, 코드만 제공하겠습니다. 요청하신 조건에 따라 쿼리 파라미터 `q`는 옵션으로, 있으면 한 글자 이상이어야 합니다.\n\n```python\nfrom fastapi import FastAPI, Query\nfrom typing import List\n\napp = FastAPI()\n\n# 메뉴 검색 엔드포인트\n@app.get(\"/menus/search\")\ndef search_menus(q: str = Query(None, min_length=1)):\n    # 예시 로직: q가 있으면 그 값을 기반으로 검색, 없으면 전체 메뉴를 반환\n    if q is None:\n        return {\"message\": \"No query parameter provided\", \"menus\": []}\n    \n    # 예시로 메뉴 리스트를 반환 (실제 데이터는 DB에서 가져옴)\n    menus = [\n        {\"name\": \"짜장면\", \"price\": 12000},\n        {\"name\": \"군만두\", \"price\": 8000},\n        {\"name\": \"김치찌개\", \"price\": 10000},\n        {\"name\": \"소고기 스테이크\", \"price\": 25000}\n    ]\n    \n    # q와 일치하는 메뉴만 필터링\n    filtered_menus = [menu for menu in menus if q.lower() in menu[\"name\"].lower()]\n    \n    return {\n        \"query\": q,\n        \"matched_menus\": filtered_menus\n    }\n```\n\n이 코드는 다음과 같은 특징을 가집니다:\n- `q` 파라미터는 `Query`로 정의되어 있으며, `min_length=1`을 통해 최소 1글자 이상이 되어야 합니다.\n- `q`가 없으면 기본값으로 `None`이 되며, 이 경우 메시지와 빈 리스트를 반환합니다.\n- `q`가 있으면 그 값을 기반으로 메뉴 이름에 포함된 항목만 필터링하여 반환합니다.\n\n이 코드를 `main.py`에 추가하거나 기존 코드에 삽입하여 사용하시면 됩니다."
+  },
+  {
+   "name": "slash.3",
+   "input_tokens": 5236,
+   "signature": "def search_menus(q: str = Query(None, min_length=1)):",
+   "answer": "GET /menus/search에 대한 FastAPI 경로를 작성하는 데 있어, 요청 파라미터 `q`는 선택사항이며, 존재하면 최소 한 글자 이상이어야 한다는 조건을 반영해야 합니다. 이 요구사항을 만족하기 위해 `Query` 파라미터에 `min_length=1`을 설정하고, `None` 값을 기본값으로 가지도록 합니다.\n\n기존 파일 (`main.py`)을 수정하지 않고, **코드만 제공**하겠습니다.\n\n```python\nfrom fastapi import FastAPI, Query\nfrom typing import List\n\napp = FastAPI()\n\n@app.get(\"/menus/search\")\ndef search_menus(q: str = Query(None, min_length=1)):\n    if q is None:\n        return {\"message\": \"No query provided\", \"results\": []}\n    # 예: 메뉴 검색 로직을 여기에 구현\n    # 예시 결과\n    results = [f\"Menu item matching '{q}'\"]  # 실제 검색 로직은 프로젝트에 맞게 구현\n    return {\"query\": q, \"results\": results}\n```\n\n이 코드는 다음과 같은 특징을 가집니다:\n- `q` 파라미터가 없어도 되며, 있으면 한 글자 이상이어야 함을 `Query(min_length=1)`로 명시.\n- `None` 값이 기본값으로 설정되어, 선택적 파라미터로 처리됨.\n- 검색 결과를 반환하는 구조를 포함.\n\n이 코드를 `main.py`에 추가하거나 기존 함수에 포함시킬 수 있습니다. 파일 내용을 수정하지 않으므로, 위 코드를 직접 복사하여 사용하시면 됩니다."
+  }
+ ]
+}
