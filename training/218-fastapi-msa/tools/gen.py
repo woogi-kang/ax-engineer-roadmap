@@ -194,7 +194,7 @@ d.save("nginx", o, "Docker 과목 3강에서 쓴 nginx예요. 주소의 앞부�
 
 # ================================================================ part 4
 o = d.page("join", P4, "전에는 SQL 한 번이면 됐어요")
-c1 = C(96, 196, 1728, part_of(CODE["v/join"], "SQL = ", "~~").replace("\n\n\n", "\n\n").rstrip(), "나누기 전 · board.py", 27, lh=1.5, lang="py")
+c1 = C(96, 196, 1728, part_of(CODE["v/join"], "SQL = ", "~~").replace("\n\n\n", "\n\n").rstrip(), "나누기 전 · board.py", 25, lh=1.4, lang="py")
 o.append(c1.html()); o.append(c1.box(1, 2, "FROM photos WHERE menu_id = menus.id", DB))
 t1 = T(96, c1.top + c1.h + 28, 1728, [*cmd_row("board", 0), ("out", out("board")[:112] + " …"), *cmd_row("join", 0), ("ok", out("join"))], 24, "", lh=1.7, attrs=fade(2))
 o.append(t1.html()); o.append(t1.box(2, 3, f"{MS['join']}ms", SRV))
@@ -207,7 +207,7 @@ o.append(c1.html())
 ln = [k for k, l in enumerate(part_of(CODE["v/each"], "def ask_photos", "~~").replace("\n\n\n", "\n\n").rstrip().split("\n")) if "for menu in menus" in l][0]
 o.append(c1.box(1, ln, "for menu in menus", RED)); o.append(c1.box(1, ln + 1, 'ask_photos([menu["id"]])', RED))
 o.append(big(1250, 210, 574, f"{MS['each']:.0f}", "ms", f"전에는 {MS['join']}ms", RED, 1))
-o.append(note_box(1250, 470, 574, "메뉴가 30개라 " + b("30번 다녀와요", RED) + ". 한 번은 3밀리초쯤인데 모이면 커요.", RED, 2, 33))
+o.append(note_box(1250, 470, 574, "메뉴가 30개라 " + b("30번 다녀와요", RED) + ". 한 번은 4밀리초도 안 되는데 모이면 커요.", RED, 2, 33))
 t1 = T(96, c1.top + c1.h + 28, 1728, [*cmd_row("each", 0), ("err", out("each"))], 26, "", lh=1.7, attrs=fade(1))
 o.append(t1.html())
 o.append(caption(t1.top + t1.h + 36, "두 서버가 한 컴퓨터에 있어도 이만큼이에요. 떨어진 컴퓨터라면 더 걸려요", 3, size=38))
@@ -294,14 +294,14 @@ d.save("apart", o, f"처음의 실험을 다시 했어요. 사진 스무 장을 
 
 o = d.page("cause", P5, "쪼개도 꺼지는 까닭은 그대로예요")
 pool_ = [l for l in PHOTO.split("\n") if l.startswith("pool = ")][0]
-c1 = C(96, 200, 1728, pool_ + "\n" + [l for l in CODE["v/three"].split("\n") if l.startswith("pool = ")][0], "photo-api › main.py, 위는 지금, 아래는 고친 줄", 25, lh=1.9, lang="py")
+c1 = C(96, 200, 1728, pool_ + "\n" + [l for l in CODE["v/three"].split("\n") if l.startswith("pool = ")][0], "photo-api › main.py, 위는 지금, 아래는 고친 줄", 25, lh=1.6, lang="py")
 o.append(c1.html()); o.append(c1.box(1, 0, "max_size=10", RED)); o.append(c1.box(2, 1, "min_size=1, max_size=3", SRV))
-t1 = T(96, c1.top + c1.h + 30, 1728, [*cmd_row("three", 0)] + [("ok", l) for l in out("three").split("\n")] + [*cmd_row("three", 1)] + [("out", l) for l in out("three", 1).split("\n")], 26, "고친 줄로, 같은 700MB", fade(2), lh=1.72)
+t1 = T(96, c1.top + c1.h + 30, 1728, [*cmd_row("three", 0)] + [("ok", l) for l in out("three").split("\n")] + [*cmd_row("three", 1)] + [("out", l) for l in out("three", 1).split("\n")], 25, "고친 줄로, 같은 700MB", fade(2), lh=1.6)
 o.append(t1.html()); o.append(t1.box(3, 2, re.search(r"\d+장 실패", out("three"))[0], SRV))
 yy = t1.top + t1.h + 46
 o.append(note_box(96, yy, 830, "사진 한 장을 줄이는 동안 연결을 하나 쥐고 있어요. 연결이 열 개라 " + b("열 장을 한꺼번에", RED) + " 펼쳤어요.", RED, 1, 35))
 o.append(note_box(990, yy, 834, "세 개로 줄이니 " + b("세 장씩 줄을 서요", SRV) + ". 같은 메모리로 스무 장이 다 들어갔어요.", SRV, 3, 35))
-o.append(caption(yy + 200, "쪼개기는 고장을 가둬 줘요. 고치는 일은 따로 해요", 4, size=42))
+o.append(caption(yy + 180, "쪼개기는 고장을 가둬 줘요. 고치는 일은 따로 해요", 4, size=42))
 d.save("cause", o, "사진 서버가 꺼진 까닭은 큰 사진을 한꺼번에 너무 많이 펼친 거예요. 사진 하나를 처리하는 동안 데이터베이스 연결을 하나 쥐고 있어서, 연결 수가 곧 함께 펼치는 사진 수였어요. 그 수를 열에서 셋으로 줄이니 같은 메모리로 스무 장을 모두 받았어요. 나머지는 줄을 서서 기다려요. 한 덩어리였다면 이 숫자를 줄일 때 메뉴판도 같은 연결을 기다려야 해요. 떼어 놓으니 사진에만 다른 숫자를 줄 수 있어요. 나누지 않을 거라면 22강처럼 작업자가 한 장씩 하면 돼요. 어느 쪽이든 까닭을 고치는 일은 나누는 일과 별개예요." + REAL)
 
 o = d.page("deploy", P5, "사진만 새로 내보내도 주문이 안 끊겨요")
