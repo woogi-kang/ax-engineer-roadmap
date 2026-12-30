@@ -63,12 +63,12 @@ export default function Home() {
   const tool: Record<string, string> = { pandas: "pandas", sklearn: "scikit-learn", html: "HTML, CSS", ollama: "Ollama", claude: "Claude Code" };
   const stops: RouteStop[] = [
     ...areas.map((a, i) => ({
-      href: `/lectures/#stage-${a.stages[0].no}`,
+      href: a.stages[0].href,
       name: a.short,
       count: `${a.count}강`,
       pin: i === 0 ? "처음이면 여기" : undefined,
       // 과목이 많은 분야는 이름난 도구만 보여요
-      items: a.stages.filter((s) => !a.tab || ["ollama", "mcp", "langchain", "claude"].includes(s.logo)).map((s) => ({ href: `/lectures/#stage-${s.no}`, name: tool[s.logo] ?? s.short, logo: s.logo })),
+      items: a.stages.filter((s) => !a.tab || ["ollama", "mcp", "langchain", "claude"].includes(s.logo)).map((s) => ({ href: s.href, name: tool[s.logo] ?? s.short, logo: s.logo })),
     })),
     {
       href: "/ax/",

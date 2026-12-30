@@ -1,5 +1,5 @@
 {
-  "_설명": "과목의 강의 줄(/lectures/#stage-N) 앞에 붙는 작은 그림이에요. 값은 Lucide 아이콘 이름이거나, 72x48 칸에 직접 그린 SVG 조각이에요. 직접 그린 그림은 그 강의에서 새로 배우는 부분만 var(--pri)로 칠해요. scripts/lesson-thumbs.mjs가 파일 하나로 모아요.",
+  "_설명": "과목의 강의 줄(/lectures/<과목>/) 앞에 붙는 작은 그림이에요. 값은 Lucide 아이콘 이름이거나, 72x48 칸에 직접 그린 SVG 조각이에요. 직접 그린 그림은 그 강의에서 새로 배우는 부분만 var(--pri)로 칠해요. scripts/lesson-thumbs.mjs가 파일 하나로 모아요.",
   "01-linux-terminal": "square-terminal",
   "02-git-basics": "git-commit-horizontal",
   "03-git-branch": "git-branch",

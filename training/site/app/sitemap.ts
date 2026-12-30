@@ -46,13 +46,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blog = posts().map((p) => [postHref(p), p.updated ?? p.date] as const);
 
   const dates = (rows: ReadonlyArray<readonly [string, string | null | undefined]>) => rows.map(([, d]) => d);
+  const dateOf = new Map<string, string | null | undefined>(chapters);
   const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...cases, ...pub, ...fails, ...templates, ...updates, ...blog];
 
   add("/", news()[0]?.date);
   list("/roadmap/", dates(topics));
   list("/ax/", dates(ax));
   list("/lectures/", dates(chapters));
+  // 과목 화면은 그 과목 강의 가운데 가장 최근에 바뀐 날을 써요
+  for (const s of content.stages) list(s.href, s.groups.flatMap((g) => g.chapters).map((c) => dateOf.get(`/chapters/${c.dir}/`)));
   add("/start/");
+  add("/ax-engineer/", changedOn("training/site/app/ax-engineer/page.tsx"));
   list("/tips/", [...dates(harness), ...dates(extras)]);
   list("/cases/", [...dates(cases), ...dates(pub), ...dates(fails), ...dates(templates)]);
   add("/glossary/");

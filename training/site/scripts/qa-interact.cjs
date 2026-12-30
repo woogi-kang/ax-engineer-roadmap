@@ -151,19 +151,19 @@ async function walk(p, w, errs) {
   await p.waitForURL(BASE + dest);
   ok(w, "실무 템플릿 열기", await p.locator("main h1").isVisible());
 
-  // 강의 목록: 과목을 고르면 그 과목만, 찾으면 맞는 강의만 보여요. 미니 프로젝트 줄은 세지 않아요.
+  // 강의 목록: 과목을 고르면 과목 화면이 열리고, 찾으면 맞는 강의만 보여요. 미니 프로젝트 줄은 세지 않아요.
   await open(BASE + "/lectures/");
   const lessons = p.locator("#lec-list .ch-row:not(.proj-row):visible");
   ok(w, "강의 목록: 처음에는 과목만", await p.locator(".catalog-topics .course:visible").count() > 10 && await lessons.count() === 0);
   const wrongCourse = [];
   for (const [href, n] of await p.$$eval(".catalog-topics .course", (xs) => xs.map((x) => [x.getAttribute("href"), parseInt(x.querySelector("small").textContent, 10)]))) {
     await p.locator(`.catalog-topics a[href="${href}"]`).click();
-    await p.waitForSelector(`${href}:not([hidden])`);
-    if (await lessons.count() !== n || await p.locator(".stage:visible").count() !== 1) wrongCourse.push(href);
+    await p.waitForURL(BASE + href);
+    if (await p.locator(".course-two .ch-row").count() !== n || await p.locator(".course-strip [aria-current]").count() !== 1) wrongCourse.push(href);
     await p.goBack();
     await p.waitForSelector(".catalog-topics:not([hidden])");
   }
-  ok(w, "강의 목록: 과목을 고르면 그 과목만", !wrongCourse.length, wrongCourse.join(", "));
+  ok(w, "강의 목록: 과목을 고르면 과목 화면", !wrongCourse.length, wrongCourse.join(", "));
   await p.fill(".lecture-catalog .search-in input", "FastAPI");
   await p.waitForSelector("#lec-list .ch-row:visible");
   const found = await lessons.count();
@@ -171,6 +171,11 @@ async function walk(p, w, errs) {
   await p.locator(".stage-t a:visible").first().click();
   await p.waitForSelector(".course-strip");
   ok(w, "강의 목록: 결과에서 과목 열기", await p.locator(".course-strip [aria-current]").count() === 1);
+  // 과목 화면이 따로 생기기 전에 퍼진 주소
+  for (const [old, now] of [["/lectures/#stage-2", "/lectures/python/"], ["/lectures/#group-17", "/lectures/python/#group-17"], ["/#stage-17", "/lectures/rag/"]]) {
+    await open(BASE + old);
+    ok(w, `옛 주소 ${old}`, await p.waitForURL(BASE + now, { timeout: 8000 }).then(() => true, () => false), p.url());
+  }
   await open(BASE + "/");
   const line = () => p.locator(".ct li[aria-current]").innerText();
   const at = await line();

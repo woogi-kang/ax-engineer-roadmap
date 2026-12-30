@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ChapterPage({ params }: Params) {
   const c = getChapter((await params).dir);
   const stage = load().stages[c.stageNo - 1];
-  const list = `/lectures/#stage-${c.stageNo}`;
+  const list = stage.href;
   // 과목 마지막 강의의 다음과 첫 강의의 이전은 미니 프로젝트예요.
   const prev: ReadingLink | undefined = c.prevProject
     ? { href: `/lectures/projects/${c.prevProject.dir}/`, title: `미니 프로젝트: ${c.prevProject.title}` }
@@ -81,7 +81,7 @@ export default async function ChapterPage({ params }: Params) {
         data={[
           breadcrumbJsonLd([
             ["개발 기초", "/lectures/"],
-            [c.stageTitle, `/lectures/#stage-${c.stageNo}`],
+            [c.stageTitle, stage.href],
             [`${c.seq} · ${c.title}`, `/chapters/${c.dir}/`],
           ]),
           learningResourceJsonLd({
@@ -93,8 +93,8 @@ export default async function ChapterPage({ params }: Params) {
             datePublished: c.added,
             dateModified: changed(c),
             teaches: plainInline(c.goal),
-            isPartOfName: `개발 기초 · ${c.stageTitle}`,
-            isPartOfPath: "/lectures/",
+            isPartOfName: c.stageTitle,
+            isPartOfPath: stage.href,
             keywords: [c.track, c.stageTitle, c.groupTitle, c.title],
           }),
         ]}

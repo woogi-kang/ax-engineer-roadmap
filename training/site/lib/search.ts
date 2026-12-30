@@ -2,6 +2,7 @@ import { lessons, projects, advanced } from "./ax";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { postHref, posts } from "./blog";
 import { load } from "./content";
+import { courseIntro } from "./course";
 import { roadmap, readRm } from "./roadmap";
 import { MORE_LINKS, LIB_GROUP, LIB_HREF, LIB_NAME, stageShort } from "./site";
 
@@ -30,7 +31,7 @@ const body = (p: string) =>
     .slice(0, 2500);
 
 export function searchItems(): SearchItem[] {
-  const { chapters, extras, projects: miniProjects, updates } = load();
+  const { stages, chapters, extras, projects: miniProjects, updates } = load();
   const r = roadmap();
   return [
     { t: "사례·자료", s: "실습과 업무 사례", h: "/cases/", k: "프로젝트 양식 템플릿" },
@@ -48,6 +49,7 @@ export function searchItems(): SearchItem[] {
     ...projects.map((p) => ({ t: p.title, s: "AX 실무 프로젝트", h: `/ax/projects/${p.slug}/`, k: p.summary })),
     ...advanced.map((l) => ({ t: l.title, s: "에이전트 심화", h: `/tips/harness/${l.slug}/`, k: l.summary })),
     ...r.topics.map((t) => ({ t: t.t, s: `로드맵 ${t.stage}단계 · ${stageShort(r.stages[t.stage - 1].title)}`, h: `/roadmap/${t.slug}/`, k: `${t.q ?? ""} ${body(t.path)}` })),
+    ...stages.map((s) => ({ t: s.title, s: `개발 기초 · ${s.areaTitle}`, h: s.href, k: `${s.short} ${courseIntro(s).desc}` })),
     ...chapters.map((c) => ({ t: `${c.seq}. ${c.title}`, s: `강의 · ${c.stageTitle}`, h: `/chapters/${c.dir}/`, k: plain(`${c.label} ${c.deckTitle} ${c.keyword ?? ""} ${c.goal} ${c.commands ?? ""}`) })),
     ...extras.map((e) => ({ t: e.title, s: "번외 강의", h: `/extras/${e.dir}/`, k: plain(e.summary) })),
     { t: "미니 프로젝트", s: "개발 기초", h: "/lectures/projects/", k: "복습 과제 실습 프로젝트" },

@@ -61,6 +61,9 @@ export default async function JobsPage() {
               <a className="lk" href={ghBlob("research/hiring-signals.md")}>공고로 보는 AX 직무 해설</a>
             </li>
             <li>
+              <Link className="lk" href="/ax-engineer/">AX 엔지니어란?</Link>
+            </li>
+            <li>
               <Link className="lk" href="/roadmap/#stage-1">로드맵 1단계</Link>
             </li>
             <li>
