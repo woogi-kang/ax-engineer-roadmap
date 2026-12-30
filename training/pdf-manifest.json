@@ -658,5 +658,17 @@
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
+  },
+  "220-next-layers/next-layers-slides.pdf": {
+    "htmlSha256": "29708c74d9f2bc2a7bdb30879571d51d64abadb0a82fbe8a28b24c6dbfda7481"
+  },
+  "221-agent-layers/agent-layers-slides.pdf": {
+    "htmlSha256": "2ba99655f24cd8facb4c4ff9b94460428703cd303c602a470a2f4acf26e8363d"
+  },
+  "226-official-skills/official-skills-slides.pdf": {
+    "htmlSha256": "a1d5f46028747ef97f22f63398ca8a8e10718622246b7e7545fc5c94f5669c0c"
+  },
+  "219-fastapi-layers/fastapi-layers-slides.pdf": {
+    "htmlSha256": "da8f350f50ed0fd93cbf15d46021e05f13577e7bc61ce03796d5e835c4fc0d8e"
   }
 }

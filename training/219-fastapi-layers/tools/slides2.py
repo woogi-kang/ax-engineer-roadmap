@@ -174,7 +174,7 @@ W("broken", o, "방향을 어기면 시험이 바로 알려 줘요. 겹치는 �
 # =====================================================================================================================
 P6 = "6. 언제 나누고 언제 그냥 둘까요"
 tot = LN["orders.py"] + LN["order_rules.py"] + LN["order_service.py"] + LN["order_store.py"]
-o = [sec("cost")] + head(P6, f"공짜는 아니에요. 파일은 하나에서 넷, 줄은 {LN['before']}에서 {tot}이 됐어요")
+o = [sec("cost")] + head(P6, f"공짜는 아니에요. 파일은 하나에서 넷, 줄은 {LN['before']}에서 {tot}가 됐어요")
 sc_ = 1240 / tot
 o.append(p(f"position:absolute;left:96px;top:226px;font-size:31px;font-weight:700;color:{INK}", "나누기 전"))
 o.append(f'<div style="position:absolute;left:330px;top:206px;width:{LN["before"] * sc_:.0f}px;height:84px;border-radius:12px;background:{SUB};display:flex;align-items:center;justify-content:center">' + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:#FFFFFF", "orders.py") + '</div>')

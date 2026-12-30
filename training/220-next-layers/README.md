@@ -370,8 +370,10 @@ npm run build
 | `Failed to parse URL from undefined/menus` | `.env.local`에 주소가 없어요 | `CAFE_API_URL`을 적고 `npm run dev` 다시 켜기 |
 | 메뉴를 바꿨는데 화면이 그대로예요 | 캐시에 옛 메뉴가 있어요 | `/api/revalidate/menus` 열기. 카페 API의 캐시는 60초 뒤에 비워져요 |
 
+## 강사용
+
 <details>
-<summary>강사용: 자료 다시 만들기</summary>
+<summary>자료 다시 만들기</summary>
 
 끝 코드는 `tools/end`에 있어요(그림은 `start/public`과 같아서 뺐어요). `demo.py`는 `start`를 `/tmp/next-layers-demo`에 복사해 실습 순서대로 돌리고 `tools/out/res.json`에 적어요. 1강의 끝 코드를 8020번에 켜 두고 돌려요.
 

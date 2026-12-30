@@ -293,8 +293,10 @@ uv run python phone_order.py 3 5
 | Claude Code에서 훅이 안 돌아요 | 자리나 `matcher`가 달라요 | `.claude/settings.json`인지, `Edit\|Write`인지 보기 |
 | `KeyError: 'file_path'` | 시험용 JSON에 `file_path`가 없어요 | `echo` 뒤의 글자를 다시 보기 |
 
+## 강사용
+
 <details>
-<summary>강사용: 자료 다시 만들기</summary>
+<summary>자료 다시 만들기</summary>
 
 끝 코드는 1강의 끝 코드(`start/`)에 `tools/files/`의 세 파일을 더한 거예요. 데이터베이스는 다른 강의와 섞이지 않게 `layers3_demo`를 따로 써요.
 

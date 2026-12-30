@@ -94,7 +94,7 @@ uv sync
 
 ```bash
 git add .
-git commit -m "공식 스킬을 깔기 전"
+git commit -m "chore: 공식 스킬을 깔기 전"
 uv run pytest -q
 ```
 
@@ -127,7 +127,7 @@ Claude Code를 켜고 `/`를 쳐요. 하네스 2강처럼 `ollama launch claude 
 
 ### 5. 불러 써 보기
 
-하네스 2강에서 쓴 `ANTHROPIC_BASE_URL` 두 줄을 이 터미널에도 치고 부탁해요.
+하네스 2강에서 쓴 `export` 세 줄을 이 터미널에도 치고 부탁해요.
 
 ```bash
 claude -p "/fastapi FastAPI로 메뉴 이름을 찾는 GET /menus/search 함수를 써 주세요. 쿼리 q는 없어도 되는 값이고, 있으면 한 글자 이상이어야 해요. 파일은 고치지 말고 코드만 답해 주세요." --model qwen3-4b-32k --tools Skill
@@ -244,7 +244,7 @@ description: 주문을 받을지 말지 정하는 조건을 더하거나 고칠 
 
 ```bash
 git add .
-git commit -m "우리 스킬 더하기"
+git commit -m "feat: 우리 스킬 더하기"
 claude -p '/cafe-order-rule 모카는 한 번에 3잔까지만 받아요. 4잔부터는 "모카는 한 번에 3잔까지예요"로 거절해요.' --model qwen3-4b-32k --max-turns 10 --tools Skill,Read,Edit,Bash --allowedTools Edit "Bash(uv run pytest *)"
 git status
 git diff --stat
