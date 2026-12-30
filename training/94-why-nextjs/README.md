@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.html) · [PDF 받기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.pdf) | [React 14강 · 로딩과 오류 상태 처리](../93-react-loading-error) | [Next.js 2강 · 설치와 프로젝트 구조](../95-nextjs-setup) |
+| [브라우저로 열기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.html) · [PDF 받기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.pdf) | [React 15강 · 화면 단위 테스트](../222-react-testing) | [Next.js 2강 · 설치와 프로젝트 구조](../95-nextjs-setup) |
 
 <!-- /curriculum:top -->
 
@@ -149,6 +149,6 @@ node ../tools/export.js slides why-nextjs-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: React 14강 · 로딩과 오류 상태 처리](../93-react-loading-error) · [커리큘럼](../README.md) · [다음: Next.js 2강 · 설치와 프로젝트 구조 →](../95-nextjs-setup)
+[← 이전: React 15강 · 화면 단위 테스트](../222-react-testing) · [커리큘럼](../README.md) · [다음: Next.js 2강 · 설치와 프로젝트 구조 →](../95-nextjs-setup)
 
 <!-- /curriculum:nav -->

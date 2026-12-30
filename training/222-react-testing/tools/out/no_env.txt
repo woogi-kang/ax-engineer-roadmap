@@ -1,0 +1,40 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ❯ src/components/Cart.test.tsx (1 test | 1 failed) 7ms
+   × 합계는 가격과 수량을 곱해 더해요 5ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:37:25
+   Duration  420ms (setup 65%, transform 26%, import 3%, worker 3%, tests 2%)
+
+(node:1707) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/Cart.test.tsx > 합계는 가격과 수량을 곱해 더해요
+ReferenceError: document is not defined
+ ❯ render node_modules/@testing-library/react/dist/pure.js:265:5
+ ❯ src/components/Cart.test.tsx:11:3
+      9|
+     10| test("합계는 가격과 수량을 곱해 더해요", () => {
+     11|   render(<Cart items={items} onRemove={() => {}} onClear={() => {}} />…
+       |   ^
+     12|   expect(screen.getByText("합계 14500원")).toBeInTheDocument();
+     13| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/Cart.test.tsx > 합계는 가격과 수량을 곱해 더해요
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/setup.ts:7:16
+      5| afterEach(() => {
+      6|   cleanup();
+      7|   localStorage.clear();
+       |                ^
+      8|   vi.unstubAllGlobals();
+      9| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+[exit 1]

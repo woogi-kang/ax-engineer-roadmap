@@ -1,0 +1,15 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ✓ src/components/Cart.test.tsx (2 tests) 185ms
+ ✓ src/App.test.tsx (5 tests) 622ms
+   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 370ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  02:37:36
+   Duration  1.59s (environment 45%, tests 34%, transform 10%, setup 7%, import 4%)
+
+stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
+Error: 서버 응답 오류: 500
+    at loadMenus (/home/me/my-cafe/src/components/MenuList.tsx:47:17)
+[exit 0]

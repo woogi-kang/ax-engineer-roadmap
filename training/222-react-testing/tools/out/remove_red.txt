@@ -1,0 +1,39 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ❯ src/components/Cart.test.tsx (2 tests | 1 failed) 131ms
+   ✓ 합계는 가격과 수량을 곱해 더해요 43ms
+   × 빼기를 누르면 그 메뉴 번호를 알려 줘요 86ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  02:37:27
+   Duration  894ms (environment 59%, tests 17%, setup 10%, transform 8%, import 5%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/Cart.test.tsx > 빼기를 누르면 그 메뉴 번호를 알려 줘요
+AssertionError: expected "vi.fn()" to be called with arguments: [ 3 ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   3,
++   1,
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/components/Cart.test.tsx:20:20
+     18|   render(<Cart items={items} onRemove={onRemove} onClear={() => {}} />…
+     19|   await userEvent.click(screen.getAllByRole("button", { name: "빼기" })[…
+     20|   expect(onRemove).toHaveBeenCalledWith(3);
+       |                    ^
+     21| });
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+[exit 1]

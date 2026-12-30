@@ -1,0 +1,237 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ❯ src/App.test.tsx (2 tests | 1 failed) 168ms
+   ✓ 1번째 손님이 한 잔 담아요 133ms
+   × 2번째 손님이 한 잔 담아요 33ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  02:37:31
+   Duration  925ms (environment 51%, tests 21%, transform 12%, setup 11%, import 5%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > 2번째 손님이 한 잔 담아요
+TestingLibraryElementError: Unable to find an element with the text: 장바구니 1잔. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="min-h-screen bg-amber-50 p-10"
+    >
+      <header>
+        <h1
+          class="text-center text-4xl font-bold text-amber-900"
+        >
+          우리 카페 메뉴
+        </h1>
+        <p
+          class="mt-2 text-center text-amber-700"
+        >
+          매일 9시부터 21시까지 열어요
+        </p>
+        <p
+          class="mx-auto mt-6 max-w-sm rounded-xl bg-amber-900 p-4 text-center text-lg font-bold text-white"
+        >
+          장바구니 
+          2
+          잔
+        </p>
+      </header>
+      <section>
+        <p
+          class="mx-auto mt-4 max-w-sm rounded-xl bg-amber-100 px-4 py-2 text-center font-bold text-amber-900"
+        >
+          오늘의 추천: 
+          아메리카노
+        </p>
+        <input
+          class="mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2"
+          placeholder="메뉴 찾기"
+          value=""
+        />
+        <div
+          class="mt-4 flex justify-center gap-2"
+        >
+          <button
+            class="rounded-full bg-amber-700 px-4 py-1 font-bold text-white"
+          >
+            전체
+          </button>
+          <button
+            class="rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900"
+          >
+            커피
+          </button>
+          <button
+            class="rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900"
+          >
+            차
+          </button>
+          <button
+            class="rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900"
+          >
+            디저트
+          </button>
+        </div>
+        <div
+          class="mt-3 flex justify-center gap-2"
+        >
+          <button
+            class="rounded-full bg-amber-700 px-4 py-1 font-bold text-white"
+          >
+            전체 가격
+          </button>
+          <button
+            class="rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900"
+          >
+            5000원 이하
+          </button>
+        </div>
+        <label
+          class="mt-4 flex items-center justify-center gap-2 text-amber-900"
+        >
+          <input
+            type="checkbox"
+          />
+          품절 빼기
+        </label>
+        <p
+          class="mt-4 text-center text-amber-700"
+        >
+          3
+          개
+        </p>
+        <button
+          class="mx-auto mt-4 block rounded-lg border border-amber-300 px-4 py-1 text-amber-900"
+        >
+          조건 지우기
+        </button>
+        <div
+          class="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100"
+        >
+          <h2
+            class="text-2xl font-bold text-amber-900"
+          >
+            아메리카노
+          </h2>
+          <p
+            class="mt-2 text-lg text-amber-700"
+          >
+            4500
+            원
+          </p>
+          <button
+            class="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
+          >
+            담기
+          </button>
+        </div>
+        <div
+          class="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100"
+        >
+          <h2
+            class="text-2xl font-bold text-amber-900"
+          >
+            라떼
+            <span
+              class="ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700"
+            >
+              품절
+            </span>
+          </h2>
+          <p
+            class="mt-2 text-lg text-amber-700"
+          >
+            5000
+            원
+          </p>
+          <p
+            class="mt-4 font-bold text-gray-400"
+          >
+            오늘은 품절이에요
+          </p>
+        </div>
+        <div
+          class="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100"
+        >
+          <h2
+            class="text-2xl font-bold text-amber-900"
+          >
+            녹차
+          </h2>
+          <p
+            class="mt-2 text-lg text-amber-700"
+          >
+            4800
+            원
+          </p>
+          <button
+            class="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
+          >
+            담기
+          </button>
+        </div>
+      </section>
+      <section
+        class="mx-auto mt-6 max-w-sm rounded-2xl bg-white p-6 shadow-md"
+      >
+        <h2
+          class="text-2xl font-bold text-amber-900"
+        >
+          장바구니
+        </h2>
+        <ul>
+          <li
+            class="mt-3 text-lg"
+          >
+            아메리카노
+             × 
+            2
+             · 
+            9000
+            원
+            <button
+              class="ml-3 rounded-full bg-amber-200 px-3 py-1 text-sm font-bold text-amber-900"
+            >
+              빼기
+            </button>
+          </li>
+        </ul>
+        <p
+          class="mt-4 text-xl font-bold text-amber-900"
+        >
+          합계 
+          9000
+          원
+        </p>
+        <button
+          class="mt-4 rounded-full bg-amber-900 px-5 py-2 font-bold text-white"
+        >
+          비우기
+        </button>
+      </section>
+      <footer
+        class="mt-10 text-center text-sm text-amber-700"
+      >
+        우리구 커피로 1 · 전화 02-123-4567
+      </footer>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:24:19
+     22|     const [americano] = await screen.findAllByRole("button", { name: "…
+     23|     await userEvent.click(americano);
+     24|     expect(screen.getByText("장바구니 1잔")).toBeInTheDocument();
+       |                   ^
+     25|   });
+     26| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+[exit 1]
