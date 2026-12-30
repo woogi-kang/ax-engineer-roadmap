@@ -223,6 +223,15 @@ o += steps((("만든 것의 목록을 조회해요", None, ME), ("지워요", "�
 o.append(caption(930, "진짜 계정으로 하는 실습은 모두 이 네 줄로 끝내요.", 5, size=34))
 d.save("done", o, "실습을 끝낼 때 하는 네 줄이에요. 먼저 만든 것의 목록을 조회해요. 기억으로 지우면 빠뜨려요. 두 번째로 지우는데, 컴퓨터를 지웠다고 끝이 아니라 디스크와 공인 IP를 따로 확인해요. 세 번째가 가장 자주 빠지는 줄이에요. 목록을 다시 조회해서 비어 있는지 눈으로 봐요. 마지막으로 다음 날 청구 화면을 한 번 더 봐요. 요금은 바로 올라오지 않아서 오늘 0원이어도 내일 보일 수 있어요. 3강부터 실습이 있는 강의는 이 순서로 정리하고 끝내요.")
 
+o = d.page("killscr", "5. 시작할 때와 끝낼 때", "GCP는 결제를 끊고 프로젝트를 통째로 지워요")
+s = Pic(HERE, "gcp-billoff", 96, 180, 820, "GCP · 결제 사용 중지", GCP)
+g = Pic(HERE, "gcp-shutdown", 1000, 180, 824, "GCP · 프로젝트 종료", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 20, 124, 345, 150, ERR))
+o.append(g.box(2, 24, 396, 1072, 574, OK))
+o.append(points(96, 640, 820, [("1. 결제부터 끊어요", "그날까지 쓴 요금은 그래도 청구돼요.", ERR), ("2. 프로젝트를 종료해요", "30일 안에는 되살릴 수 있어요. 그 뒤에 영구히 지워져요.", OK)], 1, 42, 34, 36))
+d.save("killscr", o, "수업용 프로젝트를 따로 만들면 끝이 이렇게 쉬워요. GCP에서 연습용 프로젝트를 만들어 서버와 배포를 해 보고, 끝낸 화면이에요. 먼저 왼쪽처럼 프로젝트에서 결제를 끊어요. 창에 적힌 말을 읽어 봐요. 오늘까지 쓴 요금은 연결된 계정에 청구된대요. 끊는다고 이미 쓴 돈이 사라지지는 않아요. 그다음 오른쪽처럼 프로젝트를 종료해요. 프로젝트 ID를 직접 쳐야 단추가 눌려요. 엉뚱한 프로젝트를 지우지 않게 하려는 거예요. 30일 동안은 소유자가 되살릴 수 있고, 그 뒤에 영구히 지워져요. 안에 있던 자원은 더 일찍 지워질 수 있다고도 적혀 있어요. 종료를 누른 직후에는 배포한 주소가 아직 열렸고, 몇 분 뒤에 막혔어요. AWS에는 이렇게 한 번에 지우는 단추가 없어요. 만든 것을 하나씩 지우고 목록을 다시 봐요." + SEEN2)
+
 cut_ = AGENT_RUN.index("[버킷]")
 SAY = next(l for l in AGENT_RUN if l.startswith("[답]"))
 o = d.page("lied", "5. 시작할 때와 끝낼 때", "에이전트가 하나도 못 지우고 지웠다고 답했어요")
@@ -258,5 +267,5 @@ d.cheatsheet("요금을 볼 때와 끝낼 때",
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "promise"), ("Warning", RED, "돈이 새는 다섯 곳", "five", "off"), ("Search", RED, "청구서에서 찾기", "bill", "disk"),
          ("Settings", OK, "알림과 한도", "alert", "free"), ("Lock", ME, "시작할 때와 끝낼 때", "setup", "lied")]
-WANT = ["cover", "toc", "hook", "promise", "five", "exists", "off", "bill", "leaks", "after", "disk", "alert", "limits", "capscr", "zeroscr", "free", "setup", "done", "lied", "trouble", "recap", "cheatsheet"]
+WANT = ["cover", "toc", "hook", "promise", "five", "exists", "off", "bill", "leaks", "after", "disk", "alert", "limits", "capscr", "zeroscr", "free", "setup", "done", "killscr", "lied", "trouble", "recap", "cheatsheet"]
 d.finish(WANT, PARTS, "1파트는 91달러짜리 청구서와 이 과목의 약속이에요. 2파트에서 돈이 새는 다섯 곳을 배우고, 3파트에서 가상의 청구서를 열어 직접 찾아요. 4파트는 알림과 한도의 차이, 무료 제공이 끝나는 방식이에요. 5파트에서는 계정을 만들 때의 순서와 실습을 끝낼 때 하는 네 줄을 정해요.")

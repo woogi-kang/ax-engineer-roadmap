@@ -62,6 +62,8 @@ def src(here, *path, a=1, b=None):
 
 
 SEEN = " 화면은 2026년 12월 28일에 진짜 콘솔에서 찍었어요. 계정 번호와 프로젝트 이름은 잘라 내거나 가렸어요. 콘솔은 자주 바뀌니 칸의 자리가 조금 달라도 놀라지 말아요."
+# screens that only show up after something is switched on; everything was deleted right after
+SEEN2 = " 화면은 2026년 12월 30일에 진짜 계정에서 켜서 찍고 바로 지웠어요. 계정 번호와 프로젝트 ID는 잘라 내거나 가렸어요."
 
 
 class Pic:

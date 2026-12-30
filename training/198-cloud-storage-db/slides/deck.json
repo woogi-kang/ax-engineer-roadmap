@@ -17,6 +17,7 @@
     "s3scr",
     "presign",
     "presign_open",
+    "expscr",
     "s3_rb",
     "gcs_env",
     "gcs_up",

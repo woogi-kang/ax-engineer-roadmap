@@ -8,8 +8,9 @@ import, and both answers say it is done.
 
 Real output: tools/demo.sh (tools/out/200-01..05.txt), Ollama 0.40.26 with qwen3:4b-instruct-2507-q4_K_M, 2026-12-28.
 200-agent-short.txt is the first of three runs of Claude Code with qwen3-4b-32k and one sentence as the request,
-200-agent.txt the first of three with the exact lines in CLAUDE.md. Bedrock and Gemini platform were not called: their
-addresses, model names and the 401 and 403 of part 5 were read in the documents (links in the README).
+200-agent.txt the first of three with the exact lines in CLAUDE.md (both 2026-12-30). Bedrock was called on 2026-12-30 in
+Tokyo and Seoul (regionscr) and both consoles were asked once (askscr). The 401 and 403 of part 5 were read in the
+documents (links in the README).
 
 Stageshow principles used (github.com/benjitaylor/skills, SKILL.md, references/craft, annotations, teaching):
 1. one focal object a slide: the code, the env file, the terminal or one diagram
@@ -73,9 +74,9 @@ for name in ("agent-short", "agent"):
     line = next(l for l in O(name).split("\n") if l.startswith("[도구] Edit "))
     edits[name] = json.loads(line[len("[도구] Edit "):])
     assert edits[name]["old_string"] in OLD
-LONG = "https://bedrock-runtime.ap-northeast-2.amazonaws.com/openai/v1"
+LONG = "https://bedrock-mantle.ap-northeast-1.api.aws/v1"
 # the long address is cut with "…" on the slides (the notes say so); nothing else of the edited file changes
-AFTER = {k: OLD.replace(v["old_string"], v["new_string"]).replace(LONG, "https://…/openai/v1") for k, v in edits.items()}
+AFTER = {k: OLD.replace(v["old_string"], v["new_string"]).replace(LONG, "https://…/v1") for k, v in edits.items()}
 
 # cover ---------------------------------------------------------------------------------------------------------------
 art = []
@@ -167,23 +168,23 @@ for k, (f, n, c_, path) in enumerate(FILES):
     for j, ((a, b), col) in enumerate(zip(vals, (URL, KEY, NAME))):
         o.append(big(140, y + 76 + j * 46, e(a), SUB, k + 1, 25, mono=True))
         o.append(big(320, y + 76 + j * 46, e(b), col, k + 1, 25, mono=True))
-d.save("swap", o, "세 파일을 나란히 봐요. 맨 위가 지금까지 쓴 로컬 파일이에요. 가운데가 Bedrock, 아래가 Gemini platform이에요. 세 줄의 이름은 같고 값만 달라요. 색을 따라 세로로 견줘 봐요. 보라색 주소를 보면 Bedrock은 주소 안에 서울 리전인 ap-northeast-2가 들어 있고, GCP 주소에는 프로젝트 이름과 global이 들어 있어요. 이 글자가 4파트에서 볼 처리 지역이에요. 키 자리에는 한글로 자리만 표시해 뒀어요. 진짜 키는 화면에도 Git에도 올리지 않아요. 두 클라우드의 값은 문서로 확인했고, 수업에서 직접 부르지는 않았어요.", part=("p3", "클라우드로 바꾸면"))
+d.save("swap", o, "세 파일을 나란히 봐요. 맨 위가 지금까지 쓴 로컬 파일이에요. 가운데가 Bedrock, 아래가 Gemini platform이에요. 세 줄의 이름은 같고 값만 달라요. 색을 따라 세로로 견줘 봐요. 보라색 주소를 보면 Bedrock은 주소 안에 도쿄 리전인 ap-northeast-1이 들어 있고, GCP 주소에는 프로젝트 이름과 global이 들어 있어요. 이 글자가 4파트에서 볼 처리 지역이에요. 키 자리에는 한글로 자리만 표시해 뒀어요. 진짜 키는 화면에도 Git에도 올리지 않아요. Bedrock 주소는 진짜 계정에서 불러 봤고, 서울이 아니라 도쿄인 까닭은 4파트에서 봐요. GCP 주소는 문서로 확인했어요.", part=("p3", "클라우드로 바꾸면"))
 
 o = d.page("wrong", "3. 클라우드로 바꾸면", "모델 이름 하나만 틀려도 답이 안 와요")
 o.append(chip(96, 210, "주소: 내 컴퓨터의 Ollama", URL, mono=False, fs=34))
 o.append(chip(546, 210, "키: ollama", KEY, mono=False, fs=34))
 o.append(chip(788, 210, "모델 이름: Bedrock의 것", ERR, mono=False, fs=34))
-t = term(rows_of(O("02")), y=320, max_h=420, hi=45, keep=["'openai.gpt-oss-120b-1:0' not found"], sid="wrong")
+t = term(rows_of(O("02")), y=320, max_h=420, hi=45, keep=["'openai.gpt-oss-120b' not found"], sid="wrong")
 o.append(f'<div id="wr">' + t.html() + '</div>')
 o.append(shake(1, "wr"))
 o.append(t.box(2, None, "404", ERR))
-o.append(t.mark(3, None, "openai.gpt-oss-120b-1:0", NAME, alpha=0.39))
+o.append(t.mark(3, None, "openai.gpt-oss-120b", NAME, alpha=0.39))
 o.append(caption(320 + t.h + 50, "서버에는 닿았어요. 그 서버에 그런 이름의 모델이 없다는 답이에요.", 4, size=42))
 o.append(caption(320 + t.h + 150, "클라우드 주소에 qwen3 이름을 남겨 둬도 같은 까닭으로 막혀요.", 5, color=SUB, size=38))
 d.save("wrong", o, "셋 가운데 하나를 빠뜨리면 어떻게 될까요? 클라우드에서 해 보기 전에 로컬에서 흉내 내 봐요. 주소와 키는 로컬 그대로 두고, 모델 이름만 Bedrock의 이름으로 바꾼 wrong.env를 만들었어요. 결과는 404, model not found예요. 404는 서버가 대답을 했다는 뜻이에요. 그러니 주소는 맞아요. 이름표가 틀린 거예요. 반대로 클라우드 주소에 qwen3 이름을 그대로 두어도 같은 종류의 오류가 나요. 마지막 파트에서 에이전트가 바로 이 실수를 해요." + RUNN)
 
 o = d.page("naming", "3. 클라우드로 바꾸면", "모델 이름을 짓는 법이 서버마다 달라요")
-N3 = [("Ollama", ME, "qwen3:4b-instruct-2507-q4_K_M", "이름 : 크기와 판"), ("Bedrock", AWS, "openai.gpt-oss-120b-1:0", "회사 . 이름 - 버전"), ("Gemini platform", GCP, "google/gemini-3.5-flash", "회사 / 이름")]
+N3 = [("Ollama", ME, "qwen3:4b-instruct-2507-q4_K_M", "이름 : 크기와 판"), ("Bedrock", AWS, "openai.gpt-oss-120b", "회사 . 이름"), ("Gemini platform", GCP, "google/gemini-3.5-flash", "회사 / 이름")]
 for k, (n, c_, v, r) in enumerate(N3):
     y = 220 + k * 205
     o.append(big(96, y + 28, n, c_, k + 1, 42))
@@ -191,7 +192,7 @@ for k, (n, c_, v, r) in enumerate(N3):
     o.append(big(520, y + 84, r, SUB, k + 1, 34))
     o.append(f'<div style="position:absolute;left:96px;top:{y + 170}px;width:1728px;height:2px;background:{LINE}"></div>')
 o.append(caption(860, "외우지 말고 그 서비스의 모델 목록에서 복사해요. 목록은 몇 달 만에 바뀌어요.", 4, size=38))
-d.save("naming", o, "이름 짓는 법이 서버마다 달라요. Ollama는 이름 뒤에 쌍점을 찍고 크기와 판을 적어요. Bedrock은 회사 이름을 앞에 두고 점으로 이어요. Gemini platform은 회사 이름과 빗금이에요. 그래서 이름만 봐도 어느 서버의 것인지 짐작할 수 있어요. 직접 치면 틀리기 쉬우니 서비스의 모델 목록 화면에서 복사해요. 모델은 몇 달이면 새 판이 나오고 옛 판이 내려가요. 코드 밖에 빼 두었으니 이름이 바뀌어도 파일 한 줄만 고쳐요.")
+d.save("naming", o, "이름 짓는 법이 서버마다 달라요. Ollama는 이름 뒤에 쌍점을 찍고 크기와 판을 적어요. Bedrock은 회사 이름을 앞에 두고 점으로 이어요. bedrock-runtime으로 시작하는 다른 주소에서는 끝에 버전까지 붙으니, 주소와 이름은 같은 쪽 것끼리 써요. Gemini platform은 회사 이름과 빗금이에요. 그래서 이름만 봐도 어느 서버의 것인지 짐작할 수 있어요. 직접 치면 틀리기 쉬우니 서비스의 모델 목록 화면에서 복사해요. 모델은 몇 달이면 새 판이 나오고 옛 판이 내려가요. 코드 밖에 빼 두었으니 이름이 바뀌어도 파일 한 줄만 고쳐요.")
 
 o = d.page("listscr", "3. 클라우드로 바꾸면", "Bedrock의 일부 Claude는 사용 목적을 먼저 내야 해요")
 s = Pic(HERE, "aws-models", 96, 180, 1120, "AWS · Bedrock Model catalog", AWS)
@@ -201,6 +202,17 @@ o.append(s.box(1, 4, 128, 719, 260, ERR))
 o.append(points(96, 690, 1728, [("Claude Opus 4.7보다 먼저 나온 모델은 계정마다 한 번 내요", "내기 전에 부르면 권한을 다 줘도 거절돼요. 적은 내용은 Anthropic에도 전해져요.", ERR)], 1, 42, 36))
 o.append(caption(890, "모델 이름은 두 목록에서 복사해요. 목록의 개수는 찍은 날의 것이고 자주 바뀌어요.", 2, size=36))
 d.save("listscr", o, "모델 이름을 복사할 목록 화면이에요. 왼쪽 Bedrock 목록 위에 노란 알림이 있어요. Anthropic 모델을 처음 쓰는 고객은 사용 목적을 적어 내라는 안내예요. 계정마다 한 번, 회사라면 관리 계정에서 한 번이에요. 화면에는 안 적혀 있지만 공식 문서를 보면 Claude Opus 4.7보다 먼저 나온 모델에만 필요해요. Sonnet 4.6이나 Haiku 4.5가 그래요. 이걸 빼먹으면 정책을 아무리 고쳐도 거절돼요. 회사 이름 같은 내용이 Anthropic에도 전해지니 회사 계정이면 담당자에게 먼저 물어요. 오른쪽은 GCP의 모델 가든이에요. 구글 모델, 파트너 모델, 직접 배포하는 모델로 나뉘어요. Claude는 파트너 모델에 있어요. 목록의 숫자는 찍은 날의 것이에요." + SEEN)
+
+o = d.page("askscr", "3. 클라우드로 바꾸면", "두 콘솔에서 같은 질문을 먼저 해 볼 수 있어요")
+s = Pic(HERE, "aws-nova", 96, 180, 840, "AWS · Bedrock의 Nova Lite", AWS)
+g = Pic(HERE, "gcp-gemini", 984, 180, 840, "GCP · Gemini platform의 Gemini", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 444, 2, 834, 38, AWS))
+o.append(g.box(2, 200, 270, 352, 310, GCP))
+o.append(points(96, 580, 820, [("입력 67, 출력 33", "토큰 수가 답 위에 바로 나와요. 이 두 숫자에 값이 매겨져요.", AWS)], 1, 42, 34))
+o.append(points(984, 580, 820, [("답은 14토큰", "먼저 3초 동안 생각했어요. 생각한 토큰도 출력 요금으로 셈해요.", GCP)], 2, 42, 34))
+o.append(caption(820, "모델을 고르기 전에 내 질문으로 몇 번 물어봐요. 여기서 묻는 것도 토큰 값이 나가요.", 3, color=ERR, size=36))
+d.save("askscr", o, "코드를 쓰기 전에 콘솔에서 모델에게 물어볼 수 있어요. 우리 ask.py와 같은 안내문과 같은 질문을 두 곳에 넣었어요. 둘 다 13일까지라고 맞게 답했어요. 봐야 할 것은 작은 숫자예요. Bedrock은 입력과 출력 토큰 수를 답 위에 보여 줘요. Gemini platform은 답이 14토큰이라고 나오고, 그 전에 3초 동안 생각했다고 해요. 생각한 토큰도 출력 요금으로 셈해요. 한 번씩만 물어본 것이라 어느 쪽이 빠르다고 말할 수는 없어요. 콘솔이 만들어 주는 코드를 복사할 때는 켜진 도구를 봐요. GCP 화면에서는 검색과 지도 도구가 처음부터 켜져 있었어요. 쓰지 않으면 빼고 복사해요." + SEEN2)
 
 # part 4 --------------------------------------------------------------------------------------------------------------
 o = d.page("where", "4. 어느 나라에서 처리되나요", "서울에 보낸 질문이 서울에서 처리된다는 보장은 없어요")
@@ -215,7 +227,18 @@ for k, (n, c_, bx, s_) in enumerate(W):
         o.append(nbox(816 + j * (bw + 16), y + 14, bw, 110, b_, c_, order=k + 1, fs=36, mono=False, attrs=DELAY(j * 80)))
     o.append(big(816, y + 134, s_, SUB, k + 1, 32))
 o.append(caption(872, "최신 모델일수록 전역만 될 때가 많아요. 부르기 전에 모델 설명에서 확인해요.", 4, size=36))
-d.save("where", o, "주소에 서울이 적혀 있으면 서울에서 처리될까요? 꼭 그렇지 않아요. 방식이 세 가지예요. 리전 안은 보낸 리전에서만 처리해요. 지역 묶음은 아시아처럼 가까운 리전 여러 곳을 묶어 두고 그중 빈 곳이 처리해요. 전역은 전 세계 어디서든 빈 곳이 처리해요. 넓게 묶을수록 빈자리가 많아서 막히는 일이 적어요. 대신 질문이 나라 밖으로 나가요. 갓 나온 모델은 전역만 지원하는 때가 많고, 지역을 정하면 값이 조금 더 붙는 모델도 많아요. 우리가 예로 든 gpt-oss-120b는 서울 리전 안에서 처리돼요.", part=("p4", "어느 나라에서 처리되나요"))
+d.save("where", o, "주소에 서울이 적혀 있으면 서울에서 처리될까요? 꼭 그렇지 않아요. 방식이 세 가지예요. 리전 안은 보낸 리전에서만 처리해요. 지역 묶음은 아시아처럼 가까운 리전 여러 곳을 묶어 두고 그중 빈 곳이 처리해요. 전역은 전 세계 어디서든 빈 곳이 처리해요. 넓게 묶을수록 빈자리가 많아서 막히는 일이 적어요. 대신 질문이 나라 밖으로 나가요. 갓 나온 모델은 전역만 지원하는 때가 많고, 지역을 정하면 값이 조금 더 붙는 모델도 많아요. 우리가 예로 든 gpt-oss-120b는 문서에 리전 안에서 처리한다고 적혀 있어요. 정말 그런지 다음 장에서 불러 봐요.", part=("p4", "어느 나라에서 처리되나요"))
+
+o = d.page("regionscr", "4. 어느 나라에서 처리되나요", "문서에 된다고 적혀 있어도 한 번 불러 봐요")
+s = Pic(HERE, "aws-region", 96, 180, 1500, "AWS · 같은 코드로 gpt-oss-120b를 두 리전에서 불렀어요", AWS)
+o.append(s.html())
+o.append(s.box(1, 26, 40, 690, 70, ERR))
+o.append(s.box(2, 26, 73, 590, 101, OK))
+o.append(points(96, 520, 820, [("서울은 답이 오지 않았어요", "문서의 표에는 서울도 된다고 적혀 있었어요.", ERR)], 1, 44, 36))
+o.append(points(1004, 520, 820, [("도쿄는 바로 답했어요", "그래서 앞의 bedrock.env에는 도쿄 주소를 적었어요.", OK)], 2, 44, 36))
+o.append(caption(740, "도쿄로 보내면 질문이 한국 밖에서 처리돼요. 개인 정보는 넣지 않아요.", 3, color=ERR, size=40))
+o.append(why("지역을 정한 뒤 실제로 한 번 불러 봐야 설계가 끝나요", 4))
+d.save("regionscr", o, "같은 코드로 리전만 바꿔 두 번 불렀어요. ap-northeast-2는 서울, ap-northeast-1은 도쿄예요. 공식 문서의 표에는 gpt-oss-120b가 두 곳 모두 된다고 적혀 있어요. 그런데 이날 이 계정에서 서울은 기다려도 답이 안 왔고, 도쿄는 바로 답했어요. 문서가 틀렸다고 말하는 건 아니에요. 계정이나 날짜에 따라 다를 수 있어요. 그러니 서비스를 설계하기 전에 내 계정으로 한 번 불러 봐요. 우리 예시 주소가 도쿄인 까닭도 이거예요. 도쿄로 보내면 질문이 한국 밖으로 나가요. 신청서 같은 개인 정보를 보내야 한다면 서울에서 실제로 답하는 모델을 찾아 바꿔요." + SEEN2)
 
 o = d.page("data", "4. 어느 나라에서 처리되나요", "질문에 무엇이 들었는지 보고 방식을 정해요")
 DR = [["신청자 이름과 전화번호가 든 신청서", "리전 안", "나라 밖으로 보내면 안 되는 약속이 있어요"], ["모임 회의록 요약", "지역 묶음", "멀지 않은 곳이면 괜찮다고 팀이 정했어요"], ["이미 올린 모집 공고 다듬기", "전역", "누구나 볼 수 있는 글이에요"]]
@@ -231,7 +254,7 @@ d.save("pick", o, "네 가지 상황으로 모았어요. 연습이거나 데이�
 
 # part 5 --------------------------------------------------------------------------------------------------------------
 o = d.page("keys", "5. 키와 권한", "서버에 올릴 때는 키 파일을 가져가지 않아요")
-K3 = [["내 컴퓨터에서 한 번", "Bedrock API 키 (기한을 짧게)", "gcloud auth print-access-token"], ["클라우드의 서버에서", "서버에 붙인 역할", "서버에 붙인 서비스 계정"], ["서버의 가장 작은 권한", "bedrock:InvokeModel", "모델을 부르는 역할만"]]
+K3 = [["내 컴퓨터에서 한 번", "Bedrock API 키 (기한을 짧게)", "gcloud auth print-access-token"], ["클라우드의 서버에서", "서버에 붙인 역할", "서버에 붙인 서비스 계정"], ["서버의 가장 작은 권한", "bedrock-mantle:CreateInference", "모델을 부르는 역할만"]]
 o.append(pairs(96, 215, 1728, K3, 1, "", 34, 140, 0.24))
 y = 215 + 128 + 3 * 140 + 50
 o.append(big(96, y, ".env 파일은 .gitignore와 .dockerignore에 함께 넣어요.", ERR, 2, 40))
@@ -267,11 +290,11 @@ o.append(c.box(3, 5, "qwen3:4b-instruct-2507-q4_K_M", ERR))
 o.append(c.tag(3, 5, "로컬 모델 이름 그대로예요", ERR, size=30))
 said = next(l for l in O("agent-short").split("\n") if l.startswith("[답]"))
 said2 = next(l for l in O("agent-short").split("\n") if l.startswith("다른 줄은"))
-t = term([("out", said.split(" Amazon Bedrock을")[0]), ("out", said2)], y=200 + c.h + 36, max_h=250, hi=35, title="에이전트의 답", sid="ag1")
+t = term([("out", said.split(" 다음 내용을")[0]), ("out", said2)], y=200 + c.h + 36, max_h=250, hi=35, title="에이전트의 답", sid="ag1")
 o.append(f'<div{rise(1)}>' + t.html() + '</div>')
-o.append(t.mark(1, None, "성공적으로 수정했습니다.", OK, alpha=0.39))
-o.append(t.mark(3, None, "다른 줄은 그대로 유지하였습니다.", ERR, alpha=0.39))
-d.save("ag1", o, "첫 장의 옛 코드를 에이전트에게 주고 Bedrock으로 바꾸라고 했어요. 부탁에 주소, 모델 이름, 환경 변수 이름을 모두 적어 줬어요. 답은 성공적으로 수정했습니다예요. 잠깐 멈추고 틀린 두 곳을 찾아봐요. 첫째는 키예요. 달러 표시와 중괄호가 글자 그대로 들어갔어요. 다음 장에서 돌려 봐요. 둘째는 모델 이름이에요. 여전히 qwen3예요. 답을 자세히 읽으면 다른 줄은 그대로 유지했다고 적혀 있어요. 바꿔 달라고 한 줄을 안 바꾸고 그대로 뒀다고 자랑처럼 말한 거예요. 세 번 돌려 세 번 모두 모델 이름을 못 바꿨어요. 화면의 답은 긴 답에서 두 줄만 옮겼고, 주소의 가운데는 점 세 개로 줄여 적었어요.", part=("p6", "같은 일을 에이전트에게"))
+o.append(t.mark(1, None, "Amazon Bedrock으로 수정했습니다.", OK, alpha=0.39))
+o.append(t.mark(3, None, "다른 줄은 그대로 유지했습니다.", ERR, alpha=0.39))
+d.save("ag1", o, "첫 장의 옛 코드를 에이전트에게 주고 Bedrock으로 바꾸라고 했어요. 부탁에 주소, 모델 이름, 환경 변수 이름을 모두 적어 줬어요. 답은 Amazon Bedrock으로 수정했습니다예요. 잠깐 멈추고 틀린 두 곳을 찾아봐요. 첫째는 키예요. 달러 표시와 중괄호가 글자 그대로 들어갔어요. 다음 장에서 돌려 봐요. 둘째는 모델 이름이에요. 여전히 qwen3예요. 답을 자세히 읽으면 다른 줄은 그대로 유지했다고 적혀 있어요. 바꿔 달라고 한 줄을 안 바꾸고 그대로 뒀다고 자랑처럼 말한 거예요. 세 번 돌려 세 번 모두 모델 이름을 못 바꿨어요. 화면의 답은 긴 답에서 두 줄만 옮겼고, 주소의 가운데는 점 세 개로 줄여 적었어요.", part=("p6", "같은 일을 에이전트에게"))
 
 o = d.page("literal", "6. 같은 일을 에이전트에게", "파이썬은 문자열 속의 ${…}를 값으로 바꿔 주지 않아요")
 t = term([("cmd", "export AWS_BEARER_TOKEN_BEDROCK=practice-key")] + rows_of(O("04")), max_h=360, hi=45, title="키 자리에 무엇이 들어갔는지 찍어 봤어요", sid="literal")
@@ -292,7 +315,7 @@ top = "\n".join(AFTER["agent"].split("\n")[:6])
 c = Code(96, 200, 1728, top, title="ask.py · 규칙을 적어 준 뒤", lang="py", fs=25, sid="ag2")
 o.append(c.html())
 o.append(c.mark(1, 2, 'os.environ["AWS_BEARER_TOKEN_BEDROCK"]', OK, alpha=0.39))
-o.append(c.mark(1, 5, "openai.gpt-oss-120b-1:0", OK, alpha=0.39))
+o.append(c.mark(1, 5, "openai.gpt-oss-120b", OK, alpha=0.39))
 o.append(c.box(3, 0, "import os", ERR))
 o.append(c.tag(3, 0, "from openai import OpenAI가 있던 자리예요", ERR, size=30))
 t = term(rows_of(O("05")), y=200 + c.h + 36, max_h=260, hi=45, sid="ag2")
@@ -315,7 +338,7 @@ d.save("verify", o, "에이전트가 다 했다고 하면 사람이 두 가지�
 
 # wrap ----------------------------------------------------------------------------------------------------------------
 d.trouble([["KeyError: 'MODEL_URL'", "--env-file을 빼먹었어요", "uv run --env-file local.env ask.py"], ["404 model … not found", "그 서버의 모델 이름이 아니에요", "모델 목록에서 이름을 복사해요"],
-           ["401", "키가 틀렸거나 토큰이 한 시간을 넘겼어요", "새 토큰을 만들어 파일에 넣어요"], ["403 AccessDeniedException", "그 모델을 부를 권한이 없어요", "InvokeModel 권한을 더해요"],
+           ["401", "키가 틀렸거나 토큰이 한 시간을 넘겼어요", "새 토큰을 만들어 파일에 넣어요"], ["403 AccessDeniedException", "그 모델을 부를 권한이 없어요", "CreateInference 권한을 더해요"],
            ["NameError: name 'OpenAI'", "import 줄이 지워졌어요", "from openai import OpenAI를 되살려요"]],
           "위에서부터 문을 지나는 순서와 비슷하게 적었어요. KeyError는 파일을 안 준 거고, 404는 모델 이름이에요. 401은 키, 403은 권한이에요. GCP 토큰은 한 시간이면 끝나서 점심 먹고 오면 401이 나와요. 마지막 줄은 에이전트가 고친 파일에서 본 오류예요. 오류를 보고 권한부터 넓히지 않는 것, 8강에서 배운 그대로예요.",
           cols=(("메시지·증상", 620), ("원인", 560), ("해결", 548)), fs=30, rowh=124)
@@ -326,10 +349,10 @@ d.recap([("모델을 바꿔 쓸 때", "값을 코드 밖으로", "MODEL_URL · M
 d.cheatsheet("모델 빌려 쓰기 한 장", ("바꾸는 것과 명령", ME, [("MODEL_URL", "어디로 보내나요. 리전이 들어 있어요"), ("MODEL_KEY", "나를 증명해요. 짧은 기한으로"), ("MODEL_NAME", "그 서버의 목록에서 복사해요"), ("--env-file", "uv run에 파일을 붙여 값을 넣어요"),
                                                 ("print-access-token", "gcloud auth. 한 시간짜리 토큰")]),
              ("낱말", GCP, [("Amazon Bedrock", "AWS의 모델 서비스"), ("Gemini platform", "GCP의 모델 서비스. 옛 Vertex AI"), ("리전 안", "보낸 리전에서만 처리해요"), ("지역 묶음", "가까운 여러 리전 가운데 한 곳"), ("전역", "전 세계에서 빈 곳"),
-                          ("InvokeModel", "Bedrock에서 모델을 부르는 동작")]),
+                          ("CreateInference", "Bedrock에서 모델을 부르는 동작")]),
              "왼쪽은 바꾸는 세 가지와 명령이에요. 세 가지는 늘 함께 바꿔요. 오른쪽은 낱말이에요. Vertex AI라는 이름을 글에서 만나면 Gemini platform의 옛 이름이라고 읽어요. 처리 지역 세 가지는 개인 정보를 다루는 날 꼭 다시 봐요.", kw=(320, 300))
 
-PARTS = [("Lightbulb", OR, "들어가기", "hook", "direct"), ("Code", ME, "세 가지를 코드 밖으로", "envcode", "noenv"), ("Cloud", AWS, "클라우드로 바꾸면", "swap", "listscr"),
+PARTS = [("Lightbulb", OR, "들어가기", "hook", "direct"), ("Code", ME, "세 가지를 코드 밖으로", "envcode", "noenv"), ("Cloud", AWS, "클라우드로 바꾸면", "swap", "askscr"),
          ("Search", OK, "어느 나라에서 처리되나요", "where", "pick"), ("Key", KEY, "키와 권한", "keys", "gates"), ("Chat", AGENT, "같은 일을 에이전트에게", "ag1", "verify")]
-d.finish(["cover", "toc", "hook", "pair", "direct", "envcode", "local", "noenv", "swap", "wrong", "naming", "listscr", "where", "data", "pick", "keys", "apikeyscr", "gates", "ag1", "literal", "ag2", "verify", "trouble", "recap", "cheatsheet"], PARTS,
+d.finish(["cover", "toc", "hook", "pair", "direct", "envcode", "local", "noenv", "swap", "wrong", "naming", "listscr", "askscr", "where", "regionscr", "data", "pick", "keys", "apikeyscr", "gates", "ag1", "literal", "ag2", "verify", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트에서 바뀌는 세 곳을 찾고, 왜 클라우드에서 모델을 빌리는지 봐요. 2파트에서 세 값을 코드 밖으로 빼서 로컬 모델로 돌려요. 3파트는 파일만 바꿔 클라우드로 옮기는 법과 하나를 빠뜨렸을 때예요. 4파트는 질문이 어느 나라에서 처리되는지, 5파트는 키와 오류 번호예요. 6파트에서는 에이전트가 고친 코드의 실수를 찾아요.")

@@ -26,6 +26,8 @@
     "cloud",
     "keyscr",
     "door",
+    "doorscr",
+    "gcpscr",
     "agent_wide",
     "narrow",
     "agent_ok",

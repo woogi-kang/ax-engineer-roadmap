@@ -37,9 +37,9 @@ Ollama가 켜져 있고 `qwen3:4b-instruct-2507-q4_K_M` 모델이 있어야 해�
 | 2 · 에이전트 읽기 | 6~8 | `/ping`과 `/invocations`, 세션 이름으로 대화 나누기, 네 번에서 멈추는 루프 |
 | 3 · 묶어서 켜기 | 9~11 | 포트가 8080인 이미지, `host.docker.internal`, ping은 되는데 답이 안 올 때 |
 | 4 · 두 손님과 기억 | 12~14 | 같은 말에 다른 답, 4학기로 셈한 답, 다시 켜면 잊는 대화 |
-| 5 · 어디에 둘까요 | 15~19 | 여러 대로 늘어난 서버, 기억을 두는 세 곳, 고르는 표, 올리기 전에 볼 것, 두 콘솔의 배포 화면 |
-| 6 · 같은 일을 에이전트에게 | 20~21 | 스크립트가 할 일과 에이전트가 할 일, 공고에 없는 질문 세 개 |
-| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 5 · 어디에 둘까요 | 15~20 | 여러 대로 늘어난 서버, 기억을 두는 세 곳, 고르는 표, 올리기 전에 볼 것, 두 콘솔의 배포 화면, 진짜로 올린 에이전트의 답 |
+| 6 · 같은 일을 에이전트에게 | 21~22 | 스크립트가 할 일과 에이전트가 할 일, 공고에 없는 질문 세 개 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -216,7 +216,7 @@ python3 tools/gen.py slides
 - `demo.sh`는 2~4절과 6절의 출력을 `tools/out/201-NN.txt`에 다시 받아요. Ollama가 켜져 있고 모델이 있어야 하고, 이미지를 직접 만들어요. Ollama를 컨테이너로 켰다면 `NET=네트워크이름 bash tools/demo.sh`로 쳐요. Ollama 0.40.26과 `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 이 컴퓨터에서는 같은 Docker 네트워크에 Ollama를 두고 18080번 포트로 받아서 8080으로 적었어요.
 - 약속과 세션은 문서로 확인했어요(2026-12-28). [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html), [HTTP 약속](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html), [GCP Agent runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime), [Cloud Run에 에이전트 올리기](https://docs.cloud.google.com/run/docs/ai-agents)
 - 요금이 안 붙는 때는 [AgentCore 요금](https://aws.amazon.com/bedrock/agentcore/pricing/)과 [GCP 요금](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) 페이지에서 읽었어요.
-- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. 올린 에이전트와 세션 기록은 올려야 보여서 아직 없어요.
+- 덱의 콘솔 화면은 2026-12-28과 12-30에 강사 계정에서 찍었어요. 12-30 화면은 자원을 켜서 찍고 바로 지웠어요. 계정 번호와 프로젝트 ID는 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. AgentCore Runtime에는 같은 공고와 도구를 쓰는 작은 에이전트를 Bedrock 모델로 바꿔 올렸어요. GCP Agent runtime에는 올리지 않았어요.
 
 </details>
 

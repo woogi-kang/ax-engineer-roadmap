@@ -35,12 +35,12 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 컨테이너와 함께 사라지는 파일, 무엇을 어디에 맡기나, 버킷과 객체 이름 |
-| 2 · S3에 올리기 | 6~11 | `mb`·`cp`·`ls`, 키 없이 부르면 403, 기한 있는 주소, 비워야 지워지는 버킷, 공개 막기 화면 |
-| 3 · Cloud Storage에 올리기 | 12~14 | `gcloud`를 흉내 서버로 돌리기, 같은 포스터 올리기, 명령 짝 표 |
-| 4 · 데이터베이스 옮기기 | 15~18 | `DSN`의 `host`, 표시로 넣은 쑥라떼, `pg_dump`, 옛 데이터베이스 끄고 확인하기 |
-| 5 · 맡기면 달라지는 것 | 19~21 | 맡아 주는 일과 내 몫, 고르는 순서 세 가지, 두 콘솔의 만들기 화면 |
-| 6 · 같은 일을 에이전트에게 | 22~24 | `CLAUDE.md`에 적은 명령, 세 번 돌린 결과, 사람이 볼 두 가지 |
-| 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 2 · S3에 올리기 | 6~12 | `mb`·`cp`·`ls`, 키 없이 부르면 403, 기한 있는 주소와 기한이 끝난 화면, 비워야 지워지는 버킷, 공개 막기 화면 |
+| 3 · Cloud Storage에 올리기 | 13~15 | `gcloud`를 흉내 서버로 돌리기, 같은 포스터 올리기, 명령 짝 표 |
+| 4 · 데이터베이스 옮기기 | 16~19 | `DSN`의 `host`, 표시로 넣은 쑥라떼, `pg_dump`, 옛 데이터베이스 끄고 확인하기 |
+| 5 · 맡기면 달라지는 것 | 20~22 | 맡아 주는 일과 내 몫, 고르는 순서 세 가지, 두 콘솔의 만들기 화면 |
+| 6 · 같은 일을 에이전트에게 | 23~25 | `CLAUDE.md`에 적은 명령, 세 번 돌린 결과, 사람이 볼 두 가지 |
+| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -109,7 +109,7 @@ curl "여기에_나온_주소"
 동아리 모집 포스터
 ```
 
-`--expires-in 600`은 600초예요. 명령으로 만들면 길어도 7일이에요. 임시 키로 만든 주소는 그 키가 끝날 때 함께 끝나요. 주소를 받은 사람은 누구에게나 다시 넘길 수 있으니 기한은 짧게 줘요. 흉내 서버는 기한이 지난 주소도 열어 줘요. 기한이 지나 막히는 화면은 진짜 계정에서만 볼 수 있어요.
+`--expires-in 600`은 600초예요. 명령으로 만들면 길어도 7일이에요. 임시 키로 만든 주소는 그 키가 끝날 때 함께 끝나요. 주소를 받은 사람은 누구에게나 다시 넘길 수 있으니 기한은 짧게 줘요. 흉내 서버는 기한이 지난 주소도 열어 줘요. 진짜 S3에서는 `AccessDenied`가 나오고, 그 아래 `Message`에 `Request has expired`라고 적혀 있어요. 덱에 그 화면이 있어요.
 
 버킷은 비워야 지워져요.
 
@@ -297,7 +297,7 @@ bash tools/demo_db.sh
 - 5절의 출력은 `photo.txt`로 시험한 세 번 가운데 세 번째이고 `tools/out/198-agent.txt`에, 세 번 모두의 기록은 `198-agent-runs.txt`에 있어요. 덱은 `python3 tools/gen.py slides`로 만들어요.
 - 문서로 확인한 곳(2026-12-28): [presigned URL의 기한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [새 버킷의 공개 차단](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), [sign-url](https://docs.cloud.google.com/sdk/gcloud/reference/storage/sign-url), [RDS 멈추기](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html), [Cloud SQL 멈추기](https://docs.cloud.google.com/sql/docs/mysql/start-stop-restart-instance)
 - 문제 해결 표의 `BucketAlreadyExists`와 `relation … does not exist`는 재현하지 않은 표준 문구예요.
-- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. 기한이 지난 주소의 `AccessDenied`와 크기·백업·공개 접속 칸은 아직 없어요.
+- 덱의 콘솔 화면은 2026-12-28과 12-30에 강사 계정에서 찍었어요. 12-30 화면은 자원을 켜서 찍고 바로 지웠어요. 계정 번호와 프로젝트 ID는 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. RDS와 Cloud SQL의 크기·백업·공개 접속 칸은 없어요.
 
 </details>
 

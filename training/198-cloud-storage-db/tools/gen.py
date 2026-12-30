@@ -166,6 +166,15 @@ o.append(caption(y + 170, "흉내 서버는 기한이 지나도 열어 줘요. �
 o.append(note(96, y + 230, 1700, "주소는 따옴표로 감싸요. 안에 &amp;가 있어서 따옴표가 없으면 중간에서 잘려요.", size=30, attrs=rise(4)))
 d.save("presign_open", o, "앞에서 403이 나온 바로 그 파일이에요. 이번에는 기한이 있는 주소로 불렀더니 포스터 내용이 나왔어요. 파일은 여전히 비공개이고, 이 주소만 통과해요. 600초가 지나면 같은 주소가 403이 돼요. 다만 우리가 쓰는 흉내 서버는 기한을 검사하지 않아서 10분이 지나도 열려요. 실습하다가 왜 아직 열리지 하고 놀라지 마세요. 주소를 직접 붙여 넣을 때는 꼭 따옴표로 감싸요. 주소 안의 앤드 기호를 터미널이 명령을 나누는 기호로 읽거든요.")
 
+o = d.page("expscr", "2. S3에 올리기", "진짜 S3에서는 기한이 끝난 주소가 막혀요")
+s = Pic(HERE, "aws-expired", 96, 180, 1130, "AWS · 10초짜리 주소를 두 번 불렀어요", AWS)
+o.append(s.html())
+o.append(s.box(1, 10, 34, 210, 66, OK))
+o.append(s.box(2, 10, 174, 575, 206, ERR))
+o.append(points(1290, 250, 534, [("처음에는 열렸어요", "비공개 파일인데 내용이 나왔어요.", OK), ("조금 뒤에는 막혔어요", "같은 주소, 같은 파일이에요.", ERR), ("13초 늦었어요", "Expires는 끝난 시각, ServerTime은 부른 시각이에요.", INK)], 1, 42, 34, 50))
+o.append(caption(800, "AccessDenied라고 권한부터 넓히지 않아요. 아래 Message에 까닭이 적혀 있어요.", 3, color=ERR, size=38))
+d.save("expscr", o, "흉내 서버가 못 보여 준 장면을 진짜 S3에서 찍었어요. 이번에는 기한을 10초로 짧게 줬어요. 첫 번째는 파일 내용이 나왔고, 조금 기다렸다 같은 주소를 불렀더니 AccessDenied예요. 이 이름만 보면 권한이 잘못된 줄 알기 쉬워요. 그 아래 Message를 읽어요. Request has expired, 기한이 끝났다는 뜻이에요. 끝난 시각과 부른 시각도 같이 알려 줘요. 13초 늦었네요. 해결은 정책을 고치는 게 아니라 새 주소를 만드는 거예요. 두 번째 명령의 sed는 긴 답을 줄마다 나눠 보려고 붙였어요." + SEEN2)
+
 o = d.page("s3_rb", "2. S3에 올리기", "버킷은 비워야 지워져요")
 t = term(rows_of(O("05")), max_h=560, hi=45, keep=["An error occurred (BucketNotEmpty)", "The bucket you tried to delete is not empty"], sid="s3_rb")
 o.append(t.html())
@@ -356,6 +365,6 @@ d.cheatsheet("파일과 데이터베이스 명령", ("파일", DATA, [("aws s3 m
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "bucket"), ("Cloud", AWS, "S3에 올리기", "s3_up", "s3_rb"), ("Cloud", GCP, "Cloud Storage에 올리기", "gcs_env", "pair_cmd"),
          ("Database", ME, "데이터베이스 옮기기", "db_two", "db_switch"), ("Settings", NET, "맡기면 달라지는 것", "managed", "choose"), ("Chat", AGENT, "같은 일을 에이전트에게", "agent_rules", "agent_check")]
-d.finish(["cover", "toc", "hook", "where", "bucket", "s3_up", "s3_403", "s3scr", "presign", "presign_open", "s3_rb", "gcs_env", "gcs_up", "pair_cmd", "db_two", "db_empty", "db_dump", "db_switch",
+d.finish(["cover", "toc", "hook", "where", "bucket", "s3_up", "s3_403", "s3scr", "presign", "presign_open", "expscr", "s3_rb", "gcs_env", "gcs_up", "pair_cmd", "db_two", "db_empty", "db_dump", "db_switch",
           "managed", "dbscr", "choose", "agent_rules", "agent_out", "agent_check", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트는 컨테이너 안의 파일이 사라지는 장면과, 무엇을 어디에 맡기는지예요. 2파트는 S3에 포스터를 올리고 기한 있는 주소로 열어요. 3파트는 같은 일을 Cloud Storage에 해요. 4파트는 앱을 그대로 둔 채 데이터베이스만 옮겨요. 5파트는 맡겨도 내 몫인 일이고, 6파트는 올리기를 에이전트에게 맡기고 사람이 확인해요.")

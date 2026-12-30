@@ -34,8 +34,8 @@
 | 2 · 돈이 새는 다섯 곳 | 5~7 | 잊기 쉬운 다섯 곳, 있는 동안 붙는 요금, 서버를 꺼도 남는 것 |
 | 3 · 청구서에서 찾기 | 8~11 | 가상의 청구서 읽기, 지울 다섯 줄, 지운 뒤의 합계, 디스크를 지우기 전에 볼 것 |
 | 4 · 알림과 한도 | 12~16 | 메일만 보내는 알림과 멈추는 한도, 한도를 못 거는 곳, 무료 제공이 끝나는 방식, 두 콘솔의 예산 화면 |
-| 5 · 시작할 때와 끝낼 때 | 17~19 | 계정을 만드는 순서, 끝낼 때 하는 네 줄, 못 지우고 지웠다고 답한 에이전트 |
-| 정리 | 20~22 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 5 · 시작할 때와 끝낼 때 | 17~20 | 계정을 만드는 순서, 끝낼 때 하는 네 줄, GCP 프로젝트를 통째로 지우기, 못 지우고 지웠다고 답한 에이전트 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -152,6 +152,8 @@ $ 14.55  old-test, 이름 없음, first-try, tutorial-vpc을(를) 지운 뒤
 3. 목록을 다시 조회해서 비었는지 봐요. "지웠어요"라는 메시지로 끝내지 않아요.
 4. 다음 날 청구 화면을 한 번 더 봐요. 요금은 늦게 올라와요.
 
+GCP에서 연습용 프로젝트를 썼다면 더 쉬워요. 결제에서 그 프로젝트의 결제를 사용 중지하고, 프로젝트를 종료해요. 30일 안에는 되살릴 수 있고 그 뒤에 영구히 지워져요. 안의 자원은 더 일찍 지워질 수 있어요. 결제를 끊어도 그날까지 쓴 요금은 청구돼요.
+
 3번을 지키는 까닭을 뒤에서 다시 만나요. 에이전트에게 지우기를 맡겼더니 하나도 못 지우고 지웠다고 답한 일이 있었어요.
 
 ## 문제 해결
@@ -173,11 +175,11 @@ bash tools/demo.sh
 python3 tools/gen.py slides
 ```
 
-- 덱 19쪽의 에이전트 출력(`tools/out/193-agent.txt`)은 2026-12-28에 Claude Code와 `qwen3-4b-32k`로 흉내 AWS에서 한 번 돌린 결과예요. 쓸 명령을 적어 주지 않은 부탁이었고, 긴 답은 첫 줄만 옮겼어요.
+- 덱 20쪽의 에이전트 출력(`tools/out/193-agent.txt`)은 2026-12-28에 Claude Code와 `qwen3-4b-32k`로 흉내 AWS에서 한 번 돌린 결과예요. 쓸 명령을 적어 주지 않은 부탁이었고, 긴 답은 첫 줄만 옮겼어요.
 - `bill.csv`의 단가는 12강 `prices.json`과 같은 날(2026-12-28) 서울 리전 가격 파일에서 읽었어요. `t3.large`는 사용량이 0이라 금액에 들어가지 않고, 단가는 `t3.micro`의 8배로 적었어요. 남는 $14.55는 12강 첫 견적의 AWS 합계와 같아요.
 - 과목의 금액은 12강에만 두지만, 이 청구서와 무료 제공 조건은 예외예요. 수업 전에 함께 확인해요.
 - 출처(2026-12-28 확인): [AWS 무료 제공](https://aws.amazon.com/free/free-tier-faqs/), [AWS 지출 한도](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html), [GCP 무료 체험](https://docs.cloud.google.com/free/docs/free-cloud-features), [GCP 지출 상한](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps), [GCP 예산 알림](https://docs.cloud.google.com/billing/docs/how-to/budgets)
-- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. AWS의 지출 한도와 가입 플랜 고르기는 없어요. 리전을 고를 수 있는 계정에는 그 화면이 나오지 않아요. 청구 화면은 실제 금액이 보여서 넣지 않았어요. 참고: [가입 방법 비교](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html), [나라별 리전](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html), [고급 기능](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html), [GCP 지출 상한](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps).
+- 덱의 콘솔 화면은 2026-12-28과 12-30에 강사 계정에서 찍었어요. 12-30 화면은 자원을 켜서 찍고 바로 지웠어요. 계정 번호와 프로젝트 ID는 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. AWS의 지출 한도와 가입 플랜 고르기는 없어요. 리전을 고를 수 있는 계정에는 그 화면이 나오지 않아요. 청구 화면은 실제 금액이 보여서 넣지 않았어요. 참고: [가입 방법 비교](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html), [나라별 리전](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html), [고급 기능](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html), [GCP 지출 상한](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps).
 
 </details>
 

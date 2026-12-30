@@ -288,6 +288,16 @@ o.append(points(96, 720, 800, [("Create a runtime agent", "오늘 만든 것처�
 o.append(points(984, 720, 800, [("에이전트 배포", "지원하는 프레임워크로 만든 에이전트를 올려요. 목록을 먼저 확인해요.", GCP)], 2, 44, 36))
 d.save("runtimescr", o, "올리는 화면이 어디 있는지만 봐요. AWS는 Bedrock AgentCore의 첫 화면이에요. 위의 harness agent는 AWS가 준비한 틀로 만드는 것이고, 아래 runtime agent가 오늘처럼 내가 짠 코드를 올리는 곳이에요. GCP는 Gemini platform의 배포 화면이에요. 위쪽의 에이전트 배포를 눌러 올려요. 지원하는 프레임워크 목록을 먼저 확인하라고 적혀 있어요. 아직 아무것도 올리지 않은 화면이라 요금이 없어요. 올리면 쓴 만큼 나가니 실습 뒤에는 지우고 목록이 비었는지 봐요." + SEEN)
 
+o = d.page("livescr", "5. 어디에 둘까요", "진짜로 올려 보니 대화가 세션마다 나뉘어요")
+s = Pic(HERE, "aws-memory", 96, 180, 1728, "AWS · AgentCore Runtime에 올린 에이전트에게 물었어요", AWS)
+g = Pic(HERE, "aws-lifetime", 96, 565, 680, "AWS · 올린 에이전트의 설정", AWS)
+o += [s.html(), g.html(2)]
+o.append(s.box(1, 22, 101, 940, 131, OK))
+o.append(s.box(2, 22, 155, 1176, 186, ERR))
+o.append(g.box(3, 38, 28, 215, 138, AWS))
+o.append(points(850, 640, 974, [("park은 choi의 말을 몰라요", "모른다고 하지 않고, 묻지 않은 모집 기간을 답했어요.", ERR), ("15분 쉬면 세션이 끝나요", "바꾸지 않으면 길어도 8시간이에요. 오래 남길 대화는 밖에 둬요.", AWS)], 2, 42, 34, 40))
+d.save("livescr", o, "오늘 만든 에이전트와 같은 규칙의 작은 에이전트를 AgentCore Runtime에 진짜로 올려 봤어요. choi가 회비를 묻고, 방금 뭘 물었는지 다시 물었어요. 회비를 물었다고 맞게 답해요. park은 처음 온 손님인데 같은 말을 물었어요. 답은 모집 기간이에요. choi의 대화가 새지 않은 것은 잘된 일이에요. 하지만 물어본 적 없다고 말하지 않고 묻지 않은 것을 답했어요. 날짜는 공고에 있는 맞는 내용이지만 질문의 답이 아니에요. 모른다고 말하지 않는 버릇은 4파트에서 본 것과 같아요. 자리를 바꿔도 모델의 버릇은 안 바뀌어요. 한국어로 물었는데 영어로 답한 줄도 있어요. 답할 언어는 시스템 프롬프트에 적어 줘요. 아래는 설정이에요. 15분 동안 말이 없으면 세션이 끝나고, 길어도 8시간이에요. 그 뒤에는 앞의 대화를 잊어요." + SEEN2)
+
 # part 6 --------------------------------------------------------------------------------------------------------------
 o = d.page("script", "6. 같은 일을 에이전트에게", "답이 정해진 확인은 에이전트에게 맡기지 않아요")
 for k, (h, c_, its, tail) in enumerate((("답이 정해진 일", OK, ("ping이 Healthy인가요?", "질문에 답이 오나요?", "포트가 8080인가요?"), "명령 두 줄짜리 스크립트"), ("답이 정해지지 않은 일", AGENT, ("공고에 없는 질문 열 개를 만들어요", "답 가운데 어색한 말을 찾아요", "손님이 헷갈릴 말을 골라요"), "에이전트에게"))):
@@ -326,6 +336,6 @@ d.cheatsheet("에이전트 올리기 한 장", ("명령과 약속", AGENT, [("GE
              "왼쪽은 약속과 명령이에요. 머리의 정확한 이름은 X Amzn Bedrock AgentCore Runtime Session Id로 길어서 줄여 적었어요. README의 명령에서 복사해요. 오른쪽은 낱말이에요. 세션은 이번 대화의 기억이고, 기억 서비스는 다음에 또 쓸 기억이라는 차이만 구분하면 돼요.", kw=(350, 330))
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "pair"), ("Code", AGENT, "에이전트 읽기", "contract", "loop"), ("Tool", ME, "묶어서 켜기", "image", "conn"), ("Chat", LEE, "두 손님과 기억", "two", "forget"),
-         ("Database", DATA, "어디에 둘까요", "many", "runtimescr"), ("Search", AGENT, "같은 일을 에이전트에게", "script", "unknown")]
-d.finish(["cover", "toc", "hook", "four", "pair", "contract", "session", "loop", "image", "host", "conn", "two", "wrong", "forget", "many", "memory", "pick", "before", "runtimescr", "script", "unknown", "trouble", "recap", "cheatsheet"], PARTS,
+         ("Database", DATA, "어디에 둘까요", "many", "livescr"), ("Search", AGENT, "같은 일을 에이전트에게", "script", "unknown")]
+d.finish(["cover", "toc", "hook", "four", "pair", "contract", "session", "loop", "image", "host", "conn", "two", "wrong", "forget", "many", "memory", "pick", "before", "runtimescr", "livescr", "script", "unknown", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트에서 에이전트가 웹 API와 다른 점을 봐요. 2파트에서 작은 에이전트의 코드를 읽고, 3파트에서 이미지로 묶어 켜요. 4파트가 오늘의 가운데예요. 두 손님이 같은 말을 하고, 서버를 다시 켜면 무슨 일이 생기는지 봐요. 5파트에서 대화를 어디에 둘지 고르고, 6파트에서 공고에 없는 것을 물어 지어내는지 확인해요.")

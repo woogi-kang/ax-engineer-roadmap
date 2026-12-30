@@ -233,6 +233,14 @@ o.append(points(96, 740, 1020, [("처음 리전은 벨기에였어요. 서울로
 o.append(caption(912, "쉬는 동안 0대까지 줄고, 컨테이너는 8080번에서 요청을 기다려야 해요.", 2, color=NET, size=34))
 d.save("runscr", o, "같은 배포를 콘솔에서 하면 이 화면이에요. 이미지 주소, 서비스 이름, 리전을 물어요. 방금 명령에 적은 것과 같아요. 리전 칸을 봐요. 처음에 벨기에가 골라져 있었어요. 그냥 넘어가면 서울 손님의 요청이 유럽까지 다녀와요. 오른쪽은 아무것도 안 바꿨을 때의 구성이에요. 자동 확장이 0에서 20개까지예요. 3파트에서 본 첫 손님이 기다리는 까닭이 이 0이에요. 포트는 8080이라 컨테이너도 8080번에서 기다려야 해요. 여기까지는 만들기 전이라 요금이 없어요." + SEEN)
 
+o = d.page("rundone", "4. 진짜 배포 명령", "Cloud Run 배포가 끝나면 주소가 하나 나와요")
+s = Pic(HERE, "gcp-run-made", 96, 180, 1240, "GCP · 배포가 끝난 화면", GCP)
+g = Pic(HERE, "gcp-run-page", 96, 540, 900, "그 주소를 브라우저로 연 화면", GCP)
+o += [s.html(), g.html(2)]
+o.append(s.box(1, 204, 10, 750, 44, GCP))
+o.append(points(1070, 600, 754, [("세 줄이 모두 완료됨이에요", "서비스를 만들고, 버전을 만들고, 손님을 그 버전으로 보내요.", OK), ("주소를 알면 누구나 열어요", "누구나 부르게 열었기 때문이에요. 관리용이면 열지 않아요.", ERR)], 2, 42, 34, 40))
+d.save("rundone", o, "연습용 프로젝트에서 진짜로 배포해 봤어요. 우리 카페 API 대신 구글이 연습용으로 주는 이미지를 넣었어요. 서비스 생성, 버전 생성, 트래픽 라우팅이 차례로 완료되고 https로 시작하는 주소가 나와요. 도메인도 인증서도 따로 안 만들었는데 바로 열려요. 아래가 그 주소를 연 화면이에요. 회색은 프로젝트 번호와 ID라서 가렸어요. 버전은 앞에서 본 gcloud 명령으로 다시 배포할 때마다 하나씩 늘어요. 문제가 생기면 앞 버전으로 손님을 돌려보낼 수 있어요." + SEEN2)
+
 ACMD = """aws ecs create-express-gateway-service \\
   --service-name cafe-api \\
   --primary-container \\
@@ -261,6 +269,13 @@ o.append(s.box(1, 4, 194, 526, 298, AWS))
 o.append(s.box(2, 4, 302, 664, 395, AWS))
 o.append(points(1330, 260, 494, [("Task execution role", "이미지와 비밀 값을 가져올 권한이에요.", AWS), ("Infrastructure role", "로드 밸런서를 만들 권한이에요.", AWS), ("CPU는 x86_64", "5강처럼 linux/amd64로 만든 이미지를 넣어요.", INK)], 1, 40, 34, 52))
 d.save("ecsscr", o, "ECS Express Mode를 콘솔에서 열면 이 화면이에요. 맨 위에 이미지 주소가 있고, 아래에 역할 두 개가 있어요. 방금 명령에서 본 그 두 역할이에요. Task execution role은 이미지를 가져오는 권한, Infrastructure role은 로드 밸런서를 만드는 권한이에요. 콘솔에서는 새 역할 만들기를 고르면 이름까지 알아서 지어 줘요. CPU 종류는 x86_64가 기본이에요. 이대로 두고 맥에서 만든 ARM 이미지를 넣으면 안 켜지니 5강에서 배운 대로 amd64로 만들어요." + SEEN)
+
+o = d.page("ecsdone", "4. 진짜 배포 명령", "ECS는 명령 하나로 열다섯 가지를 만들었어요")
+s = Pic(HERE, "aws-ecs-made", 96, 180, 900, "AWS · 배포한 서비스의 Resources", AWS)
+o.append(s.html())
+o.append(s.box(1, 4, 437, 830, 475, ERR))
+o.append(points(1080, 250, 744, [("돈은 로드 밸런서에서도 나가요", "손님이 없어도 켜 둔 시간만큼 붙어요.", ERR), ("지운 뒤에도 남는 것이 있어요", "클러스터, 작업 정의, 로그 그룹, 역할은 따로 지웠어요.", INK), ("첫 배포는 거절될 수 있어요", "ECS를 처음 쓰는 계정이었어요. 같은 명령을 다시 치니 됐어요.", AWS)], 1, 42, 34, 56))
+d.save("ecsdone", o, "AWS에서도 진짜로 배포해 봤어요. 배포 명령 하나로 만들어진 것이 열다섯 가지예요. 마지막 한 줄은 화면 아래에 있어서 안 보여요. 우리가 부탁한 서비스 말고도 로드 밸런서, 보안 그룹 두 개, 인증서, 로그 그룹, 경보가 같이 생겼어요. Cloud Run에서는 안 보이던 것들이 여기서는 내 계정에 그대로 보여요. 그래서 끝낼 때도 다르게 챙겨요. 빨간 상자의 로드 밸런서는 손님이 없어도 시간마다 요금이 붙어요. 늘 켜져 있는 컨테이너 한 대도 같아요. 서비스를 지우니 로드 밸런서는 몇 분 뒤에 같이 없어졌어요. 클러스터와 작업 정의, 로그 그룹, 역할은 남아서 하나씩 지웠어요. 하나 더 있어요. ECS를 처음 쓰는 계정에서는 첫 명령이 역할을 못 쓴다는 오류로 끝났어요. ECS가 쓸 역할이 그때 막 만들어진 거라, 잠시 뒤 같은 명령을 다시 치니 됐어요." + SEEN2)
 
 o = d.page("regscr", "4. 진짜 배포 명령", "이미지를 두는 곳은 ECR과 Artifact Registry예요")
 s = Pic(HERE, "aws-ecr", 96, 180, 840, "AWS · ECR의 Create private repository", AWS)
@@ -366,5 +381,5 @@ d.cheatsheet("컨테이너로 배포하기 한 장", ("명령", ME, [("--scale a
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "contract"), ("Activity", ERR, "서버가 여러 대로 늘면", "code", "where"), ("Search", NET, "첫 손님은 기다려요", "cold", "min"), ("Cloud", GCP, "진짜 배포 명령", "gcloud", "match"),
          ("Settings", AWS, "무엇을 고르나요", "choose", "lambda"), ("Chat", AGENT, "에이전트에게 점검 맡기기", "ask", "check")]
-d.finish(["cover", "toc", "hook", "give", "contract", "code", "one", "three", "restart", "where", "cold", "min", "gcloud", "runscr", "aws", "ecsscr", "regscr", "match", "choose", "lambda", "ask", "answer", "check", "trouble", "recap", "cheatsheet"], PARTS,
+d.finish(["cover", "toc", "hook", "give", "contract", "code", "one", "three", "restart", "where", "cold", "min", "gcloud", "runscr", "rundone", "aws", "ecsscr", "ecsdone", "regscr", "match", "choose", "lambda", "ask", "answer", "check", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트에서 왔다 갔다 하는 방문 횟수와 컨테이너 서비스가 해 주는 일을 봐요. 2파트에서 서버를 세 대로 늘리고 다시 켜면서 까닭을 찾아요. 3파트는 첫 손님이 기다리는 시간을 재요. 4파트에서 두 회사의 배포 명령을 나란히 읽고, 5파트에서 골라요. 6파트는 배포 전 점검을 에이전트에게 맡기고, 그 답을 우리가 돌려 본 결과로 확인해요.")

@@ -10,14 +10,14 @@ uv init -q --bare 2>/dev/null; uv add -q openai 2>/dev/null
 # rec 번호 명령 [남길 줄 수]: 오류는 마지막 줄만 남겨요.
 rec() { { printf '$ %s\n' "$2"; bash -c "$2" 2>&1 | grep -v '^warning: ' | tail -n "${3:-50}"; } > "$OUT/$1.txt"; echo "--- $1"; cat "$OUT/$1.txt"; }
 rec 200-01 'uv run --env-file local.env ask.py'
-sed 's/^MODEL_NAME=.*/MODEL_NAME=openai.gpt-oss-120b-1:0/' local.env > wrong.env
+sed 's/^MODEL_NAME=.*/MODEL_NAME=openai.gpt-oss-120b/' local.env > wrong.env
 rec 200-02 'uv run --env-file wrong.env ask.py' 1
 rec 200-03 'uv run ask.py' 1
 # 5절: 에이전트가 넣은 글자가 그대로 키가 되는지, import를 지운 파일이 멈추는지 봐요.
 cat > key.py <<'P'
 from openai import OpenAI
 
-client = OpenAI(base_url="https://bedrock-runtime.ap-northeast-2.amazonaws.com/openai/v1", api_key="${AWS_BEARER_TOKEN_BEDROCK}")
+client = OpenAI(base_url="https://bedrock-mantle.ap-northeast-1.api.aws/v1", api_key="${AWS_BEARER_TOKEN_BEDROCK}")
 print(client.api_key)
 P
 export AWS_BEARER_TOKEN_BEDROCK=practice-key
@@ -25,6 +25,6 @@ rec 200-04 'uv run key.py'
 cat > ask.py <<'P'
 import os
 
-client = OpenAI(base_url="https://bedrock-runtime.ap-northeast-2.amazonaws.com/openai/v1", api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"])
+client = OpenAI(base_url="https://bedrock-mantle.ap-northeast-1.api.aws/v1", api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"])
 P
 rec 200-05 'uv run ask.py' 1

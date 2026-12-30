@@ -279,6 +279,35 @@ o.append(points(1390, 240, 434, [("User name을 봐요", "에이전트의 신분
 o.append(points(760, 640, 1064, [("데이터를 읽은 기록은 처음에 꺼져 있어요", "GCP에서 자원을 만들고 지운 기록은 늘 남아요. 에이전트가 무엇을 읽었는지도 보려면 켜야 하고, 켜면 로그 요금이 들 수 있어요.", ERR)], 2, 42, 34))
 d.save("logscr", o, "기록을 보는 화면이에요. 위는 AWS의 CloudTrail이에요. 무엇을 했는지, 언제 했는지, 누가 했는지가 한 줄에 나와요. User name 칸에 에이전트의 신분이 남아요. 이 네 줄은 사람이 한 게 아니에요. 이 계정에서 서버 만들기 화면을 처음 열었더니 AWS가 기본 네트워크를 저절로 만들었고, 그래서 이름이 비어 있어요. 화면만 열어도 무언가 생길 수 있다는 것도 기억해 둬요. 아래는 GCP의 감사 로그 설정이에요. 자원을 만들고 지운 기록은 늘 남지만, 데이터를 읽고 쓴 기록은 처음에 꺼져 있어요. 에이전트가 무엇을 읽었는지까지 보려면 켜야 해요. AWS도 S3 파일을 읽은 기록 같은 것은 따로 켜야 남아요." + SEEN)
 
+o = d.page("whoscr", "6. 진짜 계정에서는", "신분을 나눠 두면 누가 지우려 했는지 보여요")
+s = Pic(HERE, "aws-denied", 96, 180, 1728, "AWS · 서버에 붙인 역할로 서버를 지워 봤어요", AWS)
+g = Pic(HERE, "aws-whodid", 96, 480, 1200, "AWS · CloudTrail에 남은 두 줄", AWS)
+o += [s.html(), g.html(2)]
+o.append(s.box(1, 268, 91, 461, 112, ERR))
+o.append(g.box(3, 928, 74, 1210, 120, INK))
+o.append(g.box(2, 928, 144, 1210, 190, ERR))
+o.append(points(1360, 520, 464, [("아래 줄은 서버의 역할", "막힌 시도도 기록에 남아요.", ERR), ("위 줄은 사람", "나중에 사람이 지웠어요.", INK)], 2, 40, 32, 40))
+o.append(caption(800, "조회는 됐고 지우기만 막혔어요. 이름이 다르니 두 일이 헷갈리지 않아요.", 3, size=40))
+d.save("whoscr", o, "흉내 AWS에서 본 거절을 진짜 AWS에서 다시 해 봤어요. 서버에 읽기만 되는 역할을 붙이고, 그 서버 안에서 자기 자신을 지워 봤어요. 목록 조회는 되고, 지우기는 UnauthorizedOperation이라는 이름으로 막혔어요. 아래는 CloudTrail이에요. TerminateInstances가 두 줄 있어요. 아래 줄은 방금 막힌 시도예요. 역할로 한 일이라 이름 칸에 서버 번호가 나와요. 막힌 일도 기록에 남는다는 걸 기억해요. 위 줄은 나중에 사람이 콘솔 로그인으로 지운 거예요. 에이전트에게 내 로그인을 그대로 줬다면 두 줄의 이름이 같았을 거예요. root라고 나온 것은 이 계정의 첫 로그인이라서예요. 회사에서는 사람마다 신분을 따로 만들어 써요." + SEEN2)
+
+o = d.page("toolscr", "6. 진짜 계정에서는", "올려 둔 에이전트가 부른 도구도 로그로 봐요")
+s = Pic(HERE, "aws-logstream", 96, 180, 1728, "AWS · CloudWatch에서 tool을 찾았어요", AWS)
+g = Pic(HERE, "aws-loggroups", 96, 590, 1000, "AWS · 로그 그룹 목록", AWS)
+o += [s.html(), g.html(2)]
+o.append(s.box(1, 430, 118, 960, 290, AGENT))
+o.append(g.box(2, 975, 94, 1042, 194, ERR))
+o.append(points(1160, 650, 664, [("도구 이름을 직접 남겨요", "코드에 한 줄 적어 둬야 이렇게 찾아져요.", AGENT), ("보관 기간은 Never expire", "처음에는 끝없이 쌓여요. 기간을 정해요.", ERR)], 1, 42, 34, 36))
+d.save("toolscr", o, "10강의 에이전트를 AgentCore Runtime에 올리고, 로그에서 tool이라는 말을 찾은 화면이에요. 손님마다 로그가 따로 쌓이고, 어떤 도구를 불렀는지가 한 줄씩 나와요. 이건 저절로 되는 게 아니에요. 도구를 부를 때 세션과 도구 이름을 한 줄 출력하게 코드에 적어 뒀기 때문이에요. LLM 운영에서 배운 기록 남기기와 같아요. 앞 장의 CloudTrail은 AWS에 무엇을 했는지를, 이 로그는 에이전트가 무엇을 했는지를 보여 줘요. 아래는 로그 그룹 목록이에요. 보관 기간이 Never expire, 끝없이 보관이에요. 로그도 저장한 만큼 요금이 붙으니 30일처럼 기간을 정해요. 에이전트를 지워도 로그 그룹은 남아서 따로 지웠어요." + SEEN2)
+
+o = d.page("runlogscr", "6. 진짜 계정에서는", "Cloud Run은 만든 기록과 손님의 요청이 한 목록에 있어요")
+s = Pic(HERE, "gcp-runlog", 96, 180, 1728, "GCP · Cloud Run 서비스의 로그", GCP)
+o.append(s.html())
+o.append(s.box(1, 344, 76, 1274, 108, GCP))
+o.append(s.box(2, 344, 280, 1274, 380, OK))
+o.append(points(96, 800, 820, [("CreateService는 누가 만들었는지", "회색으로 가린 곳에 만든 사람의 메일이 나와요.", GCP)], 1, 42, 34))
+o.append(points(1004, 800, 820, [("GET 200은 손님의 요청", "걸린 시간과 주소가 같이 나와요.", OK)], 2, 42, 34))
+d.save("runlogscr", o, "GCP에서도 같은 것을 찾아 봐요. 6강에서 올린 Cloud Run 서비스의 로그예요. 맨 위는 CreateService, 서비스를 만든 기록이에요. 가린 자리에 만든 사람의 메일 주소가 나와요. 에이전트에게 서비스 계정을 따로 주면 여기에 그 이름이 남아요. 가운데는 컨테이너가 켜지고 8080번에서 답한 기록이에요. 아래 세 줄은 브라우저로 연 요청이에요. 200은 잘 답했다는 뜻이고, 6에서 8밀리초 걸렸어요. AWS에서는 CloudTrail과 CloudWatch로 나뉘어 있던 것이 여기서는 한 목록에 섞여 나와요. 찾을 때는 종류를 골라서 봐요." + SEEN2)
+
 # wrap ----------------------------------------------------------------------------------------------------------------
 d.trouble([["에이전트가 명령을 설명만 해요", "규칙에 \"바로 실행해요\"가 없어요", "CLAUDE.md에 쓸 명령을 그대로 적어요"], ["This Bash command contains multiple operations", "에이전트가 파이프를 덧붙였어요", "여러 단계는 스크립트 하나로 만들어요"],
            ["번호가 내 목록에 없어요", "모델이 지어냈어요", "inventory.sh와 맞춰 보고 버려요"], ["MCP 도구가 안 보여요", "mcp.json이 없는 폴더예요", "cd docs를 했는지 봐요"]],
@@ -294,6 +323,6 @@ d.cheatsheet("에이전트에게 클라우드를 맡기는 순서",
              "왼쪽은 오늘 한 순서, 오른쪽은 오늘 쓴 명령과 옵션이에요. 조회까지는 에이전트가, 번호를 맞추고 지우는 일은 사람이 해요.", kw=(200, 330))
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "layers"), ("Search", ME, "답을 먼저 만들기", "seed", "inventory"), ("Tool", AGENT, "에이전트에게 찾게 하기", "ask", "match"),
-         ("Lock", RED, "지우기는 사람이", "deny", "human"), ("Link", AWS, "문서를 찾아오게", "mcp", "words"), ("Key", NET, "진짜 계정에서는", "official", "logscr")]
-WANT = ["cover", "toc", "hook", "stages", "layers", "seed", "inventory", "ask", "calls", "match", "deny", "wide", "human", "mcp", "docs_run", "source", "words", "official", "ready", "logscr", "trouble", "recap", "cheatsheet"]
+         ("Lock", RED, "지우기는 사람이", "deny", "human"), ("Link", AWS, "문서를 찾아오게", "mcp", "words"), ("Key", NET, "진짜 계정에서는", "official", "runlogscr")]
+WANT = ["cover", "toc", "hook", "stages", "layers", "seed", "inventory", "ask", "calls", "match", "deny", "wide", "human", "mcp", "docs_run", "source", "words", "official", "ready", "logscr", "whoscr", "toolscr", "runlogscr", "trouble", "recap", "cheatsheet"]
 d.finish(WANT, PARTS, "1파트에서 맡기는 정도와 막는 곳을 각각 셋으로 나눠요. 2파트에서 흉내 AWS를 채우고 답을 먼저 만들고, 3파트에서 에이전트의 답과 맞춰 봐요. 4파트에서는 에이전트의 키로 지워 보고, 막히는 것을 본 다음 사람이 지워요. 5파트는 AWS의 문서 검색을 붙이는 방법, 6파트는 진짜 계정에 붙이기 전에 준비할 것이에요.")
