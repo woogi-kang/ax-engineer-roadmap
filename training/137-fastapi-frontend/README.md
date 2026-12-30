@@ -49,9 +49,12 @@
 
 ### 서버는 200을 줬는데 왜 화면은 실패할까요? (1~2파트)
 
-```
-브라우저 (화면은 localhost:5173)  ── GET /menus, Origin: http://localhost:5173 ──▶  FastAPI (localhost:8000)
-                                  ◀── 200 + 메뉴 + (허락 표시?) ─────────────────
+```mermaid
+sequenceDiagram
+    participant B as 브라우저<br/>화면은 localhost:5173
+    participant F as FastAPI<br/>localhost:8000
+    B->>F: GET /menus, Origin: http://localhost:5173
+    F-->>B: 200 + 메뉴 + (허락 표시?)
 ```
 
 - 화면을 받은 곳과 다른 출처에 `fetch`하면 브라우저가 CORS 검사를 해요. 출처는 주소의 앞 세 칸, 프로토콜과 호스트와 포트예요. 경로는 보지 않아요.
@@ -68,9 +71,10 @@
 
 ### 같은 출처로 부르려면 어떻게 하나요? (3파트, Vite proxy)
 
-```
-브라우저 ── /api/menus ──▶ Vite :5173 ── /menus ──▶ FastAPI :8000
-          같은 출처, 검사 없음        서버끼리, 검사 없음
+```mermaid
+flowchart LR
+    B["브라우저"] -->|"/api/menus<br/>같은 출처, 검사 없음"| V["Vite :5173"]:::hot
+    V -->|"/menus<br/>서버끼리, 검사 없음"| F["FastAPI :8000"]
 ```
 
 React 13강의 proxy는 `/api/menus.json`을 그대로 파이썬 서버에 넘겼어요. FastAPI의 주소에는 `/api`가 없어서, 넘기기 전에 `rewrite`로 앞의 `/api`를 떼요. 서버 코드는 바꾸지 않아요.

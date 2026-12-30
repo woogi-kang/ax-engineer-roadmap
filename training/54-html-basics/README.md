@@ -46,10 +46,10 @@ Chrome이 있어야 F5로 열 수 있어요. 새로 설치할 건 VS Code 확장
 
 ## 핵심 개념
 
-```
-VS Code에서 저장 ──▶ ~/profile/index.html ──▶ Live Preview 서버 (127.0.0.1:3000) ──▶ 브라우저가 그려요
-                                                  ▲
-                         F5 (launch.json) ── Chrome 새 창이 http://127.0.0.1:3000/지금 연 파일 을 열어요
+```mermaid
+flowchart LR
+    V["VS Code에서<br/>저장"] --> F["~/profile/<br/>index.html"] --> L["Live Preview 서버<br/>127.0.0.1:3000"]:::hot --> B["브라우저가<br/>그려요"]
+    K["F5<br/>(launch.json)"] --> C["Chrome 새 창<br/>127.0.0.1:3000/<br/>지금 연 파일"] --> L
 ```
 
 - 태그는 꺾쇠 안의 이름이에요. `<h1>김하늘</h1>`에서 `<h1>`이 여는 태그, `</h1>`이 닫는 태그, 김하늘이 내용이고, 세 개를 합쳐 요소라고 불러요.

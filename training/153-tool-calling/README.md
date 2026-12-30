@@ -43,11 +43,15 @@
 
 ## 핵심 개념
 
-```
-질문 ──▶ 모델 ──(tool_calls: get_price, {"menu": "라떼"})──▶ 내 코드가 get_price("라떼") 실행
-  ▲                                                              │
-  └────────────── {"role": "tool", "content": "라떼은(는) 4500원이에요."} ◀┘
-          (도구를 더 부르지 않으면 그 답이 최종 답)
+```mermaid
+sequenceDiagram
+    participant C as 내 코드
+    participant M as 모델
+    C->>M: 질문
+    M-->>C: tool_calls: get_price, {"menu": "라떼"}
+    Note over C: get_price("라떼") 실행
+    C->>M: {"role": "tool", "content": "라떼은(는) 4500원이에요."}
+    M-->>C: 도구를 더 부르지 않으면 그 답이 최종 답
 ```
 
 - **도구**는 모델이 부를 수 있게 알려 준 함수예요. 모델에게는 함수 몸통이 아니라 이름, 설명, 인자 모양(JSON 스키마)만 가요.

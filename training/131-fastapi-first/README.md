@@ -48,10 +48,17 @@
 
 ## 핵심 개념
 
-```
-손님(curl, 브라우저, 9강부터 React와 Next.js)
-   ── GET /menus ──▶ uvicorn(8000번에서 받기) ──▶ FastAPI app(경로와 메서드로 함수 고르기) ──▶ read_menus()
-   ◀── 200 + JSON ────────────────────────────────────────── return menus (리스트 → JSON 배열)
+```mermaid
+sequenceDiagram
+    participant C as 손님<br/>curl, 브라우저<br/>(9강부터 React와 Next.js)
+    participant U as uvicorn<br/>8000번에서 받기
+    participant A as FastAPI app<br/>경로와 메서드로 함수 고르기
+    participant F as read_menus()
+    C->>U: GET /menus
+    U->>A: 요청 넘기기
+    A->>F: 함수 부르기
+    F-->>A: return menus (리스트)
+    A-->>C: 200 + JSON 배열
 ```
 
 ### 1파트 · 파이썬 서버가 이미 있는데 왜 또 만드나요?

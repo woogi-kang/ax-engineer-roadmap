@@ -42,14 +42,10 @@
 
 ## 핵심 개념
 
-```
-보내는 쪽   { name: "라떼", price: 5000 }   객체 (메모리 안, 프로그램이 끝나면 사라져요)
-               │ JSON.stringify  (직렬화)
-               ▼
-            '{"name":"라떼","price":5000}'   JSON 글자 (파일에 쓰고, 서버로 보내요)
-               │ JSON.parse      (역직렬화)
-               ▼
-받는 쪽     { name: "라떼", price: 5000 }   다시 객체 (latte.price로 꺼내요)
+```mermaid
+flowchart TB
+    A["보내는 쪽: 객체<br/>{ name: #quot;라떼#quot;, price: 5000 }<br/>메모리 안, 프로그램이 끝나면 사라져요"] -->|"JSON.stringify (직렬화)"| B["JSON 글자<br/>'{#quot;name#quot;:#quot;라떼#quot;,<br/>#quot;price#quot;:5000}'<br/>파일에 쓰고, 서버로 보내요"]:::hot
+    B -->|"JSON.parse (역직렬화)"| C["받는 쪽: 다시 객체<br/>{ name: #quot;라떼#quot;, price: 5000 }<br/>latte.price로 꺼내요"]
 ```
 
 - JSON은 JavaScript Object Notation의 줄임말이에요. 지금은 파이썬, 서버, 앱이 모두 이 글자 모양으로 데이터를 주고받아요.

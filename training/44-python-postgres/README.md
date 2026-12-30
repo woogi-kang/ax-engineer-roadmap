@@ -63,9 +63,15 @@ docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 
 ## 핵심 개념
 
-```
-main.py ──SQL 글자──▶ psycopg ──localhost:5432──▶ PostgreSQL (my-pg)
-main.py ◀─튜플의 리스트── psycopg ◀──결과 표────── PostgreSQL
+```mermaid
+sequenceDiagram
+    participant M as main.py
+    participant P as psycopg
+    participant D as PostgreSQL<br/>my-pg
+    M->>P: SQL 글자
+    P->>D: localhost:5432
+    D-->>P: 결과 표
+    P-->>M: 튜플의 리스트
 ```
 
 - psql과 같은 서버, 같은 SQL이에요. 사람 대신 프로그램이 묻는 것만 달라요.

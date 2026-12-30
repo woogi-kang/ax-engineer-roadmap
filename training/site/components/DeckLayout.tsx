@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Download, Expand, ExternalLink } from "lucide-react";
+import { Inline } from "./lesson/Inline";
 
 type Props = {
   src: string;
@@ -143,7 +144,7 @@ export default function DeckLayout({ src, pdf, title, slides, parts, tabs, child
                   <li key={s.from}>
                     <a className="row" href={"#slide-" + s.from} data-n={s.from} aria-current={on || undefined}>
                       <span className="n">{s.from}</span>
-                      <b>{s.name}</b>
+                      <b><Inline>{s.name}</Inline></b>
                       {on && <span className="now">보는 중</span>}
                     </a>
                   </li>

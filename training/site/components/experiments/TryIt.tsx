@@ -514,7 +514,7 @@ function Scene({ data, painted, recorded, done, onDone }: TryScene & { done: str
               <div className="strip">
                 {k.options.map((o) => (
                   <button type="button" key={o.id} aria-pressed={set[k.id] === o.id} onClick={() => set[k.id] !== o.id && change({ ...set, [k.id]: o.id })}>
-                    {/[()[\]]/.test(o.label) ? <code>{o.label}</code> : o.label}
+                    {/[()[\]{}]/.test(o.label) ? <code>{o.label}</code> : o.label}
                   </button>
                 ))}
               </div>

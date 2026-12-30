@@ -43,12 +43,19 @@
 
 ## 핵심 개념
 
-```
-브라우저 ──▶ Next 서버 (next-cafe) ──▶ Supabase 프로젝트
-                                        ├─ Postgres      pg, DATABASE_URL       2강
-                                        ├─ Auth          supabase-js            3강
-                                        ├─ Storage       supabase-js            4강
-                                        └─ Data API      표마다 주소, 이 과정은 닫아 두고 안 써요
+```mermaid
+flowchart LR
+    B["브라우저"] --> N["Next 서버<br/>next-cafe"]
+    subgraph S["Supabase 프로젝트"]
+        P[("Postgres<br/>pg, DATABASE_URL · 2강")]
+        A["Auth<br/>supabase-js · 3강"]
+        T["Storage<br/>supabase-js · 4강"]
+        D["Data API<br/>표마다 주소"]:::off
+    end
+    N --> P
+    N --> A
+    N --> T
+    N -.->|"닫아 두고 안 써요"| D
 ```
 
 - Supabase 프로젝트 하나에 Postgres 데이터베이스, 표마다 주소가 생기는 Data API, 가입과 로그인을 맡는 Auth, 파일을 두는 Storage가 같이 켜져요. 내 노트북을 꺼도 켜져 있어요. 무료 플랜은 1주일 쉬면 멈춰요.

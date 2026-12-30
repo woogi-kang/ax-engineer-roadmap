@@ -52,19 +52,14 @@ uv add pydantic
 
 ## 핵심 개념
 
-```
-"라떼 두 잔이랑 레몬 에이드 하나요"
-        │  system 규칙과 함께 모델이 읽어요
-        ▼
-     모델  (Ollama가 format= 스키마에 안 맞는 토큰을 막아요)
-        │
-        ▼
-  '{"items": [{"menu": "라떼", "qty": 2, "option": ""}, …]}'
-        │  Order.model_validate_json()
-        ▼
-  Order(items=[Item(menu='라떼', qty=2), Item(menu='레몬 에이드', qty=1)])  ──▶ 합계 14,000원
-        │  검사 실패(ValidationError)면
-        └──▶ 오류를 붙여 한 번 더 묻기 → 그래도 안 되면 None, 사람에게
+```mermaid
+flowchart TB
+    Q["#quot;라떼 두 잔이랑 레몬 에이드 하나요#quot;"] -->|"system 규칙과 함께 읽어요"| M["모델<br/>Ollama가 format= 스키마에<br/>안 맞는 토큰을 막아요"]
+    M --> J["JSON 글자<br/>{#quot;items#quot;: [{#quot;menu#quot;: #quot;라떼#quot;,<br/>#quot;qty#quot;: 2, #quot;option#quot;: #quot;#quot;}, …]}"]
+    J -->|"Order<br/>.model_validate_json()"| O["Order<br/>라떼 2, 레몬 에이드 1"]:::hot --> S["합계 14,000원"]
+    J -->|"검사 실패<br/>(ValidationError)"| R["오류를 붙여<br/>한 번 더 묻기"]
+    R -->|"그래도 안 되면"| H["None, 사람에게"]
+    R --> M
 ```
 
 - **Pydantic 클래스**는 데이터의 모양을 정한 틀이에요. 칸 이름, 타입, 고를 수 있는 값, 범위를 한곳에 적어요.

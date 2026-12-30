@@ -46,16 +46,27 @@
 
 ## 핵심 개념
 
+```mermaid
+sequenceDiagram
+    participant B as 브라우저<br/>웹 SDK firebase/auth
+    participant N as Next 서버<br/>Admin SDK
+    participant F as Firebase Auth
+    B->>F: ① signInWithEmailAndPassword
+    F-->>B: ② ID 토큰
+    B->>N: ③ POST /api/session { idToken }
+    N->>F: ④ createSessionCookie
+    N-->>B: ⑤ Set-Cookie: __session (httpOnly, 5일)
+    Note over B,N: ⑥ 다음 요청부터 쿠키가 따라가요<br/>verifySessionCookie(…, true)로 uid 확인
 ```
-브라우저 (웹 SDK firebase/auth)          Next 서버 (Admin SDK)              Firebase Auth
-  ① signInWithEmailAndPassword ─────────────────────────────────────────▶
-  ◀──────────────────────────────────────────────────────────────── ② ID 토큰
-  ③ POST /api/session { idToken } ──▶ ④ createSessionCookie ─────────────▶
-  ◀── ⑤ Set-Cookie: __session (httpOnly, 5일)
-  ⑥ 다음 요청부터 쿠키가 따라가요 ──▶ verifySessionCookie(…, true) → uid
 
-브라우저 ──웹 SDK(로그인 정보 실어 보냄)──▶ 보안 규칙 ──▶ Firestore orders  (내 주문 읽기)
-브라우저 ──폼──▶ Server Action ──getUser()──▶ Admin SDK ──▶ Firestore orders  (주문 넣기, 규칙을 거치지 않아요)
+로그인한 뒤 주문을 읽는 길과 넣는 길은 달라요.
+
+```mermaid
+flowchart TB
+    B["브라우저"] -->|"웹 SDK<br/>로그인 정보 실어 보냄"| R["보안 규칙"]:::hot
+    R -->|"내 주문 읽기"| O[("Firestore<br/>orders")]
+    B -->|"폼"| S["Server Action<br/>getUser()"] --> A["Admin SDK"]
+    A -->|"주문 넣기<br/>규칙을 거치지 않아요"| O
 ```
 
 - 로그인 상태는 두 곳에 있어요. 하나는 웹 SDK가 브라우저 IndexedDB에 저장한 로그인이에요. Firestore에 갈 때 쓰고, 토큰을 스스로 새로 고쳐요. 다른 하나는 우리 서버가 내려 준 `__session` 쿠키예요. 서버 코드가 쓰고, 5일 뒤 끝나요. 로그아웃할 때는 둘 다 지워요.
