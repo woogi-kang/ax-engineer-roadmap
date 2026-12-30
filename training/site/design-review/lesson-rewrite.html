@@ -1536,7 +1536,7 @@ body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
 </tr>
 </tbody>
 </table></div>
-<p>**꼭 있어야 하는 값은 대괄호, 없어도 되는 값은 <code>get</code>**으로 꺼내요. 가격을 <code>prices.get(&quot;desk&quot;, 0)</code>으로 꺼내면 가격표에서 빠진 상품이 0원으로 계산돼요. <code>prices[&quot;desk&quot;]</code>로 꺼내면 <code>KeyError</code>로 멈춰서 빠진 것을 바로 알 수 있어요. 반대로 화면 언어처럼 안 정했으면 기본값을 쓰면 되는 설정은 <code>settings.get(&quot;lang&quot;, &quot;ko&quot;)</code>가 맞아요.</p>
+<p>꼭 있어야 하는 값은 대괄호로, 없어도 되는 값은 <code>get</code>으로 꺼내요. 가격을 <code>prices.get(&quot;desk&quot;, 0)</code>으로 꺼내면 가격표에서 빠진 상품이 0원으로 계산돼요. <code>prices[&quot;desk&quot;]</code>로 꺼내면 <code>KeyError</code>로 멈춰서 빠진 것을 바로 알 수 있어요. 반대로 화면 언어처럼 안 정했으면 기본값을 쓰면 되는 설정은 <code>settings.get(&quot;lang&quot;, &quot;ko&quot;)</code>가 맞아요.</p>
 <h3>어떻게 바꾸고 지우나요?</h3>
 <div class="table-wrap"><table>
 <thead>
