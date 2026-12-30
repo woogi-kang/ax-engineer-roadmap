@@ -1,5 +1,5 @@
 #interactive {
-  max-width: var(--w-text);
+  max-width: none; /* 강의 칸을 다 써서 코드 칸이 눌리지 않게 해요 */
   margin-top: var(--sp-6);
   overflow-wrap: anywhere;
   container-type: inline-size;
