@@ -56,7 +56,11 @@ function themeVariables() {
     noteTextColor: ink,
   };
 }
+function upright(source) {
+  return source.replace(/^(\s*(?:flowchart|graph)\s+)(?:LR|RL)\b/, "$1TB").replace(/^(\s*direction\s+)(?:LR|RL)\b/gm, "$1TB");
+}
 
+const wide = (d) => Number(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+)/.exec(d)?.[1] ?? 0);
 const all = document.getElementById("all"), figures = [];
 all.style.columns = cols; all.style.columnGap = "40px";
 items.slice(num("a", 0), num("b", items.length)).forEach(([name, source], i) => {
@@ -79,7 +83,12 @@ mermaid.initialize({
 const bad = [], sizes = [];
 for (const [i, [name, f]] of figures.entries()) {
   try {
-    const { svg } = await mermaid.render("flow-" + i, f.dataset.mermaid);
+    let { svg } = await mermaid.render("flow-" + i, f.dataset.mermaid);
+    const room = f.clientWidth - 28, up = upright(f.dataset.mermaid);
+    if (wide(svg) * 0.75 > room && up !== f.dataset.mermaid) {
+      const stood = await mermaid.render("flow-" + i + "-v", up);
+      if (wide(stood.svg) < wide(svg)) svg = stood.svg;
+    }
     f.innerHTML = svg; f.dataset.rendered = "true";
     const s = f.querySelector("svg"); s.style.setProperty("--natural", Math.round(s.viewBox.baseVal.width) + "px");
   } catch (e) { f.dataset.failed = "true"; bad.push(name + " 못 그림 " + e.message); }
