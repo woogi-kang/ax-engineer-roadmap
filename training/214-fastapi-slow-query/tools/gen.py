@@ -55,7 +55,7 @@ op = FACTS["owner_parts"]
 sql_s, py_s, js_s = op["sql_ms"] / 1000, op["fetch"] - op["sql_ms"] / 1000, op["json"]
 tot = sql_s + py_s + js_s
 xs, x = [], 96
-for (n, v_, c_, s_) in (("찾기", sql_s, DB, "PostgreSQL"), ("파이썬으로 옮기기", py_s, SRV, "딕셔너리 100만 개"), ("JSON으로 바꾸기", js_s, OR, f"{op['bytes'] / 1e6:.0f}MB")):
+for (n, v_, c_, s_) in (("찾기", sql_s, DB, "PostgreSQL"), ("보내고 파이썬으로 옮기기", py_s, SRV, "딕셔너리 100만 개"), ("JSON으로 바꾸기", js_s, OR, f"{op['bytes'] / 1e6:.0f}MB")):
     w_ = 1728 * v_ / tot
     o.append(f'<div{WIPE(1)} style="position:absolute;left:{x:.0f}px;top:266px;width:{w_ - 6:.0f}px;height:170px;border-radius:12px;background:{c_}"></div>')
     if w_ < 200:
@@ -67,7 +67,7 @@ for (n, v_, c_, s_) in (("찾기", sql_s, DB, "PostgreSQL"), ("파이썬으로 �
 o.append(note_box(96, 580, 830, b("찾기가 느린 요청", DB) + "이 있어요<br>손님 하나의 주문을 찾는데 100만 줄을 다 읽어요. 2파트부터 4파트까지 고쳐요.", DB, 2, 37))
 o.append(note_box(990, 580, 834, b("답이 큰 요청", OR) + "이 있어요<br>사장님은 스무 줄만 볼 텐데 100만 줄을 보내요. 5파트에서 고쳐요.", OR, 2, 37))
 o.append(caption(880, "느리다는 말은 같아도 고치는 곳이 달라요. 그래서 먼저 재요", 3, size=40))
-d.save("where", o, f"사장님의 요청을 셋으로 나눠 쟀어요. 데이터베이스가 100만 줄을 읽는 데 {sql_s:.2f}초, 그 줄을 파이썬 딕셔너리로 옮기는 데 {py_s:.1f}초, 모델로 확인하고 JSON으로 바꾸는 데 {js_s:.1f}초예요. 가장 의심받는 데이터베이스는 오히려 가장 짧아요. 이 요청은 찾는 일이 아니라 큰 답을 만드는 일이 느린 거예요. 반대로 손님 한 명의 주문 목록은 답이 작은데 찾는 일이 느려요. 두 문제는 고치는 곳이 달라요. 나눠 잰 코드는 tools/demo.py에 있고, 수업에서 따라 칠 필요는 없어요." + TIMEN)
+d.save("where", o, f"사장님의 요청을 셋으로 나눠 쟀어요. 데이터베이스가 100만 줄을 읽는 데 {sql_s:.2f}초, 그 줄을 글자로 바꿔 보내고 파이썬 딕셔너리로 옮기는 데 {py_s:.1f}초, 모델로 확인하고 JSON으로 바꾸는 데 {js_s:.1f}초예요. 가장 의심받는 데이터베이스는 오히려 가장 짧아요. 이 요청은 찾는 일이 아니라 큰 답을 만드는 일이 느린 거예요. 반대로 손님 한 명의 주문 목록은 답이 작은데 찾는 일이 느려요. 두 문제는 고치는 곳이 달라요. 나눠 잰 코드는 tools/demo.py에 있고, 수업에서 따라 칠 필요는 없어요." + TIMEN)
 
 o = d.page("crowd", P1, "손님 한 명에게는 빨라 보여도, 50명이 오면 줄을 서요")
 t1 = T(96, 196, 1000, short("many", 1), 26, "손님 haneul의 주문 목록")
@@ -96,7 +96,7 @@ yy = t2.top + t2.h + 60
 o.append(note_box(96, yy, 830, b("걸린 시간과 SQL이 그대로 남아요") + "<br>코드 어디에서 보냈는지 짐작하지 않고 찾아요.", DB, 3, 34))
 o.append(note_box(990, yy, 834, b("보고 나면 꺼요", OR) + "<br>" + m("ALTER SYSTEM RESET log_min_duration_statement", OR) + "<br>그다음 pg_reload_conf()를 한 번 더 불러요.", OR, 4, 30))
 o.append(why("느리다는 신고는 주소로 들어와요. 이 기록은 그 주소가 보낸 SQL을 알려 줘요.", 5))
-d.save("slowlog", o, "느린 SQL을 찾는 첫 번째 방법이에요. log_min_duration_statement는 이 시간보다 오래 걸린 SQL만 기록에 남기라는 PostgreSQL 설정이에요. 단위는 ms예요. ALTER SYSTEM으로 바꾸고 pg_reload_conf()로 다시 읽게 하면 껐다 켜지 않아도 돼요. 주문 목록을 한 번 열고 docker logs로 보면, 걸린 시간과 SQL이 한 줄로 남아요. 여기 적힌 시간은 답을 다 보낼 때까지예요. 실제 서비스에서는 보통 몇백 ms로 정해 두고 계속 켜 두는데, SQL에 손님 정보가 섞여 기록에 남을 수 있으니 누가 보는지 정해 둬요. 연습에서는 끄고 넘어가요. 두 줄을 psql에서 하나씩 쳐요." + REALN)
+d.save("slowlog", o, f"느린 SQL을 찾는 첫 번째 방법이에요. log_min_duration_statement는 이 시간보다 오래 걸린 SQL만 기록에 남기라는 PostgreSQL 설정이에요. 단위는 ms예요. ALTER SYSTEM으로 바꾸고 pg_reload_conf()로 다시 읽게 하면 껐다 켜지 않아도 돼요. 주문 목록을 한 번 열고 docker logs로 보면, 걸린 시간과 SQL이 한 줄로 남아요. 여기 적힌 시간은 답을 다 보낼 때까지예요. 4쪽의 {sql_s:.2f}초는 찾기만 잰 시간이라 이보다 짧아요. 실제 서비스에서는 보통 몇백 ms로 정해 두고 계속 켜 두는데, SQL에 손님 정보가 섞여 기록에 남을 수 있으니 누가 보는지 정해 둬요. 연습에서는 끄고 넘어가요. 두 줄을 psql에서 하나씩 쳐요." + REALN)
 
 # ================================================================ part 2
 MINE = "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1"
@@ -136,7 +136,7 @@ o.append(note_box(1250, t1.y(t1.find("완료", 1)) - 60, 574, b("주문 상태�
 yy = t1.top + t1.h + 56
 o.append(table(96, yy, 1728, [("이렇게 치면", 820), ("SQL을 실행하나요", 440), ("시간이 나오나요", 468)],
                [[m("EXPLAIN SELECT …"), "아니요. 계획만 세워요", "안 나와요"], [m("EXPLAIN ANALYZE SELECT …"), "네", "나와요"], [m("BEGIN; EXPLAIN ANALYZE UPDATE …; ROLLBACK;"), "네. 그리고 되돌려요", "나와요"]], 30, 108, attrs=STAGGER(3, 90), colors={(1, 1): SRV, (2, 1): SRV}))
-d.save("really", o, "ANALYZE를 붙이면 걸린 시간을 재려고 SQL을 정말 실행해요. SELECT는 괜찮지만 UPDATE나 DELETE에 붙이면 값이 바뀌어요. 화면에서는 접수였던 1번 주문이 완료가 됐어요. 고치는 SQL의 계획이 궁금하면 ANALYZE 없이 EXPLAIN만 쓰거나, BEGIN과 ROLLBACK 사이에서 해요. 8강에서 본 트랜잭션이에요. 되돌려도 그 사이의 번호와 잠금은 진짜로 쓰이니, 손님이 쓰는 데이터베이스에서는 SELECT로만 해요." + REALN)
+d.save("really", o, "ANALYZE를 붙이면 걸린 시간을 재려고 SQL을 정말 실행해요. SELECT는 괜찮지만 UPDATE나 DELETE에 붙이면 값이 바뀌어요. 화면에서는 접수였던 1번 주문이 완료가 됐어요. 고치는 SQL의 계획이 궁금하면 ANALYZE 없이 EXPLAIN만 쓰거나, BEGIN과 ROLLBACK 사이에서 해요. SQL 8강에서 본 트랜잭션이에요. 되돌려도 그 사이의 번호와 잠금은 진짜로 쓰이니, 손님이 쓰는 데이터베이스에서는 SELECT로만 해요." + REALN)
 
 o = d.page("pkey", P2, f"번호로 찾을 때는 이미 {ms('pkey'):.2f}ms예요")
 t1 = T(96, 196, 1728, plan("pkey"), 31, "psql · shop_demo")
@@ -148,7 +148,7 @@ o.append(t2.html())
 o.append(t2.box(3, 2, '"orders_pkey" PRIMARY KEY, btree (id)', SRV))
 o.append(note_box(1160, yy + 14, 664, b("기본 키에는 인덱스가 저절로 생겨요", SRV) + "<br>표를 만들 때 PRIMARY KEY를 적으면 PostgreSQL이 " + m("orders_pkey", SRV) + "를 만들어요.", SRV, 3, 34))
 o.append(caption(yy + t2.h + 100, "그럼 user_id로도 이렇게 찾으면 되겠네요", 4, size=42))
-d.save("pkey", o, f"같은 표인데 번호로 찾으면 {ms('pkey'):.2f}ms예요. 방법이 Seq Scan이 아니라 Index Scan이에요. orders_pkey라는 인덱스를 써서 바로 찾아갔다는 뜻이에요. 우리는 인덱스를 만든 적이 없지요. 기본 키를 적으면 PostgreSQL이 저절로 만들어요. psql에서 역슬래시 d와 표 이름을 치면 Indexes 자리에 보여요. 다른 칸으로 찾을 때도 이렇게 만들어 두면 돼요. 결과에서 cost와 Buffers 같은 줄은 줄였어요. 뒤의 화면도 같아요." + REALN + TIMEN)
+d.save("pkey", o, f"같은 표인데 번호로 찾으면 {ms('pkey'):.2f}ms예요. 방법이 Seq Scan이 아니라 Index Scan이에요. orders_pkey라는 인덱스를 써서 바로 찾아갔다는 뜻이에요. 우리는 인덱스를 만든 적이 없지요. 기본 키를 적으면 PostgreSQL이 저절로 만들어요. psql에서 역슬래시 d와 표 이름을 치면 Indexes 자리에 보여요. 다른 칸으로 찾을 때도 이렇게 만들어 두면 돼요. 결과에서 cost와 Buffers 같은 줄은 줄였어요. 뒤의 화면도 같아요. 내 화면에는 rows=986.00처럼 소수점이 붙어 나와요. PostgreSQL 18부터 그래요." + REALN + TIMEN)
 
 # ================================================================ part 3
 o = d.page("what", P3, "인덱스는 책 뒤의 찾아보기예요")
@@ -168,10 +168,10 @@ for k, (n, u) in enumerate((("24", "손님 1"), ("25", "손님 640"), ("…", ""
              + p(f"width:150px;font-family:{MONO};font-size:25px;font-weight:700;color:{INK}", n) + p(f"font-size:25px;color:{CLI if hot else SUB}", u) + '</div>')
 for k in (0, 3, 5):
     o.append(arrow(bx + 770, by + 103, 1168, by + 97 + k * 65, CLI, 1, 4, 16))
-o.append(note_box(96, 720, 830, b("순서대로 놓여 있어서", DB) + " 절반씩 줄여 가며 찾아요. 100만 줄도 몇 번이면 손님 1의 자리에 닿아요.", DB, 2, 30))
+o.append(note_box(96, 720, 830, b("순서대로 놓여 있어서", DB) + " 앞쪽인지 뒤쪽인지 정하며 찾아요. 절반씩만 줄여도 100만 줄이 스무 번이면 끝나요.", DB, 2, 30))
 o.append(note_box(990, 720, 834, b("그 자리에 적힌 곳만", CLI) + " 표에서 읽어요. 나머지 99만 9천 줄은 열어 보지 않아요.", CLI, 2, 30))
 o.append(caption(880, "이 모양을 B-tree라고 불러요. " + m("CREATE INDEX") + "가 따로 안 적어도 만들어 주는 모양이에요", 3, size=32))
-d.save("what", o, "인덱스는 책 뒤에 있는 찾아보기와 같아요. 낱말이 순서대로 놓여 있고 옆에 쪽 번호가 있지요. 데이터베이스의 인덱스에는 칸의 값이 순서대로 놓여 있고, 그 줄이 표의 어디에 있는지 적혀 있어요. 순서대로 있으니 가운데를 펴 보고 앞쪽인지 뒤쪽인지 정하는 식으로 빨리 찾아요. 찾은 다음에는 적힌 곳만 표에서 읽어요. 그림의 번호는 설명용이에요. 실제로는 여러 갈래로 나뉜 나무 모양이라 B-tree라고 불러요. RAG 4강의 HNSW도 인덱스인데, 거기서는 비슷한 것을 찾느라 다른 모양을 써요.", part=("p3", "인덱스로 바로 찾기"))
+d.save("what", o, "인덱스는 책 뒤에 있는 찾아보기와 같아요. 낱말이 순서대로 놓여 있고 옆에 쪽 번호가 있지요. 데이터베이스의 인덱스에는 칸의 값이 순서대로 놓여 있고, 그 줄이 표의 어디에 있는지 적혀 있어요. 순서대로 있으니 가운데를 펴 보고 앞쪽인지 뒤쪽인지 정하는 식으로 빨리 찾아요. 찾은 다음에는 적힌 곳만 표에서 읽어요. 그림의 번호는 설명용이에요. 실제로는 한 번에 수백 갈래로 나누는 나무 모양이라 서너 번이면 닿아요. B-tree라고 불러요. RAG 4강의 HNSW도 인덱스인데, 거기서는 비슷한 것을 찾느라 다른 모양을 써요.", part=("p3", "인덱스로 바로 찾기"))
 
 o = d.page("create", P3, f"한 줄로 {SEQ:.0f}ms가 {IDX:.1f}ms가 됐어요")
 t0 = T(96, 190, 1728, rows("create"), 30, "psql · shop_demo")
@@ -201,7 +201,7 @@ d.save("after", o, f"같은 부하 시험을 다시 했어요. 가운데 손님�
 
 # ================================================================ part 4
 KQ = "SELECT id, menu_id, qty, status FROM orders WHERE id > 0 AND status = '접수' ORDER BY id"
-o = d.page("kitchen", P4, "주방 화면도 1초마다 100만 줄을 읽고 있었어요")
+o = d.page("kitchen", P4, "주방 화면은 처음 열 때 100만 줄을 다 읽어요")
 c1 = C(96, 190, 1728, "\n".join(l.strip() if l.strip().startswith("sql") else l for l in ['sql = f"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = \'접수\' ORDER BY id"']), "kitchen.py", 29)
 o.append(c1.html())
 o.append(c1.box(1, 0, "status = '접수'", OR))
@@ -212,8 +212,8 @@ kb, ka = ms("kitchen_before"), ms("kitchen_after")
 yy = t1.top + t1.h + 60
 o += [big(96, yy, 500, f"{kb:.0f}", "ms", "만들기 전. 100만 줄을 읽었어요", RED, 3, 104), big(700, yy, 500, f"{ka:.2f}", "ms", "만든 뒤. 34줄만 읽었어요", SRV, 3, 104)]
 o.append(note_box(1260, yy + 10, 564, "주문 100만 건 가운데 " + b("접수", OR) + "는 34건뿐이에요. 찾을 줄이 적을수록 인덱스가 잘 들어요.", OR, 4, 33))
-o.append(caption(yy + 260, "화면이 열려 있는 동안 1초에 한 번 도는 SQL이라, 한 번이 짧아도 하루면 커요", 5, size=34))
-d.save("kitchen", o, f"16강의 주방 화면은 새 주문이 있는지 1초마다 물어봐요. 코드는 find_new_orders 함수의 한 줄이에요. 처음 열 때는 마지막 번호가 0이라 접수 상태인 주문을 모두 찾아요. 인덱스 없이는 {kb:.0f}ms, status와 id를 묶은 인덱스를 만들면 {ka:.2f}ms예요. 완료된 주문이 100만 건이고 접수는 34건뿐이라, 찾을 줄이 아주 적어요. 칸 두 개를 묶는 까닭은 5파트에서 다시 봐요. 이렇게 자주 도는 SQL은 한 번이 짧아도 먼저 고쳐요." + REALN + TIMEN, part=("p4", "인덱스가 있어도 안 쓰는 때"))
+o.append(caption(yy + 260, "접수된 주문이 하나도 없는 날은 번호가 0에 머물러서, 1초마다 다시 다 읽어요", 5, size=34))
+d.save("kitchen", o, f"16강의 주방 화면은 새 주문이 있는지 1초마다 물어봐요. 코드는 find_new_orders 함수의 한 줄이에요. 처음 열 때는 마지막 번호가 0이라 접수 상태인 주문을 모두 찾아요. 인덱스 없이는 {kb:.0f}ms, status와 id를 묶은 인덱스를 만들면 {ka:.2f}ms예요. 완료된 주문이 100만 건이고 접수는 34건뿐이라, 찾을 줄이 아주 적어요. 칸 두 개를 묶는 까닭은 5파트에서 다시 봐요. 한 번 받은 다음에는 마지막 번호가 커져서, 기본 키 인덱스로 그 뒤만 봐요. 그래서 {ms('kitchen_next'):.2f}ms예요. 그런데 접수된 주문이 하나도 없으면 번호가 계속 0이라, 조용한 날에 오히려 1초마다 표를 다 읽어요." + REALN + TIMEN, part=("p4", "인덱스가 있어도 안 쓰는 때"))
 
 o = d.page("done", P4, "거의 모든 줄이 맞으면 인덱스를 안 써요")
 t1 = T(96, 190, 1160, plan("done"), 26, "psql · shop_demo")
@@ -257,11 +257,11 @@ d.save("cost", o, f"인덱스는 표와 따로 디스크에 저장돼요. 100만
 
 o = d.page("choose", P4, "이런 칸에 인덱스를 걸어요")
 CH = [("WHERE에 자주 나오는 칸", "user_id = %s", "걸어요", SRV), ("다른 표를 가리키는 번호", "menu_id, user_id", "저절로 안 생겨요. 찾는 데 쓰면 걸어요", SRV), ("UNIQUE를 적은 칸", "users.name", "이미 있어요. 또 걸지 않아요", OR),
-      ("값이 몇 가지뿐이고 고른 칸", "sold_out", "거의 안 쓰여요", RED), ("줄이 몇백 개인 작은 표", "menus", "다 읽는 게 더 빨라요", RED)]
+      ("값이 두세 가지이고 고루 섞인 칸", "sold_out", "거의 안 쓰여요", RED), ("줄이 몇백 개인 작은 표", "menus", "다 읽는 게 더 빨라요", RED)]
 o.append(table(96, 196, 1728, [("이런 칸", 640), ("우리 카페에서는", 460), ("어떻게 하나요", 628)], [[e(a_), m(b_), e(c_)] for a_, b_, c_, _ in CH], 30, 100, attrs=STAGGER(1, 110), colors={(k, 2): q[3] for k, q in enumerate(CH)}))
 o.append(caption(790, "짐작으로 걸지 않고 " + m("EXPLAIN ANALYZE") + "로 앞뒤를 재서 정해요", 2, size=36))
 o.append(note_box(96, 870, 1728, "손님이 쓰고 있는 표라면 " + m("CREATE INDEX CONCURRENTLY", OR) + "로 만들어요. 그냥 만들면 다 만들 때까지 주문을 못 넣어요.", OR, 3, 29))
-d.save("choose", o, "어디에 걸지 정하는 표예요. WHERE에 자주 나오는 칸이 첫째예요. user_id처럼 다른 표를 가리키는 외래 키에는 인덱스가 저절로 생기지 않아요. 기본 키와 UNIQUE를 적은 칸에만 저절로 생겨요. 그래서 users의 name에는 이미 있어요. 품절처럼 참과 거짓뿐인 칸이나 메뉴처럼 줄이 적은 표에는 걸지 않아요. 만드는 동안에는 그 표에 새 줄을 넣을 수 없어요. 연습에서는 1초도 안 걸리지만, 줄이 수억 개면 몇 분이 걸려요. 서비스 중이라면 CONCURRENTLY를 붙여요. 더 오래 걸리는 대신 손님이 계속 주문해요.")
+d.save("choose", o, "어디에 걸지 정하는 표예요. WHERE에 자주 나오는 칸이 첫째예요. user_id처럼 다른 표를 가리키는 외래 키에는 인덱스가 저절로 생기지 않아요. 기본 키와 UNIQUE를 적은 칸에만 저절로 생겨요. 그래서 users의 name에는 이미 있어요. 품절처럼 참과 거짓뿐인 칸이나 메뉴처럼 줄이 적은 표에는 걸지 않아요. 만드는 동안에는 그 표에 새 줄을 넣을 수 없어요. 연습에서는 1초도 안 걸리지만, 줄이 수억 개면 몇 분이 걸려요. 서비스 중이라면 CONCURRENTLY를 붙여요. 더 오래 걸리는 대신 손님이 계속 주문해요. 만들다 실패하면 쓸 수 없는 인덱스가 남으니, 역슬래시 d에서 INVALID가 보이면 지우고 다시 만들어요.")
 
 # ================================================================ part 5
 o = d.page("limit", P5, "사장님 화면에는 스무 줄이면 돼요")
@@ -313,9 +313,9 @@ o.append(t1.html())
 o += [t1.box(1, 0, f"WHERE id < {FACTS['last']}", SRV), t1.under(2, t1.find("Index Cond"), t1.rows[t1.find("Index Cond")][1].strip(), OR)]
 yy = t1.top + t1.h + 56
 o += [big(96, yy, 480, f"{OF['900000']:.0f}", "ms", "OFFSET 900000", RED, 3, 108), big(640, yy, 480, f"{BM:.2f}", "ms", f"WHERE id < {FACTS['last']}", SRV, 3, 108)]
-o.append(note_box(1170, yy + 10, 654, "같은 스무 줄이에요. 번호는 인덱스가 있으니 그 자리로 " + b("바로 가서", SRV) + " 스무 줄만 읽어요.", SRV, 3, 34))
+o.append(note_box(1170, yy + 10, 654, "같은 스무 줄이에요. id에는 인덱스가 있으니 그 자리로 " + b("바로 가서", SRV) + " 스무 줄만 읽어요.", SRV, 3, 34))
 o.append(note_box(96, yy + 250, 1728, "새 주문이 들어와도 " + b("내가 본 번호보다 작은 것", OR) + "만 찾으니 겹치지 않아요. 이 방식을 키셋(keyset)이나 커서 페이지네이션이라고 불러요.", OR, 4, 34))
-d.save("before", o, f"몇 번째인지 대신 마지막으로 본 번호를 써요. 첫 쪽의 맨 아래가 100004번이었다면, 다음 쪽은 100004보다 작은 번호부터 스무 줄이에요. id에는 기본 키 인덱스가 있으니 그 자리로 바로 가요. 90만 줄을 건너뛴 것과 같은 자리인데 {OF['900000']:.0f}ms가 {BM:.2f}ms예요. 뒤로 가도 시간이 그대로예요. 새 주문은 늘 더 큰 번호를 받으니, 보는 사이에 들어와도 끼어들지 않아요. 대신 37쪽으로 바로 가기 같은 건 못 해요. 다음과 더 보기만 돼요." + REALN + TIMEN)
+d.save("before", o, f"몇 번째인지 대신 마지막으로 본 번호를 써요. 앞 쪽의 맨 아래가 {FACTS['last']}번이었다면, 다음 쪽은 {FACTS['last']}보다 작은 번호부터 스무 줄이에요. id에는 기본 키 인덱스가 있으니 그 자리로 바로 가요. 앞의 화면에서 90만 줄을 건너뛰고 받은 바로 그 스무 줄인데 {OF['900000']:.0f}ms가 {BM:.2f}ms예요. 뒤로 가도 시간이 그대로예요. 새 주문은 더 큰 번호를 받으니, 보는 사이에 들어와도 끼어들지 않아요. 대신 37쪽으로 바로 가기 같은 건 못 해요. 다음과 더 보기만 돼요." + REALN + TIMEN)
 
 o = d.page("code", P5, "limit과 before를 쿼리 매개변수로 받아요")
 PG = part_of(CODE["v/page"], '@router.get("")', "@router.post")
@@ -345,7 +345,9 @@ yy = t2.top + t2.h + 60
 po = nums("page", 0)[0]
 o += [big(96, yy, 560, f"{own_s:.1f}", "초", "사장님의 주문 목록, 고치기 전", RED, 5, 96), big(760, yy, 500, f"{po * 1000:.0f}", "ms", "스무 줄씩 받은 뒤", SRV, 5, 96)]
 o.append(note_box(1290, yy + 6, 534, m("le=100", OR) + "이 없으면 누군가 " + m("limit=1000000") + "을 보내서 다시 3초로 돌아가요.", OR, 5, 30))
-d.save("use", o, f"두 줄씩 받아 봐요. 첫 답의 마지막 번호가 {lastid}이면, 다음 요청에 before={lastid}을 적어요. 화면을 만드는 쪽에서는 목록의 마지막 항목에서 id를 꺼내 붙이면 돼요. 받은 줄이 limit보다 적으면 끝까지 온 거예요. limit에 100만을 적으면 422예요. 이 제한이 없으면 나눠 받기를 만들어 놓고도 한 사람이 서버를 느리게 할 수 있어요. 사장님의 목록은 {own_s:.1f}초에서 {po * 1000:.0f}ms가 됐어요. 번호 첫 줄이 이어지지 않는 것은 다른 손님의 주문이 사이에 있어서예요." + REALN + TIMEN)
+p50 = [re.search(r"가운데 손님\s+(\d+)ms", out(k))[1] for k in ("load_before", "load_after", "load_page")]
+o.append(caption(yy + 236, f"손님 50명이 함께 열 때 가운데 손님은 {p50[0]}ms, 인덱스 뒤 {p50[1]}ms, 이제 {p50[2]}ms예요", 6, size=34))
+d.save("use", o, f"두 줄씩 받아 봐요. 첫 답의 마지막 번호가 {lastid}이면, 다음 요청에 before={lastid}을 적어요. 화면을 만드는 쪽에서는 목록의 마지막 항목에서 id를 꺼내 붙이면 돼요. 받은 줄이 limit보다 적으면 끝까지 온 거예요. limit에 100만을 적으면 422예요. 이 제한이 없으면 나눠 받기를 만들어 놓고도 한 사람이 서버를 느리게 할 수 있어요. 사장님의 목록은 {own_s:.1f}초에서 {po * 1000:.0f}ms가 됐어요. 손님 50명의 부하 시험도 다시 해 봤어요. 가운데 손님이 처음 {p50[0]}ms, 인덱스 뒤 {p50[1]}ms, 이제 {p50[2]}ms예요. 번호 첫 줄이 이어지지 않는 것은 다른 손님의 주문이 사이에 있어서예요." + REALN + TIMEN)
 
 N1, N2, M1, M2 = ms("newbie_one"), ms("newbie_two"), ms("my20_one"), ms("my20_two")
 o = d.page("newbie", P5, f"그런데 주문이 하나도 없는 새 손님이 {N1:.0f}ms를 기다려요")
@@ -354,10 +356,10 @@ t1 = T(96, 190, 1728, rn, 25, "psql · shop_demo · 인덱스는 (user_id) 하�
 o.append(t1.html())
 o += [t1.box(1, t1.find("orders_pkey"), "Index Scan Backward using orders_pkey", RED), t1.box(2, t1.find("Rows Removed"), t1.rows[t1.find("Rows Removed")][1].strip(), RED)]
 yy = t1.top + t1.h + 44
-o.append(note_box(96, yy, 1728, "PostgreSQL이 만든 인덱스를 두고 " + b("번호 순서", RED) + "로 거꾸로 걸었어요. 스무 줄만 찾으면 멈출 수 있어서 이쪽이 빠르다고 짐작했거든요.", RED, 3, 31))
+o.append(note_box(96, yy, 1728, "우리가 만든 인덱스를 두고, " + b("기본 키를 큰 번호부터", RED) + " 거꾸로 읽었어요. 스무 줄만 찾으면 멈출 수 있어서 이쪽이 빠르다고 짐작했거든요.", RED, 3, 31))
 o.append(table(96, yy + 80, 1728, [("손님", 520), ("스무 줄을 찾을 때까지 읽은 줄", 640), ("걸린 시간", 568)],
                [["주문 987건인 haneul", f"{int(re.search(r'Rows Removed by Filter: (\d+)', out('my20_one'))[1]):,}줄", f"{M1:.1f}ms"], ["주문이 없는 새 손님", "100만 줄. 끝까지 가도 못 찾아요", f"{N1:.0f}ms"]], 31, 88, attrs=rise(4), colors={(1, 1): RED, (1, 2): RED, (0, 2): SRV}))
-o.append(caption(yy + 360, "찾는 조건과 세우는 순서가 다른 인덱스에 있어서 생긴 일이에요", 5, size=34))
+o.append(caption(yy + 360, "찾는 칸과 순서를 정하는 칸이 다른 인덱스에 있어서 생긴 일이에요", 5, size=34))
 d.save("newbie", o, f"LIMIT을 붙이니 뜻밖의 일이 생겨요. 막 가입해서 주문이 하나도 없는 손님이 가장 느려요. 계획을 보면 우리가 만든 orders_user_idx가 아니라 기본 키 인덱스를 거꾸로 걸어요. 최근 주문부터 하나씩 보면서 이 손님 것인지 확인하고, 스무 개를 찾으면 멈추려는 거예요. 주문이 많은 손님은 금방 스무 개를 채워서 {M1:.1f}ms예요. 새 손님은 끝까지 가도 하나도 없어서 100만 줄을 다 봐요. 평균만 보면 안 보이는 문제예요. 신고는 보통 이런 손님에게서 와요. 어느 쪽을 고를지는 PostgreSQL의 짐작이라, 줄 수나 버전에 따라 여러분 화면과 다를 수 있어요." + REALN + TIMEN)
 
 o = d.page("two", P5, "두 칸을 묶으면 손님을 찾고, 그 안이 번호 순서예요")
@@ -374,15 +376,15 @@ for k, (u, i_) in enumerate((("1", "24"), ("1", "1810"), ("1", "…"), ("1", las
 o.append(arrow(720, yy + 48 + 3 * 56 + 24, 672, yy + 48 + 3 * 56 + 24, SRV, 2, 5, 16))
 o.append(say(740, yy + 48 + 3 * 56 + 2, "여기서부터 거꾸로 스무 줄", SRV, 28, order=2))
 o.append(table(1180, yy, 644, [("손님", 250), ("한 칸", 190), ("두 칸", 204)], [["haneul", f"{M1:.1f}ms", f"{M2:.2f}ms"], ["새 손님", f"{N1:.0f}ms", f"{N2:.2f}ms"]], 29, 84, attrs=rise(3), colors={(1, 1): RED, (0, 2): SRV, (1, 2): SRV}))
-o.append(note_box(1180, yy + 270, 644, b("순서가 중요해요", OR) + "<br>= 로 찾는 칸을 앞에, 줄 세우는 칸을 뒤에 적어요. (id, user_id)로 적으면 손님을 바로 못 찾아요.", OR, 4, 28))
+o.append(note_box(1180, yy + 270, 644, b("순서가 중요해요", OR) + "<br>= 로 찾는 칸을 앞에, 순서를 정하는 칸을 뒤에 적어요. (id, user_id)로 적으면 손님을 바로 못 찾아요.", OR, 4, 28))
 o.append(why("인덱스를 하나 더 만드는 대신 바꿔요. user_id만으로 찾는 조회도 이 인덱스를 같이 써요.", 5))
 d.save("two", o, f"인덱스에 칸을 둘 적을 수 있어요. user_id로 먼저 줄을 세우고, 같은 손님 안에서는 id로 세워요. 전화번호부가 성으로 먼저 세우고 같은 성 안에서 이름으로 세우는 것과 같아요. 손님 1의 자리로 가면 그 안이 이미 번호 순서라, 뒤에서부터 스무 줄만 읽고 멈춰요. 새 손님은 자리가 비어 있으니 바로 끝나요. {N1:.0f}ms가 {N2:.2f}ms예요. 앞의 칸만으로도 찾을 수 있어서 user_id 하나짜리 인덱스는 지워요. 순서를 바꿔 (id, user_id)로 만들면 손님이 번호마다 흩어져서 소용이 없어요. 앞에서 만든 (status, id)도 같은 규칙이에요." + REALN + TIMEN)
 
 o = d.page("which", P5, "OFFSET을 써도 되는 화면이 있어요")
 o.append(table(96, 200, 1728, [("", 380), ("OFFSET", 660), ("before", 688)],
-               [["37쪽으로 바로 가기", "돼요", "못 해요. 다음과 더 보기만 돼요"], ["뒤로 갈수록", "느려져요", "그대로예요"], ["보는 사이 줄이 늘면", "겹치거나 빠져요", "안 겹쳐요"], ["어울리는 곳", "메뉴 관리처럼 줄이 적은 표", "주문, 채팅, 알림처럼 계속 쌓이는 목록"]], 32, 122, attrs=STAGGER(1, 110), colors={(0, 1): SRV, (1, 1): RED, (2, 1): RED, (1, 2): SRV, (2, 2): SRV, (0, 2): OR}))
-o.append(note_box(96, 850, 1728, "모두 몇 건인지 보여 주는 " + m("SELECT count(*)", OR) + "도 100만 줄을 다 세요. 재 보니 40ms쯤이에요. 꼭 필요한 화면에서만 세고, 나머지는 " + b("더 보기", SRV) + "로 충분해요.", OR, 2, 31))
-d.save("which", o, "무조건 before가 옳은 것은 아니에요. 쪽 번호가 필요한 화면이 있고, 줄이 몇백 개뿐인 표라면 OFFSET이 느려질 일도 없어요. 반대로 주문이나 채팅처럼 끝없이 쌓이고 최근 것부터 보는 목록에는 before가 맞아요. 전체 개수를 같이 보여 달라는 요청도 자주 받아요. count(*)는 조건에 맞는 줄을 모두 세는 일이라 표가 크면 느려요. 우리 표에서는 40ms쯤이에요. 목록을 열 때마다 세지 말고, 정말 필요한지 먼저 물어봐요. 17강의 캐시로 1분쯤 담아 두는 방법도 있어요.")
+               [["37쪽으로 바로 가기", "돼요", "못 해요. 다음과 더 보기만 돼요"], ["뒤로 갈수록", "느려져요", "그대로예요"], ["보는 사이 줄이 바뀌면", "겹치거나 빠져요", "안 겹쳐요"], ["어울리는 곳", "메뉴 관리처럼 줄이 적은 표", "주문, 채팅, 알림처럼 계속 쌓이는 목록"]], 32, 122, attrs=STAGGER(1, 110), colors={(0, 1): SRV, (1, 1): RED, (2, 1): RED, (1, 2): SRV, (2, 2): SRV, (0, 2): OR}))
+o.append(note_box(96, 850, 1728, "모두 몇 건인지 보여 주는 " + m("SELECT count(*)", OR) + "도 100만 줄을 다 세요. 재 보니 " + f"{ms('count'):.0f}ms" + "예요. 꼭 필요한 화면에서만 세고, 나머지는 " + b("더 보기", SRV) + "로 충분해요.", OR, 2, 31))
+d.save("which", o, f"무조건 before가 옳은 것은 아니에요. 쪽 번호가 필요한 화면이 있고, 줄이 몇백 개뿐인 표라면 OFFSET이 느려질 일도 없어요. 반대로 주문이나 채팅처럼 끝없이 쌓이고 최근 것부터 보는 목록에는 before가 맞아요. 전체 개수를 같이 보여 달라는 요청도 자주 받아요. count(*)는 조건에 맞는 줄을 모두 세는 일이라 표가 크면 느려요. 우리 표에서는 {ms('count'):.0f}ms예요. 목록을 열 때마다 세지 말고, 정말 필요한지 먼저 물어봐요. 17강의 캐시로 1분쯤 담아 두는 방법도 있어요.")
 
 # ================================================================ part 6
 LP = CODE["v/loop"]
@@ -400,7 +402,7 @@ o.append(f'<div{fade(4)} style="position:absolute;left:260px;top:{yy - 4}px;widt
 o.append(f'<div{STAGGER(4, 12)} style="position:absolute;left:392px;top:{yy - 4}px;width:1432px;height:50px;display:flex;flex-direction:row;gap:4px">' + "".join(f'<div style="width:10px;height:50px;border-radius:3px;background:{RED}"></div>' for _ in range(100)) + '</div>')
 o.append(say(260, yy + 54, "주문", DB, 25, order=4)); o.append(say(392, yy + 54, "메뉴 이름 하나, 메뉴 이름 하나, 메뉴 이름 하나 …", RED, 25, order=4))
 o.append(caption(yy + 136, "목록 1번에 줄마다 N번을 더해서 " + b("N+1 문제", RC) + "라고 불러요. 코드만 보면 멀쩡해서 놓치기 쉬워요", 5, size=35))
-d.save("loop", o, "사장님이 주문 옆에 메뉴 이름도 보여 달라고 했어요. 주문을 꺼낸 다음 for로 돌면서 메뉴 이름을 하나씩 물었어요. 답은 맞아요. 그런데 주문이 100건이면 SQL이 101번 나가요. 목록에 한 번, 줄마다 한 번씩이라 N+1이라고 불러요. 세는 방법은 이래요. ALTER SYSTEM SET log_statement를 all로 바꾸고 pg_reload_conf()를 부르면 모든 SQL이 기록에 남아요. 요청을 한 번 보내고 docker logs에서 그 SQL이 몇 줄인지 grep -c로 세요. 센 다음에는 RESET으로 꺼요. 14강의 SQLAlchemy 같은 ORM을 쓰면 이런 SQL이 코드에 안 보여서 더 놓치기 쉬워요." + REALN, part=("p6", "요청 한 번에 SQL이 101번"))
+d.save("loop", o, "사장님이 주문 옆에 메뉴 이름도 보여 달라고 했어요. 주문을 꺼낸 다음 for로 돌면서 메뉴 이름을 하나씩 물었어요. 답은 맞아요. 그런데 주문이 100건이면 SQL이 101번 나가요. 목록에 한 번, 줄마다 한 번씩이라 N+1이라고 불러요. 세는 방법은 이래요. ALTER SYSTEM SET log_statement를 all로 바꾸고 pg_reload_conf()를 부르면 모든 SQL이 기록에 남아요. 요청을 한 번 보내고 docker logs에서 그 SQL이 몇 줄인지 grep -c로 세요. 센 다음에는 RESET으로 꼭 꺼요. 켜 두면 손님 이름 같은 값까지 기록에 쌓이고, 컨테이너를 껐다 켜도 설정이 남아요. 14강의 SQLAlchemy 같은 ORM을 쓰면 이런 SQL이 코드에 안 보여서 더 놓치기 쉬워요." + REALN, part=("p6", "요청 한 번에 SQL이 101번"))
 
 o = d.page("join", P6, "JOIN 한 번이면 이름까지 같이 와요")
 t1 = T(96, 190, 1728, rows("join"), 25, "psql · shop_demo")
@@ -431,7 +433,7 @@ o.append(t1.html())
 o.append(t1.box(1, None, '"menuName":"아메리카노"', SRV))
 yy = t1.top + t1.h + 60
 lt_, jt_ = nums("loop_time")[0], nums("joined_time")[0]
-o.append(table(96, yy, 1728, [("주문 100건과 메뉴 이름", 560), ("주문마다 물어보기", 584), ("JOIN 한 번", 584)], [["보낸 SQL", "101번", "1번"], ["걸린 시간", f"{lt_ * 1000:.0f}ms", f"{jt_ * 1000:.0f}ms"]], 38, 136, attrs=rise(2), colors={(0, 1): RED, (1, 1): RED, (0, 2): SRV, (1, 2): SRV}))
+o.append(table(96, yy, 1728, [("주문 100건과 메뉴 이름", 560), ("주문마다 물어보기", 584), ("JOIN 한 번", 584)], [["보낸 SQL (로그인 확인 빼고)", "101번", "1번"], ["걸린 시간", f"{lt_ * 1000:.0f}ms", f"{jt_ * 1000:.0f}ms"]], 38, 136, attrs=rise(2), colors={(0, 1): RED, (1, 1): RED, (0, 2): SRV, (1, 2): SRV}))
 o.append(note_box(96, yy + 440, 1728, "지금은 서버와 데이터베이스가 한 컴퓨터에 있어요. 따로 두면 오갈 때마다 1ms쯤 더 걸려서 " + b("101번은 0.1초가 더 늘어요", RED) + ".", RED, 3, 32))
 o.append(caption(yy + 570, "목록을 돌면서 SQL을 보내는 for가 보이면 먼저 의심해요", 4, size=40))
 d.save("result", o, f"답에 menuName이 붙었고 SQL은 한 번이에요. 주문 100건을 여는 시간은 {lt_ * 1000:.0f}ms에서 {jt_ * 1000:.0f}ms가 됐어요. 같은 컴퓨터라 차이가 작아 보여요. 배포하면 서버와 데이터베이스가 다른 컴퓨터에 있는 일이 많고, 한 번 오갈 때마다 1ms 안팎이 더 붙어요. 1ms는 어림이에요. 줄 수만큼 곱해지는 비용이라는 점이 중요해요. 로그인을 확인하는 SQL은 두 방식에 똑같이 한 번 있어서 표에서 뺐어요." + REALN + TIMEN)
@@ -449,7 +451,7 @@ o.append(note_box(1200, t2.top + t2.h + 40, 624, b("before로 이어 받기", OR
 d.save("tests", o, "빠르게 고치다가 조건 하나를 빼먹으면 손님에게 남의 주문이 보여요. 그래서 새 테스트 파일을 더해요. 첫 테스트는 세 건을 주문하고 두 건씩 받아서, 다음 쪽에 남은 한 건이 오는지 봐요. 둘째 테스트는 사장님 주문 사이에 손님 주문을 하나 끼워 넣고, 손님에게 자기 것만 보이는지 봐요. user_id 조건을 일부러 빼 보면 새 테스트와 13강의 테스트가 함께 실패해요. 되돌리면 55개가 모두 통과해요. 테스트 데이터베이스에는 줄이 몇 개뿐이라 빠른지는 못 재요. 속도는 EXPLAIN ANALYZE와 부하 시험으로 봐요." + REALN)
 
 o = d.page("steps", P6, "느리다는 신고가 오면 이 순서로 봐요")
-ST = [("재요", "서버 기록에서 어느 주소가 몇 ms인지 봐요", "19강의 logs.py"), ("SQL을 찾아요", "오래 걸린 SQL과 몇 번 나갔는지 봐요", "log_min_duration_statement"), ("까닭을 물어요", "Seq Scan인지, 버린 줄이 많은지 봐요", "EXPLAIN ANALYZE"),
+ST = [("재요", "서버 기록에서 어느 주소가 몇 ms인지 봐요", "19강의 logs.py"), ("SQL을 찾아요", "오래 걸린 하나인지, 짧은 것이 여러 번인지 봐요", "느린 SQL 기록, 모든 SQL 기록"), ("까닭을 물어요", "Seq Scan인지, 버린 줄이 많은지 봐요", "EXPLAIN ANALYZE"),
       ("하나만 고쳐요", "인덱스, LIMIT, JOIN 가운데 까닭에 맞는 것", "CREATE INDEX …"), ("다시 재요", "같은 방법으로 앞뒤를 견줘요", "load.py")]
 for k, (a_, b_, c_) in enumerate(ST):
     y = 200 + k * 128
@@ -458,13 +460,13 @@ for k, (a_, b_, c_) in enumerate(ST):
     o.append(p(f"position:absolute;left:540px;top:{y + 4}px;width:760px;font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", b_, rise(1 + k // 2)))
     o.append(p(f"position:absolute;left:1300px;top:{y + 8}px;width:524px;font-family:{MONO};font-size:25px;font-weight:700;color:{SRV};white-space:nowrap", c_, rise(1 + k // 2)))
 o.append(caption(870, "한꺼번에 셋을 고치면 무엇이 들었는지 몰라요. 하나 고치고 한 번 재요", 4, size=35))
-d.save("steps", o, "오늘 한 일을 순서로 적었어요. 신고는 보통 화면이 느려요라는 한마디로 와요. 먼저 서버 기록에서 어느 주소가 느린지 찾아요. 19강에서 요청마다 ms를 남겨 두었지요. 다음은 그 주소가 보낸 SQL이에요. 오래 걸린 하나인지, 짧은 것이 여러 번인지 봐요. 그다음 EXPLAIN ANALYZE로 까닭을 물어요. 고치는 방법은 까닭마다 달라요. 다 읽고 버리면 인덱스, 답이 크면 LIMIT, 여러 번이면 JOIN이에요. 고친 뒤에는 같은 방법으로 다시 재요. 이 세 가지로도 모자랄 때 17강의 캐시를 생각해요.")
+d.save("steps", o, "오늘 한 일을 순서로 적었어요. 신고는 보통 화면이 느려요라는 한마디로 와요. 먼저 서버 기록에서 어느 주소가 느린지 찾아요. 19강에서 요청마다 ms를 남겨 두었지요. 다음은 그 주소가 보낸 SQL이에요. 오래 걸린 하나는 log_min_duration_statement가 잡고, 짧은 것이 여러 번이면 log_statement를 잠깐 all로 켜서 세요. 100ms로 정해 두면 짧은 SQL 101번은 느린 SQL 기록에 안 보여요. 그다음 EXPLAIN ANALYZE로 까닭을 물어요. 고치는 방법은 까닭마다 달라요. 다 읽고 버리면 인덱스, 답이 크면 LIMIT, 여러 번이면 JOIN이에요. 고친 뒤에는 같은 방법으로 다시 재요. 이 세 가지로도 모자랄 때 17강의 캐시를 생각해요.")
 
 # ================================================================ wrap
 d.trouble([[e("Seq Scan인데 인덱스가 있어요"), "거의 모든 줄이 맞거나, 칸을 계산했어요", "조건 바꾸기. 줄이 적으면 정상이에요"],
            [e('column reference "id" is ambiguous'), "JOIN한 두 표에 id가 다 있어요", m("orders.id")],
            [e('"orders_user_id_idx" already exists'), "이미 만든 인덱스예요", m("CREATE INDEX IF NOT EXISTS")],
-           [e("Input should be less than or equal to 100"), "limit이 100을 넘었어요", "100 아래로 나눠 받기"],
+           [e("Input should be less than or equal to 100"), "limit이 100을 넘었어요", "100 이하로 나눠 받기"],
            [e("name 'Query' is not defined"), "import를 빼먹었어요", m("from fastapi import …, Query")],
            [e("401 Unauthorized만 나와요"), "토큰이 비었거나 30분이 지났어요", "다시 로그인해 BOSS와 GUEST 받기"],
            [e("새 주문이 맨 위에 와요"), "순서를 최근 주문부터로 바꿨어요", "정상이에요. 화면에서 뒤집지 않기"]],
@@ -475,7 +477,7 @@ d.recap([("한 손님의 주문을 찾을 때", "INDEX", "CREATE INDEX orders_us
          ("두 표의 값을 같이 보일 때", "JOIN", "JOIN menus ON menus.id = orders.menu_id", SRV),
          ("느린 SQL을 모를 때", "느린 SQL 기록", "log_min_duration_statement = '100'", RED)],
         "21강에서는 카페 API가 메뉴 사진을 받아요. 로그인하지 않은 사람이 보낸 300MB를 서버가 끝까지 받는 장면에서 시작해요.",
-        "언제 무엇을 쓰는지 한 표에 모았어요. 해 보기는 주방 화면이에요. 지금은 접수 상태인 주문만 찾는데, 완료된 주문 가운데 최근 스무 건을 보여 주는 주소를 만들어 봐요. 표를 다 읽는지, 어떤 인덱스를 쓰는지 EXPLAIN ANALYZE로 확인해요. 힌트는 WHERE status = '완료' ORDER BY id DESC LIMIT 20이에요. 완료는 거의 모든 줄이지만, 스무 줄만 찾으면 되니 이번에는 다 읽지 않아요. 우리 표에서는 기본 키 인덱스를 큰 번호부터 거꾸로 읽다가 스무 건이 차면 멈췄어요. 연습용 주문을 비우려면 TRUNCATE orders를 쳐요. 21강은 주문이 몇 건이든 상관없어요.")
+        "언제 무엇을 쓰는지 한 표에 모았어요. 해 보기는 주방 화면이에요. 지금은 접수 상태인 주문만 찾는데, 완료된 주문 가운데 최근 스무 건을 보여 주는 주소를 만들어 봐요. 표를 다 읽는지, 어떤 인덱스를 쓰는지 EXPLAIN ANALYZE로 확인해요. 힌트는 WHERE status = '완료' ORDER BY id DESC LIMIT 20이에요. 완료는 거의 모든 줄이지만, 스무 줄만 찾으면 되니 이번에는 다 읽지 않아요. 우리 표에서는 기본 키 인덱스를 큰 번호부터 거꾸로 읽다가 스무 건이 차면 멈췄어요. 다 했으면 TRUNCATE orders로 비워요. 그동안 넣은 내 주문도 함께 지워지니, 남기고 싶으면 먼저 옮겨 둬요. 21강은 주문이 몇 건이든 상관없어요.")
 d.cheatsheet("느린 조회 고치기", ("데이터베이스에서", DB, [("EXPLAIN SELECT …", "어떻게 찾을지 계획만 보기"), ("EXPLAIN ANALYZE SELECT …", "진짜로 실행하고 시간까지 보기"), ("CREATE INDEX 이름 ON 표 (칸)", "찾아보기 만들기"), ("DROP INDEX 이름", "안 쓰는 인덱스 지우기"), ("\\d orders", "표의 칸과 인덱스 보기"), ("VACUUM ANALYZE orders", "줄을 많이 넣은 뒤 통계 새로 만들기"), ("TRUNCATE orders", "주문을 모두 비우기")]),
              ("코드에서", SRV, [("Query(default=20, ge=1, le=100)", "받을 줄 수에 위아래 정하기"), ("WHERE id < %s", "마지막으로 본 번호부터 이어 받기"), ("ORDER BY id DESC LIMIT %s", "최근 것부터 정한 만큼만"), ("JOIN menus ON …", "for 대신 한 번에 붙이기"), ("orders.id", "두 표에 있는 칸은 표 이름까지"), ("(user_id, id)", "찾는 칸 먼저, 세우는 칸 나중"), ("/orders?limit=2&before=77", "손님이 다음 쪽을 여는 주소")]),
              "오늘 쓴 것만 모았어요. 왼쪽은 psql에서, 오른쪽은 코드와 주소에서 써요. VACUUM ANALYZE는 many_orders.sql이 마지막에 해 줘요. 줄을 많이 넣은 직후에는 PostgreSQL의 통계가 옛것이라 엉뚱한 방법을 고를 수 있어요. 평소에는 저절로 돌아요. 끝낸 코드는 커밋해 둬요. indexes.sql도 같이 올려요. 그래야 다른 사람의 데이터베이스에도 같은 인덱스가 생겨요.", kw=(420, 440))

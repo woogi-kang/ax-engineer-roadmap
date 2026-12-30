@@ -48,7 +48,7 @@ OWNER = 'curl -s -o /dev/null -w "%{time_total}초  %{size_download}바이트\\n
 GUEST = OWNER.replace("$BOSS", "$GUEST")
 LOAD = "TOKEN=$GUEST uv run load.py 50 500 /orders"
 MINE = "SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1"
-LOGS = "docker logs --since 6s my-pg"
+LOGS = "docker logs --since 1m my-pg"
 
 
 def setting(name, value=None):
@@ -79,7 +79,7 @@ lab.timed("many", [OWNER, GUEST], srv=srv)
 lab.timed("load_before", [LOAD], key=lambda s: next(iter(s)))
 srv.new_lines()
 setting("log_min_duration_statement", "100")
-time.sleep(6)
+time.sleep(62)
 lab.sh(OWNER)
 lab.steps("slow_log", [LOGS])
 setting("log_min_duration_statement")
@@ -123,9 +123,12 @@ lab.psql("size", ["SELECT pg_size_pretty(pg_relation_size('orders')) AS \"표\",
 lab.plan_times("plus", "SELECT id, menu_id, qty, status FROM orders WHERE user_id + 0 = 1")
 KITCHEN = "SELECT id, menu_id, qty, status FROM orders WHERE id > 0 AND status = '접수' ORDER BY id"
 lab.plan_times("kitchen_before", KITCHEN)
+lab.plan_times("kitchen_next", KITCHEN.replace("id > 0", "id > 1000004"))   # what the screen asks a second later: it knows the last number by then
 lab.psql("kitchen_create", ["CREATE INDEX orders_status_id_idx ON orders (status, id)"])
 lab.plan_times("kitchen_after", KITCHEN)
 lab.plan_times("done", "SELECT id, menu_id, qty, status FROM orders WHERE status = '완료'")
+lab.facts["count_ms"] = lab.plan_times("count", "SELECT count(*) FROM orders")
+lab.plan_times("recent_done", "SELECT id, menu_id, qty, status FROM orders WHERE status = '완료' ORDER BY id DESC LIMIT 20")
 lab.psql("status_count", ["SELECT status, count(*) FROM orders GROUP BY status"])
 INSERT = "INSERT INTO orders (menu_id, user_id, qty) SELECT 1, 1 + n % 1000, 1 FROM generate_series(1, 100000) AS n"
 
@@ -149,7 +152,7 @@ lab.psql("", ["CREATE INDEX orders_user_idx ON orders (user_id)", "CREATE INDEX 
 lab.write("db.py", step_file("s209", "db.py"))
 PAGE = "SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20"
 lab.facts["offset"] = {str(n): lab.plan_times(f"offset{n}", PAGE + f" OFFSET {n}") for n in (0, 1000, 100000, 500000, 900000)}
-lab.psql("tail", ["SELECT id FROM orders ORDER BY id DESC LIMIT 1 OFFSET 900000"])
+lab.psql("tail", ["SELECT id FROM orders ORDER BY id DESC LIMIT 1 OFFSET 899999"])
 last = re.findall(r"\d{4,}", lab.sc["tail"][0]["out"])[0]
 lab.facts["last"] = int(last)
 lab.facts["before_ms"] = lab.plan_times("before", f"SELECT id, menu_id, qty, status FROM orders WHERE id < {last} ORDER BY id DESC LIMIT 20")
@@ -180,7 +183,7 @@ lab.write("orders.py", V["loop"])
 srv.stop()
 srv = lab.server()
 setting("log_statement", "all")
-time.sleep(6)
+time.sleep(62)
 MANY = OWNER.replace("localhost:8000/orders", '"localhost:8000/orders?limit=100"')
 lab.steps("loop", [MANY, LOGS + ' 2>&1 | grep -c "SELECT name FROM menus"'])
 lab.steps("loop_log", [LOGS + ' 2>&1 | tail -6'])
@@ -192,7 +195,7 @@ lab.put("db.py", "orders.py", "indexes.sql", "test_order_pages.py")
 srv.stop()
 srv = lab.server()
 setting("log_statement", "all")
-time.sleep(6)
+time.sleep(62)
 lab.steps("joined", [MANY, LOGS + ' 2>&1 | grep -c "JOIN menus"'])
 setting("log_statement")
 lab.timed("joined_time", [MANY], times=5, srv=srv)

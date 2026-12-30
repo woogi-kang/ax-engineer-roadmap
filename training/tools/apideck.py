@@ -195,6 +195,12 @@ def say(x, y, t, color=INK, size=28, w=None, order=None, weight=700, align="left
     return p(f"position:absolute;left:{x:.0f}px;top:{y:.0f}px;{ws}text-align:{align};font-family:{MONO if mono else SANS};font-size:{size}px;font-weight:{weight};line-height:1.45;color:{color}", t, fade(order) if order else "")
 
 
+def pic(name, x, y, w, order=None, r=12, frame=LINE):
+    """A picture demo.py saved in facts.pics (width, height, base64 JPEG), w wide."""
+    iw, ih, data = FACTS["pics"][name]
+    return f'<img{rise(order) if order else ""} src="data:image/jpeg;base64,{data}" style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w}px;height:{w * ih / iw:.0f}px;border-radius:{r}px;border:3px solid {frame};box-sizing:border-box">'
+
+
 def lane(x, y, w, t, color, sub=None):
     """The head of a column in a sequence drawing."""
     return (f'<div style="position:absolute;left:{x - w // 2}px;top:{y}px;width:{w}px;height:78px;box-sizing:border-box;border-radius:14px;background:{color};display:flex;flex-direction:column;align-items:center;justify-content:center">'

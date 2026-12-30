@@ -22,7 +22,7 @@
 
 - FastAPI 19강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`가 `48 passed`인 상태면 돼요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
-- 연습용 주문 100만 건을 `shop_demo`에 넣어요. 디스크를 100MB쯤 쓰고, 끝나면 지워요.
+- 연습용 주문 100만 건을 `shop_demo`에 넣어요. 디스크를 100MB쯤 써요. 끝에 표를 비울 때 그동안 넣은 내 주문도 함께 지워져요. 남기고 싶으면 `docker exec my-pg pg_dump -U postgres shop_demo > before-20.sql`로 먼저 떠 둬요.
 - 터미널을 세 개 써요. 하나는 카페 서버, 하나는 요청을 보내는 곳, 하나는 psql이에요. Windows는 Git Bash에서 치고, 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 - 이 교안의 화면은 코어 네 개짜리 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요. 시간은 컴퓨터마다 다르니 앞뒤가 몇 배인지를 봐요.
 
@@ -43,7 +43,7 @@
 
 ### 느린 까닭은 둘이에요 (4~5쪽)
 
-사장님의 주문 목록은 답이 51MB예요. 데이터베이스가 읽는 데는 0.16초이고, 나머지는 파이썬으로 옮기고 JSON으로 바꾸는 시간이에요. 보내는 줄을 줄여야 해요. 손님 한 명의 목록은 답이 작은데 찾느라 100만 줄을 다 읽어요. 이쪽은 찾는 방법을 바꿔야 해요. 혼자 재면 27ms라 괜찮아 보여도 손님 50명이 함께 열면 646ms예요.
+사장님의 주문 목록은 답이 51MB예요. 데이터베이스가 읽는 데는 0.15초이고, 나머지는 파이썬으로 옮기고 JSON으로 바꾸는 시간이에요. 보내는 줄을 줄여야 해요. 손님 한 명의 목록은 답이 작은데 찾느라 100만 줄을 다 읽어요. 이쪽은 찾는 방법을 바꿔야 해요. 혼자 재면 32ms라 괜찮아 보여도 손님 50명이 함께 열면 724ms예요.
 
 ### EXPLAIN ANALYZE에서 볼 세 군데 (7~10쪽)
 
@@ -73,7 +73,7 @@
 
 ### 1. 주문 100만 건 넣기
 
-파일 세 개를 받아요. `load.py`는 19강 것을 새것으로 바꿔요. 로그인이 필요한 주소에도 보낼 수 있어요.
+파일 세 개를 받아요. `load.py`는 19강 것을 새것으로 바꿔요. 로그인이 필요한 주소에도 보낼 수 있어요. `test_order_pages.py`는 6번까지 고친 뒤에 통과해요.
 
 ```bash
 cd ~/cafe-api
@@ -90,7 +90,7 @@ BOSS=복사한_토큰
 curl localhost:8000/users/me -H "Authorization: Bearer $GUEST"
 ```
 
-`401`이 나오면 이름이 다르거나 아직 없는 거예요. `POST /users`로 만들고, 사장님은 psql에서 `UPDATE users SET is_admin = true WHERE name = 'boss';`로 정해요. 마지막 줄의 `id`가 내 번호예요. 아래의 `user_id = 1`은 이 번호로 바꿔 적어요.
+`401`이 나오면 이름이 다르거나 아직 없는 거예요. `POST /users`로 만들고, 사장님은 `docker exec my-pg psql -U postgres -d shop_demo -c "UPDATE users SET is_admin = true WHERE name = 'boss'"`로 정해요. 마지막 줄의 `id`가 내 번호예요. 아래의 `user_id = 1`은 이 번호로 바꿔 적어요.
 
 지금 목록을 재 두고, 주문을 넣고, 다시 재요. 넣는 데 10초쯤 걸려요.
 
@@ -142,12 +142,12 @@ EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id + 0 = 
 
 ### 4. 스무 건씩 나눠 주기
 
-`OFFSET`과 `before`를 같은 자리에서 견줘요. 둘째 조회의 번호는 첫 조회가 보여 준 `id`로 바꿔 적어요.
+`OFFSET`과 `before`를 같은 자리에서 견줘요. 첫 조회가 보여 준 `id`가 앞 쪽의 마지막 번호예요. 셋째 조회의 `100005`를 그 번호로 바꿔 적어요. 둘째와 셋째는 같은 스무 줄이에요.
 
 ```sql
-SELECT id FROM orders ORDER BY id DESC LIMIT 1 OFFSET 900000;
+SELECT id FROM orders ORDER BY id DESC LIMIT 1 OFFSET 899999;
 EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 900000;
-EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id < 100004 ORDER BY id DESC LIMIT 20;
+EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id < 100005 ORDER BY id DESC LIMIT 20;
 ```
 
 `orders.py`에서 첫 줄의 `import`에 `Query`를 더하고, `router = …` 아래에 `LAST_ID`를 적고, `read_orders`를 통째로 바꿔요.
@@ -183,7 +183,7 @@ curl "localhost:8000/orders?limit=2&before=999270" -H "Authorization: Bearer $GU
 curl "localhost:8000/orders?limit=1000000" -H "Authorization: Bearer $GUEST"
 ```
 
-마지막은 `422`예요. 1번에서 쓴 시간 재는 명령을 사장님으로 다시 치면 수 ms예요.
+마지막은 `422`예요. 1번에서 쓴 시간 재는 명령을 사장님으로 다시 치면 수 ms예요. `TOKEN=$GUEST uv run load.py 50 500 /orders`도 다시 쳐서 앞의 두 번과 견줘요.
 
 ### 5. 두 칸을 묶은 인덱스
 
@@ -258,7 +258,7 @@ FROM orders JOIN menus ON menus.id = orders.menu_id
 curl "localhost:8000/orders?limit=2" -H "Authorization: Bearer $GUEST"
 ```
 
-SQL이 정말 한 번인지 세 봐요. psql에서 모든 SQL을 기록하게 켜요. 한 줄씩 쳐요.
+SQL이 정말 한 번인지 세 봐요. psql에서 모든 SQL을 기록하게 켜고, 1분쯤 다른 요청을 보내지 않은 다음에 세요. 한 줄씩 쳐요.
 
 ```sql
 ALTER SYSTEM SET log_statement = 'all';
@@ -267,10 +267,10 @@ SELECT pg_reload_conf();
 
 ```bash
 curl -s -o /dev/null "localhost:8000/orders?limit=100" -H "Authorization: Bearer $BOSS"
-docker logs --since 6s my-pg 2>&1 | grep -c "JOIN menus"
+docker logs --since 1m my-pg 2>&1 | grep -c "JOIN menus"
 ```
 
-`1`이면 돼요. 다 셌으면 psql에서 꼭 꺼요.
+`1`이면 돼요. `0`이면 1분이 지난 거니 다시 보내고 바로 세요. `2`가 넘으면 1분 안에 여러 번 보낸 거예요. 다 셌으면 psql에서 꼭 꺼요. 켜 두면 손님 이름 같은 값까지 기록에 쌓이고, 컨테이너를 껐다 켜도 설정이 남아요.
 
 ```sql
 ALTER SYSTEM RESET log_statement;
@@ -285,18 +285,18 @@ uv run pytest
 
 `55 passed`면 돼요. `orders.py`의 손님 쪽 SQL에서 `orders.user_id = %s AND`와 `user["id"],`를 잠깐 지우고 다시 돌려 봐요. 남의 주문이 보여서 두 개가 실패해요. 본 다음 되돌려요.
 
-### 8. 연습용 주문 지우기
+### 8. 변형: 완료된 주문 스무 건
+
+완료된 주문 가운데 최근 스무 건을 찾는 조회를 적고 `EXPLAIN ANALYZE`로 봐요. 앞에서 `status = '완료'`는 인덱스를 안 썼어요. 이번에는 어떤지, 왜 달라졌는지 말해 봐요.
+
+### 9. 연습용 주문 지우기
 
 ```sql
 TRUNCATE orders;
 DELETE FROM users WHERE name LIKE '연습손님%';
 ```
 
-`TRUNCATE`는 `shop_demo`의 주문을 모두 지워요. 인덱스는 남아요. 21강은 주문이 몇 건이든 괜찮아요.
-
-### 변형: 완료된 주문 스무 건
-
-완료된 주문 가운데 최근 스무 건을 찾는 조회를 적고 `EXPLAIN ANALYZE`로 봐요. 앞에서 `status = '완료'`는 인덱스를 안 썼어요. 이번에는 어떤지, 왜 달라졌는지 말해 봐요. 주문을 지우기 전에 해요.
+`TRUNCATE`는 `shop_demo`의 주문을 모두 지워요. 연습용이 아닌 내 주문도 함께예요. 인덱스는 남아요. 21강은 주문이 몇 건이든 괜찮아요.
 
 ## 명령어 요약
 
@@ -325,7 +325,7 @@ DELETE FROM users WHERE name LIKE '연습손님%';
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s214`에 있어요. `demo.py`는 같은 폴더의 `s209`에서 시작해요. PostgreSQL 설정을 잠깐씩 바꾸니 꼭 따로 만든 컨테이너를 써요. 3분쯤 걸려요.
+끝 코드는 `../131-fastapi-first/tools/cafe-api-steps/s214`에 있어요. `demo.py`는 같은 폴더의 `s209`에서 시작해요. PostgreSQL 설정을 잠깐씩 바꾸니 꼭 따로 만든 컨테이너를 써요. 설정을 켜기 전에 1분씩 기다려서 6분쯤 걸려요.
 
 ```bash
 docker run --name lab-pg -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55414:5432 -d postgres:18
@@ -338,7 +338,7 @@ node ../tools/build_player.js slides fastapi-slow-query-slides.html
 
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10, PostgreSQL 18.7. 2026년 12월 30일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 5432, 6379와 `/Users/haneul`로 바꿔 적었어요.
 - 시간은 세 번에서 다섯 번 재서 가운데 값을 적었어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 코어 수가 다르면 `Parallel Seq Scan`과 `Workers` 줄이 없을 수 있고, 새 손님의 계획도 다를 수 있어요. `setseed`를 써서 주문이 나뉘는 모양은 같은 버전에서 같아요.
-- 변형의 답: 완료 스무 건은 기본 키 인덱스를 거꾸로 읽어서 0.07ms예요. 완료가 거의 모든 줄이라 몇 줄만 봐도 스무 건이 차요. `(status, id)`를 쓸 때도 있어요. 둘 다 표를 다 읽지 않아요.
+- 변형의 답: 완료 스무 건은 기본 키 인덱스를 거꾸로 읽어서 0.05ms예요. 완료가 거의 모든 줄이라 몇 줄만 봐도 스무 건이 차요. `(status, id)`를 쓸 때도 있어요. 둘 다 표를 다 읽지 않아요.
 - 21강부터의 `cafe-api`는 이 강의의 `ORDER_COLS`, `OrderLine`, `indexes.sql`을 그대로 써요.
 - 14강처럼 SQLAlchemy를 쓰는 코드에서는 N+1을 `selectinload`나 `joinedload`로 고쳐요. 이 강의에서는 SQL로만 다뤄요.
 - 근거: 실행 결과와 PostgreSQL 18 문서의 [EXPLAIN 쓰기](https://www.postgresql.org/docs/18/using-explain.html), [인덱스 소개](https://www.postgresql.org/docs/18/indexes-intro.html), [여러 칸 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html), [LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html)을 2026년 12월 30일에 봤어요.

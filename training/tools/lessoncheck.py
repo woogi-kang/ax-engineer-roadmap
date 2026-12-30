@@ -75,6 +75,8 @@ def verify(here, end, files=(), ports=(), whole=(), extra_code=()):
             bad.append("no slide " + s)
         elif "<aside>" not in _read(f):
             bad.append(s + ": no notes")
+        elif m := re.search(r"\{[^{}<>]*:[.,\d]*f?\}|\{\w+\[.*?\]\}", _read(f).split("<aside>")[1]):
+            bad.append(f"{s}: a value was not filled in: {m[0]}")
     bad += ["slide not in order: " + f for f in os.listdir(os.path.join(ch, "slides")) if f.endswith(".html") and f[:-5] not in deck["order"]]
     if len(deck["order"]) > 40:
         bad.append(f"{len(deck['order'])} slides, more than 40")
