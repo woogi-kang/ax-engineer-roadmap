@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T10:00:00Z"
+  },
+  "lists": "js",
+  "title": "테스트부터 배포까지 자동으로",
+  "order": [
+    "cover",
+    "toc",
+    "tidy",
+    "leak",
+    "knew",
+    "map",
+    "file",
+    "steps",
+    "first",
+    "missing",
+    "services",
+    "ready",
+    "sql",
+    "key",
+    "green",
+    "red",
+    "read",
+    "block",
+    "loop",
+    "job",
+    "dockerfile",
+    "tags",
+    "perm",
+    "public",
+    "compose",
+    "up",
+    "back",
+    "tables",
+    "more",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "테스트를 안 돌린 병합 하나",
+      "start": "tidy"
+    },
+    "p2": {
+      "description": "빈 컴퓨터에 시킬 일 적기",
+      "start": "file"
+    },
+    "p3": {
+      "description": "빈 컴퓨터에 없는 것 채우기",
+      "start": "services"
+    },
+    "p4": {
+      "description": "실패하면 병합하지 못하게",
+      "start": "red"
+    },
+    "p5": {
+      "description": "통과한 코드만 이미지로",
+      "start": "job"
+    },
+    "p6": {
+      "description": "받아서 켜고, 되돌리기",
+      "start": "compose"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

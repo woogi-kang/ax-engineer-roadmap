@@ -1,0 +1,58 @@
+name: 테스트와 이미지
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: shop_test
+          POSTGRES_PASSWORD: only-for-test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h localhost -U postgres" --health-interval 2s --health-retries 15
+      redis:
+        image: redis:8
+        ports: ["6379:6379"]
+    env:
+      DSN: host=localhost port=5432 dbname=shop_test user=postgres password=only-for-test
+      PGPASSWORD: only-for-test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      - name: 표 만들기
+        run: |
+          for file in cafe.sql indexes.sql photos.sql photos_status.sql; do
+            psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d shop_test -f $file
+          done
+      - run: echo "SECRET_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: uv run pytest -q
+
+  image:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}

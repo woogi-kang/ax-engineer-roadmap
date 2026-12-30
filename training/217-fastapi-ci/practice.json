@@ -1,0 +1,162 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "217-fastapi-ci/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 실제로 돌린 결과예요.",
+ "cells": [
+  {
+   "id": "leak",
+   "page": 4,
+   "part": "테스트를 안 돌린 병합 하나",
+   "title": "병합한 코드로 내 주문 보기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+     "out": [
+      "[{\"id\":3,\"menuId\":4,\"qty\":1,\"status\":\"접수\",\"menuName\":\"녹차\"},{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\",\"menuName\":\"모카\"},{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\",\"menuName\":\"아메리카노\"}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "haneul이 시킨 것은 1번 하나예요."
+    }
+   ]
+  },
+  {
+   "id": "early",
+   "page": 12,
+   "part": "빈 컴퓨터에 없는 것 채우기",
+   "title": "켜자마자 물어보기",
+   "steps": [
+    {
+     "cmd": "docker run -d --name early-pg -e POSTGRES_PASSWORD=only-for-test -p 5433:5432 postgres:18 > /dev/null; sleep 0.5; docker exec early-pg psql -h localhost -U postgres -c 'SELECT 1'; docker rm -f early-pg > /dev/null",
+     "out": [
+      "psql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused",
+      "\tIs the server running on that host and accepting TCP/IP connections?"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "컨테이너는 떴는데 안은 아직 준비 중이에요."
+    }
+   ]
+  },
+  {
+   "id": "up",
+   "page": 26,
+   "part": "받아서 켜고, 되돌리기",
+   "title": "새 이미지 켜기",
+   "steps": [
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      " Network cafe-api_default Creating",
+      " Network cafe-api_default Created",
+      " Container cafe-api-worker-1 Creating",
+      " Container cafe-api-app-1 Creating",
+      " Container cafe-api-worker-1 Created",
+      " Container cafe-api-app-1 Created",
+      " Container cafe-api-worker-1 Starting",
+      " Container cafe-api-app-1 Starting",
+      " Container cafe-api-worker-1 Started",
+      " Container cafe-api-app-1 Started"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "서버와 작업자가 함께 켜져요."
+    },
+    {
+     "cmd": "curl localhost:8000/health",
+     "out": [
+      "{\"status\":\"ok\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "데이터베이스까지 닿았어요."
+    },
+    {
+     "cmd": "curl localhost:8000/",
+     "out": [
+      "{\"message\":\"카페 메뉴판 2판이에요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "새 판의 글자예요."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "page": 27,
+   "part": "받아서 켜고, 되돌리기",
+   "title": "앞의 이미지로 되돌리기",
+   "steps": [
+    {
+     "cmd": "TAG=e8c3a905a2e4e49974b39c0105e965b26499649b docker compose up -d",
+     "out": [
+      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
+      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
+      " 63a24e37032a Pulling fs layer 0B",
+      " 9f8d37c48c14 Pulling fs layer 0B",
+      " 40748add9f4f Pulling fs layer 0B",
+      " 15bd0a17d3ab Pulling fs layer 0B",
+      " 9f8d37c48c14 Pulling fs layer 0B",
+      " 40748add9f4f Pulling fs layer 0B",
+      " 63a24e37032a Pulling fs layer 0B",
+      " 0d036bf243e7 Pulling fs layer 0B",
+      " 9efff08795ba Pulling fs layer 0B",
+      " 5d05b0375d67 Pulling fs layer 0B",
+      " 00caf0a5f013 Pulling fs layer 0B",
+      " 47459a90fed6 Pulling fs layer 0B",
+      " bb4254242af3 Pulling fs layer 0B",
+      " 15bd0a17d3ab Pulling fs layer 0B",
+      " 0d036bf243e7 Pulling fs layer 0B",
+      " 9efff08795ba Pulling fs layer 0B",
+      " 47459a90fed6 Pulling fs layer 0B",
+      " 5d05b0375d67 Pulling fs layer 0B",
+      " 00caf0a5f013 Pulling fs layer 0B",
+      " bb4254242af3 Pulling fs layer 0B",
+      " 9efff08795ba Already exists 0B",
+      " bb4254242af3 Already exists 0B",
+      " 5d05b0375d67 Already exists 0B",
+      " 40748add9f4f Already exists 0B",
+      " 66d8396e5825 Download complete 0B",
+      " 44136fa355b3 Already exists 0B",
+      " 9f8d37c48c14 Already exists 0B",
+      " 15bd0a17d3ab Already exists 0B",
+      " 9f8d37c48c14 Already exists 0B",
+      " 0d036bf243e7 Already exists 0B",
+      " 40748add9f4f Already exists 0B",
+      " 5d05b0375d67 Already exists 0B",
+      " 63a24e37032a Already exists 0B",
+      " 47459a90fed6 Already exists 0B",
+      " 15bd0a17d3ab Already exists 0B",
+      " 47459a90fed6 Already exists 0B",
+      " 66d8396e5825 Download complete 0B",
+      " 00caf0a5f013 Already exists 0B",
+      " 0d036bf243e7 Already exists 0B",
+      " 44136fa355b3 Already exists 0B",
+      " 63a24e37032a Already exists 0B",
+      " 9efff08795ba Already exists 0B",
+      " 00caf0a5f013 Already exists 0B",
+      " bb4254242af3 Already exists 0B",
+      " 9f8d37c48c14 Pull complete 0B",
+      " 9f8d37c48c14 Pull complete 0B",
+      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
+      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
+      " Container cafe-api-worker-1 Recreate",
+      " Container cafe-api-app-1 Recreate",
+      " Container cafe-api-worker-1 Recreated",
+      " Container cafe-api-app-1 Recreated",
+      " Container cafe-api-worker-1 Starting",
+      " Container cafe-api-app-1 Starting",
+      " Container cafe-api-worker-1 Started",
+      " Container cafe-api-app-1 Started"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "번호는 커밋 번호예요."
+    },
+    {
+     "cmd": "curl localhost:8000/",
+     "out": [
+      "{\"message\":\"우리 카페 API예요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "앞 판의 글자가 돌아왔어요."
+    }
+   ]
+  }
+ ]
+}
