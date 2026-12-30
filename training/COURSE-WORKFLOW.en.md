@@ -1,6 +1,6 @@
 # Producing one lesson
 
-[한국어](COURSE-WORKFLOW.md) · [Lesson 88 example](88-react-state-effect/README.md) · [Student catalog](https://axroadmap.com/lectures/)
+[한국어](COURSE-WORKFLOW.md) · [Python lesson 13 example](24-python-class/README.md) · [Student catalog](https://axroadmap.com/lectures/)
 
 **Choose the topic → produce slides and PDF → write the companion lesson and exercises → review content → upload the PDF → test the site → verify the release**
 
