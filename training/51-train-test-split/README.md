@@ -50,12 +50,12 @@
 
 ## 핵심 개념
 
-```
-X, y (학생 10명)
- └─ train_test_split(X, y, test_size=0.3, random_state=42)
-     ├─ X_train, y_train  학습용 7명  ──▶ scaler.fit_transform(X_train) ──▶ sgd.fit(X_train_scaled, y_train)
-     └─ X_test,  y_test   채점용 3명  ──▶ scaler.transform(X_test)      ──▶ sgd.predict(X_test_scaled)
-                                                                              └─ r2_score(y_test, 예측)
+```mermaid
+flowchart LR
+    X["X, y (학생 10명)<br/>train_test_split<br/>test_size=0.3<br/>random_state=42"] -->|"학습용 7명"| F["scaler.fit_transform<br/>자를 만들고 맞추기"]:::hot --> L["sgd.fit<br/>학습"]
+    X -->|"채점용 3명"| G["scaler.transform<br/>같은 자로 맞추기"]:::hot --> P["sgd.predict<br/>예측"] --> R["r2_score<br/>채점"]
+    F -.->|"평균과 표준편차"| G
+    L -.->|"학습한 모델"| P
 ```
 
 - 학습에 쓴 데이터로 채점하면 답을 본 시험이라 점수가 후해요(학습용 7명 R² 0.9992). 처음 보는 3명으로 채점한 점수(0.93)가 새 학생에게 기대할 점수에 가까워요.

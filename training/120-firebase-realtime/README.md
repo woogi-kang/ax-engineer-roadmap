@@ -46,13 +46,12 @@
 
 ## 핵심 개념
 
-```
-관리자 화면 ──onSnapshot(모든 주문)──┐            ┌──onSnapshot(내 주문)── 손님 화면
-                                     ▼            ▼
-                                Firestore orders 컬렉션
-                                     ▲
-                                     │ 문서 고치기 (Admin SDK)
-관리자 화면 ──완료로 바꾸기 · PATCH──▶ Next 서버
+```mermaid
+flowchart LR
+    A["관리자 화면"] -->|"완료로 바꾸기, PATCH"| N["Next 서버"]
+    N -->|"문서 고치기<br/>(Admin SDK)"| O[("Firestore<br/>orders 컬렉션")]:::hot
+    O -.->|"onSnapshot<br/>(모든 주문)"| A
+    O -.->|"onSnapshot<br/>(내 주문)"| G["손님 화면"]
 ```
 
 - `onSnapshot`은 지켜보기를 시작하는 함수예요. 첫 알림은 지금 내용으로 바로 오고, 그 뒤로는 내용이 바뀔 때마다 한 번씩 와요. 돌려받은 함수를 부르면 지켜보기가 끝나요.

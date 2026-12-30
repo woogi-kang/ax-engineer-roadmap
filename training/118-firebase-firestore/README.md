@@ -44,13 +44,11 @@
 
 ## 핵심 개념
 
-```
-브라우저 ──웹 SDK(firebase)──▶ 보안 규칙 ──▶ Firestore
-                                menus: 읽기만 허락, 쓰기는 false
-
-브라우저 ──/admin 폼──▶ Next 서버 (Server Action)
-                         └▶ data/menus.ts ▶ lib/firebase/admin.ts (Admin SDK, 서비스 계정 키)
-                                            └──────────────▶ Firestore  (규칙을 거치지 않아요)
+```mermaid
+flowchart LR
+    B["브라우저"] -->|"웹 SDK (firebase)"| R["보안 규칙<br/>menus: 읽기만 허락,<br/>쓰기는 false"]:::hot --> F[("Firestore")]
+    B -->|"/admin 폼"| S["Next 서버 (Server Action)<br/>data/menus.ts"] --> A["lib/firebase/admin.ts<br/>Admin SDK,<br/>서비스 계정 키"]
+    A -->|"규칙을 거치지 않아요"| F
 ```
 
 | 무엇 | 누가 | 쓰는 값 |

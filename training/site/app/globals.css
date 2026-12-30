@@ -389,8 +389,6 @@ select.sel { border-color: var(--ctl); }
   .table-wrap th, .table-wrap td, .tw th, .tw td { padding: 9px 8px; }
   .prose pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
   nav.tabs.lesson-links { background: linear-gradient(to left, var(--bg) 50%, transparent) right / 48px 100% no-repeat local, linear-gradient(to left, var(--line2), transparent) right / 18px 100% no-repeat, var(--bg); }
-  .ax-mermaid { overflow-x: auto; }
-  .ax-mermaid svg { min-width: 560px; }
 }
 
 @media (max-width: 720px) {

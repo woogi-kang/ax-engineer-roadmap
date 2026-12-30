@@ -45,12 +45,19 @@
 
 ## 핵심 개념
 
-```
-브라우저 (MenuForm, 'use client')         Next 서버 (actions.ts, "use server")
-<form action={formAction}>      ──POST──▶  createMenu(prevState, formData)
-  메뉴 이름 · 가격 · [메뉴 추가]              MenuSchema.safeParse(values)
-                                             ├ 실패: { message, errors, values }
-state  ◀──────────────return──────────────  └ 성공: addMenu · updateTag · { message }
+```mermaid
+sequenceDiagram
+    participant B as 브라우저<br/>MenuForm ('use client')
+    participant S as Next 서버<br/>actions.ts ("use server")
+    B->>S: 메뉴 추가를 누르면 formAction이 POST
+    Note over S: createMenu(prevState, formData)<br/>MenuSchema.safeParse(values)
+    alt 실패
+        S-->>B: { message, errors, values }
+    else 성공
+        Note over S: addMenu, updateTag
+        S-->>B: { message }
+    end
+    Note over B: return한 값이 다음 state
 ```
 
 - `required`와 `type="number"`는 브라우저가 화면에서만 지키는 약속이에요. Server Action은 POST 한 번이면 누구나 부를 수 있으니, 값 검사는 서버의 액션 안에서 해요.

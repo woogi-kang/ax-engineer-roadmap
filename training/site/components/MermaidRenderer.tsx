@@ -4,12 +4,46 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import "./mermaid.css";
 
-function isDarkMode(): boolean {
-  if (typeof document === "undefined") return false;
-  const attr = document.documentElement.dataset.theme;
-  if (attr === "dark") return true;
-  if (attr === "light") return false;
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+/** 도해의 색은 사이트 색(app/tokens.css)을 그대로 써요. 어두운 화면에서는 읽는 값이 저절로 바뀌어요. */
+function themeVariables() {
+  const css = getComputedStyle(document.documentElement);
+  const v = (name: string) => css.getPropertyValue(name).trim();
+  const box = v("--surface-subtle"), edge = v("--node"), ink = v("--ink"), arrow = v("--mute"), bg = v("--bg");
+  return {
+    darkMode: document.documentElement.dataset.theme === "dark",
+    fontSize: "15px",
+    background: bg,
+    textColor: ink,
+    lineColor: arrow,
+    primaryColor: box,
+    primaryTextColor: ink,
+    primaryBorderColor: edge,
+    secondaryColor: box,
+    secondaryTextColor: ink,
+    secondaryBorderColor: edge,
+    tertiaryColor: bg,
+    tertiaryTextColor: ink,
+    tertiaryBorderColor: edge,
+    mainBkg: box,
+    nodeBorder: edge,
+    clusterBkg: bg,
+    clusterBorder: v("--line2"),
+    titleColor: v("--sub"),
+    edgeLabelBackground: bg,
+    actorBkg: box,
+    actorBorder: edge,
+    actorTextColor: ink,
+    actorLineColor: edge,
+    signalColor: arrow,
+    signalTextColor: ink,
+    labelBoxBkgColor: box,
+    labelBoxBorderColor: edge,
+    labelTextColor: ink,
+    loopTextColor: v("--sub"),
+    noteBkgColor: v("--ac-s"),
+    noteBorderColor: v("--ac-line"),
+    noteTextColor: ink,
+  };
 }
 
 /** 화면에 있는 Mermaid 도해를 그려요. 어느 화면에 도해가 들어와도 빠지지 않게 app/layout.tsx에서 한 번만 불러요. */
@@ -27,55 +61,20 @@ export default function MermaidRenderer() {
       const { default: mermaid } = await import("mermaid");
       if (cancelled) return;
 
-      const dark = isDarkMode();
+      // 글꼴이 늦게 오면 칸이 글자보다 좁게 그려져요
+      await document.fonts?.ready;
+      if (cancelled) return;
+
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: "strict",
         theme: "base",
-        fontFamily: "Pretendard, 'Noto Sans KR', system-ui, sans-serif",
-        flowchart: { htmlLabels: true, curve: "basis", padding: 14, nodeSpacing: 36, rankSpacing: 44 },
+        fontFamily: "'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
+        fontSize: 15,
+        flowchart: { htmlLabels: true, curve: "linear", padding: 14, nodeSpacing: 32, rankSpacing: 48, wrappingWidth: 280 },
+        sequence: { mirrorActors: false },
         state: { dividerMargin: 10 },
-        themeVariables: dark
-          ? {
-              darkMode: true,
-              background: "#161b22",
-              primaryColor: "#1f2937",
-              primaryTextColor: "#f3f4f6",
-              primaryBorderColor: "#60a5fa",
-              secondaryColor: "#1e293b",
-              secondaryTextColor: "#e5e7eb",
-              secondaryBorderColor: "#475569",
-              tertiaryColor: "#172554",
-              tertiaryTextColor: "#dbeafe",
-              lineColor: "#94a3b8",
-              textColor: "#f3f4f6",
-              mainBkg: "#1f2937",
-              nodeBorder: "#60a5fa",
-              clusterBkg: "#111827",
-              clusterBorder: "#334155",
-              edgeLabelBackground: "#0f172a",
-              fontSize: "14px",
-            }
-          : {
-              darkMode: false,
-              background: "#ffffff",
-              primaryColor: "#ffffff",
-              primaryTextColor: "#0f172a",
-              primaryBorderColor: "#111318",
-              secondaryColor: "#f8fafc",
-              secondaryTextColor: "#1e293b",
-              secondaryBorderColor: "#94a3b8",
-              tertiaryColor: "#ffffff",
-              tertiaryTextColor: "#14532d",
-              lineColor: "#475569",
-              textColor: "#0f172a",
-              mainBkg: "#ffffff",
-              nodeBorder: "#111318",
-              clusterBkg: "#f8fafc",
-              clusterBorder: "#cbd5e1",
-              edgeLabelBackground: "#ffffff",
-              fontSize: "14px",
-            },
+        themeVariables: themeVariables(),
       });
 
       for (let i = 0; i < nodes.length; i++) {
@@ -91,7 +90,8 @@ export default function MermaidRenderer() {
           drawn?.style.setProperty("--natural", `${Math.round(drawn.viewBox.baseVal.width)}px`);
           el.dataset.rendered = "true";
         } catch {
-          // Keep readable fallback text if Mermaid encounters an unexpected syntax issue.
+          // 그리지 못하면 적어 둔 글을 보여 줘요
+          el.dataset.failed = "true";
         }
       }
     }

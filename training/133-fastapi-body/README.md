@@ -62,10 +62,11 @@
 
 주소에 담기 어려운 까닭은 세 가지예요. 칸이 늘수록 주소가 길어지고, 주소는 한 줄이라 길이에 한계가 있고, 서버 기록과 방문 기록에 그대로 남아요. 그래서 새로 만들 내용은 요청의 네 칸 중 본문에 담아요. 2강 연습 서버도, 나중에 붙일 React 앱도 본문에 JSON으로 보내요.
 
-```
-요청 본문 JSON ──▶ OrderIn이 칸·타입·범위 검사, "2"는 2로 ──▶ create_order(order)
-                         │ 막히면 함수 없이 바로 422                │
-응답 JSON ◀── orders.append(new) ◀── new = {"id": 1, ...} ◀────────────┘
+```mermaid
+flowchart LR
+    Q["요청 본문<br/>JSON"] --> O["OrderIn이 칸, 타입,<br/>범위를 검사해요<br/>#quot;2#quot;는 2로 바꿔요"]:::hot
+    O -->|"통과"| C["create_order(order)<br/>new = {id: 1, ...}"] --> A["orders<br/>.append(new)"] --> R["응답 JSON"]
+    O -->|"막히면 함수 없이 바로"| E["422"]
 ```
 
 ### 2 · 본문은 어떻게 받나요?

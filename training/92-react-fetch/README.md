@@ -47,9 +47,16 @@
 
 ## 핵심 개념
 
-```
-브라우저(앱) ──fetch("/api/menus.json")──▶ Vite :5173 ──proxy──▶ 파이썬 서버 :8000 ──▶ api/menus.json
-            ◀────────────── 메뉴 배열 ──────────────────────────────────────────────
+```mermaid
+sequenceDiagram
+    participant B as 브라우저 (앱)
+    participant V as Vite :5173
+    participant P as 파이썬 서버 :8000
+    B->>V: fetch("/api/menus.json")
+    V->>P: proxy
+    Note over P: api/menus.json 읽기
+    P-->>V: 메뉴 배열
+    V-->>B: 메뉴 배열
 ```
 
 - 메뉴는 코드가 아니라 파일에 있어요. 파일만 고치고 새로고침하면 앱 코드는 그대로인데 새 메뉴가 와요.

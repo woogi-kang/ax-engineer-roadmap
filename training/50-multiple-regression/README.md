@@ -51,17 +51,15 @@
 
 ## 핵심 개념
 
+```mermaid
+flowchart LR
+    D["df<br/>학생 10명"] -->|"그래프로 보기"| S["sns.scatterplot 3개<br/>plt.subplots(1, 3)의<br/>axes[0], axes[1], axes[2]"]
+    D -->|"df.corr()"| H["sns.heatmap(corr)<br/>annot=True, fmt=#quot;.2f#quot;<br/>vmin=-1, vmax=1"]
+    D -->|"학습하기"| X["X (10, 3)<br/>study_hours, sleep_hours,<br/>practice_count<br/>y = score (10,)"]
+    X -->|"model.fit(X, y)"| C["coef_<br/>[5.80, 2.68, 0.63]<br/>intercept_ 17.66"]:::hot
 ```
-df (학생 10명)
- ├─ 그래프로 보기   sns.scatterplot × 3  (plt.subplots(1, 3)의 axes[0], axes[1], axes[2])
- │                  df.corr() ──▶ sns.heatmap(corr, annot=True, vmin=-1, vmax=1, fmt=".2f")
- │
- └─ 학습하기        X = df[["study_hours", "sleep_hours", "practice_count"]]   (10, 3)
-                    y = df["score"]                                             (10,)
-                    model.fit(X, y)
-                    coef_ [5.80, 2.68, 0.63]   intercept_ 17.66
-                    점수 = 5.80 × 공부 + 2.68 × 수면 + 0.63 × 문제 + 17.66
-```
+
+점수 = 5.80 × 공부 + 2.68 × 수면 + 0.63 × 문제 + 17.66
 
 - 다중 선형 회귀는 1강의 선형 회귀에서 입력 열만 늘린 거예요. `LinearRegression()`, `fit(X, y)`, `predict(표)` 세 줄은 그대로예요.
 - 기울기는 열마다 하나, 절편은 하나예요. `coef_`의 칸 순서는 X에 적은 열 순서예요.

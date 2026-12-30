@@ -49,11 +49,17 @@
 
 ## 핵심 개념
 
-```
-미리 해 두기                                          질문이 올 때마다
-조각 18개 ──embed──▶ 벡터 18개 ──INSERT──▶ chunks 표       질문 ──embed──▶ 질문 벡터
-                                            │                            │
-                                            └──── ORDER BY embedding <=> 질문 벡터 LIMIT 3
+```mermaid
+flowchart LR
+    subgraph P["미리 해 두기"]
+        A["조각 18개"] -->|"embed"| B["벡터 18개"]
+    end
+    subgraph Q["질문이 올 때마다"]
+        U["질문"] -->|"embed"| W["질문 벡터"]
+    end
+    B -->|"INSERT"| T[("chunks 표")]
+    T --> O["ORDER BY embedding<br/>#lt;=#gt; 질문 벡터<br/>LIMIT 3"]:::hot
+    W --> O
 ```
 
 - **pgvector**는 PostgreSQL에 벡터 칸(`vector(차원)`)과 거리 연산자를 더하는 확장이에요. 벡터 전용 데이터베이스를 따로 두지 않고, 원래 쓰던 PostgreSQL 표에 꼬리표와 벡터를 같이 둬요.

@@ -41,13 +41,17 @@
 
 ## 핵심 개념
 
-```
-브라우저에서 그리기 (CSR, Vite 앱)
-  서버 ── 빈 HTML + JS ──▶ 브라우저: JS 받기 → 데이터 받기 → 그리기 (다 끝나야 보여요)
-
-서버에서 그리기 (SSR, Next.js 앱)
-  서버(React 실행) ── 내용이 찬 HTML ──▶ 브라우저: 바로 보여요 → JS 받기 → 버튼이 살아나요
-                                                         (하이드레이션)
+```mermaid
+flowchart TB
+    subgraph CSR["브라우저에서 그리기 (CSR, Vite 앱)"]
+        direction LR
+        A["서버가 보낸<br/>빈 HTML + JS"] --> B["JS 받기"] --> C["데이터 받기"] --> D["그리기<br/>다 끝나야 보여요"]:::hot
+    end
+    subgraph SSR["서버에서 그리기 (SSR, Next.js 앱)"]
+        direction LR
+        E["서버에서<br/>React 실행"] --> F["내용이 찬 HTML<br/>바로 보여요"]:::hot --> G["JS 받기"] --> H["버튼이 살아나요<br/>(하이드레이션)"]
+    end
+    CSR ~~~ SSR
 ```
 
 - 라이브러리는 내가 불러 쓰는 도구예요. my-cafe의 `main.tsx`가 `createRoot(...).render(<App />)`로 React를 불렀어요.
