@@ -617,11 +617,17 @@
   "213-demo-handoff/demo-handoff-slides.pdf": {
     "htmlSha256": "d5a5f34c5a970b620f6df2b86b4d1d5d18e659d6430cc858c92641fc187828ec"
   },
+  "222-react-testing/react-testing-slides.pdf": {
+    "htmlSha256": "06bb590001eaac21bcda558c027d903321edf9370f48f933056f68cc0461557e"
+  },
+  "223-next-e2e/next-e2e-slides.pdf": {
+    "htmlSha256": "a58d065d639aadf1a951a9178b5ba18ee6259ac3e7723af8cdecc1657a4590bc"
+  },
   "192-cloud-intro/cloud-intro-slides.pdf": {
-    "htmlSha256": "866a56898a7b506118b93c07e44bdfd64f591f0d8dadda878f45c7ba98fae11f"
+    "htmlSha256": "2e716dbbf54b770046d3c3693489f937c0455c40a074948c235d15fb52c60f5b"
   },
   "193-cloud-billing/cloud-billing-slides.pdf": {
-    "htmlSha256": "928e86a60d755139c3d909ea64d06766f4e5806d52fa551ccc9fb9a7920535e5"
+    "htmlSha256": "ff990cd79f8fb9abda50f4368e0a6afa14aeafbcb712fba5598426dc65b623e7"
   },
   "194-cloud-vm/cloud-vm-slides.pdf": {
     "htmlSha256": "e3cd781f48b68158f0c2935d0e18dcd691499648b822304eeb158aed012764bd"
@@ -633,7 +639,7 @@
     "htmlSha256": "17b8542d65fa94f4083b952c6ac0b7a839646a5acfccb0c689d565c6a57cbe0d"
   },
   "197-cloud-deploy/cloud-deploy-slides.pdf": {
-    "htmlSha256": "f8250454806cbab62ed75883decd8a43c68bb7ea0db74ace3e4b0d5b28ae86c2"
+    "htmlSha256": "29f27b6227e1a13e661384bcac4053448b5478fdee9178cdbf17b5fac9b8bbd9"
   },
   "198-cloud-storage-db/cloud-storage-db-slides.pdf": {
     "htmlSha256": "cdc30f9f5acc76c4afd0a386bef53bb79fbe18c4d0a255abe5996de381487055"
@@ -651,6 +657,6 @@
     "htmlSha256": "8c7c53ea408717c6b6756843eeb6906906fc8fb4623280a287bccfa6ff047906"
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
-    "htmlSha256": "3094397f916d077be50661073a4938a269a9cc42053e0de9f307e68eb4fb6776"
+    "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
   }
 }

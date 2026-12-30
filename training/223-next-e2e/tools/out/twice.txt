@@ -1,0 +1,44 @@
+Running 1 test using 1 worker
+
+  ✘  1 e2e/order.spec.ts:8:1 › 장바구니의 값 (929ms)
+
+
+  1) e2e/order.spec.ts:8:1 › 장바구니의 값 ───────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('9000원', { exact: true })
+    Expected: visible
+    Error: strict mode violation: getByText('9000원', { exact: true }) resolved to 2 elements:
+        1) <span>9000원</span> aka getByRole('listitem').getByText('원')
+        2) <span class="ml-auto text-lg font-bold text-amber-900">…</span> aka getByText('원').nth(4)
+
+    Call log:
+      - Expect "toBeVisible" getByText('9000원', { exact: true }) with timeout 5000ms
+      - waiting for getByText('9000원', { exact: true })
+
+
+      10 |   await page.getByRole("button", { name: "+" }).dblclick();
+      11 |   await page.getByRole("link", { name: "장바구니 2잔" }).click();
+    > 12 |   await expect(page.getByText("9000원", { exact: true })).toBeVisible();
+         |                                                          ^
+      13 | });
+      14 |
+        at /home/me/next-cafe/e2e/order.spec.ts:12:58
+
+    Error Context: test-results/order-장바구니의-값/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-장바구니의-값/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-장바구니의-값/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/order.spec.ts:8:1 › 장바구니의 값 ────────────────────────────────────────────────────────────────
+(node:8016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[exit 1]

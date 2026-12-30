@@ -1,0 +1,41 @@
+Running 2 tests using 1 worker
+
+  ✘  1 e2e/order.spec.ts:16:1 › 바로 묻기 (1.0s)
+  ✓  2 e2e/order.spec.ts:21:1 › 기다리며 묻기 (548ms)
+
+
+  1) e2e/order.spec.ts:16:1 › 바로 묻기 ────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      16 | test("바로 묻기", async ({ page }) => {
+      17 |   await order(page);
+    > 18 |   expect(await page.getByText("1번 주문을 받았어요").isVisible()).toBe(true);
+         |                                                           ^
+      19 | });
+      20 |
+      21 | test("기다리며 묻기", async ({ page }) => {
+        at /home/me/next-cafe/e2e/order.spec.ts:18:59
+
+    Error Context: test-results/order-바로-묻기/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-바로-묻기/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-바로-묻기/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/order.spec.ts:16:1 › 바로 묻기 ─────────────────────────────────────────────────────────────────
+  1 passed (3.5s)
+(node:8624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[exit 1]

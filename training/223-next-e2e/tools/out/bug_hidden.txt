@@ -1,0 +1,83 @@
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/order.spec.ts:8:1 › 품절인 라떼에는 담는 버튼이 없어요 (828ms)
+  ✘  2 e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (5.6s)
+  ✘  3 e2e/order.spec.ts:32:1 › 이름을 비우면 주문이 저장되지 않아요 (30.1s)
+  ✓  4 e2e/order.spec.ts:43:1 › 사장님이 완료로 바꾸면 손님 화면도 바뀌어요 (5.7s)
+
+
+  1) e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ────────────────────────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: '+' })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('button', { name: '+' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: '+' })
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      16 |   await page.getByPlaceholder("메뉴 이름으로 찾기").fill("아메리카노");
+      17 |   const plus = page.getByRole("button", { name: "+" });
+    > 18 |   await expect(plus).toHaveCount(1);
+         |                      ^
+      19 |   await plus.click();
+      20 |   await plus.click();
+      21 |
+        at /home/me/next-cafe/e2e/order.spec.ts:18:22
+
+    Error Context: test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/order.spec.ts:32:1 › 이름을 비우면 주문이 저장되지 않아요 ─────────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '+' })
+
+
+      32 | test("이름을 비우면 주문이 저장되지 않아요", async ({ page, request }) => {
+      33 |   await page.goto("/menu?q=모카");
+    > 34 |   await page.getByRole("button", { name: "+" }).click();
+         |                                                 ^
+      35 |   await page.getByRole("link", { name: "장바구니 1잔" }).click();
+      36 |   await page.getByRole("button", { name: "주문하기" }).click();
+      37 |   await expect(page.getByText("주문하는 분 이름을 적어 주세요")).toBeVisible();
+        at /home/me/next-cafe/e2e/order.spec.ts:34:49
+
+    Error Context: test-results/order-이름을-비우면-주문이-저장되지-않아요/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-이름을-비우면-주문이-저장되지-않아요/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-이름을-비우면-주문이-저장되지-않아요/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ─────────────────────────────────────────────
+    e2e/order.spec.ts:32:1 › 이름을 비우면 주문이 저장되지 않아요 ──────────────────────────────────────────────────
+  2 passed (44.7s)
+(node:5586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6917) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[exit 1]

@@ -1,0 +1,7 @@
+Running 1 test using 1 worker
+
+  ✓  1 e2e/order.spec.ts:9:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (1.0s)
+
+  1 passed (9.6s)
+
+[exit 0]
