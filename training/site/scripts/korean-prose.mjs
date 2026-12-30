@@ -6,10 +6,10 @@ import fs from "node:fs";
 const untag = (s) => s.split("<").map((x, i) => (i === 0 ? x : /^[a-z/!]/i.test(x) ? x.slice(x.indexOf(">") + 1) : "<" + x)).join("");
 const plain = (s) =>
   untag(
-  s
-    .replace(/^(`{3,}|~{3,})[\s\S]*?^\1`*$/gm, "") // 코드 칸과 도해
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/`[^`\n]+`/g, "코드"),
+    s
+      .replace(/^(`{3,}|~{3,})[\s\S]*?^\1`*$/gm, "") // 코드 칸과 도해
+      .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/`[^`\n]+`/g, "코드"),
   )
     .replace(/&#?\w+;/g, "")
     .replace(/https?:\/\/\S+/g, "")
