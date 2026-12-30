@@ -12,7 +12,7 @@
     {
      "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":99}]}'",
      "out": [
-      "{\"id\":3,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":99}],\"total\":544500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T03:09:26.082Z\"}",
+      "{\"id\":3,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":99}],\"total\":544500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T05:43:15.646Z\"}",
       "HTTP 201"
      ],
      "cwd": "~/practice/next-layers",
@@ -53,9 +53,18 @@
      "note": "조금 전과 같은 명령이에요. 이제 400이에요."
     },
     {
+     "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":10},{\"menuId\":1,\"qty\":10}]}'",
+     "out": [
+      "{\"error\":\"주문 내용을 확인해 주세요\"}",
+      "HTTP 400"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "메뉴마다 10잔씩, 더하면 20잔이에요. 이것도 막아요."
+    },
+    {
      "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":2}]}'",
      "out": [
-      "{\"id\":4,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":2}],\"total\":11000,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T03:09:29.403Z\"}",
+      "{\"id\":6,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":2}],\"total\":11000,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T05:43:17.547Z\"}",
       "HTTP 201"
      ],
      "cwd": "~/practice/next-layers",
@@ -84,17 +93,18 @@
       "Reparsing as ES module because module syntax was detected. This incurs a performance overhead.",
       "To eliminate this warning, add \"type\": \"module\" to /Users/haneul/practice/next-layers/package.json.",
       "(Use `node --trace-warnings ...` to show where the warning was created)",
-      "✔ 품절이면 막아요 (0.917967ms)",
-      "✔ 가격은 메뉴에서 채워요 (0.178667ms)",
-      "✔ 11잔은 막아요 (2.702255ms)",
-      "ℹ tests 3",
+      "✔ 품절이면 막아요 (1.002951ms)",
+      "✔ 가격은 메뉴에서 채워요 (0.196888ms)",
+      "✔ 11잔은 막아요 (2.041067ms)",
+      "✔ 모두 더해 20잔이어도 막아요 (0.213469ms)",
+      "ℹ tests 4",
       "ℹ suites 0",
-      "ℹ pass 3",
+      "ℹ pass 4",
       "ℹ fail 0",
       "ℹ cancelled 0",
       "ℹ skipped 0",
       "ℹ todo 0",
-      "ℹ duration_ms 279.312613"
+      "ℹ duration_ms 175.97877"
      ],
      "cwd": "~/practice/next-layers",
      "note": "package.json에 type을 적기 전이에요. 돌지만 경고가 나와요."
@@ -105,17 +115,18 @@
       "> next-layers@0.1.0 test",
       "> node --test rules/",
       "",
-      "✔ 품절이면 막아요 (0.938949ms)",
-      "✔ 가격은 메뉴에서 채워요 (0.137263ms)",
-      "✔ 11잔은 막아요 (2.305592ms)",
-      "ℹ tests 3",
+      "✔ 품절이면 막아요 (0.99679ms)",
+      "✔ 가격은 메뉴에서 채워요 (0.168154ms)",
+      "✔ 11잔은 막아요 (1.951295ms)",
+      "✔ 모두 더해 20잔이어도 막아요 (0.304981ms)",
+      "ℹ tests 4",
       "ℹ suites 0",
-      "ℹ pass 3",
+      "ℹ pass 4",
       "ℹ fail 0",
       "ℹ cancelled 0",
       "ℹ skipped 0",
       "ℹ todo 0",
-      "ℹ duration_ms 222.87067"
+      "ℹ duration_ms 148.850195"
      ],
      "cwd": "~/practice/next-layers",
      "note": "type을 module로 적은 뒤예요."
@@ -172,7 +183,7 @@
      "cmd": "npx openapi-typescript http://127.0.0.1:8000/openapi.json -o lib/cafe-api.d.ts",
      "out": [
       "openapi-typescript 7.13.0",
-      "http://127.0.0.1:8000/openapi.json → lib/cafe-api.d.ts [159.1ms]"
+      "http://127.0.0.1:8000/openapi.json → lib/cafe-api.d.ts [89.8ms]"
      ],
      "cwd": "~/practice/next-layers",
      "note": "lib/cafe-api.d.ts가 생겨요."
@@ -188,11 +199,11 @@
     {
      "cmd": "npx tsc --noEmit",
      "out": [
-      "data/menus.ts(32,3): error TS2322: Type '{ id: number; name: string; price: number; soldOut: boolean; }[]' is not assignable to type 'Menu[]'.",
+      "data/menus.ts(39,3): error TS2322: Type '{ id: number; name: string; price: number; soldOut: boolean; }[]' is not assignable to type 'Menu[]'.",
       "  Property 'image' is missing in type '{ id: number; name: string; price: number; soldOut: boolean; }' but required in type 'Menu'."
      ],
      "cwd": "~/practice/next-layers",
-     "note": "API가 준 메뉴를 그대로 돌려줬을 때예요."
+     "note": "API가 준 메뉴를 그대로 돌려줬을 때예요. 줄 번호는 파일에 남은 옛 코드에 따라 달라요."
     }
    ]
   },
@@ -228,7 +239,7 @@
     {
      "cmd": "curl -s -w '\\nHTTP %{http_code}\\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"qty\":2}]}'",
      "out": [
-      "{\"id\":7,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":6000,\"qty\":2}],\"total\":12000,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T03:10:11.152Z\"}",
+      "{\"id\":9,\"customer\":\"하늘\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":6000,\"qty\":2}],\"total\":12000,\"status\":\"준비 중\",\"createdAt\":\"2026-12-30T05:43:44.329Z\"}",
       "HTTP 201"
      ],
      "cwd": "~/practice/next-layers",

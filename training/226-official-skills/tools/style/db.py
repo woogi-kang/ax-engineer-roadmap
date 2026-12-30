@@ -38,7 +38,7 @@ def connect():
     return pool.connection()
 
 
-def get_conn(turn=Depends(wait_turn, scope="function")):
+def get_conn(turn: Annotated[None, Depends(wait_turn, scope="function")]):
     with connect() as conn:
         yield conn
 

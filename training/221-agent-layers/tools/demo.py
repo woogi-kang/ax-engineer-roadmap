@@ -3,7 +3,7 @@
 Needs: my-pg and my-redis running (password cafe1234, databases layers3_demo (or DB=...) and layers_test filled with start/cafe.sql), Ollama on
 localhost:11434 with qwen3:4b-instruct-2507-q4_K_M and qwen3-4b-32k, Claude Code on PATH, uv.
 Usage: python3 tools/demo.py [part ...]     parts: records count ask layers hook review claude claude_edit (default: all but ask)
-  ask reads nothing from the student's folder: it runs lab/ask.py 27 times (about 30 minutes on 4 CPU cores).
+  ask reads nothing from the student's folder: it runs lab/ask.py 27 times (about 20 minutes on 4 idle CPU cores).
 The project is copied to WORK (default /tmp/l221/cafe-layers); its path is printed as /Users/haneul/practice/cafe-layers.
 """
 import json, os, pathlib, re, shutil, subprocess, sys

@@ -660,15 +660,15 @@
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
   },
   "220-next-layers/next-layers-slides.pdf": {
-    "htmlSha256": "29708c74d9f2bc2a7bdb30879571d51d64abadb0a82fbe8a28b24c6dbfda7481"
+    "htmlSha256": "45550ec227e9bba199f0fd5ac247c7911986a4f053d96e370093ab0c7407fe92"
   },
   "221-agent-layers/agent-layers-slides.pdf": {
-    "htmlSha256": "2ba99655f24cd8facb4c4ff9b94460428703cd303c602a470a2f4acf26e8363d"
+    "htmlSha256": "0d39aa6e590bc6cc69e9cd94eb8a08b78a8c4a7dc40a3abfa51aee5796557be9"
   },
   "226-official-skills/official-skills-slides.pdf": {
-    "htmlSha256": "a1d5f46028747ef97f22f63398ca8a8e10718622246b7e7545fc5c94f5669c0c"
+    "htmlSha256": "476f3751af825c46fef4aee9aeacb8b50bf18e9f4b22569dfc9e628bbe391436"
   },
   "219-fastapi-layers/fastapi-layers-slides.pdf": {
-    "htmlSha256": "da8f350f50ed0fd93cbf15d46021e05f13577e7bc61ce03796d5e835c4fc0d8e"
+    "htmlSha256": "8ede62077f409ba5350a848e215d935e5b07d11a334ebfa8a92dcf6afd052add"
   }
 }

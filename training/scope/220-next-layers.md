@@ -6,7 +6,7 @@
 
 - 같은 규칙이 두 벌일 때 어디로 새는지 `curl`로 보여 줘요.
 - 코드를 입구, 규칙, 저장으로 나누고 규칙이 바깥을 부르지 않게 지켜요.
-- `node --test`로 규칙만 시험하고, ESLint의 `no-restricted-imports`로 방향을 지켜요.
+- `node --test`로 규칙만 시험하고, ESLint의 `no-restricted-imports`로 방향을 지켜요(적은 이름만 막아요).
 - `openapi-typescript`로 FastAPI의 타입을 만들고 `data/menus.ts`의 속만 바꿔요.
 - 읽기만 옮긴 저장이 왜 위험한지 말하고, 못 옮긴 쓰기는 막아요.
 - 두 앱이 같은 규칙을 적을 때 어느 쪽이 주인인지 정하고, 나누지 않을 코드를 골라요.
@@ -14,13 +14,13 @@
 ## 앞에서 배운 것
 
 - Server Action과 zod(104~105), Route Handler(107), 장바구니와 주문(109, 112), `use cache`와 캐시 비우기(100), 함수 이름을 두고 속만 바꾼 Supabase와 Firebase 과목(113~120), FastAPI의 `/openapi.json`(133), 1강의 세 칸과 방향 시험(219).
-- 여기서 처음 나오는 것: `rules/` 폴더, `node --test`와 `node:assert`, `"type": "module"`, `allowImportingTsExtensions`, `no-restricted-imports`, `openapi-typescript`, 바깥 모양을 바꾸는 함수(`toMenu`).
+- 여기서 처음 나오는 것: `rules/` 폴더, zod의 `refine`, `node --test`와 `node:assert`, `"type": "module"`, `allowImportingTsExtensions`, `no-restricted-imports`, `openapi-typescript`, 바깥 모양을 바꾸는 함수(`toMenu`).
 
 ## 다루는 것
 
 - 장바구니는 막고 API는 받는 99잔, 두 파일의 `OrderSchema`, 새지 않은 품절 검사와 그 까닭.
 - Next.js의 입구 세 가지, 규칙이 메뉴 목록을 인자로 받는 까닭, 두 입구가 다르게 답하는 것.
-- 규칙 시험 세 개와 일부러 고장 내기, 설정 두 줄이 없을 때 나오는 경고와 오류.
+- 메뉴마다가 아니라 모두 더한 잔 수를 보는 `refine`, 규칙 시험 네 개와 일부러 고장 내기, 설정 두 줄이 없을 때 나오는 경고와 오류.
 - 메뉴를 부르는 여섯 곳, `image`가 빠진 것을 찾는 `tsc`, 가격을 바꿔 주문 합계로 확인하기.
 - 읽기만 옮겼을 때 헛도는 품절 버튼, 오류를 던져 막아 두기, "준비 중"과 "접수".
 - 얻은 것과 낸 것, 그대로 둔 곳, Next.js 문서의 Data Access Layer와 Feature-Sliced Design(표로만).

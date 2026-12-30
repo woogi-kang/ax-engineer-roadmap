@@ -23,30 +23,10 @@
 
 - Next.js 19강의 카페 앱을 써요. `~/next-cafe`는 그대로 두고, 같은 모양의 [시작 파일](./start/)을 새 폴더 `~/practice/next-layers`에 풀어요. 메뉴 그림도 들어 있어요.
 - Node.js 26을 써요. `node -v`로 확인해요. 다른 버전으로는 돌려 보지 않았어요.
-- 4파트에서 1강의 카페 API가 `http://127.0.0.1:8000`에 켜져 있어야 해요. 1강을 마쳤다면 `~/practice/cafe-layers`에서 `uv run fastapi run`을 켜요. `my-pg`와 `my-redis` 컨테이너도 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요. 1강을 건너뛰었다면 아래 "1강 없이 카페 API 켜기"를 먼저 해요.
+- 4파트에서 1강의 카페 API가 `http://127.0.0.1:8000`에 켜져 있어야 해요. 1강을 마쳤다면 `~/practice/cafe-layers`에서 `uv run fastapi run`을 켜요. `my-pg`와 `my-redis` 컨테이너도 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
+- 1강을 건너뛰었다면 [1강의 실습 1단계](../219-fastapi-layers/#실습)만 하고 `~/practice/cafe-layers`에서 `uv run fastapi run`을 켜요. 1강의 시작 파일에도 똑같은 `/menus`가 있어요. FastAPI 19강의 `~/cafe-api`를 켜도 돼요. 그때는 8단계의 `layers_demo`를 `shop_demo`로, `-n 2`를 `-n 0`으로 바꿔 쳐요.
 - 터미널을 세 개 써요. 하나는 `npm run dev`, 하나는 카페 API, 하나는 명령을 치는 곳이에요. Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
 - 이 교안의 출력은 Linux에서 받은 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요. 브라우저 단추 대신, 화면이 보내는 것과 같은 요청을 보내서 확인했어요.
-
-<details>
-<summary>1강 없이 카페 API 켜기</summary>
-
-[1강의 시작 파일](../219-fastapi-layers/start/)에도 똑같은 `/menus`가 있어요. `my-pg`와 `my-redis`를 켜고 이렇게 쳐요.
-
-```bash
-mkdir -p ~/practice/cafe-layers
-unzip -o ~/Downloads/219-fastapi-layers-start.zip -d ~/practice/cafe-layers
-cd ~/practice/cafe-layers
-cp .env.example .env
-openssl rand -hex 32
-docker exec my-pg createdb -U postgres layers_demo
-docker exec -i my-pg psql -U postgres -d layers_demo < cafe.sql
-```
-
-`.env`의 `DSN`에 데이터베이스 비밀번호를, `SECRET_KEY`에 `openssl`이 보여 준 값을 적어요. 그다음 `uv run fastapi run`으로 켜요. 필요한 패키지는 이때 저절로 깔려요.
-
-FastAPI 19강의 `~/cafe-api`를 켜도 돼요. 그때는 8단계의 `layers_demo`를 `shop_demo`로, `-n 2`를 `-n 0`으로 바꿔 쳐요.
-
-</details>
 
 ## 구성
 
@@ -75,11 +55,11 @@ Route Handler                                        읽고 써요
 - 규칙에는 가게가 정한 것만 있어요. Next.js도 파일도 데이터베이스도 몰라요. 필요한 메뉴 목록은 인자로 받아요.
 - 저장은 읽고 써요. 바깥에서 온 모양을 우리 모양으로 바꾸는 일도 여기서 해요.
 
-화살표는 모두 규칙을 향해요. 그래서 화면이 바뀌어도, 저장이 바뀌어도 규칙은 그대로예요. 입구가 저장을 부르는 것은 괜찮아요. 규칙이 바깥을 부르는 것만 막아요.
+규칙에서 나가는 화살표는 없어요. 그래서 화면이 바뀌어도, 저장이 바뀌어도 규칙은 그대로예요. 메뉴를 읽을 때처럼 입구가 저장을 부르는 것은 괜찮아요. 규칙이 바깥을 부르는 것만 막아요.
 
 ### 규칙은 하나, 말하는 방법은 둘 (13~15쪽)
 
-두 입구가 `OrderSchema` 하나를 부르지만 답은 달라요. 장바구니는 어느 칸이 왜 틀렸는지 돌려주고, 주문 API는 한 문장과 400을 돌려줘요. 무엇이 안 되는지는 규칙이, 어떻게 말할지는 입구가 정해요. 규칙 파일은 브라우저에서도 돌아서 `CartList`의 합계도 `sumItems`를 써요. 화면의 검사는 손님을 돕는 용도이고, 받을지는 서버가 정해요.
+두 입구가 `OrderSchema` 하나를 부르지만 답은 달라요. 장바구니는 어느 칸이 왜 틀렸는지 돌려주고, 주문 API는 한 문장과 400을 돌려줘요. 무엇이 안 되는지는 규칙이, 어떻게 말할지는 입구가 정해요. 규칙 파일은 브라우저에서도 돌아서 `CartList`의 합계도 `sumItems`를 써요. 장바구니의 10잔 검사는 Server Action이라 서버에서 돌아요. 화면에 검사를 더해도 손님을 돕는 용도이고, 받을지는 서버가 정해요.
 
 ### 설정 두 줄의 뜻 (18쪽)
 
@@ -109,6 +89,8 @@ npm install
 npm run dev
 ```
 
+설치할 때 `npm warn ERESOLVE`가 길게 나와요. ESLint 버전 안내라서 그대로 둬도 돼요.
+
 ### 2. 장바구니 쪽에만 10잔 적기
 
 `app/cart/actions.ts`에서 `qty` 줄을 고쳐요.
@@ -117,7 +99,7 @@ npm run dev
 qty: z.number().int().positive().max(10, "한 번에 1잔부터 10잔까지예요"),
 ```
 
-`http://localhost:3000/menu`에서 모카의 `+`를 11번 누르고, `/cart`에서 이름을 적고 주문해요. "한 번에 1잔부터 10잔까지예요"가 보여요. 이번에는 주문 API로 99잔을 보내요.
+`http://localhost:3000/menu`에서 모카의 `+`를 11번 누르고, `/cart`에서 이름을 적고 주문해요. "한 번에 1잔부터 10잔까지예요"가 보여요. 이번에는 다른 터미널에서 `cd ~/practice/next-layers`를 치고 주문 API로 99잔을 보내요.
 
 ```bash
 curl -s -w '\nHTTP %{http_code}\n' localhost:3000/api/orders -H 'Content-Type: application/json' -d '{"customer":"하늘","items":[{"menuId":3,"qty":99}]}'
@@ -151,11 +133,15 @@ export const OrderSchema = z.object({
     .array(
       z.object({
         menuId: z.number().int(),
-        qty: z.number().int().min(1, qtyMessage).max(MAX_QTY, qtyMessage),
+        qty: z.number().int().min(1, qtyMessage),
       }),
       "장바구니 내용을 읽지 못했어요",
     )
-    .min(1, "장바구니가 비어 있어요"),
+    .min(1, "장바구니가 비어 있어요")
+    .refine(
+      (lines) => lines.reduce((sum, i) => sum + i.qty, 0) <= MAX_QTY,
+      qtyMessage,
+    ),
 });
 
 export class OrderError extends Error {}
@@ -177,6 +163,8 @@ export function sumItems(items: { price: number; qty: number }[]): number {
   return items.reduce((sum, i) => sum + i.price * i.qty, 0);
 }
 ```
+
+2단계의 `max(10)`은 메뉴 하나의 잔 수만 봐요. 장바구니에는 메뉴가 여러 개라 여기서는 `refine`으로 잔 수를 더해서 봐요. `refine`은 적은 조건이 참이 아니면 뒤의 문구를 돌려줘요.
 
 이제 다섯 파일에서 옮긴 코드를 지우고 이 파일을 불러요.
 
@@ -234,6 +222,15 @@ test("11잔은 막아요", () => {
   const body = { customer: "하늘", items: [{ menuId: 3, qty: 11 }] };
   assert.equal(OrderSchema.safeParse(body).success, false);
 });
+
+test("모두 더해 20잔이어도 막아요", () => {
+  const items = [
+    { menuId: 3, qty: 10 },
+    { menuId: 1, qty: 10 },
+  ];
+  const body = { customer: "하늘", items };
+  assert.equal(OrderSchema.safeParse(body).success, false);
+});
 ```
 
 `package.json`의 `"private": true,` 아래에 `"type": "module",`을 더하고, `"lint": "eslint"` 뒤에 쉼표를 붙인 다음 `"test": "node --test rules/"`를 적어요. `tsconfig.json`의 `"noEmit": true,` 아래에는 `"allowImportingTsExtensions": true,`를 더해요.
@@ -243,11 +240,11 @@ npm test
 npx tsc --noEmit
 ```
 
-`pass 3`이 나와요. `rules/order.ts`의 `if (menu.soldOut)`을 `if (false)`로 바꿔 다시 돌리면 "품절이면 막아요"가 실패해요. 확인했으면 되돌려요.
+`pass 4`가 나와요. `rules/order.ts`의 `if (menu.soldOut)`을 `if (false)`로 바꿔 다시 돌리면 "품절이면 막아요"가 실패해요. 편집기가 `menu.name`에 빨간 줄을 그어도 그대로 둬요. 확인했으면 되돌려요.
 
 ### 5. 규칙이 바깥을 부르지 못하게 하기
 
-`eslint.config.mjs`의 `...nextTs,` 아래에 더해요. `rules` 폴더에만 걸려요.
+`eslint.config.mjs`의 `...nextTs,` 아래에 더해요. `rules` 폴더에만 걸리고, 여기 적은 이름만 막아요.
 
 ```js
   {
@@ -258,7 +255,7 @@ npx tsc --noEmit
         {
           patterns: [
             {
-              group: ["next", "next/*", "react", "@/*", "../*"],
+              group: ["next", "react", "react-dom", "@/*", "../*", "fs", "node:fs"],
               message: "규칙은 화면과 저장을 몰라요",
             },
           ],
@@ -279,8 +276,6 @@ curl -s localhost:8000/menus
 npm install -D openapi-typescript
 npx openapi-typescript http://127.0.0.1:8000/openapi.json -o lib/cafe-api.d.ts
 ```
-
-설치할 때 `npm warn ERESOLVE`가 길게 나와요. ESLint 버전 안내라서 그대로 둬도 돼요.
 
 ### 7. 메뉴 읽기 바꾸기
 
@@ -313,8 +308,7 @@ export async function getMenus(): Promise<Menu[]> {
 }
 ```
 
-마지막 줄을 `return menus;`로 바꿔 `npx tsc --noEmit`을 치면 `Property 'image' is missing`이 나와요. 보고 되돌려요.
-`/menu`를 새로 고치면 `npm run dev` 터미널에 "카페 API에 메뉴를 물어요"가 보여요.
+마지막 줄을 `return menus;`로 바꿔 `npx tsc --noEmit`을 치면 `Property 'image' is missing`이 나와요. 보고 되돌려요. `/menu`를 새로 고치면 `npm run dev` 터미널에 "카페 API에 메뉴를 물어요"가 보여요.
 
 이제 `/admin`에서 모카를 품절로 바꾸고, 2단계의 `curl`에서 `99`를 `1`로 바꿔 쳐요. `HTTP 201`이에요. 버튼은 `menus.json`에 적었고 주문은 카페 API를 읽었어요. 쓰는 함수 두 개를 닫아요. `FILE`, `readMenus`, 맨 위의 `node:fs/promises`와 `node:path` import는 이제 안 쓰니 지워요.
 
@@ -327,6 +321,8 @@ export async function toggleMenuSoldOut(id: number): Promise<Menu> {
   throw new Error(`${id}번 메뉴의 품절은 카페 API에서 바꿔요`);
 }
 ```
+
+품절 버튼을 다시 누르면 화면에 "서버에 저장하지 못해서 되돌렸어요"가 나와요.
 
 ### 8. 정말 카페 API를 쓰는지 확인하기
 
@@ -351,14 +347,14 @@ npm run build
 
 ### 변형: 한 번에 12잔까지
 
-`rules/order.ts`의 `MAX_QTY`를 12로 바꾸고 `npm test`를 돌려요. 어느 시험이 왜 걸리는지 보고, 시험의 숫자와 이름을 새 규칙에 맞게 고쳐요. 장바구니와 API는 고칠 것이 없어요. 다음 강의를 위해 10으로 되돌려요.
+`rules/order.ts`의 `MAX_QTY`를 12로 바꾸고 `npm test`를 돌려요. 어느 시험이 왜 걸리는지 보고, 그 시험의 숫자와 이름을 새 규칙에 맞게 고쳐요. 장바구니와 API는 고칠 것이 없어요. 다음 강의를 위해 10으로 되돌려요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm test` | `rules/`의 시험만 돌리기. 앱을 켜지 않아도 돼요 |
-| `npx eslint rules` | 규칙 파일이 바깥을 부르는지 보기 |
+| `npx eslint rules` | 규칙 파일이 막아 둔 이름을 부르는지 보기 |
 | `npx tsc --noEmit` | 타입이 맞는지만 보기 |
 | `npx openapi-typescript 주소 -o 파일` | FastAPI의 `/openapi.json`으로 타입 만들기 |
 | `curl localhost:3000/api/revalidate/menus` | Next.js가 담아 둔 메뉴 비우기 |

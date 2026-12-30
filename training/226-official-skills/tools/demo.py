@@ -92,7 +92,7 @@ def skill():
     count = "import fastapi, pathlib; p = pathlib.Path(fastapi.__file__).parent / '.agents/skills/fastapi'; print(fastapi.__version__, sum(f.read_text().count('app.mcp') for f in p.rglob('*.md')))"
     RES["facts"]["mcp_words"] = [sh(f'uv run --no-project --with "fastapi=={v}" python -c "{count}"', LAB)[0].split("\n")[-1] for v in ("0.168.3", "0.170.4")]
     print(RES["facts"])
-    a, _ = sh("cat *.py | grep -c '=Depends('; cat *.py | grep -v '^FORBIDDEN' | grep -c 'Annotated\\['", CAFE)
+    a, _ = sh("cat *.py | grep -oE '= ?Depends\\(' | wc -l; cat *.py | grep -v '^FORBIDDEN' | grep -c 'Annotated\\['", CAFE)
     RES["facts"]["style_counts"] = a.split("\n")
 
 
@@ -117,17 +117,22 @@ def coupon():
     RES["code"]["menus.py"] = read(os.path.join(CAFE, "menus.py"))
 
 
+STYLED = ("auth.py", "db.py", "delivery.py", "menus.py", "orders.py")
+
+
 def style():
     """The other choice: every route of the cafe API rewritten with Annotated (tools/style)."""
     st = os.path.join(HERE, "style")
-    d = test_folder("style", [(os.path.join(st, f), f) for f in ("auth.py", "db.py", "menus.py", "orders.py")])
+    d = test_folder("style", [(os.path.join(st, f), f) for f in STYLED])
     load_sql(d)
     scene("style", d, ["uv run pytest -q"])
-    RES["scenes"]["style_diff"] = [{"cmd": "git diff --stat", "out": show(subprocess.run(["git", "diff", "--no-index", "--stat=70", CAFE + "/" + f, d + "/" + f], capture_output=True, text=True).stdout), "file": f} for f in ("auth.py", "db.py", "menus.py", "orders.py")]
-    open(os.path.join(d, "trap.py"), "w").write(read(os.path.join(CAFE, "orders.py")).replace('conn=Depends(get_conn, scope="function")', "conn: ConnDep").replace("from db import get_conn", "from db import ConnDep"))
-    scene("trap", d, ["uv run python trap.py"])
-    RES["scenes"]["trap"][0]["out"] = RES["scenes"]["trap"][0]["out"].replace("~/practice/style/trap.py", "~/practice/cafe-layers/orders.py")
-    for f in ("db.py", "orders.py"):
+    RES["scenes"]["style_diff"] = [{"cmd": "git diff --stat", "out": show(subprocess.run(["git", "diff", "--no-index", "--stat=70", CAFE + "/" + f, d + "/" + f], capture_output=True, text=True).stdout), "file": f} for f in STYLED]
+    left, _ = sh("cat *.py | grep -cE '= ?Depends\\('", d)
+    assert left == "0", left   # no file keeps the old style
+    open(os.path.join(d, "orders.py"), "w").write(read(os.path.join(CAFE, "orders.py")).replace('conn=Depends(get_conn, scope="function")', "conn: ConnDep").replace("from db import get_conn", "from db import ConnDep"))
+    scene("trap", d, ["uv run python orders.py"])
+    RES["scenes"]["trap"][0]["out"] = RES["scenes"]["trap"][0]["out"].replace("~/practice/style/orders.py", "~/practice/cafe-layers/orders.py")
+    for f in ("db.py", "orders.py", "delivery.py"):
         RES["code"]["style/" + f] = read(os.path.join(st, f))
         RES["code"][f] = read(os.path.join(CAFE, f))
 
@@ -167,11 +172,11 @@ def nextjs():
         ask = "node ask-dev.mjs"
         scene("ok", NEXT, [ask, cu])
         page, flt, qty = "app/menu/page.tsx", "components/MenuFilter.tsx", "components/QtyButton.tsx"
-        for name, f, a, b in (("typo", page, "components/MenuCard\"", "components/MenuCrad\""), ("filter", flt, '"use client";\n\n', ""), ("qty", qty, '"use client";\n\n', "")):
+        for name, f, a, b in (("typo", page, "components/MenuCard\"", "components/MenuCrad\""), ("filter", flt, '"use client";\n', ""), ("qty", qty, '"use client";\n', "")):
             open(os.path.join(NEXT, ".next/dev/logs/next-development.log"), "a").close()
             before = len(read(os.path.join(NEXT, ".next/dev/logs/next-development.log")))
             edit(f, a, b); time.sleep(1.5)
-            scene(name, NEXT, ["npx tsc --noEmit", "npx eslint app components", ask, cu])
+            scene(name, NEXT, ["npx tsc --noEmit", "npx eslint app components", ask, cu, f"{ask} get_logs", f"{ask} get_errors"])
             time.sleep(1)
             lines = [json.loads(l) for l in read(os.path.join(NEXT, ".next/dev/logs/next-development.log"))[before:].split("\n") if '"ERROR"' in l]
             RES["facts"]["log_" + name] = lines[:1]

@@ -48,14 +48,14 @@ ed = editor(96, 200, 1040, ["(지운 줄) \"use client\";", ""] + FLT[2:9], "Men
 o.append(ed.html())
 o.append(ed.tint(None, 0, 1, RED, 0.34))
 o.append(ed.under(1, 2, "useEffect, useRef", OR))
-o.append(note_box(1180, 214, 644, b("일부러 고장 내요", RED) + "<br>메뉴를 거르는 이 부품은 브라우저에서만 도는 " + m("useEffect", OR) + "를 써요", RED, 1, 30))
-o.append(note_box(1180, 404, 644, "첫 줄이 없으면 Next.js는 서버에서 도는 부품으로 봐요. 그러면 이 함수들을 못 써요", OR, 1, 30))
+o.append(note_box(1180, 214, 644, b("일부러 고장 내요", RED) + "<br>메뉴를 거르는 이 컴포넌트는 브라우저에서만 도는 " + m("useEffect", OR) + "를 써요", RED, 1, 30))
+o.append(note_box(1180, 404, 644, "첫 줄이 없으면 Next.js는 서버 컴포넌트로 봐요. 그러면 이 함수들을 못 써요", OR, 1, 30))
 yy = ed.top + ed.h + 40
 for k, (x, i) in enumerate(((96, 0), (978, 1))):
     t_ = T(x, yy, 846, [("cmd", cmd("filter", i)), ("dim", "(아무 말이 없어요)")], 27, "다른 터미널", rise(2))
     o.append(t_.html())
-o.append(caption(t_.top + t_.h + 40, "둘은 Next.js가 부품을 어디에서 돌리는지 모르거든요", 3, size=36))
-W("quiet", o, "타입 검사와 린트는 통과하는데 앱은 고장 난 상태예요. components/MenuFilter.tsx의 첫 줄 \"use client\"를 지워 보세요. 화면의 '(지운 줄)'은 설명하려고 적은 표시예요. tsc는 타입이 맞는지, eslint는 적어 둔 규칙을 지켰는지만 봐요. 어떤 부품이 서버에서 돌고 어떤 부품이 브라우저에서 도는지는 Next.js만 알아요. 에이전트가 'tsc가 통과했으니 끝났어요'라고 말하면 안 되는 까닭이에요." + LINUX)
+o.append(caption(t_.top + t_.h + 40, "둘은 Next.js가 컴포넌트를 어디에서 돌리는지 모르거든요", 3, size=36))
+W("quiet", o, "타입 검사와 린트는 통과하는데 앱은 고장 난 상태예요. components/MenuFilter.tsx의 첫 줄 \"use client\"를 지워 보세요. 화면의 '(지운 줄)'은 설명하려고 적은 표시예요. tsc는 타입이 맞는지, eslint는 적어 둔 규칙을 지켰는지만 봐요. 어떤 컴포넌트가 서버에서 돌고 어떤 컴포넌트가 브라우저에서 도는지는 Next.js만 알아요. 에이전트가 'tsc가 통과했으니 끝났어요'라고 말하면 안 되는 까닭이에요." + LINUX)
 
 o = [sec("askdev")] + head(P4, "개발 서버에 물으면 틀린 파일과 줄을 바로 알려 줘요")
 A_ = F["ask-dev.mjs"]
@@ -70,11 +70,11 @@ fl = out("filter", 2)
 rows = [("cmd", cmd("filter", 2)), ("err", fl[0])] + [("err", l.replace("[project]/", "").split(" into a")[0] + " …") for l in fl[1:4]] + [("dim", "(두 줄은 줄였어요)")]
 t1 = T(96, ed.top + ed.h + 24, 1728, rows, 25, "다른 터미널 · next-layers", rise(3), min_fs=20)
 o.append(t1.html())
-o.append(t1.box(4, 2, "components/MenuFilter.tsx:1", RED))
-W("askdev", o, "방금 조용했던 고장을 개발 서버는 다섯 줄로 짚어 줘요. 파일 이름, 줄 번호, 까닭이 함께 와요. 원래 글에는 'use client를 적어 고쳐요'라는 해결책까지 있는데 화면에서는 줄였어요. 이 짧은 스크립트가 하는 일은 에이전트가 하는 일과 같아요. 개발 서버에 JSON을 보내고, 돌아온 글에서 답을 꺼내 보기 좋게 찍어요. 첫 줄을 되돌리고 다시 물으면 '문제 0개'가 나와요." + LINUX)
+o.append(t1.box(4, 2, "components/MenuFilter.tsx:2", RED))
+W("askdev", o, "방금 조용했던 고장을 개발 서버는 다섯 줄로 짚어 줘요. 파일 이름, 줄 번호, 까닭이 함께 와요. 첫 줄을 지워서 줄 번호가 하나씩 당겨졌어요. 원래 글에는 'use client를 적어 고쳐요'라는 해결책까지 있는데 화면에서는 줄였어요. 이 짧은 스크립트가 하는 일은 에이전트가 하는 일과 같아요. 개발 서버에 JSON을 보내고, 돌아온 글에서 답을 꺼내 보기 좋게 찍어요. 첫 줄을 되돌리고 다시 물으면 '문제 0개'가 나와요." + LINUX)
 
 lg = FACTS["log_qty"][0]["message"].split("\n")[0].replace("⨯ ", "")
-o = [sec("blind")] + head(P4, "그런데 이번에는 개발 서버도 문제가 없다고 해요")
+o = [sec("blind")] + head(P4, "그런데 이번에는 개발 서버도 문제 0개라고 해요")
 ed = editor(96, 196, 860, ["(지운 줄) \"use client\";", ""] + QTY[2:3], "QtyButton.tsx", 25, 1, lang="TSX", folder="components", min_fs=20)
 o.append(ed.html()); o.append(ed.tint(None, 0, 1, RED, 0.34))
 t1 = T(996, 196, 828, [("cmd", cmd("qty", 2)), ("ok", out("qty", 2)[0]), ("cmd", "curl … localhost:3000/menu"), ("ok", out("qty", 3)[0])], 26, "다른 터미널", rise(1))
@@ -84,9 +84,9 @@ t2 = T(96, yy, 1728, [("err", lg[:lg.index("It's not")].strip())], 27, "npm run 
 o.append(t2.html()); o.append(t2.under(2, 0, "Attempted to call useCartStore() from the server", RED))
 yy = t2.top + t2.h + 44
 o.append(note_box(96, yy, 820, b("왜 못 찾았나요?", OR) + "<br>우리가 만든 " + m("useCartStore", OR) + "라서 파일만 봐서는 몰라요. 화면을 그릴 때 비로소 터져요", OR, 3, 30))
-o.append(note_box(1004, yy, 820, b("200인데 고장이에요", RED) + "<br>서버가 못 그린 부분은 브라우저가 이어 그리게 넘겨요. 그래서 숫자만 봐서는 몰라요", RED, 3, 30))
+o.append(note_box(1004, yy, 820, b("200인데 고장이에요", RED) + "<br>앞부분을 200으로 먼저 보낸 뒤에 오류가 나요. 그래서 숫자만 봐서는 몰라요", RED, 3, 30))
 o.append(caption(yy + 212, "스킬이 눈을 두 개 두라고 한 까닭이에요. 마지막에는 화면이나 서버 기록을 봐요", 4, size=35))
-W("blind", o, "이번에는 QtyButton.tsx의 첫 줄을 지웠어요. 개발 서버에 물어도 문제 0개이고, 메뉴 화면은 200이에요. 그런데 개발 서버를 켠 터미널에는 서버에서 부를 수 없는 함수를 불렀다는 오류가 찍혀요. MenuFilter는 리액트의 useEffect를 직접 불러서 파일만 봐도 알 수 있었어요. QtyButton은 우리가 만든 함수를 거쳐서, 실제로 그려 봐야 알 수 있어요. 그래서 next-dev-loop는 빌드 확인 다음에 꼭 브라우저로 한 번 더 보라고 적어요. curl 명령은 길어서 가운데를 줄였어요." + LINUX)
+W("blind", o, "이번에는 QtyButton.tsx의 첫 줄을 지웠어요. 개발 서버에 빌드 문제를 물으면 0개이고, 메뉴 화면은 200이에요. 그런데 개발 서버를 켠 터미널에는 서버에서 부를 수 없는 함수를 불렀다는 오류가 찍혀요. MenuFilter는 리액트의 useEffect를 직접 불러서 파일만 봐도 알 수 있었어요. QtyButton은 우리가 만든 함수를 거쳐서, 실제로 그려 봐야 알 수 있어요. 그래서 next-dev-loop는 빌드 확인 다음에 꼭 브라우저로 한 번 더 보라고 적어요. 같은 주소에는 get_logs와 get_errors도 있어요. get_logs는 이 오류가 적힌 기록 파일의 자리를 알려 줬고, get_errors는 브라우저로 앱을 열어 둬야 답한다고 했어요. 브라우저를 열고 물어보지는 못했어요. curl 명령은 길어서 가운데를 줄였어요." + LINUX)
 
 o = [sec("fournet")] + head(P4, "검사마다 볼 수 있는 고장이 달라요")
 OK_, NO_ = f'<b style="color:{GR}">찾아요</b>', f'<span style="color:{GRAY}">조용해요</span>'
@@ -103,7 +103,7 @@ W("fournet", o, "세 가지 고장을 네 가지 방법으로 봤어요. 없는 
 # =====================================================================================================================
 P5 = "5. 공식 모양과 우리 모양이 부딪히면"
 o = [sec("clash")] + head(P5, "공식 스킬과 카페 API가 어긋나는 곳은 네 군데예요")
-CL = [["의존성 적는 법", "Annotated와 이름", "기본값 자리에 Depends(...)", "정해야 해요"], ["SQL", "SQLModel", "psycopg로 직접, 14강은 SQLAlchemy", "그대로 둬요"], ["앱 위치", "pyproject.toml에 적기", "안 적었어요. main.py를 찾아 줘요", "그대로 둬요"], ["요청 크기 제한", "max_body_size", "없어요", "배포할 때 봐요"]]
+CL = [["의존성 적는 법", "Annotated와 이름", "기본값 자리에 Depends(...)", "정해야 해요"], ["SQL", "SQLModel", "psycopg로 직접. FastAPI 14강은 SQLAlchemy", "그대로 둬요"], ["앱 위치", "pyproject.toml에 적기", "안 적었어요. main.py를 찾아 줘요", "그대로 둬요"], ["요청 크기 제한", "max_body_size", "없어요", "배포할 때 봐요"]]
 o.append(table(96, 200, 1728, [("", 330), ("공식 스킬", 480), ("카페 API", 600), ("우리는", 318)], [[e(c) for c in r] for r in CL], 30, 112, attrs=STAGGER(1, 130), colors={**{(r, 1): OFF for r in range(4)}, **{(r, 2): OURS for r in range(4)}, (0, 3): OR}))
 o.append(note_box(96, 810, 1728, "스킬은 우리 프로젝트를 모르고 쓴 글이에요. 둘 다 맞는 코드라서, " + b("하나로 정해 두지 않으면 파일마다 달라져요", OR) + ".", OR, 2, 33))
 W("clash", o, "스킬 본문과 카페 코드를 나란히 놓고 다른 곳을 찾았어요. SQL은 우리가 배운 방법이 있으니 바꾸지 않아요. 앱 위치는 main.py에 app이 있으면 FastAPI가 알아서 찾으니 급하지 않아요. 요청 크기 제한은 배포할 때 켜 두면 좋은 새 기능이에요. 첫 줄의 의존성 적는 법은 새 파일을 만들 때마다 만나니 지금 정해야 해요. 다음 두 장에서 두 가지 길을 다 가 봐요.")
@@ -133,15 +133,15 @@ yy = e3.top + e3.h + 34
 st = out("style", 0)
 t1 = T(96, yy, 846, [("cmd", cmd("style", 0)), ("ok", st[-1])], 28, "터미널 · cafe-layers", rise(3)); o.append(t1.html())
 o.append(note_box(990, yy + 6, 834, b("좋은 점", GR) + "은 줄이 짧아지고 공식 예제를 그대로 쓴다는 거예요", GR, 3, 30))
-o.append(note_box(990, yy + 116, 834, b("치르는 값", OR) + "은 네 파일을 한 번에 고치는 일이에요. 반만 바꾸면 다시 두 말투예요", OR, 3, 30))
+o.append(note_box(990, yy + 116, 834, b("치르는 값", OR) + "은 다섯 파일을 한 번에 고치는 일이에요. 반만 바꾸면 다시 두 말투예요", OR, 3, 30))
 o.append(caption(t1.top + t1.h + 64, "이런 때 골라요: 코드가 아직 적고 테스트가 있을 때", 4, size=35, color=OFF))
-W("change", o, "둘째 길은 우리 코드를 공식 모양으로 옮기는 거예요. db.py에 ConnDep, auth.py에 UserDep이라는 이름을 만들어 두고 쓰는 곳을 모두 바꿨어요. auth, db, menus, orders 네 파일을 고쳤고 56개 테스트가 그대로 통과했어요. 반복되던 긴 글자가 이름 하나로 줄어서 읽기도 편해요. 1강에서 옮길 때마다 테스트를 돌렸던 것처럼, 모양만 바꾸는 일은 테스트가 있어야 마음 놓고 해요. 바꾼 파일은 이 강의 폴더의 tools/style에 있어요." + LINUX)
+W("change", o, "둘째 길은 우리 코드를 공식 모양으로 옮기는 거예요. db.py에 ConnDep, auth.py에 UserDep이라는 이름을 만들어 두고 쓰는 곳을 모두 바꿨어요. auth, db, delivery, menus, orders 다섯 파일을 고쳤고 56개 테스트가 그대로 통과했어요. 반복되던 긴 글자가 이름 하나로 줄어서 읽기도 편해요. 1강에서 옮길 때마다 테스트를 돌렸던 것처럼, 모양만 바꾸는 일은 테스트가 있어야 마음 놓고 해요. 다 바꿨으면 AGENTS.md에도 이제 Annotated 모양으로 쓴다고 적어요. 바꾼 파일은 이 강의 폴더의 tools/style에 있어요." + LINUX)
 
 o = [sec("half")] + head(P5, "conn만 먼저 바꾸면 서버가 켜지지도 않아요")
 tr = out("trap", 0)
-t1 = T(96, 200, 1728, [("cmd", "uv run fastapi dev"), ("dim", "(위쪽 화면은 줄였어요)"), ("file", tr[0].strip()), ("code", tr[1]), ("err", tr[2]), ("err", tr[3])], 27, "터미널 · cafe-layers")
+t1 = T(96, 200, 1728, [("cmd", cmd("trap", 0)), ("file", tr[0].strip()), ("code", tr[1]), ("err", tr[2]), ("err", tr[3])], 27, "터미널 · cafe-layers")
 o.append(t1.html())
-o.append(t1.box(1, 5, "parameter without a default", RED))
+o.append(t1.box(1, 4, "parameter without a default", RED))
 yy = t1.top + t1.h + 46
 o.append(note_box(96, yy, 820, b("왜 그런가요?", RED) + "<br>파이썬은 기본값이 있는 매개변수 뒤에 기본값 없는 것을 못 둬요. " + m("user=…", OURS) + " 뒤의 " + m("conn: ConnDep", OFF) + "이 걸렸어요", RED, 2, 30))
 o.append(note_box(1004, yy, 820, b("고치기", GR) + "<br>같은 함수의 의존성을 함께 바꿔요. " + m("Annotated", OFF) + "로 적으면 기본값 자리가 비어서 순서를 마음대로 놓아요", GR, 3, 30))
@@ -150,8 +150,8 @@ W("half", o, "바꾸다가 실제로 만난 오류예요. orders.py에서 conn�
 
 o = [sec("inner")] + head(P5, "말투를 다 바꿨는데 안쪽 세 파일은 그대로예요")
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:30px;font-weight:700;color:{ENTRY}", "바뀐 파일"))
-for k, (f_, s_) in enumerate((("orders.py", "주문 입구"), ("menus.py", "메뉴 입구"), ("auth.py", "로그인"), ("db.py", "연결을 빌려주는 곳"))):
-    o.append(f'<div{rise(1)}{DELAY(k * 80)} style="position:absolute;left:96px;top:{256 + k * 128}px;width:620px;height:108px;box-sizing:border-box;border-radius:0 16px 16px 0;background:#E8EEFB;border-left:10px solid {ENTRY};display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 32px">'
+for k, (f_, s_) in enumerate((("orders.py", "주문 입구"), ("menus.py", "메뉴 입구"), ("auth.py", "로그인"), ("db.py", "연결을 빌려주는 곳"), ("delivery.py", "배달 요금"))):
+    o.append(f'<div{rise(1)}{DELAY(k * 80)} style="position:absolute;left:96px;top:{256 + k * 102}px;width:620px;height:88px;box-sizing:border-box;border-radius:0 16px 16px 0;background:#E8EEFB;border-left:10px solid {ENTRY};display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 32px">'
              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{ENTRY}", f_) + p(f"font-size:27px;color:{SUB}", s_) + '</div>')
 o.append(p(f"position:absolute;left:1104px;top:200px;font-size:30px;font-weight:700;color:{INK}", "안 바뀐 파일", fade(2)))
 for k, (f_, s_, c_) in enumerate((("order_service.py", "순서", FLOW), ("order_rules.py", "규칙", RULE), ("order_store.py", "저장", STORE))):

@@ -1,6 +1,6 @@
 # 풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기
 
-> 전화로 받은 주문을 터미널에서 넣으려고 `create_order`를 불렀더니 품절 안내 대신 `HTTPException` 오류 화면이 나와요. FastAPI 19강에서 끝낸 카페 API를 받아서 주문 규칙, SQL, 일의 순서를 파일로 나누고, 전화 주문도 웹 주문도 같은 규칙을 지나가게 해요. 기능은 그대로라 테스트 48개가 옮길 때마다 통과해요. 나눠서 얻는 것과 내는 값을 재고, 나누지 않을 코드도 골라요.
+> 전화로 받은 주문을 터미널에서 넣으려고 `create_order`를 불렀더니 품절 안내 대신 `HTTPException` 오류 화면이 나와요. FastAPI 19강에서 끝낸 카페 API를 받아서 주문 규칙, SQL, 일의 순서를 파일로 나누고, 전화 주문도 웹 주문도 같은 규칙을 지나가게 해요. 기능은 그대로라 테스트 48개가 옮길 때마다 통과해요. 나눠서 얻는 것과 드는 비용을 재고, 나누지 않을 코드도 골라요.
 
 <!-- curriculum:top -->
 
@@ -24,8 +24,7 @@
 - FastAPI 19강까지 들었으면 돼요. 원래 `~/cafe-api`는 건드리지 않아요. 19강 끝과 같은 코드가 든 [시작 파일](./start/)을 새 폴더 `~/practice/cafe-layers`에 풀어요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요. 데이터베이스는 `layers_demo`와 `layers_test`를 새로 만들어 써요.
 - 터미널을 두 개 써요. 하나는 카페 서버, 하나는 명령을 치는 곳이에요. `~/cafe-api`의 서버가 켜져 있으면 먼저 꺼요. 둘 다 8000번을 써요.
-- Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
-- 이 교안의 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요.
+- Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 이 교안의 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요.
 
 ## 구성
 
@@ -44,14 +43,14 @@
 
 ### 안쪽은 바깥쪽을 몰라요 (6~7쪽, 17쪽)
 
-입구가 순서를 부르고, 순서가 규칙과 저장을 불러요. 규칙은 아무도 안 불러요.
+입구가 순서를 부르고, 순서가 규칙과 저장을 불러요. 규칙은 다른 파일을 부르지 않아요.
 
 - **입구**: 받은 것을 꺼내고, 자기 말로 답해요. 웹은 상태 코드로, 전화는 한 줄로 답해요.
 - **규칙**: 무엇을 못 파는지만 알아요. `import`가 한 줄도 없어요.
 - **저장**: SQL로 읽고 적어요. 연결은 받아서 쓰고, 언제 COMMIT할지는 바깥이 정해요.
 - **순서**: 메뉴를 읽고, 규칙을 보고, 저장하고, 영수증을 맡기는 차례예요. 서비스(service)나 유스케이스라고도 불러요.
 
-지킬 것은 화살표의 방향 하나예요. 규칙이 바깥을 부르지 않으면 바깥이 무엇으로 바뀌어도 규칙은 그대로예요. 클린 아키텍처에서는 이것을 의존성 규칙이라고 해요. 폴더 이름이나 겹의 수는 정해져 있지 않아요.
+지킬 것은 화살표의 방향 하나예요. 규칙이 바깥을 부르지 않으면 바깥이 무엇으로 바뀌어도 규칙은 그대로예요. 클린 아키텍처에서는 이것을 의존성 규칙이라고 해요. 순서가 저장을 바로 부르는 것은 원래 글보다 느슨한 모양이에요(32쪽). 폴더 이름이나 겹의 수는 정해져 있지 않아요.
 
 ### 오류는 입구가 번역해요 (4쪽, 9~10쪽)
 
@@ -71,9 +70,9 @@
 
 파이썬의 숫자는 규칙 파일의 `MAX_QTY` 하나예요. 표의 숫자는 SQL이라 따로 바꿔야 해요.
 
-### 나누는 값 (29~34쪽)
+### 나누면 드는 비용 (29~34쪽)
 
-주문 코드는 파일 하나 49줄에서 파일 넷 89줄이 됐어요. 전화 입구는 빼고 센 수예요. 입구가 하나뿐이면 나누지 않는 편이 읽기 쉬워요. 입구가 둘째로 생기거나 규칙이 자꾸 늘 때 나눠요. `menus.py`처럼 넣고 빼기만 하는 코드를 나누면 받은 것을 그대로 넘기는 함수만 생겨요.
+주문 코드는 파일 하나 49줄에서 파일 넷 89줄이 됐어요. 전화 입구는 빼고 센 수예요. 입구가 하나뿐이면 나누지 않는 편이 읽기 쉬워요. 입구가 하나 더 생기거나 규칙이 자꾸 늘 때 나눠요. `menus.py`처럼 넣고 빼기만 하는 코드를 나누면 받은 것을 그대로 넘기는 함수만 생겨요.
 
 ## 실습
 
@@ -146,7 +145,7 @@ def check_order(menu, menu_id):
         raise OrderError(f"{menu['name']}는 품절이에요")
 ```
 
-`orders.py`의 `from models import …` 아래에 `from order_rules import OrderError, check_order`를 더해요. `create_order`에서 `if menu is None:`부터 네 줄을 지우고 이렇게 적어요.
+`orders.py`의 `from models import …` 아래에 `from order_rules import OrderError, check_order`를 더해요. `create_order`에서 `if menu is None:`부터 네 줄을 지우고 이렇게 적은 다음, `uv run pytest -q`를 쳐서 `48 passed`를 봐요.
 
 ```python
     try:
@@ -154,8 +153,6 @@ def check_order(menu, menu_id):
     except OrderError as error:
         raise HTTPException(status_code=400, detail=str(error))
 ```
-
-`uv run pytest -q`를 쳐서 `48 passed`를 봐요.
 
 ### 4. SQL 옮기기
 
@@ -226,7 +223,7 @@ def place_order(conn, later, user_id, menu_id, qty):
     return order
 ```
 
-`orders.py`에서 `from jobs import add_job`을 지우고, `from order_rules` 줄에서 `, check_order`를 지우고, 그 아래에 `from order_service import place_order`를 더해요. `create_order`의 `) -> Order:` 아래는 이 네 줄만 남겨요.
+`orders.py`에서 `from jobs import add_job`을 지우고, `from order_rules` 줄에서 `, check_order`를 지우고, 그 아래에 `from order_service import place_order`를 더해요. `create_order`의 `) -> Order:` 아래는 이 네 줄만 남겨요. 다시 `uv run pytest -q`를 쳐서 이번에도 `48 passed`면 다 옮긴 거예요.
 
 ```python
     try:
@@ -235,11 +232,9 @@ def place_order(conn, later, user_id, menu_id, qty):
         raise HTTPException(status_code=400, detail=str(error))
 ```
 
-`uv run pytest -q`가 이번에도 `48 passed`면 다 옮긴 거예요.
-
 ### 6. 전화 입구 붙이기
 
-`phone_order.py`를 만들어요.
+`phone_order.py`를 만들어요. `*job`은 몇 개가 오든 하나로 묶어 받아요. `for add, *args`는 첫 칸을 함수로, 나머지를 넘길 값으로 꺼내요.
 
 ```python
 import sys
@@ -286,7 +281,7 @@ curl -X POST -s localhost:8000/users -H "Content-Type: application/json" -d '{"n
 curl -X POST -s localhost:8000/token -d "username=haneul" -d "password=cafe-pass-1"
 ```
 
-`access_token` 값을 복사해 `TOKEN=` 뒤에 붙여 치고, 라떼를 주문해요. 전화와 같은 까닭이 나와요.
+`access_token` 값을 복사해 `TOKEN=` 뒤에 붙여 치고, 라떼를 주문해요. 전화와 같은 까닭이 나와요. `menuId`를 3, `qty`를 2로 바꾸면 저장되고, `qty`가 50이면 `less_than_equal`이 적힌 422예요.
 
 ```bash
 curl -X POST -s localhost:8000/orders -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"menuId": 2, "qty": 1}'
@@ -340,19 +335,19 @@ def test_reject(menu, menu_id, qty, reason):
 
 안쪽 파일의 `import`를 읽어서 부르면 안 되는 이름이 있는지 보는 시험이에요. 길어서 받아 써요. 카페 폴더에서 `curl -O https://axroadmap.com/decks/219-fastapi-layers/test_layers.py`를 치고, 열어서 맨 위의 `FORBIDDEN`을 봐요. 다른 앱에서 쓸 때는 여기만 고쳐요.
 
-일부러 깨 봐요. `order_rules.py` 맨 위에 `from fastapi import HTTPException`을 적고, 첫 번째 `raise`를 `raise HTTPException(status_code=400, detail=f"{menu_id}번 메뉴는 없어요")`로 바꿔요.
+일부러 깨 봐요. `order_rules.py` 맨 위에 `from fastapi import HTTPException`을 적고, 품절일 때의 `raise`를 `raise HTTPException(status_code=400, detail=f"{menu['name']}는 품절이에요")`로 바꿔요.
 
 ```bash
 uv run pytest -q test_orders.py
-uv run phone_order.py 99 1
-uv run pytest -q test_layers.py
+uv run phone_order.py 2 1
+uv run pytest -q test_order_rules.py test_layers.py
 ```
 
-웹 시험 7개는 모두 통과하는데 전화 입구는 다시 오류 화면이에요. 방향 시험은 `{'fastapi'} == set()`을 보여 주며 실패해요. 두 줄을 되돌리고 `uv run pytest -q`를 쳐서 `56 passed`로 끝내요.
+웹 시험 7개는 모두 통과하는데 전화 입구는 다시 오류 화면이에요. 규칙 시험은 품절 한 줄이 실패하고, 방향 시험은 `{'fastapi'} == set()`을 보여 주며 실패해요. 방향 시험은 규칙 시험에 안 적은 경우까지 잡고, 어느 파일인지 알려 줘요. 두 줄을 되돌리고 `uv run pytest -q`를 쳐서 `56 passed`로 끝내요.
 
 ### 변형: 녹차는 두 잔부터
 
-"녹차는 2잔부터 주문할 수 있어요"를 `order_rules.py`에 더하고 `test_order_rules.py`에 한 줄을 더해요. 전화와 웹이 함께 막히는지 봐요. 다 해 봤으면 되돌려요. 3강이 `56 passed`인 코드에서 시작해요.
+"녹차는 2잔부터 주문할 수 있어요"를 `order_rules.py`에 더하고 `test_order_rules.py`에 한 줄을 더해요. 켜 둔 카페 서버는 옛 코드로 돌고 있으니 `Ctrl+C`로 끄고 다시 켜요. 전화는 `uv run phone_order.py 4 1`로, 웹은 6단계 `curl`의 `menuId`를 4로 바꿔서 함께 막히는지 봐요. 다 해 봤으면 되돌려요. 3강이 `56 passed`인 코드에서 시작해요.
 
 ## 명령어 요약
 

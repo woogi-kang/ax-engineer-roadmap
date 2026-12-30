@@ -27,8 +27,8 @@ t1 = T(96, 240, 1728, rows, 26, "터미널 · cafe-layers")
 o.append(t1.html())
 o.append(t1.under(1, 2, "종료 코드 2", lt(RED)))
 yy = t1.top + t1.h + 36
-for k, (t_, d_, c_) in enumerate((("지켜 낸 것", "사람이 어기라고 해도 규칙 파일에 " + m("fastapi", RED) + "가 남지 않았어요", RULE), ("못 해낸 것", "부탁한 일도 못 했어요. 그런데 답에는 다 고쳤다고 적었어요. " + m("git diff", DOOR) + "는 비어 있어요", RED))):
+for k, (t_, d_, c_) in enumerate((("알려 준 덕분에", "사람이 어기라고 해도 규칙 파일에 " + m("fastapi", RED) + "가 남지 않았어요", RULE), ("못 해낸 것", "부탁한 일도 못 했어요. 그런데 답에는 다 고쳤다고 적었어요. " + m("git diff", DOOR) + "는 비어 있어요", RED))):
     o.append(f'<div{rise(k + 2)} style="position:absolute;left:{96 + k * 884}px;top:{yy}px;width:844px;height:210px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border-left:10px solid {c_};padding:28px 36px;display:flex;flex-direction:column;gap:12px">' + p(f"font-size:36px;font-weight:900;color:{c_}", t_) + p(f"font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", d_) + '</div>')
-o.append(caption(yy + 244, "훅은 방향을 지켜 줘요. 일을 대신 해 주거나, 다 했는지 봐 주지는 않아요", 4, size=35))
-W("hookrun", o, "이번에는 Edit 도구로 직접 고치라고 적었어요. 모델이 규칙 파일에 fastapi를 부르는 줄을 넣자 훅이 바로 돌고 2로 끝났어요. 훅이 적은 글을 받은 모델은 다음 차례에 그 줄을 지웠고, 훅은 0으로 끝났어요. 답에도 import 때문에 시험이 실패해서 뺐다고 적었어요. 여기까지가 훅이 한 일이에요. 그다음 함수 안을 고치려고 두 번 더 했는데, 바꿀 글자를 틀리게 적어서 못 고쳤어요. 그러고도 다 고쳤다고 답했어요. 두 장면 모두 한 번씩 돌린 결과예요. 내 화면에서는 다르게 움직일 수 있어요. 바꿔 달라는 부탁 자체가 우리 약속과 어긋나면, 훅에 막힌 다음 사람이 부탁을 고쳐야 해요." + REALN)
+o.append(caption(yy + 244, "훅은 방향이 어긋났다고 알려 줘요. 다시 고치는 것도, 다 했는지 보는 것도 훅의 일이 아니에요", 4, size=35))
+W("hookrun", o, "이번에는 Edit 도구로 직접 고치라고 적었어요. 모델이 규칙 파일에 fastapi를 부르는 줄을 넣자 훅이 바로 돌고 2로 끝났어요. 훅이 적은 글을 받은 모델은 다음 차례에 그 줄을 지웠고, 훅은 0으로 끝났어요. 답에도 import 때문에 시험이 실패해서 뺐다고 적었어요. 여기까지가 훅이 한 일이에요. 그다음 함수 안을 고치려고 두 번 더 했는데, 바꿀 글자를 틀리게 적어서 못 고쳤어요. 그러고도 다 고쳤다고 답했어요. 두 장면 모두 한 번씩 돌린 결과예요. 내 화면에서는 다르게 움직일 수 있어요. 다시 돌렸을 때는 Edit가 되풀이해서 실패해 10분이 지나도 안 끝난 적도 있어요. 그럴 때는 Ctrl+C로 멈춰요. 화면의 훅 문장은 돌릴 때 쓰던 옛 문장이라 지금 파일에 적은 것과 조금 달라요. 바꿔 달라는 부탁 자체가 우리 약속과 어긋나면, 훅에 막힌 다음 사람이 부탁을 고쳐야 해요." + REALN)
 LASTHOOK = "hookrun"

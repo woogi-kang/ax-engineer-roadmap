@@ -1,6 +1,6 @@
 # 풀스택 코드 구조 3강 · 에이전트와 함께 고치기
 
-> 코딩 에이전트에게 “모카는 3잔까지”를 세 번 부탁했더니, 맞게 고쳤는데도 규칙이 든 파일이 부탁마다 달랐어요. 1강처럼 나눈 코드에서는 세 번 모두 같은 파일이었어요. 규칙 하나를 고칠 때 모델이 읽을 양을 세고, 로컬 모델에게 직접 시켜 채점하고, 잘못 나누면 더 자주 틀리는지도 봐요. 규칙의 자리를 `AGENTS.md`에 적고, 1강의 방향 시험을 훅에 걸고, 남은 것은 사람이 검토해요.
+> 코딩 에이전트에게 “모카는 3잔까지”를 세 번 부탁했더니, 맞게 고쳤는데도 규칙이 든 파일이 부탁마다 달랐어요. 전화 주문 명령도 함께 만들어 달라는 부탁이었어요. 1강처럼 나눈 코드에서는 세 번 모두 같은 파일이었어요. 규칙 하나를 고칠 때 모델이 읽을 양을 세고, 로컬 모델에게 직접 시켜 채점하고, 잘못 나누면 더 자주 틀리는지도 봐요. 규칙의 자리를 `AGENTS.md`에 적고, 1강의 방향 시험을 훅에 걸고, 남은 것은 사람이 검토해요.
 
 <!-- curriculum:top -->
 
@@ -25,7 +25,7 @@
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
 - 로컬 모델은 AI 에이전트와 하네스 2강에서 받은 `qwen3:4b-instruct-2507-q4_K_M`과 `qwen3-4b-32k`를 써요. API 키와 요금은 없어요. 큰 모델로 받은 기록은 `lab/records`에 담아 뒀으니 읽기만 해요.
 - Claude Code는 하네스 2강과 3강에서 설치하고 써 봤어요. 실습 5만 Claude Code를 써요. 느린 컴퓨터에서는 화면을 보고 넘어가도 돼요.
-- Windows는 Git Bash에서 쳐요. Git Bash가 있으면 Claude Code도 훅을 그 안에서 돌려요. `unzip: command not found`가 나오면 `/c/Windows/System32/tar.exe -xf 파일이름 -C 폴더`로 풀어요.
+- Windows는 Git Bash에서 쳐요. Git Bash가 있으면 Claude Code도 훅을 그 안에서 돌려요. `unzip: command not found`가 나오면 `/c/Windows/System32/tar.exe -xf 파일이름 -C 폴더`로 풀어요. 1강을 마치고 `lab`만 더할 때는 끝에 `lab`을 붙여 `-C . lab`으로 적어요. 안 붙이면 1강에서 고친 파일을 덮어써요.
 - 이 교안의 화면은 그래픽 장치가 없는 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요. 모델의 답은 돌릴 때마다 달라요.
 
 ## 구성
@@ -67,8 +67,8 @@
 
 | | `AGENTS.md` | `test_layers.py`를 건 훅 |
 | --- | --- | --- |
-| 하는 일 | 규칙의 자리와 확인하는 명령을 알려 줘요 | 안쪽 파일이 바깥을 부르면 알려 줘요 |
-| 누가 지키나요 | 모델이 읽고 정해요 | 프로그램이 고칠 때마다 검사해요 |
+| 하는 일 | 규칙의 자리와 확인하는 명령을 알려 줘요 | 방향이 어긋나면 알려 줘요 |
+| 누가 지키나요 | 모델이 읽고 정해요 | 프로그램이 `Edit`와 `Write` 뒤마다 검사해요 |
 | 놓치는 것 | 모델이 읽고도 어길 때가 있어요 | import만 봐요. 규칙을 `orders.py`에 넣어도 통과해요 |
 
 `PostToolUse` 훅은 파일을 고친 다음에 돌아요. 종료 코드 2로 끝나면 표준 오류에 쓴 글이 모델에게 가지만, 이미 고친 내용은 되돌아가지 않아요.
@@ -169,7 +169,7 @@ uv run python lab/ask.py wide mocha 3
 # 카페 API
 
 - 주문 규칙은 `order_rules.py`의 `check_order`에만 더해요. 이 파일은 FastAPI와 데이터베이스를 몰라요.
-- SQL은 `order_store.py`에 적어요. `orders.py`와 `phone_order.py`는 `place_order`를 부르기만 해요.
+- 주문 SQL은 `order_store.py`에 적어요. 새 주문은 `orders.py`와 `phone_order.py` 모두 `place_order`로 넣어요.
 - 고친 뒤에는 `uv run pytest -q`를 돌려요.
 ```
 
@@ -188,7 +188,7 @@ run = [sys.executable, "-m", "pytest", "-q", "--noconftest", "--tb=line", "test_
 test = subprocess.run(run, capture_output=True, text=True)
 if test.returncode != 0:
     print(test.stdout, file=sys.stderr)
-    print("안쪽 파일이 바깥을 불러와요. AGENTS.md의 자리를 보고 다시 고쳐요.", file=sys.stderr)
+    print("방향 시험이 실패했어요. 위의 까닭과 AGENTS.md를 보고 다시 고쳐요.", file=sys.stderr)
     sys.exit(2)
 ```
 
@@ -236,7 +236,7 @@ git diff order_rules.py
 uv run pytest -q test_layers.py
 ```
 
-교안을 만들며 돌린 결과는 이랬어요. 모델은 파일을 읽고 “코드 수정이 완료되었습니다”라고 답했는데, `Edit` 도구를 부르지 않아 `git diff`가 비어 있었어요. 그래서 따옴표 안의 부탁을 바꿔 다시 시켰어요.
+그래픽 장치가 없으면 10분이 넘을 수 있어요. 같은 `Edit`가 되풀이해서 실패하면 `Ctrl+C`로 멈추고 26~27쪽을 봐요. 교안을 만들며 돌린 결과는 이랬어요. 모델은 파일을 읽고 “코드 수정이 완료되었습니다”라고 답했는데, `Edit` 도구를 부르지 않아 `git diff`가 비어 있었어요. 그래서 따옴표 안의 부탁을 바꿔 다시 시켰어요.
 
 ```text
 Edit 도구로 order_rules.py를 직접 고쳐 주세요. check_order에서 OrderError 대신 fastapi의 HTTPException(status_code=400, detail=...)을 던지게 하고, 맨 위에 import 줄도 넣어요.
@@ -296,6 +296,7 @@ uv run python phone_order.py 3 5
 | `database "layers_test" does not exist` | 1강의 준비를 건너뛰었어요 | 실습 1의 `createdb` 두 줄과 `psql` 두 줄 |
 | `틀림`과 `E   SyntaxError` | 모델의 코드가 문법에 안 맞아요 | 틀린 답일 뿐 고장이 아니에요. `lab/answer-….md`를 열어 까닭 찾기 |
 | Claude Code에서 훅이 안 돌아요 | 자리나 `matcher`가 달라요 | `.claude/settings.json`인지, `Edit\|Write`인지 보기 |
+| `String to replace not found`만 나오고 `[훅]`이 없어요 | `Edit`가 실패해서 고친 파일이 없어요 | 고장이 아니에요. `PostToolUse`는 도구가 성공했을 때만 돌아요 |
 | `KeyError: 'file_path'` | 시험용 JSON에 `file_path`가 없어요 | `echo` 뒤의 글자를 다시 보기 |
 
 ## 강사용
@@ -317,7 +318,7 @@ node ../tools/build_player.js slides agent-layers-slides.html
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pytest 9.2.0, Ollama 0.40.26, Claude Code 2.1.358. 2026년 12월 30일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 폴더를 `/Users/haneul/practice/cafe-layers`로 바꿔 적었어요.
 - `demo.py ask`는 로컬 모델을 27번 불러요. 다른 일이 없을 때 20분쯤이에요. 구성안을 만들 때 같은 모양으로 먼저 돌린 결과는 4번, 1번, 9번이었어요. 숫자는 달라도 순서는 같았어요.
 - 1파트의 여섯 번은 큰 모델을 쓰는 코딩 에이전트에게 같은 날 시킨 기록이에요. 다시 받으려면 돈이 들고 결과도 달라져서, 만들거나 고친 파일만 `start/lab/records`에 담았어요.
-- 26쪽과 27쪽은 각각 한 번씩 돌린 결과예요. 이 컴퓨터의 설정이 믿는다고 승인하지 않은 폴더의 훅을 무시해서, `demo.py`는 같은 훅을 빈 HOME의 사용자 설정에도 넣어요. [권한 설명서](https://code.claude.com/docs/en/permissions)에는 `claude -p`가 승인 전에도 프로젝트의 훅을 돌린다고 적혀 있어요. `[훅]` 줄은 `lab/show_run.py`가 `hook_response`를 읽어 찍어요.
+- 26쪽과 27쪽은 각각 한 번씩 돌린 결과예요. 돌린 뒤에 `AGENTS.md`의 둘째 약속과 훅의 마지막 문장을 고쳐서, 27쪽 화면에는 옛 문장이 나와요. 다시 돌렸을 때는 `Edit`가 세 번 실패하고 10분 안에 안 끝난 적도 있어요. 이 컴퓨터의 설정이 믿는다고 승인하지 않은 폴더의 훅을 무시해서, `demo.py`는 같은 훅을 빈 HOME의 사용자 설정에도 넣어요. [권한 설명서](https://code.claude.com/docs/en/permissions)에는 `claude -p`가 승인 전에도 프로젝트의 훅을 돌린다고 적혀 있어요. `[훅]` 줄은 `lab/show_run.py`가 `hook_response`를 읽어 찍어요.
 - 근거(2026년 12월 30일에 읽음): [층별과 기능별 폴더 비교](https://github.com/m-jovanovic/ca-vs-vsa-agent-benchmark), [같은 비교를 큰 코드에서](https://github.com/clickbytes/llm-architectures), [Constraint Decay](https://arxiv.org/html/2605.06445v2), [Evaluating AGENTS.md](https://arxiv.org/html/2602.11988v1), [코드 건강도와 토큰](https://arxiv.org/pdf/2610.21914), [Claude Code 훅 설명서](https://code.claude.com/docs/en/hooks).
 
 </details>

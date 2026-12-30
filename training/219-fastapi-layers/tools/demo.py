@@ -150,11 +150,13 @@ def main():
     step("t_all", "uv run pytest -q")
     good = read(os.path.join(PROJ, "order_rules.py"))
     bad = "from fastapi import HTTPException\n\n" + good.replace(
-        'raise OrderError(f"{menu_id}번 메뉴는 없어요")', 'raise HTTPException(status_code=400, detail=f"{menu_id}번 메뉴는 없어요")')
+        'raise OrderError(f"{menu[\'name\']}는 품절이에요")', 'raise HTTPException(status_code=400, detail=f"{menu[\'name\']}는 품절이에요")')
+    assert bad.count("HTTPException") == 2
     write("order_rules.py", bad)
     RES["code"]["bad/order_rules.py"] = bad
     step("t_bad_orders", "uv run pytest -q test_orders.py")
-    step("phone_bad", "uv run phone_order.py 99 1")
+    step("phone_bad", "uv run phone_order.py 2 1")
+    step("t_bad_rules", "uv run pytest -q test_order_rules.py")
     step("t_bad", "uv run pytest -q test_layers.py")
     write("order_rules.py", good)
     step("t_end", "uv run pytest -q")

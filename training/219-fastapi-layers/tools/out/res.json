@@ -25,7 +25,7 @@
   "start_tests": [
    {
     "cmd": "uv run pytest -q",
-    "out": "................................................           [100%]\n48 passed in 18.25s"
+    "out": "................................................           [100%]\n48 passed in 15.70s"
    }
   ],
   "first": [
@@ -59,19 +59,19 @@
   "t_rules": [
    {
     "cmd": "uv run pytest -q",
-    "out": "................................................           [100%]\n48 passed in 17.42s"
+    "out": "................................................           [100%]\n48 passed in 12.74s"
    }
   ],
   "t_store": [
    {
     "cmd": "uv run pytest -q",
-    "out": "................................................           [100%]\n48 passed in 16.79s"
+    "out": "................................................           [100%]\n48 passed in 14.19s"
    }
   ],
   "t_service": [
    {
     "cmd": "uv run pytest -q",
-    "out": "................................................           [100%]\n48 passed in 16.60s"
+    "out": "................................................           [100%]\n48 passed in 15.54s"
    }
   ],
   "phone": [
@@ -127,7 +127,7 @@
   "t_qty": [
    {
     "cmd": "uv run pytest -q",
-    "out": "................................................           [100%]\n48 passed in 15.44s"
+    "out": "................................................           [100%]\n48 passed in 15.11s"
    }
   ],
   "time_rules": [
@@ -139,25 +139,31 @@
   "time_orders": [
    {
     "cmd": "uv run pytest -q test_orders.py",
-    "out": ".......                                                    [100%]\n7 passed in 2.69s"
+    "out": ".......                                                    [100%]\n7 passed in 2.19s"
    }
   ],
   "t_all": [
    {
     "cmd": "uv run pytest -q",
-    "out": "........................................................   [100%]\n56 passed in 16.64s"
+    "out": "........................................................   [100%]\n56 passed in 14.45s"
    }
   ],
   "t_bad_orders": [
    {
     "cmd": "uv run pytest -q test_orders.py",
-    "out": ".......                                                    [100%]\n7 passed in 2.53s"
+    "out": ".......                                                    [100%]\n7 passed in 1.88s"
    }
   ],
   "phone_bad": [
    {
-    "cmd": "uv run phone_order.py 99 1",
-    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 26, in <module>\n    order = phone_order(int(sys.argv[1]), int(sys.argv[2]))\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 18, in phone_order\n    order = place_order(conn, later, PHONE_USER, menu_id, qty)\n  File \"/Users/haneul/practice/cafe-layers/order_service.py\", line 8, in place_order\n    check_order(menu, menu_id, qty)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/practice/cafe-layers/order_rules.py\", line 12, in check_order\n    raise HTTPException(status_code=400, detail=f\"{menu_id}번 메뉴는 없어요\")\nfastapi.exceptions.HTTPException: 400: 99번 메뉴는 없어요"
+    "cmd": "uv run phone_order.py 2 1",
+    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 26, in <module>\n    order = phone_order(int(sys.argv[1]), int(sys.argv[2]))\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 18, in phone_order\n    order = place_order(conn, later, PHONE_USER, menu_id, qty)\n  File \"/Users/haneul/practice/cafe-layers/order_service.py\", line 8, in place_order\n    check_order(menu, menu_id, qty)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/practice/cafe-layers/order_rules.py\", line 14, in check_order\n    raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\nfastapi.exceptions.HTTPException: 400: 라떼는 품절이에요"
+   }
+  ],
+  "t_bad_rules": [
+   {
+    "cmd": "uv run pytest -q test_order_rules.py",
+    "out": "..F..                                                      [100%]\n============================ FAILURES ============================\n_ test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694] _\n\nmenu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1\nreason = '라떼는 품절이에요'\n\n    @pytest.mark.parametrize(\n        \"menu, menu_id, qty, reason\",\n        [\n            (None, 99, 1, \"99번 메뉴는 없어요\"),\n            (LATTE, 2, 1, \"라떼는 품절이에요\"),\n            (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),\n            (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),\n        ],\n    )\n    def test_reject(menu, menu_id, qty, reason):\n        with pytest.raises(OrderError, match=reason):\n>           check_order(menu, menu_id, qty)\n\ntest_order_rules.py:24:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nmenu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1\n\n    def check_order(menu, menu_id, qty):\n        if menu is None:\n            raise OrderError(f\"{menu_id}번 메뉴는 없어요\")\n        if menu[\"soldOut\"]:\n>           raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\nE           fastapi.exceptions.HTTPException: 400: 라떼는 품절이에요\n\norder_rules.py:14: HTTPException\n==================== short test summary info =====================\nFAILED test_order_rules.py::test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694]\n1 failed, 4 passed in 0.03s"
    }
   ],
   "t_bad": [
@@ -169,7 +175,7 @@
   "t_end": [
    {
     "cmd": "uv run pytest -q",
-    "out": "........................................................   [100%]\n56 passed in 17.45s"
+    "out": "........................................................   [100%]\n56 passed in 15.97s"
    }
   ]
  },
@@ -193,18 +199,18 @@
   "end/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\nfrom order_rules import MAX_QTY\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=MAX_QTY)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
   "end/test_order_rules.py": "import pytest\n\nfrom order_rules import OrderError, check_order\n\nMOCHA = {\"name\": \"모카\", \"soldOut\": False}\nLATTE = {\"name\": \"라떼\", \"soldOut\": True}\n\n\ndef test_ok():\n    check_order(MOCHA, 3, 2)\n\n\n@pytest.mark.parametrize(\n    \"menu, menu_id, qty, reason\",\n    [\n        (None, 99, 1, \"99번 메뉴는 없어요\"),\n        (LATTE, 2, 1, \"라떼는 품절이에요\"),\n        (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),\n        (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),\n    ],\n)\ndef test_reject(menu, menu_id, qty, reason):\n    with pytest.raises(OrderError, match=reason):\n        check_order(menu, menu_id, qty)\n",
   "end/test_layers.py": "import ast\nfrom pathlib import Path\n\nimport pytest\n\nFORBIDDEN = {\n    \"order_rules.py\": {\"fastapi\", \"psycopg\", \"db\", \"jobs\", \"models\", \"order_store\", \"order_service\", \"orders\"},\n    \"order_store.py\": {\"fastapi\", \"jobs\", \"models\", \"order_service\", \"orders\"},\n    \"order_service.py\": {\"fastapi\", \"db\", \"models\", \"orders\"},\n}\n\n\ndef read_imports(name):\n    found = set()\n    for node in ast.walk(ast.parse(Path(name).read_text(encoding=\"utf-8\"))):\n        if isinstance(node, ast.Import):\n            found |= {alias.name.split(\".\")[0] for alias in node.names}\n        if isinstance(node, ast.ImportFrom):\n            found.add(node.module.split(\".\")[0])\n    return found\n\n\n@pytest.mark.parametrize(\"name\", FORBIDDEN)\ndef test_inside_does_not_import_outside(name):\n    assert read_imports(name) & FORBIDDEN[name] == set()\n",
-  "bad/order_rules.py": "from fastapi import HTTPException\n\nMAX_QTY = 10\n\n\nclass OrderError(Exception):\n    pass\n\n\ndef check_order(menu, menu_id, qty):\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{menu_id}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise OrderError(f\"{menu['name']}는 품절이에요\")\n    if not 1 <= qty <= MAX_QTY:\n        raise OrderError(f\"한 번에 1잔부터 {MAX_QTY}잔까지예요\")\n"
+  "bad/order_rules.py": "from fastapi import HTTPException\n\nMAX_QTY = 10\n\n\nclass OrderError(Exception):\n    pass\n\n\ndef check_order(menu, menu_id, qty):\n    if menu is None:\n        raise OrderError(f\"{menu_id}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    if not 1 <= qty <= MAX_QTY:\n        raise OrderError(f\"한 번에 1잔부터 {MAX_QTY}잔까지예요\")\n"
  },
  "facts": {
   "time_rules": [
-   0.03,
+   0.02,
    0.01,
    0.01
   ],
   "time_orders": [
-   2.65,
-   2.69,
-   2.74
+   2.21,
+   2.18,
+   2.19
   ],
   "lines": {
    "before": 49,

@@ -149,7 +149,8 @@ o.append(zone(1444, 330, 380, 330, "저장", STORE, "SQL로 메뉴를 읽고<br>
 o += [arrow(490, 560, 752, 670, DOOR, 2, 6, 24), arrow(960, 576, 960, 416, FLOW, 2, 6, 24), arrow(1164, 670, 1428, 560, FLOW, 2, 6, 24)]
 o.append(p(f"position:absolute;left:1184px;top:206px;width:560px;font-size:30px;line-height:1.45;font-weight:700;color:{RULE};word-break:keep-all", "나가는 화살표가 없어요.<br>누가 부르는지 몰라요", rise(3)))
 o.append(note_box(96, 836, 1728, "화살표는 " + b("누가 누구를 부르는지", INK) + "예요. " + b("안쪽은 바깥쪽을 몰라요.", RULE) + " 이 방향이 클린 아키텍처의 의존성 규칙이에요.", RULE, 4, 32))
-W("big", o, "오늘 만들 모양이에요. 색은 앞 장과 같아요. 가운데 초록이 규칙이고, 규칙에서 나가는 화살표가 없어요. 규칙은 자기를 웹이 부르는지 전화가 부르는지, 메뉴가 PostgreSQL에서 왔는지 몰라요. 그래서 바깥이 무엇으로 바뀌어도 그대로예요. 원래 글에는 원이 네 겹으로 그려져 있어요. 글쓴이도 겹의 수는 예시라고 적었고, 지켜야 할 것은 방향이에요. 이 과목에서는 입구, 규칙, 저장 세 칸을 두고, 셋을 차례로 부르는 순서를 작은 파일 하나로 적어요. 폴더 이름이나 겹의 수는 외우지 않아도 돼요.")
+o.append(p(f"position:absolute;left:126px;top:910px;width:1698px;font-size:28px;line-height:1.45;color:{SUB};word-break:keep-all", "순서가 저장을 바로 부르는 것은 원래 글보다 느슨한 모양이에요. 왜 여기까지만 하는지는 32쪽에서 봐요", rise(4)))
+W("big", o, "오늘 만들 모양이에요. 색은 앞 장과 같아요. 가운데 초록이 규칙이고, 규칙에서 나가는 화살표가 없어요. 규칙은 자기를 웹이 부르는지 전화가 부르는지, 메뉴가 PostgreSQL에서 왔는지 몰라요. 그래서 바깥이 무엇으로 바뀌어도 그대로예요. 원래 글에는 원이 네 겹으로 그려져 있어요. 글쓴이도 겹의 수는 예시라고 적었고, 지켜야 할 것은 방향이에요. 다만 원래 글대로라면 순서도 저장을 몰라야 해요. 우리는 순서가 저장을 바로 부르게 두고, 규칙에서 나가는 화살표만 막아요. 그 까닭은 32쪽에서 얘기해요. 이 과목에서는 입구, 규칙, 저장 세 칸을 두고, 셋을 차례로 부르는 순서를 작은 파일 하나로 적어요. 폴더 이름이나 겹의 수는 외우지 않아도 돼요.")
 
 # =====================================================================================================================
 # Part 2: the rules
@@ -181,7 +182,7 @@ o.append(caption(850, "점선은 던진 오류가 부른 쪽으로 돌아가는 
 o.append(why("규칙이 400을 말하면 전화 입구가 400을 알아들어야 해요. 새 입구마다 그 짐이 늘어요.", 4))
 W("words", o, "같은 규칙이 입구마다 다른 모양으로 전해져요. 점선은 앞 그림의 화살표와 달라요. 규칙이 누구를 부르는 게 아니라, 던진 오류가 자기를 부른 쪽으로 되돌아가는 길이에요. 웹 입구는 OrderError를 받아 400 응답으로 바꿔요. 전화 입구는 한 줄로 찍어요. 나중에 메신저 주문을 받으면 그 입구는 말풍선으로 바꾸면 돼요. 규칙은 그때도 그대로예요. 외국 손님이 여럿인 가게에서 주방은 한 가지 말만 하고, 통역은 손님을 맞는 사람이 하는 것과 비슷해요. 오른쪽 두 답은 이 강의 끝의 코드에서 받은 진짜 출력이에요." + REALN)
 
-o = [sec("swap")] + head(P2, "규칙 네 줄이 check_order 한 줄로 바뀌어요")
+o = [sec("swap")] + head(P2, "규칙 네 줄이 check_order로 옮겨 가요")
 a0 = next(k for k, l in enumerate(S0) if l.startswith("    if menu is None")) + 1
 e1 = PYED(96, 200, 1728, S0, a0, a0 + 3, 28)
 o.append(p(f"position:absolute;left:96px;top:{e1.top + e1.h + 26}px;font-size:30px;font-weight:700;color:{RULE}", "규칙을 부르고, 웹의 말로 바꾸는 일만 남아요", rise(1)))
@@ -192,9 +193,9 @@ o.append(e1.tint(None, 0, 4, RED, 0.18))
 o.append(e2.boxw(2, 1, "check_order(menu, order.menuId)", RULE))
 o.append(e2.under(3, 3, "HTTPException(status_code=400, detail=str(error))", DOOR))
 yy = e2.top + e2.h + 46
-o.append(note_box(96, yy, 830, m("except OrderError", RULE) + "<br>우리 규칙에 걸린 것만 받아요. 다른 오류는 그대로 올라가서 500이 돼요", RULE, 2, 30))
-o.append(note_box(974, yy, 850, m("str(error)", DOOR) + "<br>오류를 만들 때 적은 말이에요. “라떼는 품절이에요”가 그대로 나와요", DOOR, 3, 30))
-W("swap", o, "orders.py에서 바뀐 곳은 이 네 줄이에요. 규칙을 부르고, 걸리면 웹의 말로 바꿔서 다시 던져요. except 뒤에 OrderError라고 이름을 적는 게 중요해요. Exception이라고 넓게 적으면 데이터베이스가 꺼진 것까지 400으로 답하게 돼요. 줄 수는 줄지 않았어요. 규칙이 다른 파일로 옮겨 갔으니 오히려 늘었어요. 얻은 것은 규칙을 다른 입구도 부를 수 있다는 점이에요.")
+o.append(note_box(96, yy, 830, m("except OrderError", RULE) + "<br>규칙에 걸린 것만 받아요. 다른 오류는 그대로 500이 돼요", RULE, 2, 30))
+o.append(note_box(974, yy, 850, m("str(error)", DOOR) + "<br>오류를 만들 때 적은 말, “라떼는 품절이에요”예요", DOOR, 3, 30))
+W("swap", o, "orders.py에서 바뀐 곳은 이 네 줄이에요. 규칙을 부르고, 걸리면 웹의 말로 바꿔서 다시 던져요. except 뒤에 OrderError라고 이름을 적는 게 중요해요. Exception이라고 넓게 적으면 우리 코드의 실수까지 손님 잘못인 400으로 답하게 돼요. 줄 수는 줄지 않았어요. 규칙이 다른 파일로 옮겨 갔으니 오히려 늘었어요. 얻은 것은 규칙을 다른 입구도 부를 수 있다는 점이에요.")
 
 o = [sec("steps48")] + head(P2, "하나 옮길 때마다 테스트 48개를 돌려요")
 t1 = T(96, 196, 1200, out_rows("t_rules"), 28, "터미널 · cafe-layers")
@@ -256,7 +257,7 @@ for k, (d_, c_, t_) in enumerate((("메뉴를 읽어요", STORE, "저장"), ("�
 o.append(run_off(5))
 yy = ed.top + ed.h + 50
 o.append(note_box(96, yy, 1728, "이런 파일을 보통 " + b("서비스(service)", FLOW) + "라고 불러요. 주소도 상태 코드도 SQL도 없고, " + b("가게가 주문 하나를 처리하는 차례", FLOW) + "만 있어요.", FLOW, 5, 32))
-o.append(caption(yy + 150, "4번 줄의 later가 조금 낯설어요. 다음 장에서 봐요", 5, SUB, 32))
+o.append(caption(yy + 150, "④의 later가 조금 낯설어요. 다음 장에서 봐요", 5, SUB, 32))
 W("service", o, "네 줄이 주문 한 건의 순서예요. 메뉴를 읽고, 규칙을 보고, 저장하고, 영수증을 맡겨요. 규칙에 걸리면 check_order가 OrderError를 던지니 아래 줄은 돌지 않아요. 이 파일은 웹이 아니어도 부를 수 있어요. 다른 프로젝트에서는 service나 use case라는 이름으로 만나요. 클린 아키텍처 글의 유스케이스가 이 자리예요. 이 함수는 저장 파일과 작업 줄을 직접 불러요. 더 엄격하게 나누는 방법도 있는데 6파트에서 얘기해요.")
 
 o = [sec("later")] + head(P3, "“나중에 해 줘”를 부탁할 곳은 입구가 정해요")
@@ -289,7 +290,7 @@ o.append(t1.box(4, len(t1.lines) - 1, "48 passed", SRV))
 o.append(caption(t1.top + t1.h + 30, "초록, 갈색, 보라가 모두 제 파일로 갔어요", 4, size=36))
 W("thin", o, "create_order는 받고, 맡기고, 답하는 일만 해요. 처음에 색칠한 함수에서 초록과 갈색과 보라가 모두 나가고 파랑만 남았어요. 입구가 얇아졌다고 말하기도 해요. 매개변수는 하나도 안 바뀌었어요. FastAPI가 채워 주는 값이라 여기가 제자리예요. 테스트 48개도 그대로 통과해요. 이제 이 함수를 터미널에서 부를 까닭이 없어요. 전화 입구는 place_order를 부르면 되니까요." + TESTN)
 
-o = [sec("map", "magic")] + head(P3, "파일 네 개가 서로를 부르는 방향이에요")
+o = [sec("map", "magic")] + head(P3, "입구, 순서, 규칙, 저장이 부르는 방향이에요")
 o.append(zone(96, 330, 380, 330, "입구", DOOR, m("orders.py", DOOR) + "<br>" + m("phone_order.py", DOOR) + "<br>(이제 만들어요)", None, "z-door"))
 o.append(zone(770, 200, 380, 200, "규칙", RULE, m("order_rules.py", RULE), None, "z-rule", "#EAF5EE"))
 o.append(zone(770, 590, 380, 200, "순서", FLOW, m("order_service.py", FLOW), None, "z-flow"))

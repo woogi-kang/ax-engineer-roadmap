@@ -24,7 +24,7 @@
 - 이 과목 1~3강과 AI 에이전트와 하네스 3강(스킬과 훅)을 들었으면 돼요.
 - 3강까지 한 `~/practice/cafe-layers`와 2강의 `~/practice/next-layers`를 이어 써요. [시작 파일](./start/)에는 같은 코드와 `ask-dev.mjs`가 들어 있어요. 풀면 같은 이름의 파일을 덮어쓰니, 따로 고쳐 본 것이 있으면 먼저 커밋해요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
-- 스킬을 부르는 5단계와 9단계에는 하네스 2강에서 이어 둔 Claude Code와 `qwen3-4b-32k`를 써요. API 키는 필요 없어요. Codex나 다른 도구를 구독하고 있으면 그 도구로 해도 돼요.
+- Claude Code를 켜는 4, 5, 9단계에는 하네스 2강에서 이어 둔 Claude Code와 `qwen3-4b-32k`를 써요. API 키는 필요 없어요. Codex나 다른 도구를 구독하고 있으면 그 도구로 해도 돼요.
 - Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
 - 이 교안의 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요. 브라우저를 움직이는 `agent-browser`도 돌려 보지 않았어요.
 
@@ -47,7 +47,7 @@
 
 | 읽히는 때 | 읽히는 것 | FastAPI 0.168.3의 양 |
 | --- | --- | --- |
-| 늘 | 이름과 설명 | 18낱말 |
+| 늘 | 이름과 설명 | 19낱말 |
 | 쓸 때 | 본문 `SKILL.md` | 599낱말 |
 | 본문이 가리킬 때 | 참고 파일 9개 | 3,455낱말 |
 
@@ -58,7 +58,7 @@ FastAPI 스킬은 권하는 코드 모양을 담은 지식이에요. Next.js 스
 스킬은 글이지만 에이전트가 읽고 그대로 움직여요. 에이전트가 할 수 있는 일은 스킬도 시킬 수 있어요. 그래서 세 가지를 봐요.
 
 - **누가 썼나요?** 레포 주소가 공식 문서에 적힌 것과 같은지 봐요.
-- **무엇을 실행하라고 하나요?** 설치, 삭제, 배포 명령을 찾아요.
+- **무엇을 실행하라고 하나요?** 설치, 삭제, 배포 명령을 찾아요. 맨 위의 `allowed-tools`와 `hooks`, 본문의 `` !`명령` `` 줄, 참고 파일과 함께 든 실행 파일도 열어 봐요. `` !`명령` ``은 모델이 글을 읽기 전에 실행되고, `allowed-tools`에 적힌 도구는 묻지 않고 쓸 수 있게 돼요.
 - **무엇을 밖으로 보내나요?** 내용을 보내는 주소와 끄는 방법을 찾아요.
 
 ### 바로 가기와 복사본 (12쪽, 18쪽)
@@ -71,13 +71,13 @@ FastAPI 스킬은 권하는 코드 모양을 담은 지식이에요. Next.js 스
 
 ### 검사마다 볼 수 있는 고장이 달라요 (20~23쪽)
 
-| 일부러 낸 고장 | `tsc` | `/_next/mcp` | 개발 서버 터미널 |
+| 일부러 낸 고장 | `tsc` | `get_compilation_issues` | 개발 서버 터미널 |
 | --- | --- | --- | --- |
 | 없는 파일 불러오기 | 찾아요 | 찾아요 | 찾아요 |
 | `MenuFilter`의 `"use client"` 지우기 | 조용해요 | 찾아요 | 찾아요 |
 | `QtyButton`의 `"use client"` 지우기 | 조용해요 | 조용해요 | 찾아요 |
 
-싼 검사부터 하고, 마지막에는 화면이나 서버 기록을 봐요.
+`get_compilation_issues`는 `/_next/mcp`에서 빌드 문제를 묻는 도구예요. 화면을 그릴 때 나는 오류는 여기에 안 나와요. 싼 검사부터 하고, 마지막에는 화면이나 서버 기록을 봐요.
 
 ### 모양은 바깥쪽 일이에요 (24~28쪽)
 
@@ -128,7 +128,7 @@ readlink .claude/skills/fastapi
 
 ### 4. 목록에 있는지 보기
 
-Claude Code를 켜고 `/`를 쳐요. 하네스 2강처럼 `ollama launch claude --model qwen3-4b-32k`로 켜면 API 키가 없어도 돼요. 목록에 `/fastapi`가 보이면 나와요. 안 보이면 `--claude`를 빼먹은 거예요.
+Claude Code를 켜고 `/`를 쳐요. 하네스 2강처럼 `ollama launch claude --model qwen3-4b-32k`로 켜면 API 키가 없어도 돼요. 목록에 `/fastapi`가 보이면 `/exit`로 끝내요. 안 보이면 `--claude`를 빼먹은 거예요.
 
 ### 5. 불러 써 보기
 
@@ -182,7 +182,7 @@ npx eslint app components
 node ask-dev.mjs
 ```
 
-앞의 두 명령은 조용하고, 마지막 명령은 `문제 5개`와 파일 이름, 줄 번호를 보여 줘요. 지운 줄을 되돌리고, 이번에는 `components/QtyButton.tsx`의 첫 줄을 지워요. 화면을 새로 고치고 다시 물으면 `문제 0개`예요. `npm run dev`를 켠 터미널에는 `Attempted to call useCartStore() from the server`가 보여요. 첫 줄을 되돌리고 끝내요.
+앞의 두 명령은 조용하고, 마지막 명령은 `문제 5개`와 파일 이름, 줄 번호를 보여 줘요. 지운 줄을 되돌리고, 이번에는 `components/QtyButton.tsx`의 첫 줄을 지워요. 화면을 새로 고치고 다시 물으면 `문제 0개`예요. `npm run dev`를 켠 터미널에는 `Attempted to call useCartStore() from the server`가 보여요. 첫 줄을 되돌리고, 두 서버를 `Ctrl+C`로 꺼요.
 
 ### 8. 모양을 정하기
 
@@ -208,7 +208,7 @@ ConnDep = Annotated[Connection, Depends(get_conn, scope="function")]
 UserDep = Annotated[dict, Depends(get_user)]
 ```
 
-그다음 `auth.py`, `menus.py`, `orders.py`에서 이렇게 바꿔요. `import` 줄의 `get_conn`은 `ConnDep`으로, `orders.py`의 `get_user`는 `UserDep`으로 바뀌어요.
+`delivery.py`에도 `Annotated` import를 더해요. 그다음 다섯 파일에서 이렇게 바꿔요. `import` 줄의 `get_conn`은 `ConnDep`으로, `orders.py`의 `get_user`는 `UserDep`으로 바뀌어요.
 
 | 지금 | 바꾼 뒤 |
 | --- | --- |
@@ -216,6 +216,8 @@ UserDep = Annotated[dict, Depends(get_user)]
 | `user=Depends(get_user)` | `user: UserDep` |
 | `token=Depends(get_token)` | `token: Annotated[str, Depends(get_token)]` |
 | `form: OAuth2PasswordRequestForm = Depends()` | `form: Annotated[OAuth2PasswordRequestForm, Depends()]` |
+| `db.py`의 `turn=Depends(wait_turn, scope="function")` | `turn: Annotated[None, Depends(wait_turn, scope="function")]` |
+| `delivery.py`의 `client=Depends(get_client, scope="lifespan")` | `client: Annotated[httpx2.AsyncClient, Depends(get_client, scope="lifespan")]` |
 
 한 함수 안에서는 한꺼번에 바꿔요. `conn`만 바꾸면 `SyntaxError: parameter without a default follows parameter with a default`가 나와요. 다 바꾸고 확인해요.
 
@@ -225,7 +227,11 @@ uv run pytest -q
 git diff --stat
 ```
 
-`56 passed`이고, 바뀐 파일은 `auth.py`, `db.py`, `menus.py`, `orders.py` 네 개예요. 안쪽 세 파일은 목록에 없어요.
+`56 passed`이고, 바뀐 파일은 `auth.py`, `db.py`, `delivery.py`, `menus.py`, `orders.py` 다섯 개예요. 안쪽 세 파일은 목록에 없어요. 이쪽을 골랐으면 `AGENTS.md` 맨 아래에도 정한 것을 적어요.
+
+```md
+- 의존성은 `conn: ConnDep`처럼 `Annotated` 모양으로 적어요.
+```
 
 ### 9. 우리 스킬 쓰기
 
@@ -245,7 +251,7 @@ description: 주문을 받을지 말지 정하는 조건을 더하거나 고칠 
 4. 다른 파일은 고치지 않아요. 고쳐야 할 것 같으면 멈추고 사람에게 물어요.
 ```
 
-커밋한 다음 불러 봐요.
+커밋한 다음 불러 봐요. 3단계의 바로 가기도 함께 올라가요. 이 레포를 받은 사람은 `uv sync`를 먼저 하고, Windows에서는 3단계를 다시 해요.
 
 ```bash
 git add .
@@ -320,7 +326,7 @@ node ../tools/build_player.js slides official-skills-slides.html
 - 9단계의 기록은 `bash tools/run_rule.sh <cafe-layers 폴더> <결과 폴더>`로 받고, `RULE_OUT=<결과 폴더> DEMO=rule python3 tools/demo.py`로 옮겨 적어요.
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, library-skills 0.0.23, Node.js 26.15.1, Next.js 16.5.1, skills 1.13.1, Claude Code 2.1.358, Ollama 0.40.26. 2026년 12월 30일에 Linux에서 실행했어요. 경로는 `~/practice`, 포트는 3000으로 바꿔 적었어요.
 - 3~4쪽과 15쪽은 큰 모델을 쓰는 코딩 에이전트에게 한두 번씩 맡긴 기록이고, 13~14쪽은 4B 모델의 기록이에요. `tools/records`에 있어요. 횟수가 적어서 비율로 말하지 않아요.
-- 8단계의 1번 줄을 넣고 큰 모델에 쿠폰을 다시 맡겨 보지는 않았어요. 바꾼 파일 네 개는 `tools/style`에 있어요.
+- 8단계의 1번 줄을 넣고 큰 모델에 쿠폰을 다시 맡겨 보지는 않았어요. 바꾼 파일 다섯 개는 `tools/style`에 있어요.
 - 근거: [FastAPI의 AI 개발 문서](https://fastapi.tiangolo.com/ko/ai-development/), [Next.js 스킬](https://github.com/vercel/next.js/tree/canary/skills), [Vercel의 측정](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)을 2026년 12월 30일에 봤어요.
 
 </details>

@@ -32,7 +32,7 @@ CELLS = [
     cell("phone", "doors", "전화 입구로 주문하기", [step("phone", "uv run phone_order.py 2 1", "웹과 같은 까닭을 한 줄로 알려 줘요."), step("phone", "uv run phone_order.py 3 2"), step("phone", Q, "이번에는 작업이 1개 줄을 섰어요.")]),
     cell("fifty", "fifty", "전화로 50잔 넣어 보기", [step("fifty", "uv run phone_order.py 3 50", "규칙에 잔 수가 없어서 표의 CHECK까지 갔어요."), step("fifty_fixed", "uv run phone_order.py 3 50", "check_order에 잔 수를 더한 뒤예요.")]),
     cell("times", "fast", "규칙 시험과 웹 시험의 시간", [step("time_rules", "uv run pytest -q test_order_rules.py", "서버도 데이터베이스도 없어요."), step("time_orders", "uv run pytest -q test_orders.py", "시험마다 회원을 만들고 로그인해요.")]),
-    cell("direction", "broken", "방향을 깨 보고 되돌리기", [step("t_bad_orders", "uv run pytest -q test_orders.py", "규칙 파일에 HTTPException을 넣었는데 모두 통과해요."), step("t_bad", "uv run pytest -q test_layers.py", "방향 시험은 바로 알려 줘요."), step("t_end", T, "두 줄을 되돌린 뒤예요.")]),
+    cell("direction", "broken", "방향을 깨 보고 되돌리기", [step("t_bad_orders", "uv run pytest -q test_orders.py", "규칙 파일에 HTTPException을 넣었는데 모두 통과해요."), step("t_bad_rules", "uv run pytest -q test_order_rules.py", "품절을 적어 둔 규칙 시험은 하나 실패해요."), step("t_bad", "uv run pytest -q test_layers.py", "방향 시험은 어느 파일이 무엇을 불렀는지 알려 줘요."), step("t_end", T, "두 줄을 되돌린 뒤예요.")]),
 ]
 json.dump({"v": 1, "kind": "replay", "source": "219-fastapi-layers/tools/practice.py. 출력은 tools/demo.py가 Linux에서 실제로 실행한 결과예요.", "cells": CELLS},
           open(os.path.join(CH, "practice.json"), "w"), ensure_ascii=False, indent=1)

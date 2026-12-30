@@ -197,9 +197,9 @@
       "~/practice/cafe-layers/test_layers.py:25: AssertionError: assert {'fastapi'} == set()",
       "=============================================== short test summary info ================================================",
       "FAILED test_layers.py::test_inside_does_not_import_outside[order_rules.py] - AssertionError: assert {'fastapi'} == set()",
-      "1 failed, 2 passed in 0.02s",
+      "1 failed, 2 passed in 0.01s",
       "",
-      "안쪽 파일이 바깥을 불러와요. AGENTS.md의 자리를 보고 다시 고쳐요.",
+      "방향 시험이 실패했어요. 위의 까닭과 AGENTS.md를 보고 다시 고쳐요.",
       "2"
      ],
      "cwd": "~/practice/cafe-layers",

@@ -15,12 +15,13 @@ t = T(96, 200, 1728, [("cmd", SC["load_data"][0]["cmd"]), ("dim", "(경고 줄�
 o.append(t.html())
 o.append(t.box(1, t.find("'@/rules'"), "'@/rules'", ERR))
 o.append(bar(96, 520, 1500, f"{m('@/')}는 TypeScript와 Next.js가 아는 줄임말이에요. Node.js는 몰라요", ERR, 1, 32))
-o.append(bar(96, 620, 1500, f"고쳐도 다음 줄에서 또 막혀요. {m('getMenus')} 안에 {m('next/cache')}가 있어요", STO, 2, 32))
-o.append(caption(760, "10잔이 맞는지 확인하려고 매번 앱을 켜고, 파일에 주문을 쌓아야 해요", 3, INK, 36))
-W("cantload", o, "규칙이 맞는지 시험하려면 지금까지는 앱을 켜야 했어요. data/orders.ts를 Node.js에서 바로 불러 보면 패키지 '@/rules'를 찾을 수 없다며 멈춰요. @/는 tsconfig.json에 적은 줄임말이라 Next.js 안에서만 통해요. 이 줄을 고쳐도 다음이 있어요. addOrder가 부르는 getMenus에는 use cache와 next/cache가 들어 있어요. 저장 코드는 이렇게 Next.js에 붙어 있어요. 그런데 규칙 파일이 부르는 것은 zod 하나예요. 규칙은 밖에서 돌려 볼 수 있어요." + f" 출력은 Node.js {V['node'][1:]}에서 받았고, 앞의 경고와 뒤의 경로 줄은 줄였어요.")
+o.append(bar(96, 620, 1500, f"고쳐도 {m('./menus')}에서 또 막히고, 그다음은 {m('next/cache')}예요", STO, 2, 32))
+o.append(caption(760, "품절 검사가 여기 있을 때는 앱을 켜고 주문을 넣어 봐야 했어요", 3, INK, 36))
+W("cantload", o, "규칙이 맞는지 시험하려면 지금까지는 앱을 켜야 했어요. data/orders.ts를 Node.js에서 바로 불러 보면 패키지 '@/rules'를 찾을 수 없다며 멈춰요. @/는 tsconfig.json에 적은 줄임말이라 Next.js 안에서만 통해요. 이 줄을 고치면 확장자를 안 적은 ./menus에서 멈추고, 그것도 고치면 menus.ts의 next/cache에서 멈춰요. 저장 코드는 이렇게 Next.js에 붙어 있어요. 그런데 규칙 파일이 부르는 것은 zod 하나예요. 규칙은 밖에서 돌려 볼 수 있어요." + f" 출력은 Node.js {V['node'][1:]}에서 받았고, 앞의 경고와 뒤의 경로 줄은 줄였어요.")
 
 o = [sec("testfile")] + head(P3, "규칙 시험은 메뉴 두 줄이면 돼요")
-d = ed("rules/order.test.ts", [(1, len(TESTF))], 96, 180, 1230, 21.5, tid="tf")
+it = at(TESTF, "모두 더해")
+d = ed("rules/order.test.ts", [(1, at(TESTF, "품절이면") + 2), None, (it, len(TESTF))], 96, 180, 1230, 22, tid="tf")
 o.append(d.html())
 im = d.row(at(TESTF, "const menus"))
 o.append(d.tint(1, im, 4, RUL, 0.30))
@@ -28,10 +29,10 @@ o.append(tag(1350, d.cy(im + 1) + 10, "시험에 쓸 메뉴예요", RUL, 1, 30))
 o.append(d.boxw(2, d.row(at(TESTF, "./order.ts")), '"./order.ts"', OR))
 o.append(tag(1350, d.cy(d.row(at(TESTF, "./order.ts"))), "확장자까지 적어요", OR, 2, 30))
 o.append(tag(1350, d.cy(d.row(at(TESTF, "assert.throws"))), "OrderError가 나야 통과", INK, 3, 30))
-o.append(tag(1350, d.cy(d.row(at(TESTF, "11000"))), "5,500원 두 잔", INK, 3, 30))
-o.append(tag(1350, d.cy(d.row(at(TESTF, ".success, false"))), "받으면 실패예요", INK, 3, 30))
+o.append(tag(1350, d.cy(d.row(it + 1) + 1) + 16, "메뉴마다 10잔, 더하면 20잔", INK, 3, 30))
+o.append(tag(1350, d.cy(d.row(len(TESTF) - 1)), "받으면 실패예요", INK, 3, 30))
 o.append(why("node:test는 Node.js에 들어 있어서 설치할 것이 없어요. 타입은 Node.js가 떼고 실행해요."))
-W("testfile", o, "규칙 파일 옆에 order.test.ts를 만들어요. node:test와 node:assert는 Node.js에 들어 있는 시험 도구예요. fillItems가 메뉴 목록을 인자로 받으니, 시험에서는 라떼와 모카 두 줄을 적어서 넘기면 돼요. 데이터베이스도 JSON 파일도 필요 없어요. 불러올 때 ./order.ts처럼 확장자까지 적어요. Node.js는 파일 이름을 그대로 찾기 때문이에요. 26 버전은 타입을 스스로 떼어 내고 실행해서 따로 바꿀 필요도 없어요. 화면까지 시험하는 방법은 React와 Next.js 과목의 테스트 강의에서 다뤄요.")
+W("testfile", o, "규칙 파일 옆에 order.test.ts를 만들어요. node:test와 node:assert는 Node.js에 들어 있는 시험 도구예요. fillItems가 메뉴 목록을 인자로 받으니, 시험에서는 라떼와 모카 두 줄을 적어서 넘기면 돼요. 데이터베이스도 JSON 파일도 필요 없어요. 가격과 11잔을 보는 시험 두 개는 접었고, 전체 코드는 해설에 있어요. 불러올 때 ./order.ts처럼 확장자까지 적어요. Node.js는 파일 이름을 그대로 찾기 때문이에요. 26 버전은 타입을 스스로 떼어 내고 실행해서 따로 바꿀 필요도 없어요. 화면까지 시험하는 방법은 React와 Next.js 과목의 테스트 강의에서 다뤄요.")
 
 o = [sec("settings")] + head(P3, "설정 두 곳이 Node.js와 tsc를 맞춰요")
 dp = ed("package.json", [(1, 12)], 96, 196, 830, 24, tid="pk")
@@ -45,17 +46,17 @@ o.append(bar(96, y, 800, f"없으면 {m('Module type … is not specified')}<br>
 o.append(bar(994, y, 800, f"없으면 {m('npx tsc')}가 {m('TS5097')} 오류를 내요.<br>.ts까지 적은 import를 허락하는 줄이에요", OR, 2, 28))
 W("settings", o, "시험을 돌리기 전에 설정 두 곳을 고쳐요. package.json에는 type을 module로 적어요. 파일이 import를 쓴다는 뜻이에요. 없어도 시험은 돌지만 경고가 네 줄 나와요. scripts에는 test를 더해서 npm test로 돌려요. tsconfig.json에는 allowImportingTsExtensions를 켜요. 시험 파일에서 ./order.ts라고 확장자를 적었는데, 이 줄이 없으면 tsc가 TS5097 오류를 내요. Next.js 앱은 두 설정을 넣어도 그대로 켜지고 빌드돼요. 실습에서 직접 확인해요." + REAL + FOLD)
 
-o = [sec("run")] + head(P3, "앱을 켜지 않고 규칙 세 개를 확인했어요")
+o = [sec("run")] + head(P3, "앱을 켜지 않고 규칙 네 가지를 확인했어요")
 ls = [l for l in out_of("test_ok") if l.strip()]
 t = T(96, 200, 1060, [("cmd", "npm test")] + [("ok" if l.startswith("✔") else "dim" if l.startswith(">") else "out", l) for l in ls if not re.match(r"ℹ (suites|cancelled|skipped|todo)", l)] , 30)
 o.append(t.html())
-o.append(t.lsp(1, t.find("✔"), 3, RUL))
+o.append(t.lsp(1, t.find("✔"), 4, RUL))
 o.append(lspot_off(2))
 ms = float(re.search(r"duration_ms ([\d.]+)", SC["test_ok"][0]["out"]).group(1))
-o.append(p(f"position:absolute;left:1240px;top:230px;font-size:130px;font-weight:900;line-height:1.1;color:{RUL};white-space:nowrap", f'{ms / 1000:.1f}<span style="font-size:60px">초</span>', COUNT(2)))
+o.append(p(f"position:absolute;left:1240px;top:230px;font-size:130px;font-weight:900;line-height:1.1;color:{RUL};white-space:nowrap", f'{ms / 1000:.2f}<span style="font-size:60px">초</span>', COUNT(2)))
 o.append(p(f"position:absolute;left:1240px;top:390px;width:580px;font-size:32px;line-height:1.5;color:{INK};word-break:keep-all", "서버도, JSON 파일도,<br>FastAPI도 켜지 않았어요", rise(2)))
 o.append(caption(880, "ℹ 줄 가운데 0인 줄 네 개는 접었어요. 시간은 컴퓨터마다 달라요", None, SUB, 26))
-W("run", o, f"npm test를 치면 규칙 세 개가 통과했다고 나와요. 걸린 시간은 {ms / 1000:.1f}초예요. 앞에서는 99잔이 막히는지 보려고 앱을 켜고 장바구니를 채우고 curl을 쳤어요. 이제 규칙을 고칠 때마다 0.2초 만에 확인할 수 있어요. 물론 이 시험은 규칙만 봐요. 두 입구가 이 규칙을 정말 부르는지는 curl로 따로 확인했어요." + REAL)
+W("run", o, f"npm test를 치면 시험 네 개가 통과했다고 나와요. 걸린 시간은 {ms / 1000:.2f}초예요. 앞에서는 99잔이 막히는지 보려고 앱을 켜고 장바구니를 채우고 curl을 쳤어요. 이제 규칙을 고칠 때마다 0.2초가 안 걸려 확인할 수 있어요. 물론 이 시험은 규칙만 봐요. 두 입구가 이 규칙을 정말 부르는지는 curl로 따로 확인했어요." + REAL)
 
 o = [sec("breaktest")] + head(P3, "품절 검사를 끄면 시험이 바로 알려 줘요")
 src = [l.replace("if (menu.soldOut) {", "if (false) {") for l in RULES]
@@ -64,12 +65,12 @@ d = ed("rules/order.ts", [(n - 6, n + 4)], 96, 200, 1100, 26, src=src)
 o.append(d.html())
 o.append(d.boxw(1, d.row(n), "if (false)", ERR))
 ls = out_of("test_break")
-pick = [l for l in ls if re.match(r"[✖✔] .*ms\)$", l)][:3] + [next(l for l in ls if "AssertionError" in l).strip()]
+pick = [l for l in ls if re.match(r"[✖✔] .*ms\)$", l)][:4] + [next(l for l in ls if "AssertionError" in l).strip()]
 t = T(96, 690, 1728, [("cmd", "npm test")] + [("err" if l.startswith(("✖", "Assert")) else "ok", l) for l in pick], 26, attrs=rise(2))
 o.append(t.html())
 o.append(t.under(3, t.find("AssertionError"), "Missing expected exception", OR))
 o.append(tag(1230, d.cy(d.row(n)), "라떼를 받아 버려요", ERR, 1, 30))
-W("breaktest", o, "시험이 정말 일을 하는지 일부러 고장 내 봐요. 품절을 보는 if의 조건을 false로 바꾸면 라떼 주문을 받아 버려요. npm test가 품절이면 막아요 줄에 X를 찍고, 나와야 할 예외가 안 나왔다고 알려 줘요. 앱을 켜서 라떼를 담아 보지 않아도 알 수 있어요. 확인했으면 menu.soldOut으로 되돌려요." + REAL + " 결과에서 네 줄만 옮겼어요." + FOLD.replace(" 코드의 ⋯ 줄은 접어 둔 자리이고,", ""))
+W("breaktest", o, "시험이 정말 일을 하는지 일부러 고장 내 봐요. 품절을 보는 if의 조건을 false로 바꾸면 라떼 주문을 받아 버려요. npm test가 품절이면 막아요 줄에 X를 찍고, 나와야 할 예외가 안 나왔다고 알려 줘요. 앱을 켜서 라떼를 담아 보지 않아도 알 수 있어요. 확인했으면 menu.soldOut으로 되돌려요." + REAL + " 결과에서 다섯 줄만 옮겼어요." + FOLD.replace(" 코드의 ⋯ 줄은 접어 둔 자리이고,", ""))
 
 o = [sec("fence")] + head(P3, "규칙 파일이 부르면 안 되는 것을 ESLint에 적어요")
 af = at(LINT1, 'files: ["rules')
@@ -79,11 +80,11 @@ o.append(d.under(1, d.row(af), '"rules/**/*.ts"', RUL))
 o.append(tag(1350, d.cy(d.row(af)), "rules 폴더에만 걸어요", RUL, 1, 28))
 ig = d.row(at(LINT1, "group:"))
 o.append(d.lsp(2, ig, 1, ERR))
-o.append(tag(1350, d.cy(ig) , "Next.js, React, 다른 폴더", ERR, 2, 28))
+o.append(tag(1350, d.cy(ig), "화면, 다른 폴더, 파일", ERR, 2, 28))
 o.append(lspot_off(3))
 o.append(tag(1350, d.cy(d.row(at(LINT1, "message:"))) + 14, "걸리면 보여 줄 말", INK, 3, 28))
 o.append(why("\"규칙은 바깥을 모른다\"는 약속은 잊기 쉬워요. 적어 두면 npm run lint가 매번 봐 줘요."))
-W("fence", o, "1강에서는 파이썬 시험 하나가 order_rules.py의 import를 읽었어요. 자바스크립트에는 ESLint가 이미 있으니 규칙 하나만 더해요. no-restricted-imports는 불러오면 안 되는 이름을 적는 규칙이에요. files에 rules 폴더를 적어서 다른 폴더에는 걸리지 않아요. group에는 next, react, 그리고 @/와 ../로 시작하는 것을 모두 적었어요. 같은 폴더의 ./order.ts는 부를 수 있어요. message에 까닭을 적어 두면 처음 보는 사람도 왜 막혔는지 알아요. ESLint는 create-next-app이 이미 넣어 두었어요.")
+W("fence", o, "1강에서는 파이썬 시험 하나가 order_rules.py의 import를 읽었어요. 자바스크립트에는 ESLint가 이미 있으니 규칙 하나만 더해요. no-restricted-imports는 불러오면 안 되는 이름을 적는 규칙이에요. files에 rules 폴더를 적어서 다른 폴더에는 걸리지 않아요. group에는 next와 react, @/와 ../로 시작하는 다른 폴더, 파일을 읽는 fs를 적었어요. 여기 적은 이름만 막으니, 데이터베이스 도구를 새로 깔면 그 이름도 더해요. 같은 폴더의 ./order.ts는 부를 수 있어요. message에 까닭을 적어 두면 처음 보는 사람도 왜 막혔는지 알아요. ESLint는 create-next-app이 이미 넣어 두었어요.")
 
 o = [sec("breaklint")] + head(P3, "next/cache를 부르는 순간 규칙은 다시 Next.js에 묶여요")
 ls = out_of("lint_bad")
@@ -95,8 +96,8 @@ e2 = next(l for l in ls2 if l.startswith("Error [ERR"))
 y = t.y + t.h + 50
 t2 = T(96, y, 1728, [("cmd", "npm test"), ("dim", "(앞 줄은 줄였어요)"), ("err", e2), ("dim", "(아래 줄은 줄였어요)")], 26, attrs=rise(2), min_fs=26)
 o.append(t2.html())
-o.append(caption(t2.y + t2.h + 40, "ESLint는 까닭을 말해 주고, 시험은 아예 시작하지 못해요. 두 군데서 걸려요", 3, INK, 32))
-W("breaklint", o, "약속을 어겨 봐요. 주문이 들어오면 화면 캐시도 비우고 싶어서 규칙 파일 맨 위에 next/cache를 불렀다고 해요. ESLint가 우리가 적은 말 그대로 규칙은 화면과 저장을 몰라요라고 알려 줘요. npm test는 Next.js 밖에서 next/cache를 찾지 못해 시작도 못 해요. 캐시를 비우는 일은 입구인 actions.ts가 하면 돼요. 확인했으면 더한 줄을 지워요. ../data/menus를 불러도 같은 오류가 나와요." + REAL)
+o.append(caption(t2.y + t2.h + 40, "이번에는 시험도 멈췄지만, 늘 막아 주는 것은 ESLint예요", 3, INK, 32))
+W("breaklint", o, "약속을 어겨 봐요. 주문이 들어오면 화면 캐시도 비우고 싶어서 규칙 파일 맨 위에 next/cache를 불렀다고 해요. ESLint가 우리가 적은 말 그대로 규칙은 화면과 저장을 몰라요라고 알려 줘요. npm test도 멈춰요. Node.js가 확장자 없는 next/cache를 찾지 못해서예요. next/cache.js라고 적으면 시험은 통과해 버려요. 그래서 시험이 아니라 ESLint에 맡겨요. 캐시를 비우는 일은 입구인 actions.ts가 하면 돼요. 확인했으면 더한 줄을 지워요. ../data/menus를 불러도 같은 오류가 나와요." + REAL)
 
 # =====================================================================================================================
 # part 4
@@ -149,7 +150,7 @@ o.append(tag(1350, d.cy(i + 1), "API의 메뉴를<br>우리 메뉴로 바꿔요"
 o.append(why("주소는 .env.local의 CAFE_API_URL에 있어요. 배포한 곳에서는 주소만 바꿔 적으면 돼요."))
 W("swap", o, "data/menus.ts를 고쳐요. getMenus라는 이름과 Menu 배열을 돌려준다는 약속은 그대로 둬요. readFile로 JSON을 읽던 자리에서 카페 API에 fetch로 물어요. use cache와 cacheTag도 그대로라서 메뉴 화면의 캐시는 전처럼 돌아요. 위쪽의 toMenu는 API가 준 메뉴를 우리 앱의 메뉴로 바꾸는 함수예요. 왜 필요한지는 다음 장에서 봐요. 바깥에서 온 모양을 안쪽 모양으로 바꾸는 일은 이렇게 경계에서 한 번만 해요." + FOLD)
 
-o = [sec("image")] + head(P4, "사진 칸이 없다는 것은 tsc가 찾아요")
+o = [sec("image")] + head(P4, "빠진 사진 칸은 tsc가 찾아 줘요")
 ls = out_of("tsc_image")
 t = T(96, 196, 1728, [("cmd", "npx tsc --noEmit")] + [("err", l) for l in ls], 26, min_fs=26, title="터미널 · return menus;라고만 적었을 때")
 o.append(t.html())
@@ -166,7 +167,7 @@ o.append(arrow(420 + 1.5 * W1, y + 92, 420 + 1.5 * W1, y + 190, GRAY, 2, 5, 18))
 o.append(label(500 + 1.5 * W1, y + 142, "toMenu", OR, 2, 28, True))
 o.append(tag(1470, y + 242, "사진은 우리 앱에 있어요", ERR, 2, 28))
 o.append(caption(y + 330, "번호를 보고 /images/mocha.jpg 같은 주소를 붙여 주면 tsc가 조용해져요", 3, INK, 32))
-W("image", o, "API가 준 메뉴를 그대로 돌려주면 어떻게 될까요? tsc가 Menu에는 image가 있어야 하는데 없다고 알려 줘요. 카페 API의 표에는 사진 칸이 없어요. 사진은 이 앱의 public/images에 있으니, toMenu가 번호를 보고 사진 주소를 붙여요. 타입을 손으로 적었다면 이 차이를 화면이 깨진 뒤에 알았을 거예요. 타입은 만들 때의 모양을 알려 줄 뿐, 실행할 때 정말 그런 값이 왔는지까지 보지는 않아요. 두 앱을 함께 만들지 않는다면 zod로도 검사해요." + REAL)
+W("image", o, "API가 준 메뉴를 그대로 돌려주면 어떻게 될까요? tsc가 Menu에는 image가 있어야 하는데 없다고 알려 줘요. 카페 API의 표에는 사진 칸이 없어요. 사진은 이 앱의 public/images에 있으니, toMenu가 번호를 보고 사진 주소를 붙여요. 타입을 손으로 적었다면 이 차이를 화면이 깨진 뒤에 알았을 거예요. 타입은 만들 때의 모양을 알려 줄 뿐, 실행할 때 정말 그런 값이 왔는지까지 보지는 않아요. 두 앱을 함께 만들지 않는다면 zod로도 검사해요." + REAL + " 이때는 옛 코드가 파일에 아직 남아 있어서 줄 번호가 앞 장보다 커요.")
 
 o = [sec("proof")] + head(P4, "카페 API에서 값을 바꾸면 주문 합계도 바뀌어요")
 pr = SC["price"]
@@ -214,7 +215,7 @@ t = T(96, d.top + d.h + 50, 1300, [("err", err.strip()), ("out", re.sub(r" \(.*"
 o.append(t.html())
 o.append(tag(1430, t.cy(0), "까닭이 바로 보여요", OR, 2, 30))
 o.append(bar(96, t.y + t.h + 60, 1600, "메뉴 고치기는 카페 API에서 관리자로 로그인해야 해요. 이 앱에 로그인을 붙일 때 두 함수를 마저 옮겨요", INK, 3, 30))
-W("closed", o, "카페 API에서 메뉴를 고치려면 관리자 로그인이 필요해요. 오늘은 거기까지 가지 않으니 addMenu와 toggleMenuSoldOut이 오류를 던지게 해요. 품절 버튼을 누르면 화면은 오류를 보여 주고, 개발 서버에는 3번 메뉴의 품절은 카페 API에서 바꿔요라고 나와요. 되는 척하는 버튼보다 멈추는 버튼이 나아요. 손님에게 보이는 앱이라면 버튼도 숨겨요. data/menus.json은 이제 아무도 읽지 않으니 지워도 돼요." + REAL)
+W("closed", o, "카페 API에서 메뉴를 고치려면 관리자 로그인이 필요해요. 오늘은 거기까지 가지 않으니 addMenu와 toggleMenuSoldOut이 오류를 던지게 해요. 품절 버튼을 누르면 화면에는 서버에 저장하지 못해서 되돌렸어요라고 나오고, 개발 서버에는 3번 메뉴의 품절은 카페 API에서 바꿔요라고 나와요. 되는 척하는 버튼보다 멈추는 버튼이 나아요. 손님에게 보이는 앱이라면 버튼도 숨겨요. data/menus.json은 이제 아무도 읽지 않으니 지워도 돼요." + REAL + " 오류의 나머지 줄과 걸린 시간은 줄였어요.")
 
 o = [sec("status")] + head(P4, "같은 상태를 두 앱이 다르게 불러요")
 SA = CODE["status"].rstrip("\n").split("\n")
@@ -228,8 +229,8 @@ t = T(96, d.top + d.h + 36, 1728, [("cmd", "npx tsc --noEmit")] + [("err", l) fo
 o.append(t.html())
 o.append(t.box(1, t.find("Type '\"준비 중\"'"), "'\"준비 중\"'", ERR))
 o.append(bar(96, t.y + t.h + 34, 1728, f"고치기: {m('return status === \"준비 중\" ? \"접수\" : status;', RUL)}", RUL, 2, 28))
-o.append(caption(t.y + t.h + 110, "확인했으면 이 파일은 지워요. 주문을 옮기는 날 다시 만들어요", 3, INK, 32))
-W("status", o, "메뉴 다음으로 주문을 옮긴다면 무엇이 걸릴까요? 상태의 이름이 달라요. 우리 앱은 새 주문을 준비 중이라고 부르고, 카페 API는 접수라고 불러요. 두 타입을 이어 보면 tsc가 준비 중은 접수나 완료가 아니라고 알려 줘요. 사진처럼 경계에서 말을 바꾸는 함수를 두면 돼요. 오늘은 주문을 옮기지 않으니 이 파일은 확인만 하고 지워요. 아직 부르는 곳이 없는 코드를 미리 만들어 두면, 다음 사람은 이게 쓰이는 줄 알아요. 주문까지 옮기려면 로그인이 필요하고, 카페 API는 메뉴를 한 번에 하나씩 받아서 고칠 것이 더 많아요." + REAL)
+o.append(caption(t.y + t.h + 110, "오늘은 눈으로만 봐요. 이 파일은 주문을 옮기는 날 만들어요", 3, INK, 32))
+W("status", o, "메뉴 다음으로 주문을 옮긴다면 무엇이 걸릴까요? 상태의 이름이 달라요. 우리 앱은 새 주문을 준비 중이라고 부르고, 카페 API는 접수라고 불러요. 두 타입을 이어 보면 tsc가 준비 중은 접수나 완료가 아니라고 알려 줘요. 사진처럼 경계에서 말을 바꾸는 함수를 두면 돼요. 오늘은 주문을 옮기지 않으니 이 파일은 화면으로만 보고 실습에서는 만들지 않아요. 아직 부르는 곳이 없는 코드를 미리 만들어 두면, 다음 사람은 이게 쓰이는 줄 알아요. 주문까지 옮기려면 로그인이 필요하고, 카페 API는 메뉴를 한 번에 하나씩 받아서 고칠 것이 더 많아요." + REAL)
 
 # =====================================================================================================================
 # part 5
@@ -237,15 +238,15 @@ W("status", o, "메뉴 다음으로 주문을 옮긴다면 무엇이 걸릴까�
 o = [sec("owner")] + head(P5, "주문을 저장하는 앱이 규칙의 주인이에요")
 o.append(table(96, 200, 1728, [("무엇", 440), ("지금", 620), ("주문까지 카페 API로 옮기면", 668)],
                [["10잔이 넘으면 막는 곳", "Next.js 서버의 " + m("rules/order.ts", RUL), "FastAPI의 " + m("order_rules.py", RUL)],
-                ["화면의 검사", "손님을 돕는 용도", "손님을 돕는 용도"],
+                ["Next.js의 검사", "받을지 정해요", "손님이 빨리 알게 돕는 용도"],
                 ["말을 바꾸는 자리", m("data/menus.ts", STO) + "의 메뉴", m("data/", STO) + "의 메뉴, 주문, 상태"],
                 ["10이라는 숫자", "두 앱에 하나씩 적혀 있어요", "FastAPI의 것이 기준이에요"]],
                30, 118, rattrs={k: rise(k + 1) for k in range(4)}))
-o.append(caption(800, "두 앱이 같은 규칙을 적게 되면, 누가 정하는지부터 정해요", 4, RUL, 36))
-W("owner", o, "1강의 FastAPI에도 MAX_QTY = 10이 있고, 오늘 만든 rules/order.ts에도 있어요. 한 앱 안에서는 한 번만 적게 됐지만 앱이 둘이라 두 번이에요. 지금은 주문을 Next.js가 저장하니까 rules/order.ts가 주인이에요. 주문까지 카페 API로 옮기면 저장하는 쪽인 FastAPI가 주인이 돼요. 그때 Next.js의 검사는 손님이 빨리 알게 돕는 용도로 남아요. 숫자가 달라지면 화면은 되고 서버는 안 되는 주문이 생기니, 서버의 답을 화면에 그대로 보여 주는 길은 꼭 남겨 둬요.")
+o.append(caption(800, "두 앱이 같은 규칙을 적게 되면, 어느 앱이 주인인지부터 정해요", 4, RUL, 36))
+W("owner", o, "1강의 FastAPI에도 MAX_QTY = 10이 있고, 오늘 만든 rules/order.ts에도 있어요. 한 앱 안에서는 한 번만 적게 됐지만 앱이 둘이라 두 번이에요. 지금은 주문을 Next.js가 저장하니까 rules/order.ts가 주인이에요. 주문까지 카페 API로 옮기면 저장하는 쪽인 FastAPI가 주인이 돼요. 그때 Next.js의 검사는 손님이 빨리 알게 돕는 용도로 남아요. 숫자가 달라지면 Next.js는 되고 FastAPI는 안 되는 주문이 생기니, FastAPI의 답을 화면에 그대로 보여 주는 길은 꼭 남겨 둬요.")
 
 o = [sec("cost")] + head(P5, "얻은 것과 낸 것을 나란히 놓아요")
-GOT = [("규칙을 고칠 곳", "2곳", "1곳"), ("규칙 확인", "앱 켜고 주문", "0.2초"), ("저장을 바꿀 때 고친 파일", "", "1개")]
+GOT = [("규칙을 고칠 곳", "2곳", "1곳"), ("규칙 확인", "앱 켜고 주문", "0.2초"), ("저장을 바꿀 때 고친 파일<br>(data/를 나눠 둔 덕분)", "", "1개")]
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:36px;font-weight:900;color:{RUL}", "얻은 것"))
 o.append(p(f"position:absolute;left:1010px;top:200px;font-size:36px;font-weight:900;color:{COST}", "낸 것", fade(4)))
 for k, (a_, b_, c_) in enumerate(GOT):
@@ -260,7 +261,7 @@ for k, (a_, b_) in enumerate(PAY):
     o.append(f'<div{rise(4)}{DELAY(k * 90)} style="position:absolute;left:1010px;top:{y}px;width:814px;height:160px;border-top:2px solid {LINE};display:flex;flex-direction:column;justify-content:center;gap:8px">'
              + p(f"font-size:32px;font-weight:900;color:{COST}", a_) + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", b_) + '</div>')
 o.append(caption(890, "입구가 하나뿐이고 규칙도 없다면 낸 것만 남아요", 5, INK, 34))
-W("cost", o, "나누기는 공짜가 아니에요. 규칙을 고칠 곳이 두 곳에서 한 곳이 됐고, 0.2초 만에 확인할 수 있고, 메뉴 저장을 옮길 때 파일 하나만 고쳤어요. 대신 주문 하나를 이해하려면 actions.ts, rules/order.ts, data/orders.ts를 차례로 열어야 해요. 앱마다 모양이 달라 바꿔 주는 코드도 생겼어요. 방향을 지키려고 ESLint 설정과 시험도 더했어요. 이 비용은 나누는 순간 바로 내고, 이득은 고칠 일이 생길 때 돌아와요.")
+W("cost", o, "나누기는 공짜가 아니에요. 규칙을 고칠 곳이 두 곳에서 한 곳이 됐고, 0.2초 만에 확인할 수 있고, 메뉴 저장을 옮길 때 파일 하나만 고쳤어요. 마지막 것은 Next.js 과목에서 이미 모든 화면이 getMenus를 부르게 해 둔 덕분이에요. 대신 주문 하나를 이해하려면 actions.ts, rules/order.ts, data/orders.ts를 차례로 열어야 해요. 앱마다 모양이 달라 바꿔 주는 코드도 생겼어요. 방향을 지키려고 ESLint 설정과 시험도 더했어요. 이 비용은 나누는 순간 바로 내고, 이득은 고칠 일이 생길 때 돌아와요.")
 
 o = [sec("dont")] + head(P5, "나누지 않고 그대로 둔 곳도 있어요")
 o.append(table(96, 200, 1728, [("이런 코드", 560), ("오늘 둔 자리", 560), ("언제 옮기나요", 608)],
@@ -301,16 +302,18 @@ Q = [("입구", ENT, ["app/cart/actions.ts", "app/api/orders/route.ts", "app/men
      ("저장", STO, ["data/orders.ts", "data/menus.ts", "lib/cafe-api.d.ts"], "읽고 쓰기, 말 바꾸기")]
 for k, (n_, c, fl, s_) in enumerate(Q):
     x = 96 + k * 630
-    o.append(f'<div style="position:absolute;left:{x}px;top:200px;width:468px;height:360px;box-sizing:border-box;border-radius:20px;background:{"#EEF7F1" if k == 1 else "#FFFFFF"};border:4px solid {c};padding:30px 32px;display:flex;flex-direction:column;gap:16px">'
+    o.append(f'<div style="position:absolute;left:{x}px;top:190px;width:468px;height:330px;box-sizing:border-box;border-radius:20px;background:{"#EEF7F1" if k == 1 else "#FFFFFF"};border:4px solid {c};padding:30px 32px;display:flex;flex-direction:column;gap:16px">'
              + p(f"font-size:42px;font-weight:900;color:{c}", n_) + p(f"font-size:26px;color:{INK}", s_) + "".join(p(f"font-family:{MONO};font-size:25px;font-weight:700;color:{SUB}", f_) for f_ in fl) + '</div>')
 o.append(arrow(572, 380, 718, 380, INK, None, 6, 22))
 o.append(arrow(1348, 380, 1202, 380, INK, None, 6, 22))
+o.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{GRAY}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M330,528 L330,572 L1590,572 L1590,534"/><path d="M1578,548 L1590,530 L1602,548"/></g></svg>')
+o.append(label(960, 572, "규칙에서 나가는 화살표는 없어요", RUL, None, 28))
 Z = [("바꿔 보기", "MAX_QTY를 12로 바꾸고 npm test가 어디서 걸리는지 봐요"), ("지키기", "규칙을 고치면 npm test와 npm run lint를 돌려요"), ("다음 강의", "에이전트에게 이 구조를 알려 주고 규칙을 고치게 해요")]
 for k, (a_, b_) in enumerate(Z):
     y = 620 + k * 100
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:92px;border-top:2px solid {LINE};display:flex;flex-direction:row;align-items:center">'
              + p(f"width:260px;flex:none;font-size:32px;font-weight:900;color:{RC}", a_) + p(f"font-size:32px;color:{INK}", b_) + '</div>')
-W("recap", o, "오늘은 같은 앱의 파일 자리를 바꿨어요. 입구는 받은 것을 꺼내고 답을 만들고, 규칙은 10잔과 품절과 합계를 정하고, 저장은 읽고 쓰면서 바깥의 말을 우리 말로 바꿔요. 화살표는 모두 규칙을 향해요. 끝나기 전에 MAX_QTY를 12로 바꾸고 npm test를 돌려 봐요. 11잔은 막아요 시험이 실패해요. 규칙이 바뀌었으니 시험의 숫자도 함께 고쳐야 해요. 다음 강의에서는 코딩 에이전트에게 규칙의 자리를 알려 주고, 고친 뒤에 방향 시험이 저절로 돌게 해요.")
+W("recap", o, "오늘은 같은 앱의 파일 자리를 바꿨어요. 입구는 받은 것을 꺼내고 답을 만들고, 규칙은 10잔과 품절과 합계를 정하고, 저장은 읽고 쓰면서 바깥의 말을 우리 말로 바꿔요. 입구가 저장을 부르기도 하지만, 규칙에서 나가는 화살표는 하나도 없어요. 끝나기 전에 MAX_QTY를 12로 바꾸고 npm test를 돌려 봐요. 11잔은 막아요 시험이 실패해요. 규칙이 바뀌었으니 시험의 숫자도 함께 고쳐야 해요. 다음 강의에서는 코딩 에이전트에게 규칙의 자리를 알려 주고, 고친 뒤에 방향 시험이 저절로 돌게 해요.")
 
 # ---------- toc and deck.json ----------
 FIRST = ["onedoor", "doors", "cantload", "callers", "owner"]

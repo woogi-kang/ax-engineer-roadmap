@@ -51,7 +51,7 @@
      "cmd": "uv run pytest -q",
      "out": [
       "................................................           [100%]",
-      "48 passed in 17.42s"
+      "48 passed in 12.74s"
      ],
      "cwd": "~/practice/cafe-layers",
      "note": "웹 손님이 받는 답은 그대로예요."
@@ -145,7 +145,7 @@
      "cmd": "uv run pytest -q test_orders.py",
      "out": [
       ".......                                                    [100%]",
-      "7 passed in 2.69s"
+      "7 passed in 2.19s"
      ],
      "cwd": "~/practice/cafe-layers",
      "note": "시험마다 회원을 만들고 로그인해요."
@@ -162,10 +162,53 @@
      "cmd": "uv run pytest -q test_orders.py",
      "out": [
       ".......                                                    [100%]",
-      "7 passed in 2.53s"
+      "7 passed in 1.88s"
      ],
      "cwd": "~/practice/cafe-layers",
      "note": "규칙 파일에 HTTPException을 넣었는데 모두 통과해요."
+    },
+    {
+     "cmd": "uv run pytest -q test_order_rules.py",
+     "out": [
+      "..F..                                                      [100%]",
+      "============================ FAILURES ============================",
+      "_ test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694] _",
+      "",
+      "menu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1",
+      "reason = '라떼는 품절이에요'",
+      "",
+      "    @pytest.mark.parametrize(",
+      "        \"menu, menu_id, qty, reason\",",
+      "        [",
+      "            (None, 99, 1, \"99번 메뉴는 없어요\"),",
+      "            (LATTE, 2, 1, \"라떼는 품절이에요\"),",
+      "            (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),",
+      "            (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),",
+      "        ],",
+      "    )",
+      "    def test_reject(menu, menu_id, qty, reason):",
+      "        with pytest.raises(OrderError, match=reason):",
+      ">           check_order(menu, menu_id, qty)",
+      "",
+      "test_order_rules.py:24:",
+      "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _",
+      "",
+      "menu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1",
+      "",
+      "    def check_order(menu, menu_id, qty):",
+      "        if menu is None:",
+      "            raise OrderError(f\"{menu_id}번 메뉴는 없어요\")",
+      "        if menu[\"soldOut\"]:",
+      ">           raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")",
+      "E           fastapi.exceptions.HTTPException: 400: 라떼는 품절이에요",
+      "",
+      "order_rules.py:14: HTTPException",
+      "==================== short test summary info =====================",
+      "FAILED test_order_rules.py::test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694]",
+      "1 failed, 4 passed in 0.03s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "품절을 적어 둔 규칙 시험은 하나 실패해요."
     },
     {
      "cmd": "uv run pytest -q test_layers.py",
@@ -191,13 +234,13 @@
       "1 failed, 2 passed in 0.03s"
      ],
      "cwd": "~/practice/cafe-layers",
-     "note": "방향 시험은 바로 알려 줘요."
+     "note": "방향 시험은 어느 파일이 무엇을 불렀는지 알려 줘요."
     },
     {
      "cmd": "uv run pytest -q",
      "out": [
       "........................................................   [100%]",
-      "56 passed in 17.45s"
+      "56 passed in 15.97s"
      ],
      "cwd": "~/practice/cafe-layers",
      "note": "두 줄을 되돌린 뒤예요."

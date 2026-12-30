@@ -144,18 +144,18 @@ W("rules1", o, "새 폴더 rules에 order.ts를 만들고 초록 줄을 옮겨�
 
 o = [sec("rules2")] + head(P2, "10이라는 숫자는 이제 한 번만 적혀 있어요")
 z2 = at(RULES, "export class OrderError") - 2
-d = ed("rules/order.ts", [(1, 3), None, (13, z2)], 96, 190, 1180, 24, tid="r2")
+d = ed("rules/order.ts", [(1, 3), None, (13, z2)], 96, 180, 1180, 21, tid="r2")
 o.append(d.html())
 o.append(d.boxw(1, d.row(at(RULES, "MAX_QTY = 10")), "MAX_QTY = 10", RUL))
 o.append(tag(1310, d.cy(d.row(at(RULES, "MAX_QTY = 10"))), "바꿀 곳은 이 줄이에요", RUL, 1, 30))
-iq = d.row(at(RULES, "max(MAX_QTY"))
-o.append(d.tint(2, iq, 1, RUL, 0.32))
-o.append(tag(1310, d.cy(iq), "두 입구가 함께 쓸 검사예요", RUL, 2, 30))
+iq = d.row(at(RULES, "(lines) => lines.reduce"))
+o.append(d.tint(2, iq - 1, 4, RUL, 0.32))
+o.append(tag(1310, d.cy(iq) + 14, "장바구니에는 메뉴가 여러 개라<br>잔 수를 더해서 봐요", RUL, 2, 30, w=520))
 im = d.row(at(RULES, "qtyMessage ="))
 o.append(tag(1310, d.cy(im), "문구에도 숫자를 넣어 줘요", RUL, 2, 30))
 o.append(tag(1310, d.cy(d.row(at(RULES, "import { z }"))), "zod는 불러도 돼요", GRAY, 3, 28))
 o.append(why("zod는 값의 모양을 검사하는 도구예요. 화면도 저장도 아니라서 규칙 파일이 불러도 어디서나 돌아요."))
-W("rules2", o, "같은 파일의 위쪽이에요. 두 벌이던 OrderSchema를 한 벌로 옮기고, 10은 MAX_QTY로 이름을 붙였어요. 문구도 이 이름을 써서 만들어요. 그래서 12잔으로 늘릴 때 고칠 곳은 한 줄이에요. zod를 부르는 것은 괜찮을까요? 규칙 파일이 피해야 하는 것은 next, 화면, 저장이에요. zod는 값의 모양을 검사하는 도구라 Next.js가 없어도 돌아요. 1강의 order_rules.py는 라이브러리를 하나도 안 썼어요. 여기서는 zod 하나를 허락하기로 정한 거예요." + FOLD)
+W("rules2", o, "같은 파일의 위쪽이에요. 두 벌이던 OrderSchema를 한 벌로 옮기고, 10은 MAX_QTY로 이름을 붙였어요. 문구도 이 이름을 써서 만들어요. 그래서 12잔으로 늘릴 때 고칠 곳은 한 줄이에요. 옮기면서 하나를 고쳤어요. 장바구니에 적었던 max(10)은 메뉴 하나의 잔 수만 봐서, 모카 10잔과 아메리카노 10잔을 함께 담으면 20잔이 들어왔어요. 그래서 refine으로 모든 메뉴의 잔 수를 더해서 봐요. refine은 우리가 적은 조건이 참이 아니면 뒤의 문구를 돌려주는 zod 함수예요. 규칙이 한 곳에 있으니 이런 빈틈도 한 번만 고치면 돼요. zod를 부르는 것은 괜찮을까요? 규칙 파일이 피해야 하는 것은 next, 화면, 저장이에요. zod는 값의 모양을 검사하는 도구라 Next.js가 없어도 돌아요. 1강의 order_rules.py는 라이브러리를 하나도 안 썼어요. 여기서는 zod 하나를 허락하기로 정한 거예요." + FOLD)
 
 o = [sec("thin")] + head(P2, "옮긴 자리에는 부르는 줄만 남아요")
 a2 = at(ORD1, "export async function addOrder"); z3 = at(ORD1, "export async function updateOrderStatus") - 2
@@ -189,7 +189,7 @@ o.append(nbox(610, 660, 700, 150, "rules/order.ts", RUL, "MAX_QTY = 10", 2, tid=
 o.append(arrow(511, 472, 740, 652, ENT, 2, 6, 20))
 o.append(arrow(1409, 480, 1180, 652, ENT, 2, 6, 20))
 o.append(caption(890, "조금 전에 201이던 주문이에요. 두 답이 같은 파일에서 나왔어요", 3, RUL, 34))
-W("both", o, "조금 전과 같은 주문 두 개를 다시 보내요. 장바구니는 그대로 막고, 201을 돌려주던 주문 API도 이제 400이에요. 두 입구가 rules/order.ts의 OrderSchema 하나를 부르기 때문이에요. 2잔 주문은 여전히 201로 들어와요. 실습에서는 11잔과 2잔, 품절인 라떼도 보내 봐요." + REAL + CART)
+W("both", o, "조금 전과 같은 주문 두 개를 다시 보내요. 장바구니는 그대로 막고, 201을 돌려주던 주문 API도 이제 400이에요. 두 입구가 rules/order.ts의 OrderSchema 하나를 부르기 때문이에요. 2잔 주문은 여전히 201로 들어와요. 모카 10잔과 아메리카노 10잔을 함께 넣은 20잔도 두 길에서 모두 막혀요. 실습에서는 2잔과 품절인 라떼도 보내 봐요." + REAL + CART)
 
 o = [sec("words")] + head(P2, "규칙은 하나, 말하는 방법은 입구마다 달라요")
 a3 = at(ACT1, "if (!result.success)"); a4 = at(ROUTE1, "if (!result.success)")
@@ -218,5 +218,5 @@ o.append(nbox(1264, 700, 560, 180, "Next 서버", INK, "주문을 받을지 정�
 o.append(nbox(770, 720, 380, 140, "rules/order.ts", RUL, None, 2, fs=32, mono=True, fill="#EEF7F1"))
 o.append(arrow(666, 790, 760, 790, ENT, 2, 5, 18))
 o.append(arrow(1254, 790, 1160, 790, INK, 3, 5, 18))
-o.append(caption(930, "화면의 검사는 손님을 돕는 용도예요. curl처럼 화면을 안 거치는 주문은 서버만 막을 수 있어요", 4, INK, 32))
-W("screen", o, "CartList는 use client가 붙은 화면 조각이에요. 여기서 합계를 내던 reduce도 sumItems로 바꿨어요. 규칙 파일이 next나 파일 시스템을 부르지 않아서 브라우저에서도 그대로 돌아요. 그러면 검사를 화면에서만 하면 될까요? 아니에요. 아까 99잔은 화면을 거치지 않고 들어왔어요. 화면의 계산과 검사는 손님이 빨리 알게 돕는 것이고, 받을지 말지는 서버가 정해요. 같은 파일을 쓰니 두 곳의 답이 갈라지지 않아요.")
+o.append(caption(930, "화면에 검사를 더해도 손님을 돕는 용도예요. 화면을 안 거치는 주문은 서버만 막을 수 있어요", 4, INK, 32))
+W("screen", o, "CartList는 use client가 붙은 화면 조각이에요. 여기서 합계를 내던 reduce도 sumItems로 바꿨어요. 규칙 파일이 next나 파일 시스템을 부르지 않아서 브라우저에서도 그대로 돌아요. 이 앱의 화면은 합계만 내고, 10잔 검사는 장바구니에서 주문해도 서버에서 돌아요. Server Action은 서버의 함수니까요. 그러면 검사를 화면으로 옮겨도 될까요? 아니에요. 아까 99잔은 화면을 거치지 않고 들어왔어요. 화면에 검사를 더하면 손님이 빨리 알 수 있지만, 받을지 말지는 서버가 정해요. 같은 파일을 쓰니 두 곳의 답이 갈라지지 않아요.")

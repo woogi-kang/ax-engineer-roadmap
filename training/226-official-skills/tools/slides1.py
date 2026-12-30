@@ -57,7 +57,7 @@ W("same", o, "둘 다 같은 테스트 네 개를 통과했어요. 왼쪽은 스
 
 o = [sec("three")] + head(P1, "스킬은 세 번에 나눠 읽혀요. 앞의 것이 뒤의 것을 열어요")
 total = sum(REFS.values())
-ST = [("이름과 설명", "늘 들어가요", f"{len(DESC.split())}낱말", OR, 96, 470, 300), ("본문 SKILL.md", "쓸 때 들어가요", f"{WORDS}낱말", OFF, 650, 510, 440), ("참고 파일 9개", "본문이 가리킬 때만 열어요", f"{total:,}낱말", PUR, 1244, 580, 580)]
+ST = [("이름과 설명", "늘 들어가요", f"{len(DESC.split()) + 1}낱말", OR, 96, 470, 300), ("본문 SKILL.md", "쓸 때 들어가요", f"{WORDS}낱말", OFF, 650, 510, 440), ("참고 파일 9개", "본문이 가리킬 때만 열어요", f"{total:,}낱말", PUR, 1244, 580, 580)]
 for k, (t_, s_, n_, c_, x, w_, h_) in enumerate(ST):
     y = 800 - h_
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:{x}px;top:{y}px;width:{w_}px;height:{h_}px;box-sizing:border-box;border-radius:20px;background:#FFFFFF;border:4px solid {c_};padding:28px 32px;display:flex;flex-direction:column;gap:10px">'
@@ -65,7 +65,7 @@ for k, (t_, s_, n_, c_, x, w_, h_) in enumerate(ST):
 o.append(arrow(576, 700, 640, 700, OR, 2, 6, 22)); o.append(arrow(1170, 700, 1234, 700, OFF, 3, 6, 22))
 o.append(p(f"position:absolute;left:96px;top:196px;width:500px;font-size:28px;line-height:1.5;color:{SUB};word-break:keep-all", "FastAPI 0.168.3에 들어 있는<br>공식 스킬을 세어 봤어요"))
 o.append(caption(850, "코드를 나눈 까닭과 같아요. 규칙을 고칠 때 order_rules.py만 열듯이, 필요한 글만 열려요", 4, size=35))
-W("three", o, f"스킬은 한 번에 다 들어가지 않아요. 처음에는 이름과 설명 {len(DESC.split())}낱말만 대화에 들어가요. 에이전트가 쓸 일이라고 판단하거나 우리가 이름으로 부르면 본문 {WORDS}낱말이 들어가고, 더 깊은 것은 본문이 가리킨 참고 파일을 그때 열어요. 참고 파일까지 다 합치면 여섯 배쯤 돼요. 이 스킬도 처음 나온 때에는 16KB짜리 한 파일이었는데 지금은 5KB쯤 되는 본문과 참고 파일로 나뉘었어요. 우리가 앞의 세 강의에서 코드를 나눈 까닭과 똑같아요.")
+W("three", o, f"스킬은 한 번에 다 들어가지 않아요. 처음에는 이름과 설명 {len(DESC.split()) + 1}낱말만 대화에 들어가요. 에이전트가 쓸 일이라고 판단하거나 우리가 이름으로 부르면 본문 {WORDS}낱말이 들어가고, 더 깊은 것은 본문이 가리킨 참고 파일을 그때 열어요. 참고 파일까지 다 합치면 본문만의 여섯 배가 넘어요. 이 스킬도 처음 나온 때에는 16KB짜리 한 파일이었는데 지금은 5KB쯤 되는 본문과 참고 파일로 나뉘었어요. 우리가 앞의 세 강의에서 코드를 나눈 까닭과 똑같아요.")
 
 o = [sec("shapes")] + head(P1, "FastAPI는 지식을, Next.js는 일하는 순서를 담았어요")
 R_ = [["담은 것", "권하는 코드 모양, 피할 옛 모양", "고친 뒤 확인하기, 옮기기, 빠르게 만들기의 순서"], ["개수", "1개", "7개"], ["있는 곳", "설치한 fastapi 패키지 안", "GitHub 레포의 skills 폴더"],
@@ -104,20 +104,20 @@ ed = editor(96, 196, 1728, ["---", "name: fastapi", "description: Official FastA
 o.append(ed.html())
 o.append(ed.under(1, 2, "writing or upgrading applications", OR)); o.append(ed.under(2, 7, "Declare parameters with `typing.Annotated`", OFF)); o.append(ed.under(3, 9, "Define a reusable alias", OFF))
 yy = ed.top + ed.h + 40
-o.append(note_box(96, yy, 540, b("설명", OR) + "<br>FastAPI 앱을 쓰거나 새 버전으로 올릴 때 열라는 말이에요", OR, 1, 28))
-o.append(note_box(690, yy, 540, b("매개변수", OFF) + "<br>" + m("Annotated", OFF) + "로 적어요. 기본값 자리는 파이썬 기본값만 둬요", OFF, 2, 28))
+o.append(note_box(96, yy, 540, b("설명", OR) + "<br>FastAPI 앱을 만들거나 새 버전으로 올릴 때 열라는 말이에요", OR, 1, 28))
+o.append(note_box(690, yy, 540, b("매개변수", OFF) + "<br>" + m("Annotated", OFF) + "로 적어요. 기본값 자리에는 파이썬 기본값만 둬요", OFF, 2, 28))
 o.append(note_box(1284, yy, 540, b("의존성", OFF) + "<br>같이 쓰는 것에는 이름을 붙여요. 앞의 " + m("ConnDep", OFF) + "가 이 말을 따른 거예요", OFF, 3, 28))
 o.append(caption(yy + 180, "이대로 깔면 새 코드는 이 모양이 돼요. 알고 까는 것과 모르고 까는 것은 달라요", 4, size=36))
-W("read", o, "스킬은 마크다운 글이라 우리가 읽을 수 있어요. 맨 위 두 줄이 이름과 설명이고, 아래가 본문이에요. 본문에는 짧은 규칙이 줄줄이 적혀 있어요. 매개변수는 typing.Annotated로 적으라, 함께 쓰는 의존성에는 CurrentUserDep 같은 이름을 붙이라는 말이 있어요. 쿠폰 파일의 모양이 어디서 왔는지 여기서 알 수 있어요. 화면은 긴 줄을 점 세 개로 줄였어요. 영어가 어려우면 에이전트에게 우리말로 옮겨 달라고 해도 좋아요.")
+W("read", o, "스킬은 마크다운 글이라 우리가 읽을 수 있어요. 맨 위 두 줄이 이름과 설명이고, 아래가 본문이에요. 본문에는 짧은 규칙이 줄줄이 적혀 있어요. 매개변수는 typing.Annotated로 적으라, 함께 쓰는 의존성에는 CurrentUserDep 같은 이름을 붙이라는 말이 있어요. 쿠폰 파일의 모양이 어디서 왔는지 여기서 알 수 있어요. 화면은 긴 줄을 점 세 개로 줄였어요. 영어가 어려우면, 공식 스킬은 에이전트에게 우리말로 옮겨 달라고 해도 좋아요. 처음 보는 사람이 올린 스킬은 에이전트에게 읽히기 전에 번역기로 먼저 봐요.")
 
 o = [sec("safe")] + head(P2, "스킬은 에이전트의 손을 빌려 움직여요. 세 가지를 보고 깔아요")
-Q3 = [["누가 썼나요?", "레포 주소가 공식 문서와 같은지 봐요", "fastapi 패키지 안, vercel/next.js"], ["무엇을 실행하라고 하나요?", "설치, 삭제, 배포 명령을 찾아요", m("fastapi deploy", OR) + "<br>" + m("npm i -g agent-browser", OR)], ["무엇을 밖으로 보내나요?", "내용을 보내는 주소와 끄는 방법을 찾아요", "Next.js: 보고서를 사람이 눌러야 보내요"]]
+Q3 = [["누가 썼나요?", "레포 주소가 공식 문서와 같은지 봐요", "fastapi 패키지 안, vercel/next.js"], ["무엇을 실행하라고 하나요?", "설치, 삭제, 배포 명령을 찾아요<br>" + m("allowed-tools", OR) + ", " + m("hooks", OR) + ", " + m("!`명령`", OR) + "도요", m("fastapi deploy", OR) + "<br>" + m("npm i -g agent-browser", OR)], ["무엇을 밖으로 보내나요?", "내용을 보내는 주소와 끄는 방법을 찾아요", "Next.js: 보고서를 사람이 눌러야 보내요<br>FastAPI: 배포는 코드를, OpenTelemetry는 기록을 보내요"]]
 o.append(table(96, 200, 1728, [("볼 것", 420), ("이렇게 봐요", 560), ("두 공식 스킬에서 찾은 것", 748)], Q3, 30, 132, attrs=STAGGER(1, 130), colors={(r, 0): INK for r in range(3)}))
 dl = next(l for l in out("add", 0) if "Done!" in l)
 t1 = T(96, 724, 1728, [("warn", dl.strip())], 28, "npx skills add가 마지막에 적는 줄", fade(2))
 o.append(t1.html()); o.append(t1.under(2, 0, "they run with full agent permissions", OR))
 o.append(caption(900, "\"쓰기 전에 읽어요. 에이전트가 할 수 있는 일은 스킬도 할 수 있어요\"라는 말이에요", 3, size=34))
-W("safe", o, "스킬은 글이지만 에이전트가 읽고 그대로 움직여요. 에이전트가 파일을 지울 수 있으면, 지우라고 적힌 스킬도 지울 수 있어요. 그래서 남의 코드를 설치할 때처럼 봐요. 두 공식 스킬에도 명령이 들어 있어요. FastAPI 스킬은 배포 명령을 소개하고, next-dev-loop는 브라우저 프로그램을 컴퓨터 전체에 까는 명령을 적으면서 먼저 사람에게 물으라고 해요. 모르는 사람이 올린 스킬이라면 더 꼼꼼히 봐요. 폴더 안에 실행 파일이 함께 있으면 그것도 열어 봐요.")
+W("safe", o, "스킬은 글이지만 에이전트가 읽고 그대로 움직여요. 에이전트가 파일을 지울 수 있으면, 지우라고 적힌 스킬도 지울 수 있어요. 그래서 남의 코드를 설치할 때처럼 봐요. 두 공식 스킬에도 명령이 들어 있어요. FastAPI 스킬은 배포 명령을 소개하고, next-dev-loop는 브라우저 프로그램을 컴퓨터 전체에 까는 명령을 적으면서 먼저 사람에게 물으라고 해요. 모델이 고르지 않아도 도는 자리도 있어요. 본문의 !`명령` 줄은 모델이 글을 읽기 전에 실행되고, 맨 위의 allowed-tools는 그 도구를 묻지 않고 쓰게 열어 줘요. hooks를 적어 둔 스킬도 있어요. 모르는 사람이 올린 스킬이라면 이 자리부터 보고, 참고 파일과 함께 든 실행 파일도 열어 봐요.")
 
 o = [sec("check")] + head(P2, "library-skills가 설치한 패키지에서 스킬을 찾아요")
 ch = [l for l in out("check", 0) if l.strip()]

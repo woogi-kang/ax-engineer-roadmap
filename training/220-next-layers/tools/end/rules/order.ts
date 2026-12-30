@@ -18,11 +18,15 @@ export const OrderSchema = z.object({
     .array(
       z.object({
         menuId: z.number().int(),
-        qty: z.number().int().min(1, qtyMessage).max(MAX_QTY, qtyMessage),
+        qty: z.number().int().min(1, qtyMessage),
       }),
       "장바구니 내용을 읽지 못했어요",
     )
-    .min(1, "장바구니가 비어 있어요"),
+    .min(1, "장바구니가 비어 있어요")
+    .refine(
+      (lines) => lines.reduce((sum, i) => sum + i.qty, 0) <= MAX_QTY,
+      qtyMessage,
+    ),
 });
 
 export class OrderError extends Error {}

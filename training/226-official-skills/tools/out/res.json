@@ -3,7 +3,7 @@
   "add": [
    {
     "cmd": "npx skills add vercel/next.js --skill next-dev-loop -a claude-code -y",
-    "out": "\n|\n•   claude-code_2-1-358_agent  Agent detected — installing non-interactively\n|\no  Source: https://github.com/vercel/next.js.git\n|\n...o  Repository cloned\n|\no  Found 31 skills\n|\n•  Selected 1 skill: next-dev-loop\n|\no  Installation Summary\n|    .claude/skills\n|      next-dev-loop\n|\n|    copy: Claude Code\n|\no  Installation complete\n|\n*  Installed 1 skill\n|    ✓ next-dev-loop (copied)\n|      → ./.claude/skills/next-dev-loop\n|\n—  Done! Review skills before use; they run with full agent permissions.",
+    "out": "\n|\n•   claude-code_2-1-358_agent  Agent detected — installing non-interactively\n|\no  Source: https://github.com/vercel/next.js.git\n|\no  GitHub API rate limit reached, falling back to git clone (slower)\n|\n...o  Repository cloned\n|\no  Found 31 skills\n|\n•  Selected 1 skill: next-dev-loop\n|\no  Installation Summary\n|    .claude/skills\n|      next-dev-loop\n|\n|    copy: Claude Code\n|\no  Installation complete\n|\n*  Installed 1 skill\n|    ✓ next-dev-loop (copied)\n|      → ./.claude/skills/next-dev-loop\n|\n—  Done! Review skills before use; they run with full agent permissions.",
     "code": 0
    }
   ],
@@ -39,6 +39,16 @@
     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/menu",
     "out": "500",
     "code": 0
+   },
+   {
+    "cmd": "node ask-dev.mjs get_logs",
+    "out": "{\n  \"logFilePath\": \"~/practice/next-layers/.next/dev/logs/next-development.log\"\n}",
+    "code": 0
+   },
+   {
+    "cmd": "node ask-dev.mjs get_errors",
+    "out": "{\n  \"error\": \"No browser sessions connected. Please open your application in a browser to retrieve error state.\"\n}",
+    "code": 0
    }
   ],
   "filter": [
@@ -54,12 +64,22 @@
    },
    {
     "cmd": "node ask-dev.mjs",
-    "out": "문제 5개\n- [project]/components/MenuFilter.tsx:1 You're importing a module that depends on `useEffect` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `usePathname` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:1 You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `useRouter` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `useSearchParams` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+    "out": "문제 5개\n- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `useEffect` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:3 You're importing a module that depends on `usePathname` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:3 You're importing a module that depends on `useRouter` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n- [project]/components/MenuFilter.tsx:3 You're importing a module that depends on `useSearchParams` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
     "code": 0
    },
    {
     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/menu",
     "out": "500",
+    "code": 0
+   },
+   {
+    "cmd": "node ask-dev.mjs get_logs",
+    "out": "{\n  \"logFilePath\": \"~/practice/next-layers/.next/dev/logs/next-development.log\"\n}",
+    "code": 0
+   },
+   {
+    "cmd": "node ask-dev.mjs get_errors",
+    "out": "{\n  \"error\": \"No browser sessions connected. Please open your application in a browser to retrieve error state.\"\n}",
     "code": 0
    }
   ],
@@ -82,6 +102,16 @@
    {
     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/menu",
     "out": "200",
+    "code": 0
+   },
+   {
+    "cmd": "node ask-dev.mjs get_logs",
+    "out": "{\n  \"logFilePath\": \"~/practice/next-layers/.next/dev/logs/next-development.log\"\n}",
+    "code": 0
+   },
+   {
+    "cmd": "node ask-dev.mjs get_errors",
+    "out": "{\n  \"error\": \"No browser sessions connected. Please open your application in a browser to retrieve error state.\"\n}",
     "code": 0
    }
   ],
@@ -171,7 +201,7 @@
   "style": [
    {
     "cmd": "uv run pytest -q",
-    "out": "........................................................                                     [100%]\n56 passed in 18.31s",
+    "out": "........................................................                                     [100%]\n56 passed in 13.23s",
     "code": 0
    }
   ],
@@ -183,8 +213,13 @@
    },
    {
     "cmd": "git diff --stat",
-    "out": " ~/practice/{cafe-layers => style}/db.py | 5 +++++\n 1 file changed, 5 insertions(+)",
+    "out": " ~/practice/{cafe-layers => style}/db.py | 7 ++++++-\n 1 file changed, 6 insertions(+), 1 deletion(-)",
     "file": "db.py"
+   },
+   {
+    "cmd": "git diff --stat",
+    "out": " ~/practice/{cafe-layers => style}/delivery.py | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)",
+    "file": "delivery.py"
    },
    {
     "cmd": "git diff --stat",
@@ -199,7 +234,7 @@
   ],
   "trap": [
    {
-    "cmd": "uv run python trap.py",
+    "cmd": "uv run python orders.py",
     "out": "  File \"~/practice/cafe-layers/orders.py\", line 14\n    def read_orders(user=Depends(get_user), conn: ConnDep) -> list[Order]:\n                                            ^^^^^^^^^^^^^\nSyntaxError: parameter without a default follows parameter with a default",
     "code": 1
    }
@@ -231,11 +266,13 @@
   "coupons_c1.py": "from typing import Annotated\n\nfrom fastapi import APIRouter, Depends, HTTPException, Query\nfrom psycopg import Connection\nfrom psycopg.errors import UniqueViolation\n\nfrom auth import get_admin, get_user\nfrom db import get_conn\nfrom models import Coupon, CouponIn\n\nrouter = APIRouter(prefix=\"/coupons\", tags=[\"쿠폰\"])\nConnDep = Annotated[Connection, Depends(get_conn, scope=\"function\")]\n\n\n@router.get(\"\", dependencies=[Depends(get_user)])\ndef read_coupons(\n    conn: ConnDep, code: Annotated[str | None, Query(min_length=4)] = None\n) -> list[Coupon]:\n    if code is None:\n        return conn.execute(\"SELECT id, code, discount FROM coupons ORDER BY id\").fetchall()\n    sql = \"SELECT id, code, discount FROM coupons WHERE code = %s\"\n    return conn.execute(sql, (code,)).fetchall()\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_coupon(body: CouponIn, conn: ConnDep) -> Coupon:\n    sql = \"\"\"\n    INSERT INTO coupons (code, discount) VALUES (%s, %s)\n    RETURNING id, code, discount\n    \"\"\"\n    try:\n        return conn.execute(sql, (body.code, body.discount)).fetchone()\n    except UniqueViolation:\n        raise HTTPException(status_code=400, detail=\"이미 있는 쿠폰 코드예요\")\n",
   "coupons_c2.py": "from typing import Annotated\n\nfrom fastapi import APIRouter, Depends, HTTPException, Query\nfrom psycopg import Connection\nfrom psycopg.errors import UniqueViolation\n\nfrom auth import get_admin, get_user\nfrom db import COUPON_COLS, get_conn\nfrom models import Coupon, CouponIn\n\nrouter = APIRouter(prefix=\"/coupons\", tags=[\"쿠폰\"])\n\nConnDep = Annotated[Connection, Depends(get_conn, scope=\"function\")]\n\n\n@router.get(\"\", dependencies=[Depends(get_user)])\ndef read_coupons(\n    conn: ConnDep, code: Annotated[str | None, Query(min_length=4)] = None\n) -> list[Coupon]:\n    if code is None:\n        return conn.execute(f\"SELECT {COUPON_COLS} FROM coupons ORDER BY id\").fetchall()\n    sql = f\"SELECT {COUPON_COLS} FROM coupons WHERE code = %s\"\n    return conn.execute(sql, (code,)).fetchall()\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_coupon(body: CouponIn, conn: ConnDep) -> Coupon:\n    sql = f\"\"\"\n    INSERT INTO coupons (code, discount) VALUES (%s, %s)\n    RETURNING {COUPON_COLS}\n    \"\"\"\n    try:\n        return conn.execute(sql, (body.code, body.discount)).fetchone()\n    except UniqueViolation:\n        raise HTTPException(status_code=400, detail=\"이미 있는 쿠폰 코드예요\")\n",
   "menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import forget, load, save\nfrom db import MENU_COLS, connect, get_conn, wait_turn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\ndef clear_menus():\n    yield\n    forget(\"menus\")\n\n\nchange = [Depends(clear_menus, scope=\"function\"), Depends(get_admin)]\n\n\n@router.get(\"\", dependencies=[Depends(wait_turn, scope=\"function\")])\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        with connect() as conn:\n            menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=change)\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=change)\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=change)\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
-  "style/db.py": "import asyncio\nfrom typing import Annotated\n\nfrom fastapi import Depends\nfrom psycopg import Connection\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn=Depends(wait_turn, scope=\"function\")):\n    with connect() as conn:\n        yield conn\n\n\nConnDep = Annotated[Connection, Depends(get_conn, scope=\"function\")]\n",
+  "style/db.py": "import asyncio\nfrom typing import Annotated\n\nfrom fastapi import Depends\nfrom psycopg import Connection\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn: Annotated[None, Depends(wait_turn, scope=\"function\")]):\n    with connect() as conn:\n        yield conn\n\n\nConnDep = Annotated[Connection, Depends(get_conn, scope=\"function\")]\n",
   "db.py": "import asyncio\n\nfrom fastapi import Depends\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn=Depends(wait_turn, scope=\"function\")):\n    with connect() as conn:\n        yield conn\n",
   "style/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nimport order_store\nfrom auth import UserDep, get_admin\nfrom db import ConnDep\nfrom models import Order, OrderIn, OrderPatch\nfrom order_rules import OrderError\nfrom order_service import place_order\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user: UserDep, conn: ConnDep) -> list[Order]:\n    return order_store.list_orders(conn, None if user[\"isAdmin\"] else user[\"id\"])\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user: UserDep,\n    conn: ConnDep,\n) -> Order:\n    try:\n        return place_order(conn, tasks.add_task, user[\"id\"], order.menuId, order.qty)\n    except OrderError as error:\n        raise HTTPException(status_code=400, detail=str(error))\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn: ConnDep\n) -> Order:\n    order = order_store.set_status(conn, order_id, body.status)\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
   "orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nimport order_store\nfrom auth import get_admin, get_user\nfrom db import get_conn\nfrom models import Order, OrderIn, OrderPatch\nfrom order_rules import OrderError\nfrom order_service import place_order\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    return order_store.list_orders(conn, None if user[\"isAdmin\"] else user[\"id\"])\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    try:\n        return place_order(conn, tasks.add_task, user[\"id\"], order.menuId, order.qty)\n    except OrderError as error:\n        raise HTTPException(status_code=400, detail=str(error))\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    order = order_store.set_status(conn, order_id, body.status)\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
-  "cafe-order-rule/SKILL.md": "---\nname: cafe-order-rule\ndescription: 주문을 받을지 말지 정하는 조건을 더하거나 고칠 때 써요. 잔 수, 품절, 합계 같은 규칙이에요.\n---\n\n# 주문 규칙 고치기\n\n1. `order_rules.py`의 `check_order`만 고쳐요. 거절은 `raise OrderError(\"손님에게 보일 말\")`로 해요.\n2. `test_order_rules.py`의 `test_reject` 목록에 막히는 경우를 한 줄 더해요.\n3. `uv run pytest -q test_order_rules.py test_layers.py`를 돌려서 통과하는지 봐요.\n4. 다른 파일은 고치지 않아요. 고쳐야 할 것 같으면 멈추고 사람에게 물어요.\n"
+  "cafe-order-rule/SKILL.md": "---\nname: cafe-order-rule\ndescription: 주문을 받을지 말지 정하는 조건을 더하거나 고칠 때 써요. 잔 수, 품절, 합계 같은 규칙이에요.\n---\n\n# 주문 규칙 고치기\n\n1. `order_rules.py`의 `check_order`만 고쳐요. 거절은 `raise OrderError(\"손님에게 보일 말\")`로 해요.\n2. `test_order_rules.py`의 `test_reject` 목록에 막히는 경우를 한 줄 더해요.\n3. `uv run pytest -q test_order_rules.py test_layers.py`를 돌려서 통과하는지 봐요.\n4. 다른 파일은 고치지 않아요. 고쳐야 할 것 같으면 멈추고 사람에게 물어요.\n",
+  "style/delivery.py": "import asyncio\nfrom typing import Annotated\n\nimport httpx2\nfrom fastapi import APIRouter, Depends\n\nfrom logs import log\nfrom models import Fee\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\nasync def get_client():\n    limits = httpx2.Limits(max_connections=300)\n    async with httpx2.AsyncClient(\n        base_url=settings.fee_url, timeout=2, limits=limits\n    ) as client:\n        yield client\n\n\nasync def ask(client, path):\n    try:\n        res = await client.get(path)\n        res.raise_for_status()\n    except httpx2.HTTPError as error:\n        log.warning(\"배달 요금을 못 받았어요 %s %r\", path, error)\n        return None\n    return res.json()\n\n\n@router.get(\"\")\nasync def read_fees(\n    client: Annotated[httpx2.AsyncClient, Depends(get_client, scope=\"lifespan\")],\n) -> list[Fee]:\n    answers = await asyncio.gather(\n        ask(client, \"/quick\"),\n        ask(client, \"/town\"),\n        ask(client, \"/dawn\"),\n    )\n    return [answer for answer in answers if answer is not None]\n",
+  "delivery.py": "import asyncio\n\nimport httpx2\nfrom fastapi import APIRouter, Depends\n\nfrom logs import log\nfrom models import Fee\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\nasync def get_client():\n    limits = httpx2.Limits(max_connections=300)\n    async with httpx2.AsyncClient(\n        base_url=settings.fee_url, timeout=2, limits=limits\n    ) as client:\n        yield client\n\n\nasync def ask(client, path):\n    try:\n        res = await client.get(path)\n        res.raise_for_status()\n    except httpx2.HTTPError as error:\n        log.warning(\"배달 요금을 못 받았어요 %s %r\", path, error)\n        return None\n    return res.json()\n\n\n@router.get(\"\")\nasync def read_fees(client=Depends(get_client, scope=\"lifespan\")) -> list[Fee]:\n    answers = await asyncio.gather(\n        ask(client, \"/quick\"),\n        ask(client, \"/town\"),\n        ask(client, \"/dawn\"),\n    )\n    return [answer for answer in answers if answer is not None]\n"
  },
  "facts": {
   "listed": [
@@ -250,7 +287,7 @@
   ],
   "log_typo": [
    {
-    "timestamp": "00:00:12.198",
+    "timestamp": "00:00:09.528",
     "source": "Server",
     "level": "ERROR",
     "message": "⨯ ./app/menu/page.tsx:2:1\nError: Module not found: Can't resolve '@/components/MenuCrad'\n  1 | import type { Metadata } from \"next\";\n> 2 | import MenuCard from \"@/components/MenuCrad\";\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  3 | import MenuFilter from \"@/components/MenuFilter\";\n  4 | import { getMenus } from \"@/data/menus\";\n  5 |\n\nImport map: aliased to relative './components/MenuCrad' inside of [project]/\n\n\nhttps://nextjs.org/docs/messages/module-not-found\n\n"
@@ -258,15 +295,15 @@
   ],
   "log_filter": [
    {
-    "timestamp": "00:00:36.866",
+    "timestamp": "00:00:30.305",
     "source": "Server",
     "level": "ERROR",
-    "message": "⨯ ./components/MenuFilter.tsx:1:10\nError: You're importing a module that depends on `useEffect` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n> 1 | import { useEffect, useRef } from \"react\";\n    |          ^^^^^^^^^\n  2 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n  3 |\n  4 | export default function MenuFilter() {\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:2:10\nError: You're importing a module that depends on `usePathname` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 | import { useEffect, useRef } from \"react\";\n> 2 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n    |          ^^^^^^^^^^^\n  3 |\n  4 | export default function MenuFilter() {\n  5 |   const searchParams = useSearchParams();\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:1:21\nError: You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n> 1 | import { useEffect, useRef } from \"react\";\n    |                     ^^^^^^\n  2 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n  3 |\n  4 | export default function MenuFilter() {\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:2:23\nError: You're importing a module that depends on `useRouter` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 | import { useEffect, useRef } from \"react\";\n> 2 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n    |                       ^^^^^^^^^\n  3 |\n  4 | export default function MenuFilter() {\n  5 |   const searchParams = useSearchParams();\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:2:34\nError: You're importing a module that depends on `useSearchParams` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 | import { useEffect, useRef } from \"react\";\n> 2 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n    |                                  ^^^^^^^^^^^^^^^\n  3 |\n  4 | export default function MenuFilter() {\n  5 |   const searchParams = useSearchParams();\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n"
+    "message": "⨯ ./components/MenuFilter.tsx:2:10\nError: You're importing a module that depends on `useEffect` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 |\n> 2 | import { useEffect, useRef } from \"react\";\n    |          ^^^^^^^^^\n  3 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n  4 |\n  5 | export default function MenuFilter() {\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:3:10\nError: You're importing a module that depends on `usePathname` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 |\n  2 | import { useEffect, useRef } from \"react\";\n> 3 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n    |          ^^^^^^^^^^^\n  4 |\n  5 | export default function MenuFilter() {\n  6 |   const searchParams = useSearchParams();\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:2:21\nError: You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 |\n> 2 | import { useEffect, useRef } from \"react\";\n    |                     ^^^^^^\n  3 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n  4 |\n  5 | export default function MenuFilter() {\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:3:23\nError: You're importing a module that depends on `useRouter` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 |\n  2 | import { useEffect, useRef } from \"react\";\n> 3 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n    |                       ^^^^^^^^^\n  4 |\n  5 | export default function MenuFilter() {\n  6 |   const searchParams = useSearchParams();\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n\n\n./components/MenuFilter.tsx:3:34\nError: You're importing a module that depends on `useSearchParams` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.\n    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client\n  1 |\n  2 | import { useEffect, useRef } from \"react\";\n> 3 | import { usePathname, useRouter, useSearchParams } from \"next/navigation\";\n    |                                  ^^^^^^^^^^^^^^^\n  4 |\n  5 | export default function MenuFilter() {\n  6 |   const searchParams = useSearchParams();\n\nEcmascript file had an error\n\nImport trace:\n  Server Component:\n    ./components/MenuFilter.tsx\n    ./app/menu/page.tsx\n\n"
    }
   ],
   "log_qty": [
    {
-    "timestamp": "00:00:48.878",
+    "timestamp": "00:00:39.029",
     "source": "Server",
     "level": "ERROR",
     "message": "⨯ Error: Attempted to call useCartStore() from the server but useCartStore is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component."
@@ -288,7 +325,7 @@
    "0.170.4 4"
   ],
   "style_counts": [
-   "15",
+   "18",
    "0"
   ],
   "rule": {

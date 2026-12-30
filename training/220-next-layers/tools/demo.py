@@ -80,6 +80,16 @@ def order(menu, qty):
     return post('{"customer":"하늘","items":[{"menuId":%d,"qty":%d}]}' % (menu, qty))
 
 
+MIX = '[{"menuId":3,"qty":10},{"menuId":1,"qty":10}]'
+
+
+def both_mix(name):
+    """Mocha 10 and americano 10: 20 cups in one order, 10 on each line."""
+    body = post('{"customer":"하늘","items":%s}' % MIX)
+    sh("curl -s -o /dev/null localhost:3000/cart")
+    scene(name, f"PROJ=$PWD bash {HERE}/action.sh place '{MIX}' 하늘", body, shown=["장바구니에서 모카 10잔과 아메리카노 10잔 주문", body])
+
+
 def place(menu, qty):
     return f"PROJ=$PWD bash {HERE}/action.sh place '[{{\"menuId\":{menu},\"qty\":{qty}}}]' 하늘"
 
@@ -124,6 +134,7 @@ def main():
     time.sleep(1)
     both("one_door_11", 3, 11)
     both("one_door_99", 3, 99)
+    both_mix("one_door_mix")
     both("soldout_before", 2, 1)
 
     # part 2: rules/order.ts, both doors
@@ -131,6 +142,7 @@ def main():
     time.sleep(1)
     both("two_doors_99", 3, 99)
     both("two_doors_11", 3, 11)
+    both_mix("two_doors_mix")
     both("two_doors_soldout", 2, 1)
     scene("two_doors_ok", order(3, 2))
     scene("schemas_after", "grep -rn 'const OrderSchema' app rules", "grep -rn 'rules/order' app components data lib")
@@ -143,6 +155,10 @@ def main():
 
     # part 3: tests outside Next.js
     scene("load_data", "node -e 'import(\"./data/orders.ts\")'")
+    for k, (a, b) in enumerate((("\"@/rules/order\"", "\"../rules/order.ts\""), ("\"./menus\"", "\"./menus.ts\""))):
+        edit("data/orders.ts", a, b)   # what stops it next, once the line before is mended
+        scene(f"load_data{k + 2}", "node -e 'import(\"./data/orders.ts\")'")
+    put("data/orders.ts")
     put("rules/order.test.ts")
     scene("test_plain", "node --test rules/")
     scene("tsc_ext", "npx tsc --noEmit")
@@ -160,6 +176,8 @@ def main():
     (PROJ / "rules/order.ts").write_text('import { updateTag } from "next/cache";\n' + s)
     scene("lint_bad", "npx eslint rules")
     scene("test_next", "npm test")
+    (PROJ / "rules/order.ts").write_text('import { readFile } from "node:fs/promises";\n' + s)
+    scene("lint_fs", "npx eslint rules")
     (PROJ / "rules/order.ts").write_text(s)
 
     # part 4: the storage moves to the cafe API
@@ -169,12 +187,11 @@ def main():
     d = (PROJ / "lib/cafe-api.d.ts").read_text()
     RES["code"]["cafe-api"] = d
     old, new = (START / "data/menus.ts").read_text(), (END / "data/menus.ts").read_text()
-    tail = old[old.index("export async function addMenu"):]
-    half = new[:new.index("export async function addMenu")]
-    half = half.replace("import { cacheLife", 'import { readFile, writeFile } from "node:fs/promises";\nimport path from "node:path";\nimport { cacheLife', 1)
-    half = half.replace("async function readMenus", "async function readMenus")
-    reader = old[old.index("const FILE"):old.index("export async function getMenus")]
-    half = half + reader + tail
+    # in the README's order: the type and toMenu go under Menu, getMenus changes, the rest of the old file is still there
+    G, A, M = "export async function getMenus", "export async function addMenu", "type ApiMenu"
+    half = old.replace('from "next/cache";\n', 'from "next/cache";\nimport type { components } from "@/lib/cafe-api";\n', 1)
+    half = half.replace("const FILE", new[new.index(M):new.index(G)] + "const FILE", 1)
+    half = half[:half.index(G)] + new[new.index(G):new.index(A)] + half[half.index(A):]
     (PROJ / "data/menus.ts").write_text(half.replace("  return menus.map(toMenu);", "  return menus;"))
     scene("tsc_image", "npx tsc --noEmit")
     (PROJ / "data/menus.ts").write_text(half)
