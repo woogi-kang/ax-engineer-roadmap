@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import experiments from "@/content/experiments.json";
 import { highlightCode } from "@/lib/highlight";
+import { Inline } from "./lesson/Inline";
 import Prediction, { type Scenario } from "./experiments/Prediction";
 import TryIt, { type TryData, type TryScene } from "./experiments/TryIt";
 import { caseKey, codeOf } from "@/lib/react-scene";
@@ -53,17 +54,17 @@ export default async function ChapterExperiment({ dir }: { dir: string }) {
         <span className="exp-badge">순서대로 눌러 보기</span>
         <a href={`#slide-${data.page}`}>슬라이드 {data.page}쪽</a>
       </div>
-      <h2 id="experiment-title">{data.name}</h2>
-      <p>{data.why}</p>
+      <h2 id="experiment-title"><Inline>{data.name}</Inline></h2>
+      <p><Inline>{data.why}</Inline></p>
       <p className="exp-how">아래 1단계부터 차례로 눌러 어떤 값이 바뀌는지 확인한 뒤, 확인 질문에 답해 보세요.</p>
       <Prediction key={dir} data={data} />
       <details className="exp-think">
         <summary>
           <span className="exp-think-k">한 번 더 생각해 보기</span>
-          <span className="exp-think-q">{data.try}</span>
+          <span className="exp-think-q"><Inline>{data.try}</Inline></span>
           <span className="exp-think-cta">답 보기</span>
         </summary>
-        <p>{data.check}</p>
+        <p><Inline>{data.check}</Inline></p>
       </details>
     </section>
   );

@@ -184,7 +184,7 @@ StrictMode를 끄고 기록합니다. 개발 중에 두 번 불리는 것과 다
 
 #### 아직 장면으로 옮기지 않은 강의
 
-[experiments.json](site/content/experiments.json)에 예측 문제를 하나 연결합니다. 장면 파일을 만들면 이 파일의 항목은 지웁니다.
+[experiments.json](site/content/experiments.json)에 예측 문제를 하나 연결합니다. 장면 파일을 만들면 이 파일의 항목은 지웁니다. 코드, 파일 이름, 명령은 백틱으로 감싸면 화면에서 코드 모양이 됩니다. 새 칸을 만들 때는 글을 `components/lesson/Inline`으로 그립니다. 빠뜨리면 백틱이 글자로 보이고, `check-build.mjs`가 빌드에서 막습니다.
 
 - `page`는 근거가 되는 쪽입니다. `name`과 `why`에는 관찰할 변화와 이유를 씁니다. `frames`는 두 단계 이상으로 나누고 각 단계의 값 배열 길이를 `labels`와 맞춥니다.
 - `ask`, `answer`, `wrong`, `hint`로 예상과 오답 피드백을 만듭니다. `try`와 `check`에는 조건을 바꾼 질문과 정답의 근거를 씁니다. 원본과 조건이 다르면 무엇을 바꿨는지도 밝힙니다.

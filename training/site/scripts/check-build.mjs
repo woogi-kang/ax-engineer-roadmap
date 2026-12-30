@@ -197,6 +197,20 @@ for (const name of fs.readdirSync(decks, { recursive: true })) {
 }
 console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.length}개, 릴리스 노트 ${cur.updates.length}개, 블로그 글 ${posts.length}개, 파일 ${need.length}개가 모두 있어요`);
 
+// `코드`를 그대로 내보낸 칸을 찾아요. 코드 칸 밖의 글에 백틱이 보이면 그 칸이 components/lesson/Inline을 안 쓴 거예요.
+const ticks = [];
+for (const file of fs.readdirSync(OUT, { recursive: true })) {
+  if (!file.endsWith("index.html") || /^(?:decks|projects|updates|blog)[\\/]/.test(file)) continue;
+  const scan = (node) => {
+    if (["script", "style", "pre", "code", "kbd", "textarea", "template"].includes(node.tagName)) return;
+    if (node.attrs?.some((a) => a.name === "data-mermaid")) return;
+    if (node.nodeName === "#text" && /`[^`\s][^`]*`/.test(node.value)) ticks.push(`${file} ${node.value.trim().slice(0, 70)}`);
+    (node.childNodes ?? []).forEach(scan);
+  };
+  scan(parse(fs.readFileSync(path.join(OUT, file), "utf8")));
+}
+if (ticks.length) throw new Error(`백틱이 글자로 보이는 곳 ${ticks.length}개\n  ${ticks.slice(0, 40).join("\n  ")}`);
+
 // 배포 파일만 집계해요. Git 이력과 빌드 캐시는 포함하지 않아요.
 const files = fs.readdirSync(OUT, { recursive: true, withFileTypes: true }).filter(file => file.isFile());
 const pdfBytes = Object.values(pdfs).reduce((sum, item) => sum + (item.bytes ?? 0), 0);
