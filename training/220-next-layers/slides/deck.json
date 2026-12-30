@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T04:00:00Z"
+  },
+  "lists": "js",
+  "title": "화면, 규칙, 저장 나누기",
+  "order": [
+    "cover",
+    "toc",
+    "onedoor",
+    "leak",
+    "twocopies",
+    "soldout",
+    "doors",
+    "big",
+    "paint",
+    "rules1",
+    "rules2",
+    "thin",
+    "both",
+    "words",
+    "screen",
+    "cantload",
+    "testfile",
+    "settings",
+    "run",
+    "breaktest",
+    "fence",
+    "breaklint",
+    "callers",
+    "api",
+    "swap",
+    "image",
+    "proof",
+    "half",
+    "closed",
+    "status",
+    "owner",
+    "cost",
+    "dont",
+    "names",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "규칙이 두 벌일 때",
+      "start": "onedoor"
+    },
+    "p2": {
+      "description": "세 칸으로 나누기",
+      "start": "doors"
+    },
+    "p3": {
+      "description": "규칙만 따로 시험하기",
+      "start": "cantload"
+    },
+    "p4": {
+      "description": "저장만 바꾸기",
+      "start": "callers"
+    },
+    "p5": {
+      "description": "언제 나누나요",
+      "start": "owner"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

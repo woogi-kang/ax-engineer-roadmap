@@ -69,6 +69,7 @@ function deck(srcDir, destDir, slides) {
   if (dir === "215-fastapi-upload") materials.push("make_photos.py", "photos.sql", "sweep.py", "test_photos.py", "conftest.py", "nginx.conf");
   if (dir === "216-fastapi-bulk-upload") materials.push("make_photos.py", "send_photos.py", "compare_shrink.py", "upload.html", "photos_status.sql", "sweep.py", "test_photos.py", "conftest.py");
   if (dir === "217-fastapi-ci") materials.push("Dockerfile", "dockerignore.txt", "compose.yml", "test.yml");
+  if (dir === "219-fastapi-layers") materials.push("test_layers.py");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);
@@ -166,7 +167,7 @@ for (const { slug, hex, path: shape } of [siOllama, siModelcontextprotocol, siLa
   files++;
 }
 // 선으로 그린 과목 그림은 어두운 화면에서 밝은 강조색으로 바꿔 보여 줘요.
-for (const name of ["compare", "rag", "ops", "agent", "cloud"]) {
+for (const name of ["compare", "rag", "ops", "agent", "cloud", "layers"]) {
   const svg = fs.readFileSync(path.join(SITE, "assets", "logos", name + ".svg"), "utf8");
   if (!svg.includes("#1D4FD7")) throw new Error(name + ".svg의 선 색이 달라요.");
   fs.writeFileSync(path.join(PUB, "img", "logos", name + "-dark.svg"), svg.replaceAll("#1D4FD7", "#A3C0FF"));

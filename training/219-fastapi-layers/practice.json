@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "219-fastapi-layers/tools/practice.py. 출력은 tools/demo.py가 Linux에서 실제로 실행한 결과예요.",
+ "cells": [
+  {
+   "id": "first",
+   "page": 5,
+   "part": "전화 주문을 받아 보니",
+   "title": "있던 함수로 전화 주문 넣어 보기",
+   "steps": [
+    {
+     "cmd": "uv run first_try.py 2 1",
+     "out": [
+      "Traceback (most recent call last):",
+      "  File \"/Users/haneul/practice/cafe-layers/first_try.py\", line 13, in <module>",
+      "    print(create_order(order, BackgroundTasks(), {\"id\": 1}, conn))",
+      "          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/Users/haneul/practice/cafe-layers/orders.py\", line 31, in create_order",
+      "    raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")",
+      "fastapi.exceptions.HTTPException: 400: 라떼는 품절이에요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "라떼는 품절이에요. 안내 대신 웹의 오류가 나와요."
+    },
+    {
+     "cmd": "uv run first_try.py 3 2",
+     "out": [
+      "{'id': 1, 'menuId': 3, 'qty': 2, 'status': '접수'}"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "모카 두 잔은 저장돼요."
+    },
+    {
+     "cmd": "docker exec my-redis redis-cli -n 2 LLEN jobs:waiting",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "영수증 작업은 0개예요."
+    }
+   ]
+  },
+  {
+   "id": "moves",
+   "page": 11,
+   "part": "규칙부터 떼어 내기",
+   "title": "규칙을 옮긴 뒤 테스트 돌리기",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q",
+     "out": [
+      "................................................           [100%]",
+      "48 passed in 12.74s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "웹 손님이 받는 답은 그대로예요."
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "page": 19,
+   "part": "입구를 하나 더 붙이기",
+   "title": "전화 입구로 주문하기",
+   "steps": [
+    {
+     "cmd": "uv run phone_order.py 2 1",
+     "out": [
+      "주문을 못 받았어요: 라떼는 품절이에요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "웹과 같은 까닭을 한 줄로 알려 줘요."
+    },
+    {
+     "cmd": "uv run phone_order.py 3 2",
+     "out": [
+      "2번 주문을 받았어요"
+     ],
+     "cwd": "~/practice/cafe-layers"
+    },
+    {
+     "cmd": "docker exec my-redis redis-cli -n 2 LLEN jobs:waiting",
+     "out": [
+      "1"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "이번에는 작업이 1개 줄을 섰어요."
+    }
+   ]
+  },
+  {
+   "id": "fifty",
+   "page": 20,
+   "part": "입구를 하나 더 붙이기",
+   "title": "전화로 50잔 넣어 보기",
+   "steps": [
+    {
+     "cmd": "uv run phone_order.py 3 50",
+     "out": [
+      "Traceback (most recent call last):",
+      "  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 26, in <module>",
+      "    order = phone_order(int(sys.argv[1]), int(sys.argv[2]))",
+      "  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 18, in phone_order",
+      "    order = place_order(conn, later, PHONE_USER, menu_id, qty)",
+      "  File \"/Users/haneul/practice/cafe-layers/order_service.py\", line 9, in place_order",
+      "    order = order_store.add_order(conn, menu_id, user_id, qty)",
+      "  File \"/Users/haneul/practice/cafe-layers/order_store.py\", line 14, in add_order",
+      "    return conn.execute(sql, (menu_id, user_id, qty)).fetchone()",
+      "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/Users/haneul/practice/cafe-layers/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
+      "    raise ex.with_traceback(None)",
+      "psycopg.errors.CheckViolation: new row for relation \"orders\" violates check constraint \"orders_qty_check\"",
+      "DETAIL:  Failing row contains (4, 3, 1, 50, 접수)."
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "규칙에 잔 수가 없어서 표의 CHECK까지 갔어요."
+    },
+    {
+     "cmd": "uv run phone_order.py 3 50",
+     "out": [
+      "주문을 못 받았어요: 한 번에 1잔부터 10잔까지예요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "check_order에 잔 수를 더한 뒤예요."
+    }
+   ]
+  },
+  {
+   "id": "times",
+   "page": 25,
+   "part": "규칙만 시험하고 방향 지키기",
+   "title": "규칙 시험과 웹 시험의 시간",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q test_order_rules.py",
+     "out": [
+      ".....                                                      [100%]",
+      "5 passed in 0.01s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "서버도 데이터베이스도 없어요."
+    },
+    {
+     "cmd": "uv run pytest -q test_orders.py",
+     "out": [
+      ".......                                                    [100%]",
+      "7 passed in 2.19s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "시험마다 회원을 만들고 로그인해요."
+    }
+   ]
+  },
+  {
+   "id": "direction",
+   "page": 28,
+   "part": "규칙만 시험하고 방향 지키기",
+   "title": "방향을 깨 보고 되돌리기",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q test_orders.py",
+     "out": [
+      ".......                                                    [100%]",
+      "7 passed in 1.88s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "규칙 파일에 HTTPException을 넣었는데 모두 통과해요."
+    },
+    {
+     "cmd": "uv run pytest -q test_order_rules.py",
+     "out": [
+      "..F..                                                      [100%]",
+      "============================ FAILURES ============================",
+      "_ test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694] _",
+      "",
+      "menu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1",
+      "reason = '라떼는 품절이에요'",
+      "",
+      "    @pytest.mark.parametrize(",
+      "        \"menu, menu_id, qty, reason\",",
+      "        [",
+      "            (None, 99, 1, \"99번 메뉴는 없어요\"),",
+      "            (LATTE, 2, 1, \"라떼는 품절이에요\"),",
+      "            (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),",
+      "            (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),",
+      "        ],",
+      "    )",
+      "    def test_reject(menu, menu_id, qty, reason):",
+      "        with pytest.raises(OrderError, match=reason):",
+      ">           check_order(menu, menu_id, qty)",
+      "",
+      "test_order_rules.py:24:",
+      "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _",
+      "",
+      "menu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1",
+      "",
+      "    def check_order(menu, menu_id, qty):",
+      "        if menu is None:",
+      "            raise OrderError(f\"{menu_id}번 메뉴는 없어요\")",
+      "        if menu[\"soldOut\"]:",
+      ">           raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")",
+      "E           fastapi.exceptions.HTTPException: 400: 라떼는 품절이에요",
+      "",
+      "order_rules.py:14: HTTPException",
+      "==================== short test summary info =====================",
+      "FAILED test_order_rules.py::test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694]",
+      "1 failed, 4 passed in 0.03s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "품절을 적어 둔 규칙 시험은 하나 실패해요."
+    },
+    {
+     "cmd": "uv run pytest -q test_layers.py",
+     "out": [
+      "F..                                                        [100%]",
+      "============================ FAILURES ============================",
+      "______ test_inside_does_not_import_outside[order_rules.py] _______",
+      "",
+      "name = 'order_rules.py'",
+      "",
+      "    @pytest.mark.parametrize(\"name\", FORBIDDEN)",
+      "    def test_inside_does_not_import_outside(name):",
+      ">       assert read_imports(name) & FORBIDDEN[name] == set()",
+      "E       AssertionError: assert {'fastapi'} == set()",
+      "E",
+      "E         Extra items in the left set:",
+      "E         'fastapi'",
+      "E         Use -v to get more diff",
+      "",
+      "test_layers.py:25: AssertionError",
+      "==================== short test summary info =====================",
+      "FAILED test_layers.py::test_inside_does_not_import_outside[order_rules.py]",
+      "1 failed, 2 passed in 0.03s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "방향 시험은 어느 파일이 무엇을 불렀는지 알려 줘요."
+    },
+    {
+     "cmd": "uv run pytest -q",
+     "out": [
+      "........................................................   [100%]",
+      "56 passed in 15.97s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "두 줄을 되돌린 뒤예요."
+    }
+   ]
+  }
+ ]
+}

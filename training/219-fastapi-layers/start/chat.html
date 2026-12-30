@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>문의 대화방</title>
+<style>
+  body { font: 18px/1.5 sans-serif; max-width: 640px; margin: 40px auto; }
+  input, button { font: inherit; padding: 6px 12px; }
+</style>
+<h1>문의 대화방</h1>
+<form id="login">
+  <input name="username" placeholder="이름" value="haneul">
+  <input name="password" type="password" placeholder="비밀번호">
+  <input name="room" placeholder="방 번호(비우면 내 방)" size="18">
+  <button>들어가기</button>
+</form>
+<p id="state"></p>
+<ul id="messages"></ul>
+<form id="talk" hidden>
+  <input name="text" autocomplete="off">
+  <button>보내기</button>
+</form>
+<script>
+  const state = document.querySelector("#state");
+  const talk = document.querySelector("#talk");
+
+  document.querySelector("#login").onsubmit = async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    const res = await fetch("/token", { method: "POST", body: new URLSearchParams(form) });
+    const body = await res.json();
+    if (!res.ok) {
+      state.textContent = body.detail;
+      return;
+    }
+    const token = body.access_token;
+    const me = await (await fetch("/users/me", { headers: { Authorization: `Bearer ${token}` } })).json();
+    const room = form.get("room") || me.id;
+
+    const protocol = location.protocol === "https:" ? "wss" : "ws";
+    const socket = new WebSocket(`${protocol}://${location.host}/chat/${room}`);
+    socket.onopen = () => {
+      socket.send(token);
+      state.textContent = `${room}번 방에 들어왔어요`;
+      talk.hidden = false;
+    };
+    socket.onmessage = (event) => {
+      const { name, text } = JSON.parse(event.data);
+      const item = document.createElement("li");
+      item.textContent = `${name}: ${text}`;
+      document.querySelector("#messages").append(item);
+    };
+    socket.onclose = (event) => {
+      state.textContent = event.reason || "끊겼어요. 새로 고쳐서 다시 들어와요";
+      talk.hidden = true;
+    };
+    talk.onsubmit = (event) => {
+      event.preventDefault();
+      socket.send(talk.elements.text.value);
+      talk.reset();
+    };
+  };
+</script>
+</html>

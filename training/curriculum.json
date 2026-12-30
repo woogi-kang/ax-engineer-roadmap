@@ -46,7 +46,9 @@
     {"title": "AI 에이전트 실무", "summary": "남이 맡긴 일을 담당자에게 묻고, 맡길 단계를 고르고, 통과 조건으로 적고, 작은 시연으로 확인받아 넘겨요.",
      "groups": [{"title": "현업 문제를 에이전트 과제로 바꾸기", "from": "210", "to": "213"}]},
     {"title": "AWS와 GCP", "summary": "같은 일을 하는 AWS와 GCP 기능을 나란히 배우고, 서버와 컨테이너, 저장소, 권한, 모델과 에이전트를 다룬 뒤 견적으로 하나를 골라요.",
-     "groups": [{"title": "이름과 요금", "from": "192", "to": "193"}, {"title": "서버와 배포", "from": "194", "to": "197"}, {"title": "데이터와 권한", "from": "198", "to": "199"}, {"title": "모델과 에이전트", "from": "200", "to": "202"}, {"title": "고르기", "from": "203", "to": "203"}]}
+     "groups": [{"title": "이름과 요금", "from": "192", "to": "193"}, {"title": "서버와 배포", "from": "194", "to": "197"}, {"title": "데이터와 권한", "from": "198", "to": "199"}, {"title": "모델과 에이전트", "from": "200", "to": "202"}, {"title": "고르기", "from": "203", "to": "203"}]},
+    {"title": "풀스택 코드 구조", "summary": "주문 규칙을 웹과 저장에서 떼어 FastAPI와 Next.js를 같은 방식으로 나누고, 에이전트와 공식 스킬도 그 자리를 지키게 해요.",
+     "groups": [{"title": "규칙을 떼어 내기", "from": "219", "to": "220"}, {"title": "에이전트와 함께 쓰기", "from": "221", "to": "221"}, {"title": "공식 스킬", "from": "226", "to": "226"}]}
   ],
   "chapters": [
     {"dir": "01-linux-terminal", "title": "터미널 기본 명령어", "short": "터미널 기본 명령어", "track": "터미널",
@@ -644,7 +646,19 @@
      "commands": "`aws ec2 describe-volumes` `claude -p --allowedTools` `--mcp-config` `--strict-mcp-config` `claude mcp add`", "slides": "cloud-agent-ops-slides.html", "level": "응용", "keyword": "에이전트 권한 · MCP"},
     {"dir": "203-cloud-choose", "title": "어느 클라우드를 고를까요", "short": "어느 클라우드를 고를까요", "track": "클라우드",
      "goal": "상황을 위에서부터 읽어 클라우드를 고르고, 단가표로 두 클라우드의 한 달 견적을 내서 어느 줄이 값을 갈랐는지 찾아요",
-     "commands": "`python3 quote.py plan-server.json` `prices.json` `시간 x 730` `GB·월`", "slides": "cloud-choose-slides.html", "level": "응용", "keyword": "선택 · 견적"}
+     "commands": "`python3 quote.py plan-server.json` `prices.json` `시간 x 730` `GB·월`", "slides": "cloud-choose-slides.html", "level": "응용", "keyword": "선택 · 견적"},
+    {"dir": "219-fastapi-layers", "title": "규칙을 웹에서 떼어 내기", "short": "규칙을 웹에서 떼어 내기", "track": "파이썬",
+     "goal": "주문 규칙을 FastAPI와 SQL에서 떼어 내서 전화 주문도 웹 주문도 같은 규칙을 지나가게 하고, 그 방향을 테스트로 지켜요",
+     "commands": "`uv run phone_order.py 3 2` `uv run pytest -q test_order_rules.py` `uv run pytest -q test_layers.py` `except OrderError as error:`", "slides": "fastapi-layers-slides.html", "level": "응용", "keyword": "규칙 · 방향"},
+    {"dir": "220-next-layers", "title": "화면, 규칙, 저장 나누기", "short": "화면, 규칙, 저장 나누기", "track": "Next.js",
+     "goal": "두 파일에 흩어진 주문 규칙을 한 파일로 모아 따로 시험하고, 화면은 그대로 둔 채 메뉴의 저장을 FastAPI로 바꿔요",
+     "commands": "`npm test` `npx eslint rules` `npx tsc --noEmit` `npx openapi-typescript 주소 -o lib/cafe-api.d.ts`", "slides": "next-layers-slides.html", "level": "응용", "keyword": "rules · 저장 바꾸기"},
+    {"dir": "221-agent-layers", "title": "에이전트와 함께 고치기", "short": "에이전트와 함께 고치기", "track": "AI",
+     "goal": "같은 부탁에도 규칙이 늘 같은 파일에 들어가게 자리를 적고, 방향 시험을 훅에 걸고, 바뀐 파일부터 검토해요",
+     "commands": "`uv run python lab/ask.py wide mocha 3` `uv run python lab/count.py order_rules.py` `AGENTS.md` `PostToolUse` `git diff --stat`", "slides": "agent-layers-slides.html", "level": "응용", "keyword": "AGENTS.md · 훅"},
+    {"dir": "226-official-skills", "title": "공식 스킬로 함께 만들기", "short": "공식 스킬로 함께 만들기", "track": "AI",
+     "goal": "FastAPI와 Next.js의 공식 스킬을 읽고 골라 깔고, 우리 약속과 부딪히는 곳을 정한 다음, 우리 앱의 스킬을 하나 써요",
+     "commands": "`uvx library-skills --check` `npx skills add` `node ask-dev.mjs` `.claude/skills/이름/SKILL.md`", "slides": "official-skills-slides.html", "level": "응용", "keyword": "공식 스킬"}
   ],
   "extras": [
     {"dir": "dev-setup", "title": "개발 환경 한 번에 준비하기", "related": ["01-linux-terminal", "02-git-basics", "05-git-graph", "80-nvm-npm", "117-firebase-intro"],
