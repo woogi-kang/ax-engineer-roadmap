@@ -418,7 +418,7 @@
  "unpack-err": {
   "n": 1,
   "out": [
-   "ValueError: too many values to unpack (expected 2)"
+   "ValueError: too many values to unpack (expected 2, got 3)"
   ],
   "err": true
  }
