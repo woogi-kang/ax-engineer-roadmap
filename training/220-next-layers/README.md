@@ -44,11 +44,10 @@
 
 ### 안쪽은 바깥쪽을 몰라요 (7~9쪽)
 
-```
-입구 app/                 규칙 rules/order.ts        저장 data/
-page.tsx                  10잔까지, 품절, 합계        orders.ts, menus.ts
-Server Action      ───▶                        ◀───  파일이나 API에서
-Route Handler                                        읽고 써요
+```mermaid
+flowchart LR
+    A["입구 app/<br/>page.tsx, Server Action,<br/>Route Handler"] -->|"알아요"| R["규칙 rules/order.ts<br/>10잔까지, 품절, 합계"]:::hot
+    D["저장 data/<br/>orders.ts, menus.ts<br/>파일이나 API에서 읽고 써요"] -->|"알아요"| R
 ```
 
 - 입구는 받은 것을 꺼내고 답을 만들어요. Server Action은 `FormData`를, Route Handler는 JSON을 꺼내요.

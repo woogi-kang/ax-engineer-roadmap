@@ -54,10 +54,10 @@
 
 ## 핵심 개념
 
-```
-App                 cart (state, 메모리)
- ├─ 처음 그릴 때      localStorage.getItem("cart") → JSON.parse → cart
- └─ cart가 바뀔 때    JSON.stringify(cart) → localStorage.setItem("cart", ...)
+```mermaid
+flowchart LR
+    L[("localStorage<br/>cart")] -->|"처음 그릴 때<br/>getItem, JSON.parse"| C["App의 cart<br/>(state, 메모리)"]:::hot
+    C -->|"cart가 바뀔 때<br/>JSON.stringify, setItem"| L
 ```
 
 - `localStorage`는 이름과 글자가 한 짝인 브라우저 서랍이에요. 탭, 창, 컴퓨터를 꺼도 남고, 그 브라우저에만 있어요.

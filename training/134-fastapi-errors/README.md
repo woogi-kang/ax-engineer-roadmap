@@ -44,12 +44,11 @@
 
 ## 핵심 개념
 
-```
-요청 → 경로 함수 ─ 문제가 있으면 → raise HTTPException(status_code=404, detail="...")
-                 │                  FastAPI가 404 + {"detail": "..."}로 보내요
-                 └ 정상이면    → return 값
-                                    반환 타입(응답 모델)이 모양을 검사·정리하고
-                                    status_code(기본 200, POST는 201)로 보내요
+```mermaid
+flowchart LR
+    Q["요청"] --> F["경로 함수"]:::hot
+    F -->|"문제가<br/>있으면"| R["raise HTTPException<br/>status_code=404,<br/>detail=#quot;...#quot;"] --> A["404<br/>{#quot;detail#quot;: #quot;...#quot;}"]
+    F -->|"정상이면"| T["return 값<br/>반환 타입(응답 모델)이<br/>모양을 검사하고 정리해요"] --> B["status_code<br/>기본 200, POST는 201"]
 ```
 
 **5강 서버는 왜 무엇이든 200일까요?** 서버는 우리가 정해 준 번호만 써요. 5강 코드는 번호를 정한 곳이 없어서, 함수가 무엇을 돌려주든 FastAPI가 기본 번호 200을 붙였어요. 없는 9번 메뉴에 `{"message": "..."}`를 돌려준 것도 FastAPI에게는 평범한 값이에요. 손님 앱은 2강과 React 14강에서 배운 대로 `res.ok`로 성공과 실패를 가르는데, 200은 성공이라서 `res.ok`가 true예요.
