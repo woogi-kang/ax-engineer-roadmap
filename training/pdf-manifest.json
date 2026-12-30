@@ -673,5 +673,8 @@
   },
   "218-fastapi-msa/fastapi-msa-slides.pdf": {
     "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
+  },
+  "224-fullstack-e2e/fullstack-e2e-slides.pdf": {
+    "htmlSha256": "0a9252d55528a53224459fb8ba2abf213bb1f56494c4c146a3e04c0b3832e95b"
   }
 }

@@ -1,0 +1,15 @@
+services:
+  worker:
+    image: ghcr.io/내아이디/cafe-api:${TAG:-latest}
+    platform: linux/amd64
+    command: uv run --no-dev worker.py a
+    env_file: .env
+    environment:
+      DSN: ${DSN} host=host.docker.internal
+      REDIS_URL: redis://host.docker.internal:6379/0
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["./files:/app/files", "./inbox:/app/inbox"]
+  app:
+    extends: worker
+    command: uv run --no-dev fastapi run main.py
+    ports: ["8000:8000"]
