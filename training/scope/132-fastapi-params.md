@@ -2,7 +2,7 @@
 
 132 경로와 쿼리 매개변수는 131의 `~/shop-api`(3강 끝 코드)에서 시작해 4강 끝 코드로 끝나요. 실무 상황은 상품 상세 화면이에요. `/products/1`이 404라서 상품마다 `@app.get("/products/1")` 함수를 만들다가, 상품이 100개로 늘거나 가격 조건이 추가되면 함수도 계속 늘어나는 문제를 다뤄요.
 
-경로 매개변수에서는 `@app.get("/products/{product_id}")`와 `def read_product(product_id: int):`의 이름 맞추기, `for`와 `if`로 찾기(파이썬 프로그래밍 2강, 6강), 없는 번호에 `{"message": "9번 상품은 없어요"}`를 200으로 보내는 문제(6강 예고)를 다뤄요. 타입 힌트를 뺀 `product_id`가 문자열 `"3"`이라 `m["id"] == product_id`가 모두 False인 것을 `print`와 `type()`으로 확인하고, `: int`를 붙이면 FastAPI가 바꾸고 검사한다는 것을 1강의 타입 힌트, React 4강의 TypeScript와 비교해요. 422 Unprocessable Content와 `detail`의 `type`, `loc`, `msg`, `input`을 읽고, 2강 연습 서버의 `error`와 비교해요.
+경로 매개변수에서는 `@app.get("/products/{product_id}")`와 `def read_product(product_id: int):`의 이름 맞추기, `for`와 `if`로 찾기(파이썬 프로그래밍 2강, 6강), 없는 번호에 `{"message": "9번 상품은 없어요"}`를 200으로 보내는 문제(6강 예고)를 다뤄요. 타입 힌트를 뺀 `product_id`가 문자열 `"3"`이라 `p["id"] == product_id`가 모두 False인 것을 `print`와 `type()`으로 확인하고, `: int`를 붙이면 FastAPI가 바꾸고 검사한다는 것을 1강의 타입 힌트, React 4강의 TypeScript와 비교해요. 422 Unprocessable Content와 `detail`의 `type`, `loc`, `msg`, `input`을 읽고, 2강 연습 서버의 `error`와 비교해요.
 
 쿼리 매개변수에서는 `maxPrice: int | None = None`(주소에 없는 이름은 쿼리, 기본값이 있으면 생략 가능, 없으면 422 missing), `if maxPrice is None:`(`if not maxPrice`는 0도 생략한 것으로 처리한다는 실제 비교), 리스트 컴프리헨션(파이썬 프로그래밍 12강), `?maxPrice=abc`의 422(loc의 첫 번째 값이 query), 경로와 쿼리 비교표, `/docs`의 매개변수 입력란을 다뤄요.
 

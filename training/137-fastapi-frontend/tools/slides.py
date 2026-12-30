@@ -225,7 +225,7 @@ rows_ = [logrow(l) for l in rl if "WatchFiles" in l or "startup complete" in l]
 rt = T(96, 196 + ed.h + 26, 1728, rows_, 22, "서버 터미널 · uv run fastapi dev", fade(5))
 o.append(rt.html())
 o.append(why("미들웨어는 모든 요청과 응답에 적용돼서, 경로 함수마다 헤더를 적지 않아도 돼요.", 6))
-W("cors_code", o, "두 번째 방법은 서버가 허용 헤더를 붙이는 거예요. 3번 줄에서 CORSMiddleware를 불러오고, app = FastAPI() 바로 아래에서 app.add_middleware로 추가해요. 미들웨어는 모든 요청이 경로 함수에 도착하기 전과 응답이 나가기 전에 실행되는 코드예요. 그래서 경로 함수를 고치지 않아도 모든 경로에 적용돼요. allow_origins에는 허용할 화면의 출처를 적어요. 지금은 React 화면의 출처인 http://localhost:5173 하나뿐이에요. allow_methods와 allow_headers의 별표는 모든 메서드와 헤더를 허용한다는 뜻이고, JSON을 보낼 때 붙이는 Content-Type도 여기에 들어가요. 저장하면 fastapi dev가 서버를 자동으로 다시 시작해요. 6번부터 11번 줄은 8강과 같아서 생략했어요. 이 파일이 9강의 끝 코드예요.")
+W("cors_code", o, "두 번째 방법은 서버가 허용 헤더를 붙이는 거예요. 3번 줄에서 CORSMiddleware를 불러오고, app = FastAPI() 바로 아래에서 app.add_middleware로 추가해요. 미들웨어는 모든 요청이 경로 함수에 도착하기 전과 응답이 나가기 전에 실행되는 코드예요. 그래서 경로 함수를 고치지 않아도 모든 경로에 적용돼요. allow_origins에는 허용할 화면의 출처를 적어요. 지금은 React 화면의 출처인 http://localhost:5173 하나뿐이에요. allow_methods와 allow_headers의 별표는 모든 메서드와 헤더를 허용한다는 뜻이고, JSON을 보낼 때 붙이는 Content-Type도 여기에 들어가요. 저장하면 fastapi dev가 서버를 자동으로 다시 시작해요. 6번부터 11번 줄은 8강과 같아서 생략했어요. 이 파일이 9강의 완성 코드예요.")
 
 o = [sec("cors_curl")] + H(P4, "allow_origins에 적은 출처에만 허용 헤더가 붙어요")
 
@@ -292,5 +292,5 @@ o.append(table(96, 200, 1728, cols, [[e(c) for c in r] for r in RW], 27, 92, col
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{200 + 60 + 5 * 92 + 40}px;width:1728px;height:120px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid {RED};display:flex;flex-direction:row;align-items:center;gap:30px;padding:0 36px">'
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{RED};white-space:nowrap", e('allow_origins=["*"]'))
          + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "어느 사이트의 화면 코드든 우리 API의 응답을 읽을 수 있게 돼요. 허용할 출처를 하나씩 적으세요.") + '</div>')
-o.append(caption(912, "끝 코드에는 둘 다 있어요. 화면은 proxy로 요청하고, 서버는 5173번만 허용해요", 3, SUB, 28))
-W("compare", o, "proxy는 화면 쪽 설정이라 서버를 고치지 않아요. 브라우저는 같은 출처로 요청하니 CORS 검사도 OPTIONS도 없어요. 대신 npm run dev로 실행한 Vite 개발 서버에서만 동작해요. npm run build로 만든 파일을 배포하면 proxy가 없으니, 화면과 API의 주소가 다르면 서버가 허용 헤더를 붙여야 해요. 배포하는 방법은 이 과목에서 다루지 않아요. allow_origins에 별표를 적으면 어느 사이트의 화면 코드든 우리 API의 응답을 읽을 수 있으니 허용할 출처를 하나씩 적으세요. 끝 코드에서는 화면이 proxy로 요청하고, 서버도 5173번을 허용해요. 그래서 화면에서 8000번으로 바로 요청해도 동작해요.")
+o.append(caption(912, "완성 코드에는 둘 다 있어요. 화면은 proxy로 요청하고, 서버는 5173번만 허용해요", 3, SUB, 28))
+W("compare", o, "proxy는 화면 쪽 설정이라 서버를 고치지 않아요. 브라우저는 같은 출처로 요청하니 CORS 검사도 OPTIONS도 없어요. 대신 npm run dev로 실행한 Vite 개발 서버에서만 동작해요. npm run build로 만든 파일을 배포하면 proxy가 없으니, 화면과 API의 주소가 다르면 서버가 허용 헤더를 붙여야 해요. 배포하는 방법은 이 과목에서 다루지 않아요. allow_origins에 별표를 적으면 어느 사이트의 화면 코드든 우리 API의 응답을 읽을 수 있으니 허용할 출처를 하나씩 적으세요. 완성 코드에서는 화면이 proxy로 요청하고, 서버도 5173번을 허용해요. 그래서 화면에서 8000번으로 바로 요청해도 동작해요.")

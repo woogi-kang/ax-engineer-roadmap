@@ -179,7 +179,7 @@ Next.js의 `getProducts`는 서버 컴포넌트가 호출하니 Next 서버가 �
 - 화면과 API를 서로 다른 주소로 배포하면 `CORSMiddleware`에 화면의 출처를 하나씩 적어요.
 - Next.js에서 처음 보여 줄 데이터라면 서버 컴포넌트에서 요청해요. 이때는 proxy도 CORS 설정도 필요 없어요.
 
-끝 코드에는 둘 다 들어 있어서, 화면은 proxy로 요청하고 서버는 5173번을 허용해요. 배포하는 방법은 이 과목에서 다루지 않아요.
+완성 코드에는 둘 다 들어 있어서, 화면은 proxy로 요청하고 서버는 5173번을 허용해요. 배포하는 방법은 이 과목에서 다루지 않아요.
 
 ## 실습
 
@@ -362,25 +362,25 @@ curl -i -X POST localhost:8000/products -H "Content-Type: application/json" -d '
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-start/                   시작 파일. 8강의 끝 코드와, React 14강과 Next.js 6강의 끝 코드를 쇼핑몰로 바꾼 것
+start/                   시작 파일. 8강의 완성 코드와, React 14강과 Next.js 6강의 완성 코드를 쇼핑몰로 바꾼 것
 slides/                  순서와 파트 구분은 deck.json, 한 장에 HTML 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   setup.sh               shop-api, my-shop, next-shop 세 프로젝트를 $WORK(기본 /tmp/l137)에 만들어요
   demo.py                FastAPI, Vite, Next를 실행하고 curl 결과를 out/res.json에 저장해요
   gen.py                 슬라이드 생성 (base.py, slides.py, slides2.py를 읽어요)
   layout_check.py        글과 창이 화면을 벗어나거나 겹치는지 브라우저 없이 계산해요
-  front/end/             9강의 끝 코드
+  front/end/             9강의 완성 코드
 fastapi-frontend-slides.html  배포용 HTML. 같은 이름의 .pdf는 슬라이드 PDF
 ```
 
 `tools/setup.sh`, `tools/demo.py`, `tools/gen.py slides`, `tools/layout_check.py slides`, `tools/verify.py` 차례로 실행한 다음 `../tools`의 `check.js`, `build_player.js`, `export.js`로 HTML과 PDF를 만들어요.
 
-- 시작 코드는 8강 끝 코드이고, 끝 코드와의 차이는 `CORSMiddleware` 불러오기 한 줄과 `add_middleware` 일곱 줄이에요. `demo.py`는 `shop.sql`로 `products`와 `orders` 테이블을 지우고 다시 만드니, 수업용 데이터가 있는 데이터베이스에서는 실행하지 마세요. 27~29쪽은 한 데이터베이스를 이어서 써요. 포트나 컨테이너가 다르면 `API_PORT`, `VITE_PORT`, `NEXT_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
-- 끝에 `/`를 붙인 `allow_origins`(23쪽)와 맨 아래에 둔 `add_middleware`(26쪽)는 `demo.py`가 끝 코드를 고쳐서 실행한 서버예요.
+- 시작 코드는 8강 완성 코드이고, 완성 코드와의 차이는 `CORSMiddleware` 불러오기 한 줄과 `add_middleware` 일곱 줄이에요. `demo.py`는 `shop.sql`로 `products`와 `orders` 테이블을 지우고 다시 만드니, 수업용 데이터가 있는 데이터베이스에서는 실행하지 마세요. 27~29쪽은 한 데이터베이스를 이어서 써요. 포트나 컨테이너가 다르면 `API_PORT`, `VITE_PORT`, `NEXT_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
+- 끝에 `/`를 붙인 `allow_origins`(23쪽)와 맨 아래에 둔 `add_middleware`(26쪽)는 `demo.py`가 완성 코드를 고쳐서 실행한 서버예요.
 - 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1, Node.js v26.14.0, Vite 8.4.5, React 19.3.1, Next.js 16.5.1(Turbopack).
 - 2026-12-23에 `postgres:18` 컨테이너(PostgreSQL 18.6)로 터미널 출력을 모두 다시 실행했어요. 실제 포트는 8031, 5181, 3031, 55480이었고 슬라이드에는 8000, 5173, 3000, 5432로 적었어요. 경로는 `/Users/haneul`로 맞췄어요.
 - 같은 날 실제 Chromium에서 CORS 차단, proxy로 받은 카드 네 장, 주문 성공과 품절 400, headers를 뺀 422, FastAPI를 끈 주문을 확인했어요. 슬라이드의 브라우저 화면과 Console(3·16·17·24·27~29쪽)은 다시 그린 그림이고, 분류 버튼과 장바구니 목록은 뺐어요.
-- 끝 코드는 `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`(my-shop)와 `npx tsc --noEmit`(next-shop)을 통과했어요(`out/res.json`의 `checks`).
+- 완성 코드는 `npx tsc -p tsconfig.app.json --noEmit`, `npm run build`(my-shop)와 `npx tsc --noEmit`(next-shop)을 통과했어요(`out/res.json`의 `checks`).
 - Next.js Route Handler로 proxy를 만드는 방법은 노트에 이름만 적었어요. 쿠키, 인증, `credentials`, 배포와 환경 변수, TanStack Query, Server Actions는 다루지 않았어요.
 
 </details>

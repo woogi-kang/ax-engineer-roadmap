@@ -378,7 +378,7 @@ def test_put_changes_one_product(client):
 
 - `tools/demo.py`가 pytest, 서버, curl, psql을 실제로 실행해 `tools/out/res.json`에 저장해요. 단계마다 바뀌는 코드와 고장을 재현하는 코드는 `tools/stages.py`에 있어요. `tools/gen.py`는 `base.py`, `slides1.py`, `slides2.py`를 읽어 슬라이드를 만들고, `tools/practice.py`는 `practice.json`을 만들어요. `tools/verify.py`는 구성 표, README 코드, 확인 문제와 직접 해 보기의 쪽 번호를 대조해요.
 - 기준 버전: pytest 9.2.0, FastAPI 0.168.3, fastapi-cli 0.0.34, Starlette 1.11.2, Pydantic 2.14.4, pydantic-settings 2.16.4, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 실행했어요. Windows에서는 실행해 보지 않았어요.
-- 시작 코드는 FastAPI 3강 폴더(`131-fastapi-first`)에 있는 `tools/shop-api-steps`의 `s189`, 끝 코드는 `s190`이에요. 실행할 때는 서버 8042, PostgreSQL 55481, 컨테이너 `fastapi-lab-190`을 썼고, 슬라이드에는 8000, 5432, `my-pg`, `/Users/haneul/shop-api`로 바꿔 적었어요. `demo.py`를 실행하기 전에 `shop_demo`와 `shop_test`를 만들어 둬요. 실행하는 동안 두 데이터베이스의 테이블을 여러 번 지우고 `shop_test`는 삭제했다가 다시 만들어요. 수업용 데이터가 든 데이터베이스에서는 실행하지 마세요.
+- 시작 코드는 FastAPI 3강 폴더(`131-fastapi-first`)에 있는 `tools/shop-api-steps`의 `s189`, 완성 코드는 `s190`이에요. 실행할 때는 서버 8042, PostgreSQL 55481, 컨테이너 `fastapi-lab-190`을 썼고, 슬라이드에는 8000, 5432, `my-pg`, `/Users/haneul/shop-api`로 바꿔 적었어요. `demo.py`를 실행하기 전에 `shop_demo`와 `shop_test`를 만들어 둬요. 실행하는 동안 두 데이터베이스의 테이블을 여러 번 지우고 `shop_test`는 삭제했다가 다시 만들어요. 수업용 데이터가 든 데이터베이스에서는 실행하지 마세요.
 - 슬라이드의 pytest 화면에서는 점 줄, 라이브러리 안쪽 코드, 긴 이름 목록을 뺐어요. 전체 출력은 `out/res.json`에 있어요. 7, 11, 14, 16, 20, 22쪽과 6쪽 오른쪽은 설명용 그림이고 실행 결과가 아니에요.
 
 ```bash

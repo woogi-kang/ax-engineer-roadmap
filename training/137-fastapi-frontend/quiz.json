@@ -83,7 +83,7 @@
    "questions": [
     {
      "id": "rewritten-path",
-     "q": "끝 코드의 `vite.config.ts`를 쓰는 화면에서 `fetch(\"/api/products/2\")`를 실행했어요. FastAPI 로그에는 어떤 요청이 남나요?",
+     "q": "완성 코드의 `vite.config.ts`를 쓰는 화면에서 `fetch(\"/api/products/2\")`를 실행했어요. FastAPI 로그에는 어떤 요청이 남나요?",
      "choices": [
       "`GET /products/2`",
       "`GET /api/products/2`",
@@ -273,7 +273,7 @@
    "questions": [
     {
      "id": "use-client",
-     "q": "9강 끝 코드의 서버를 실행했어요. `next-shop`에서 `'use client'`를 적은 컴포넌트의 버튼을 누르면 `http://localhost:8000/products`를 요청해요. 어떻게 되나요?",
+     "q": "9강 완성 코드의 서버를 실행했어요. `next-shop`에서 `'use client'`를 적은 컴포넌트의 버튼을 누르면 `http://localhost:8000/products`를 요청해요. 어떻게 되나요?",
      "choices": [
       "Next 서버가 상품을 받아요",
       "화면에 상품이 나와요",

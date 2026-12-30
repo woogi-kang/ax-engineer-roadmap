@@ -328,7 +328,7 @@ HTTP/1.1 400 Bad Request
 docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 ```
 
-세 줄을 원래 한 줄로 되돌리고 같은 주문을 보내면 `{"id":2,"productId":1,"qty":2,"status":"접수"}`가 와요. 실패한 `INSERT`가 1번을 써서 `id`는 2예요. 완성한 `main.py`는 [끝 코드](../131-fastapi-first/tools/shop-api-steps/s136/main.py)에서 확인해요.
+세 줄을 원래 한 줄로 되돌리고 같은 주문을 보내면 `{"id":2,"productId":1,"qty":2,"status":"접수"}`가 와요. 실패한 `INSERT`가 1번을 써서 `id`는 2예요. 완성한 `main.py`는 [완성 코드](../131-fastapi-first/tools/shop-api-steps/s136/main.py)에서 확인해요.
 
 ## 명령어 요약
 
@@ -367,7 +367,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 
 ```
 shop.sql                  수강생이 curl -O로 받는 테이블 두 개(products, orders)와 상품 네 개
-start/main.py             7강 끝 코드 (이 강의를 시작할 때의 main.py)
+start/main.py             7강 완성 코드 (이 강의를 시작할 때의 main.py)
 slides/                   순서와 파트 구분은 deck.json, 한 장에 HTML 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   demo.py                 서버와 psql 명령을 실행하고 결과를 out/res.json에 저장해요
@@ -377,8 +377,8 @@ fastapi-postgres-slides.html  배포용 HTML. 같은 이름의 .pdf는 슬라이
 
 - 기준 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1.
 - 2026-12-23에 `postgres:18` 컨테이너(PostgreSQL 18.6)로 모든 장면을 다시 실행했고, psql도 `docker exec`으로 실행했어요. 컨테이너를 새로 만들거나 끄지 않아서 `docker run`과 `docker start`의 출력은 덱에 없어요. 실제로는 포트 8031과 55480, 컨테이너 `fastapi-lab-pg`를 썼고, 덱에는 8000, 5432, `my-pg`로 바꿔 적었어요. 경로는 `/Users/haneul/shop-api`로 바꿨어요.
-- 시작 코드는 131강 `tools/shop-api-steps`의 `s135`, 끝 코드는 `s136`이에요. `demo.py`는 임시 폴더에서 `uv add "psycopg[binary]"`부터 실행해요. 포트나 컨테이너가 다르면 `API_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요. `demo.py`는 장면마다 `shop.sql`을 다시 실행해서 `products`와 `orders` 테이블을 지워요. 수업용 데이터가 든 데이터베이스에서는 실행하지 마세요. `shop.sql`을 받는 화면은 같은 파일을 로컬 서버에 올려 받은 결과예요.
-- 중간 코드(덱 15·22·24·26·27·29~32쪽)는 끝 코드의 한두 줄만 바꿔 만들어요. 29쪽은 DB를 끄지 않고 DSN 포트를 5433으로 바꿔 실행했고, 31쪽은 두 테이블을 지운 뒤 실행했어요. 35쪽의 2강 응답은 `130-http-rest/tools/out/res.json`에서 읽어요. 실행 결과가 아닌 설명 그림은 5쪽 두 요청이 파일에 동시에 쓰는 그림, 6쪽 전체 구조, 7쪽 요청마다 여는 연결, 9쪽 테이블 두 개, 25쪽 SQL 8강과 `with` 블록 비교예요.
+- 시작 코드는 131강 `tools/shop-api-steps`의 `s135`, 완성 코드는 `s136`이에요. `demo.py`는 임시 폴더에서 `uv add "psycopg[binary]"`부터 실행해요. 포트나 컨테이너가 다르면 `API_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요. `demo.py`는 장면마다 `shop.sql`을 다시 실행해서 `products`와 `orders` 테이블을 지워요. 수업용 데이터가 든 데이터베이스에서는 실행하지 마세요. `shop.sql`을 받는 화면은 같은 파일을 로컬 서버에 올려 받은 결과예요.
+- 중간 코드(덱 15·22·24·26·27·29~32쪽)는 완성 코드의 한두 줄만 바꿔 만들어요. 29쪽은 DB를 끄지 않고 DSN 포트를 5433으로 바꿔 실행했고, 31쪽은 두 테이블을 지운 뒤 실행했어요. 35쪽의 2강 응답은 `130-http-rest/tools/out/res.json`에서 읽어요. 실행 결과가 아닌 설명 그림은 5쪽 두 요청이 파일에 동시에 쓰는 그림, 6쪽 전체 구조, 7쪽 요청마다 여는 연결, 9쪽 테이블 두 개, 25쪽 SQL 8강과 `with` 블록 비교예요.
 
 ```bash
 python3 tools/demo.py

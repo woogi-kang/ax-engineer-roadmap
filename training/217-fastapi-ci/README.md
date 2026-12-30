@@ -374,7 +374,7 @@ ruff는 코드를 실행하지 않고 안 쓰는 `import`나 정의하지 않은
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s217`에 있어요. `demo.py`는 `s216`에서 시작하고 5분쯤 걸려요. [act](https://github.com/nektos/act)와 이미지 저장소(`registry:3`)가 필요하고, PostgreSQL과 Redis는 다른 컨테이너에서도 접속할 수 있게 `127.0.0.1`을 빼고 실행해요.
+완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s217`에 있어요. `demo.py`는 `s216`에서 시작하고 5분쯤 걸려요. [act](https://github.com/nektos/act)와 이미지 저장소(`registry:3`)가 필요하고, PostgreSQL과 Redis는 다른 컨테이너에서도 접속할 수 있게 `127.0.0.1`을 빼고 실행해요.
 
 ```bash
 docker run --name lab-pg -e POSTGRES_PASSWORD=cafe1234 -p 55416:5432 -d postgres:18

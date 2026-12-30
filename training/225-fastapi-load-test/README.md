@@ -332,7 +332,7 @@ docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHE
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s225`예요. 25강 끝(`s224`)에 `locustfile.py`를 추가하고 `auth.py`를 고쳤어요. `demo.py`는 5분짜리 테스트까지 포함해 25분쯤 걸리고 8000번 포트를 써요. 재는 동안 다른 프로그램은 실행하지 마세요.
+완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s225`예요. 25강 끝(`s224`)에 `locustfile.py`를 추가하고 `auth.py`를 고쳤어요. `demo.py`는 5분짜리 테스트까지 포함해 25분쯤 걸리고 8000번 포트를 써요. 재는 동안 다른 프로그램은 실행하지 마세요.
 
 ```bash
 PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis APP=~/my-shop python3 tools/demo.py

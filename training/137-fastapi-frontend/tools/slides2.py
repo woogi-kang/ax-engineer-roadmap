@@ -161,14 +161,14 @@ o.append(t1.html())
 iv = t1.find("vary") + 1   # the empty line where the header would be
 o.append(outline(1, t1.x + 14, t1.ly(iv) + 2, 600, t1.fs * t1.lh, lt(RED), 3, 8, dash=True))
 o.append(tag(t1.x + 640, t1.y(iv), "허용 헤더 없음", lt(RED), 1, 24))
-t2 = cterm(96, t1.top + t1.h + 60, 1728, "cors", 6, 24, "터미널 · curl · 끝 코드 서버, 출처 127.0.0.1:5173", fade(2), keep=lambda r: hdrs(r) + [("out", "")])
+t2 = cterm(96, t1.top + t1.h + 60, 1728, "cors", 6, 24, "터미널 · curl · 완성 코드 서버, 출처 127.0.0.1:5173", fade(2), keep=lambda r: hdrs(r) + [("out", "")])
 o.append(small_label(96, t1.top + t1.h + 16, "주소창에 127.0.0.1:5173을 입력했을 때", RED, 2, 24))
 o.append(t2.html())
 o.append(t2.under(2, 0, "http://127.0.0.1:5173", RED))
 iv = t2.find("vary") + 1
 o.append(outline(3, t2.x + 14, t2.ly(iv) + 2, 600, t2.fs * t2.lh, lt(RED), 3, 8, dash=True))
 o.append(tag(t2.x + 640, t2.y(iv), "허용 헤더 없음", lt(RED), 3, 24))
-W("e_origin", o, "CORSMiddleware는 Origin 헤더와 allow_origins의 값을 문자 그대로 비교해요. 위쪽은 allow_origins 끝에 슬래시를 붙인 서버예요. 브라우저가 보내는 Origin에는 끝 슬래시가 없어서 서로 다른 값이 돼요. 서버는 오류 없이 200을 보내지만 허용 헤더가 없으니 브라우저가 막아요. 아래쪽은 끝 코드 서버에 127.0.0.1:5173 출처로 요청한 결과예요. 가리키는 컴퓨터는 같아도 적힌 문자가 달라서 다른 출처예요. 화면은 npm run dev가 알려 준 http://localhost:5173으로 여세요. 두 응답의 본문과 date, server 헤더는 생략했어요.")
+W("e_origin", o, "CORSMiddleware는 Origin 헤더와 allow_origins의 값을 문자 그대로 비교해요. 위쪽은 allow_origins 끝에 슬래시를 붙인 서버예요. 브라우저가 보내는 Origin에는 끝 슬래시가 없어서 서로 다른 값이 돼요. 서버는 오류 없이 200을 보내지만 허용 헤더가 없으니 브라우저가 막아요. 아래쪽은 완성 코드 서버에 127.0.0.1:5173 출처로 요청한 결과예요. 가리키는 컴퓨터는 같아도 적힌 문자가 달라서 다른 출처예요. 화면은 npm run dev가 알려 준 http://localhost:5173으로 여세요. 두 응답의 본문과 date, server 헤더는 생략했어요.")
 
 o = [sec("e_off")] + H(P8, "FastAPI가 꺼져 있을 때 나오는 연결 거절 오류")
 tl = cterm(96, 196, 850, "e_off", 0, 28, "터미널 · curl · Vite proxy", keep=lambda r: short(no_date(r)), min_fs=18)
@@ -218,7 +218,7 @@ o.append(tc.html())
 ia = tc.find("access-control-allow-origin")
 o.append(tc.box(3, ia, tc.lines[ia][1], HDR))
 o.append(caption(tc.top + tc.h + 30, "서버가 시작되기 전에만 추가하면 돼요. 찾기 쉽게 app = FastAPI() 바로 아래에 둬요", 4, SUB, 28))
-W("e_bottom", o, "add_middleware를 파일 맨 끝으로 옮긴 서버에 요청해도 허용 헤더가 그대로 붙어요. 위에 있는 경로 함수에도 적용된다는 뜻이에요. uv run fastapi dev는 main.py를 끝까지 읽은 다음 서버를 시작하고, 그 전에 추가한 미들웨어는 모든 경로에 적용돼요. 끝 코드에서는 앱에 무엇을 추가했는지 찾기 쉽도록 app = FastAPI() 바로 아래에 뒀어요. 응답 본문과 date, server 헤더는 생략했어요.")
+W("e_bottom", o, "add_middleware를 파일 맨 끝으로 옮긴 서버에 요청해도 허용 헤더가 그대로 붙어요. 위에 있는 경로 함수에도 적용된다는 뜻이에요. uv run fastapi dev는 main.py를 끝까지 읽은 다음 서버를 시작하고, 그 전에 추가한 미들웨어는 모든 경로에 적용돼요. 완성 코드에서는 앱에 무엇을 추가했는지 찾기 쉽도록 app = FastAPI() 바로 아래에 뒀어요. 응답 본문과 date, server 헤더는 생략했어요.")
 
 # =====================================================================================================================
 # Part 9: real situations

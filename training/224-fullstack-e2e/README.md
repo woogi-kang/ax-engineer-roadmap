@@ -377,7 +377,7 @@ npx vitest run && npx playwright test
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-`shop-api`의 끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s224`예요. 23강 끝(`s217`)에 `e2e_reset.py`만 추가했어요. `demo.py`는 4분쯤 걸리고 8000번과 5173번을 써요.
+`shop-api`의 완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s224`예요. 23강 끝(`s217`)에 `e2e_reset.py`만 추가했어요. `demo.py`는 4분쯤 걸리고 8000번과 5173번을 써요.
 
 ```bash
 APP=~/my-shop PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis python3 tools/demo.py

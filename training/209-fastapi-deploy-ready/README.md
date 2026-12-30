@@ -369,7 +369,7 @@ docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHE
 <details>
 <summary>강사용: 자료 다시 만들기</summary>
 
-끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s209`에 있어요. `demo.py`는 같은 폴더의 `s208`에서 시작해요. `demo.py`가 데이터베이스를 종료했다가 다시 실행하니 수업에 쓰는 컨테이너 말고 새 컨테이너로 실행하세요.
+완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s209`에 있어요. `demo.py`는 같은 폴더의 `s208`에서 시작해요. `demo.py`가 데이터베이스를 종료했다가 다시 실행하니 수업에 쓰는 컨테이너 말고 새 컨테이너로 실행하세요.
 
 ```bash
 docker run --name fastapi-lab-209 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55499:5432 -d postgres:18

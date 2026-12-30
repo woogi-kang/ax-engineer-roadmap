@@ -46,7 +46,7 @@
 | 6 · 경로와 쿼리 구분하기 | 22~23 | 비교표, `/docs`에 생긴 입력란(다시 그린 그림) |
 | 7 · 자주 나는 오류와 함정 | 24~27 | `{id}`와 `product_id`처럼 다른 이름, `maxprice` 대소문자, 주소 끝 `/`의 307, zsh의 `?` |
 | 8 · 실무 예제 | 28~30 | 5,000원 이하 상품 받기, 2강의 요청 다섯 개를 두 서버에 보낸 결과, 목록에서 고른 상품 조회하기 |
-| 정리 | 31~33 | 막힐 때 보는 표, 하려는 일에 맞는 문법, 끝 코드 |
+| 정리 | 31~33 | 막힐 때 보는 표, 하려는 일에 맞는 문법, 완성 코드 |
 
 ## 핵심 개념
 
@@ -267,7 +267,7 @@ curl "localhost:8000/products?maxPrice=abc"
 {"detail":[{"type":"int_parsing","loc":["query","maxPrice"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}
 ```
 
-이제 `main.py`가 이번 강의의 끝 코드와 같아요. 5강은 이 코드에서 시작해요.
+이제 `main.py`가 이번 강의의 완성 코드와 같아요. 5강은 이 코드에서 시작해요.
 
 ### 변형: 타입 힌트를 빼고 값 확인하기
 
@@ -331,7 +331,7 @@ fastapi-params-slides.html  배포용 HTML
 fastapi-params-slides.pdf   슬라이드 PDF
 ```
 
-`tools/demo.py`는 임시 폴더에서 `uv init --no-package shop-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들어요. 3강 끝 코드에서 시작해 단계마다 `main.py`를 바꿔 저장하고, `uv run fastapi dev`가 다시 시작된 뒤 curl을 보내 결과를 모아요. 마지막 `main.py`가 4강 끝 코드와 똑같은지도 확인해요(`end_matches_s132`). 기준 버전은 FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9예요. 터미널의 경로는 `/Users/haneul/shop-api`로 바꿨고, 서버 기록의 포트 번호와 `date` 헤더는 실행할 때마다 달라요.
+`tools/demo.py`는 임시 폴더에서 `uv init --no-package shop-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들어요. 3강 완성 코드에서 시작해 단계마다 `main.py`를 바꿔 저장하고, `uv run fastapi dev`가 다시 시작된 뒤 curl을 보내 결과를 모아요. 마지막 `main.py`가 4강 완성 코드와 똑같은지도 확인해요(`end_matches_s132`). 기준 버전은 FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9예요. 터미널의 경로는 `/Users/haneul/shop-api`로 바꿨고, 서버 기록의 포트 번호와 `date` 헤더는 실행할 때마다 달라요.
 
 8000번 포트는 다른 작업도 함께 쓰므로 데모를 실행하는 동안 잠가 둬요.
 

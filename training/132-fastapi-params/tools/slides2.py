@@ -353,7 +353,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:700px;width:1728
          + f'<div style="display:flex;flex-direction:row;gap:28px">' + p(f"width:120px;flex:none;font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "남은 문제") + p(f"font-size:28px;line-height:1.45;color:{INK}", "없는 9번을 요청해도 200이 와요. 6강에서 404로 고쳐요.") + '</div></div>')
 W("recap", o, "상품 하나를 가리킬 때는 경로 매개변수, 목록을 조건으로 거를 때는 쿼리 매개변수를 써요. 타입 힌트를 붙이면 FastAPI가 문자열을 숫자로 바꾸고, 바꿀 수 없으면 422로 응답해요. 쿼리 매개변수에 기본값이 있으면 생략할 수 있고, 없으면 꼭 보내야 해요. 5강에서는 2강에서 curl -d로 보낸 주문 JSON을 우리 서버에서 받아요. 없는 상품에 200으로 응답하는 문제는 6강에서 고쳐요.")
 
-o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "4강 끝 코드: main.py의 아래쪽 두 함수")
+o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "4강 완성 코드: main.py의 아래쪽 두 함수")
 ec = ed(96, 196, 1240, "s132", QN, PATHN + 5, 30)
 o.append(ec.html())
 o.append(ec.tint(None, 1, 1, QRYC, 0.18))
@@ -390,7 +390,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     t.append(f'<div{rise(1)}{DELAY(i * 60)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:124px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              f'<p style="width:56px;font-size:56px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:44px;height:44px;color:{c}"></x-icon>'
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
-t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때 보는 표, 정리, 끝 코드예요. 3강에서 완성한 ~/shop-api/main.py에 이어서 적어요.</p>')
+t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때 보는 표, 정리, 완성 코드예요. 3강에서 완성한 ~/shop-api/main.py에 이어서 적어요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 상품 하나를 조회하려고 번호마다 함수를 만들었을 때의 문제를 봐요. 2파트에서 경로 매개변수로 함수를 하나로 줄이고, 3파트와 4파트에서는 타입 힌트를 뺐을 때 생기는 문제와 422 응답을 읽는 방법을 확인해요. 5파트에서는 쿼리 매개변수를 추가해요. 6파트에서는 경로와 쿼리를 언제 쓰는지 비교한 뒤 /docs를 다시 열어요. 7파트에는 자주 나는 오류가, 8파트에는 2강의 curl 명령을 우리 서버에 보낸 결과가 있어요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T06:00:00Z"}, "lists": "js", "title": "경로와 쿼리 매개변수", "order": ORDER, "sections": SECTIONS,

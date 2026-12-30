@@ -383,8 +383,8 @@ API_PORT=8054 PG_PORT=55494 PG_CONTAINER=fastapi-lab-204 python3 tools/demo.py
 python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify.py
 ```
 
-- 끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s204`에 있어요. 나눠 주는 `tables.py`는 끝 코드에서 `memo` 한 줄을 뺀 파일이에요. 버전은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, PostgreSQL 18.7이고, 2026년 12월 30일에 리눅스에서 실행했어요. 실제 포트는 API 8054, PostgreSQL 55494이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
-- `demo.py`는 `orm_`으로 시작하는 데이터베이스를 지우고 다시 만드니, 수업에 쓰는 컨테이너에서는 실행하지 마세요. 변경 파일의 번호는 `--rev-id`로 끝 코드와 맞췄고 화면에는 이 옵션을 적지 않았어요. 29쪽은 `orm_demo`의 복사본 두 개, 33쪽은 두 줄을 지운 코드, 34쪽은 `.venv`를 지우지 않은 폴더에서 실행한 결과예요. 36쪽은 설명용 그림이에요.
+- 완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s204`에 있어요. 나눠 주는 `tables.py`는 완성 코드에서 `memo` 한 줄을 뺀 파일이에요. 버전은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, PostgreSQL 18.7이고, 2026년 12월 30일에 리눅스에서 실행했어요. 실제 포트는 API 8054, PostgreSQL 55494이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
+- `demo.py`는 `orm_`으로 시작하는 데이터베이스를 지우고 다시 만드니, 수업에 쓰는 컨테이너에서는 실행하지 마세요. 변경 파일의 번호는 `--rev-id`로 완성 코드와 맞췄고 화면에는 이 옵션을 적지 않았어요. 29쪽은 `orm_demo`의 복사본 두 개, 33쪽은 두 줄을 지운 코드, 34쪽은 `.venv`를 지우지 않은 폴더에서 실행한 결과예요. 36쪽은 설명용 그림이에요.
 - 기준은 [SQLAlchemy의 ORM 빠른 시작](https://docs.sqlalchemy.org/en/21/orm/quickstart.html), [FastAPI의 SQL 데이터베이스 문서](https://fastapi.tiangolo.com/tutorial/sql-databases/), [Alembic의 자동 생성 문서](https://alembic.sqlalchemy.org/en/latest/autogenerate.html), [SQLAlchemy의 테스트용 세션 문서](https://docs.sqlalchemy.org/en/21/orm/session_transaction.html)이고 2026년 12월 30일에 확인했어요. FastAPI 문서는 `SessionDep`이라는 이름을 만들어 쓰지만, 앞 강의와 맞추려고 `Depends`를 그대로 썼어요.
 
 </details>

@@ -22,7 +22,7 @@
 ## 시작하기 전에
 
 - FastAPI 19강까지 들었으면 따라 할 수 있고, 20~26강은 듣지 않아도 괜찮아요. [6강](../134-fastapi-errors)의 `HTTPException`, [10강](../178-retry-idempotency)의 재시도, [13강](../191-fastapi-auth)의 로그인, [19강](../209-fastapi-deploy-ready)의 연결 풀을 다시 써요.
-- 실습 앱은 앞 강의부터 이어 온 쇼핑몰의 주문 앱이에요. 시작 파일은 19강 끝 코드에 주문 화면(`shop.html`, `shop.py`)과 `cards.py`를 더한 거예요.
+- 실습 앱은 앞 강의부터 이어 온 쇼핑몰의 주문 앱이에요. 시작 파일은 19강 완성 코드에 주문 화면(`shop.html`, `shop.py`)과 `cards.py`를 더한 거예요.
 - `my-pg`와 `my-redis` 컨테이너가 필요해요. 꺼져 있으면 `docker start my-pg my-redis`를 실행해요.
 - `~/shop-api`는 그대로 두고 새 폴더 `~/practice/shop-codes`와 새 데이터베이스 `codes_demo`, `codes_test`를 써요.
 - 터미널은 서버를 실행할 창과 요청을 보낼 창, 두 개를 열어요. Windows에서는 Git Bash를 써요.
