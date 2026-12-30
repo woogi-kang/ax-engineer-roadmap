@@ -197,6 +197,7 @@
     "207-fastapi-redis": "2026-12-28",
     "208-fastapi-job-queue": "2026-12-28",
     "209-fastapi-deploy-ready": "2026-12-28",
+    "214-fastapi-slow-query": "2026-12-30",
     "210-work-interview": "2026-12-28",
     "211-choose-task": "2026-12-28",
     "212-pass-conditions": "2026-12-28",

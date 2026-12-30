@@ -616,5 +616,8 @@
   },
   "213-demo-handoff/demo-handoff-slides.pdf": {
     "htmlSha256": "d5a5f34c5a970b620f6df2b86b4d1d5d18e659d6430cc858c92641fc187828ec"
+  },
+  "214-fastapi-slow-query/fastapi-slow-query-slides.pdf": {
+    "htmlSha256": "283594e2ebbafdb3ad54311e1d3e2a70b828bc8138a12efee3dafa472c67b077"
   }
 }

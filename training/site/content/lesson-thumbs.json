@@ -185,6 +185,7 @@
   "207-fastapi-redis": "gauge",
   "208-fastapi-job-queue": "list-ordered",
   "209-fastapi-deploy-ready": "heart-pulse",
+  "214-fastapi-slow-query": "search-check",
   "179-classification-metrics": "clipboard-check",
   "180-why-local-llm": "wifi-off",
   "181-find-models": "search",

@@ -1,0 +1,20 @@
+-- 연습용 주문 1,000,000건을 넣어요. 손님도 1,000명 더해요.
+-- 되돌리기: TRUNCATE orders; DELETE FROM users WHERE name LIKE '연습손님%';
+INSERT INTO users (name, password_hash)
+SELECT '연습손님' || n, '로그인하지 않아요' FROM generate_series(1, 1000) AS n
+ON CONFLICT (name) DO NOTHING;
+
+SELECT setseed(0.2);
+
+INSERT INTO orders (menu_id, user_id, qty, status)
+SELECT
+  m.ids[1 + floor(random() * cardinality(m.ids))::int],
+  u.ids[1 + floor(random() * cardinality(u.ids))::int],
+  1 + floor(random() * 3)::int,
+  CASE WHEN n > 999970 THEN '접수' ELSE '완료' END
+FROM generate_series(1, 1000000) AS n,
+  (SELECT array_agg(id ORDER BY id) AS ids FROM menus) AS m,
+  (SELECT array_agg(id ORDER BY id) AS ids FROM users) AS u;
+
+VACUUM ANALYZE orders;
+SELECT count(*) AS "주문 수" FROM orders;

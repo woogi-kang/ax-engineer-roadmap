@@ -1,0 +1,799 @@
+{
+ "versions": {
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.15.3",
+  "server": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "packages": {
+   "fastapi": "0.168.3",
+   "httpx2": "2.18.1",
+   "psycopg": "3.3.10",
+   "psycopg-pool": "3.3.4",
+   "pytest": "9.2.0",
+   "redis": "8.2.1",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0"
+  }
+ },
+ "scenes": {
+  "few": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.007128초  185바이트",
+    "server": [
+     "2026-12-30 12:02:25,254 INFO 1726f19e 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:46726 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:02:25,270 INFO 4a593607 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:46730 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:02:25,286 INFO d43a88d5 127.0.0.1 GET /orders 200 6ms",
+     " ▕  127.0.0.1:46742 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "fill": [
+   {
+    "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < many_orders.sql",
+    "out": "INSERT 0 1000\n setseed \n---------\n \n(1 row)\n\nINSERT 0 1000000\nVACUUM\n 주문 수 \n---------\n 1000004\n(1 row)",
+    "server": []
+   }
+  ],
+  "many": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "2.976635초  50889105바이트",
+    "server": [
+     "2026-12-30 12:02:40,088 INFO a19a4e56 127.0.0.1 GET /orders 200 3882ms",
+     " ▕  127.0.0.1:48818 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:02:43,104 INFO 8c872607 127.0.0.1 GET /orders 200 2959ms",
+     " ▕  127.0.0.1:48828 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:02:46,043 INFO 82280e07 127.0.0.1 GET /orders 200 2911ms",
+     " ▕  127.0.0.1:39620 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+    "out": "0.027478초  50145바이트",
+    "server": [
+     "2026-12-30 12:02:47,107 INFO 60394325 127.0.0.1 GET /orders 200 34ms",
+     " ▕  127.0.0.1:39628 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:02:47,143 INFO 6bfc6e4c 127.0.0.1 GET /orders 200 25ms",
+     " ▕  127.0.0.1:39638 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:02:47,180 INFO efb3d7cc 127.0.0.1 GET /orders 200 26ms",
+     " ▕  127.0.0.1:39652 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "load_before": [
+   {
+    "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+    "out": "받은 답      200 500번\n걸린 시간    6.6초, 1초에 75번\n가운데 손님  646ms\n느린 5%      760ms부터",
+    "server": []
+   }
+  ],
+  "slow_log": [
+   {
+    "cmd": "docker logs --since 6s my-pg",
+    "out": "2026-12-30 03:03:16.843 UTC [2866] LOG:  duration: 294.642 ms  statement: SELECT id, menu_id AS \"menuId\", qty, status FROM orders ORDER BY id",
+    "server": []
+   }
+  ],
+  "owner_plan": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id",
+    "out": "                                                                QUERY PLAN                                                                \n------------------------------------------------------------------------------------------------------------------------------------------\n Index Scan using orders_pkey on orders  (cost=0.42..32353.49 rows=1000004 width=19) (actual time=0.024..121.002 rows=1000004.00 loops=1)\n   Index Searches: 1\n   Buffers: shared hit=9105\n Planning:\n   Buffers: shared hit=73\n Planning Time: 0.225 ms\n Execution Time: 159.188 ms\n(7 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "explain": [
+   {
+    "cmd": "EXPLAIN SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1",
+    "out": "                                 QUERY PLAN                                 \n----------------------------------------------------------------------------\n Gather  (cost=1000.00..12677.65 rows=993 width=19)\n   Workers Planned: 2\n   ->  Parallel Seq Scan on orders  (cost=0.00..11578.35 rows=414 width=19)\n         Filter: (user_id = 1)\n(4 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "scan": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1",
+    "out": "                                                         QUERY PLAN                                                         \n----------------------------------------------------------------------------------------------------------------------------\n Gather  (cost=1000.00..12677.65 rows=993 width=19) (actual time=0.461..19.875 rows=986.00 loops=1)\n   Workers Planned: 2\n   Workers Launched: 2\n   Buffers: shared hit=6370\n   ->  Parallel Seq Scan on orders  (cost=0.00..11578.35 rows=414 width=19) (actual time=0.090..14.588 rows=328.67 loops=3)\n         Filter: (user_id = 1)\n         Rows Removed by Filter: 333006\n         Buffers: shared hit=6370\n Planning:\n   Buffers: shared hit=72\n Planning Time: 0.300 ms\n Execution Time: 20.009 ms\n(12 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "pkey": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id = 500000",
+    "out": "                                                       QUERY PLAN                                                       \n------------------------------------------------------------------------------------------------------------------------\n Index Scan using orders_pkey on orders  (cost=0.42..8.44 rows=1 width=19) (actual time=0.027..0.028 rows=1.00 loops=1)\n   Index Cond: (id = 500000)\n   Index Searches: 1\n   Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=70\n Planning Time: 0.398 ms\n Execution Time: 0.070 ms\n(8 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "really": [
+   {
+    "cmd": "SELECT status FROM orders WHERE id = 1",
+    "out": " status \n--------\n 접수\n(1 row)",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "EXPLAIN ANALYZE UPDATE orders SET status = '완료' WHERE id = 1",
+    "out": "                                                          QUERY PLAN                                                          \n------------------------------------------------------------------------------------------------------------------------------\n Update on orders  (cost=0.42..8.44 rows=0 width=0) (actual time=0.446..0.446 rows=0.00 loops=1)\n   Buffers: shared hit=28\n   ->  Index Scan using orders_pkey on orders  (cost=0.42..8.44 rows=1 width=38) (actual time=0.074..0.076 rows=1.00 loops=1)\n         Index Cond: (id = 1)\n         Index Searches: 1\n         Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=64\n Planning Time: 0.625 ms\n Execution Time: 0.683 ms\n(10 rows)",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "SELECT status FROM orders WHERE id = 1",
+    "out": " status \n--------\n 완료\n(1 row)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "safe": [
+   {
+    "cmd": "BEGIN; EXPLAIN ANALYZE UPDATE orders SET status = '접수' WHERE id = 1; ROLLBACK;",
+    "out": "BEGIN\n                                                          QUERY PLAN                                                          \n------------------------------------------------------------------------------------------------------------------------------\n Update on orders  (cost=0.42..8.44 rows=0 width=0) (actual time=0.252..0.253 rows=0.00 loops=1)\n   Buffers: shared hit=18\n   ->  Index Scan using orders_pkey on orders  (cost=0.42..8.44 rows=1 width=38) (actual time=0.032..0.033 rows=1.00 loops=1)\n         Index Cond: (id = 1)\n         Index Searches: 1\n         Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=64\n Planning Time: 0.309 ms\n Execution Time: 0.383 ms\n(10 rows)\n\nROLLBACK",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "SELECT status FROM orders WHERE id = 1",
+    "out": " status \n--------\n 완료\n(1 row)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "create": [
+   {
+    "cmd": "CREATE INDEX orders_user_idx ON orders (user_id)",
+    "out": "CREATE INDEX",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "index": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1",
+    "out": "                                                           QUERY PLAN                                                           \n--------------------------------------------------------------------------------------------------------------------------------\n Bitmap Heap Scan on orders  (cost=12.12..2660.21 rows=993 width=19) (actual time=0.200..2.805 rows=986.00 loops=1)\n   Recheck Cond: (user_id = 1)\n   Heap Blocks: exact=899\n   Buffers: shared hit=902\n   ->  Bitmap Index Scan on orders_user_idx  (cost=0.00..11.87 rows=993 width=0) (actual time=0.107..0.108 rows=986.00 loops=1)\n         Index Cond: (user_id = 1)\n         Index Searches: 1\n         Buffers: shared hit=3\n Planning:\n   Buffers: shared hit=88\n Planning Time: 0.371 ms\n Execution Time: 2.894 ms\n(12 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "load_after": [
+   {
+    "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+    "out": "받은 답      200 500번\n걸린 시간    3.9초, 1초에 129번\n가운데 손님  365ms\n느린 5%      442ms부터",
+    "server": []
+   }
+  ],
+  "describe": [
+   {
+    "cmd": "\\d orders",
+    "out": "                          Table \"public.orders\"\n Column  |  Type   | Collation | Nullable |           Default            \n---------+---------+-----------+----------+------------------------------\n id      | integer |           | not null | generated always as identity\n menu_id | integer |           | not null | \n user_id | integer |           | not null | \n qty     | integer |           | not null | \n status  | text    |           | not null | '접수'::text\nIndexes:\n    \"orders_pkey\" PRIMARY KEY, btree (id)\n    \"orders_user_idx\" btree (user_id)\nCheck constraints:\n    \"orders_qty_check\" CHECK (qty >= 1 AND qty <= 10)\nForeign-key constraints:\n    \"orders_menu_id_fkey\" FOREIGN KEY (menu_id) REFERENCES menus(id)\n    \"orders_user_id_fkey\" FOREIGN KEY (user_id) REFERENCES users(id)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "size": [
+   {
+    "cmd": "SELECT pg_size_pretty(pg_relation_size('orders')) AS \"표\", pg_size_pretty(pg_relation_size('orders_user_idx')) AS \"인덱스\"",
+    "out": "  표   | 인덱스  \n-------+---------\n 50 MB | 7104 kB\n(1 row)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "plus": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id + 0 = 1",
+    "out": "                                                         QUERY PLAN                                                          \n-----------------------------------------------------------------------------------------------------------------------------\n Gather  (cost=1000.00..14120.02 rows=5000 width=19) (actual time=0.389..19.954 rows=986.00 loops=1)\n   Workers Planned: 2\n   Workers Launched: 2\n   Buffers: shared hit=6370\n   ->  Parallel Seq Scan on orders  (cost=0.00..12620.02 rows=2083 width=19) (actual time=0.076..14.902 rows=328.67 loops=3)\n         Filter: ((user_id + 0) = 1)\n         Rows Removed by Filter: 333006\n         Buffers: shared hit=6370\n Planning:\n   Buffers: shared hit=78\n Planning Time: 0.324 ms\n Execution Time: 20.061 ms\n(12 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "kitchen_before": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id > 0 AND status = '접수' ORDER BY id",
+    "out": "                                                           QUERY PLAN                                                           \n--------------------------------------------------------------------------------------------------------------------------------\n Sort  (cost=13620.14..13620.14 rows=1 width=19) (actual time=20.545..23.297 rows=34.00 loops=1)\n   Sort Key: id\n   Sort Method: quicksort  Memory: 26kB\n   Buffers: shared hit=6373\n   ->  Gather  (cost=1000.00..13620.12 rows=1 width=19) (actual time=20.462..23.222 rows=34.00 loops=1)\n         Workers Planned: 2\n         Workers Launched: 2\n         Buffers: shared hit=6370\n         ->  Parallel Seq Scan on orders  (cost=0.00..12620.02 rows=1 width=19) (actual time=17.112..18.329 rows=11.33 loops=3)\n               Filter: ((id > 0) AND (status = '접수'::text))\n               Rows Removed by Filter: 333323\n               Buffers: shared hit=6370\n Planning:\n   Buffers: shared hit=101\n Planning Time: 0.410 ms\n Execution Time: 23.338 ms\n(16 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "kitchen_create": [
+   {
+    "cmd": "CREATE INDEX orders_status_id_idx ON orders (status, id)",
+    "out": "CREATE INDEX",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "kitchen_after": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id > 0 AND status = '접수' ORDER BY id",
+    "out": "                                                            QUERY PLAN                                                            \n----------------------------------------------------------------------------------------------------------------------------------\n Index Scan using orders_status_id_idx on orders  (cost=0.42..6.19 rows=1 width=19) (actual time=0.026..0.032 rows=34.00 loops=1)\n   Index Cond: ((status = '접수'::text) AND (id > 0))\n   Index Searches: 1\n   Buffers: shared hit=6\n Planning:\n   Buffers: shared hit=129\n Planning Time: 0.436 ms\n Execution Time: 0.061 ms\n(8 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "done": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE status = '완료'",
+    "out": "                                                     QUERY PLAN                                                     \n--------------------------------------------------------------------------------------------------------------------\n Seq Scan on orders  (cost=0.00..18870.05 rows=1000004 width=19) (actual time=0.018..86.898 rows=999970.00 loops=1)\n   Filter: (status = '완료'::text)\n   Rows Removed by Filter: 34\n   Buffers: shared hit=6370\n Planning:\n   Buffers: shared hit=105\n Planning Time: 0.376 ms\n Execution Time: 124.397 ms\n(8 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "status_count": [
+   {
+    "cmd": "SELECT status, count(*) FROM orders GROUP BY status",
+    "out": " status | count  \n--------+--------\n 완료   | 999970\n 접수   |     34\n(2 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "offset0": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 0",
+    "out": "                                                                    QUERY PLAN                                                                    \n--------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.42..1.30 rows=20 width=19) (actual time=0.034..0.039 rows=20.00 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..43673.49 rows=1000004 width=19) (actual time=0.033..0.036 rows=20.00 loops=1)\n         Index Searches: 1\n         Buffers: shared hit=6\n Planning:\n   Buffers: shared hit=118\n Planning Time: 0.326 ms\n Execution Time: 0.054 ms\n(9 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "offset1000": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 1000",
+    "out": "                                                                     QUERY PLAN                                                                     \n----------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=44.10..44.97 rows=20 width=19) (actual time=0.233..0.238 rows=20.00 loops=1)\n   Buffers: shared hit=16\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..43673.49 rows=1000004 width=19) (actual time=0.067..0.200 rows=1020.00 loops=1)\n         Index Searches: 1\n         Buffers: shared hit=16\n Planning:\n   Buffers: shared hit=118\n Planning Time: 0.335 ms\n Execution Time: 0.254 ms\n(9 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "offset100000": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 100000",
+    "out": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=4367.71..4368.59 rows=20 width=19) (actual time=15.837..15.846 rows=20.00 loops=1)\n   Buffers: shared hit=912 read=5\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..43673.49 rows=1000004 width=19) (actual time=0.034..12.246 rows=100020.00 loops=1)\n         Index Searches: 1\n         Buffers: shared hit=912 read=5\n Planning:\n   Buffers: shared hit=118\n Planning Time: 0.361 ms\n Execution Time: 15.866 ms\n(9 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "offset500000": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 500000",
+    "out": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=21836.87..21837.74 rows=20 width=19) (actual time=78.097..78.102 rows=20.00 loops=1)\n   Buffers: shared hit=4557\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..43673.49 rows=1000004 width=19) (actual time=0.037..60.068 rows=500020.00 loops=1)\n         Index Searches: 1\n         Buffers: shared hit=4557\n Planning:\n   Buffers: shared hit=118\n Planning Time: 0.349 ms\n Execution Time: 78.121 ms\n(9 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "offset900000": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 900000",
+    "out": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=39306.02..39306.90 rows=20 width=19) (actual time=141.007..141.012 rows=20.00 loops=1)\n   Buffers: shared hit=8198\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..43673.49 rows=1000004 width=19) (actual time=0.035..107.920 rows=900020.00 loops=1)\n         Index Searches: 1\n         Buffers: shared hit=8198\n Planning:\n   Buffers: shared hit=118\n Planning Time: 0.372 ms\n Execution Time: 141.040 ms\n(9 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "tail": [
+   {
+    "cmd": "SELECT id FROM orders ORDER BY id DESC LIMIT 1 OFFSET 900000",
+    "out": "   id   \n--------\n 100004\n(1 row)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "before": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id < 100004 ORDER BY id DESC LIMIT 20",
+    "out": "                                                                  QUERY PLAN                                                                   \n-----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.42..1.35 rows=20 width=19) (actual time=0.024..0.028 rows=20.00 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..4500.57 rows=97380 width=19) (actual time=0.022..0.025 rows=20.00 loops=1)\n         Index Cond: (id < 100004)\n         Index Searches: 1\n         Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=124\n Planning Time: 0.453 ms\n Execution Time: 0.051 ms\n(10 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "shift": [
+   {
+    "cmd": "SELECT id, status FROM orders ORDER BY id DESC LIMIT 3",
+    "out": "   id    | status \n---------+--------\n 1000004 | 접수\n 1000003 | 접수\n 1000002 | 접수\n(3 rows)",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "INSERT INTO orders (menu_id, user_id, qty) VALUES (1, 1, 1)",
+    "out": "INSERT 0 1",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "SELECT id, status FROM orders ORDER BY id DESC LIMIT 3 OFFSET 3",
+    "out": "   id    | status \n---------+--------\n 1000002 | 접수\n 1000001 | 접수\n 1000000 | 접수\n(3 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "my20_one": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1 ORDER BY id DESC LIMIT 20",
+    "out": "                                                                  QUERY PLAN                                                                  \n----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.42..929.46 rows=20 width=19) (actual time=0.035..2.456 rows=20.00 loops=1)\n   Buffers: shared hit=255\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..46173.50 rows=994 width=19) (actual time=0.034..2.452 rows=20.00 loops=1)\n         Filter: (user_id = 1)\n         Rows Removed by Filter: 27300\n         Index Searches: 1\n         Buffers: shared hit=255\n Planning:\n   Buffers: shared hit=121\n Planning Time: 0.425 ms\n Execution Time: 2.480 ms\n(11 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "newbie_one": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20",
+    "out": "                                                                  QUERY PLAN                                                                   \n-----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.42..929.46 rows=20 width=19) (actual time=76.655..76.656 rows=0.00 loops=1)\n   Buffers: shared hit=9108\n   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..46173.50 rows=994 width=19) (actual time=76.653..76.653 rows=0.00 loops=1)\n         Filter: (user_id = 1003)\n         Rows Removed by Filter: 1000005\n         Index Searches: 1\n         Buffers: shared hit=9108\n Planning:\n   Buffers: shared hit=121\n Planning Time: 0.380 ms\n Execution Time: 76.682 ms\n(11 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "two_cols": [
+   {
+    "cmd": "DROP INDEX orders_user_idx",
+    "out": "DROP INDEX",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "CREATE INDEX orders_user_id_idx ON orders (user_id, id)",
+    "out": "CREATE INDEX",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "my20_two": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1 ORDER BY id DESC LIMIT 20",
+    "out": "                                                                     QUERY PLAN                                                                     \n----------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.42..75.30 rows=20 width=19) (actual time=0.032..0.097 rows=20.00 loops=1)\n   Buffers: shared hit=23\n   ->  Index Scan Backward using orders_user_id_idx on orders  (cost=0.42..3721.80 rows=994 width=19) (actual time=0.031..0.094 rows=20.00 loops=1)\n         Index Cond: (user_id = 1)\n         Index Searches: 1\n         Buffers: shared hit=23\n Planning:\n   Buffers: shared hit=124\n Planning Time: 0.386 ms\n Execution Time: 0.119 ms\n(10 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "newbie_two": [
+   {
+    "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20",
+    "out": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.42..75.30 rows=20 width=19) (actual time=0.023..0.023 rows=0.00 loops=1)\n   Buffers: shared hit=3\n   ->  Index Scan Backward using orders_user_id_idx on orders  (cost=0.42..3721.80 rows=994 width=19) (actual time=0.021..0.022 rows=0.00 loops=1)\n         Index Cond: (user_id = 1003)\n         Index Searches: 1\n         Buffers: shared hit=3\n Planning:\n   Buffers: shared hit=124\n Planning Time: 0.391 ms\n Execution Time: 0.047 ms\n(10 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "page": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.007046초  1027바이트",
+    "server": [
+     "2026-12-30 12:04:15,223 INFO a61cd4be 127.0.0.1 GET /orders 200 19ms",
+     " ▕  127.0.0.1:38158 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:15,240 INFO 7537e7fc 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:38164 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:15,256 INFO a036e22c 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:38170 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+    "out": "0.008517초  1022바이트",
+    "server": [
+     "2026-12-30 12:04:16,285 INFO cfc51e6f 127.0.0.1 GET /orders 200 12ms",
+     " ▕  127.0.0.1:38172 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:16,306 INFO 5cb7aff2 127.0.0.1 GET /orders 200 7ms",
+     " ▕  127.0.0.1:38180 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:16,321 INFO d7c55cd3 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:38196 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "page_curl": [
+   {
+    "cmd": "curl \"localhost:8000/orders?limit=2\" -H \"Authorization: Bearer $GUEST\"",
+    "out": "[{\"id\":1000005,\"menuId\":1,\"qty\":1,\"status\":\"접수\"},{\"id\":999270,\"menuId\":1,\"qty\":1,\"status\":\"완료\"}]",
+    "server": []
+   },
+   {
+    "cmd": "curl \"localhost:8000/orders?limit=2&before=999270\" -H \"Authorization: Bearer $GUEST\"",
+    "out": "[{\"id\":998603,\"menuId\":2,\"qty\":2,\"status\":\"완료\"},{\"id\":997398,\"menuId\":3,\"qty\":1,\"status\":\"완료\"}]",
+    "server": []
+   },
+   {
+    "cmd": "curl \"localhost:8000/orders?limit=1000000\" -H \"Authorization: Bearer $GUEST\"",
+    "out": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 100\",\"input\":\"1000000\",\"ctx\":{\"le\":100}}]}",
+    "server": []
+   }
+  ],
+  "load_page": [
+   {
+    "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+    "out": "받은 답      200 500번\n걸린 시간    2.0초, 1초에 245번\n가운데 손님  200ms\n느린 5%      217ms부터",
+    "server": []
+   }
+  ],
+  "loop": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" \"localhost:8000/orders?limit=100\" -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.053575초  7314바이트",
+    "server": []
+   },
+   {
+    "cmd": "docker logs --since 6s my-pg 2>&1 | grep -c \"SELECT name FROM menus\"",
+    "out": "100",
+    "server": []
+   }
+  ],
+  "loop_log": [
+   {
+    "cmd": "docker logs --since 6s my-pg 2>&1 | tail -6",
+    "out": "2026-12-30 03:04:34.122 UTC [5294] DETAIL:  Parameters: $1 = '3'\n2026-12-30 03:04:34.123 UTC [5294] LOG:  execute _pg3_0: SELECT name FROM menus WHERE id = $1\n2026-12-30 03:04:34.123 UTC [5294] DETAIL:  Parameters: $1 = '2'\n2026-12-30 03:04:34.123 UTC [5294] LOG:  execute _pg3_0: SELECT name FROM menus WHERE id = $1\n2026-12-30 03:04:34.123 UTC [5294] DETAIL:  Parameters: $1 = '1'\n2026-12-30 03:04:34.124 UTC [5294] LOG:  statement: COMMIT",
+    "server": []
+   }
+  ],
+  "loop_time": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" \"localhost:8000/orders?limit=100\" -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.023447초  7314바이트",
+    "server": [
+     "2026-12-30 12:04:34,125 INFO efe551c7 127.0.0.1 GET /orders 200 50ms",
+     " ▕  127.0.0.1:41406 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:34,923 INFO a20d1877 127.0.0.1 GET /orders 200 21ms",
+     " ▕  127.0.0.1:41420 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:34,957 INFO ba56a7dd 127.0.0.1 GET /orders 200 24ms",
+     " ▕  127.0.0.1:41430 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:34,994 INFO 7eb7e2a7 127.0.0.1 GET /orders 200 25ms",
+     " ▕  127.0.0.1:41446 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:35,024 INFO 77acfd72 127.0.0.1 GET /orders 200 20ms",
+     " ▕  127.0.0.1:41460 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:35,054 INFO 1d251514 127.0.0.1 GET /orders 200 19ms",
+     " ▕  127.0.0.1:41466 - \"GET /orders?limit=100 HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "ambiguous": [
+   {
+    "cmd": "SELECT id, menu_id, qty, status, menus.name FROM orders JOIN menus ON menus.id = orders.menu_id LIMIT 3",
+    "out": "ERROR:  column reference \"id\" is ambiguous\nLINE 1: SELECT id, menu_id, qty, status, menus.name FROM orders JOIN...\n               ^",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "join": [
+   {
+    "cmd": "SELECT orders.id, orders.qty, menus.name FROM orders JOIN menus ON menus.id = orders.menu_id ORDER BY orders.id DESC LIMIT 3",
+    "out": "   id    | qty |    name    \n---------+-----+------------\n 1000005 |   1 | 아메리카노\n 1000004 |   1 | 아메리카노\n 1000003 |   1 | 모카\n(3 rows)",
+    "server": [],
+    "psql": true
+   }
+  ],
+  "joined": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" \"localhost:8000/orders?limit=100\" -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.024362초  7314바이트",
+    "server": []
+   },
+   {
+    "cmd": "docker logs --since 6s my-pg 2>&1 | grep -c \"JOIN menus\"",
+    "out": "1",
+    "server": []
+   }
+  ],
+  "joined_time": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" \"localhost:8000/orders?limit=100\" -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.009078초  7314바이트",
+    "server": [
+     "2026-12-30 12:04:45,172 INFO 3015cc2f 127.0.0.1 GET /orders 200 21ms",
+     " ▕  127.0.0.1:35618 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:45,936 INFO 6f6df111 127.0.0.1 GET /orders 200 9ms",
+     " ▕  127.0.0.1:35630 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:45,957 INFO 25b07054 127.0.0.1 GET /orders 200 7ms",
+     " ▕  127.0.0.1:35644 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:45,975 INFO e5233608 127.0.0.1 GET /orders 200 7ms",
+     " ▕  127.0.0.1:35658 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:45,992 INFO 95bd63c1 127.0.0.1 GET /orders 200 6ms",
+     " ▕  127.0.0.1:35662 - \"GET /orders?limit=100 HTTP/1.1\" 200",
+     "2026-12-30 12:04:46,011 INFO bf8afa46 127.0.0.1 GET /orders 200 6ms",
+     " ▕  127.0.0.1:35674 - \"GET /orders?limit=100 HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "final": [
+   {
+    "cmd": "curl \"localhost:8000/orders?limit=2\" -H \"Authorization: Bearer $GUEST\"",
+    "out": "[{\"id\":1000005,\"menuId\":1,\"qty\":1,\"status\":\"접수\",\"menuName\":\"아메리카노\"},{\"id\":999270,\"menuId\":1,\"qty\":1,\"status\":\"완료\",\"menuName\":\"아메리카노\"}]",
+    "server": []
+   }
+  ],
+  "final_time": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "0.007671초  1463바이트",
+    "server": [
+     "2026-12-30 12:04:47,031 INFO 9bd1774e 127.0.0.1 GET /orders 200 7ms",
+     " ▕  127.0.0.1:35688 - \"GET /orders?limit=2 HTTP/1.1\" 200",
+     "2026-12-30 12:04:47,047 INFO af7b0b1e 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:35694 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:47,066 INFO fabcbe47 127.0.0.1 GET /orders 200 7ms",
+     " ▕  127.0.0.1:35696 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:47,083 INFO d81853fc 127.0.0.1 GET /orders 200 6ms",
+     " ▕  127.0.0.1:35706 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+    "out": "0.006766초  1467바이트",
+    "server": [
+     "2026-12-30 12:04:48,101 INFO f3ecab75 127.0.0.1 GET /orders 200 6ms",
+     " ▕  127.0.0.1:35712 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:48,118 INFO baca04f1 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:35718 - \"GET /orders HTTP/1.1\" 200",
+     "2026-12-30 12:04:48,133 INFO d094852b 127.0.0.1 GET /orders 200 5ms",
+     " ▕  127.0.0.1:35722 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "tests": [
+   {
+    "cmd": "uv run pytest test_order_pages.py -v",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 7 items\n\ntest_order_pages.py::test_newest_first_with_menu_name PASSED                                 [ 14%]\ntest_order_pages.py::test_read_the_rest_with_before PASSED                                   [ 28%]\ntest_order_pages.py::test_limit_range[0-422] PASSED                                          [ 42%]\ntest_order_pages.py::test_limit_range[1-200] PASSED                                          [ 57%]\ntest_order_pages.py::test_limit_range[100-200] PASSED                                        [ 71%]\ntest_order_pages.py::test_limit_range[101-422] PASSED                                        [ 85%]\ntest_order_pages.py::test_pages_hold_only_my_orders PASSED                                   [100%]\n\n======================================== 7 passed in 1.31s =========================================",
+    "server": []
+   }
+  ],
+  "tests_all": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 55 items\n\ntest_auth.py .........                                                                       [ 16%]\ntest_cache.py .....                                                                          [ 25%]\ntest_chat.py ...                                                                             [ 30%]\ntest_delivery.py ....                                                                        [ 38%]\ntest_health.py ..                                                                            [ 41%]\ntest_jobs.py .....                                                                           [ 50%]\ntest_kitchen.py ....                                                                         [ 58%]\ntest_menus.py .......                                                                        [ 70%]\ntest_order_pages.py .......                                                                  [ 83%]\ntest_orders.py .......                                                                       [ 96%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 55 passed in 10.17s ========================================",
+    "server": []
+   }
+  ],
+  "tests_broken": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "........F....................................F.........                                      [100%]\n============================================= FAILURES =============================================\n____________________________________ test_orders_show_only_mine ____________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7eff90ddf350>\nguest = {'Authorization': 'Bearer (가려 둔 출입증)'}\nowner = {'Authorization': 'Bearer (가려 둔 출입증)'}\n\n    def test_orders_show_only_mine(client, guest, owner):\n        other = login(client, \"바다\")\n        client.post(\"/orders\", json={\"menuId\": 1}, headers=guest)\n        client.post(\"/orders\", json={\"menuId\": 3}, headers=other)\n        mine = client.get(\"/orders\", headers=guest).json()\n>       assert [o[\"menuId\"] for o in mine] == [1]\nE       assert [3, 1] == [1]\nE\nE         At index 0 diff: 3 != 1\nE         Left contains one more item: 1\nE         Use -v to get more diff\n\ntest_auth.py:66: AssertionError\n-------------------------------------- Captured stderr setup ---------------------------------------\n2026-12-30 12:05:04,763 INFO a8d0fe75 testclient POST /users 201 48ms\n2026-12-30 12:05:04,819 INFO 9f02939c testclient POST /token 200 53ms\n2026-12-30 12:05:04,873 INFO faef230d testclient POST /users 201 50ms\n2026-12-30 12:05:04,928 INFO 60d00ab5 testclient POST /token 200 52ms\n---------------------------------------- Captured log setup ----------------------------------------\nINFO     cafe:logs.py:22 a8d0fe75 testclient POST /users 201 48ms\nINFO     cafe:logs.py:22 9f02939c testclient POST /token 200 53ms\nINFO     cafe:logs.py:22 faef230d testclient POST /users 201 50ms\nINFO     cafe:logs.py:22 60d00ab5 testclient POST /token 200 52ms\n--------------------------------------- Captured stderr call ---------------------------------------\n2026-12-30 12:05:04,983 INFO f1549feb testclient POST /users 201 50ms\n2026-12-30 12:05:05,038 INFO 5e9f29b1 testclient POST /token 200 53ms\n2026-12-30 12:05:05,047 INFO f0d337e5 testclient POST /orders 201 6ms\n2026-12-30 12:05:05,057 INFO 4457bbff testclient POST /orders 201 4ms\n2026-12-30 12:05:05,065 INFO 76da870d testclient GET /orders 200 4ms\n---------------------------------------- Captured log call -----------------------------------------\nINFO     cafe:logs.py:22 f1549feb testclient POST /users 201 50ms\nINFO     cafe:logs.py:22 5e9f29b1 testclient POST /token 200 53ms\nINFO     cafe:logs.py:22 f0d337e5 testclient POST /orders 201 6ms\nINFO     cafe:logs.py:22 4457bbff testclient POST /orders 201 4ms\nINFO     cafe:logs.py:22 76da870d testclient GET /orders 200 4ms\n__________________________________ test_pages_hold_only_my_orders __________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7eff90d9a140>\nguest = {'Authorization': 'Bearer (가려 둔 출입증)'}\nowner = {'Authorization': 'Bearer (가려 둔 출입증)'}\n\n    def test_pages_hold_only_my_orders(client, guest, owner):\n        order(client, owner)\n        mine = order(client, guest)\n        order(client, owner)\n        lines = client.get(\"/orders?limit=100\", headers=guest).json()\n>       assert [line[\"id\"] for line in lines] == [mine]\nE       assert [42, 41, 40] == [41]\nE\nE         At index 0 diff: 42 != 41\nE         Left contains 2 more items, first extra item: 41\nE         Use -v to get more diff\n\ntest_order_pages.py:33: AssertionError\n-------------------------------------- Captured stderr setup ---------------------------------------\n2026-12-30 12:05:12,188 INFO 6e76b1fd testclient POST /users 201 51ms\n2026-12-30 12:05:12,246 INFO 24790320 testclient POST /token 200 55ms\n2026-12-30 12:05:12,299 INFO b052e7ca testclient POST /users 201 49ms\n2026-12-30 12:05:12,357 INFO 9749b01e testclient POST /token 200 55ms\n---------------------------------------- Captured log setup ----------------------------------------\nINFO     cafe:logs.py:22 6e76b1fd testclient POST /users 201 51ms\nINFO     cafe:logs.py:22 24790320 testclient POST /token 200 55ms\nINFO     cafe:logs.py:22 b052e7ca testclient POST /users 201 49ms\nINFO     cafe:logs.py:22 9749b01e testclient POST /token 200 55ms\n--------------------------------------- Captured stderr call ---------------------------------------\n2026-12-30 12:05:12,368 INFO e8e86eb2 testclient POST /orders 201 5ms\n2026-12-30 12:05:12,376 INFO 85bea224 testclient POST /orders 201 5ms\n2026-12-30 12:05:12,385 INFO 6dd82f02 testclient POST /orders 201 4ms\n2026-12-30 12:05:12,393 INFO c466240b testclient GET /orders 200 4ms\n---------------------------------------- Captured log call -----------------------------------------\nINFO     cafe:logs.py:22 e8e86eb2 testclient POST /orders 201 5ms\nINFO     cafe:logs.py:22 85bea224 testclient POST /orders 201 5ms\nINFO     cafe:logs.py:22 6dd82f02 testclient POST /orders 201 4ms\nINFO     cafe:logs.py:22 c466240b testclient GET /orders 200 4ms\n===================================== short test summary info ======================================\nFAILED test_auth.py::test_orders_show_only_mine - assert [3, 1] == [1]\nFAILED test_order_pages.py::test_pages_hold_only_my_orders - assert [42, 41, 40] == [41]\n2 failed, 53 passed in 10.13s",
+    "server": []
+   }
+  ],
+  "undo": [
+   {
+    "cmd": "TRUNCATE orders",
+    "out": "TRUNCATE TABLE",
+    "server": [],
+    "psql": true
+   },
+   {
+    "cmd": "DELETE FROM users WHERE name LIKE '연습손님%'",
+    "out": "DELETE 1000",
+    "server": [],
+    "psql": true
+   }
+  ]
+ },
+ "code": {
+  "many_orders.sql": "-- 연습용 주문 1,000,000건을 넣어요. 손님도 1,000명 더해요.\n-- 되돌리기: TRUNCATE orders; DELETE FROM users WHERE name LIKE '연습손님%';\nINSERT INTO users (name, password_hash)\nSELECT '연습손님' || n, '로그인하지 않아요' FROM generate_series(1, 1000) AS n\nON CONFLICT (name) DO NOTHING;\n\nSELECT setseed(0.2);\n\nINSERT INTO orders (menu_id, user_id, qty, status)\nSELECT\n  m.ids[1 + floor(random() * cardinality(m.ids))::int],\n  u.ids[1 + floor(random() * cardinality(u.ids))::int],\n  1 + floor(random() * 3)::int,\n  CASE WHEN n > 999970 THEN '접수' ELSE '완료' END\nFROM generate_series(1, 1000000) AS n,\n  (SELECT array_agg(id ORDER BY id) AS ids FROM menus) AS m,\n  (SELECT array_agg(id ORDER BY id) AS ids FROM users) AS u;\n\nVACUUM ANALYZE orders;\nSELECT count(*) AS \"주문 수\" FROM orders;\n",
+  "load.py": "\"\"\"손님 여러 명이 쉬지 않고 요청을 보내는 부하 시험이에요. 코드는 읽지 않아도 돼요.\n\n쓰기: uv run load.py 150 1500 /menus/1     손님 150명이 모두 1,500번\n로그인이 필요한 주소는 토큰을 앞에 적어요: TOKEN=$GUEST uv run load.py 50 500 /orders\n내 컴퓨터에서 켠 서버에만 써요.\n\"\"\"\n\nimport asyncio\nimport os\nimport sys\nimport time\nfrom collections import Counter\n\nimport httpx2\n\npeople, total, path = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]\nanswers, times = Counter(), []\ntoken = os.environ.get(\"TOKEN\")\nheaders = {\"Authorization\": f\"Bearer {token}\"} if token else {}\n\n\nasync def guest(client, numbers):\n    for _ in numbers:\n        start = time.perf_counter()\n        try:\n            answers[(await client.get(path)).status_code] += 1\n        except httpx2.HTTPError as error:\n            answers[type(error).__name__] += 1\n        times.append(time.perf_counter() - start)\n\n\nasync def main():\n    numbers = iter(range(total))\n    limits = httpx2.Limits(max_connections=people)\n    async with httpx2.AsyncClient(\n        base_url=\"http://127.0.0.1:8000\", headers=headers, limits=limits, timeout=60\n    ) as client:\n        start = time.perf_counter()\n        await asyncio.gather(*[guest(client, numbers) for _ in range(people)])\n        seconds = time.perf_counter() - start\n    times.sort()\n    print(\"받은 답     \", \", \".join(f\"{answer} {count}번\" for answer, count in answers.most_common()))\n    print(f\"걸린 시간    {seconds:.1f}초, 1초에 {total / seconds:.0f}번\")\n    print(f\"가운데 손님  {times[total // 2] * 1000:.0f}ms\")\n    print(f\"느린 5%      {times[total * 95 // 100] * 1000:.0f}ms부터\")\n\n\nasyncio.run(main())\n",
+  "s209/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "v/page": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\nLAST_ID = 2_147_483_647\n\n\n@router.get(\"\")\ndef read_orders(\n    limit: int = Query(default=20, ge=1, le=100),\n    before: int = LAST_ID,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> list[Order]:\n    if user[\"isAdmin\"]:\n        sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id < %s ORDER BY id DESC LIMIT %s\"\n        return conn.execute(sql, (before, limit)).fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s AND id < %s ORDER BY id DESC LIMIT %s\"\n    return conn.execute(sql, (user[\"id\"], before, limit)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "v/loop": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderLine, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\nLAST_ID = 2_147_483_647\n\n\n@router.get(\"\")\ndef read_orders(\n    limit: int = Query(default=20, ge=1, le=100),\n    before: int = LAST_ID,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> list[OrderLine]:\n    if user[\"isAdmin\"]:\n        sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id < %s ORDER BY id DESC LIMIT %s\"\n        orders = conn.execute(sql, (before, limit)).fetchall()\n    else:\n        sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s AND id < %s ORDER BY id DESC LIMIT %s\"\n        orders = conn.execute(sql, (user[\"id\"], before, limit)).fetchall()\n    for order in orders:\n        sql = \"SELECT name FROM menus WHERE id = %s\"\n        order[\"menuName\"] = conn.execute(sql, (order[\"menuId\"],)).fetchone()[\"name\"]\n    return orders\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "s214/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderLine(Order):\n    menuName: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
+  "s214/db.py": "import asyncio\n\nfrom fastapi import Depends\nfrom psycopg.rows import dict_row\nfrom psycopg_pool import ConnectionPool\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'orders.id, orders.menu_id AS \"menuId\", orders.qty, orders.status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\nSIZE = 10\n\npool = ConnectionPool(\n    settings.dsn,\n    max_size=SIZE,\n    timeout=5,\n    check=ConnectionPool.check_connection,\n    kwargs={\"row_factory\": dict_row},\n    open=False,\n)\nturns = asyncio.Semaphore(SIZE)\n\n\ndef open_pool():\n    with pool:\n        yield\n\n\nasync def wait_turn():\n    async with turns:\n        yield\n\n\ndef connect():\n    return pool.connection()\n\n\ndef get_conn(turn=Depends(wait_turn, scope=\"function\")):\n    with connect() as conn:\n        yield conn\n",
+  "s214/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderLine, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\nLAST_ID = 2_147_483_647\nLINES = f\"\"\"\nSELECT {ORDER_COLS}, menus.name AS \"menuName\"\nFROM orders JOIN menus ON menus.id = orders.menu_id\n\"\"\"\n\n\n@router.get(\"\")\ndef read_orders(\n    limit: int = Query(default=20, ge=1, le=100),\n    before: int = LAST_ID,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> list[OrderLine]:\n    if user[\"isAdmin\"]:\n        sql = f\"{LINES} WHERE orders.id < %s ORDER BY orders.id DESC LIMIT %s\"\n        return conn.execute(sql, (before, limit)).fetchall()\n    sql = f\"{LINES} WHERE orders.user_id = %s AND orders.id < %s ORDER BY orders.id DESC LIMIT %s\"\n    return conn.execute(sql, (user[\"id\"], before, limit)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "s214/indexes.sql": "CREATE INDEX IF NOT EXISTS orders_user_id_idx ON orders (user_id, id);\nCREATE INDEX IF NOT EXISTS orders_status_id_idx ON orders (status, id);\n",
+  "s214/test_order_pages.py": "import pytest\n\n\ndef order(client, headers, menu_id=1):\n    return client.post(\"/orders\", json={\"menuId\": menu_id}, headers=headers).json()[\"id\"]\n\n\ndef test_newest_first_with_menu_name(client, guest):\n    first, last = order(client, guest, 1), order(client, guest, 3)\n    lines = client.get(\"/orders\", headers=guest).json()\n    assert [line[\"id\"] for line in lines] == [last, first]\n    assert [line[\"menuName\"] for line in lines] == [\"모카\", \"아메리카노\"]\n\n\ndef test_read_the_rest_with_before(client, guest):\n    ids = [order(client, guest) for _ in range(3)]\n    page = client.get(\"/orders?limit=2\", headers=guest).json()\n    assert [line[\"id\"] for line in page] == [ids[2], ids[1]]\n    rest = client.get(f\"/orders?limit=2&before={ids[1]}\", headers=guest).json()\n    assert [line[\"id\"] for line in rest] == [ids[0]]\n\n\n@pytest.mark.parametrize(\"limit, status\", [(0, 422), (1, 200), (100, 200), (101, 422)])\ndef test_limit_range(client, guest, limit, status):\n    assert client.get(f\"/orders?limit={limit}\", headers=guest).status_code == status\n\n\ndef test_pages_hold_only_my_orders(client, guest, owner):\n    order(client, owner)\n    mine = order(client, guest)\n    order(client, owner)\n    lines = client.get(\"/orders?limit=100\", headers=guest).json()\n    assert [line[\"id\"] for line in lines] == [mine]\n    assert len(client.get(\"/orders?limit=100\", headers=owner).json()) == 3\n"
+ },
+ "facts": {
+  "runs": {
+   "few: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"": [
+    0.007128,
+    0.006728,
+    0.007773
+   ],
+   "many: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"": [
+    3.906037,
+    2.976635,
+    2.929973
+   ],
+   "many: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"": [
+    0.036998,
+    0.027034,
+    0.027478
+   ],
+   "load_before: TOKEN=$GUEST uv run load.py 50 500 /orders": [
+    6.9,
+    6.5,
+    6.6
+   ],
+   "owner_plan": [
+    159.188,
+    171.671,
+    156.32
+   ],
+   "scan": [
+    19.357,
+    21.792,
+    18.163,
+    22.135,
+    20.009
+   ],
+   "pkey": [
+    0.061,
+    0.072,
+    0.058,
+    0.07,
+    0.072
+   ],
+   "index": [
+    3.537,
+    2.67,
+    2.753,
+    2.894,
+    3.079
+   ],
+   "load_after: TOKEN=$GUEST uv run load.py 50 500 /orders": [
+    4.2,
+    3.9,
+    3.8
+   ],
+   "plus": [
+    21.025,
+    18.522,
+    20.061,
+    20.11,
+    18.549
+   ],
+   "kitchen_before": [
+    22.984,
+    23.338,
+    24.421,
+    22.868,
+    23.522
+   ],
+   "kitchen_after": [
+    0.117,
+    0.061,
+    0.062,
+    0.061,
+    0.058
+   ],
+   "done": [
+    124.271,
+    124.402,
+    124.708,
+    124.397,
+    103.57
+   ],
+   "offset0": [
+    0.057,
+    0.056,
+    0.054,
+    0.05,
+    0.054
+   ],
+   "offset1000": [
+    0.289,
+    0.254,
+    0.225,
+    0.268,
+    0.22
+   ],
+   "offset100000": [
+    15.866,
+    16.365,
+    16.311,
+    14.655,
+    15.833
+   ],
+   "offset500000": [
+    81.628,
+    77.304,
+    77.304,
+    78.121,
+    81.335
+   ],
+   "offset900000": [
+    141.04,
+    145.854,
+    121.972,
+    136.145,
+    143.909
+   ],
+   "before": [
+    0.051,
+    0.044,
+    0.047,
+    0.06,
+    0.051
+   ],
+   "my20_one": [
+    2.522,
+    2.428,
+    2.48,
+    2.425,
+    2.614
+   ],
+   "newbie_one": [
+    76.41,
+    78.087,
+    76.682,
+    76.335,
+    78.292
+   ],
+   "my20_two": [
+    0.132,
+    0.109,
+    0.111,
+    0.119,
+    0.15
+   ],
+   "newbie_two": [
+    0.076,
+    0.045,
+    0.047,
+    0.047,
+    0.044
+   ],
+   "page: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"": [
+    0.021066,
+    0.007046,
+    0.006926
+   ],
+   "page: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"": [
+    0.016828,
+    0.008517,
+    0.006075
+   ],
+   "load_page: TOKEN=$GUEST uv run load.py 50 500 /orders": [
+    2.0,
+    2.0,
+    2.2
+   ],
+   "loop_time: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" \"localhost:8000/orders?limit=100\" -H \"Authorization: Bearer $BOSS\"": [
+    0.023447,
+    0.025458,
+    0.026932,
+    0.021536,
+    0.021016
+   ],
+   "joined_time: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" \"localhost:8000/orders?limit=100\" -H \"Authorization: Bearer $BOSS\"": [
+    0.011572,
+    0.009157,
+    0.009078,
+    0.007172,
+    0.008177
+   ],
+   "final_time: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"": [
+    0.007305,
+    0.008596,
+    0.007671
+   ],
+   "final_time: curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"": [
+    0.008181,
+    0.006604,
+    0.006766
+   ]
+  },
+  "fill_seconds": 9.9,
+  "owner_parts": {
+   "sql_ms": 159.188,
+   "fetch": 1.54,
+   "json": 1.44,
+   "bytes": 50889105.0
+  },
+  "scan_ms": 20.009,
+  "index_ms": 2.894,
+  "insert_two": [
+   1140.121,
+   1175.688,
+   1148.042,
+   1076.111,
+   1200.802
+  ],
+  "insert_none": [
+   950.624,
+   924.2,
+   894.219,
+   918.489,
+   902.45
+  ],
+  "offset": {
+   "0": 0.054,
+   "1000": 0.254,
+   "100000": 15.866,
+   "500000": 78.121,
+   "900000": 141.04
+  },
+  "last": 100004,
+  "before_ms": 0.051,
+  "newbie": 1003
+ }
+}

@@ -1,0 +1,359 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "214-fastapi-slow-query/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 실제로 돌린 결과예요.",
+ "cells": [
+  {
+   "id": "million",
+   "page": 3,
+   "part": "주문이 100만 건이 되자 3초예요",
+   "title": "주문 100만 건에서 목록 열기",
+   "steps": [
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "2.976635초  50889105바이트"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "사장님의 목록이에요. 줄이 네 개일 때는 7ms였어요."
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초  %{size_download}바이트\\n\" localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+     "out": [
+      "0.027478초  50145바이트"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "손님 한 명의 목록은 혼자 열면 빨라 보여요."
+    }
+   ]
+  },
+  {
+   "id": "crowd",
+   "page": 5,
+   "part": "주문이 100만 건이 되자 3초예요",
+   "title": "손님 50명 보내기",
+   "steps": [
+    {
+     "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+     "out": [
+      "받은 답      200 500번",
+      "걸린 시간    6.6초, 1초에 75번",
+      "가운데 손님  646ms",
+      "느린 5%      760ms부터"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "내 컴퓨터에서 켠 서버에만 해요. 가운데 손님이 기다린 시간을 봐요."
+    }
+   ]
+  },
+  {
+   "id": "scan",
+   "page": 7,
+   "part": "어떻게 찾았는지 묻기",
+   "title": "어떻게 찾았는지 묻기",
+   "steps": [
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1;",
+     "out": [
+      "                                                         QUERY PLAN",
+      "----------------------------------------------------------------------------------------------------------------------------",
+      " Gather  (cost=1000.00..12677.65 rows=993 width=19) (actual time=0.461..19.875 rows=986.00 loops=1)",
+      "   Workers Planned: 2",
+      "   Workers Launched: 2",
+      "   Buffers: shared hit=6370",
+      "   ->  Parallel Seq Scan on orders  (cost=0.00..11578.35 rows=414 width=19) (actual time=0.090..14.588 rows=328.67 loops=3)",
+      "         Filter: (user_id = 1)",
+      "         Rows Removed by Filter: 333006",
+      "         Buffers: shared hit=6370",
+      " Planning:",
+      "   Buffers: shared hit=72",
+      " Planning Time: 0.300 ms",
+      " Execution Time: 20.009 ms",
+      "(12 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "Seq Scan, Rows Removed by Filter, Execution Time을 찾아요."
+    }
+   ]
+  },
+  {
+   "id": "pkey",
+   "page": 10,
+   "part": "어떻게 찾았는지 묻기",
+   "title": "번호로 찾을 때 묻기",
+   "steps": [
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id = 500000;",
+     "out": [
+      "                                                       QUERY PLAN",
+      "------------------------------------------------------------------------------------------------------------------------",
+      " Index Scan using orders_pkey on orders  (cost=0.42..8.44 rows=1 width=19) (actual time=0.027..0.028 rows=1.00 loops=1)",
+      "   Index Cond: (id = 500000)",
+      "   Index Searches: 1",
+      "   Buffers: shared hit=4",
+      " Planning:",
+      "   Buffers: shared hit=70",
+      " Planning Time: 0.398 ms",
+      " Execution Time: 0.070 ms",
+      "(8 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "기본 키에는 인덱스가 저절로 생겨요."
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "page": 12,
+   "part": "인덱스로 바로 찾기",
+   "title": "인덱스 만들고 다시 묻기",
+   "steps": [
+    {
+     "cmd": "CREATE INDEX orders_user_idx ON orders (user_id);",
+     "out": [
+      "CREATE INDEX"
+     ],
+     "ps": "shop_demo=#",
+     "note": "만드는 데 1초도 안 걸려요."
+    },
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1;",
+     "out": [
+      "                                                           QUERY PLAN",
+      "--------------------------------------------------------------------------------------------------------------------------------",
+      " Bitmap Heap Scan on orders  (cost=12.12..2660.21 rows=993 width=19) (actual time=0.200..2.805 rows=986.00 loops=1)",
+      "   Recheck Cond: (user_id = 1)",
+      "   Heap Blocks: exact=899",
+      "   Buffers: shared hit=902",
+      "   ->  Bitmap Index Scan on orders_user_idx  (cost=0.00..11.87 rows=993 width=0) (actual time=0.107..0.108 rows=986.00 loops=1)",
+      "         Index Cond: (user_id = 1)",
+      "         Index Searches: 1",
+      "         Buffers: shared hit=3",
+      " Planning:",
+      "   Buffers: shared hit=88",
+      " Planning Time: 0.371 ms",
+      " Execution Time: 2.894 ms",
+      "(12 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "같은 조회인데 Index라는 말이 보여요."
+    },
+    {
+     "cmd": "TOKEN=$GUEST uv run load.py 50 500 /orders",
+     "out": [
+      "받은 답      200 500번",
+      "걸린 시간    3.9초, 1초에 129번",
+      "가운데 손님  365ms",
+      "느린 5%      442ms부터"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "손님 50명을 다시 보냈어요."
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "page": 15,
+   "part": "인덱스가 있어도 안 쓰는 때",
+   "title": "흔한 값 찾기",
+   "steps": [
+    {
+     "cmd": "SELECT status, count(*) FROM orders GROUP BY status;",
+     "out": [
+      " status | count",
+      "--------+--------",
+      " 완료   | 999970",
+      " 접수   |     34",
+      "(2 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "거의 모든 주문이 완료예요."
+    },
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE status = '완료';",
+     "out": [
+      "                                                     QUERY PLAN",
+      "--------------------------------------------------------------------------------------------------------------------",
+      " Seq Scan on orders  (cost=0.00..18870.05 rows=1000004 width=19) (actual time=0.018..86.898 rows=999970.00 loops=1)",
+      "   Filter: (status = '완료'::text)",
+      "   Rows Removed by Filter: 34",
+      "   Buffers: shared hit=6370",
+      " Planning:",
+      "   Buffers: shared hit=105",
+      " Planning Time: 0.376 ms",
+      " Execution Time: 124.397 ms",
+      "(8 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "인덱스가 있어도 표를 처음부터 읽어요. 이쪽이 더 빨라서예요."
+    }
+   ]
+  },
+  {
+   "id": "before",
+   "page": 22,
+   "part": "스무 개씩 나눠 받기",
+   "title": "OFFSET과 before 견주기",
+   "steps": [
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders ORDER BY id DESC LIMIT 20 OFFSET 900000;",
+     "out": [
+      "                                                                       QUERY PLAN",
+      "--------------------------------------------------------------------------------------------------------------------------------------------------------",
+      " Limit  (cost=39306.02..39306.90 rows=20 width=19) (actual time=141.007..141.012 rows=20.00 loops=1)",
+      "   Buffers: shared hit=8198",
+      "   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..43673.49 rows=1000004 width=19) (actual time=0.035..107.920 rows=900020.00 loops=1)",
+      "         Index Searches: 1",
+      "         Buffers: shared hit=8198",
+      " Planning:",
+      "   Buffers: shared hit=118",
+      " Planning Time: 0.372 ms",
+      " Execution Time: 141.040 ms",
+      "(9 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "90만 줄을 세면서 버려요."
+    },
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE id < 100004 ORDER BY id DESC LIMIT 20;",
+     "out": [
+      "                                                                  QUERY PLAN",
+      "-----------------------------------------------------------------------------------------------------------------------------------------------",
+      " Limit  (cost=0.42..1.35 rows=20 width=19) (actual time=0.024..0.028 rows=20.00 loops=1)",
+      "   Buffers: shared hit=4",
+      "   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..4500.57 rows=97380 width=19) (actual time=0.022..0.025 rows=20.00 loops=1)",
+      "         Index Cond: (id < 100004)",
+      "         Index Searches: 1",
+      "         Buffers: shared hit=4",
+      " Planning:",
+      "   Buffers: shared hit=124",
+      " Planning Time: 0.453 ms",
+      " Execution Time: 0.051 ms",
+      "(10 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "같은 자리를 번호로 바로 찾아요."
+    }
+   ]
+  },
+  {
+   "id": "page",
+   "page": 24,
+   "part": "스무 개씩 나눠 받기",
+   "title": "두 건씩 이어 받기",
+   "steps": [
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=2\" -H \"Authorization: Bearer $GUEST\"",
+     "out": [
+      "[{\"id\":1000005,\"menuId\":1,\"qty\":1,\"status\":\"접수\"},{\"id\":999270,\"menuId\":1,\"qty\":1,\"status\":\"완료\"}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "마지막 번호를 기억해요."
+    },
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=2&before=999270\" -H \"Authorization: Bearer $GUEST\"",
+     "out": [
+      "[{\"id\":998603,\"menuId\":2,\"qty\":2,\"status\":\"완료\"},{\"id\":997398,\"menuId\":3,\"qty\":1,\"status\":\"완료\"}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "그 번호를 before에 적었어요."
+    },
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=1000000\" -H \"Authorization: Bearer $GUEST\"",
+     "out": [
+      "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"limit\"],\"msg\":\"Input should be less than or equal to 100\",\"input\":\"1000000\",\"ctx\":{\"le\":100}}]}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "너무 많이 달라고 하면 422예요."
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "page": 26,
+   "part": "스무 개씩 나눠 받기",
+   "title": "두 칸을 묶은 인덱스",
+   "steps": [
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20;",
+     "out": [
+      "                                                                  QUERY PLAN",
+      "-----------------------------------------------------------------------------------------------------------------------------------------------",
+      " Limit  (cost=0.42..929.46 rows=20 width=19) (actual time=76.655..76.656 rows=0.00 loops=1)",
+      "   Buffers: shared hit=9108",
+      "   ->  Index Scan Backward using orders_pkey on orders  (cost=0.42..46173.50 rows=994 width=19) (actual time=76.653..76.653 rows=0.00 loops=1)",
+      "         Filter: (user_id = 1003)",
+      "         Rows Removed by Filter: 1000005",
+      "         Index Searches: 1",
+      "         Buffers: shared hit=9108",
+      " Planning:",
+      "   Buffers: shared hit=121",
+      " Planning Time: 0.380 ms",
+      " Execution Time: 76.682 ms",
+      "(11 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "주문이 없는 새 손님이 가장 느려요."
+    },
+    {
+     "cmd": "DROP INDEX orders_user_idx;",
+     "out": [
+      "DROP INDEX"
+     ],
+     "ps": "shop_demo=#"
+    },
+    {
+     "cmd": "CREATE INDEX orders_user_id_idx ON orders (user_id, id);",
+     "out": [
+      "CREATE INDEX"
+     ],
+     "ps": "shop_demo=#"
+    },
+    {
+     "cmd": "EXPLAIN ANALYZE SELECT id, menu_id, qty, status FROM orders WHERE user_id = 1003 ORDER BY id DESC LIMIT 20;",
+     "out": [
+      "                                                                    QUERY PLAN",
+      "---------------------------------------------------------------------------------------------------------------------------------------------------",
+      " Limit  (cost=0.42..75.30 rows=20 width=19) (actual time=0.023..0.023 rows=0.00 loops=1)",
+      "   Buffers: shared hit=3",
+      "   ->  Index Scan Backward using orders_user_id_idx on orders  (cost=0.42..3721.80 rows=994 width=19) (actual time=0.021..0.022 rows=0.00 loops=1)",
+      "         Index Cond: (user_id = 1003)",
+      "         Index Searches: 1",
+      "         Buffers: shared hit=3",
+      " Planning:",
+      "   Buffers: shared hit=124",
+      " Planning Time: 0.391 ms",
+      " Execution Time: 0.047 ms",
+      "(10 rows)"
+     ],
+     "ps": "shop_demo=#",
+     "note": "자리가 비어 있으니 바로 끝나요."
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "page": 28,
+   "part": "요청 한 번에 SQL이 101번",
+   "title": "요청 한 번에 나간 SQL 세기",
+   "steps": [
+    {
+     "cmd": "docker logs --since 6s my-pg 2>&1 | grep -c \"SELECT name FROM menus\"",
+     "out": [
+      "100"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "for로 메뉴 이름을 물을 때예요."
+    },
+    {
+     "cmd": "docker logs --since 6s my-pg 2>&1 | grep -c \"JOIN menus\"",
+     "out": [
+      "1"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "JOIN으로 바꾼 뒤예요."
+    }
+   ]
+  }
+ ]
+}
