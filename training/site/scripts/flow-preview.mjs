@@ -63,13 +63,13 @@ await new Promise((r) => setTimeout(r, 300));
 for (const [name, f] of figures) {
   const s = f.querySelector("svg"); if (!s || !f.dataset.rendered) continue;
   const box = s.getBoundingClientRect(), scale = box.width / s.viewBox.baseVal.width, why = [];
-  let over = 0;
+  const over = [];
   for (const label of s.querySelectorAll("foreignObject")) {
     const r = document.createRange(); r.selectNodeContents(label);
     const t = r.getBoundingClientRect(), b = label.getBoundingClientRect();
-    if (label.textContent.trim() && (t.width > b.width + 2 || t.height > b.height + 3)) over++;
+    if (label.textContent.trim() && (t.width > b.width + 2 || t.height > b.height + 3)) over.push(label.textContent.trim().slice(0, 30));
   }
-  if (over) why.push("글자 넘침 " + over + "칸");
+  if (over.length) why.push("글자 넘침 " + over.join(", "));
   if (f.scrollWidth > f.clientWidth + 1) why.push("칸보다 넓음 " + f.scrollWidth + "/" + f.clientWidth);
   else if (scale < 0.85) why.push("글자 " + Math.round(scale * 100) + "%");
   sizes.push(Math.round(s.viewBox.baseVal.width));

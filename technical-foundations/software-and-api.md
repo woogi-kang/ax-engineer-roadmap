@@ -73,34 +73,34 @@ MCP 연결이 있어도 필요한 업무 기능이나 권한을 제공하는지�
 
 ```mermaid
 sequenceDiagram
-    participant T as 트리거 (스케줄/웹훅)
+    participant T as 트리거<br/>(스케줄/웹훅)
     participant P as 파이프라인
-    participant DB as 상태 저장소 (SQLite/RDB)
-    participant DLQ as 격리 큐 (dlq_events)
+    participant DB as 상태 저장소<br/>(SQLite/RDB)
+    participant DLQ as 격리 큐<br/>(dlq_events)
 
-    T->>P: 배치 요청 (idempotency_key, revision)
+    T->>P: 배치 요청<br/>(idempotency_key, revision)
     Note over P,DB: 조회부터 저장까지 한 트랜잭션 (BEGIN IMMEDIATE)
-    P->>DB: settlement_runs 조회 (idempotency_key)
+    P->>DB: settlement_runs 조회<br/>(idempotency_key)
     alt 이미 PUBLISHED, 본문 해시도 같음
         DB-->>P: 저장된 결과 반환
-        P-->>T: from_cache=true (외부 쓰기 생략)
+        P-->>T: from_cache=true<br/>(외부 쓰기 생략)
     else 같은 키인데 본문 해시가 다름
         P-->>T: 오류 (내용이 바뀐 요청)
     else 같은 날짜에 더 높은 revision이 이미 발행됨
         P-->>T: SUPERSEDED (published=false)
     else 신규 요청
-        P->>P: 마감 여부·건수·충돌 중복·원장 총액 대조
+        P->>P: 마감 여부·건수·충돌 중복·<br/>원장 총액 대조
         alt 충돌 중복 또는 원장 불일치
             P->>DLQ: 실패 원인·상세 기록 후 중단
             P-->>T: FAILED_DLQ (운영자 검토)
         else 검증 통과
-            P->>DB: settlement_runs 추가 + published_reports 저장 (revision 가드)
+            P->>DB: settlement_runs 추가 +<br/>published_reports 저장<br/>(revision 가드)
             alt 저장 성공
                 DB-->>P: COMMIT
                 P-->>T: PUBLISHED
             else 유일 제약 위반 (다른 요청이 먼저 저장)
-                P->>DB: ROLLBACK 뒤 저장된 결과 다시 조회
-                P-->>T: from_cache=true (외부 쓰기 생략)
+                P->>DB: ROLLBACK 뒤<br/>저장된 결과 다시 조회
+                P-->>T: from_cache=true<br/>(외부 쓰기 생략)
             end
         end
     end

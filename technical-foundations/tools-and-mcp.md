@@ -79,7 +79,7 @@ MCP는 표준 인터페이스이므로 외부 서버나 비신뢰 도구 메타�
 모델과 MCP 서버 사이에는 반드시 결정론적 **Tool Guard 미들웨어**를 둔다.
 
 ```mermaid
-flowchart LR
+flowchart TB
     M["LLM 도구 호출 제안"] --> AL{"허용 목록 검사<br/>(Allowlist)"}
     AL -->|"미등록 도구"| BLK["차단 + 감사 로그"]
     AL -->|"허용"| SV{"엄격 스키마 검증<br/>(additionalProperties: false)"}
