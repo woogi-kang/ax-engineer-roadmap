@@ -1,5 +1,5 @@
 """Checks the lesson without a browser: slides and deck.json, the README's 구성 table against the deck's parts, the README's code
-against the start and end code (s137, s189), and the quiz pages.
+against the start and end code (s137, s189) and step 8's (out/polish.json), and the quiz pages.
 Usage: python3 tools/verify.py [experiment.json]"""
 import json, os, re, sys
 
@@ -46,6 +46,8 @@ if got and (got[0][1] != 1 or got[-1][2] != len(order)):
 # and the whole files it prints are the s189 files.
 src = {d: {f: open(os.path.join(STEPS, d, f)).read() for f in os.listdir(os.path.join(STEPS, d)) if f.endswith((".py", ".example"))} for d in ("s137", "s189")}
 known = {l for files in src.values() for t in files.values() for l in t.split("\n")} | {"from db import MENU_COLS, ORDER_COLS, get_conn", "from models import Menu, MenuIn, Order, OrderIn"}
+POL = json.load(open(os.path.join(HERE, "out", "polish.json")))["code"]["errors"]     # step 8 adds these to s189
+known |= {l for t in POL.values() for l in t.split("\n")}
 known |= {src["s189"][".env.example"].split("\n")[0].replace("여기에_비밀번호", "cafe1234")}
 lab = readme.split("## 실습")[1].split("## 명령어 요약")[0]
 blocks = re.findall(r"```(?:python|dotenv)\n(.*?)```", lab, re.S)

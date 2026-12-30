@@ -18,6 +18,7 @@
 - 옮길 때마다 같은 curl을 보내 주소와 답이 그대로인지 확인해요.
 - `BaseSettings`로 `.env`를 읽고, 빠진 값이 있으면 서버가 켜질 때 알아요.
 - `.env`는 Git에서 빼고 `.env.example`에 이름만 남겨요.
+- `/docs`에 설명, 예시, 오류 응답을 적어 화면을 만드는 사람이 문서만 보고 쓰게 해요.
 
 ## 시작하기 전에
 
@@ -36,8 +37,8 @@
 | 4 · 라우터로 함수 옮기기 | 11~17 | `APIRouter`와 `include_router`, `prefix`, 빈 글자 경로, `menus.py`, `orders.py`, `/docs`의 묶음 |
 | 5 · 비밀번호를 .env로 | 18~25 | 컴퓨터마다 다른 값, `uv add pydantic-settings`, `BaseSettings`, `.env`, 켤 때 나는 오류, 환경 변수가 먼저, `.gitignore`와 `.env.example` |
 | 6 · 자주 나는 오류 | 26~29 | 빼먹은 `include_router`, 두 번 적은 `/menus`, 틀린 이름, 다른 폴더 |
-| 7 · 실제 상황 | 30~33 | 팀원이 받은 레포, 화면 주소 바꾸기, 기록에 남은 비밀번호, 비밀번호 바꾸기 |
-| 정리 | 34~35 | 막힐 때 보는 표, 고칠 일과 여는 파일 |
+| 7 · 실제 상황 | 30~36 | 팀원이 받은 레포, 화면 주소 바꾸기, 기록에 남은 비밀번호, 비밀번호 바꾸기, `/docs`에 적는 설명과 예시와 404 |
+| 정리 | 37~38 | 막힐 때 보는 표, 고칠 일과 여는 파일 |
 
 ## 핵심 개념
 
@@ -58,12 +59,7 @@ main.py ──▶ menus.py ───┬──▶ models.py
 
 `APIRouter`는 경로를 모아 두는 상자예요. `app`이 없어도 만들 수 있어서 `menus.py`가 `main.py`를 몰라도 돼요. 붙이는 일은 `main.py`가 `app.include_router(menus.router)`로 해요.
 
-`prefix="/menus"`는 상자에 담긴 모든 경로 앞에 붙어요. 함수 위에는 뒷부분만 적어요.
-
-| 9강 | 11강 | 실제 주소 |
-| --- | --- | --- |
-| `@app.get("/menus")` | `@router.get("")` | `/menus` |
-| `@app.get("/menus/{menu_id}")` | `@router.get("/{menu_id}")` | `/menus/{menu_id}` |
+`prefix="/menus"`는 상자에 담긴 모든 경로 앞에 붙어요. 함수 위에는 뒷부분만 적어요. `@router.get("/{menu_id}")`의 실제 주소는 9강과 같은 `/menus/{menu_id}`이고, `@router.get("")`은 `/menus`예요.
 
 `""`가 어색하다고 `"/"`를 적으면 주소가 `/menus/`로 바뀌고, `/menus`에는 307이 와요(13쪽).
 
@@ -76,6 +72,12 @@ main.py ──▶ menus.py ───┬──▶ models.py
 경로 함수와 SQL은 어느 컴퓨터에서나 같아야 하지만, 데이터베이스 주소와 비밀번호는 컴퓨터마다 달라요. `BaseSettings`는 칸 이름과 타입을 보고 환경 변수, `.env`, 기본값 순서로 값을 찾아요. 기본값이 없는 `dsn`을 못 찾으면 서버가 켜지지 않아요. 값이 있는지와 타입만 보니, 비밀번호가 맞는지는 첫 요청에서 알아요.
 
 `.env`로 옮겨도 이미 커밋한 `main.py`에는 비밀번호가 남아서 `git show`로 볼 수 있어요. 올린 적이 있는 비밀번호는 바꿔요(32~33쪽).
+
+### /docs에 손으로 적을 것은 무엇인가요? (34~36쪽)
+
+`/docs`는 함수 이름과 타입을 읽어 저절로 만들어져요. 타입만 보고는 알 수 없는 세 가지는 손으로 적어요. 이 주소가 하는 일, 우리 메뉴로 채운 본문 예시, 함수 안에서 `raise`로 보내는 404예요. 각각 `summary`와 `description`, `examples`, `responses`에 적어요.
+
+셋 다 문서에만 쓰여요. `examples`에 `바닐라라떼`를 적어도 `name`을 빼고 보내면 422가 와요. `responses`에 404를 적어도 404를 보내는 것은 `raise HTTPException`이에요. `if menu is None:`과 `raise` 두 줄을 지우면 문서에는 404가 남는데 손님은 500을 받아요. 그러니 함수를 고칠 때 이 줄도 같이 봐요.
 
 ## 실습
 
@@ -247,12 +249,7 @@ def home():
 uv add pydantic-settings
 ```
 
-```
-Resolved 65 packages in 207ms
-Checked 61 packages in 5ms
-```
-
-새로 받은 패키지는 없어요. `fastapi[standard]`에 이미 딸려 와 있었어요. 그래도 우리 코드가 직접 `import`하는 패키지라 `pyproject.toml`에 적어 둬요. 나중에 `fastapi[standard]`가 이 패키지를 빼도 우리 코드는 그대로 돌아요.
+새로 받은 패키지가 없어서 `+`로 시작하는 줄이 안 나와요. `fastapi[standard]`에 이미 딸려 와 있었어요. 그래도 우리 코드가 직접 `import`하는 패키지라 `pyproject.toml`에 적어 둬요. 나중에 `fastapi[standard]`가 이 패키지를 빼도 우리 코드는 그대로 돌아요.
 
 VS Code에서 `.env`를 만들어요. `cafe1234`는 연습용 컨테이너의 비밀번호예요. 실제로 쓰는 데이터베이스에는 화면에 나온 값을 쓰지 않아요.
 
@@ -295,27 +292,38 @@ DSN="host=localhost port=5432 dbname=shop_demo user=postgres password=여기에_
 ALLOW_ORIGIN=http://localhost:5173
 ```
 
-```bash
-git status --short
+`git status --short`를 치면 목록에 `.env.example`은 있고 `.env`는 없어야 해요. 이미 커밋한 적이 있는 `.env`라면 `git rm --cached .env`로 빼고, 적혀 있던 비밀번호를 바꿔요.
+
+### 8. /docs 다듬기
+
+`localhost:8000/docs`에서 `GET /menus/{menu_id}`를 펼쳐요. 제목은 `Read Menu`이고 응답은 200과 422뿐이에요. 9번을 물으면 404가 오는데 문서에는 없어요. `models.py`부터 고쳐요. `MenuIn`의 두 줄을 바꾸고, 클래스 하나를 맨 아래에 더해요.
+
+```python
+    name: str = Field(examples=["바닐라라떼"])
+    price: int = Field(gt=0, examples=[5500])
 ```
 
-목록에 `.env.example`은 있고 `.env`는 없어야 해요. 이미 커밋한 적이 있는 `.env`라면 `git rm --cached .env`로 빼고, 적혀 있던 비밀번호를 바꿔요.
+```python
+class ErrorBody(BaseModel):
+    detail: str = Field(examples=["9번 메뉴는 없어요"])
+```
+
+`menus.py`에서는 `from models` 줄에 `ErrorBody`를 더하고(`from models import ErrorBody, Menu, MenuIn`), `@router.get("/{menu_id}")` 한 줄을 이렇게 늘려요.
+
+```python
+@router.get(
+    "/{menu_id}",
+    summary="메뉴 하나 보기",
+    description="목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.",
+    responses={404: {"model": ErrorBody, "description": "그 번호의 메뉴가 없어요"}},
+)
+```
+
+`/docs`를 새로고침하면 제목과 설명, 404가 보이고, `POST /menus`의 예시가 `바닐라라떼`와 `5500`으로 바뀌어요. 세 줄을 다시 보내면 답은 1단계 그대로예요. `POST /menus`에서 Execute까지 누르면 메뉴가 하나 늘어나니, 견주기 전에는 누르지 않아요. 이 줄들은 남겨 둬도 돼요. 다음 강의 화면에는 없어서 줄 번호만 조금 달라요.
 
 ### 변형: 빠진 설정으로 켜 보기
 
-`.env`의 `DSN`을 `DB_DSN`으로 바꾸고 저장해요. 서버가 바로 멈출지 먼저 예상해 보세요. 멈추지 않아요. `fastapi dev`는 파이썬 파일만 지켜보고, `.env`는 서버가 켜질 때 한 번 읽어요. `Ctrl+C`로 끄고 다시 켜면 이렇게 끝나요.
-
-```
-ValidationError: 2 validation errors for Settings
-dsn
-  Field required [type=missing, input_value={'allow_origin': 'http://...gres password=cafe1234'}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/missing
-db_dsn
-  Extra inputs are not permitted [type=extra_forbidden, input_value='host=localhost port=5432...tgres password=cafe1234', input_type=str]
-    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
-```
-
-빠진 이름 `dsn`과 모르는 이름 `db_dsn`이 같이 나와요. `input_value`에는 `.env`에 적은 값이 그대로 찍혀요. 이 화면을 질문 글에 붙일 때는 비밀번호를 지워요. 이름을 `DSN`으로 되돌리고 다시 켜요.
+`.env`의 `DSN`을 `DB_DSN`으로 바꾸고 저장해요. 서버가 바로 멈출지 먼저 예상해 보세요. 멈추지 않아요. `fastapi dev`는 파이썬 파일만 지켜보고, `.env`는 서버가 켜질 때 한 번 읽어요. `Ctrl+C`로 끄고 다시 켜면 `2 validation errors for Settings`로 끝나요. 빠진 이름 `dsn`의 `Field required`와 모르는 이름 `db_dsn`의 `Extra inputs are not permitted`가 같이 나와요. `input_value`에는 `.env`에 적은 값이 그대로 찍혀요. 이 화면을 질문 글에 붙일 때는 비밀번호를 지워요. 이름을 `DSN`으로 되돌리고 다시 켜요.
 
 ## 명령어 요약
 
@@ -326,6 +334,8 @@ db_dsn
 | `app.include_router(menus.router)` | 상자에 모은 경로를 `app`에 붙이기 |
 | `uv add pydantic-settings` | 설정을 읽는 도구를 프로젝트에 적어 두기 |
 | `model_config = SettingsConfigDict(env_file=".env")` | 읽을 파일 정하기 |
+| `Field(gt=0, examples=[5500])` | `/docs`의 본문 예시 정하기 |
+| `responses={404: {"model": ErrorBody}}` | `raise`로 보내는 404를 `/docs`에 적기 |
 | `cp .env.example .env` | 받은 레포에서 `.env` 만들기 시작하기 |
 | `ALLOW_ORIGIN=http://localhost:3000 uv run fastapi dev` | 이번 한 번만 다른 값으로 켜기(Mac, Git Bash) |
 
@@ -341,6 +351,7 @@ db_dsn
 | `307 Temporary Redirect` 또는 `405 Method Not Allowed` | 경로에 `""` 대신 `"/"`를 적었어요 | `@router.get("")`로 고쳐요 |
 | `ValidationError`와 `dsn` 아래 `Field required` | `.env`가 없거나, 다른 폴더에서 켰어요 | `cd ~/cafe-api`로 옮겨 켜고 `ls -a`로 `.env`를 확인해요 |
 | `Extra inputs are not permitted` | `.env`에 `settings.py`에 없는 이름이 있어요 | 칸 이름과 같게 고치거나 `settings.py`에 칸을 더해요 |
+| `NameError: name 'ErrorBody' is not defined` | `menus.py`의 `from models` 줄에 이름을 더하지 않았어요 | `from models import ErrorBody, Menu, MenuIn`으로 고쳐요 |
 | `.env`를 고쳤는데 값이 그대로예요 | 서버가 켜질 때 한 번만 읽어요 | `Ctrl+C`로 끄고 다시 켜요. 같은 이름의 환경 변수가 있으면 그 값이 이겨요 |
 
 ## 강사용
@@ -349,33 +360,32 @@ db_dsn
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-slides/            deck.json과 장마다 HTML 하나 (발표자 노트는 <aside>)
-tools/demo.py      파일을 하나씩 나누며 서버, psql, git을 실제로 실행해 out/res.json에 모아요
-tools/docs.cjs     /docs 화면 두 장을 Chromium으로 찍어요 (demo.py가 불러요)
+tools/demo.py      파일을 하나씩 나누며 서버, psql, git을 실제로 실행해 out/res.json에 모아요 (/docs 두 장은 docs.cjs가 Chromium으로 찍어요)
+tools/polish.py    34~36쪽의 코드를 실제로 켜서 out/polish.json에 모아요 (swagger.cjs로 Swagger UI의 글자를 읽어요)
 tools/gen.py       장 생성 (base.py, slides1.py, slides2.py를 읽어요)
 tools/replay.py    이 README의 코드만 옮겨 9강 끝 코드에서 11강 끝 코드까지 따라 해 봐요
 tools/verify.py    구성 표, README 코드, 덱 파일을 맞춰 봐요
-practice.json      터미널 재생 칸 (tools/practice.py가 out/res.json에서 만들어요)
+tools/practice.py  실행 결과로 practice.json(터미널 재생 칸)을 만들어요
 ```
 
 ```bash
 python3 tools/demo.py
+python3 tools/polish.py
 python3 tools/gen.py slides
 python3 tools/practice.py
 python3 tools/verify.py
 python3 tools/replay.py
-node ../tools/check.js slides shots
-node ../tools/boxcheck.js slides
-node ../tools/build_player.js slides fastapi-structure-slides.html
-node ../tools/export.js slides fastapi-structure-slides.pdf
 ```
+
+그다음 화면 검사, 플레이어, PDF는 [강의 제작 절차](../COURSE-WORKFLOW.md)의 2절 명령을 그대로 써요.
 
 - 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, pydantic-settings 2.16.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 macOS에서 실행했어요. Windows Git Bash에서는 돌려 보지 못했어요.
 - 시작 코드는 131강 `tools/cafe-api-steps`의 `s137`, 끝 코드는 `s189`예요. 중간 코드는 `demo.py`가 두 코드에서 잘라 만들고, 단계마다 세 답과 `/openapi.json`의 주소가 처음과 같은지 확인해요.
 - 실제 포트는 8041과 55480, 컨테이너는 `fastapi-lab-189`였고 덱에는 8000, 5432, `my-pg`로 적었어요. `API_PORT`, `PG_PORT`, `PG_CONTAINER`, `UV`, `CAFE_REPO`로 바꿔요. `/docs`를 찍으려면 `NODE_PATH`에 playwright가 있어야 하고, `SKIP_DOCS=1`이면 건너뛰어요.
 - `demo.py`는 `menus`와 `orders` 표를 지우고 다시 만들어요. 33쪽 장면에서는 `postgres`의 비밀번호를 잠시 바꿨다가 `cafe1234`로 되돌려요. 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요.
+- 34~36쪽은 2026-12-30에 Linux에서 실행했어요(PostgreSQL 18.7, 나머지 버전은 같아요). 공식 문서의 Path Operation Configuration, Declare Request Example Data, Additional Responses in OpenAPI를 확인했어요. `/docs`는 브라우저로 찍지 않고 실제 `openapi.json`을 Swagger UI 5.36.0에 넣어 나온 글자로 다시 그렸어요. `polish.py`에는 npm의 `swagger-ui-dist@5`와 `jsdom`이 `NODE_PATH`에 있어야 해요. 8단계의 줄은 `s189`에 넣지 않았어요. 넣은 채로 12강과 13강, 15~19강의 테스트를 돌려 모두 통과하는지 확인했어요. 14강은 복사본의 `menus.py`를 통째로 바꾸니 영향이 없어요.
 - 설명 그림(실행 결과가 아닌 것): 3쪽 줄 그림, 5쪽 순서, 6쪽 여섯 파일, 18쪽 표. 30쪽은 한 컴퓨터에서 레포를 따로 복제해 얻었어요.
-- 노트에 이름만 적은 것: 공식 문서의 `app/routers` 폴더, `lru_cache`로 설정 한 번만 만들기, psql의 `\password`.
+- 노트에 이름만 적은 것: 공식 문서의 `app/routers` 폴더, `lru_cache`로 설정 한 번만 만들기, psql의 `\password`, docstring으로 적는 긴 설명.
 
 </details>
 

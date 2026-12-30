@@ -40,6 +40,9 @@
     "x_origin",
     "x_history",
     "x_rotate",
+    "d_words",
+    "d_example",
+    "d_error",
     "trouble",
     "recap"
   ],

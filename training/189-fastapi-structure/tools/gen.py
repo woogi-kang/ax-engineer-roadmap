@@ -4,11 +4,12 @@ Story: 9강 ended with a cafe API in one 119-line main.py. Moving the menu funct
 defined, and importing it back from main.py is a circle. APIRouter breaks the circle. The student then moves the code one file at
 a time (models, db, menus, orders, settings) with the server running, and sends the same three curl lines after every step.
 Parts: 1 why it does not just move, 2 the six files and the check, 3 models and db, 4 routers, 5 settings and .env, 6 errors,
-7 real situations, then trouble and recap.
+7 real situations (.env in a team, a leaked password, /docs a teammate can work from), then trouble and recap.
 
 Every terminal line is real: tools/demo.py ran uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pydantic-settings 2.16.4 and curl 8.7.1
 against a postgres:18 container (PostgreSQL 18.6) and saved tools/out/res.json. Ports, the container's name and paths are written
 as the student's (8000, 5432, my-pg, /Users/haneul). The two pictures of /docs are real Chromium screenshots.
+The last three slides of part 7 come from tools/polish.py (out/polish.json); their /docs is drawn from the text the real Swagger UI shows.
 
 Layout rules (Stageshow, as in 136): one focal object per slide; terms sit on the code as leader tags; notes carry the
 explanation; a comparison changes one thing. One color per file on every slide: main slate, models magenta, db brown, menus green,
@@ -25,6 +26,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = json.load(open(os.path.join(HERE, "out", "res.json")))
+POL = json.load(open(os.path.join(HERE, "out", "polish.json")))   # tools/polish.py: the last three slides of part 7
 SC = RES["scenes"]
 CODE = RES["code"]
 L = lambda t: t.rstrip("\n").split("\n")
