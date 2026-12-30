@@ -1,0 +1,7 @@
+$ curl -i -X DELETE localhost:8000/orders/3 -H "Authorization: Bearer $TOKEN"
+HTTP/1.1 204 No Content
+date: Wed, 30 Dec 2026 05:41:45 GMT
+server: uvicorn
+content-type: application/json
+x-request-id: 68db263a
+vary: Origin

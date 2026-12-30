@@ -318,6 +318,42 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:760px;width:1728
 o.append(caption(900, "주소는 /members와 /members/7 두 가지면 충분해요", 3))
 W("x_members", o, "SQL 1강의 회원 표를 웹으로 연다고 생각하고, 회원 API 주소를 짜 봐요. 가운데 칸은 기능마다 동사로 지은 주소예요. 넘기기 전에 오른쪽 칸을 직접 적어 봐요. 답은 주소 두 개예요. 모음 /members에 GET과 POST, 회원 하나 /members/7에 GET, PATCH, DELETE를 보내요. 전화번호 하나만 바꾸니 PUT보다 PATCH가 맞아요. 이 장은 설계 연습이라 실행 결과는 없어요.")
 
+# pick a number: seven requests to a library API, first without the answers and then with them
+PICK = [("빌린 기록을 새로 만들었어요", "POST /loans", "201", "새로 생긴 것이 있어요", GR),
+        ("99번 책이 없어요", "GET /books/99", "404", "주소의 번호를 봐요", OR),
+        ("기록을 지웠고, 돌려줄 내용이 없어요", "DELETE /loans/1", "204", "본문이 비어 있어요", GR),
+        ("JSON인데 Content-Type이 빠졌어요", "POST /loans", "415", "헤더를 붙여요", OR),
+        ("책 목록을 가져왔어요", "GET /books", "200", "돌려줄 내용이 있는 성공", GR),
+        ("책 목록 주소에 지우기를 보냈어요", "DELETE /books", "405", "메서드를 봐요", OR),
+        ("JSON 끝에 쉼표가 하나 남았어요", "POST /loans", "400", "본문을 고쳐요", OR)]
+
+
+def pick_rows(answers):
+    out = []
+    for k, (what, req, n, why_, c) in enumerate(PICK):
+        out.append(f'<div style="height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+                   + p(f"width:60px;flex:none;font-family:{MONO};font-size:28px;color:{GRAY}", str(k + 1))
+                   + p(f"width:640px;flex:none;font-size:30px;font-weight:700;color:{INK}", e(what))
+                   + p(f"width:380px;flex:none;font-family:{MONO};font-size:26px;color:{REQ}", e(req))
+                   + p(f"width:150px;flex:none;font-family:{MONO};font-size:44px;font-weight:900;color:{c if answers else GRAY}", n if answers else "?", fade(k + 1) if answers else "")
+                   + p(f"flex:1;font-size:28px;color:{INK}", e(why_) if answers else "", fade(k + 1) if answers else "") + '</div>')
+    return f'<div style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(out) + '</div>'
+
+
+o = [sec("x_pick")] + head(P9, "이번에는 거꾸로, 상황을 보고 번호를 골라요")
+o.append(pick_rows(False))
+o.append(p(f"position:absolute;left:96px;top:850px;font-size:28px;font-weight:700;color:{SUB}", "고를 번호"))
+for k, (n, c) in enumerate((("200", GR), ("201", GR), ("204", GR), ("400", OR), ("404", OR), ("405", OR), ("415", OR))):
+    o.append(p(f"position:absolute;left:{260 + k * 150}px;top:838px;width:126px;height:62px;box-sizing:border-box;border:3px solid {c};border-radius:12px;background:#FFFFFF;font-family:{MONO};font-size:34px;font-weight:700;line-height:56px;text-align:center;color:{c}", n))
+o.append(caption(930, "앞자리부터 정해요. 요청을 처리했으면 2, 보낸 요청을 고쳐야 하면 4예요", 0))
+W("x_pick", o, "오늘 배운 번호 일곱 개를 직접 골라 보는 연습이에요. 지금까지는 번호를 보고 뜻을 읽었는데, 이번에는 상황을 먼저 보고 알맞은 번호를 골라요. 도서관 API이고, 번호는 한 번씩만 써요. 앞자리부터 정하면 쉬워요. 요청한 일이 처리됐으면 2로 시작하고, 보낸 요청을 고쳐야 하면 4로 시작해요. 일곱 가지 가운데 성공이 셋이고 고칠 일이 넷이에요. 종이에 번호와 그렇게 고른 이유를 한마디씩 적은 다음 넘겨요.")
+
+o = [sec("x_pick_a")] + head(P9, "성공은 돌려줄 것으로, 4xx는 고칠 자리로 갈라요")
+o.append(pick_rows(True))
+o.append(caption(850, "4로 시작하는 넷은 고칠 자리가 달라요. 본문, 주소, 메서드, 헤더예요", 7))
+o.append(p("position:absolute;left:96px;top:906px;width:1728px;font-size:26px;line-height:1.5;color:%s" % SUB, "뒤 강의에서 나오는 번호까지 모아 고르는 연습은 FastAPI 27강에서 해요", fade(7)))
+W("x_pick_a", o, "하나씩 눌러 맞춰 봐요. 성공한 셋은 무엇을 돌려주는지로 구분해요. 목록을 돌려줬으면 200, 새로 만들었으면 201, 돌려줄 내용이 없으면 204예요. 4로 시작하는 넷은 고칠 곳이 서로 달라요. 쉼표가 남은 본문은 400, 주소의 99번은 404, 목록을 지우려 한 메서드는 405, 빠진 헤더는 415예요. 오늘 쓴 연습 서버에 같은 종류의 요청을 보내면 이 번호가 그대로 와요. 명령은 해설 실습 6번에 있어요. 나중에 로그인이나 요청 제한을 만들면 401, 403, 429 같은 번호도 쓰게 되고, FastAPI 27강에서 그때까지 나온 번호를 모아 다시 골라요.")
+
 # =====================================================================================================================
 # wrap-up
 # =====================================================================================================================
@@ -380,13 +416,13 @@ PARTS = [("Lightbulb", CLI, "왜 HTTP를 알아야 하나요", "why", "start"), 
          ("PaperPlane", REQ, "메서드로 할 일 말하기", "post", "methods"), ("Activity", OR, "상태 코드 읽기", "codes", "who"),
          ("Settings", HDR, "헤더와 쿼리", "ctype", "json"), ("Link", SRV, "REST로 주소 짜기", "rest", "api"),
          ("Code", SRV, "fetch로 보내기", "fetch", "fetchmap"), ("Warning", RED, "자주 나는 오류", "e_json", "e_typo"),
-         ("Star", TEAL, "실제 상황", "x_flow", "x_members")]
+         ("Star", TEAL, "실제 상황", "x_flow", "x_pick_a")]
 for k, (_, _, h_, a_, _) in enumerate(PARTS):
     SECTIONS[f"p{k + 1}"] = {"description": h_, "start": a_}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
 want = ["cover", "toc", "why", "big", "start", "first", "url", "dash_i", "dash_v", "post", "msg", "patch", "put", "delete", "methods",
         "codes", "who", "ctype", "headers", "query", "json", "rest", "api", "fetch", "fetchmap",
-        "e_json", "e_body", "e_404", "e_conn", "e_typo", "x_flow", "x_twice", "x_members", "trouble", "recap", "cheatsheet"]
+        "e_json", "e_body", "e_404", "e_conn", "e_typo", "x_flow", "x_twice", "x_members", "x_pick", "x_pick_a", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
 else:
@@ -403,7 +439,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:980px;top:{210 + 4 * 132 + 30}px;width:844px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 React 13강의 파이썬 서버가 주문을 못 받는 장면에서 시작해서, 요청과 응답의 큰 그림을 보고 연습 서버를 켜요. 2파트는 curl의 -i와 -v로 요청과 응답을 열어 봐요. 3파트는 주문을 만들고, 바꾸고, 지우며 메서드를 배워요. 4파트는 상태 코드를 무리로 나눠 읽어요. 5파트는 헤더와 쿼리, 6파트는 REST로 주소를 짜는 법이에요. 7파트는 같은 요청을 fetch로 보내요. 8파트는 자주 나는 오류, 9파트는 실제 상황이에요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 React 13강의 파이썬 서버가 주문을 못 받는 장면에서 시작해서, 요청과 응답의 큰 그림을 보고 연습 서버를 켜요. 2파트는 curl의 -i와 -v로 요청과 응답을 열어 봐요. 3파트는 주문을 만들고, 바꾸고, 지우며 메서드를 배워요. 4파트는 상태 코드를 무리로 나눠 읽어요. 5파트는 헤더와 쿼리, 6파트는 REST로 주소를 짜는 법이에요. 7파트는 같은 요청을 fetch로 보내요. 8파트는 자주 나는 오류, 9파트는 실제 상황이고, 마지막에 상황을 보고 번호를 골라 봐요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-19T16:00:00Z"}, "lists": "js", "title": "HTTP와 REST 기초", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

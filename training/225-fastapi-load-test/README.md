@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/225-fastapi-load-test/fastapi-load-test-slides.html) · [PDF 받기](https://axroadmap.com/decks/225-fastapi-load-test/fastapi-load-test-slides.pdf) | [FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/225-fastapi-load-test/fastapi-load-test-slides.html) · [PDF 받기](https://axroadmap.com/decks/225-fastapi-load-test/fastapi-load-test-slides.pdf) | [FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) | [FastAPI 27강 · 상황에 맞는 상태 코드 고르기](../227-fastapi-status-codes) |
 
 <!-- /curriculum:top -->
 
@@ -341,6 +341,6 @@ CAFE_API=~/cafe-api node tools/shots.js && python3 tools/gen.py slides && python
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 25강 · 화면과 API를 함께 보기](../224-fullstack-e2e) · [커리큘럼](../README.md) · [다음: FastAPI 27강 · 상황에 맞는 상태 코드 고르기 →](../227-fastapi-status-codes)
 
 <!-- /curriculum:nav -->

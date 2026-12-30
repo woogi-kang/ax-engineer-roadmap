@@ -1,0 +1,10 @@
+$ curl -i -X DELETE localhost:8000/orders/2 -H "Authorization: Bearer $TOKEN"
+HTTP/1.1 409 Conflict
+date: Wed, 30 Dec 2026 05:41:46 GMT
+server: uvicorn
+content-length: 63
+content-type: application/json
+x-request-id: 3994b6db
+vary: Origin
+
+{"detail":"이미 완료된 주문은 취소할 수 없어요"}

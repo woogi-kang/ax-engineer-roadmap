@@ -1,0 +1,20 @@
+$ uv run pytest
+======================================= test session starts ========================================
+platform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/haneul/practice/cafe-codes
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 48 items
+
+test_auth.py .........                                                                       [ 18%]
+test_cache.py .....                                                                          [ 29%]
+test_chat.py ...                                                                             [ 35%]
+test_delivery.py ....                                                                        [ 43%]
+test_health.py ..                                                                            [ 47%]
+test_jobs.py .....                                                                           [ 58%]
+test_kitchen.py ....                                                                         [ 66%]
+test_menus.py .......                                                                        [ 81%]
+test_orders.py .......                                                                       [ 95%]
+test_report.py ..                                                                            [100%]
+
+======================================= 48 passed in 12.95s ========================================

@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/orders/abc -H "Authorization: Bearer $TOKEN"
+HTTP/1.1 422 Unprocessable Content
+date: Wed, 30 Dec 2026 05:41:45 GMT
+server: uvicorn
+content-length: 153
+content-type: application/json
+x-request-id: 0d7adb23
+vary: Origin
+
+{"detail":[{"type":"int_parsing","loc":["path","order_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}

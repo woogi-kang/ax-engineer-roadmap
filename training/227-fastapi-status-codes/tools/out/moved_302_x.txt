@@ -1,0 +1,18 @@
+$ curl -i -L -X POST localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'
+HTTP/1.1 302 Found
+date: Wed, 30 Dec 2026 05:41:38 GMT
+server: uvicorn
+content-length: 0
+location: /orders
+x-request-id: c87b4c10
+vary: Origin
+
+HTTP/1.1 422 Unprocessable Content
+date: Wed, 30 Dec 2026 05:41:38 GMT
+server: uvicorn
+content-length: 82
+content-type: application/json
+x-request-id: e9728f36
+vary: Origin
+
+{"detail":[{"type":"missing","loc":["body"],"msg":"Field required","input":null}]}

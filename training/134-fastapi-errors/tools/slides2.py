@@ -196,6 +196,44 @@ o.append(nb.mark(4, 4, NR["order_final"]["out"].split("\n")[3], RED, alpha=0.35)
 need("x_fetch", "bottom", max(jf.top + jf.h, nb.top + nb.h), 1030)
 W("x_fetch", o, "2강에서 fetch로 주문을 보낸 코드에 갈래를 더했어요. res.ok가 true면 주문 번호를 보여 주고, 400이면 서버가 보낸 detail을 그대로 보여 주고, 나머지는 수량을 다시 보라고 해요. 같은 코드로 1번 2잔, 품절 라떼, 없는 99번, 수량 0을 차례로 보냈어요. 5강 끝 서버에서는 세 주문이 다 성공으로 갈라져서 주문 번호 1, 2, 3이 생겼어요. 수량 0만 5강의 OrderIn 덕분에 422로 막혔어요. 6강 끝 서버에서는 1번만 201로 주문 번호 1을 받고, 라떼와 99번은 400 갈래로 가서 서버가 쓴 이유가 찍혀요. 손님 코드는 한 글자도 바꾸지 않았고 서버의 번호만 바뀌었어요. 두 서버 모두 새로 켠 뒤 보냈어요." + NODEN)
 
+# pick a number and who sends it: the seven answers of today's cafe API, first hidden and then shown
+PICK = [("주소의 99번 메뉴가 없어요", "GET /menus/99", "404", "우리", "find_menu 다음의 raise", OR),
+        ("주문을 새로 만들었어요", "POST /orders", "201", "우리", "status_code=201", GR),
+        ("수량에 0을 적었어요", "POST /orders", "422", "FastAPI", "OrderIn 검사에 걸려요", OR),
+        ("본문의 99번 메뉴가 없어요", "POST /orders", "400", "우리", "create_order의 raise", OR),
+        ("메뉴 목록을 돌려줬어요", "GET /menus", "200", "FastAPI", "번호를 안 적으면 기본값이에요", GR),
+        ("돌려줄 메뉴에 price가 없어요", "GET /menus/3", "500", "FastAPI", "Menu 검사에 걸려요", RED),
+        ("라떼가 품절이에요", "POST /orders", "400", "우리", "create_order의 raise", OR)]
+
+
+def pick_rows(answers):
+    out = []
+    for k, (what, req, n, by, why_, c) in enumerate(PICK):
+        need("x_pick_a" if answers else "x_pick", what, sw(what, 30), 540)
+        at = fade(k + 1) if answers else ""
+        out.append(f'<div style="height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+                   + p(f"width:56px;flex:none;font-family:{MONO};font-size:28px;color:{GRAY}", str(k + 1))
+                   + p(f"width:550px;flex:none;font-size:30px;font-weight:700;color:{INK}", e(what))
+                   + p(f"width:300px;flex:none;font-family:{MONO};font-size:25px;color:{SUB}", e(req))
+                   + p(f"width:140px;flex:none;font-family:{MONO};font-size:44px;font-weight:900;color:{c if answers else GRAY}", n if answers else "?", at)
+                   + p(f"width:180px;flex:none;font-size:30px;font-weight:700;color:{(BL if by == '우리' else SUB) if answers else GRAY}", by if answers else "?", at)
+                   + p(f"flex:1;font-size:26px;color:{INK};white-space:nowrap", e(why_) if answers else "", at) + '</div>')
+    hd = "".join(p(f"width:{w_}px;flex:none;font-size:24px;font-weight:700;color:{SUB}", t_) for w_, t_ in ((606, "상황"), (300, "요청"), (140, "번호"), (180, "보내는 쪽")))
+    return (f'<div style="position:absolute;left:96px;top:190px;width:1728px;display:flex;flex-direction:column"><div style="height:52px;display:flex;flex-direction:row;align-items:center">{hd}</div>'
+            + "".join(out) + '</div>')
+
+
+o = [sec("x_pick")] + head(P6, "번호와 보내는 쪽을 함께 골라 봐요")
+o.append(pick_rows(False))
+o.append(caption(890, "함수가 시작되기 전에 알 수 있나요, 메뉴 목록을 봐야 아나요? 이 두 가지를 물어요", 0))
+W("x_pick", o, "오늘 만든 카페 API에서 나온 번호를 직접 골라 봐요. 일곱 가지 상황마다 번호를 고르고, 그 번호를 FastAPI가 보내는지 우리 코드가 보내는지도 적어요. 고를 번호는 200, 201, 400, 404, 422, 500이고, 이 가운데 하나는 두 번 써요. 보내는 쪽이 헷갈리면 함수를 실행하기 전에 알 수 있는 일인지 생각해 봐요. 수량이 범위를 벗어난 것은 실행 전에 알 수 있지만, 메뉴가 있는지는 목록을 봐야 알 수 있어요. 함수가 돌려준 값의 모양이 틀린 것은 함수가 끝난 뒤 FastAPI가 검사해서 찾아요.")
+
+o = [sec("x_pick_a")] + head(P6, "우리가 고른 번호는 네 줄이고, 세 줄은 FastAPI가 보내요")
+o.append(pick_rows(True))
+o.append(caption(876, "4번과 7번은 원인이 다르지만 번호가 같아요. 지금은 사람이 detail을 읽고 구별해요", 7))
+o.append(p(f"position:absolute;left:96px;top:930px;width:1728px;font-size:26px;line-height:1.5;color:{SUB}", "품절에 다른 번호를 주는 작업과 전체 번호 고르기는 FastAPI 27강에서 해요", fade(7)))
+W("x_pick_a", o, "하나씩 눌러 맞춰 봐요. 200은 번호를 적지 않았을 때 FastAPI가 쓰는 기본값이고, 201은 우리가 데코레이터에 적은 번호예요. 404와 400은 우리 함수의 raise가 보내요. 주소가 가리키는 것이 없으면 404, 본문에 적힌 값이 틀리면 400으로 정했어요. 422와 500은 FastAPI가 보내는데, 422는 들어오는 모양 OrderIn에, 500은 나가는 모양 Menu에 맞지 않을 때 나와요. 4번과 7번은 원인이 다르지만 둘 다 400이에요. 지금은 화면이 안내 글만 보여 주면 되니 번호를 나눌 필요가 없어요. 품절일 때 화면이 다르게 동작해야 하면 번호도 나눠야 하는데, 이 작업은 FastAPI 27강에서 해요.")
+
 # =====================================================================================================================
 # wrap-up
 # =====================================================================================================================
@@ -257,13 +295,13 @@ W("cheatsheet", o, "오늘 쓴 것을 한 장에 모았어요. 왼쪽은 실패�
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", CLI, "왜 번호를 직접 정하나요", "why", "big"), ("Warning", RED, "HTTPException으로 실패 알리기", "find", "s201"),
          ("Code", MDL, "응답 모델로 나가는 모양 정하기", "models", "check500"), ("Link", RESP, "앞 강의와 비교", "codes", "throw"),
-         ("Wrench", RED, "자주 나는 오류", "e_return", "e_404"), ("Star", TEAL, "실제 상황", "x_sold", "x_fetch")]
+         ("Wrench", RED, "자주 나는 오류", "e_return", "e_404"), ("Star", TEAL, "실제 상황", "x_sold", "x_pick_a")]
 for k, (_, _, h_, a_, _) in enumerate(PARTS):
     SECTIONS[f"p{k + 1}"] = {"description": h_, "start": a_}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
 want = ["cover", "toc", "why", "why_app", "big", "find", "raise", "after", "ret_raise", "body400", "why400", "v422", "s201",
         "models", "in_out", "jobs", "docs", "filter", "check500", "codes", "detail", "throw", "e_return", "e_str", "e_import", "e_404",
-        "x_sold", "x_menu", "x_fetch", "trouble", "recap", "cheatsheet"]
+        "x_sold", "x_menu", "x_fetch", "x_pick", "x_pick_a", "trouble", "recap", "cheatsheet"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
 else:
@@ -281,7 +319,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     need("toc", h, 56 + 24 + 44 + 24 + sw(h, 34) + 24 + 100, 844)
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 3 * 160 + 50}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때 보는 표, 정리, 한 장 요약이에요. 예제는 5강의 ~/cafe-api를 이어서 고쳐요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 5강 끝 서버가 무엇을 보내도 200으로 답하는 장면에서 시작해서, raise와 return 두 길의 큰 그림을 봐요. 2파트는 find_menu와 raise HTTPException으로 404와 400을 보내고, POST 성공에 201을 붙여요. 3파트는 응답 모델 Menu와 Order를 반환 타입 자리에 달고, 문서, 거르기, 검사 세 가지 일을 실제로 확인해요. 4파트는 2강의 상태 코드, 연습 서버의 error, 1강과 자바스크립트 10강의 raise와 throw와 비교해요. 5파트는 자주 나는 오류, 6파트는 실제 상황이에요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 5강 끝 서버가 무엇을 보내도 200으로 답하는 장면에서 시작해서, raise와 return 두 길의 큰 그림을 봐요. 2파트는 find_menu와 raise HTTPException으로 404와 400을 보내고, POST 성공에 201을 붙여요. 3파트는 응답 모델 Menu와 Order를 반환 타입 자리에 달고, 문서, 거르기, 검사 세 가지 일을 실제로 확인해요. 4파트는 2강의 상태 코드, 연습 서버의 error, 1강과 자바스크립트 10강의 raise와 throw와 비교해요. 5파트는 자주 나는 오류, 6파트는 실제 상황이고, 마지막에 상황을 보고 번호를 골라 봐요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T07:00:00Z"}, "lists": "js", "title": "응답 모델과 상태 코드", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
