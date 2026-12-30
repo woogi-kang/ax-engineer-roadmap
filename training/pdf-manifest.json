@@ -667,5 +667,8 @@
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
+  },
+  "217-fastapi-ci/fastapi-ci-slides.pdf": {
+    "htmlSha256": "f5d7ff866e324a21bd43d6cdc778287295912ad1c8fa3c13ea8fea34bf915c06"
   }
 }

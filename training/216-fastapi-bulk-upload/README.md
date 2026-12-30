@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/216-fastapi-bulk-upload/fastapi-bulk-upload-slides.html) · [PDF 받기](https://axroadmap.com/decks/216-fastapi-bulk-upload/fastapi-bulk-upload-slides.pdf) | [FastAPI 21강 · 사진 한 장 받기](../215-fastapi-upload) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/216-fastapi-bulk-upload/fastapi-bulk-upload-slides.html) · [PDF 받기](https://axroadmap.com/decks/216-fastapi-bulk-upload/fastapi-bulk-upload-slides.pdf) | [FastAPI 21강 · 사진 한 장 받기](../215-fastapi-upload) | [FastAPI 23강 · 테스트부터 배포까지 자동으로](../217-fastapi-ci) |
 
 <!-- /curriculum:top -->
 
@@ -393,6 +393,6 @@ node ../tools/build_player.js slides fastapi-bulk-upload-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 21강 · 사진 한 장 받기](../215-fastapi-upload) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 21강 · 사진 한 장 받기](../215-fastapi-upload) · [커리큘럼](../README.md) · [다음: FastAPI 23강 · 테스트부터 배포까지 자동으로 →](../217-fastapi-ci)
 
 <!-- /curriculum:nav -->
