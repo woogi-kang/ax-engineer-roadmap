@@ -67,8 +67,9 @@ def W(sid, parts, notes, section=None):
         f.write("\n".join(parts) + f"\n<aside>{e(notes)}</aside>\n</section>\n")
 
 
+# geometricPrecision: exact glyph widths (0.6em), so tints, frames and underlines stay on their letters on every screen
 def sec(sid, transition="fade", bg="#F6F5F1"):
-    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">'
+    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">'
 
 
 def head(eyebrow, title, color):
@@ -303,7 +304,7 @@ def rows_list(left, top, w, rows, widths, order0=1, rh=78, head_=None, fs=28, co
 
 def finish(parts, toc_note, title):
     page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
          f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
     t.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
     for i, (c, h, s, a, b) in enumerate(parts):
@@ -328,7 +329,7 @@ def finish(parts, toc_note, title):
 
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
-    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
+    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
            f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 15강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
@@ -463,7 +464,7 @@ CV1 = ["class Product:", '    shop = "우리 문구 1호점"', "", "    def __in
 CW = 860
 o += cell({"id": "c-cv1", "lines": CV1, "n": 1, "out": ["우리 문구 1호점", "우리 문구 1호점", "우리 문구 1호점"]}, 96, T, CW)
 o.append(hl(96, T, CW, 1, 1, "mark", 1))
-o.append(tag(tx(96, [CV1[1]], 30), ly(T, 1), "class 바로 아래에 적기", K2, 1, size=26))
+o.append(tag(tx(96, [CV1[1]], 30), ly(T, 1), "class 바로 아래", K2, 1, size=26))
 y1, y2 = out_span(T, len(CV1), 0, 3)
 OX = tx(96, ["우리 문구 1호점"], 24)
 o.append(bracket(OX, y1, y2, K2, 4))
@@ -680,7 +681,7 @@ o.append(obj("self", [], RX, T, RW, cls="Dog", color=CR, bg=CRBG, empty="아직 
 o.append(obj("self", [("name", '"초코"', MDBG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 3" data-from="stp-3"'))
 o.append(obj("self", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 4" data-from="stp-4"'))
 o.append(obj("d", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 5" data-from="stp-5"'))
-o.append(tag(RX, T + obj_h(2, 72) + 56, "부모와 자식의 __init__에서 self는 같은 객체예요", MD, 2, lead=False, w=RW))
+o.append(tag(RX, T + obj_h(2, 72) + 56, "두 __init__의 self는 같은 객체예요", MD, 2, lead=False, w=RW))
 W("in-super2", o, "13강에서 객체를 만드는 과정을 다섯 단계로 나눠 본 것처럼 이 줄도 나눠 봐요. 객체를 만들면 자식의 __init__이 먼저 실행되고, 그 첫 줄의 super().__init__(name)이 부모의 __init__을 호출해요. 부모의 __init__이 name을 저장하고 끝나면, 자식의 __init__으로 돌아와 breed를 저장해요. 두 __init__에서 self는 같은 객체라서, 오른쪽 그림처럼 한 객체에 속성이 하나씩 늘어나요.")
 
 o = [sec("in-list")] + head(EB3, "한 리스트에 섞어 담아도 동물마다 다른 speak가 실행돼요", K3)
@@ -986,7 +987,7 @@ o.append('</div>')
 o.append(caption("어느 메서드가 실행되는지 헷갈리면 자식 클래스, 부모 클래스 순서로 찾아보세요.", 956, 2))
 W("trouble", o, "이번 강의에서 자주 만나는 문제를 모았어요. 1번부터 3번은 자식의 __init__을 잘못 적었거나 인자를 빠뜨렸을 때 나는 오류예요. 4번은 부모 클래스 이름을 잘못 적었거나 부모 셀을 아직 실행하지 않았을 때 나요. 5번부터 8번은 오류 메시지가 없으니 출력된 값을 보고 찾아야 해요. 5번과 6번이라면 클래스 변수를 바꾸는 줄이 클래스 이름으로 시작하는지 확인하세요. 7번은 자식 클래스에서 재정의한 메서드라서 부모를 고쳐도 바뀌지 않는 경우예요. 자식의 메서드에서 super()로 부모의 메서드를 호출하면 함께 바뀌어요. 8번은 부모 셀만 다시 실행했을 때 생기니, 자식 셀과 객체를 만드는 셀도 차례로 다시 실행하세요.", ("trouble", "정리"))
 
-o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 CH = [[('shop = "1호점"', "모든 객체가 함께 쓰는 값 (클래스 변수)", K2), ("Product.shop = ...", "모든 객체의 값을 한 번에 바꾸기", K2), ("class Dog(Animal):", "클래스 물려받기", CR), ("super().__init__(name)", "속성을 추가할 때 부모의 __init__ 호출", CR)],
       [("def speak(self):", "같은 이름으로 다시 적기 (재정의)", K3), ("super().eat()", "부모의 메서드를 호출하고 한 줄 추가", K3), ("isinstance(d, Animal)", "그 클래스나 자식으로 만들었으면 True", K4), ("~는 ~의 한 종류", "상속할지 정하는 기준", K4)]]

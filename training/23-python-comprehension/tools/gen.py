@@ -407,7 +407,7 @@ o += boxes(["4500", "5000", "6500", "3000"], BX, BY, BW, 100, GRAY, "#F1F0EC", T
 o.append(p(f"position:absolute;left:{BX}px;top:{BY + 128}px;width:{4 * BW + 42}px;height:84px;border-radius:18px;background:{LI};color:#FFFFFF;font-family:{MONO};font-size:32px;font-weight:700;line-height:84px;text-align:center", "if p >= 5000", fade(3)))
 o += boxes(["4500", "5000", "6500", "3000"], BX, BY + 240, BW, 100, LI, K5BG, True, 34, 14, ids=["bk-0", "bk-1", "bk-2", "bk-3"], attrs=[rise(4)] * 4, struck=(0, 3))
 o.append(arrow(110, LV, fade(5), f"position:absolute;left:{BX + 4 * BW + 42 + 40}px;top:{BY + 275}px"))
-o.append(label(BX + 4 * BW + 42 + 20, BY + 200, "p * 9 // 10", LV, 32, fade(5), True))
+o.append(label(BX + 4 * BW + 42 + 20, BY + 186, "p * 9 // 10", LV, 32, fade(5), True))
 o += boxes(["4500", "5850"], BX + 4 * BW + 42 + 190, BY + 240, 220, 100, LV, GRBG, True, 34, 18, attrs=[fly(5, "bk-1"), fly(6, "bk-2")])
 o.append(caption("if로 고른 값만 앞의 식으로 바꿔서 모아요.", 920, 6))
 W("b-both", o, "앞에는 바꿀 식을, 뒤에는 고를 조건을 적으면 고르기와 바꾸기가 한 번에 끝나요. 10강에서 5000원 이상만 골라 10% 할인할 때는 filter를 map 안에 넣어서 괄호가 겹쳤어요. 그림을 보면 if에서 4500과 3000이 빠지고, 남은 5000과 6500에만 9를 곱한 뒤 10으로 나눈 몫을 구해요. 결과는 10강의 코드와 같지만, 겹친 괄호와 lambda 두 개를 읽지 않아도 돼요.")
@@ -430,11 +430,11 @@ W("b-ifelse", o, "넣을 값 자리에 한 줄 if else를 적으면 모든 값�
 
 o = [sec("b-pos")] + head(EB2, "if가 뒤에 있으면 고르기, 앞에 있으면 바꾸기", K2)
 T = 206
-CFS[0] = 34
+CFS[0] = 35          # 21px a character, so the pen boxes land on the same letters in every browser
 P1, P2 = "print([p for p in prices if p >= 5000])", "print([p if p >= 5000 else 0 for p in prices])"
 o += cell({"id": "c-b5", "lines": [P1, P2], "n": 5, "out": ["[5000, 6500]", "[0, 5000, 6500, 0]"]}, 96, T, 1728, sel="c-b5")
-o.append(box(1, cx(96, "print([p for p in prices ") - 9, ly(T, 0) - LH() / 2, tw("if p >= 5000") + 14, LH(), RED, 4, 10))
-o.append(box(2, cx(96, "print([") - 7, ly(T, 1) - LH() / 2, tw("p if p >= 5000 else 0") + 14, LH(), GR, 4, 10))
+o.append(box(1, cx(96, "print([p for p in prices ") - 8, ly(T, 0) - LH() / 2, tw("if p >= 5000") + 10, LH(), RED, 4, 10))
+o.append(box(2, cx(96, "print([") - 3, ly(T, 1) - LH() / 2, tw("p if p >= 5000 else 0") + 10, LH(), GR, 4, 10))
 TX = tx(96, [P2], 70)
 o.append(tag(TX, ly(T, 0), "for 뒤", RED, 1)); o.append(tag(TX, ly(T, 1), "for 앞", GR, 2))
 pr = plain_rows(96, 560, 1728, [("for 뒤의 if", "고르기", "쓸 수 없어요", "4개 → 2개"), ("for 앞의 if else", "바꾸기", "꼭 적어요", "4개 → 4개")], [520, 360, 360, 420], 3, 110, ("자리", "하는 일", "else", "개수"), 36)

@@ -74,8 +74,9 @@ def W(sid, parts, notes, section=None):
         f.write("\n".join(parts) + f"\n<aside>{e(notes)}</aside>\n</section>\n")
 
 
+# geometricPrecision: exact glyph widths (0.6em), so tints, frames and underlines stay on their letters on every screen
 def sec(sid, transition="fade"):
-    return (f'<section id="{sid}" data-transition="{transition}" style="background:{BG};color:{INK};font-family:{SANS};'
+    return (f'<section id="{sid}" data-transition="{transition}" style="background:{BG};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;'
             f'font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">')
 
 
@@ -386,7 +387,7 @@ def bar(x1, x2, y, color, order=None, arrow=True, h=18):
 
 
 # ---------- cover ----------
-cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
+cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};text-rendering:geometricPrecision;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">파이썬 프로그래밍 19강</p>',
        f'<h1{SLAM(1)} style="font-size:112px;font-weight:900;line-height:1.15;color:#F6F5F1">pytest로<br>코드 확인하기</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">할인 규칙을 테스트로 적어 두고<br>코드를 고칠 때마다 확인해요</p>']
@@ -427,7 +428,7 @@ o.append(dot(ax(10000), 330, GR))
 o.append(lab(L, 424, f'코드: {m("total > 10000", RED, 36)}', INK, 36, order=1))
 o.append(bar(ax(10000), 1700, 540, RED, order=1))
 o.append(dot(ax(10000), 540, RED, full=False, order=1))
-o.append(lab(int(ax(10000)) - 284, 512, "10,000원만 빠져요", RED, 36, order=1))
+o.append(lab(int(ax(10000)) - 440, 512, "10,000원만 빠져요", RED, 36, order=1, w=400, align="right"))
 o.append(hair(200, 640, 1540, "#8E8A80", h=4))
 for v, t in ((4500, "4,500"), (10000, "10,000"), (15000, "15,000")):
     o.append(hair(int(ax(v)) - 2, 624, 4, "#8E8A80", h=34))
@@ -800,7 +801,7 @@ data = [[(f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q)}</spa
 o += rows(L, 260, 1728, data, cols, 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
 W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 열에서 찾아요. 셋째 줄은 테스트 파일을 tests 폴더로 옮겼을 때 많이 나와요. 이 강의에서는 price.py와 같은 폴더에 두면 되고, 폴더를 나누는 방법은 강의 글의 문제 해결에 있어요. 넷째 줄의 ERROR는 값이 틀려서 나오는 F와 달라요. 값을 비교하기 전에 테스트 파일을 불러오다가 멈췄다는 뜻이고, import 줄에 이름을 잘못 적은 경우가 많아요. 다섯째 줄은 macOS에서 따옴표를 빠뜨렸을 때 나와요.", ("trouble", "정리"))
 
-o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
+o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 groups = [("쓰기", BL, [("def test_이름():", "test로 시작해야 pytest가 찾아요"), ("assert 함수(값) == 기대한 값", "왼쪽은 실제 값, 오른쪽은 기대한 값"), ("@pytest.mark.parametrize", "값마다 따로 실행해요"), ("with pytest.raises(오류):", "오류가 나야 통과해요")]),
           ("실행하기", GR, [("uv add --dev pytest", "프로젝트마다 한 번 실행해요"), ("uv run pytest", "폴더의 테스트를 모두 실행해요"), ("uv run pytest -q", "결과를 짧게 보여 줘요"), ('uv run pytest "파일::이름"', "테스트 하나만 실행해요")]),
@@ -825,7 +826,7 @@ parts = [(BL, "첫 테스트 작성하기", "두 값만 넣어 봐서 놓친 버
          (PUR, "여러 값으로 실행하기 (parametrize)", "경계 값 고르기, 함수 하나로 다섯 번 실행하기, 하나만 다시 실행하기", "newrule", "one"),
          (TEAL, "오류가 나는지 확인하기 (pytest.raises)", "raise, DID NOT RAISE, Exception을 적으면 안 되는 이유", "minus", "wide"),
          (GR, "잘못 고친 코드 찾기", "report.py에 테스트 추가하기, 통과했을 때만 커밋하기", "three", "gate")]
-t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
+t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c, h_, s_, a, b) in enumerate(parts, 1):
     y = 206 + (i - 1) * 140

@@ -315,7 +315,7 @@ T = 230
 c = {"id": "c-why", "lines": [PRICES, 'order = "tape"', "print(prices[order])"], "n": 1, "out": ["KeyError: 'tape'"], "err": True}
 o += cell(c, 96, T, 1150, sel="c-why")
 o.append(hl(96, T, 1150, 2, 1, "err", 1))
-o.append(tag(tx(96, ["print(prices[order])"]), ly(T, 2), "가격표에 tape가 없어도 실행해요", RED, 1))
+o.append(tag(tx(96, ["print(prices[order])"]), ly(T, 2), "tape가 있는지 확인하지 않아요", RED, 1))
 o.append(ring_tok(2, 96, T, 0, "", "KeyError: 'tape'", RED, out_n=3))
 o.append(shake(2, "c-why"))
 o.append(p(f"position:absolute;left:96px;top:620px;width:1150px;font-size:30px;font-weight:700;line-height:1.5;color:{GRAY}", "하고 싶은 일", at(3)))
@@ -756,7 +756,7 @@ for i, (cid, lines, n_, out, why, fx) in enumerate(errs):
     o.append(p(f"position:absolute;left:1540px;top:{y + 4}px;width:284px;font-size:26px;font-weight:700;line-height:1.35;color:{RED}", e(why), at(i + 1)))
     o.append(p(f"position:absolute;left:1540px;top:{y + 84}px;font-size:24px;font-weight:700;color:{INK};background:{GRBG};border:3px solid {GR};border-radius:12px;padding:4px 14px;white-space:nowrap", e(fx), at(i + 1)))
     y += hh + 34
-o.append(ring(4, 96 + 105 + tw('if order == "pen"') + 26, 206 + 10 + 4, 22, LH() - 8, RED))
+o.append(box(4, 96 + 105 + tw('if order == "pen"') + 5, 206 + 10 + 4, 22, LH() - 8, RED))
 CFS[0] = 30
 o.append(caption("IndentationError는 들여쓰기 오류예요. 칸 수를 4칸에 맞춰요.", 960, 5))
 W("e-colon", o, "콜론을 빠뜨리면 SyntaxError, 들여쓰기가 틀리면 IndentationError가 나고 둘 다 실행 전에 멈춰요. 셀 [2]는 if 줄 끝에 콜론이 없어요. expected는 있어야 할 것이 빠졌다는 뜻이에요. 셀 [3]은 if 다음 줄을 들여쓰지 않았어요. if 안에는 들여쓴 줄이 하나는 있어야 해요. 셀 [4]는 같은 if 안에서 칸 수가 4칸, 6칸으로 달라요. unexpected indent는 예상하지 못한 들여쓰기라는 뜻이에요. 반대로 4칸보다 덜 들여쓰면 unindent does not match any outer indentation level이라고 나와요. 이때도 4칸에 맞춰요. 이 장에는 오류의 마지막 줄만 옮겼어요.")
@@ -840,7 +840,7 @@ o.append(hl(96, T, 1100, 7, 2, "mark", 2))
 o.append(tag(TXR, ly(T, 7.5), "없으면 따로 모아요 · KeyError 없음", BL, 2))
 o.append(hl(96, T, 1100, 10, 1, "mark", 3))
 o.append(tag(TXR, ly(T, 10), "하나라도 있을 때만 알려 줘요", BL, 3))
-o.append(ring(4, 96 + 105, oy(T, 12, 4) - LH() / 2 + 2, 556, LH() - 4, BL))
+o.append(box(4, 96 + 93, oy(T, 12, 4) - LH() / 2 - 1, 516, LH() + 2, BL))
 o.append(tag(TXR, oy(T, 12, 4), "1파트에서 KeyError가 났던 tape예요", BL, 4))
 o.append(caption("가격을 꺼내기 전에 if로 확인해서 KeyError를 막아요.", 960, 5))
 W("x-receipt", o, "1파트 처음에는 tape 주문에서 KeyError가 났어요. 이번에는 for로 주문을 하나씩 꺼낼 때마다 가격표에 있는지 먼저 확인해요. 있으면 가격을 출력하고 합계에 더하고, 없으면 else에서 skipped 리스트에 모아요. for가 끝나면 합계를 출력하고, skipped가 비어 있지 않을 때만 없는 상품을 알려 줘요. 3파트에서 본 if orders:와 같은 조건이에요. 5강에서는 교집합으로 가격표에 있는 상품만 먼저 골라 계산했는데, 하나씩 확인한 이번 합계와 같아요.")

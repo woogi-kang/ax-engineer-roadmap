@@ -543,9 +543,9 @@ cl2 = {"id": "c-l2", "lines": ["print([p.name for p in products])", "print(sum([
        "out": ["['연필', '지우개', '자']", "3700", "[Product('지우개', 1200), Product('자', 1500)]"]}
 TC = 236
 cl2["oattrs"] = ["", COUNT(2)]     # the sum counts up to 3700 when its tag comes in
-o += cell(cl2, 96, TC, 1300, FS)
+o += cell(cl2, 96, TC, 1370, FS)
 for i, t in enumerate(["이름만 모아요", "가격만 모아 더해요", "1,200원 이상인 상품"]):
-    o.append(tag(1430, ly(TC, i, FS), t, K4, i + 1))
+    o.append(tag(1496, ly(TC, i, FS), t, K4, i + 1))
 y2 = oy(TC, 3, 2, FS)
 o.append(underline(4, 201, int(cx(96, cl2["out"][2], FS)), int(y2 + 26), TEAL))
 o.append(tag(cx(96, cl2["out"][2], FS) + 50, y2, "리스트 안이라서 __repr__", K3, 4))
@@ -660,7 +660,7 @@ o += cell({"id": "c-x1", "lines": XS, "n": 1}, 96, 176, 1728, FS)
 for k, (i, n, t, c) in enumerate([(1, 5, "__init__: 판매 개수는 0부터", BL), (7, 6, "sell: 재고 확인하고 줄이기", RED), (14, 2, "__str__: 판매와 매출", GR)]):
     yt = 176 + 10 + i * LH(FS)
     o.append(spot(k + 1, 183, yt, 1638, n * LH(FS), pad=8, r=10))
-    o.append(p(f"position:absolute;left:1430px;top:{yt + 4:.0f}px;width:370px;text-align:right;font-size:26px;font-weight:700;line-height:1.45;color:{c}", e(t), f' data-build-in="fade order {k + 1}"'))
+    o.append(p(f"position:absolute;left:1430px;top:{yt + 2:.0f}px;width:382px;text-align:right;font-size:26px;font-weight:700;line-height:1.45;color:{c}", e(t), f' data-build-in="fade order {k + 1}"'))
 o.append(spot_off(4))
 o.append(caption("클래스를 정의하기만 해서 출력이 없어요.", 900, 4))
 W("x-stall", o, "상품의 재고와 매출을 관리하는 코드를 두 장에 걸쳐 만들어요. 먼저 클래스를 메서드별로 짚어 봐요. __init__에서는 이름, 가격, 재고를 인자로 받고 판매 개수는 0으로 정해요. sell에서는 4파트처럼 재고를 먼저 확인하고, 팔 수 있으면 재고와 판매 개수를 바꾼 뒤 결과를 문자열로 return해요. __str__에서는 판매 개수와, 판매 개수에 가격을 곱한 매출을 보여 줘요. 매출에는 천 단위 콤마를 넣었어요. 이 셀은 클래스를 정의하기만 해서 출력이 없어요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p6", "실습"))

@@ -629,7 +629,7 @@ SX, SWD = 96, 300
 for i, v in enumerate(['"pen"', '"scissors"', '"note"', '"stamp"']):
     o.append(vbox(None, v, SX + i * (SWD + 16), 740, SWD, 96, K3 if i < 3 else GRAY, K3BG if i < 3 else FAINT, at("rise", 3), 34))
     o.append(p(f"position:absolute;left:{SX + i * (SWD + 16)}px;top:696px;width:{SWD}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{K3 if i < 3 else GRAY}", str(i), at("fade", 3)))
-o.append(box(4, SX - 14, 684, 3 * SWD + 2 * 16 + 28, 168, K3))
+o.append(box(4, SX - 8, 684, 3 * SWD + 2 * 16 + 16, 168, K3))
 o.append(tag(SX + 4 * (SWD + 16) + 10, 788, "[:3]", K3, 4))
 W("m-with", o, "판매량이 많은 상품 몇 개를 뽑으려면 sorted로 정렬한 뒤 앞부분을 잘라요. 먼저 2강의 sum과 len으로 평균을 구해요. sales.values()를 모두 더하면 65개이고, len(sales)로 센 상품은 4종이에요. 나누면 상품 하나당 평균 16.25개예요. 상위 3개는 많은 순으로 정렬한 리스트를 [:3]으로 잘라서 구해요. sorted가 리스트를 반환하니까 뒤에 바로 [:3]을 적을 수 있어요. 가장 많이 팔린 하나만 필요하면 max를 써요.")
 
@@ -686,8 +686,8 @@ o.append(tag(TX, ly(T, 1), "두 기준 (3파트)", K3, 1))
 o.append(lsp(2, 96, T, FW, 4, 2, 2, bar=GR))
 o.append(lspot_off(3))
 o.append(tag(TX, ly(T, 2), "1위부터 (7강)", GR, 2))
-o.append(row(96, 640, 1500, 110, small("key 결과", GRAY, 30, 180) + tup(["-15", "'scissors'"], hi=(1,), w=200) + small("<", K6, 40) + tup(["-15", "'tape'"], hi=(1,), w=200), 3))
-o.append(tag(1310, 695, "-15가 같아서 이름순, scissors 먼저", K6, 3))
+o.append(row(96, 640, 1500, 110, small("key 결과", GRAY, 30, 180) + tup(["-15", "'scissors'"], hi=(1,), w=216) + small("<", K6, 40) + tup(["-15", "'tape'"], hi=(1,), w=216), 3))
+o.append(tag(1374, 695, "-15가 같아서 이름순, scissors 먼저", K6, 3))
 o.append(caption("정렬한 뒤 앞 3개만 자르고, enumerate로 순위를 매겨요.", 900, 4))
 W("x-rank", o, "판매량순으로 정렬하고 앞 3개를 잘라 판매 순위표를 만들어요. 딕셔너리에 tape를 더해서 tape와 scissors의 판매량이 15개로 같아요. 3파트의 두 기준을 key에 넣어서 판매량이 많은 순, 같으면 이름순으로 정렬해요. 그래서 딕셔너리에는 tape를 먼저 적었지만 순위표에서는 scissors가 앞이에요. rank[:3]으로 앞 3개만 자르고, 7강에서 배운 enumerate의 시작 번호를 1로 정해서 1위부터 순위를 매겨요. kv는 튜플이라 kv[0]이 이름, kv[1]이 판매량이에요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
 

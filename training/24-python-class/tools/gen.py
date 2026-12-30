@@ -809,7 +809,7 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 26) + p(f"font-size:32px;color:{INK}", "로 실행")]
 for i, inner in enumerate(steps_):
     o.append(row(1000, 352 + i * 120, 824, 104, num(i + 1, JP, 40) + inner, 2).replace('data-build-in="rise order 2"', 'data-build-in="rise order 2"' + DELAY(90 + i * 90), 1))
-o.append(caption2("기억나지 않는 내용은 왼쪽에 적힌 챕터에서 다시 봐요.", 900))
+o.append(caption2("기억나지 않는 내용은 왼쪽에 적힌 강의에서 다시 봐요.", 900))
 W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열면 탐색기에 이 파일이 있어요. 이번 챕터에서는 8강과 9강에서 배운 함수를 많이 써요. 인자가 매개변수에 순서대로 들어가는 것과, 함수 안에서 만든 변수가 함수가 끝나면 사라지는 것이 기억나지 않으면 두 챕터를 먼저 봐요. 슬라이드에 적힌 출력은 모두 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 파트마다 새 커널을 띄워서 셀 번호도 파트마다 [1]부터 시작해요.")
 
 # ---------- part 1 ----------

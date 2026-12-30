@@ -63,8 +63,9 @@ def W(sid, parts, notes, section=None):
         f.write("\n".join(parts) + f"\n<aside>{e(notes)}</aside>\n</section>\n")
 
 
+# geometricPrecision: exact glyph widths (0.6em), so tints, frames and underlines stay on their letters on every screen
 def sec(sid, transition="fade", bg="#F6F5F1"):
-    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">'
+    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">'
 
 
 def head(eyebrow, title, color):
@@ -299,7 +300,7 @@ def rows_list(left, top, w, rows, widths, order0=1, rh=78, head_=None, fs=28, co
 
 def finish(parts, toc_note, title):
     page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
          f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
     t.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
     for i, (c, h, s, a, b) in enumerate(parts):
@@ -324,7 +325,7 @@ def finish(parts, toc_note, title):
 
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
-    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
+    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
            f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 17강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
@@ -427,7 +428,8 @@ def ded(lines, n):
 
 
 def etw(s, fs):
-    return sum(fs * (1.0 if '가' <= ch <= '힣' else 0.6) for ch in s)
+    """Width of a code string: Hangul falls back to Noto Sans KR (0.92em), the rest is 0.6em."""
+    return sum(fs * (0.92 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
 TABH = 56
@@ -1247,7 +1249,7 @@ o.append('</div>')
 o.append(caption("uv run은 프로젝트 폴더(shopping-cart) 안에서 실행해요.", 920, 2))
 W("trouble", o, "오늘 자주 만나는 문제를 모았어요. 1번과 2번은 들여쓰기 오류예요. 오류에 나온 줄 번호로 가서 위 줄과 칸 수를 맞춰요. 3번은 for에 딕셔너리를 .items() 없이 넣은 경우예요. 4번과 6번은 import에 적은 이름이 틀린 경우예요. 파이썬은 실행한 파일이 있는 폴더에서 모듈을 찾으니, 4번이 나면 두 파일이 같은 폴더에 있는지도 확인해요. 5번은 실행할 파일을 찾지 못한 경우라서 터미널에서 프로젝트 폴더로 이동하면 돼요. 7번은 오류 메시지 없이 테스트 출력이 섞이는 경우예요. 테스트 코드를 if __name__ == \"__main__\": 안에 넣어요.", ("trouble", "정리"))
 
-o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 CH = [[("콜론(:) 다음 줄", "4칸 들여써서 블록 만들기", K2), ("Tab / Shift+Tab", "고른 줄을 4칸 안으로, 밖으로", K2), ("a, b = (1, 2)", "튜플을 두 변수에 나눠 담기", K3), ("for p, q in d.items():", "키와 값을 한 쌍씩 꺼내기", K3)],
       [("import product", "product.Product(...)로 쓰기", K4), ("from product import Product", "Product(...)로 바로 쓰기", K4), ("from coupon import A, B", "쉼표로 여러 개 가져오기", K4), ('if __name__ == "__main__":', "직접 실행할 때만 테스트", K5)]]

@@ -61,8 +61,9 @@ def W(sid, parts, notes, section=None):
         f.write("\n".join(parts) + f"\n<aside>{e(notes)}</aside>\n</section>\n")
 
 
+# geometricPrecision: exact glyph widths (0.6em), so tints, frames and underlines stay on their letters on every screen
 def sec(sid, transition="fade", bg="#F6F5F1"):
-    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">'
+    return f'<section id="{sid}" data-transition="{transition}" style="background:{bg};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">'
 
 
 def head(eyebrow, title, color):
@@ -297,7 +298,7 @@ def rows_list(left, top, w, rows, widths, order0=1, rh=78, head_=None, fs=28, co
 
 def finish(parts, toc_note, title):
     page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+    t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
          f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
     t.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
     for i, (c, h, s, a, b) in enumerate(parts):
@@ -322,7 +323,7 @@ def finish(parts, toc_note, title):
 
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
-    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
+    cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
            f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 16강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
@@ -892,7 +893,7 @@ o.append('</div>')
 o.append(caption("원인을 모르겠으면 __dict__를 출력해서 저장된 이름과 값을 확인하세요.", 920, 2))
 W("trouble", o, "이번 강의에서 자주 나는 오류를 모았어요. 1번은 밑줄 두 개로 시작하는 속성을 밖에서 읽을 때 나요. getter나 property를 만들어서 읽어요. 2번은 자식 클래스에서 부모의 밑줄 두 개짜리 속성을 쓸 때 나요. 함께 쓰는 속성은 밑줄 하나로 적어요. 3번부터 5번은 property에서 나는 오류예요. 그중 5번은 property 안에서 __password 대신 password를 적어서 자기 자신을 끝없이 호출한 경우예요. 6번과 7번은 오류 메시지가 나오지 않아요. 값이 이상하면 __dict__를 출력해서 어떤 이름에 어떤 값이 저장됐는지 확인하세요.", ("trouble", "정리"))
 
-o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
+o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 CH = [[("self._points", "클래스 안에서만 쓴다는 표시", K2), ("self.__password", "_Secret__password로 저장돼요", K3), ("mypass._Secret__password", "밖에서 읽을 수 있지만 쓰지 마세요", RED), ("__dict__", "저장된 속성 이름과 값 확인하기", SUB)],
       [("get_password(), set_password()", "값을 읽는 메서드, 검사하고 바꾸는 메서드", K4), ("@property", "메서드를 괄호 없이 속성처럼 읽기", K4), ("@password.setter", "=로 저장할 때 검사하기", K4), ("setter 없는 property", "읽기 전용 속성 만들기", K6)]]

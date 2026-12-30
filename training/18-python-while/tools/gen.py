@@ -388,7 +388,7 @@ o += cell(c, 96, T0, cw)
 o.append(hl(96, T0, cw, 1, 1, "mark", 1))
 o.append(rtag(96, cw, ly(T0, 1), "3번으로 정했어요", BL, 1))
 x3 = cx(96, 0) + tw("3개째, 남은 돈 ")
-o.append(ring(2, x3 + 16, oy(T0, 4, 2) - LH() / 2, tw("-3500원") - 32, LH(), RED))
+o.append(ring(2, x3 + 16, oy(T0, 4, 2) - LH() / 2 + 19, tw("-3500원") - 32, LH() - 38, RED))
 o.append(tag(cx(96, 0) + tw("3개째, 남은 돈 -3500원") + 70, oy(T0, 4, 2), "돈이 모자라도 세 번째를 사요", RED, 2))
 o.append(strike_fix(96, 760, "for n in [1, 2, 3]:", "돈이 4500원 이상인 동안 사요", 3, 36, "몇 개 살 수 있는지 모르니 횟수 대신 조건을 적어요"))
 o.append(caption("\"~인 동안 반복\"하는 문법이 while이에요.", 4))
@@ -605,7 +605,7 @@ o.append(hl(96, T0, cw, 0, 2, "mark", 1))
 o.append(rtag(96, cw, ly(T0, 0.5), "2줄", BL, 1))
 o.append(hl(96, T0, cw, 2, 4, "note", 2))
 o.append(rtag(96, cw, ly(T0, 3.5), "4줄", OR, 2))
-o += plain_rows(1000, T0, 824, [("언제", "횟수나 값의 개수가 정해졌을 때", "몇 번 반복할지 모를 때"), ("예", "상품 하나씩, 10번 반복", "재고가 있는 동안, 응답이 올 때까지"),
+o += plain_rows(1000, T0, 824, [("언제", "횟수나 개수가 정해졌을 때", "몇 번 반복할지 모를 때"), ("예", "상품 하나씩, 10번 반복", "재고가 있는 동안, 응답이 올 때까지"),
                                  ("멈춤", "값을 다 꺼내면 끝", "값을 바꾸는 줄을 직접 적기"), ("실수", "끝 숫자, 반복 중에 지우기", "무한 반복")],
                 [90, 330, 340], 3, 112, ["", "for", "while"], 28, [GRAY, BL, OR], step=False)
 o.append(f'<div id="wv-stop" style="position:absolute;left:1000px;top:{T0 + 60 + 2 * 112}px;width:824px;height:112px"></div>')
@@ -975,7 +975,7 @@ W("cheatsheet", o, "이번 챕터에서 쓴 반복 코드를 한 장에 모았�
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 parts = [(K1, "왜 필요한가", "횟수를 정할 수 없는 상황, for와 while 그림, 가장 짧은 while", "w-why", "w-min"),
          (K2, "range와 번호", "range(5), 시작과 끝과 간격, for i in range, range(len()), enumerate", "r-range", "r-enum"),
-         (K3, "while", "조건 확인, 실행, 값 바꾸기, 재고 줄이기, 무한 반복과 멈추는 법, for와 비교", "w-shape", "w-vs"),
+         (K3, "while", "조건 확인, 실행, 값 바꾸기, 재고 줄이기, 무한 반복 멈추기, for와 비교", "w-shape", "w-vs"),
          (K4, "break와 continue", "같은 주문으로 break와 continue, 다음에 실행되는 줄, if와 else로 쓰기, while True", "b-break", "b-true"),
          (K5, "합계와 중첩 반복", "합계, 세기와 모으기, 최댓값, 구구단, 2차원 리스트, 안쪽 break", "a-sum", "n-break"),
          (K6, "자주 하는 실수와 실습", "반복 중에 지우기, 들여쓰기, range 끝 숫자, 재고와 품절, 구구단 표, 숫자 맞히기", "t-remove", "x-guess")]

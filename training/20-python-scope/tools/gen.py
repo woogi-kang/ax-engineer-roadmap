@@ -484,8 +484,8 @@ o += cell({"id": "c-g1", "lines": GRD, "n": 1, "out": ["우리 문구에 어서 
 o.append(bracket(1240, ly(T, 0) - 26, ly(T, 0) + 26, K4, "밖 (전역 변수)", 1, 30))
 o.append(bracket(1240, ly(T, 2) - 26, ly(T, 3) + 26, K3, "hello() 안", 1, 30))
 sx = cx(96, 13) + tw("shop") / 2
-o.append(line_svg([(sx, ly(T, 3) - 24), (sx, ly(T, 1)), (cx(96, 2), ly(T, 1)), (cx(96, 2), ly(T, 0) + 26)], K4, 2, width=4, pid="rd-path"))
-o.append(f'<div{PATH(2, "rd-path")} style="position:absolute;left:{cx(96, 2) - 11:.0f}px;top:{ly(T, 0) + 26 - 11:.0f}px;width:22px;height:22px;border-radius:50%;background:{K4};box-shadow:0 0 0 6px rgba(162,59,114,0.25)"></div>')
+o.append(line_svg([(sx, ly(T, 3) - 24), (sx, ly(T, 1)), (cx(96, 2), ly(T, 1)), (cx(96, 2), ly(T, 0) + 36)], K4, 2, width=4, pid="rd-path"))
+o.append(f'<div{PATH(2, "rd-path")} style="position:absolute;left:{cx(96, 2) - 11:.0f}px;top:{ly(T, 0) + 36 - 11:.0f}px;width:22px;height:22px;border-radius:50%;background:{K4};box-shadow:0 0 0 6px rgba(162,59,114,0.25)"></div>')
 o.append(tag(sx + 24, ly(T, 1), "안에 없으면 밖에서 찾아요", K4, 2, 28, False))
 o.append(caption("쇼핑몰 이름처럼 바뀌지 않는 값은 밖에 두고 안에서 읽어도 괜찮아요.", 944, 3))
 FS[0] = 30
@@ -680,7 +680,7 @@ PT = ["def add_point(points, name, amount, rate=5):", "    points[name] = points
 o += cell({"id": "c-x4", "lines": PT, "n": 4, "out": ["{'kim': 750, 'lee': 1325}"]}, 96, T, 1728)
 o.append(underline(1, cx(96, 36), cx(96, 42), ly(T, 0) + 22, K2))
 o.append(tag(cx(96, 45), ly(T, 0), "평소 5%, 행사 때만 rate=10", K2, 1, 26))
-o.append(underline(2, cx(96, 19), cx(96, 36), ly(T, 1) + 22, K4))
+o.append(underline(2, cx(96, 19), cx(96, 38), ly(T, 1) + 22, K4))
 o.append(tag(cx(96, 19), ly(T, 2), "처음 적립하는 고객은 0에서 시작 (4강)", K4, 2, 26, False))
 o += rows(96, 690, [360, 300, 300], [("kim 9000", "+ 450", "750"), ("lee 6500", "+ 325", "325"), ("lee 10000, rate=10", "+ 1000", "1325")], 3, 74, ["호출", "더한 값", "합계"], 28)
 o.append(tag(1180, 820, "return 없이도 밖의 points가 바뀌어요", K5, 6, 28, False))

@@ -72,8 +72,9 @@ def W(sid, parts, notes, section=None):
         f.write("\n".join(parts) + f"\n<aside>{e(notes)}</aside>\n</section>\n")
 
 
+# geometricPrecision: exact glyph widths (0.6em), so tints, frames and underlines stay on their letters on every screen
 def sec(sid, transition="fade"):
-    return (f'<section id="{sid}" data-transition="{transition}" style="background:{BG};color:{INK};font-family:{SANS};'
+    return (f'<section id="{sid}" data-transition="{transition}" style="background:{BG};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;'
             f'font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">')
 
 
@@ -333,7 +334,7 @@ def m(text, color=INK, size=30):
     return f'<span style="font-family:{MONO};font-size:{size}px;font-weight:700;color:{color};white-space:nowrap">{e(text)}</span>'
 
 # ---------- cover ----------
-cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
+cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};text-rendering:geometricPrecision;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">파이썬 프로그래밍 18강</p>',
        f'<h1{SLAM(1)} style="font-size:112px;font-weight:900;line-height:1.15;color:#F6F5F1">파이썬<br>명령줄 도구</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">코드를 고치지 않고<br>명령만 바꿔서 다시 쓰는 프로그램</p>']
@@ -750,7 +751,7 @@ data = [[(m(q, RED, 28) if q.isascii() or "KEY" in q else f'<span style="font-si
 o += rows(L, 260, 1728, data, cols, 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
 W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 열에서 찾아요. 셋째 줄은 오류가 아니라 프로그램이 키보드 입력을 기다리는 상태예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 UTF-8이 아닌 방식으로 읽어서 상품 이름이 엉뚱한 글자로 나와요. export PYTHONUTF8=1을 한 번 실행하고 같은 명령을 다시 실행해요. 3.15부터는 UTF-8이 기본이에요.", ("trouble", "정리"))
 
-o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
+o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 groups = [("받기", GR, [('add_argument("file")', "꼭 적는 값"), ('add_argument("--min", type=int)', "빼도 되는 옵션"), ("for line in sys.stdin:", "파이프로 들어온 줄"), ('os.environ.get("이름", "0")', "환경 변수")]),
           ("내보내기", OR, [("print(결과)", "표준 출력: 파이프와 >로 이어져요"), ("print(안내, file=sys.stderr)", "표준 오류: 화면에 바로 나와요"), ("sys.exit(1)", "실패로 끝내요. 정상이면 0"), ("if not key:", "비밀 값은 있는지만 확인해요")]),
@@ -775,7 +776,7 @@ parts = [(BL, "파일 이름이 코드 안에 있으면", "코드에 적힌 파�
          (OR, "파이프와 표준 오류", "|와 -, 틀린 줄 건너뛰기, file=sys.stderr", "pipe", "paths"),
          (PUR, "종료 코드", "echo $?, &&, sys.exit(1)", "return", "three"),
          (TEAL, "환경 변수와 비밀 값", "REPORT_MIN, 값을 정하는 순서, .env", "envone", "final")]
-t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
+t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};text-rendering:geometricPrecision;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c, h_, s_, a, b) in enumerate(parts, 1):
     y = 206 + (i - 1) * 140

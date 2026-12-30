@@ -615,7 +615,7 @@ T, FS, CW = 220, 32, 1728
 E3 = "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
 o += cell({"id": "c-t6", "lines": ["def show(qty):", "    print(4500 * qty)", "", "show(2) + 1000"], "n": 6, "out": ["9000", "", E3], "err": True}, 96, T, CW, FS, sel="c-t6")
 ye = oy(T, 4, 2, FS)
-o.append(box(1, int(lx(96, "TypeError: unsupported operand type(s) for +: ", FS)) - 8, int(ye - 27), int(tw("'NoneType'", FS)) + 16, 54, RED))
+o.append(box(1, int(lx(96, "TypeError: unsupported operand type(s) for +: ", FS)) - 8, int(ye - 27), int(tw("'NoneType'", FS)) + 10, 54, RED))
 o.append(p(f"position:absolute;left:96px;top:660px;font-family:{MONO};font-size:38px;font-weight:700;line-height:1.4;color:{RED};white-space:pre;padding:4px 18px;border-radius:10px;background:{K5BG}", "None + 1000", ' id="tn-v" data-start="show(2) + 1000"' + bi("rise", 2)))
 o.append(text(3, "tn-v", "None + 1000"))
 o.append(tag(96 + 36 + int(tw("show(2) + 1000", 38)) + 50, 687, "show(2) 자리에 None이 들어가요", RED, 3, 30))

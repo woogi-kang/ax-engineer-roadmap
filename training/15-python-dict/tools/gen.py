@@ -433,9 +433,9 @@ o.append(tag(lx(96, 'prices["scissors"] = 4000') + 40, ly(AT, 1), "scissors 키�
 o.append(tag(lx(96, 'prices["pen"] = 5500') + 40, ly(AT, 3), "pen 키가 있어서 값만 바꿔요", K2, 2, 26))
 o.append(mark(3, lx(96), oy(ca2, AT, 2), tw("4"), K2))
 o.append(tag(lx(96, "4") + 50, oy(ca2, AT, 2), "수정할 때는 개수가 늘지 않아요", K2, 3, 26))
-LY_ = 690
+LY_ = 712
 o += row_of("ad", [('"note"', "4500"), ('"pen"', "5000"), ('"stamp"', "6500")], 96, LY_, 330, 210, 24, K2, K2BG, state=["off", "on", "off"], fs=48, kfs=28)
-o.append(name_label("prices", 96, 640, K2))
+o.append(name_label("prices", 96, 664, K2))
 o.append(anchor("a-l1", 96 + 105, ly(AT, 1) - 20, tw('prices["scissors"] = 4000'), 40))
 o.append(anchor("a-l3", 96 + 105, ly(AT, 3) - 20, tw('prices["pen"] = 5500'), 40))
 o.append(locker("ad3", '"scissors"', "4000", 96 + 3 * 354, LY_, 330, 210, K2, K2BG, fs=48, kfs=28, attrs=' data-build-in="fly order 1" data-from="a-l1"'))
@@ -754,9 +754,9 @@ o += cell(crc, 96, 210, 1150, sel=True, fs=RFS)
 o.append(lspot(1, 96 + 87, 210, 1150 - 87, len(RECEIPT) * LH(RFS) + 20, ly(210, 8, RFS) - LH(RFS) / 2, LH(RFS) * 5, bar=K4))
 o.append(lspot_off(2))
 o.append(tag(96 + 105, 210 + cell_h(crc, RFS) + 50, '2강은 for product, price, qty in orders:, 이번에는 order["price"]처럼 키로 찾아요', K4, 1, 26, lead=False))
-o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:1250px;top:250px;width:560px;padding:34px 30px;background:#FFFFFF;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,0.04),0 18px 40px rgba(29,35,48,0.16);display:flex;flex-direction:column">'
+o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:1264px;top:250px;width:560px;padding:34px 30px;background:#FFFFFF;border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,0.04),0 18px 40px rgba(29,35,48,0.16);display:flex;flex-direction:column">'
          + "".join(p(f"font-family:{MONO};font-size:24px;line-height:1.5;white-space:pre;color:{INK}", WIDE(e(l))) for l in RC_OUT) + '</div>')
-o.append(zoom(3, 1250, 250 + 34 + 6 * 36, 560, 6 * 36, pad=50, max_scale=2.2))
+o.append(zoom(3, 1264, 250 + 34 + 6 * 36, 560, 6 * 36, pad=50, max_scale=2.2))
 o.append(zoom_off(4))
 W("x-receipt", o, "2강에서 만든 우리 문구 주문 내역을 딕셔너리 리스트로 다시 출력해요. 머리글과 구분선은 2강과 같고, 날짜, 수량 합계, 감사합니다 줄을 추가했어요. 2강에서는 for product, price, qty in orders:로 튜플을 변수 세 개에 나눠 담았어요. 이번에는 order에 주문 한 건의 딕셔너리가 담기니까 order[\"price\"]처럼 키로 조회해요. f-string의 중괄호 안에 키를 적을 때는 작은따옴표를 써서 바깥 큰따옴표와 겹치지 않게 해요. 화면에서는 한글 한 글자를 영어 두 칸 너비로 그렸어요.")
 
@@ -771,7 +771,7 @@ o.append(name_label("cart", 1260, 440, K4))
 o += row_of("tc", [('"note"', "2"), ('"stamp"', "3")], 1260, 490, 180, 150, 12, K4, K4BG, fs=36, kfs=22)
 for i, (k, pr, q, src) in enumerate([("note", 4500, 2, "tm0-v"), ("stamp", 6500, 3, "tm2-v")]):
     y = 700 + i * 96
-    o.append(at(1260, y, mono(f'prices["{k}"]', 26, K1), bi("rise", i + 1)))
+    o.append(at(1260, y, mono(f'prices["{k}"]', 24, K1), bi("rise", i + 1)))
     o.append(p(f"position:absolute;left:1510px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:pre", f"{pr}", f' data-build-in="fly order {i + 1}" data-from="{src}"'))
     o.append(p(f"position:absolute;left:1600px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:pre", f"× {q} = {pr * q:,}", bi("rise", i + 1)))
 o.append(caption("상품 가격이 바뀌면 prices만 고쳐요.", 950, 3))

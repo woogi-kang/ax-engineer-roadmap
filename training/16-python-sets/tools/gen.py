@@ -334,7 +334,7 @@ o = [sec("s-why")] + head(EB1, "len만으로는 상품이 몇 가지인지 알 �
 c = {"id": "c-why", "lines": [ORDERS, "print(orders)", "print(len(orders))"], "n": 1, "out": ["['pen', 'note', 'pen', 'stamp', 'note']", "5"]}
 CX, CY, CW = 96, 220, 1728
 o += cell(c, CX, CY, CW, sel=True)
-o.append(ring(1, CX + 104, oy(CY, 3, 1) - 26, 24, 52, RED))
+o.append(ring(1, CX + 104, oy(CY, 3, 1) - 6, 22, 16, RED))
 o.append(tag(CX + 160, oy(CY, 3, 1), "5는 팔린 개수예요. 상품 종류는 3가지예요", RED, 1))
 chips_y = 600
 x = 96
@@ -864,9 +864,9 @@ CF[0] = 36
 CX, CY, CW = 96, 220, 1728
 o += cell(c, CX, CY, CW, sel=True)
 T = tx(CX, ['    print(f"{name:<8}{qty}개 {prices[name] * qty:>7,}원")'], 40)
-for k, (i, t) in enumerate([(1, "가격표에 있는 상품만 처리해요"), (2, "2강의 count로 센 개수"), (3, "4강처럼 키로 가격 조회")], 1):
+for k, (i, t) in enumerate([(1, "가격표에 있는 상품만"), (2, "2강의 count로 센 개수"), (3, "4강처럼 키로 가격 조회")], 1):
     o.append(hl(CX, CY, CW, i, 1, "mark", k))
-    o.append(tag(T - 20 if i == 1 else T, ly(CY, i), t, K4, k, 26))
+    o.append(tag(T, ly(CY, i), t, K4, k, 26))
 o.append(tag(CX + 105 + tw("합계 15,500원") + 80, oy(CY, 6, 2), "scissors와 tape는 & 에서 빠져서 KeyError가 안 나요", GR, 4, 28))
 # the total counts up when its tag comes in
 o = [x.replace("<p style=", "<p" + COUNT(4) + " style=", 1) if "15,500" in x and x.startswith("<p") else x for x in o]

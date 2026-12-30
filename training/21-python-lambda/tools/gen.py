@@ -394,7 +394,7 @@ o.append(lspot_off(3))
 o.append(tag(tx(L, WHY[1:]), ly(T, 3), "계산이 다른 곳", OR, 3, 30))
 o.append(tag(tx(L, WHY[1:]), ly(T, 7), "계산이 다른 곳", OR, 3, 30))
 SAT = "up = list(map(lambda p: p + 500, prices))"
-o.append(f'<div data-build-in="rise order 4" style="position:absolute;left:1030px;top:700px;width:794px;height:180px;background:#FFFFFF;border-radius:20px;box-shadow:0 1px 0 #E1DED6,0 14px 34px rgba(29,35,48,0.16);padding:28px 34px;display:flex;flex-direction:column;justify-content:center;gap:12px">'
+o.append(f'<div data-build-in="rise order 4" style="position:absolute;left:1030px;top:756px;width:794px;height:160px;background:#FFFFFF;border-radius:20px;box-shadow:0 1px 0 #E1DED6,0 14px 34px rgba(29,35,48,0.16);padding:28px 34px;display:flex;flex-direction:column;justify-content:center;gap:12px">'
          + p(f"font-size:26px;font-weight:700;color:{K3}", "map과 lambda로 적으면 한 줄이에요")
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(SAT)) + '</div>')
 o.append(caption("변수 이름을 빼면 두 코드는 계산만 달라요."))
@@ -777,7 +777,7 @@ o.append(lspot_off(4))
 o.append(caption("짧은 계산은 lambda로, 여러 줄이 필요한 함수는 def로 만들어 넘겨요."))
 W("x-raise", o, "짧은 계산은 lambda로, 여러 줄이 필요한 함수는 def로 만들어 map에 넘겨요. 11을 곱하고 10으로 나눈 몫이 10% 올린 가격이에요. 먼저 lambda로 새 가격만 담은 리스트를 만들었어요. 딕셔너리를 넘겼기 때문에 name에는 상품 이름이 들어가고, 가격은 prices[name]으로 꺼내요. 원래 가격과 새 가격을 나란히 적는 줄은 코드가 길어서 def로 line 함수를 만들었어요. map(line, prices)가 상품마다 한 줄씩 만들고, join이 줄바꿈 \\n으로 이어서 한 번에 출력해요. 2강에서 배운 자리 맞추기와 천 단위 콤마를 그대로 썼어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
 
-CFS[0] = 28
+CFS[0] = 26
 o = [sec("x-soldout")] + head(EB6, "품절이 아니고 5000원 미만인 상품 고르기", K6)
 XS = ['prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}', 'stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 5}', "print(list(filter(lambda name: stock[name] > 0, prices)))", "print(list(filter(lambda name: stock[name] > 0 and prices[name] < 5000, prices)))"]
 T = 196
