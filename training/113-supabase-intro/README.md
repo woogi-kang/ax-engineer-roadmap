@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [Next.js 20강 · 로그인과 권한](../177-auth-session) | [Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) |
+| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [Next.js 21강 · E2E 테스트](../223-next-e2e) | [Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) |
 
 <!-- /curriculum:top -->
 
@@ -345,6 +345,6 @@ node ../tools/playshots.js supabase-intro-slides.html /home/claude/review/113/pl
 
 <!-- curriculum:nav -->
 
-[← 이전: Next.js 20강 · 로그인과 권한](../177-auth-session) · [커리큘럼](../README.md) · [다음: Supabase 2강 · 데이터베이스 사용하기 →](../114-supabase-database)
+[← 이전: Next.js 21강 · E2E 테스트](../223-next-e2e) · [커리큘럼](../README.md) · [다음: Supabase 2강 · 데이터베이스 사용하기 →](../114-supabase-database)
 
 <!-- /curriculum:nav -->

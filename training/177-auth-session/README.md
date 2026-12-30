@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/177-auth-session/auth-session-slides.html) · [PDF 받기](https://axroadmap.com/decks/177-auth-session/auth-session-slides.pdf) | [Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) | [Supabase 1강 · Supabase 소개](../113-supabase-intro) |
+| [브라우저로 열기](https://axroadmap.com/decks/177-auth-session/auth-session-slides.html) · [PDF 받기](https://axroadmap.com/decks/177-auth-session/auth-session-slides.pdf) | [Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) | [Next.js 21강 · E2E 테스트](../223-next-e2e) |
 
 <!-- /curriculum:top -->
 
@@ -394,6 +394,6 @@ node tools/practice.mjs
 
 <!-- curriculum:nav -->
 
-[← 이전: Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) · [커리큘럼](../README.md) · [다음: Supabase 1강 · Supabase 소개 →](../113-supabase-intro)
+[← 이전: Next.js 19강 · 미니 프로젝트: 카페 주문 앱](../112-next-cafe-order) · [커리큘럼](../README.md) · [다음: Next.js 21강 · E2E 테스트 →](../223-next-e2e)
 
 <!-- /curriculum:nav -->

@@ -198,5 +198,6 @@
   "211-choose-task": "split",
   "212-pass-conditions": "clipboard-check",
   "213-demo-handoff": "handshake",
-  "222-react-testing": "flask-conical"
+  "222-react-testing": "flask-conical",
+  "223-next-e2e": "mouse-pointer-click"
 }

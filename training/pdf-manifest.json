@@ -619,5 +619,8 @@
   },
   "222-react-testing/react-testing-slides.pdf": {
     "htmlSha256": "c5c586414e17677e910dec9719f23fefd8afd94f316457ba7eb8b5e649cec292"
+  },
+  "223-next-e2e/next-e2e-slides.pdf": {
+    "htmlSha256": "28c5d7fadfc1cb5f7eca7b99e37c5d17a3aa74208f6add2bb1b72812feb95ee8"
   }
 }
