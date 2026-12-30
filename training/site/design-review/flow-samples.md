@@ -21,7 +21,7 @@
 Mermaid로 옮긴 흐름도
 
 ```mermaid
-%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
+%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"sequence":{"mirrorActors":false},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
 sequenceDiagram
     participant B as 브라우저<br/>웹 SDK
     participant N as Next 서버<br/>Admin SDK
@@ -31,7 +31,7 @@ sequenceDiagram
     B->>N: 3. POST /api/session (ID 토큰)
     N->>F: 4. createSessionCookie
     N-->>B: 5. __session 쿠키 (httpOnly, 5일)
-    Note over B,N: 6. 다음 요청부터 쿠키가 따라가고, 서버가 uid를 확인해요
+    Note over B,N: 6. 다음 요청부터 쿠키가 따라가요
 ```
 
 ## Next.js 19강 카페 주문 앱
@@ -52,7 +52,7 @@ sequenceDiagram
 Mermaid로 옮긴 흐름도
 
 ```mermaid
-%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
+%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"sequence":{"mirrorActors":false},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
 flowchart LR
     subgraph B["브라우저"]
         M["/menu?q=카<br/>주소에 검색어"]
@@ -95,7 +95,7 @@ X, y (학생 10명)
 Mermaid로 옮긴 흐름도
 
 ```mermaid
-%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
+%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"sequence":{"mirrorActors":false},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
 flowchart LR
     X["X, y<br/>학생 10명"] --> TR["학습용 7명"]
     X --> TE["채점용 3명"]
@@ -123,7 +123,7 @@ flowchart LR
 Mermaid로 옮긴 흐름도
 
 ```mermaid
-%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
+%%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"sequence":{"mirrorActors":false},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
 flowchart LR
     subgraph CSR["브라우저에서 그리기 (CSR, Vite 앱)"]
         direction LR
