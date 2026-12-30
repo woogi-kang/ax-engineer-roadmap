@@ -13,7 +13,7 @@
 
 ## 앞에서 배운 것
 
-- Server Action과 zod(104~105), Route Handler(107), 장바구니와 주문(109, 112), `use cache`와 캐시 비우기(100), 함수 이름을 두고 속만 바꾼 Supabase와 Firebase 과목(113~120), FastAPI의 `/openapi.json`(133), 1강의 세 칸과 방향 시험(219).
+- Server Action과 zod(104~105), Route Handler(107), 장바구니와 주문(109, 112), `use cache`와 캐시 비우기(100), 함수 이름을 두고 속만 바꾼 Supabase와 Firebase 과목(113~120), FastAPI의 `/openapi.json`(131), 1강의 세 칸과 방향 시험(219).
 - 여기서 처음 나오는 것: `rules/` 폴더, zod의 `refine`, `node --test`와 `node:assert`, `"type": "module"`, `allowImportingTsExtensions`, `no-restricted-imports`, `openapi-typescript`, 바깥 모양을 바꾸는 함수(`toMenu`).
 
 ## 다루는 것

@@ -347,7 +347,7 @@ uv run pytest -q test_order_rules.py test_layers.py
 
 ### 변형: 녹차는 두 잔부터
 
-"녹차는 2잔부터 주문할 수 있어요"를 `order_rules.py`에 더하고 `test_order_rules.py`에 한 줄을 더해요. 켜 둔 카페 서버는 옛 코드로 돌고 있으니 `Ctrl+C`로 끄고 다시 켜요. 전화는 `uv run phone_order.py 4 1`로, 웹은 6단계 `curl`의 `menuId`를 4로 바꿔서 함께 막히는지 봐요. 다 해 봤으면 되돌려요. 3강이 `56 passed`인 코드에서 시작해요.
+"녹차는 2잔부터 주문할 수 있어요"를 `order_rules.py`에 더하고 `test_order_rules.py`에 한 줄을 더해요. 켜 둔 카페 서버는 옛 코드로 돌고 있으니 `Ctrl+C`로 끄고 다시 켜요. 전화는 `uv run phone_order.py 4 1`로, 웹은 6단계 `curl`의 `menuId`를 4로 바꿔서 함께 막히는지 봐요. 토큰은 30분만 써요. 다시 로그인하라고 나오면 6단계처럼 새로 받아요. 다 해 봤으면 되돌려요. 3강이 `56 passed`인 코드에서 시작해요.
 
 ## 명령어 요약
 

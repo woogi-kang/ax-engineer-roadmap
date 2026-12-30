@@ -25,7 +25,7 @@
 - 3강까지 한 `~/practice/cafe-layers`와 2강의 `~/practice/next-layers`를 이어 써요. [시작 파일](./start/)에는 같은 코드와 `ask-dev.mjs`가 들어 있어요. 풀면 같은 이름의 파일을 덮어쓰니, 따로 고쳐 본 것이 있으면 먼저 커밋해요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
 - Claude Code를 켜는 4, 5, 9단계에는 하네스 2강에서 이어 둔 Claude Code와 `qwen3-4b-32k`를 써요. API 키는 필요 없어요. Codex나 다른 도구를 구독하고 있으면 그 도구로 해도 돼요.
-- Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
+- Windows는 Git Bash에서 쳐요. `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 5단계와 9단계의 `claude -p` 앞에는 `MSYS_NO_PATHCONV=1`을 한 칸 띄워 붙여요. 안 붙이면 Git Bash가 `/fastapi`를 Windows 경로로 바꿔서 스킬을 못 불러요.
 - 이 교안의 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요. 브라우저를 움직이는 `agent-browser`도 돌려 보지 않았어요.
 
 ## 구성
@@ -95,7 +95,7 @@ git init
 uv sync
 ```
 
-`git init`은 되돌리기 쉽게 하려고 쳐요. 이미 커밋해 둔 폴더라면 건너뛰어요. 1강을 건너뛰었으면 [1강의 1단계](../219-fastapi-layers/#실습)처럼 `.env`와 데이터베이스를 먼저 만들어요. 지금 상태를 커밋하고 테스트를 돌려요. `.env`는 `.gitignore`에 있어서 빠져요.
+`git init`은 되돌리기 쉽게 하려고 쳐요. 이미 커밋해 둔 폴더라면 건너뛰어요. 1강을 건너뛰었으면 [1강의 1단계](../219-fastapi-layers/#실습)처럼 `.env`와 데이터베이스를 먼저 만들어요. 1강의 압축을 푸는 줄은 빼요. 지금 상태를 커밋하고 테스트를 돌려요. `.env`는 `.gitignore`에 있어서 빠져요.
 
 ```bash
 git add .
@@ -251,9 +251,10 @@ description: 주문을 받을지 말지 정하는 조건을 더하거나 고칠 
 4. 다른 파일은 고치지 않아요. 고쳐야 할 것 같으면 멈추고 사람에게 물어요.
 ```
 
-커밋한 다음 불러 봐요. 3단계의 바로 가기도 함께 올라가요. 이 레포를 받은 사람은 `uv sync`를 먼저 하고, Windows에서는 3단계를 다시 해요.
+커밋한 다음 불러 봐요. 3단계의 바로 가기도 함께 올라가요. 이 레포를 받은 사람은 `uv sync`를 먼저 하고, Windows에서는 3단계를 다시 해요. 5단계에서 `export` 세 줄을 친 터미널에서 해요. 새 터미널이면 세 줄부터 다시 쳐요.
 
 ```bash
+cd ~/practice/cafe-layers
 git add .
 git commit -m "feat: 우리 스킬 더하기"
 claude -p '/cafe-order-rule 모카는 한 번에 3잔까지만 받아요. 4잔부터는 "모카는 한 번에 3잔까지예요"로 거절해요.' --model qwen3-4b-32k --max-turns 10 --tools Skill,Read,Edit,Bash --allowedTools Edit "Bash(uv run pytest *)"
