@@ -47,15 +47,15 @@ c1 = C(96, 196, 980, CODE["v/json"], "look.py", 27)
 o.append(c1.html())
 o.append(c1.box(1, c1.find("json.dumps"), "json.dumps", RED))
 o.append(note_box(1130, 210, 694, "사장님이 " + b("메뉴 사진", OR) + "도 보여 달라고 했어요. 메뉴처럼 JSON으로 보내면 될까요?", OR, None, 34))
-t1 = T(96, c1.top + c1.h + 30, 1728, [("cmd", "uv run python look.py"), ("out", out("json").split("\n")[0]), ("dim", "Traceback (most recent call last): … (줄였어요)"), ("err", [l for l in out("json").split("\n") if l.startswith("TypeError")][0])], 30, "다른 터미널", fade(1))
+t1 = T(96, c1.top + c1.h + 30, 1728, [("cmd", "uv run look.py"), ("out", out("json").split("\n")[0]), ("dim", "Traceback (most recent call last): … (줄였어요)"), ("err", [l for l in out("json").split("\n") if l.startswith("TypeError")][0])], 30, "다른 터미널", fade(1))
 o.append(t1.html())
 o.append(t1.under(2, 1, r"b'\xff\xd8\xff\xe0", OR))
-o.append(note_box(1130, 390, 694, "사진은 글자가 아니라 " + b("바이트", OR) + "예요. JSON에는 글자, 숫자, 참거짓, 목록만 들어가요.", OR, 2, 34))
+o.append(note_box(1130, 390, 694, "사진은 글자가 아니라 " + b("바이트", OR) + "예요. JSON에는 글자, 숫자, 참거짓, 목록, 묶음만 들어가요.", OR, 2, 34))
 o.append(caption(t1.top + t1.h + 50, "글자가 아닌 것을 보내는 다른 길이 필요해요", 3, size=40))
 d.save("json", o, "메뉴를 추가할 때는 이름과 가격을 JSON으로 보냈어요. 사진도 그렇게 해 봐요. 파일을 바이트로 읽어서 json.dumps에 넣으면 TypeError가 나요. bytes는 JSON으로 바꿀 수 없다는 뜻이에요. 화면의 백슬래시 x로 시작하는 것이 바이트예요. JPEG 파일은 늘 ff d8 ff로 시작해요. JSON은 글자로 된 약속이라 글자, 숫자, 참과 거짓, 없음, 목록과 묶음만 담아요." + REALN, part=("p1", "사진은 JSON에 안 들어가요"))
 
 o = d.page("base64", P1, "글자로 바꿔 넣을 수는 있지만 3분의 1이 더 커져요")
-t1 = T(96, 200, 1728, [("cmd", "uv run python look.py")] + [("out", l) for l in out("base64").split("\n")], 32, "base64로 바꿔 보기")
+t1 = T(96, 200, 1728, [("cmd", "uv run look.py")] + [("out", l) for l in out("base64").split("\n")], 32, "base64로 바꿔 보기")
 o.append(t1.html())
 yy = t1.top + t1.h + 60
 W = 1300
@@ -115,7 +115,7 @@ o.append(caption(yy + 500, "확장자나 종류로 거르는 코드는 막는 �
 d.save("note", o, "note.png는 메모장으로 쓴 글자 파일이에요. 이름만 png예요. 그런데 서버가 받은 종류는 image/png예요. curl이 확장자를 보고 적었기 때문이에요. 브라우저도 보통 확장자를 봐요. 그래서 content_type이 image로 시작하는지 보는 코드는 아무것도 못 막아요. 보낸 사람이 직접 적을 수도 있어요. 믿을 수 있는 것은 파일의 내용뿐이에요." + TOKN + REALN)
 
 o = d.page("bytes", P2, "진짜 사진은 첫 바이트가 정해져 있어요")
-t1 = T(96, 200, 1728, [("cmd", "uv run python look.py")] + [("out", l) for l in out("bytes").split("\n")], 32, "앞의 열두 바이트만 찍어 보기", lh=1.7)
+t1 = T(96, 200, 1728, [("cmd", "uv run look.py")] + [("out", l) for l in out("bytes").split("\n")], 32, "앞의 열두 바이트만 찍어 보기", lh=1.7)
 o.append(t1.html())
 o += [t1.box(1, 1, r"\xff\xd8\xff", SRV), t1.box(1, 2, r"\x89PNG", SRV), t1.box(2, 3, out("bytes").split("\n")[2].split("b'")[1][:12], RED)]
 yy = t1.top + t1.h + 60
@@ -182,7 +182,7 @@ yy = t1.top + t1.h + 60
 o += [big(96, yy, 560, "300", "MB", "전에 받은 양", RED, 3, 110), big(760, yy, 560, "0", "바이트", "이제 받은 양", SRV, 3, 110)]
 o.append(note_box(1290, yy + 6, 534, "길이를 " + b("먼저 적어 보내니까", OR) + " 한 바이트도 안 받고 거절해요. 길이를 안 적으면 10MB까지만 받고 끊어요.", OR, 4, 31))
 o.append(why("nginx를 앞에 두면 거기서도 막지만, 앱을 바로 켜는 날도 있어서 앱에도 적어요.", 5))
-d.save("limit", o, "FastAPI를 만들 때 max_body_size를 적으면 본문이 그보다 큰 요청을 413으로 막아요. 413은 내용이 너무 크다는 상태 코드예요. curl은 큰 파일을 보낼 때 길이를 먼저 알리고 받아 주겠느냐고 물어봐요. 서버가 바로 거절하니 한 바이트도 안 보냈어요. 길이를 숨기고 조금씩 보내는 요청도 있어요. 그때는 받으면서 세다가 10MB를 넘는 순간 끊어요. 숫자는 받을 파일에 맞춰요. 10 곱하기 1024 곱하기 1024가 10MB예요. 주소마다 다르게 하고 싶으면 router.post 안에도 같은 이름으로 적을 수 있어요." + REALN + TIMEN)
+d.save("limit", o, "FastAPI를 만들 때 max_body_size를 적으면 본문이 그보다 큰 요청을 413으로 막아요. 413은 내용이 너무 크다는 상태 코드예요. curl은 큰 파일을 보낼 때 길이를 먼저 알리고 받아 주겠느냐고 물어봐요. 서버가 바로 거절하니 한 바이트도 안 보냈어요. 먼저 묻지 않는 프로그램은 조금 보낸 다음에 멈춰요. 길이를 숨기고 조금씩 보내는 요청도 있어요. 그때는 받으면서 세다가 10MB를 넘는 순간 끊어요. 숫자는 받을 파일에 맞춰요. 10 곱하기 1024 곱하기 1024가 10MB예요. 주소마다 다르게 하고 싶으면 router.post 안에도 같은 이름으로 적을 수 있어요." + REALN + TIMEN)
 
 o = d.page("memory", P3, "bytes로 받으면 300MB가 메모리에 올라가요")
 a0, a1 = MEM["in-memory"]; u0, u1 = MEM["on-disk"]
@@ -195,8 +195,8 @@ for k, (n, code_, v_, base_, c_, s_) in enumerate((("bytes", "file: bytes = File
 o.append(note_box(96, 800, 1728, "서버는 켜기만 해도 " + b(f"{u0}MB", OR) + "를 써요. UploadFile은 여기서 거의 안 늘어요. 메모리가 작은 서버일수록 차이가 커요.", OR, 3, 36))
 d.save("memory", o, f"300MB 파일을 두 방법으로 받고 서버가 가장 많이 쓴 메모리를 쟀어요. bytes라고 적으면 {a1}MB까지 올라가요. UploadFile은 {u1}MB로, 막 켰을 때와 같아요. 받은 내용이 1MB를 넘으면 임시 파일로 옮겨 두고, 우리가 읽을 때 조금씩 꺼내 주기 때문이에요. 작은 설정 파일처럼 몇 KB짜리만 온다면 bytes도 괜찮아요. 크기를 막기 전에 잰 값이에요. 메모리는 컴퓨터마다 달라요." + REALN)
 
-o = d.page("pixels", P3, "17KB짜리 파일이 열면 432MB가 돼요")
-t1 = T(96, 196, 1728, [("cmd", "uv run python look.py")] + [("out", l) for l in out("wide").split("\n") if "화소" in l or "MB" in l], 32, "wide.png를 열어 보기")
+o = d.page("pixels", P3, "17KB짜리 파일을 열면 432MB가 돼요")
+t1 = T(96, 196, 1728, [("cmd", "uv run look.py")] + [("out", l) for l in out("wide").split("\n") if "화소" in l or "MB" in l], 32, "wide.png를 열어 보기")
 o.append(t1.html())
 o.append(t1.box(1, 1, "144,000,000화소", RED))
 yy = t1.top + t1.h + 60
@@ -216,13 +216,13 @@ o.append(c1.html())
 c2 = C(96, c1.top + c1.h + 24, 1200, part_of(END, "def make_small(file):", "        photo = ImageOps"), "photos.py", 29, lh=1.65)
 o.append(c2.html())
 o.append(c2.band(1, c2.find("if photo.width"), c2.find("raise Image"), RED))
-o.append(note_box(1350, 210, 474, b("5천만 화소", OR) + "면 요즘 휴대폰의 큰 사진도 들어와요.", OR, 1, 33))
+o.append(note_box(1350, 210, 474, "휴대폰 사진은 보통 " + b("1,200만 화소", OR) + "예요. 5천만이면 넉넉해요.", OR, 1, 33))
 o.append(note_box(1350, c2.top + 60, 474, m("Image.open", SRV) + "은 크기만 읽고 멈춰요. 아직 432MB를 펴기 전이라 " + b("여기서 막으면 싸요", SRV) + ".", SRV, 2, 33))
 t1 = T(96, c2.top + c2.h + 36, 1728, trow("refused", 1, "err"), 29, "wide.png 올리기", fade(3))
 o.append(t1.html())
 o.append(t1.box(3, 1, "사진은 5천만 화소까지 올릴 수 있어요", RED))
 o.append(why("Pillow의 오류를 그대로 빌려 던지면, Pillow가 스스로 막은 것과 한자리에서 처리돼요.", 4))
-d.save("maxpix", o, "make_small의 앞부분이에요. Image.open은 파일의 머리말만 읽어서 가로와 세로를 알아내요. 화소는 아직 펴지 않았어요. 그래서 바로 다음 줄에서 곱해 보고 막으면 메모리를 거의 안 써요. 숫자는 받을 사진에 맞춰요. 요즘 휴대폰은 1,200만 화소로 저장하고, 고화질 설정이면 4,800만이나 5천만 화소예요. DecompressionBombError는 Pillow가 너무 큰 사진에서 스스로 내는 오류예요. 우리도 같은 오류를 내면 아래의 except 한 곳에서 400으로 바꿀 수 있어요." + TOKN + REALN)
+d.save("maxpix", o, "make_small의 앞부분이에요. Image.open은 파일의 머리말만 읽어서 가로와 세로를 알아내요. 화소는 아직 펴지 않았어요. 그래서 바로 다음 줄에서 곱해 보고 막으면 메모리를 거의 안 써요. 숫자는 받을 사진에 맞춰요. 휴대폰은 보통 1,200만 화소로 저장해요. 고화질 설정으로 찍은 큰 사진까지 받으려면 화소 수와 10MB 제한을 함께 올려요. DecompressionBombError는 Pillow가 너무 큰 사진에서 스스로 내는 오류예요. 우리도 같은 오류를 내면 아래의 except 한 곳에서 400으로 바꿀 수 있어요." + TOKN + REALN)
 
 # ================================================================ part 4
 o = d.page("lying", P4, "휴대폰은 사진을 눕혀 저장하고 방향을 따로 적어요")
@@ -234,12 +234,12 @@ o.append(pic("upright", 1040, 200, 366, 2))
 o.append(say(1040, 700, "바로 세운 모양", INK, 32, order=2))
 o.append(note_box(1460, 210, 364, "사진 속에 " + b("방향 6", OR) + "이라고 적혀 있어요. 오른쪽으로 90도 돌려서 보라는 뜻이에요.", OR, 1, 31))
 o.append(note_box(1460, 460, 364, "이 글자를 모르는 프로그램에서는 누워 보여요.", RED, 1, 31))
-o.append(caption(820, "작게 만들기 " + b("전에", SRV) + " 세워요. 방향 글자가 사라진 뒤에는 어느 쪽이 위인지 몰라요", 3, size=37))
+o.append(caption(820, b("저장하기 전에", SRV) + " 세워요. 방향 번호가 사라진 뒤에는 어느 쪽이 위인지 몰라요", 3, size=37))
 d.save("lying", o, "휴대폰을 세워 찍어도 센서는 누운 모양으로 저장하고, 사진 속에 방향 번호를 적어 둬요. 이렇게 사진에 딸린 정보를 EXIF라고 불러요. 찍은 날짜, 카메라 이름, 방향이 여기 있어요. 휴대폰이나 브라우저는 이 번호를 보고 돌려서 보여 줘요. 그런데 사진을 작게 다시 저장하면 이 정보가 빠져서, 누운 채로 남아요. 메뉴 사진이 옆으로 누워 보인다는 신고가 대개 이거예요. exif_transpose는 번호를 읽고 정말로 돌려 줘요. 왼쪽과 오른쪽은 실습에 쓰는 사진과 우리 코드가 만든 결과예요." + REALN, part=("p4", "작고 바로 선 사진으로 저장해요"))
 
 o = d.page("gps", P4, "사진 속에는 찍은 곳도 적혀 있어요")
 el = out("exif").split("\n")
-t1 = T(96, 200, 1728, [("cmd", "uv run python look.py")] + [("out", l) for l in el], 31, "latte.jpg와 새로 저장한 small.webp", lh=1.7)
+t1 = T(96, 200, 1728, [("cmd", "uv run look.py")] + [("out", l) for l in el], 31, "latte.jpg와 새로 저장한 small.webp", lh=1.7)
 o.append(t1.html())
 g = el[1]
 o += [t1.box(1, 2, g, RED), t1.box(2, 3, "남은 정보 {}", SRV)]
@@ -294,7 +294,7 @@ o.append(note_box(1330, 530, 494, "20강에서 배운 " + b("두 칸 인덱스",
 t1 = T(96, max(c1.top + c1.h, 670) + 30, 1728, [("cmd", SC["table"][0]["cmd"]), ("out", "CREATE TABLE"), ("out", "CREATE INDEX")], 30, "다른 터미널", fade(last_))
 o.append(t1.html())
 o.append(why("cafe.sql을 다시 돌리면 주문이 지워져요. 새 표는 새 파일로 더해서 있던 것을 그대로 둬요.", last_ + 1))
-d.save("sql", o, "표를 하나 더해요. menu_id는 menus 표를 가리켜요. ON DELETE CASCADE는 메뉴를 지울 때 그 메뉴의 사진 줄도 함께 지우라는 뜻이에요. 주문은 지난 기록이라 메뉴를 못 지우게 막았지만, 사진은 메뉴가 없으면 쓸모가 없어서 함께 지워요. shop_test에도 똑같이 넣어야 테스트가 돌아요. 이제 cafe.sql을 다시 돌리려면 photos 표를 먼저 지워야 해요. photos가 menus를 가리키고 있어서 막히거든요. 표를 고칠 일이 잦아지면 14강의 Alembic 같은 도구를 써요." + REALN)
+d.save("sql", o, "표를 하나 더해요. menu_id는 menus 표를 가리켜요. ON DELETE CASCADE는 메뉴를 지울 때 그 메뉴의 사진 줄도 함께 지우라는 뜻이에요. 주문은 지난 기록이라 메뉴를 못 지우게 막았지만, 사진은 메뉴가 없으면 쓸모가 없어서 함께 지워요. shop_test에도 똑같이 넣어야 테스트가 돌아요. 이제 cafe.sql을 다시 돌리려면 photos 표를 먼저 지워야 해요. 그냥 돌리면 주문과 회원은 지워지는데 menus만 막혀서, 메뉴가 두 벌이 돼요. 표를 고칠 일이 잦아지면 14강의 Alembic 같은 도구를 써요." + REALN)
 
 o = d.page("leftover", P5, "없는 메뉴에 올렸더니 파일만 남았어요")
 c1 = C(96, 190, 1240, part_of(CODE["v/leftover"], "def upload_photo"), "photos.py · 처음 쓴 순서", 25, lh=1.6)
@@ -354,28 +354,28 @@ yy = t1.top + t1.h + 60
 o.append(note_box(96, yy, 830, m("sweep.py", SRV) + "는 폴더의 이름과 표의 이름을 견줘서 " + b("표에 없는 파일", SRV) + "을 지워요. 나눠 드리는 파일이에요.", SRV, 2, 34))
 o.append(note_box(990, yy, 834, "그냥 치면 만든 지 " + b("60분이 넘은 것", OR) + "만 지워요. 방금 만든 파일은 아직 올리는 중일 수 있어요.", OR, 3, 34))
 o.append(caption(yy + 220, "두 곳을 늘 똑같이 맞추기는 어려워요. 하루 한 번 치우는 쪽이 단순해요", 4, size=38))
-d.save("sweep", o, "메뉴를 지우면 ON DELETE CASCADE로 사진 줄이 함께 지워져요. 데이터베이스는 폴더를 모르니 파일은 남아요. 지우는 코드마다 파일도 지우게 할 수 있지만, 하나라도 빠뜨리거나 중간에 실패하면 또 남아요. 그래서 많은 서비스가 표에 없는 파일을 가끔 치우는 프로그램을 따로 둬요. 연습에서는 0을 붙여 바로 지워요. 실제로는 하루에 한 번, 시간 여유를 두고 돌려요. 폴더와 표가 다른 서버를 보고 있을 때 돌리면 멀쩡한 사진을 다 지울 수 있으니, 처음에는 지우지 말고 이름만 찍어 봐요." + TOKN + REALN)
+d.save("sweep", o, "메뉴를 지우면 ON DELETE CASCADE로 사진 줄이 함께 지워져요. 데이터베이스는 폴더를 모르니 파일은 남아요. 지우는 코드마다 파일도 지우게 할 수 있지만, 하나라도 빠뜨리거나 중간에 실패하면 또 남아요. 그래서 많은 서비스가 표에 없는 파일을 가끔 치우는 프로그램을 따로 둬요. 연습에서는 0을 붙여 바로 지워요. 실제로는 하루에 한 번, 시간 여유를 두고 돌려요. 폴더와 표가 다른 서버를 보고 있을 때 돌리면 멀쩡한 사진을 다 지울 수 있으니, 처음에는 path.unlink()를 print(path)로 바꿔서 이름만 찍어 봐요." + TOKN + REALN)
 
 # ================================================================ part 6
 o = d.page("refused", P6, "나쁜 요청은 어디에서 막히나요")
 RF = [("300MB 파일", "max_body_size", "413", "받기 전"), ("로그인 안 함, 손님", "get_admin", "401, 403", "폼을 푼 다음"), ("글자 파일, 반쪽 사진, GIF", "Image.open, exif_transpose", "400", "열어 볼 때"), ("1억 화소 사진", "MAX_PIXELS", "400", "펴기 전"), ("없는 메뉴", "ForeignKeyViolation", "404", "표에 적을 때")]
 o.append(table(96, 196, 1728, [("온 요청", 520), ("막는 것", 600), ("답", 260), ("언제", 348)], [[e(a_), m(b_), e(c_), e(d_)] for a_, b_, c_, d_ in RF], 33, 118, attrs=STAGGER(1, 110), colors={(k, 2): RED for k in range(5)}))
-o.append(note_box(96, 930, 1728, "모두 " + b("파일을 저장하기 전", SRV) + "에 막혀요. 어디서 실패해도 폴더에 아무것도 안 남아요.", SRV, 2, 35))
+o.append(note_box(96, 930, 1728, "모두 " + b("파일을 저장하기 전", SRV) + "에 막혀요. 그래서 폴더에 아무것도 안 남아요.", SRV, 2, 35))
 d.save("refused", o, "오늘 만든 확인을 순서대로 모았어요. 위에서부터 싼 것이 먼저예요. 크기는 받기 전에, 화소 수는 펴기 전에 봐요. 비싼 일은 확인이 다 끝난 뒤에 해요. 로그인 확인이 폼을 푼 다음인 것은 FastAPI가 그렇게 움직여서예요. 그래서 로그인 안 한 사람도 10MB까지는 보낼 수 있어요. 더 막고 싶으면 앞에 둔 프록시에서 거르거나, 22강 끝에서 볼 바로 올리기를 써요.", part=("p6", "서비스에 붙이기 전에"))
 
 o = d.page("tests", P6, "나쁜 파일을 보내는 테스트를 남겨요")
 TS = CODE["s215/test_photos.py"]
-c1 = C(96, 190, 1130, part_of(TS, "def send(") + "\n\n\n" + part_of(TS, "def test_no_menu") + "\n\n\n" + part_of(TS, "def test_name_and").split("\n    with")[0], "test_photos.py", 23, lh=1.5)
+c1 = C(96, 190, 1130, part_of(TS, "def send(") + "\n\n\n" + part_of(TS, "def test_no_menu") + "\n\n\n" + part_of(TS, "def test_name_and").split("\n    tags")[0] + "\n    …\n    " + part_of(TS, "def test_name_and").split("\n    ", 5)[5], "test_photos.py", 23, lh=1.5)
 o.append(c1.html())
 o += [c1.under(1, c1.find("files = {"), '(name, data, "image/jpeg")', CLI), c1.under(2, c1.find("assert saved_files() == []"), "saved_files() == []", SRV), c1.under(3, c1.find("assert \"evil\""), '"evil" not in path.name', OR)]
 o.append(note_box(1280, 200, 544, m("files=", CLI) + "에 이름, 내용, 종류를 넣어 보내요", CLI, 1, 30))
 o.append(note_box(1280, 320, 544, "실패한 뒤 " + b("폴더가 비었는지", SRV) + "도 봐요. 폴더는 테스트마다 새로 만들어요", SRV, 2, 30))
 fl = [l for l in out("tests_broken").split("\n") if l.startswith("FAILED")]
-t1 = T(1270, 500, 554, [("cmd", "uv run pytest -q …"), ("dim", "(파일을 먼저 저장하게 바꾼 뒤)")] + [("err", l.split(" - ")[0]) for l in fl] + [("err", out("tests_broken").split("\n")[-1])], 22, "순서를 되돌려 놓으면", fade(4))
+t1 = T(1270, 500, 554, [("cmd", "uv run pytest -q …"), ("dim", "(파일을 먼저 저장하게 바꾼 뒤)")] + [("err", "FAILED …" + l.split(" - ")[0].split("::test")[1]) for l in fl] + [("err", out("tests_broken").split("\n")[-1])], 22, "순서를 되돌려 놓으면", fade(4))
 o.append(t1.html())
 t2 = T(1270, t1.top + t1.h + 24, 554, [("cmd", "uv run pytest"), ("ok", re.search(r"\d+ passed in [\d.]+s", out("tests_all"))[0])], 28, "다시 고친 뒤", fade(5))
 o.append(t2.html())
-d.save("tests", o, "TestClient도 files로 파일을 보낼 수 있어요. 사진은 Pillow로 그 자리에서 만들어요. 레포에 사진 파일을 넣지 않아도 돼요. conftest.py에서는 BOX를 테스트마다 새로 생기는 임시 폴더로 바꿔요. tmp_path라는 pytest의 도구예요. 그래서 진짜 files 폴더를 건드리지 않아요. 앞에서 겪은 문제를 하나씩 테스트로 남겼어요. 파일을 먼저 저장하도록 순서를 바꿔 보면 없는 메뉴 테스트가 바로 잡아요. 위치 정보가 빠졌는지, 이름에 보낸 글자가 안 들어갔는지도 봐요." + REALN)
+d.save("tests", o, "TestClient도 files로 파일을 보낼 수 있어요. 사진은 Pillow로 그 자리에서 만들어요. 레포에 사진 파일을 넣지 않아도 돼요. conftest.py에서는 BOX를 테스트마다 새로 생기는 임시 폴더로 바꿔요. tmp_path라는 pytest의 도구예요. 그래서 진짜 files 폴더를 건드리지 않아요. 앞에서 겪은 문제를 하나씩 테스트로 남겼어요. 파일을 먼저 저장하도록 순서를 바꿔 보면 없는 메뉴 테스트가 바로 잡아요. 점 세 개 자리에는 위치를 적은 사진을 만드는 줄이 있어요. 위치 정보가 빠졌는지, 이름에 보낸 글자가 안 들어갔는지도 봐요." + REALN)
 
 o = d.page("nginx", P6, "nginx를 앞에 두면 1MB에서 한 번 더 막혀요")
 t1 = T(96, 196, 1080, [("cmd", "curl … localhost:8080/menus/1/photos …"), ("err", "413 Request Entity Too Large"), ("err", re.search(r"nginx/[\d.]+", out("nginx_small"))[0])], 30, f"nginx를 거쳐 {photo_b / 1e6:.1f}MB 보내기")
@@ -392,16 +392,16 @@ d.save("nginx", o, "Docker 과목 3강의 nginx예요. 배포하면 앱 앞에 �
 
 o = d.page("real", P6, "실제 서비스에서는 이만큼을 더 생각해요")
 RL = [("보여 줄 사람", "메뉴 사진은 누구나 봐요. 신분증이나 진단서는 볼 때마다 권한을 확인해요", RED), ("원본", "나중에 더 큰 크기가 필요하면 원본도 남겨요. 대신 밖으로는 안 내줘요", OR), ("둘 곳", "서버가 둘이면 폴더를 같이 못 봐요. S3 같은 저장소로 옮겨요", CLI),
-      ("문서 파일", "PDF나 엑셀도 같은 순서로 막아요. 크기, 종류, 이름, 남는 파일", SRV), ("시간", "큰 사진은 줄이는 데 0.4초쯤 걸려요. 스무 장이면 22강 이야기예요", PUR)]
+      ("문서 파일", "PDF나 엑셀도 같은 순서로 막아요. 크기, 종류, 이름, 남는 파일", SRV), ("시간", f"큰 사진은 줄이는 데 {FACTS['one_s']:.1f}초쯤 걸려요. 스무 장이면 22강 이야기예요", PUR)]
 for k, (a_, b_, c_) in enumerate(RL):
     y = 204 + k * 136
     o.append(f'<div{rise(1 + k // 2)} style="position:absolute;left:96px;top:{y}px;width:10px;height:96px;border-radius:5px;background:{c_}"></div>')
     o.append(say(136, y + 18, a_, c_, 38, order=1 + k // 2))
     o.append(p(f"position:absolute;left:460px;top:{y + 20}px;width:1364px;font-size:34px;line-height:1.4;color:{INK};word-break:keep-all", b_, rise(1 + k // 2)))
 o.append(caption(900, "바이러스 검사와 동영상은 전용 서비스에 맡기는 일이 많아요", 4, size=36))
-d.save("real", o, "오늘 코드는 카페의 메뉴 사진에 맞춘 거예요. 다른 서비스에서는 이 다섯 가지를 더 생각해요. 폴더는 서버 한 대일 때만 통해요. 서버를 두 대로 늘리면 첫 서버에 올린 사진이 둘째 서버에는 없어요. 클라우드 과목 7강에서 S3로 옮겨요. RAG 과목에서 PDF를 받을 때도 순서는 같아요. 크기를 막고, 열어서 종류를 확인하고, 이름을 새로 짓고, 표와 어긋나지 않게 해요. 0.4초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.")
+d.save("real", o, "오늘 코드는 카페의 메뉴 사진에 맞춘 거예요. 다른 서비스에서는 이 다섯 가지를 더 생각해요. 폴더는 서버 한 대일 때만 통해요. 서버를 두 대로 늘리면 첫 서버에 올린 사진이 둘째 서버에는 없어요. 클라우드 과목 7강에서 S3로 옮겨요. RAG 과목에서 PDF를 받을 때도 순서는 같아요. 크기를 막고, 열어서 종류를 확인하고, 이름을 새로 짓고, 표와 어긋나지 않게 해요. " + f"{FACTS['one_s']:.1f}초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.")
 
-d.trouble([("relation \"photos\" does not exist", "photos.sql을 안 넣었어요", "shop_demo와 shop_test 두 곳에 넣기"), ("422, file이 필요하다고 나와요", "-F의 이름이 file이 아니거나 @를 빼먹었어요", "-F file=@samples/latte.jpg"), ("413인데 앱 기록에는 없어요", "앞에 있는 nginx가 막았어요", "client_max_body_size 맞추기"), ("cannot drop table menus", "photos가 menus를 가리켜요", "DROP TABLE photos; 먼저"),
+d.trouble([("relation \"photos\" does not exist", "photos.sql을 안 넣었어요", "shop_demo와 shop_test 두 곳에 넣기"), ("422와 Field required", "-F의 이름이 file이 아니에요", "-F file=@samples/latte.jpg"), ("422와 Expected UploadFile", "@를 빼먹어서 글자로 갔어요", "file= 뒤에 @ 붙이기"), ("413인데 앱 기록에는 없어요", "앞에 있는 nginx가 막았어요", "client_max_body_size 맞추기"), ("cannot drop table menus", "photos가 menus를 가리켜요. 주문과 회원은 이미 지워졌어요", "DROP TABLE photos; 뒤에 모두 다시"),
            ("사진 주소가 500이에요", "표에는 있는데 files에 파일이 없어요", "폴더를 옮겼거나 지웠는지 보기"), ("아이폰 사진이 400이에요", "HEIC 형식이에요", "JPEG로 바꿔 보내기"), ("/menus/1/photos가 InvalidURL", "Git Bash가 경로를 바꿨어요", "export MSYS_NO_PATHCONV=1")],
           "오늘 자주 만나는 화면이에요. 422는 폼의 칸 이름이 함수의 매개변수 이름과 달라서 나와요. 우리 함수는 file이에요. 413이 나오면 누가 보낸 답인지부터 봐요. 우리 앱이 막았으면 앱의 기록에 413이 남아요. cafe.sql을 다시 넣고 싶을 때는 photos 표를 먼저 지워요. 사진 주소가 500이면 표와 폴더가 어긋난 거예요. 다른 폴더에서 서버를 켜면 files도 다른 곳을 봐요.")
 d.recap([("파일 하나를 받을 때", "UploadFile", "curl -F file=@latte.jpg …", SRV),
@@ -409,7 +409,7 @@ d.recap([("파일 하나를 받을 때", "UploadFile", "curl -F file=@latte.jpg 
          ("진짜 사진인지 볼 때", "Image.open", 'formats=["JPEG", "PNG", "WEBP"], width * height', OR),
          ("보여 줄 크기로 저장할 때", "thumbnail", "exif_transpose → thumbnail → save", PUR),
          ("표와 폴더에 나눠 둘 때", "표 먼저, 파일 나중", "INSERT … RETURNING, photo.save(…)", DB)],
-        "22강에서는 스무 장을 한꺼번에 올려요. 하나가 틀리면 어떻게 되는지, 줄이는 5초를 누가 기다리는지 봐요.",
+        "22강에서는 스무 장을 한꺼번에 올려요. 하나가 틀리면 어떻게 되는지, 줄이는 6초를 누가 기다리는지 봐요.",
         "사진 한 장을 받는 데 확인할 것이 이만큼이에요. 해 보기는 사진 지우기예요. DELETE /photos/{photo_id}를 만들어 사장님만 지우게 해요. 표의 줄과 파일 가운데 무엇을 먼저 지울지 생각해 봐요. 힌트는 오늘의 순서예요. 되돌릴 수 있는 것이 먼저예요. DELETE FROM photos WHERE id = %s RETURNING name을 쓰면 이름을 받아 파일을 지울 수 있어요. 끝낸 코드는 커밋해요. files와 samples는 .gitignore에 적어서 레포에 안 올려요.")
 d.cheatsheet("파일 받기", ("받고 확인하기", SRV, [("file: UploadFile", "폼의 file 칸 받기"), ("max_body_size=10 * 1024 * 1024", "앱이 받을 본문 크기"), ("Image.open(f, formats=[…])", "정한 종류로만 열기"), ("photo.width * photo.height", "펴기 전에 화소 수 보기"), ("uuid.uuid4().hex", "겹치지 않는 새 이름"), ("ImageOps.exif_transpose(photo)", "방향대로 바로 세우기"), ("photo.thumbnail((1200, 1200))", "비율을 지켜 줄이기")]),
              ("보내고 돌려주기", CLI, [("curl -F file=@latte.jpg …", "파일 하나 보내기"), ("FileResponse(path)", "파일을 조금씩 읽어 답하기"), ("client.post(…, files={…})", "테스트에서 파일 보내기"), ("tmp_path", "테스트마다 새 폴더"), ("uv run sweep.py", "표에 없는 파일 치우기"), ("client_max_body_size 10m;", "nginx가 받을 크기")]),

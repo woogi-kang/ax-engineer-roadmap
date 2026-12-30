@@ -187,6 +187,7 @@
   "209-fastapi-deploy-ready": "heart-pulse",
   "214-fastapi-slow-query": "search-check",
   "215-fastapi-upload": "image-up",
+  "216-fastapi-bulk-upload": "gallery-thumbnails",
   "179-classification-metrics": "clipboard-check",
   "180-why-local-llm": "wifi-off",
   "181-find-models": "search",

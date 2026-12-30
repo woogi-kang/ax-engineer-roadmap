@@ -85,7 +85,7 @@ def py(name, code, cmd=None):
     """Lines typed into `uv run python`, shown as a script's output."""
     lab.write("look.py", code)
     lab.code["v/" + name] = code
-    return lab.steps(name, [cmd or "uv run python look.py"])
+    return lab.steps(name, [cmd or "uv run look.py"])
 
 
 lab.project()
@@ -197,6 +197,20 @@ lab.put("photos.py")
 srv.stop()
 srv = lab.server()
 lab.steps("order", [NONE, LS])
+# what one photo costs, and what a forgotten @ answers
+lab.write("one.py", """import time
+import photos
+
+runs = []
+for _ in range(5):
+    start = time.perf_counter()
+    with open("samples/latte.jpg", "rb") as file:
+        photos.make_small(file).save("one.webp")
+    runs.append(time.perf_counter() - start)
+print(sorted(runs)[2])
+""")
+lab.facts["one_s"] = float(lab.sh("uv run one.py").split("\n")[-1])
+lab.steps("no_at", [UP.replace("@", "").format("latte.jpg")])
 # the photo cannot be written: the folder is gone for a moment. The row must not stay
 os.rename(os.path.join(lab.proj, "files"), os.path.join(lab.proj, "files_away"))
 lab.steps("no_folder", [NONE.replace("999", "1"), "docker exec my-pg psql -U postgres -d shop_demo -tAc 'SELECT count(*) FROM photos'"])

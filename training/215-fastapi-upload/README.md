@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/215-fastapi-upload/fastapi-upload-slides.html) · [PDF 받기](https://axroadmap.com/decks/215-fastapi-upload/fastapi-upload-slides.pdf) | [FastAPI 20강 · 느린 조회 찾아 고치기](../214-fastapi-slow-query) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/215-fastapi-upload/fastapi-upload-slides.html) · [PDF 받기](https://axroadmap.com/decks/215-fastapi-upload/fastapi-upload-slides.pdf) | [FastAPI 20강 · 느린 조회 찾아 고치기](../214-fastapi-slow-query) | [FastAPI 22강 · 여러 장을 나눠 처리하기](../216-fastapi-bulk-upload) |
 
 <!-- /curriculum:top -->
 
@@ -61,7 +61,7 @@ JSON에는 바이트를 넣을 수 없어요. 글자로 바꾸면(base64) 3분�
 
 ### 새로 저장하면 세 가지가 풀려요 (17~19쪽)
 
-`ImageOps.exif_transpose`로 바로 세우고, `thumbnail`로 줄이고, `.webp`로 저장해요. 2.2MB가 128KB가 되고, 누운 사진이 서고, 찍은 곳 정보가 빠져요. 줄이기 전에 세워야 해요.
+`ImageOps.exif_transpose`로 바로 세우고, `thumbnail`로 줄이고, `.webp`로 저장해요. 2.2MB가 128KB가 되고, 누운 사진이 서고, 찍은 곳 정보가 빠져요. 저장하기 전에 세워야 해요.
 
 ### 표에 먼저, 파일은 나중에 (21~27쪽)
 
@@ -83,10 +83,32 @@ mkdir -p files
 
 `samples` 폴더에 `latte.jpg`(누운 사진), `cut.jpg`(반만 남은 사진), `note.png`(글자 파일), `wide.png`(1억 4,400만 화소)가 생겨요. `.gitignore`에 두 줄을 더해요. 올린 사진과 연습용 사진은 레포에 안 올려요.
 
-```text
+```
 files/
 samples/
 ```
+
+<details>
+<summary>슬라이드에서 돌려 본 look.py</summary>
+
+슬라이드 3, 4, 9, 15, 18쪽은 `look.py`라는 파일 하나를 고쳐 가며 `uv run look.py`로 돌렸어요. 안 해도 다음으로 넘어갈 수 있어요. 사진을 연 모습을 보는 18쪽 코드는 이래요.
+
+```python
+from PIL import Image, ImageOps
+
+photo = Image.open("samples/latte.jpg")
+tags = photo.getexif()
+print("저장된 모양", photo.size, "방향", tags[0x0112])
+print("찍은 곳", tags.get_ifd(0x8825))
+
+photo = ImageOps.exif_transpose(photo)
+photo.thumbnail((1200, 1200))
+photo.save("small.webp")
+small = Image.open("small.webp")
+print("작은 사진", small.size, "남은 정보", dict(small.getexif()))
+```
+
+</details>
 
 ### 2. 다섯 줄로 받아 보기
 
@@ -318,9 +340,10 @@ docker rm -f photo-nginx
 | 보이는 것 | 원인 | 해결 |
 | --- | --- | --- |
 | `relation "photos" does not exist` | `photos.sql`을 안 넣었어요 | `shop_demo`와 `shop_test` 두 곳에 넣기 |
-| `422`와 `Field required` | 폼의 이름이 `file`이 아니거나 `@`를 빼먹었어요 | `-F file=@samples/latte.jpg` |
+| `422`와 `Field required` | 폼의 이름이 `file`이 아니에요 | `-F file=@samples/latte.jpg` |
+| `422`와 `Expected UploadFile` | `@`를 빼먹어서 파일이 아니라 글자로 갔어요 | `file=` 뒤에 `@` 붙이기 |
 | `413`인데 앱 기록이 없어요 | nginx가 막았어요 | `client_max_body_size` 맞추기 |
-| `cannot drop table menus` | `cafe.sql`을 다시 넣는데 `photos`가 `menus`를 가리켜요 | `DROP TABLE photos;` 뒤에 넣고 `photos.sql`도 다시 넣기 |
+| `cannot drop table menus` | `cafe.sql`을 다시 넣는데 `photos`가 `menus`를 가리켜요. 이때 주문과 회원은 이미 지워졌고 메뉴는 두 벌이에요 | `DROP TABLE photos;` 뒤에 `cafe.sql`, `photos.sql`을 다시 넣고 `boss`도 다시 만들기 |
 | `/photos/1`이 `500`이에요 | 표에는 있는데 `files`에 파일이 없어요 | 서버를 켠 폴더와 `files` 확인하기 |
 | 아이폰 사진이 `400`이에요 | HEIC 형식이에요 | JPEG로 바꿔 보내기 |
 
@@ -341,7 +364,8 @@ node ../tools/build_player.js slides fastapi-upload-slides.html
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, Pillow 13.0.0, psycopg 3.3.10, PostgreSQL 18.7. 2026년 12월 30일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 5432, 6379, 8080과 `/Users/haneul`로 바꿔 적었어요.
 - `max_body_size`는 주소마다 따로 적을 수도 있어요. 안쪽에 적은 것이 이겨요. 설치된 FastAPI 코드에서 확인했어요.
 - 깨진 사진 6,000개를 만들어 넣어 `OSError`, `SyntaxError`, `ValueError`, `DecompressionBombError` 네 가지만 나오는 것을 봤어요. JPEG, PNG, WebP를 무작위로 바꾸고 자른 것이라 모든 경우는 아니에요.
-- `HTTPException`을 파일 맨 위에 하나 만들어 두고 거듭 `raise`하면, 오류에 붙는 과정(traceback)이 계속 이어져서 그때의 변수까지 메모리에 남아요. 그래서 이 강의는 막을 때마다 새로 만들어요.
+- `HTTPException`을 파일 맨 위에 하나 만들어 두고 거듭 `raise`하면, 오류에 붙는 과정(traceback)이 계속 이어져서 그때의 변수까지 메모리에 남아요. 그래서 이 강의는 막을 때마다 새로 만들어요. 13강 `auth.py`의 `LOGIN_AGAIN`에는 이 문제가 남아 있어요.
+- 새 WebP에는 색 프로필도 빠져요. 넓은 색으로 찍은 휴대폰 사진은 색이 조금 달라질 수 있어요.
 - 연습용 사진은 그림이라 실제 사진과 줄어드는 비율이 달라요. 아이폰이 올릴 때 JPEG로 바꿔 주는지는 확인하지 못했어요.
 - 근거: 실행 결과와 설치된 FastAPI, Starlette, Pillow의 코드, FastAPI 문서의 [요청에서 파일 받기](https://fastapi.tiangolo.com/tutorial/request-files/)와 [요청 크기 제한](https://fastapi.tiangolo.com/advanced/request-body-limits/)을 2026년 12월 30일에 봤어요.
 
@@ -351,6 +375,6 @@ node ../tools/build_player.js slides fastapi-upload-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 20강 · 느린 조회 찾아 고치기](../214-fastapi-slow-query) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 20강 · 느린 조회 찾아 고치기](../214-fastapi-slow-query) · [커리큘럼](../README.md) · [다음: FastAPI 22강 · 여러 장을 나눠 처리하기 →](../216-fastapi-bulk-upload)
 
 <!-- /curriculum:nav -->

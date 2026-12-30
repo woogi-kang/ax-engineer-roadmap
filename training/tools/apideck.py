@@ -29,6 +29,18 @@ def _yml(line):
 
 
 llmdeck.LANG["yml"] = ("YML", "#CB171E", _yml)
+
+
+def _js(line):
+    o, at = "", 0
+    for m in re.finditer(r"(//.*$)|(\"[^\"]*\"|`[^`]*`)|\b(const|let|async|await|function|while|if|else|return|new|try|catch|throw|for|of|null|true|false)\b|(\b\d+\b)|(\w+)(?=\()", line):
+        o += _sp("text", line[at:m.start()]) if m.start() > at else ""
+        o += _sp(("com", "str", "kw", "num", "fn")[m.lastindex - 1], m[0])
+        at = m.end()
+    return (o + (_sp("text", line[at:]) if at < len(line) else "")) or "&#160;"
+
+
+llmdeck.LANG["js"] = ("JS", "#D4B830", _js)
 SC, FACTS, CODE, V = {}, {}, {}, {}
 _ANSI = re.compile(r"\x1b\][^\x1b\x07]*(?:\x1b\\|\x07)|\x1b\[[0-9;?]*[A-Za-z]")
 
