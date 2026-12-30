@@ -619,5 +619,8 @@
   },
   "214-fastapi-slow-query/fastapi-slow-query-slides.pdf": {
     "htmlSha256": "531e2473818f1171d96acc62acec814a852d7547e62d8cbe36ce1e07d5f8ef6f"
+  },
+  "215-fastapi-upload/fastapi-upload-slides.pdf": {
+    "htmlSha256": "6fac59e9a26d5b55b2746c9940241d6acd0fcd24134d5d142df83c57c26380dc"
   }
 }

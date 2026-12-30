@@ -73,6 +73,7 @@ class Lab:
         """Paths, ports and names as a student sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
         t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
         t = t.replace(self.home, HOME_SHOW).replace(self.work, HOME_SHOW)
+        t = re.sub(r"pytest-of-\w+", "pytest-of-haneul", t)
         t = re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", "(가려 둔 출입증)", t)
         t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
         t = t.replace(self.uv, "uv").replace(os.path.expanduser("~"), HOME_SHOW).replace(self.pg, "my-pg").replace(self.rd, "my-redis")

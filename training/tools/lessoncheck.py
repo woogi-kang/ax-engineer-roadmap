@@ -133,7 +133,7 @@ def verify(here, end, files=(), ports=(), whole=(), extra_code=()):
     made = [os.path.join(ch, "slides", f) for f in os.listdir(os.path.join(ch, "slides"))] + [os.path.join(here, "out", "res.json")] + [os.path.join(ch, f) for f in ("quiz.json", "practice.json", "README.md")]
     for f in made:
         t = re.sub(r"base64,[A-Za-z0-9+/=]+", "", _read(f))
-        for m in set(re.findall(rf"/private/\S{{0,40}}|scratchpad|cafelab-|/Users/(?!haneul)\w+|/tmp/\w+|/home/\w+|\b{home}@", t)):
+        for m in set(re.findall(rf"/private/\S{{0,40}}|scratchpad|cafelab-|/Users/(?!haneul)\w+|/tmp/(?!pytest)\w+|/home/\w+|\b{home}@", t)):
             bad.append(f"{os.path.basename(f)}: local path or name {m}")
         if not f.endswith("README.md"):
             for n in ports:

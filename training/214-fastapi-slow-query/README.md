@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/214-fastapi-slow-query/fastapi-slow-query-slides.html) · [PDF 받기](https://axroadmap.com/decks/214-fastapi-slow-query/fastapi-slow-query-slides.pdf) | [FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/214-fastapi-slow-query/fastapi-slow-query-slides.html) · [PDF 받기](https://axroadmap.com/decks/214-fastapi-slow-query/fastapi-slow-query-slides.pdf) | [FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) | [FastAPI 21강 · 사진 한 장 받기](../215-fastapi-upload) |
 
 <!-- /curriculum:top -->
 
@@ -349,6 +349,6 @@ node ../tools/build_player.js slides fastapi-slow-query-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) · [커리큘럼](../README.md) · [다음: FastAPI 21강 · 사진 한 장 받기 →](../215-fastapi-upload)
 
 <!-- /curriculum:nav -->
