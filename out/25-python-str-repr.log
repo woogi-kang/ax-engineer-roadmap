@@ -1,0 +1,155 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-25-python-str-repr/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.6
+Creating virtual environment at: .venv
+Resolved 34 packages in 7ms
+Installed 29 packages in 861ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.6
+=== 1. 왜 필요한가
+--- [1] 'print(3)\nprint("연필")\nprint([1, 2])'
+3
+연필
+[1, 2]
+
+--- [2] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a)\nprint([a, b])'
+<__main__.Product object at 0x7f4908d302f0>
+[<__main__.Product object at 0x7f4908d302f0>, <__main__.Product object at 0x7f49087ae350>]
+
+--- [3] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return "상품이에요"\n\na = Product("연필", 1000)\nprint(a)'
+상품이에요
+
+=== 2. __str__
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f"{self.name} {self.price:,}원"\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a)\nprint(b)'
+연필 1,000원
+지우개 1,200원
+
+--- [2] 'print(str(a))\nprint(f"주문: {a}")\nprint("오늘의 상품:", b)'
+연필 1,000원
+주문: 연필 1,000원
+오늘의 상품: 지우개 1,200원
+
+--- [3] 'msg = "출고할 상품: " + str(a)\nprint(msg)\nprint(len(str(a)))'
+출고할 상품: 연필 1,000원
+9
+
+=== 3. __repr__
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f"{self.name} {self.price:,}원"\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\na'
+<__main__.Product at 0x7f4584747a10>
+--- [2] 'print([a, b])'
+[<__main__.Product object at 0x7f4584747a10>, <__main__.Product object at 0x7f458479ae90>]
+
+--- [3] '"연필"'
+'연필'
+--- [4] 'print("연필")\nprint(["연필", "지우개"])\nprint(str("연필"))\nprint(repr("연필"))'
+연필
+['연필', '지우개']
+연필
+'연필'
+
+--- [5] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f"{self.name} {self.price:,}원"\n\n    def __repr__(self):\n        return f"Product(\'{self.name}\', {self.price})"\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\na'
+Product('연필', 1000)
+--- [6] 'print(a)\nprint([a, b])'
+연필 1,000원
+[Product('연필', 1000), Product('지우개', 1200)]
+
+--- [7] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __repr__(self):\n        return f"Product(\'{self.name}\', {self.price})"\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a)\nprint([a, b])'
+Product('연필', 1000)
+[Product('연필', 1000), Product('지우개', 1200)]
+
+--- [8] 'print(len([1, 2, 3]))\nprint([1, 2, 3].__len__())\nprint(3 + 4)\nprint((3).__add__(4))'
+3
+3
+7
+7
+
+=== 4. 상품 여러 개 다루기
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f"{self.name} {self.price:,}원"\n\n    def __repr__(self):\n        return f"Product(\'{self.name}\', {self.price})"\n\nproducts = [Product("연필", 1000), Product("지우개", 1200), Product("자", 1500)]\nfor p in products:\n    print(p)'
+연필 1,000원
+지우개 1,200원
+자 1,500원
+
+--- [2] 'print([p.name for p in products])\nprint(sum([p.price for p in products]))\nprint([p for p in products if p.price >= 1200])'
+['연필', '지우개', '자']
+3700
+[Product('지우개', 1200), Product('자', 1500)]
+
+--- [3] 'print(sorted(products, key=lambda p: p.price, reverse=True))\nprint(max(products, key=lambda p: p.price))'
+[Product('자', 1500), Product('지우개', 1200), Product('연필', 1000)]
+자 1,500원
+
+--- [4] 'print(sorted(products))'
+TypeError: '<' not supported between instances of 'Product' and 'Product'
+--- [5] 'class Inventory:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n\n    def __str__(self):\n        return f"{self.name}: 남은 {self.stock}개, 판매 {self.sold}개"\n\ns = Inventory("연필", 10)\nprint(s)\ns.sell(3)\nprint(s)'
+연필: 남은 10개, 판매 0개
+연필: 남은 7개, 판매 3개
+
+--- [6] 'class Inventory:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        if qty > self.stock:\n            return "재고가 모자라요"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return "판매 완료"\n\ns = Inventory("연필", 5)\nprint(s.sell(3))\nprint(s.sell(4))\nprint(s.stock, s.sold)'
+판매 완료
+재고가 모자라요
+2 3
+
+=== 5. 오류와 함정
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        print(self.name, self.price, "원")\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a)'
+연필 1000 원
+
+TypeError: __str__ returned non-string (type NoneType)
+--- [2] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return self.price\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a)'
+TypeError: __str__ returned non-string (type int)
+--- [3] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def _str_(self):\n        return f"{self.name} {self.price:,}원"\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a)'
+<__main__.Product object at 0x7f9068c0f0e0>
+
+--- [4] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f"{self.name} {self.price:,}원"\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint("주문: " + a)'
+TypeError: can only concatenate str (not "Product") to str
+=== 6. 실습
+--- [1] 'class Inventory:\n    def __init__(self, name, price, stock):\n        self.name = name\n        self.price = price\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        if qty > self.stock:\n            return f"{self.name} 재고가 모자라요"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return f"{self.name} {qty}개 판매"\n\n    def __str__(self):\n        return f"{self.name}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"'
+--- [2] 'pencil = Inventory("연필", 1000, 20)\neraser = Inventory("지우개", 1200, 10)\nprint(pencil.sell(5))\nprint(eraser.sell(12))\nprint(eraser.sell(4))\nprint(pencil)\nprint(eraser)'
+연필 5개 판매
+지우개 재고가 모자라요
+지우개 4개 판매
+연필: 판매 5개, 매출 5,000원
+지우개: 판매 4개, 매출 4,800원
+
+--- [3] 'class Notebook:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f"{self.name:<7}{self.price:>6,}원"\n\n    def __repr__(self):\n        return f"Notebook(\'{self.name}\', {self.price})"\n\nproducts = [Notebook("lined", 5000), Notebook("grid", 4000), Notebook("plain", 4500)]\nfor n in sorted(products, key=lambda n: n.price):\n    print(n)\nprint([n for n in products if n.price < 5000])'
+grid    4,000원
+plain   4,500원
+lined   5,000원
+[Notebook('grid', 4000), Notebook('plain', 4500)]
+

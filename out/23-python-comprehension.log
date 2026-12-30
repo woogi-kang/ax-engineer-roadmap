@@ -1,0 +1,139 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-23-python-comprehension/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 7ms
+Installed 29 packages in 108ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 1. 왜 필요한가
+--- [1] 'prices = [4500, 5000, 6500]\nup = []\nfor p in prices:\n    up.append(p + 500)\nprint(up)\nprint(list(map(lambda p: p + 500, prices)))'
+[5000, 5500, 7000]
+[5000, 5500, 7000]
+
+--- [2] 'numbers = [1, 2, 3]\nprint([x + 10 for x in numbers])'
+[11, 12, 13]
+
+=== 2. 만들기와 고르기
+--- [1] 'prices = [4500, 5000, 6500, 3000]\nup = []\nfor p in prices:\n    up.append(p + 500)\nprint(up)\nprint(list(map(lambda p: p + 500, prices)))\nprint([p + 500 for p in prices])'
+[5000, 5500, 7000, 3500]
+[5000, 5500, 7000, 3500]
+[5000, 5500, 7000, 3500]
+
+--- [2] 'big = []\nfor p in prices:\n    if p >= 5000:\n        big.append(p)\nprint(big)\nprint(list(filter(lambda p: p >= 5000, prices)))\nprint([p for p in prices if p >= 5000])'
+[5000, 6500]
+[5000, 6500]
+[5000, 6500]
+
+--- [3] 'print([p * 9 // 10 for p in prices if p >= 5000])\nprint(list(map(lambda p: p * 9 // 10, filter(lambda p: p >= 5000, prices))))'
+[4500, 5850]
+[4500, 5850]
+
+--- [4] 'print(["비쌈" if p >= 5000 else "보통" for p in prices])'
+['보통', '비쌈', '비쌈', '보통']
+
+--- [5] 'print([p for p in prices if p >= 5000])\nprint([p if p >= 5000 else 0 for p in prices])'
+[5000, 6500]
+[0, 5000, 6500, 0]
+
+=== 3. 여러 데이터에 쓰기
+--- [1] 'names = ["pen", "scissors", "note"]\nprint([len(name) for name in names])\nprint([name[0] for name in names])\nprint([c for c in "pen"])\nprint([n * n for n in range(1, 6)])'
+[3, 8, 4]
+['p', 's', 'n']
+['p', 'e', 'n']
+[1, 4, 9, 16, 25]
+
+--- [2] 'orders = [("kim", "pen", 2), ("lee", "stamp", 1), ("park", "note", 3), ("kim", "scissors", 1)]\nprint([o[0] for o in orders])\nprint([product for buyer, product, qty in orders if qty >= 2])'
+['kim', 'lee', 'park', 'kim']
+['pen', 'note']
+
+--- [3] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\nprint({name: p * 11 // 10 for name, p in prices.items()})\nstock = {"note": 3, "pen": 0, "stamp": 2}\nprint({name: n for name, n in stock.items() if n > 0})\nprint([name for name in stock if stock[name] == 0])'
+{'note': 4950, 'pen': 5500, 'stamp': 7150}
+{'note': 3, 'stamp': 2}
+['pen']
+
+--- [4] 'buyers = {o[0] for o in orders}\nprint(len(buyers))\nprint(sorted(buyers))'
+3
+['kim', 'lee', 'park']
+
+=== 4. 함수와 함께 쓰기
+--- [1] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}\ncart = ["note", "stamp", "pen", "pen"]\nprint(sum([prices[name] for name in cart]))\nprint(max([len(name) for name in prices]))'
+21000
+8
+
+--- [2] 'stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 5}\nok = [name for name in prices if stock[name] > 0]\nprint(ok)\nprint(sorted(ok, key=prices.get))\nprint(min(ok, key=prices.get))'
+['note', 'stamp', 'scissors']
+['scissors', 'note', 'stamp']
+scissors
+
+--- [3] 'scores = [[90, 80], [70, 60]]\nprint([x for row in scores\n       for x in row])'
+[90, 80, 70, 60]
+
+=== 5. 오류와 함정
+--- [1] 'prices = [4500, 5000, 6500, 3000]\nprint([p for p in prices if p >= 5000 else 0])'
+SyntaxError: invalid syntax (1945717437.py, line 2)
+--- [2] '[print(name) for name in ["pen", "note"]]'
+pen
+note
+
+[None, None]
+--- [3] 'prices = [4500, 5000, 6500, 3000]\nprint((p + 500 for p in prices))\nprint(list(p + 500 for p in prices))'
+<generator object <genexpr> at 0x7fc828b62a80>
+[5000, 5500, 7000, 3500]
+
+--- [4] 'print([x + 10 for p in prices])'
+NameError: name 'x' is not defined
+=== 6. 실습
+--- [1] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\ncart = ["pen", "stamp", "note"]\nlines = [f"{name:<7}{prices[name]:>6,}원" for name in cart]\nprint("\\n".join(lines))\nprint(f"합계   {sum([prices[name] for name in cart]):>6,}원")'
+pen     5,000원
+stamp   6,500원
+note    4,500원
+합계   16,000원
+
+--- [2] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}\nstock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 0}\nsoldout = [name for name in stock if stock[name] == 0]\nprint("품절:", ", ".join(soldout))\nnew_prices = {name: prices[name] * 11 // 10 for name in prices if stock[name] > 0}\nprint(new_prices)'
+품절: pen, scissors
+{'note': 4950, 'stamp': 7150}
+
+--- [3] 'scores = [["kim", 92], ["lee", 78], ["park", 85], ["choi", 59]]\nprint([name for name, score in scores if score >= 80])\nprint(["합격" if score >= 60 else "재시험" for name, score in scores])\nprint(sum([score for name, score in scores]) / len(scores))\nprint(max(scores, key=lambda s: s[1])[0])'
+['kim', 'park']
+['합격', '합격', '합격', '재시험']
+78.5
+kim
+

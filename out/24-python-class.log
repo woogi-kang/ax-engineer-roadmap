@@ -1,0 +1,134 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-24-python-class/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Downloading cpython-3.14.6-linux-x86_64-gnu (download) (34.2MiB)
+ Downloaded cpython-3.14.6-linux-x86_64-gnu (download)
+Using CPython 3.14.6
+Creating virtual environment at: .venv
+Resolved 34 packages in 4ms
+Installed 29 packages in 108ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.6
+=== 1. 왜 필요한가
+--- [1] 'p1 = {"name": "연필", "price": 1000}\np2 = {"name": "지우개", "price": 1200}\n\ndef intro(product):\n    print(product["name"], product["price"], "원")\n\nintro(p1)\nintro(p2)'
+연필 1000 원
+지우개 1200 원
+
+--- [2] 'p3 = {"nmae": "자", "price": 1500}\nintro(p3)'
+KeyError: 'name'
+--- [3] 'print(type(3))\nprint(type("연필"))\nprint(type([1, 2]))'
+<class 'int'>
+<class 'str'>
+<class 'list'>
+
+--- [4] 'xs = [1, 2]\nxs.append(3)\nprint(xs)\nprint("Pat".lower())'
+[1, 2, 3]
+pat
+
+=== 2. 가장 작은 클래스
+--- [1] 'class Product:\n    pass\n\na = Product()\nb = Product()\nprint(type(a))'
+<class '__main__.Product'>
+
+--- [2] 'a.name = "연필"\na.price = 1000\nb.name = "지우개"\nb.price = 1200\nprint(a.name, a.price)\nprint(b.name, b.price)'
+연필 1000
+지우개 1200
+
+--- [3] 'c = Product()\nc.name = "자"\nprint(c.price)'
+AttributeError: 'Product' object has no attribute 'price'
+=== 3. self와 __init__
+--- [1] 'class Product:\n    pass\n\ndef setup(product, name, price):\n    product.name = name\n    product.price = price\n\na = Product()\nsetup(a, "연필", 1000)\nprint(a.name, a.price)'
+연필 1000
+
+--- [2] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)\nprint(a.name, a.price)'
+연필 1000
+
+--- [3] 'class Product:\n    def __init__(self, name, price):\n        print("상품 만드는 중:", name)\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a.name, b.name)'
+상품 만드는 중: 연필
+상품 만드는 중: 지우개
+연필 지우개
+
+--- [4] 'class Product:\n    def __init__(self, name, price):\n        name = name\n        price = price\n\na = Product("연필", 1000)\nprint(a.name)'
+AttributeError: 'Product' object has no attribute 'name'
+--- [5] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        self.sold_out = False\n\na = Product("연필", 1000)\nprint(a.name, a.price, a.sold_out)'
+연필 1000 False
+
+=== 4. 메서드
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def intro(self):\n        print(self.name, self.price, "원")\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\na.intro()\nb.intro()'
+연필 1000 원
+지우개 1200 원
+
+--- [2] 'Product.intro(a)\nProduct.intro(b)'
+연필 1000 원
+지우개 1200 원
+
+--- [3] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def discount(self, won):\n        self.price = self.price - won\n\n    def total(self, qty):\n        return self.price * qty\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\na.discount(200)\nprint(a.price, b.price)\nprint(a.total(3))'
+800 1200
+2400
+
+=== 5. 오류와 함정
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def intro():\n        print("상품")\n\na = Product("연필")'
+TypeError: Product.__init__() missing 1 required positional argument: 'price'
+--- [2] 'a = Product("연필", 1000)\na.intro()'
+TypeError: Product.intro() takes 0 positional arguments but 1 was given
+--- [3] 'class Product:\n    def _init_(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)'
+TypeError: Product() takes no arguments
+--- [4] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)\nprint(a)'
+<__main__.Product object at 0x7f53985070e0>
+
+--- [5] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def intro(self):\n        print(price, "원")\n\na = Product("연필", 1000)\na.intro()'
+NameError: name 'price' is not defined
+--- [6] 'a = Product\na.intro()'
+TypeError: Product.intro() missing 1 required positional argument: 'self'
+--- [7] 'a = Product("연필", 1000)\nprint(a.nmae)'
+AttributeError: 'Product' object has no attribute 'nmae'
+=== 6. 실습
+--- [1] 'class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def intro(self):\n        print(self.name, self.price, "원")\n\norder = [Product("연필", 1000), Product("지우개", 1200), Product("연필", 1000)]\nfor p in order:\n    p.intro()\ntotal = sum([p.price for p in order])\nprint("합계", total, "원")'
+연필 1000 원
+지우개 1200 원
+연필 1000 원
+합계 3200 원
+
+--- [2] 'class Notebook:\n    def __init__(self, name, price, size="A5"):\n        self.name = name\n        self.price = price\n        self.size = size\n\n    def label(self):\n        return f"{self.name}({self.size}) {self.price:,}원"\n\nn1 = Notebook("lined", 5000)\nn2 = Notebook("grid", 4000, "A4")\nprint(n1.label())\nprint(n2.label())'
+lined(A5) 5,000원
+grid(A4) 4,000원
+
+--- [3] 'class Member:\n    def __init__(self, name):\n        self.name = name\n        self.points = 0\n\n    def add(self):\n        self.points = self.points + 1\n\nkim = Member("kim")\nlee = Member("lee")\nkim.add()\nkim.add()\nkim.add()\nlee.add()\nprint(kim.name, kim.points)\nprint(lee.name, lee.points)'
+kim 3
+lee 1
+

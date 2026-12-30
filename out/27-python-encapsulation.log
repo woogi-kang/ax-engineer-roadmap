@@ -1,0 +1,160 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-27-python-encapsulation/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.6
+Creating virtual environment at: .venv
+Resolved 34 packages in 4ms
+Installed 29 packages in 122ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.6
+=== 1. 왜 필요한가
+--- [1] 'class Member:\n    def __init__(self, name):\n        self.name = name\n        self.points = 0\n\n    def add(self):\n        self.points = self.points + 1\n\nkim = Member("kim")\nkim.add()\nkim.points = 100\nprint(kim.name, kim.points)'
+kim 100
+
+--- [2] 'kim.points = -5\nprint(kim.name, kim.points)'
+kim -5
+
+=== 2. 밑줄 하나
+--- [1] 'class Member:\n    def __init__(self, name):\n        self.name = name\n        self._points = 0\n\n    def add(self):\n        self._points = self._points + 1\n\n    def count(self):\n        return self._points\n\nkim = Member("kim")\nkim.add()\nkim.add()\nprint(kim.count())'
+2
+
+--- [2] 'kim._points = 100\nprint(kim.count())'
+100
+
+=== 3. 밑줄 두 개
+--- [1] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\nmypass = Secret()\nprint(mypass.__password)'
+AttributeError: 'Secret' object has no attribute '__password'
+--- [2] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\n    def check(self, pw):\n        return self.__password == pw\n\nmypass = Secret()\nprint(mypass.check(1234))\nprint(mypass.check(1111))'
+True
+False
+
+--- [3] 'print(mypass.__dict__)'
+{'_Secret__password': 1234}
+
+--- [4] 'print(mypass._Secret__password)'
+1234
+
+--- [5] 'mypass._Secret__password = 5678\nprint(mypass.check(5678))'
+True
+
+=== 눌러 보기 (이름 바꾸기)
+--- [1] 'class Secret:\n    def __init__(self):\n        self.password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)'
+{'password': 1234}
+
+--- [2] 'print(mypass.password)'
+1234
+
+--- [3] 'print(mypass._password)'
+AttributeError: 'Secret' object has no attribute '_password'
+--- [4] 'print(mypass.__password)'
+AttributeError: 'Secret' object has no attribute '__password'
+--- [5] 'print(mypass._Secret__password)'
+AttributeError: 'Secret' object has no attribute '_Secret__password'
+--- [1] 'class Secret:\n    def __init__(self):\n        self._password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)'
+{'_password': 1234}
+
+--- [2] 'print(mypass.password)'
+AttributeError: 'Secret' object has no attribute 'password'
+--- [3] 'print(mypass._password)'
+1234
+
+--- [4] 'print(mypass.__password)'
+AttributeError: 'Secret' object has no attribute '__password'
+--- [5] 'print(mypass._Secret__password)'
+AttributeError: 'Secret' object has no attribute '_Secret__password'
+--- [1] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)'
+{'_Secret__password': 1234}
+
+--- [2] 'print(mypass.password)'
+AttributeError: 'Secret' object has no attribute 'password'
+--- [3] 'print(mypass._password)'
+AttributeError: 'Secret' object has no attribute '_password'
+--- [4] 'print(mypass.__password)'
+AttributeError: 'Secret' object has no attribute '__password'
+--- [5] 'print(mypass._Secret__password)'
+1234
+
+=== 4. getter와 setter
+--- [1] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\n    def get_password(self):\n        return self.__password\n\n    def set_password(self, new):\n        if 1000 <= new <= 9999:\n            self.__password = new\n        else:\n            print("비밀번호는 네 자리 숫자예요")\n\nmypass = Secret()\nprint(mypass.get_password())'
+1234
+
+--- [2] 'mypass.set_password(12)\nprint(mypass.get_password())\nmypass.set_password(5678)\nprint(mypass.get_password())'
+비밀번호는 네 자리 숫자예요
+1234
+5678
+
+--- [3] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\n    @property\n    def password(self):\n        return self.__password\n\nmypass = Secret()\nprint(mypass.password)'
+1234
+
+--- [4] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\n    @property\n    def password(self):\n        return self.__password\n\n    @password.setter\n    def password(self, new):\n        if 1000 <= new <= 9999:\n            self.__password = new\n        else:\n            print("비밀번호는 네 자리 숫자예요")\n\nmypass = Secret()\nmypass.password = 12\nprint(mypass.password)\nmypass.password = 5678\nprint(mypass.password)'
+비밀번호는 네 자리 숫자예요
+1234
+5678
+
+=== 4. (비교) 검사 없이 바로 넣기
+--- [1] 'class Secret:\n    def __init__(self):\n        self.password = 1234\n\nmypass = Secret()\nmypass.password = 12\nprint(mypass.password)'
+12
+
+=== 5. 오류와 함정
+--- [1] 'class Secret:\n    def __init__(self):\n        self.__password = 1234\n\n    def check(self, pw):\n        return self.__password == pw\n\nmypass = Secret()\nmypass.__password = 0\nprint(mypass.check(1234))\nprint(mypass.__dict__)'
+True
+{'_Secret__password': 1234, '__password': 0}
+
+--- [2] 'class Member:\n    def __init__(self, name):\n        self.name = name\n        self.__points = 0\n\n    def add(self):\n        self.__points = self.__points + 1\n\nclass VipMember(Member):\n    def add(self):\n        self.__points = self.__points + 2\n\nlee = VipMember("lee")\nlee.add()'
+AttributeError: 'VipMember' object has no attribute '_VipMember__points'
+--- [3] 'class Member:\n    def __init__(self, name):\n        self.name = name\n        self.__points = 0\n\n    @property\n    def points(self):\n        return self.__points\n\nkim = Member("kim")\nprint(kim.points())'
+TypeError: 'int' object is not callable
+--- [4] 'kim.points = 100'
+AttributeError: property 'points' of 'Member' object has no setter
+--- [5] 'class Member:\n    def __init__(self, name):\n        self.name = name\n        self._points = 0\n\n    def add(self):\n        self._points = self._points + 1\n\nclass VipMember(Member):\n    def add(self):\n        self._points = self._points + 2\n\nlee = VipMember("lee")\nlee.add()\nprint(lee._points)'
+2
+
+=== 6. 실습
+--- [1] 'class Member:\n    goal = 10\n\n    def __init__(self, name):\n        self.name = name\n        self.__points = 0\n\n    def add(self):\n        if self.__points < Member.goal:\n            self.__points = self.__points + 1\n\n    @property\n    def points(self):\n        return self.__points\n\n    def __str__(self):\n        return f"{self.name}: 적립 {self.__points}/{Member.goal}점"'
+--- [2] 'kim = Member("kim")\nfor i in range(12):\n    kim.add()\nprint(kim)\nprint(kim.points)'
+kim: 적립 10/10점
+10
+
+--- [3] 'class Admin:\n    def __init__(self, password):\n        self.__password = password\n\n    def login(self, pw):\n        if pw == self.__password:\n            print("관리자 화면을 열어요")\n        else:\n            print("비밀번호가 틀렸어요")\n\n    def change(self, old, new):\n        if old == self.__password:\n            self.__password = new\n            print("비밀번호를 바꿨어요")\n        else:\n            print("지금 비밀번호가 틀려서 못 바꿔요")'
+--- [4] 'admin = Admin(1234)\nadmin.login(1111)\nadmin.change(1111, 5678)\nadmin.change(1234, 5678)\nadmin.login(5678)'
+비밀번호가 틀렸어요
+지금 비밀번호가 틀려서 못 바꿔요
+비밀번호를 바꿨어요
+관리자 화면을 열어요
+

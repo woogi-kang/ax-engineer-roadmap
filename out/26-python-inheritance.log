@@ -1,0 +1,167 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-26-python-inheritance/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.6
+Creating virtual environment at: .venv
+Resolved 34 packages in 9ms
+Installed 29 packages in 576ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.6
+=== 1. 왜 필요한가
+--- [1] 'class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f"{self.name}가 밥을 먹어요")\n\n    def speak(self):\n        print(f"{self.name}가 멍멍 짖어요")\n\nd = Dog("초코")\nd.speak()'
+초코가 멍멍 짖어요
+
+--- [2] 'class Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f"{self.name}가 밥을 먹어요")\n\n    def speak(self):\n        print(f"{self.name}가 야옹 울어요")\n\nc = Cat("나비")\nc.speak()'
+나비가 야옹 울어요
+
+=== 2. 클래스 변수
+--- [1] 'class Product:\n    shop = "우리 문구 1호점"\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a.shop)\nprint(b.shop)\nprint(Product.shop)'
+우리 문구 1호점
+우리 문구 1호점
+우리 문구 1호점
+
+--- [2] 'Product.shop = "우리 문구 2호점"\nprint(a.shop)\nprint(b.shop)'
+우리 문구 2호점
+우리 문구 2호점
+
+--- [3] 'class Product:\n    count = 0\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        Product.count = Product.count + 1\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nc = Product("자", 1500)\nprint(Product.count)'
+3
+
+=== 3. 상속
+--- [1] 'class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f"{self.name}가 밥을 먹어요")\n\n    def speak(self):\n        print(f"{self.name}가 소리를 내요")\n'
+--- [2] 'class Dog(Animal):\n    pass\n\nd = Dog("초코")\nd.eat()\nd.speak()'
+초코가 밥을 먹어요
+초코가 소리를 내요
+
+--- [3] 'class Dog(Animal):\n    def fetch(self):\n        print(f"{self.name}가 공을 물어 와요")\n\na = Animal("하마")\nd = Dog("초코")\nd.eat()\nd.fetch()'
+초코가 밥을 먹어요
+초코가 공을 물어 와요
+
+--- [4] 'a.fetch()'
+AttributeError: 'Animal' object has no attribute 'fetch'
+--- [5] 'class Dog(Animal):\n    def speak(self):\n        print(f"{self.name}가 멍멍 짖어요")\n\nd = Dog("초코")\nd.speak()'
+초코가 멍멍 짖어요
+
+--- [6] 'class Cat(Animal):\n    def speak(self):\n        print(f"{self.name}가 야옹 울어요")\n\nc = Cat("나비")\nc.speak()'
+나비가 야옹 울어요
+
+--- [7] 'a.speak()'
+하마가 소리를 내요
+
+--- [8] 'class Dog(Animal):\n    def eat(self):\n        super().eat()\n        print(f"{self.name}가 꼬리를 흔들어요")\n\nd = Dog("초코")\nd.eat()'
+초코가 밥을 먹어요
+초코가 꼬리를 흔들어요
+
+--- [9] 'class Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n    def speak(self):\n        print(f"{self.name}가 멍멍 짖어요")\n\nd = Dog("초코", "푸들")\nprint(d.name, d.breed)\nd.speak()'
+초코 푸들
+초코가 멍멍 짖어요
+
+--- [10] 'animals = [Dog("초코", "푸들"), Cat("나비"), Animal("하마")]\nfor x in animals:\n    x.speak()'
+초코가 멍멍 짖어요
+나비가 야옹 울어요
+하마가 소리를 내요
+
+--- [11] 'print(isinstance(d, Dog))\nprint(isinstance(d, Animal))\nprint(isinstance(a, Dog))'
+True
+True
+False
+
+=== 5. 오류와 함정 (4파트 비교는 셀 없음)
+--- [1] 'class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f"{self.name}가 밥을 먹어요")\n\n    def speak(self):\n        print(f"{self.name}가 소리를 내요")\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        self.breed = breed\n\nd = Dog("초코", "푸들")\nd.eat()'
+AttributeError: 'Dog' object has no attribute 'name'
+--- [2] 'class Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(self, name)\n        self.breed = breed\n\nd = Dog("초코", "푸들")'
+TypeError: Animal.__init__() takes 2 positional arguments but 3 were given
+--- [3] 'class Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\nd = Dog("초코")'
+TypeError: Dog.__init__() missing 1 required positional argument: 'breed'
+--- [4] 'class Product:\n    shop = "우리 문구 1호점"\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\na.shop = "다른 가게"\nprint(a.shop)\nprint(b.shop)\nprint(Product.shop)'
+다른 가게
+우리 문구 1호점
+우리 문구 1호점
+
+--- [5] 'class Product:\n    count = 0\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        self.count = self.count + 1\n\na = Product("연필", 1000)\nb = Product("지우개", 1200)\nprint(a.count, b.count)\nprint(Product.count)'
+1 1
+0
+
+--- [6] 'class Dog(Anmal):\n    pass'
+NameError: name 'Anmal' is not defined
+=== 6. 실습
+--- [1] 'class Member:\n    shop = "우리 문구"\n    goal = 10\n\n    def __init__(self, name):\n        self.name = name\n        self.points = 0\n\n    def add(self):\n        self.points = self.points + 1\n\n    def __str__(self):\n        left = Member.goal - self.points\n        return f"[{Member.shop}] {self.name}: 적립 {self.points}점, {left}점 남음"\n\nclass VipMember(Member):\n    def add(self):\n        self.points = self.points + 2'
+--- [2] 'kim = Member("kim")\nlee = VipMember("lee")\nkim.add()\nkim.add()\nlee.add()\nlee.add()\nprint(kim)\nprint(lee)'
+[우리 문구] kim: 적립 2점, 8점 남음
+[우리 문구] lee: 적립 4점, 6점 남음
+
+--- [3] 'class Product:\n    count = 0\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        Product.count = Product.count + 1\n\n    def __str__(self):\n        return f"{self.name} {self.price:,}원"\n\nclass BundleProduct(Product):\n    def __init__(self, name, price, qty):\n        super().__init__(name, price)\n        self.qty = qty\n\n    def __str__(self):\n        return f"묶음 {self.name} {self.qty}개 {self.price * self.qty:,}원"'
+--- [4] 'products = [Product("연필", 1000), BundleProduct("연필", 300, 5),\n            Product("지우개", 1200), BundleProduct("지우개", 400, 5)]\nfor product in products:\n    print(product)\nprint("만든 상품:", Product.count)\nprint([product.name for product in products if isinstance(product, BundleProduct)])'
+연필 1,000원
+묶음 연필 5개 1,500원
+지우개 1,200원
+묶음 지우개 5개 2,000원
+만든 상품: 4
+['연필', '지우개']
+
+=== 눌러 보기 (메서드 찾기 장의 출력)
+--- [1] 'class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f"{self.name}가 밥을 먹어요")\n\n    def speak(self):\n        print(f"{self.name}가 소리를 내요")\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n    def speak(self):\n        print(f"{self.name}가 멍멍 짖어요")\n\n    def fetch(self):\n        print(f"{self.name}가 공을 물어 와요")\n\na = Animal("하마")\nd = Dog("초코", "푸들")'
+--- [2] 'a.speak()'
+하마가 소리를 내요
+
+--- [3] 'd.speak()'
+초코가 멍멍 짖어요
+
+--- [4] 'a.eat()'
+하마가 밥을 먹어요
+
+--- [5] 'd.eat()'
+초코가 밥을 먹어요
+
+--- [6] 'a.fetch()'
+AttributeError: 'Animal' object has no attribute 'fetch'
+--- [7] 'd.fetch()'
+초코가 공을 물어 와요
+
+--- [8] 'print(a.breed)'
+AttributeError: 'Animal' object has no attribute 'breed'
+--- [9] 'print(d.breed)'
+푸들
+
+--- [10] 'print(a.name)'
+하마
+
+--- [11] 'print(d.name)'
+초코
+

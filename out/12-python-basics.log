@@ -1,0 +1,285 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-12-python-basics/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 266ms
+Downloading jedi (4.7MiB)
+Downloading pygments (1.2MiB)
+Downloading debugpy (3.8MiB)
+ Downloaded pygments
+ Downloaded debugpy
+ Downloaded jedi
+Prepared 29 packages in 304ms
+Installed 29 packages in 755ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 0. 왜 필요한가
+--- [1] 'print(4500 * 2 + 5000)'
+14000
+
+--- [2] 'print(20000 - (4500 * 2 + 5000))'
+6000
+
+=== 1. 변수 할당
+--- [1] 'age = 25'
+--- [2] 'age'
+25
+--- [3] 'print(age)\nprint("나이:", age)'
+25
+나이: 25
+
+--- [4] 'age = 26\nage'
+26
+--- [5] 'age = age + 1\nage'
+27
+--- [6] 'user_name = "kim"\nage\nuser_name'
+'kim'
+--- [7] 'print(age)\nprint(user_name)'
+27
+kim
+
+--- [8] 'Age'
+NameError: name 'Age' is not defined
+=== 2. 변수 타입
+--- [1] 'age = 25\nheight = 172.5\nuser_name = "kim"\nis_member = False\nprint(type(age))\nprint(type(height))\nprint(type(user_name))\nprint(type(is_member))'
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool'>
+
+--- [2] 'x = 10\nprint(type(x))\nx = "ten"\nprint(type(x))'
+<class 'int'>
+<class 'str'>
+
+--- [3] 'print(type(25))\nprint(type("25"))\nprint(25 + 1)\nprint("25" + "1")'
+<class 'int'>
+<class 'str'>
+26
+251
+
+--- [4] 'print(int("3") + 3)\nprint(str(3) + "3")\nprint(float("3.5"))\nprint(int(3.9))'
+6
+33
+3.5
+3
+
+--- [5] 'int("삼")'
+ValueError: invalid literal for int() with base 10: '삼'
+--- [6] 'int("3.5")'
+ValueError: invalid literal for int() with base 10: '3.5'
+--- [7] 'print(type(7 + 3))\nprint(type(7 + 0.5))\nprint(type(6 / 2))'
+<class 'int'>
+<class 'float'>
+<class 'float'>
+
+=== 3. 사칙연산
+--- [1] 'print(7 + 3)\nprint(7 - 3)\nprint(7 * 3)\nprint(7 / 3)\nprint(6 / 2)'
+10
+4
+21
+2.3333333333333335
+3.0
+
+--- [2] 'print(7 // 3)\nprint(7 % 3)\nprint(2 ** 3)'
+2
+1
+8
+
+--- [3] '2 + 3 * 4'
+14
+--- [4] '(2 + 3) * 4'
+20
+--- [5] 'print(2 ** 3 // 3)\nprint(2 * 3 ** 2)\nprint(-2 ** 2)\nprint((-2) ** 2)'
+2
+18
+-4
+4
+
+--- [6] 'print(10 - 4 + 2)\nprint(8 / 2 * 4)\nprint(7 // 2 * 2)'
+8
+16.0
+6
+
+--- [7] 'print(10 - 2 * 3 ** 2 // 4)'
+6
+
+--- [8] 'print(10 + 2 * 3)\nprint((10 + 2) * 3)\nprint(20 - 10 / 2)\nprint((20 - 10) / 2)\nprint(12 / 3 * 2)\nprint(12 / (3 * 2))\nprint(100 - 30 - 20)\nprint(100 - (30 - 20))'
+16
+36
+15.0
+5.0
+8.0
+2.0
+50
+90
+
+--- [9] 'print(2 ** 2 * 3)\nprint(2 ** (2 * 3))\nprint(17 % 5 * 2)\nprint(17 % (5 * 2))\nprint(3 + 10 // 3)\nprint((3 + 10) // 3)\nprint(-3 ** 2)\nprint((-3) ** 2)'
+12
+64
+4
+7
+6
+4
+-9
+9
+
+--- [10] 'print(7 // 2 ** 2)\nprint(10 % 3 ** 2)\nprint(2 + 3 * 4 ** 2 // 8)\nprint(50 - 5 * 2 ** 3 % 7)'
+1
+1
+8
+45
+
+--- [11] 'score = 0\nscore += 10\nscore += 5\nscore'
+15
+--- [12] '"kim" + "lee"'
+'kimlee'
+--- [13] '"ha" * 3'
+'hahaha'
+--- [14] '"3" + "3"'
+'33'
+--- [15] '"3" + 3'
+TypeError: can only concatenate str (not "int") to str
+--- [16] '10 / 0'
+ZeroDivisionError: division by zero
+--- [1] '2 ** 3 ** 2'
+512
+=== 4. 비교와 논리연산
+--- [1] 'age = 25\nprint(age > 20)\nprint(age < 20)\nprint(age == 25)\nprint(age != 25)\nprint(age >= 25)\nprint(age <= 24)'
+True
+False
+True
+False
+True
+False
+
+--- [2] 'age == 30'
+False
+--- [3] 'age = 30\nage'
+30
+--- [4] 'age = 25\nis_adult = age >= 20\nprint(is_adult)\nprint(type(is_adult))'
+True
+<class 'bool'>
+
+--- [5] 'print(True and True)\nprint(True and False)\nprint(False and True)\nprint(False and False)'
+True
+False
+False
+False
+
+--- [6] 'print(True or True)\nprint(True or False)\nprint(False or True)\nprint(False or False)'
+True
+True
+True
+False
+
+--- [7] 'print(not True)\nprint(not False)'
+False
+True
+
+--- [8] 'height = 130\nage = 9\nheight >= 120 and age >= 7'
+True
+--- [9] 'height = 110\nheight >= 120 and age >= 7'
+False
+--- [10] '2 + 3 > 4 and not False'
+True
+--- [11] 'age = 25\nage >= 20 and age < 30'
+True
+--- [12] 'is_member = true'
+NameError: name 'true' is not defined
+=== 5. 실제 상황 예제
+--- [1] 'note = 4500\npen = 5000\ntotal = note * 2 + pen\ngift = 20000\nprint("합계:", total)\nprint("잔액:", gift - total)'
+합계: 14000
+잔액: 6000
+
+--- [2] 'note = 4800\ntotal = note * 2 + pen\nprint("합계:", total)\nprint("잔액:", gift - total)'
+합계: 14600
+잔액: 5400
+
+--- [3] 'qty = "3"\ntotal = 4500 * int(qty) + 5000\npeople = 3\nprint("합계:", total)\nprint("한 사람:", total // people)\nprint("남는 돈:", total % people)'
+합계: 18500
+한 사람: 6166
+남는 돈: 2
+
+--- [4] 'qty = "3"\nprint(5000 + qty)'
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+--- [5] 'is_member = False\nhas_coupon = True\ntotal = 18500\nfree_ship = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint("무료 배송:", free_ship)\nprint("할인:", discount)\nprint("비회원:", not is_member)'
+무료 배송: True
+할인: False
+비회원: True
+
+=== 6. 실습 칸에만 있는 셀
+--- [1] 'print(7 // 2)\nprint(-7 // 2)\nprint(7.0 // 2)'
+3
+-4
+3.0
+
+--- [1] 'age = 25\nprint(age = 30)'
+TypeError: print() got an unexpected keyword argument 'age'
+--- [1] 'note = 4500\npen = 5000\ntotal = note * 2 + pen\n\n# 가격이 올랐어요\nnote = 4800\nprint("합계:", total)'
+합계: 14000
+
+--- [2] 'note = 4500\npen = 5000\ntotal = note * 2 + pen\n\n# 가격이 올랐어요\nnote = 4800\ntotal = note * 2 + pen\nprint("합계:", total)'
+합계: 14600
+
+=== 7. 강의 글에만 있는 셀 (README, site의 PythonBasics.tsx)
+--- [1] 'print(14000 * 1.1)\nprint(14000 * 110 // 100)'
+15400.000000000002
+15400
+
+--- [1] 'print(int(10500 * 0.7))\nprint(10500 * 70 // 100)'
+7349
+7350
+
+--- [1] 'price = 4500\nqty = 3\nsupply = price * qty\nvat = supply * 10 // 100\ntotal = supply + vat\npeople = 4\nprint("부가세:", vat)\nprint("합계:", total)\nprint("한 사람:", total // people)\nprint("남는 돈:", total % people)'
+부가세: 1350
+합계: 14850
+한 사람: 3712
+남는 돈: 2
+
+--- [1] 'qty = "12"\nprint(qty * 3)'
+121212
+
+--- [1] 'print(int("06236"))'
+6236
+
+--- [1] 'is_member = False\nhas_coupon = True\ntotal = 18500\nprint("무료 배송:", total >= 15000 and has_coupon)\nprint("할인:", is_member or total >= 50000)'
+무료 배송: True
+할인: False
+

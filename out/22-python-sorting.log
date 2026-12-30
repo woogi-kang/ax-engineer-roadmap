@@ -1,0 +1,176 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-22-python-sorting/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 4ms
+Installed 29 packages in 269ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 1. 왜 필요한가
+--- [1] 'sales = {"note": 12, "pen": 30, "stamp": 8, "scissors": 15}\nprint(sorted(sales))\nprint(max(sales))'
+['note', 'pen', 'scissors', 'stamp']
+stamp
+
+--- [2] 'names = ["pen", "scissors", "note"]\nprint(sorted(names))\nprint(sorted(names, key=len))\nprint(max(sales, key=sales.get))'
+['note', 'pen', 'scissors']
+['pen', 'note', 'scissors']
+pen
+
+=== 2. sorted와 sort, key
+--- [1] 'prices = [6500, 4500, 5000]\na = sorted(prices)\nprint(a)\nprint(prices)\nprices.sort()\nprint(prices)'
+[4500, 5000, 6500]
+[6500, 4500, 5000]
+[4500, 5000, 6500]
+
+--- [2] 'prices = [6500, 4500, 5000]\nprices = prices.sort()\nprint(prices)'
+None
+
+--- [3] 'prices = [6500, 4500, 5000]\nprint(sorted(prices, reverse=True))\nprices.sort(reverse=True)\nprint(prices)'
+[6500, 5000, 4500]
+[6500, 5000, 4500]
+
+--- [4] 'print(sorted(["Pen", "stamp", "Scissors", "note"]))\nprint(sorted(["볼펜", "스프링노트", "가위"]))\nprint(sorted(["10", "9", "100"]))'
+['Pen', 'Scissors', 'note', 'stamp']
+['가위', '볼펜', '스프링노트']
+['10', '100', '9']
+
+--- [5] 'names = ["pen", "scissors", "note", "case"]\nprint(list(map(len, names)))\nprint(sorted(names, key=len))\nprint(sorted(names, key=len, reverse=True))'
+[3, 8, 4, 4]
+['pen', 'note', 'case', 'scissors']
+['scissors', 'note', 'case', 'pen']
+
+--- [6] 'print("Pen".lower())\nprint(sorted(["Pen", "stamp", "Scissors", "note"], key=str.lower))\nprint(sorted(["10", "9", "100"], key=int))'
+pen
+['note', 'Pen', 'Scissors', 'stamp']
+['9', '10', '100']
+
+=== 3. 튜플과 딕셔너리 정렬
+--- [1] 'products = [("pen", 5000), ("marker", 6500), ("note", 4500), ("marker", 6000)]\nprint(sorted(products))'
+[('marker', 6000), ('marker', 6500), ('note', 4500), ('pen', 5000)]
+
+--- [2] 'products = [("pen", 5000), ("marker", 6500), ("note", 4500)]\nprint(sorted(products, key=lambda m: m[1]))\nprint(sorted(products, key=lambda m: m[1], reverse=True))'
+[('note', 4500), ('pen', 5000), ('marker', 6500)]
+[('marker', 6500), ('pen', 5000), ('note', 4500)]
+
+--- [3] 'sales = [("pen", 30), ("marker", 8), ("note", 30), ("scissors", 15)]\nprint(sorted(sales, key=lambda m: m[1], reverse=True))\nprint(list(map(lambda m: (-m[1], m[0]), sales)))\nprint(sorted(sales, key=lambda m: (-m[1], m[0])))'
+[('pen', 30), ('note', 30), ('scissors', 15), ('marker', 8)]
+[(-30, 'pen'), (-8, 'marker'), (-30, 'note'), (-15, 'scissors')]
+[('note', 30), ('pen', 30), ('scissors', 15), ('marker', 8)]
+
+--- [4] 'sales = {"note": 12, "pen": 30, "stamp": 8, "scissors": 15}\nprint(sorted(sales))\nprint(sorted(sales.values()))\nprint(sorted(sales.items()))'
+['note', 'pen', 'scissors', 'stamp']
+[8, 12, 15, 30]
+[('note', 12), ('pen', 30), ('scissors', 15), ('stamp', 8)]
+
+--- [5] 'rank = sorted(sales.items(), key=lambda kv: kv[1], reverse=True)\nprint(rank)\nfor name, n in rank:\n    print(f"{name:<9}{n:>3}개")'
+[('pen', 30), ('scissors', 15), ('note', 12), ('stamp', 8)]
+pen       30개
+scissors  15개
+note      12개
+stamp      8개
+
+--- [6] 'print(sales.get("pen"))\nprint(sorted(sales, key=sales.get))\nprint(sorted(sales, key=sales.get, reverse=True))'
+30
+['stamp', 'note', 'scissors', 'pen']
+['pen', 'scissors', 'note', 'stamp']
+
+=== 4. max와 min
+--- [1] 'prices = [4500, 5000, 6500, 3000]\nprint(max(prices), min(prices))\nnames = ["pen", "scissors", "stamp"]\nprint(max(names), min(names))\nprint(max(names, key=len))'
+6500 3000
+stamp pen
+scissors
+
+--- [2] 'sales = {"note": 12, "pen": 30, "stamp": 8, "scissors": 15}\nprint(max(sales))\nprint(max(sales, key=sales.get))\nprint(min(sales, key=sales.get))\nprint(max(sales.items(), key=lambda kv: kv[1]))'
+stamp
+pen
+stamp
+('pen', 30)
+
+--- [3] 'print(max([]))'
+ValueError: max() iterable argument is empty
+--- [4] 'big = list(filter(lambda p: p > 10000, prices))\nprint(big)\nprint(max(big, default=0))'
+[]
+0
+
+--- [5] 'print(sum(sales.values()), len(sales))\nprint(sum(sales.values()) / len(sales))\ntop3 = sorted(sales, key=sales.get, reverse=True)[:3]\nprint(top3)'
+65 4
+16.25
+['pen', 'scissors', 'note']
+
+=== 5. 오류와 함정
+--- [1] 'print(sorted([4500, "5000", 6500]))'
+TypeError: '<' not supported between instances of 'str' and 'int'
+--- [2] 'print(sorted([4500, "5000", 6500], key=int))'
+[4500, '5000', 6500]
+
+--- [3] 'print(sorted(["pen", "scissors"], key=len()))'
+TypeError: len() takes exactly one argument (0 given)
+--- [4] 'sales = {"note": 12, "pen": 30, "stamp": 8, "scissors": 15}\nprint(sorted(sales, key=sales.get()))'
+TypeError: get expected at least 1 argument, got 0
+--- [5] 'print(sorted(sales.items(), key=kv[1]))'
+NameError: name 'kv' is not defined
+--- [6] 'print(sorted(sales, sales.get))'
+TypeError: sorted expected 1 argument, got 2
+=== 6. 실습
+--- [1] 'sales = {"note": 12, "pen": 30, "stamp": 8, "tape": 15, "scissors": 15}\nrank = sorted(sales.items(), key=lambda kv: (-kv[1], kv[0]))\nfor i, kv in enumerate(rank[:3], 1):\n    print(f"{i}위 {kv[0]:<9}{kv[1]:>3}개")'
+1위 pen       30개
+2위 scissors  15개
+3위 tape      15개
+
+--- [2] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}\nhi = max(prices, key=prices.get)\nlo = min(prices, key=prices.get)\nprint(f"가장 비싼 상품 {hi} {prices[hi]:,}원")\nprint(f"가장 싼 상품 {lo} {prices[lo]:,}원")\nfor name in sorted(prices, key=prices.get):\n    print(f"{name:<9}{prices[name]:>6,}원")'
+가장 비싼 상품 stamp 6,500원
+가장 싼 상품 scissors 4,000원
+scissors  4,000원
+note      4,500원
+pen       5,000원
+stamp     6,500원
+
+--- [3] 'names = ["note", "scissors", "pen", "case", "stamp"]\nprint(sorted(names, key=len))\nprint(sorted(names, key=lambda n: (len(n), n)))'
+['pen', 'note', 'case', 'stamp', 'scissors']
+['pen', 'case', 'note', 'stamp', 'scissors']
+
+--- [4] 'scores = [("kim", 92), ("lee", 78), ("park", 85), ("choi", 59)]\nranked = sorted(scores, key=lambda s: s[1], reverse=True)\nfor name, score in ranked:\n    print(f"{name:<5}{score:>3}")\nprint("1등:", max(scores, key=lambda s: s[1])[0])\nprint("평균:", sum(map(lambda s: s[1], scores)) / len(scores))'
+kim   92
+park  85
+lee   78
+choi  59
+1등: kim
+평균: 78.5
+

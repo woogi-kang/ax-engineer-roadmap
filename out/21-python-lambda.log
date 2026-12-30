@@ -1,0 +1,170 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-21-python-lambda/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 10ms
+Installed 29 packages in 531ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 1. 왜 필요한가
+--- [1] 'prices = [4500, 5000, 6500]\nup = []\nfor p in prices:\n    up.append(p + 500)\nprint(up)\ndown = []\nfor p in prices:\n    down.append(p - 500)\nprint(down)'
+[5000, 5500, 7000]
+[4000, 4500, 6000]
+
+--- [2] 'print(list(map(lambda p: p + 500, prices)))\nprint(list(filter(lambda p: p >= 5000, prices)))'
+[5000, 5500, 7000]
+[5000, 6500]
+
+--- [3] 'numbers = [1, 2, 3]\nprint(list(map(lambda x: x + 10, numbers)))'
+[11, 12, 13]
+
+=== 2. 함수를 값처럼, lambda
+--- [1] 'def add10(x):\n    return x + 10\n\nplus = add10\nprint(plus(5))\nprint(add10)'
+15
+<function add10 at 0x7f31b4225170>
+
+--- [2] 'def double(x):\n    return x * 2\n\ndef apply(f, x):\n    return f(x)\n\nprint(apply(add10, 5))\nprint(apply(double, 5))'
+15
+10
+
+--- [3] 'add10 = lambda x: x + 10\nprint(add10(5))\nprint(add10)'
+15
+<function <lambda> at 0x7f31b4226610>
+
+--- [4] 'print(apply(lambda x: x * 3, 5))'
+15
+
+--- [5] 'price_of = lambda price, qty: price * qty\nprint(price_of(4500, 2))\nlabel = lambda p: "비쌈" if p >= 5000 else "보통"\nprint(label(6500), label(4500))'
+9000
+비쌈 보통
+
+=== 3. map
+--- [1] 'prices = [4500, 5000, 6500]\n\ndef add500(p):\n    return p + 500\n\nprint(list(map(add500, prices)))\nprint(list(map(lambda p: p + 500, prices)))\nprint(prices)'
+[5000, 5500, 7000]
+[5000, 5500, 7000]
+[4500, 5000, 6500]
+
+--- [2] 'm = map(lambda p: p + 500, prices)\nprint(m)\nprint(list(m))'
+<map object at 0x7f8e584fc2c0>
+[5000, 5500, 7000]
+
+--- [3] 'for p in map(lambda p: p + 500, prices):\n    print(p)'
+5000
+5500
+7000
+
+--- [4] 'print(list(map(str, prices)))\nprint(", ".join(map(str, prices)))\nprint(list(map(int, ["3", "1", "2"])))\nprint(list(map(len, ["note", "pen", "scissors"])))'
+['4500', '5000', '6500']
+4500, 5000, 6500
+[3, 1, 2]
+[4, 3, 8]
+
+=== 4. filter
+--- [1] 'prices = [4500, 5000, 6500, 3000]\nbig = []\nfor p in prices:\n    if p >= 5000:\n        big.append(p)\nprint(big)\nprint(list(filter(lambda p: p >= 5000, prices)))'
+[5000, 6500]
+[5000, 6500]
+
+--- [2] 'check = lambda p: p >= 5000\nprint(check(4500), check(5000))\nprint(check(6500), check(3000))'
+False True
+True False
+
+--- [3] 'stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 0}\nprint(list(filter(lambda name: stock[name] > 0, stock)))'
+['note', 'stamp']
+
+--- [4] 'big = list(filter(lambda p: p >= 5000, prices))\nprint(big)\nprint(list(map(lambda p: p * 9 // 10, big)))\nprint(list(map(lambda p: p * 9 // 10, filter(lambda p: p >= 5000, prices))))'
+[5000, 6500]
+[4500, 5850]
+[4500, 5850]
+
+=== 5. 오류와 함정
+--- [1] 'doubled = map(lambda x: x * 2, [1, 2, 3])\nprint(doubled[0])'
+TypeError: 'map' object is not subscriptable
+--- [2] 'print(len(doubled))'
+TypeError: object of type 'map' has no len()
+--- [3] 'doubled = list(map(lambda x: x * 2, [1, 2, 3]))\nprint(doubled[0])\nprint(len(doubled))'
+2
+3
+
+--- [4] 'm = map(lambda p: p + 500, [4500, 5000])\nprint(list(m))\nprint(list(m))'
+[5000, 5500]
+[]
+
+--- [5] 'm = map(lambda p: p + 500, [4500, 5000])\nups = list(m)\nprint(ups)\nprint(ups)'
+[5000, 5500]
+[5000, 5500]
+
+--- [6] 'def add10(x):\n    return x + 10\n\nprint(list(map(add10(), [1, 2, 3])))'
+TypeError: add10() missing 1 required positional argument: 'x'
+--- [7] 'add10 = lambda x: return x + 10'
+SyntaxError: invalid syntax (2674514761.py, line 1)
+--- [8] 'label = lambda p: "비쌈" if p >= 6000 else ("보통" if p >= 4500 else "쌈")\nprint(label(6500), label(5000), label(3000))'
+비쌈 보통 쌈
+
+--- [9] 'def label(p):\n    if p >= 6000:\n        return "비쌈"\n    elif p >= 4500:\n        return "보통"\n    return "쌈"\n\nprint(label(6500), label(5000), label(3000))'
+비쌈 보통 쌈
+
+=== 6. 실습
+--- [1] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\nprint(list(map(lambda name: prices[name] * 11 // 10, prices)))\n\ndef line(name):\n    new = prices[name] * 11 // 10\n    return f"{name:<7}{prices[name]:>6,}원 → {new:>6,}원"\n\nprint("\\n".join(map(line, prices)))'
+[4950, 5500, 7150]
+note    4,500원 →  4,950원
+pen     5,000원 →  5,500원
+stamp   6,500원 →  7,150원
+
+--- [2] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}\nstock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 5}\nprint(list(filter(lambda name: stock[name] > 0, prices)))\nprint(list(filter(lambda name: stock[name] > 0 and prices[name] < 5000, prices)))'
+['note', 'stamp', 'scissors']
+['note', 'scissors']
+
+--- [3] 'orders = [("kim", "pen", 2), ("lee", "stamp", 1), ("park", "note", 3), ("kim", "scissors", 1)]\nmany = list(filter(lambda o: o[2] >= 2, orders))\nprint(many)\nprint(list(map(lambda o: o[0], many)))\nprint(sum(map(lambda o: o[2], orders)))'
+[('kim', 'pen', 2), ('park', 'note', 3)]
+['kim', 'park']
+7
+
+=== 7. README의 실무 상황과 실무 예제 (슬라이드에는 없어요)
+--- [1] 'prices = [4500, 5000, 6500]\nup = []\nfor p in prices:\n    up.append(p + 500)\ndown = []\nfor p in prices:\n    up.append(p - 500)\nprint(up)\nprint(down)'
+[5000, 5500, 7000, 4000, 4500, 6000]
+[]
+
+--- [2] 'names = ["note", "pen", "stamp"]\nprices = [4500, 5000, 6500]\nprint(list(map(lambda n: f"[우리 문구] {n}", names)))\nprint(list(map(lambda p: f"{p:,}원", prices)))'
+['[우리 문구] note', '[우리 문구] pen', '[우리 문구] stamp']
+['4,500원', '5,000원', '6,500원']
+
+--- [3] 'add10 = lambda x: x + 10\nprint(add10.__name__)'
+<lambda>
+

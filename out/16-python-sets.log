@@ -1,0 +1,217 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-16-python-sets/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 11ms
+Installed 29 packages in 158ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 1. 집합이 뭔가요
+--- [1] 'orders = ["pen", "note", "pen", "stamp", "note"]\nprint(orders)\nprint(len(orders))'
+['pen', 'note', 'pen', 'stamp', 'note']
+5
+
+--- [2] 'nums = [3, 1, 3, 2, 1]\nprint(nums)\nprint(set(nums))'
+[3, 1, 3, 2, 1]
+{1, 2, 3}
+
+--- [3] 'nums = {3, 1, 2, 3}\nprint(nums)\nprint(type(nums))\nprint(len(nums))'
+{1, 2, 3}
+<class 'set'>
+3
+
+--- [4] 'products = {"pen", "note", "stamp"}\nprint(products)\nprint(sorted(products))'
+{'pen', 'stamp', 'note'}
+['note', 'pen', 'stamp']
+
+--- [5] 'kinds = set(orders)\nprint(kinds)\nprint(len(orders), len(kinds))\nprint(sorted(kinds))'
+{'pen', 'stamp', 'note'}
+5 3
+['note', 'pen', 'stamp']
+
+--- [6] 'kinds = set()\nfor o in orders:\n    kinds.add(o)\nprint(sorted(kinds))'
+['note', 'pen', 'stamp']
+
+--- [7] 'a = {}\nprint(type(a))\nb = set()\nprint(type(b))\nprint(b)\nprint(len(b))'
+<class 'dict'>
+<class 'set'>
+set()
+0
+
+--- [8] 'cart = {}\ncart.add("note")'
+AttributeError: 'dict' object has no attribute 'add'
+--- [9] 'ok = {1, "kim", (2, 3)}\nprint(len(ok))'
+3
+
+--- [10] 'bad = {[1, 2], 3}'
+TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+--- [11] 'd = {[1, 2]: "a"}'
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
+=== 1b. 같은 셀을 새 커널에서
+--- [1] 'products = {"pen", "note", "stamp"}\nprint(products)\nprint(sorted(products))'
+{'stamp', 'pen', 'note'}
+['note', 'pen', 'stamp']
+
+=== 2. 바꾸고 확인하기
+--- [1] 'products = {"pen", "note", "stamp"}\nproducts.add("scissors")\nprint(products)\nproducts.add("note")\nprint(products)\nprint(len(products))'
+{'scissors', 'pen', 'stamp', 'note'}
+{'scissors', 'pen', 'stamp', 'note'}
+4
+
+--- [2] 'products.remove("pen")\nprint(products)'
+{'scissors', 'stamp', 'note'}
+
+--- [3] 'products.remove("tape")'
+KeyError: 'tape'
+--- [4] 'products.discard("tape")\nproducts.discard("scissors")\nprint(products)'
+{'stamp', 'note'}
+
+--- [5] 'products.update(["tape", "scissors", "note"])\nprint(products)\nprint(len(products))'
+{'scissors', 'note', 'stamp', 'tape'}
+4
+
+--- [6] 'one = products.pop()\nprint(one)\nprint(products)\nnums = [10, 20, 30]\nprint(nums.pop())'
+scissors
+{'note', 'stamp', 'tape'}
+30
+
+--- [7] 'products.clear()\nprint(products)\nprint(len(products))'
+set()
+0
+
+--- [8] 'products = {"pen", "note", "stamp"}\nprint("pen" in products)\nprint("scissors" in products)\nprint("scissors" not in products)'
+True
+False
+True
+
+--- [9] 'products[0]'
+TypeError: 'set' object is not subscriptable
+--- [10] 'print(sorted(products))\nprint(sorted(products)[0])\nprint(list(products))'
+['note', 'pen', 'stamp']
+note
+['pen', 'stamp', 'note']
+
+--- [11] 'products.sort()'
+AttributeError: 'set' object has no attribute 'sort'
+--- [12] 'nums = {30, 10, 20}\nprint(sorted(nums))\nprint(sorted(nums, reverse=True))\nprint(sorted(products, reverse=True))\nprint(type(sorted(products)))\nprint(products)'
+[10, 20, 30]
+[30, 20, 10]
+['stamp', 'pen', 'note']
+<class 'list'>
+{'pen', 'stamp', 'note'}
+
+--- [13] 'orders = ["tape", "stamp", "tape",\n          "note", "stamp"]\nprint(sorted(set(orders)))'
+['note', 'stamp', 'tape']
+
+--- [14] 'for name in products:\n    print(name)'
+pen
+stamp
+note
+
+--- [15] 'for name in sorted(products):\n    print(name)'
+note
+pen
+stamp
+
+=== 3. 집합 연산
+--- [1] 'a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a | b)\nprint(a.union(b))'
+{1, 2, 3, 4, 5, 6}
+{1, 2, 3, 4, 5, 6}
+
+--- [2] 'print(a & b)\nprint(a.intersection(b))'
+{3, 4}
+{3, 4}
+
+--- [3] 'print(a - b)\nprint(b - a)\nprint(a.difference(b))'
+{1, 2}
+{5, 6}
+{1, 2}
+
+--- [4] 'c = a | b\nprint(a, b)\nprint(len(c), len(a & b))'
+{1, 2, 3, 4} {3, 4, 5, 6}
+6 2
+
+--- [5] 'c = set(a)\nfor x in b:\n    c.add(x)\nprint(c)'
+{1, 2, 3, 4, 5, 6}
+
+=== 4. 비교와 오류
+--- [1] 'print(set("banana"))\nprint(len(set("banana")))\nprint(set(["banana"]))\nprint({"banana"})'
+{'b', 'a', 'n'}
+3
+{'banana'}
+{'banana'}
+
+=== 5. 실습
+--- [1] 'orders = ["note", "pen", "note", "stamp",\n          "note", "pen", "scissors"]\nkinds = set(orders)\nprint(f"주문 {len(orders)}개, 상품 {len(kinds)}가지")\nfor name in sorted(kinds):\n    print(name, orders.count(name))'
+주문 7개, 상품 4가지
+note 3
+pen 2
+scissors 1
+stamp 1
+
+--- [2] 'python_class = {"kim", "lee", "park", "choi"}\ndata_class = {"park", "choi", "jung", "kang"}\nboth = python_class & data_class\nprint(sorted(both))\nprint(sorted(python_class - data_class))\nprint(sorted(data_class - python_class))\nprint(f"모두 {len(python_class | data_class)}명")'
+['choi', 'park']
+['kim', 'lee']
+['jung', 'kang']
+모두 6명
+
+--- [3] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\norders = ["note", "scissors", "stamp", "tape", "note"]\nprint(set(prices))\nprint(sorted(set(orders) - set(prices)))\nprint(sorted(set(orders) & set(prices)))'
+{'pen', 'stamp', 'note'}
+['scissors', 'tape']
+['note', 'stamp']
+
+--- [4] 'total = 0\nfor name in sorted(set(orders) & set(prices)):\n    qty = orders.count(name)\n    print(f"{name:<8}{qty}개 {prices[name] * qty:>7,}원")\n    total += prices[name] * qty\nprint(f"합계 {total:,}원")'
+note    2개   9,000원
+stamp   1개   6,500원
+합계 15,500원
+
+=== 참고 (if, 읽기만)
+--- [1] 'orders = ["pen", "note", "pen", "stamp", "note"]\nkinds = []\nfor o in orders:\n    if o not in kinds:\n        kinds.append(o)\nprint(kinds)'
+['pen', 'note', 'stamp']
+
+--- [2] 'a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nboth = set()\nfor x in a:\n    if x in b:\n        both.add(x)\nprint(both)'
+{3, 4}
+
+--- [3] 'only_a = set()\nfor x in a:\n    if x not in b:\n        only_a.add(x)\nprint(only_a)'
+{1, 2}
+
+--- [4] 'products = {"note", "stamp"}\nif "tape" in products:\n    products.remove("tape")\nprint(sorted(products))'
+['note', 'stamp']
+

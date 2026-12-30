@@ -1,0 +1,173 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-20-python-scope/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 6ms
+Installed 29 packages in 238ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 1. 왜 필요한가
+--- [1] 'def order(product_name, size):\n    print(f"{product_name} {size} 사이즈")\n\norder("note", "A5")\norder("file", "A5")\norder("memo", "A5")'
+note A5 사이즈
+file A5 사이즈
+memo A5 사이즈
+
+--- [2] 'order("note")'
+TypeError: order() missing 1 required positional argument: 'size'
+--- [3] 'def calc():\n    total = 4500 * 2\n\ncalc()\nprint(total)'
+NameError: name 'total' is not defined
+--- [4] 'def order(product_name, size="A5"):\n    print(f"{product_name} {size} 사이즈")\n\norder("note")\norder("note", "A4")'
+note A5 사이즈
+note A4 사이즈
+
+=== 2. 기본값과 키워드 인자
+--- [1] 'def order(product_name, size="A5", qty=1):\n    print(f"{product_name} {size} {qty}개")\n\norder("note")\norder("note", "A4")\norder("note", "A4", 2)\norder("note", qty=3)'
+note A5 1개
+note A4 1개
+note A4 2개
+note A5 3개
+
+--- [2] 'order(size="A4", product_name="memo")\norder("memo", qty=2, size="A6")'
+memo A4 1개
+memo A6 2개
+
+--- [3] 'def order(size="A5", product_name):\n    print(product_name, size)'
+SyntaxError: parameter without a default follows parameter with a default (3745399537.py, line 1)
+--- [4] 'order(size="A4", "memo")'
+SyntaxError: positional argument follows keyword argument (707021550.py, line 1)
+--- [5] 'print("note", "pen", sep=" / ")\nprint("note", end=" ")\nprint("pen")\nprint(sorted([5000, 4500, 6500], reverse=True))'
+note / pen
+note pen
+[6500, 5000, 4500]
+
+=== 3. 지역 변수
+--- [1] 'def calc():\n    total = 4500 * 2\n    print("안:", total)\n\ncalc()\nprint("밖:", total)'
+안: 9000
+
+NameError: name 'total' is not defined
+--- [2] 'def greet(name):\n    print(f"{name}님, 어서 오세요")\n\ngreet("kim")\nprint(name)'
+kim님, 어서 오세요
+
+NameError: name 'name' is not defined
+--- [3] 'def add_order():\n    count = 0\n    count += 1\n    print("주문", count)\n\nadd_order()\nadd_order()\nadd_order()'
+주문 1
+주문 1
+주문 1
+
+=== 4. 전역 변수
+--- [1] 'shop = "우리 문구"\n\ndef hello():\n    print(f"{shop}에 어서 오세요")\n\nhello()'
+우리 문구에 어서 오세요
+
+--- [2] 'price = 4500\n\ndef set_price():\n    price = 5000\n    print("안:", price)\n\nset_price()\nprint("밖:", price)'
+안: 5000
+밖: 4500
+
+--- [3] 'count = 0\n\ndef visit():\n    count = count + 1\n\nvisit()'
+UnboundLocalError: cannot access local variable 'count' where it is not associated with a value
+--- [4] 'count = 0\n\ndef visit():\n    global count\n    count = count + 1\n\nvisit()\nvisit()\nvisit()\nprint(count)'
+3
+
+--- [5] 'def visit(count):\n    return count + 1\n\ncount = 0\ncount = visit(count)\ncount = visit(count)\ncount = visit(count)\nprint(count)'
+3
+
+=== 5. 리스트와 딕셔너리 넘기기
+--- [1] 'def add_item(cart, name):\n    cart.append(name)\n\nmy_cart = ["note"]\nadd_item(my_cart, "stamp")\nadd_item(my_cart, "pen")\nprint(my_cart)'
+['note', 'stamp', 'pen']
+
+--- [2] 'def add_one(n):\n    n += 1\n    print("안:", n)\n\nx = 1\nadd_one(x)\nprint("밖:", x)'
+안: 2
+밖: 1
+
+--- [3] 'def sell(stock, name):\n    stock[name] -= 1\n\nstock = {"note": 3, "pen": 1}\nsell(stock, "pen")\nsell(stock, "note")\nprint(stock)'
+{'note': 2, 'pen': 0}
+
+--- [4] 'def with_item(cart, name):\n    new_cart = cart.copy()\n    new_cart.append(name)\n    return new_cart\n\nmy_cart = ["note"]\nbig_cart = with_item(my_cart, "stamp")\nprint(my_cart)\nprint(big_cart)'
+['note']
+['note', 'stamp']
+
+=== 6. 실습
+--- [1] 'def take_order(stock, name, qty=1):\n    if stock[name] < qty:\n        print(f"{name} {qty}개: 재고가 {stock[name]}개뿐이에요")\n        return False\n    stock[name] -= qty\n    print(f"{name} {qty}개 주문 완료")\n    return True\n\nstock = {"note": 3, "pen": 1, "stamp": 2}\ntake_order(stock, "note", 2)\ntake_order(stock, "pen")\ntake_order(stock, "pen")\ntake_order(stock, "stamp", qty=3)\nprint(stock)'
+note 2개 주문 완료
+pen 1개 주문 완료
+pen 1개: 재고가 0개뿐이에요
+stamp 3개: 재고가 2개뿐이에요
+{'note': 1, 'pen': 0, 'stamp': 2}
+
+--- [2] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\n\ndef calc_total(cart, prices):\n    total = 0\n    for name, qty in cart.items():\n        total += prices[name] * qty\n    return total\n\ndef print_order(cart, prices, rate=0):\n    total = calc_total(cart, prices)\n    sale = total * rate // 100\n    for name, qty in cart.items():\n        print(f"{name:<7}{qty}개 {prices[name] * qty:>7,}원")\n    print(f"할인   {rate:>2}% {sale:>7,}원")\n    print(f"결제       {total - sale:>7,}원")'
+--- [3] 'cart1 = {"note": 2, "stamp": 1}\ncart2 = {"pen": 3, "stamp": 2}\nprint_order(cart1, prices)\nprint("---")\nprint_order(cart2, prices, rate=10)'
+note   2개   9,000원
+stamp  1개   6,500원
+할인    0%       0원
+결제        15,500원
+---
+pen    3개  15,000원
+stamp  2개  13,000원
+할인   10%   2,800원
+결제        25,200원
+
+--- [4] 'def add_point(points, name, amount, rate=5):\n    points[name] = points.get(name, 0) + amount * rate // 100\n\npoints = {"kim": 300}\nadd_point(points, "kim", 9000)\nadd_point(points, "lee", 6500)\nadd_point(points, "lee", 10000, rate=10)\nprint(points)'
+{'kim': 750, 'lee': 1325}
+
+=== 7. 실습 칸에만 있는 셀 (하나씩 새 커널)
+--- [1] 'def order(product_name, size="A5", qty=1):\n    print(f"{product_name} {size} {qty}개")\n\norder("note", siz="A4")'
+TypeError: order() got an unexpected keyword argument 'siz'. Did you mean 'size'?
+--- [1] 'def order(product_name, size="A5", qty=1):\n    print(f"{product_name} {size} {qty}개")\n\norder("note", product_name="memo")'
+TypeError: order() got multiple values for argument 'product_name'
+--- [1] 'total = 100\n\ndef calc():\n    total = 4500 * 2\n    print("안:", total)\n\ncalc()\nprint("밖:", total)'
+안: 9000
+밖: 100
+
+--- [1] 'def add_stamp(cart):\n    cart += ["stamp"]\n\ndef change_cart(cart):\n    cart = ["scissors"]\n\nmy_cart = ["note"]\nadd_stamp(my_cart)\nchange_cart(my_cart)\nprint(my_cart)'
+['note', 'stamp']
+
+--- [1] 'def calc():\n    total = 4500 * 2\n\ncalc()\nprint("밖:", total)'
+NameError: name 'total' is not defined
+--- [1] 'def calc():\n    total = 4500 * 2\n    return total\n\ntotal = calc()\nprint("밖:", total)'
+밖: 9000
+
+=== 8. README의 실무 상황 (바깥 total을 바꾸는 함수와 고친 함수)
+--- [1] 'total = 0\n\ndef order_total(prices):\n    global total\n    for price in prices:\n        total += price\n    return total\n\nprint(order_total([4500, 6500]))\nprint(order_total([5000]))'
+11000
+16000
+
+--- [1] 'def order_total(prices):\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\nprint(order_total([4500, 6500]))\nprint(order_total([5000]))'
+11000
+5000
+

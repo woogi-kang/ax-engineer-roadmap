@@ -1,0 +1,198 @@
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+$ uv init --no-package hello-uv
+Initialized project `hello-uv` at `/tmp/demo-17-python-if/hello-uv`
+
+$ cd hello-uv
+
+$ uv add --dev ipykernel
+Using CPython 3.14.4 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 34 packages in 5ms
+Installed 29 packages in 120ms
+ + asttokens==3.0.2
+ + comm==0.2.3
+ + debugpy==1.8.23
+ + executing==2.3.0
+ + ipykernel==7.4.0
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
+ + jupyter-client==8.10.0
+ + jupyter-core==5.9.1
+ + matplotlib-inline==0.2.2
+ + nest-asyncio2==1.7.4
+ + packaging==26.4
+ + parso==0.8.8
+ + pexpect==4.9.0
+ + platformdirs==4.16.0
+ + prompt-toolkit==3.0.53
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pure-eval==0.2.4
+ + pygments==2.21.1
+ + python-dateutil==4.0.0
+ + pyzmq==27.3.0
+ + stack-data==0.6.3
+ + tornado==6.6.2
+ + traitlets==5.16.1
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + wcwidth==0.9.6
+
+Python 3.14.4
+=== 1. 왜 필요한가와 참, 거짓
+--- [1] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\norder = "tape"\nprint(prices[order])'
+KeyError: 'tape'
+--- [2] 'money = 5000\nprice = 4500\nif money >= price:\n    print("주문할 수 있어요")\nprint("다음 고객")'
+주문할 수 있어요
+다음 고객
+
+--- [3] 'print(money >= price)\nprint(money == price)\nprint("tape" in prices)\nprint("tape" not in prices)\nprint(type(money >= price))'
+True
+False
+False
+True
+<class 'bool'>
+
+=== 2. if, else, elif
+--- [1] 'price = 4500\nmoney = 5000\nif money >= price:\n    print("주문할 수 있어요")\nprint("다음 고객")'
+주문할 수 있어요
+다음 고객
+
+--- [2] 'money = 3000\nif money >= price:\n    print("주문할 수 있어요")\nprint("다음 고객")'
+다음 고객
+
+--- [3] 'money = 3000\nif money >= price:\n    print("주문할 수 있어요")\n    print("상품을 보냈어요")\nprint("다음 고객")'
+다음 고객
+
+--- [4] 'money = 3000\nif money >= price:\n    print("주문할 수 있어요")\nprint("상품을 보냈어요")\nprint("다음 고객")'
+상품을 보냈어요
+다음 고객
+
+--- [5] 'money = 3000\nif money >= price:\n    print("주문할 수 있어요")\nelse:\n    print(f"{price - money}원 더 필요해요")'
+1500원 더 필요해요
+
+--- [6] 'total = 12000\nif total >= 20000:\n    print("10% 할인")\nelif total >= 10000:\n    print("5% 할인")\nelse:\n    print("할인 없음")'
+5% 할인
+
+--- [7] 'total = 25000\nif total >= 20000:\n    print("10% 할인")\nelif total >= 10000:\n    print("5% 할인")\nelse:\n    print("할인 없음")'
+10% 할인
+
+--- [8] 'total = 3000\nif total >= 20000:\n    print("10% 할인")\nelif total >= 10000:\n    print("5% 할인")\nelse:\n    print("할인 없음")'
+할인 없음
+
+--- [9] 'total = 25000\nif total >= 10000:\n    print("5% 할인")\nelif total >= 20000:\n    print("10% 할인")\nelse:\n    print("할인 없음")'
+5% 할인
+
+--- [10] 'total = 25000\nif total >= 20000:\n    print("10% 할인")\nif total >= 10000:\n    print("5% 할인")'
+10% 할인
+5% 할인
+
+=== 3. 조건 합치기
+--- [1] 'height = 130\nage = 9\nif height >= 120 and age >= 7:\n    print("탈 수 있어요")\nelse:\n    print("다음에 타요")'
+탈 수 있어요
+
+--- [2] 'height = 110\nif height >= 120 and age >= 7:\n    print("탈 수 있어요")\nelse:\n    print("다음에 타요")'
+다음에 타요
+
+--- [3] 'height = 130\nif height >= 120:\n    if age >= 7:\n        print("탈 수 있어요")'
+탈 수 있어요
+
+--- [4] 'is_member = False\ntotal = 60000\nif is_member or total >= 50000:\n    print("배송비가 무료예요")'
+배송비가 무료예요
+
+--- [5] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\norder = "tape"\nif not order in prices:\n    print("가격표에 없어요")\nif order not in prices:\n    print("가격표에 없어요")'
+가격표에 없어요
+가격표에 없어요
+
+--- [6] 'hour = 14\nif 9 <= hour < 18:\n    print("상담할 수 있어요")\nif hour >= 9 and hour < 18:\n    print("상담할 수 있어요")'
+상담할 수 있어요
+상담할 수 있어요
+
+--- [7] 'hour = 20\nif 9 <= hour < 18:\n    print("상담할 수 있어요")\nelse:\n    print("상담 시간이 끝났어요")'
+상담 시간이 끝났어요
+
+--- [8] 'print(bool(0), bool(4500))\nprint(bool(""), bool("pen"))\nprint(bool([]), bool(["pen"]))\nprint(bool({}), bool(set()))\nprint(bool(None))'
+False True
+False True
+False True
+False False
+False
+
+--- [9] 'orders = []\nif orders:\n    print(len(orders), "개 주문")\nelse:\n    print("아직 주문이 없어요")\nif len(orders) > 0:\n    print(len(orders), "개 주문")\nelse:\n    print("아직 주문이 없어요")'
+아직 주문이 없어요
+아직 주문이 없어요
+
+=== 4. for와 함께, 줄여 쓰기
+--- [1] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\nprice_list = [4500, 5000, 6500, 4000]\ncheap = []\nfor p in price_list:\n    if p <= 5000:\n        cheap.append(p)\nprint(cheap)'
+[4500, 5000, 4000]
+
+--- [2] 'orders = ["note", "pen", "note", "stamp", "scissors", "note"]\nn = 0\nfor o in orders:\n    if o == "note":\n        n += 1\nprint(n)\nprint(orders.count("note"))'
+3
+3
+
+--- [3] 'for name, price in prices.items():\n    if price <= 5000:\n        print(name, price)'
+note 4500
+pen 5000
+
+--- [4] 'total = 12000\nif total >= 10000:\n    msg = "5% 할인"\nelse:\n    msg = "할인 없음"\nprint(msg)\nmsg = "5% 할인" if total >= 10000 else "할인 없음"\nprint(msg)'
+5% 할인
+5% 할인
+
+--- [5] 'if "stampp" in prices:\n    price = prices["stampp"]\nelse:\n    price = 5000\nprint(price)\nprint(prices["stampp"] if "stampp" in prices else 5000)\nprint(prices.get("stampp", 5000))'
+5000
+5000
+5000
+
+--- [6] 'products = {"note", "stamp"}\nif "tape" in products:\n    products.remove("tape")\nprint(sorted(products))\nproducts.discard("tape")\nprint(sorted(products))'
+['note', 'stamp']
+['note', 'stamp']
+
+--- [7] 'orders = ["pen", "note", "pen",\n          "stamp", "note"]\nkinds = []\nfor o in orders:\n    if o not in kinds:\n        kinds.append(o)\nprint(kinds)\nprint(sorted(set(orders)))'
+['pen', 'note', 'stamp']
+['note', 'pen', 'stamp']
+
+=== 5. 자주 나는 오류
+--- [1] 'order = "pen"\nif order = "pen":\n    print("볼펜이에요")'
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='? (3070334552.py, line 2)
+--- [2] 'if order == "pen"\n    print("볼펜이에요")'
+SyntaxError: expected ':' (1301592334.py, line 1)
+--- [3] 'if order == "pen":\nprint("볼펜이에요")'
+IndentationError: expected an indented block after 'if' statement on line 1 (3224683645.py, line 2)
+--- [4] 'if order == "pen":\n    print("볼펜이에요")\n      print("5,000원이에요")'
+IndentationError: unexpected indent (840153621.py, line 3)
+--- [5] 'order = "stamp"\nif order == "note" or "pen":\n    print("할인 상품이에요")\nprint(order == "note" or "pen")'
+할인 상품이에요
+pen
+
+--- [6] 'if order == "note" or order == "pen":\n    print("할인 상품이에요")\nelse:\n    print("할인 상품이 아니에요")\nprint(order in ["note", "pen"])'
+할인 상품이 아니에요
+False
+
+--- [7] 'price = "4500"\nif price >= 4000:\n    print("4000원 넘어요")'
+TypeError: '>=' not supported between instances of 'str' and 'int'
+--- [8] 'if int(price) >= 4000:\n    print("4000원 넘어요")'
+4000원 넘어요
+
+=== 6. 실습
+--- [1] 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\ncart = {"note": 2, "stamp": 1}\ntotal = 0\nfor name, qty in cart.items():\n    total += prices[name] * qty\nif total >= 20000:\n    rate = 10\nelif total >= 10000:\n    rate = 5\nelse:\n    rate = 0\nsale = total * rate // 100\nprint(f"합계 {total:>7,}원")\nprint(f"할인 {sale:>7,}원 ({rate}%)")\nprint(f"결제 {total - sale:>7,}원")'
+합계  15,500원
+할인     775원 (5%)
+결제  14,725원
+
+--- [2] 'scores = [["kim", 92], ["lee", 78], ["park", 85], ["choi", 59]]\nfor name, score in scores:\n    if score >= 90:\n        grade = "A"\n    elif score >= 80:\n        grade = "B"\n    elif score >= 70:\n        grade = "C"\n    else:\n        grade = "F"\n    print(f"{name:<5}{score:>3}  {grade}")'
+kim   92  A
+lee   78  C
+park  85  B
+choi  59  F
+
+--- [3] 'orders = ["note", "scissors", "stamp", "note", "tape"]\ntotal = 0\nskipped = []\nfor o in orders:\n    if o in prices:\n        print(f"{o:<8}{prices[o]:>6,}원")\n        total += prices[o]\n    else:\n        skipped.append(o)\nprint(f"합계 {total:,}원")\nif skipped:\n    print("없는 상품:", skipped)'
+note     4,500원
+stamp    6,500원
+note     4,500원
+합계 15,500원
+없는 상품: ['scissors', 'tape']
+
