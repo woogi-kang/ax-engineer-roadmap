@@ -1,0 +1,186 @@
++ n=189
++ R=/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap
++ T=/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training
+++ ls -d /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/189-fastapi-structure
++ D=/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/189-fastapi-structure
++ cd /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/189-fastapi-structure
++ export ONLY_SHOTS=1
++ ONLY_SHOTS=1
++ export NO_COLOR=1 LC_ALL=C.UTF-8 LANG=C.UTF-8
++ NO_COLOR=1
++ LC_ALL=C.UTF-8
++ LANG=C.UTF-8
++ unset CI GITHUB_ACTIONS
++ export UV=/usr/local/bin/uv UV_PYTHON=3.15.3 NODE=/usr/local/bin/node
++ UV=/usr/local/bin/uv
++ UV_PYTHON=3.15.3
++ NODE=/usr/local/bin/node
++ bash /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/131-fastapi-first/tools/shop-api-steps/make_repo.sh /home/claude/w/shop-api
++ export SHOP_REF=/home/claude/w/shop-api SHOP_API=/home/claude/w/shop-api SHOP_API_REPO=/home/claude/w/shop-api SHOP_REPO=/home/claude/w/shop-api
++ SHOP_REF=/home/claude/w/shop-api
++ SHOP_API=/home/claude/w/shop-api
++ SHOP_API_REPO=/home/claude/w/shop-api
++ SHOP_REPO=/home/claude/w/shop-api
++ export PG_CONTAINER=my-pg PG_PORT=5432 REDIS_CONTAINER=my-redis REDIS_PORT=6379
++ PG_CONTAINER=my-pg
++ PG_PORT=5432
++ REDIS_CONTAINER=my-redis
++ REDIS_PORT=6379
++ case $n in
++ PGD my-pg 5432
++ docker run --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -d postgres:18
+Unable to find image 'postgres:18' locally
+18: Pulling from library/postgres
+88d96af4dbb1: Pulling fs layer
+cbdfa47d949d: Pulling fs layer
+b6c4ca832db2: Pulling fs layer
+1722ddc50835: Pulling fs layer
+873803346d99: Pulling fs layer
+df96906c2f7d: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+387ca713888d: Pulling fs layer
+9c1f5d46005a: Pulling fs layer
+a71e8e796aa0: Pulling fs layer
+88fd012a6f18: Pulling fs layer
+ada86e5bad4b: Pulling fs layer
+88d96af4dbb1: Download complete
+b6c4ca832db2: Download complete
+88fd012a6f18: Download complete
+1722ddc50835: Download complete
+873803346d99: Download complete
+9c1f5d46005a: Download complete
+cbdfa47d949d: Download complete
+df96906c2f7d: Download complete
+387ca713888d: Download complete
+a71e8e796aa0: Download complete
+95e67d9a68c4: Download complete
+2421cef28c0d: Download complete
+6bfeadd4b680: Download complete
+ada86e5bad4b: Download complete
+88d96af4dbb1: Pull complete
+95e67d9a68c4: Pull complete
+88fd012a6f18: Pull complete
+a71e8e796aa0: Pull complete
+873803346d99: Pull complete
+cbdfa47d949d: Pull complete
+9c1f5d46005a: Pull complete
+387ca713888d: Pull complete
+ada86e5bad4b: Pull complete
+b6c4ca832db2: Pull complete
+1722ddc50835: Pull complete
+df96906c2f7d: Pull complete
+Digest: sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
+Status: Downloaded newer image for postgres:18
+145d0be213ab41fa508ac6df7c763da9b0991dc031b2c895290e38f1841f3d80
+++ seq 40
++ for i in $(seq 40)
++ docker exec my-pg pg_isready -h 127.0.0.1 -U postgres
+127.0.0.1:5432 - no response
++ sleep 1
++ for i in $(seq 40)
++ docker exec my-pg pg_isready -h 127.0.0.1 -U postgres
+127.0.0.1:5432 - accepting connections
++ break
++ shift 2
++ db my-pg shop_demo shop_test
++ for b in "${@:2}"
++ docker exec my-pg createdb -U postgres shop_demo
++ for b in "${@:2}"
++ docker exec my-pg createdb -U postgres shop_test
++ RD my-redis 6379
++ docker run --name my-redis -p 6379:6379 -d redis:8
+Unable to find image 'redis:8' locally
+8: Pulling from library/redis
+11ce85efd65c: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+56e4631888c8: Pulling fs layer
+950bdbea42bb: Pulling fs layer
+9a4e1ad9185f: Pulling fs layer
+418502f07e21: Pulling fs layer
+4f4fb700ef54: Already exists
+9a4e1ad9185f: Download complete
+56e4631888c8: Download complete
+418502f07e21: Download complete
+950bdbea42bb: Download complete
+11ce85efd65c: Download complete
+950bdbea42bb: Pull complete
+9cd1bbfe8d01: Download complete
+9a4e1ad9185f: Pull complete
+b71a1c764e7d: Download complete
+4f4fb700ef54: Pull complete
+56e4631888c8: Pull complete
+418502f07e21: Pull complete
+11ce85efd65c: Pull complete
+Digest: sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+Status: Downloaded newer image for redis:8
+50f44c6341348801214fd58478b3bfa27442f6988a9d1b01b139098296cf73e6
++ '[' 189 = 206 ']'
++ npm install --prefix /tmp/pw playwright
++ cd /tmp/pw
++ npx playwright install --with-deps chromium
++ export NODE_PATH=/tmp/pw/node_modules
++ NODE_PATH=/tmp/pw/node_modules
++ python3 tools/demo.py
+{'uv': 'uv 0.14.0 (x86_64-unknown-linux-gnu)', 'python': 'Python 3.15.3', 'curl': 'curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13', 'server': '18.7 (Debian 18.7-1.pgdg13+5)', 'packages': {'fastapi': '0.168.3', 'fastapi-cli': '0.0.34', 'psycopg': '3.3.10', 'pydantic': '2.14.4', 'pydantic-settings': '2.16.4', 'python-dotenv': '1.2.4', 'starlette': '1.11.2', 'uvicorn': '0.58.0'}}
+NameError: name 'app' is not defined | ImportError: cannot import name 'PRODUCT_COLS' from 'main' (consider renaming '/Users/haneul/shop-api/main.py' if it has the same name as a library you intended to import)
+    curl localhost:8000/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+    curl localhost:8000/products/9 -> {"detail":"9번 상품은 없어요"}
+    curl -X POST localhost:8000/orders -H "Content-Type: application/json" -> {"detail":"볼펜 상품은 품절이에요"}
+step models
+    curl localhost:8000/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+    curl localhost:8000/products/9 -> {"detail":"9번 상품은 없어요"}
+    curl -X POST localhost:8000/orders -H "Content-Type: application/json" -> {"detail":"볼펜 상품은 품절이에요"}
+step db
+    curl localhost:8000/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+    curl localhost:8000/products/9 -> {"detail":"9번 상품은 없어요"}
+    curl -X POST localhost:8000/orders -H "Content-Type: application/json" -> {"detail":"볼펜 상품은 품절이에요"}
+step products
+    curl localhost:8000/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+    curl localhost:8000/products/9 -> {"detail":"9번 상품은 없어요"}
+    curl -X POST localhost:8000/orders -H "Content-Type: application/json" -> {"detail":"볼펜 상품은 품절이에요"}
+step orders
+    curl localhost:8000/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+    curl localhost:8000/products/9 -> {"detail":"9번 상품은 없어요"}
+    curl -X POST localhost:8000/orders -H "Content-Type: application/json" -> {"detail":"볼펜 상품은 품절이에요"}
+step settings
+    curl localhost:8000/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+    curl localhost:8000/products/9 -> {"detail":"9번 상품은 없어요"}
+    curl -X POST localhost:8000/orders -H "Content-Type: application/json" -> {"detail":"볼펜 상품은 품절이에요"}
+    curl -i localhost:8000/products -> [1mcontent-length[0m: 28 / [1mcontent-type[0m: application/json /  / ["스프링노트","볼펜"]
+    curl -i localhost:8000/products -> ent-length[0m: 22 / [1mcontent-type[0m: application/json /  / {"detail":"Not Found"}
+slash
+    curl -i localhost:8000/products -> alhost:8000/products/\http://localhost:8000/products/ / ]8;;\[1mvary[0m: Origin / 
+e_include
+    curl localhost:8000/products/1 -> {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+    curl -i localhost:8000/orders -> 1mcontent-type[0m: application/json / [1mvary[0m: Origin /  / {"detail":"Not Found"}
+e_prefix
+    curl -i localhost:8000/products -> 1mcontent-type[0m: application/json / [1mvary[0m: Origin /  / {"detail":"Not Found"}
+    curl localhost:8000/products/products -> ame":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+e_missing | ["│    283 │   │   │   │   'A custom validator is returning a value other than `self`.\\n'                                                                                                                │", '╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯', 'ValidationError: 1 validation error for Settings', 'dsn', '  Field required [type=missing, input_value={}, input_type=dict]', '    For further information visit https://errors.pydantic.dev/2.14/v/missing']
+e_name | ['dsn', "  Field required [type=missing, input_value={'allow_origin': 'http://...gres password=cafe1234'}, input_type=dict]", '    For further information visit https://errors.pydantic.dev/2.14/v/missing', 'db_dsn', "  Extra inputs are not permitted [type=extra_forbidden, input_value='host=localhost port=5432...tgres password=cafe1234', input_type=str]", '    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden']
+e_extra | ["│    283 │   │   │   │   'A custom validator is returning a value other than `self`.\\n'                                                                                                                │", '╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯', 'ValidationError: 1 validation error for Settings', 'shop_name', "  Extra inputs are not permitted [type=extra_forbidden, input_value='우리 문구', input_type=str]", '    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden']
+e_folder | ["│    283 │   │   │   │   'A custom validator is returning a value other than `self`.\\n'                                                                                                                │", '╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯', 'ValidationError: 1 validation error for Settings', 'dsn', '  Field required [type=missing, input_value={}, input_type=dict]', '    For further information visit https://errors.pydantic.dev/2.14/v/missing']
+origin
+    curl -i localhost:8000/products/1 -H 'Origin: http://localhost:5173' -> t:5173 / [1mvary[0m: Origin /  / {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+    curl -i localhost:8000/products/1 -H 'Origin: http://localhost:5174' -> n/json / [1mvary[0m: Origin /  / {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+    curl -i localhost:8000/products/1 -H 'Origin: http://localhost:5174' -> n/json / [1mvary[0m: Origin /  / {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+    curl -i localhost:8000/products/1 -H 'Origin: http://localhost:5174' -> t:5174 / [1mvary[0m: Origin /  / {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+    curl -i localhost:8000/products/1 -> th[0m: 21 / [1mcontent-type[0m: text/plain; charset=utf-8 /  / Internal Server Error
+    curl localhost:8000/products/1 -> {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+{'status_before': ' \x1b[31mM\x1b[m main.py\n \x1b[31mM\x1b[m pyproject.toml\n \x1b[31mM\x1b[m uv.lock\n\x1b[31m??\x1b[m .env\n\x1b[31m??\x1b[m .env.example\n\x1b[31m??\x1b[m db.py\n\x1b[31m??\x1b[m models.py\n\x1b[31m??\x1b[m orders.py\n\x1b[31m??\x1b[m products.py\n\x1b[31m??\x1b[m set', 'status_after': ' \x1b[31mM\x1b[m .gitignore\n \x1b[31mM\x1b[m main.py\n \x1b[31mM\x1b[m pyproject.toml\n \x1b[31mM\x1b[m uv.lock\n\x1b[31m??\x1b[m .env.example\n\x1b[31m??\x1b[m db.py\n\x1b[31m??\x1b[m models.py\n\x1b[31m??\x1b[m orders.py\n\x1b[31m??\x1b[m products.py\n\x1b[31m??\x1b', 'log': '10173d9 refactor: 파일을 나누고 비밀번호를 .env로 옮기기\n0e707b2 feat: 상품과 주문 API', 'grep_now': '', 'show': '+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"', 'ls': '.  ..  .env.example  .git  .gitignore  .python-version\tdb.py  main.py\tmodels.py  orders.py  products.py  pyproject.toml  settings.py\tuv.lock', 'lee_fail': '', 'cp': ''}
+rotate
+    curl -i localhost:8000/products/1 -> th[0m: 21 / [1mcontent-type[0m: text/plain; charset=utf-8 /  / Internal Server Error
+    curl -i localhost:8000/products/1 -> n/json / [1mvary[0m: Origin /  / {"id":1,"name":"스프링노트","price":4500,"soldOut":false}
+order
+    curl -i -X POST localhost:8000/orders -H "Content-Type: application/js -> plication/json / [1mvary[0m: Origin /  / {"id":1,"productId":1,"qty":2,"status":"접수"}
+    curl localhost:8000/orders -> [{"id":1,"productId":1,"qty":2,"status":"접수"}]
+Traceback (most recent call last):
+  File "/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/189-fastapi-structure/tools/demo.py", line 511, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/189-fastapi-structure/tools/demo.py", line 505, in main
+    assert os.path.basename(os.path.expanduser("~")) not in text and WORK not in text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
++ echo rc=1
+rc=1
