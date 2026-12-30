@@ -17,7 +17,7 @@ export type LessonShow = {
 export const SHOWS: Record<string, LessonShow> = {
   "12-python-basics": {
     body: <PythonBasics />,
-    quiz: { id: "v1", q: "무엇이 찍힐까요?", explain: "`total`에는 `price`가 4500일 때 계산한 값이 남아 있어요." },
+    quiz: { id: "v1", q: "무엇이 출력될까요?", explain: "`total`에는 `price`가 4500일 때 계산한 값이 남아 있어요." },
     relatedInMore: true,
   },
   "36-sql-basics": {

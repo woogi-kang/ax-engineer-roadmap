@@ -12,7 +12,7 @@ This repository contains the learning platform, introductory programming lessons
 
 | Start with a question | Try it |
 | --- | --- |
-| Can I run code without a local setup? | Open [Python basics](https://axroadmap.com/chapters/12-python-basics/#practice), go to **바로 쳐 보기** and change `americano` in the café exercise. Check the total and the change due. |
+| Can I run code without a local setup? | Open [Python basics](https://axroadmap.com/chapters/12-python-basics/#practice), go to **바로 쳐 보기** and change `note` in the shop order exercise. Check the total and the gift card balance. |
 | What should I study next? | Browse the [course index](../training/README.md) or [explore the lessons online](https://axroadmap.com/lectures/). |
 | How do I apply AI at work? | Read [the role of an AX engineer](../training/site/content/ax/role.md) and decide which replies to automate in the [support exercise](../training/site/public/ax/support/lesson.md). Both are in Korean. |
 | Which decisions should stay with a person? | Follow the [customer feedback exercise](#classify-customer-feedback) below. |

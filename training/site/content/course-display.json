@@ -346,7 +346,7 @@
   "shortGoals": {
     "21-python-lambda": "짧은 함수로 목록의 값을 바꾸고 골라요",
     "22-python-sorting": "정렬 기준을 정하고 최댓값과 최솟값을 찾아요",
-    "24-python-class": "붕어빵 예제로 클래스와 객체의 관계를 살펴봐요",
+    "24-python-class": "상품 클래스로 객체를 여러 개 만들고 메서드를 추가해요",
     "25-python-str-repr": "객체를 출력할 때 보이는 내용을 정해요",
     "26-python-inheritance": "부모 클래스를 확장하고 공통 값을 관리해요",
     "27-python-encapsulation": "메서드와 property로 값의 변경을 관리해요",

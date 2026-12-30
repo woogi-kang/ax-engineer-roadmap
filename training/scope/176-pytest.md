@@ -14,7 +14,7 @@
 ## 앞에서 배운 것
 
 - `if`와 비교(6강), 튜플을 도는 `for`(7강), 함수와 `return`(8강), 딕셔너리(4강), `@property`처럼 함수 위에 `@`를 붙이는 줄(16강), `from 파일 import 함수`(17강), `uv init --no-package`, `uv add`, `uv run`(터미널과 Git 10강), 커밋(터미널과 Git 2강).
-- 18강에서 배운 것: `report.py`의 `read_orders`, `sales_by_menu`, `at_least`, 종료 코드와 `echo $?`, `&&`. 18강을 건너뛰었으면 `examples/start/`의 파일로 시작해요. 종료 코드와 `&&`는 여기서도 한 줄로 뜻을 적어요.
+- 18강에서 배운 것: `report.py`의 `read_orders`, `sales_by_product`, `at_least`, 종료 코드와 `echo $?`, `&&`. 18강을 건너뛰었으면 `examples/start/`의 파일로 시작해요. 종료 코드와 `&&`는 여기서도 한 줄로 뜻을 적어요.
 - 여기서 처음 나와서 한 줄로 뜻을 적는 것: `raise ValueError("...")`(FastAPI 1강에서 `try`, `except`와 함께 배워요).
 
 ## 다루는 것
@@ -37,7 +37,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-`examples/cafe-report/`에 `price.py`(`pay(total)`), `test_price.py`(6개), `report.py`(18강 끝 모양에 함수마다 주석 한 줄을 더한 것), `test_report.py`(3개)가 있어요. 계산은 18강 끝 모양과 같아요. AX 코드 랩은 같은 `uv run pytest`로 돌고, `AX_LAB_TARGET=starter`를 앞에 붙여 채울 코드를 시험해요(AX 실습 준비).
+`examples/shop-report/`에 `price.py`(`pay(total)`), `test_price.py`(6개), `report.py`(18강 끝 모양에 함수마다 주석 한 줄을 더한 것), `test_report.py`(3개)가 있어요. 계산은 18강 끝 모양과 같아요. AX 코드 랩은 같은 `uv run pytest`로 돌고, `AX_LAB_TARGET=starter`를 앞에 붙여 채울 코드를 시험해요(AX 실습 준비).
 
 ## 근거
 

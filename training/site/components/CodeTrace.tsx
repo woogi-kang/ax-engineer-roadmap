@@ -5,12 +5,12 @@ import "./code-trace.css";
 // 첫 화면의 그림이에요. 파이썬 첫 강의처럼 한 줄씩 넘기며 변수에 든 값이 언제 바뀌는지 봐요.
 type Step = { code: string; a: number; b?: number; old?: "a" | "b"; now: "a" | "b" | "out"; note: string };
 const STEPS: Step[] = [
-  { code: "americano = 4500", a: 4500, now: "a", note: "americano에 4500이 들어가요." },
-  { code: "total = americano * 2 + 5000", a: 4500, b: 14000, now: "b", note: "4500으로 계산한 14000이 total에 들어가요." },
-  { code: "americano = 4800", a: 4800, b: 14000, old: "a", now: "a", note: "americano만 바뀌고 total은 그대로예요." },
-  { code: "print(total)", a: 4800, b: 14000, now: "out", note: "total에 든 14000이 찍혀요." },
-  { code: "total = americano * 2 + 5000", a: 4800, b: 14600, old: "b", now: "b", note: "4800으로 다시 계산한 14600이 들어가요." },
-  { code: "print(total)", a: 4800, b: 14600, now: "out", note: "이제 14600이 찍혀요." },
+  { code: "note = 4500", a: 4500, now: "a", note: "note에 4500이 들어가요." },
+  { code: "total = note * 2 + 5000", a: 4500, b: 14000, now: "b", note: "4500으로 계산한 14000이 total에 들어가요." },
+  { code: "note = 4800", a: 4800, b: 14000, old: "a", now: "a", note: "note만 바뀌고 total은 그대로예요." },
+  { code: "print(total)", a: 4800, b: 14000, now: "out", note: "total에 든 14000이 출력돼요." },
+  { code: "total = note * 2 + 5000", a: 4800, b: 14600, old: "b", now: "b", note: "4800으로 다시 계산한 14600이 들어가요." },
+  { code: "print(total)", a: 4800, b: 14600, now: "out", note: "이제 14600이 출력돼요." },
 ];
 const START = 2;
 
@@ -47,7 +47,7 @@ export default function CodeTrace({ wide }: { wide?: boolean }) {
         </div>
       </div>
       <div className="ct-vars">
-        <Box name="americano" value={s.a} old={s.old === "a" ? before.a : undefined} on={s.now === "a"} />
+        <Box name="note" value={s.a} old={s.old === "a" ? before.a : undefined} on={s.now === "a"} />
         <Box name="total" value={s.b} old={s.old === "b" ? before.b : undefined} on={s.now === "b"} />
         <p aria-live="polite">{s.note}</p>
       </div>

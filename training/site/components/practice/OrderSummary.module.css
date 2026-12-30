@@ -1,9 +1,9 @@
-/* 카페 주문 영수증 그림(직접 해 보기) */
+/* 주문 내역 그림(직접 해 보기) */
 .receipt { margin: 0 0 22px; line-height: 1.5; }
 .item { display: flex; align-items: center; gap: var(--sp-2); height: 48px; font-family: var(--font-mono); }
 .item b { flex: 1; font-family: var(--font-sans); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
-.cups { display: flex; gap: var(--sp-1); flex: none; width: 92px; color: var(--ac); }
-.cups svg { width: 24px; height: 24px; flex: none; }
+.icons { display: flex; gap: var(--sp-1); flex: none; width: 92px; color: var(--ac); }
+.icons svg { width: 24px; height: 24px; flex: none; }
 .how { font-size: var(--fs-ui); color: var(--mute); }
 .price { width: 60px; font-size: var(--fs-title); font-weight: var(--fw-semibold); text-align: right; }
 .sum { display: flex; align-items: center; height: 53px; border-top: 1px solid var(--line); }

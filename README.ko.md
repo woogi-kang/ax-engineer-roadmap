@@ -14,7 +14,7 @@
 | --- | --- |
 | **비개발자 · 현업 실무자** (사내 AX 추진, 설치 없이 시작) | [학습 사이트](https://axroadmap.com/)에서 바로 실습하거나 [현업 실무자 협업 안내](tracks/business-practitioner.md)와 [실무 템플릿](#실무-템플릿)으로 자동화 범위·승인 경계를 정리하세요. |
 | **주니어 · 시니어 개발자** (AX 엔지니어 전환·실전 구현) | [AX Desk 코드 랩 10단계](labs/README.ko.md)(`pytest` 116 tests)와 [한국형 AX 스킬·캡스톤](capstone/README.md)(39 tests)을 돌려 보고 [AX 엔지니어 실행 경로](tracks/ax-builder.md)와 [P1~P5 통과 기준](projects/README.md)을 따라가세요. |
-| 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/#practice)의 **바로 쳐 보기**에서 카페 주문 예제의 `americano` 값을 바꿔 보세요. 합계와 잔돈이 얼마가 됐나요? |
+| 설치 없이 코드를 실행할 수 있나요? | [파이썬 기초](https://axroadmap.com/chapters/12-python-basics/#practice)의 **바로 쳐 보기**에서 쇼핑몰 주문 예제의 `note` 값을 바꿔 보세요. 합계와 상품권 잔액이 얼마가 됐나요? |
 | 무엇부터 공부할까요? | [교안 목록](training/README.md)에서 슬라이드와 PDF를 찾거나 [온라인 강의](https://axroadmap.com/lectures/)를 순서대로 따라가세요. |
 | 내 수업에도 실습 엔진이나 교안을 쓸 수 있나요? | [독립 실행 검사](#학습-사이트-실행하기)와 [MIT 라이선스](LICENSE) · [제3자 고지](NOTICE.md)를 확인하세요. |
 
