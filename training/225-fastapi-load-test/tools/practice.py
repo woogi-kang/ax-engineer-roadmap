@@ -76,7 +76,7 @@ CELLS = [
     cell("turns", "fix", "로그인만 따로 줄 세우기", kind="python", code=TURNS, expect=[f"로그인 {n}명일 때 메뉴판이 기다리는 시간 0ms" for n in (1, 50, 200)],
          diff="로그인이 연결 번호표 열 장을 다 쥐어서 메뉴판이 기다려요. 로그인용 번호표 `LOGIN_TURNS = 2`를 만들고, `holding`이 그보다 커지지 않게 `min`에 넣어요. 계산을 간단하게 줄인 그림이라 실제 시간과는 달라요."),
     cell("after", "after", "고친 다음 똑같이 보내기", load("after", "로그인 시간은 거의 그대로인데 메뉴판이 빨라졌어요.")),
-    cell("empty", "empty", "0ms로 통과한 시험", load("empty", "메뉴판을 잰 횟수가 0번이에요. 아무도 메뉴판까지 못 갔어요.", ("/menus ", "/token", "/users"))),
+    cell("empty", "empty", "0ms로 통과한 테스트", load("empty", "메뉴판을 잰 횟수가 0번이에요. 아무도 메뉴판까지 못 갔어요.", ("/menus ", "/token", "/users"))),
 ]
 json.dump({"v": 1, "kind": "replay", "source": "225-fastapi-load-test/tools/practice.py. 터미널 칸은 tools/demo.py가 Linux에서 실제로 돌린 출력이에요. 파이썬 칸 두 개는 이 실습을 위해 줄여 쓴 코드예요.", "cells": CELLS},
           open(os.path.join(CH, "practice.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
