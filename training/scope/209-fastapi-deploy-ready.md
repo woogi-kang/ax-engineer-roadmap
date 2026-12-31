@@ -34,7 +34,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/shop-api-steps/s209`이고 테스트는 48개예요. `health.py`와 `logs.py`가 늘었어요. 클라우드 과목이 이 코드에서 시작해요. 실행 명령은 `uv run fastapi run`, 상태 확인 주소는 `/health`, 포트는 8000이에요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s209`이고 테스트는 48개예요. `health.py`와 `logs.py`가 늘었어요. 클라우드 과목이 이 코드에서 시작해요. 실행 명령은 `uv run fastapi run`, 데이터베이스까지 확인하는 주소는 `/health`, 포트는 8000이에요. ECS처럼 상태 확인에 실패한 서버를 새로 켜는 서비스에는 데이터베이스를 쓰지 않는 `/`를 적어요.
 
 ## 근거
 

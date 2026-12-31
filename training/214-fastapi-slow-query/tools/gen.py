@@ -295,14 +295,14 @@ o.append(note_box(1000, yy + 74, 824, b("건너뛸 행도 하나씩 읽어요", 
 d.save("offset", o, f"SQL 1강에서 배운 OFFSET은 앞의 행을 건너뛰어요. 페이지 번호가 있는 화면은 보통 LIMIT 20 OFFSET 40처럼 조회해요. 앞 페이지는 빠르지만 90만 행을 건너뛰면 {OF['900000']:.0f}ms가 걸려요. 실행 계획의 rows를 보면 90만 20행을 읽었어요. PostgreSQL은 90만 번째 행이 어디에 있는지 알지 못해서, 건너뛸 행도 처음부터 하나씩 읽으며 세요. PostgreSQL 문서에도 OFFSET으로 건너뛴 행 역시 서버가 계산하므로 큰 OFFSET은 느릴 수 있다고 나와 있어요. 관리자가 오래된 주문을 찾거나 검색 로봇이 뒤 페이지를 열 때 문제가 돼요.")
 
 o = d.page("shift", P5, "보는 사이에 주문이 들어오면 같은 주문이 또 나와요")
-t1 = T(96, 190, 1010, rows("shift", 0) + rows("shift", 1) + rows("shift", 2), 20, "psql · shop_demo")
+t1 = T(96, 190, 1110, rows("shift", 0) + rows("shift", 1) + rows("shift", 2), 20, "psql · shop_demo")
 o.append(t1.html())
 dup = out("shift", 0).split("\n")[4].split("|")[0].strip()
 rowsd = [k for k, (_, q) in enumerate(t1.rows) if dup in q]
 o += [t1.box(2, rowsd[0], dup, RED), t1.box(2, rowsd[-1], dup, RED), t1.under(1, t1.find("INSERT INTO"), "INSERT INTO orders", OR)]
-o.append(note_box(1150, t1.y(0) - 20, 674, b("첫 페이지에서 세 건을 조회했어요", CLI), CLI, None, 31))
-o.append(note_box(1150, t1.y(t1.find("INSERT INTO")) - 24, 674, b("그 사이에 새 주문이 저장됐어요", OR), OR, 1, 31))
-o.append(note_box(1150, t1.y(t1.find("OFFSET 3")) - 10, 674, b(f"{dup}번이 둘째 페이지에 또 나와요", RED) + "<br>새 주문이 맨 앞에 들어와 순서가 하나씩 밀렸어요. 앞의 주문이 지워지면 반대로 한 건을 건너뛰어요.", RED, 2, 31))
+o.append(note_box(1250, t1.y(0) - 20, 574, b("첫 페이지에서 세 건을 조회했어요", CLI), CLI, None, 31))
+o.append(note_box(1250, t1.y(t1.find("INSERT INTO")) - 24, 574, b("그 사이에 새 주문이 저장됐어요", OR), OR, 1, 31))
+o.append(note_box(1250, t1.y(t1.find("OFFSET 3")) - 10, 574, b(f"{dup}번이 둘째 페이지에 또 나와요", RED) + "<br>새 주문이 맨 앞에 들어와 순서가 하나씩 밀렸어요. 앞의 주문이 지워지면 반대로 한 건을 건너뛰어요.", RED, 2, 31))
 o.append(caption(t1.top + t1.h + 40, "순서는 주문이 들어올 때마다 바뀌지만 주문 번호는 바뀌지 않아요", 3, size=35))
 d.save("shift", o, f"OFFSET을 쓰면 같은 주문이 두 번 나올 수도 있어요. 첫 페이지의 세 건을 보는 사이에 새 주문이 하나 들어왔어요. 둘째 페이지를 열면 {dup}번이 다시 나와요. 맨 앞에 한 건이 추가돼서 세 번째였던 주문이 네 번째로 밀렸기 때문이에요. 관리자는 같은 주문이 두 번 들어온 줄 알 수 있어요. 반대로 앞의 주문이 지워지면 한 건을 못 보고 지나가요. 주문처럼 계속 쌓이는 목록에서 자주 생기는 문제예요.")
 

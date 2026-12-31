@@ -1,0 +1,18 @@
+$ docker compose exec app uv run --no-dev python -V
+Python 3.15.3
+$ docker compose exec prometheus prometheus --version
+prometheus, version 3.17.0 (branch: HEAD, revision: 09044a3c117f4690a75518ae0ef591a9c7181939)
+  build user:       root@3af7b7cf674a
+  build date:       20261211-08:25:24
+  go version:       go1.27.4
+  platform:         linux/amd64
+  tags:             netgo,builtinassets
+$ docker compose exec alertmanager alertmanager --version
+alertmanager, version 0.35.1 (branch: HEAD, revision: cc2a702d3833dcdb115465827b2820cdef8a0a38)
+  build user:       root@a532a49d9959
+  build date:       20261124-22:24:56
+  go version:       go1.27.4
+  platform:         linux/amd64
+  tags:             netgo
+$ docker compose exec db postgres --version
+postgres (PostgreSQL) 18.7 (Debian 18.7-1.pgdg13+5)

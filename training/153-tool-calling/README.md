@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.html) · [PDF 받기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.pdf) | [RAG 8강 · 그래프 RAG](../152-graph-rag) | [도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) |
+| [브라우저로 열기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.html) · [PDF 받기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.pdf) | [RAG 9강 · 문서가 바뀔 때 색인 맞추기](../233-rag-index-sync) | [도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) |
 
 <!-- /curriculum:top -->
 
@@ -57,6 +57,10 @@ sequenceDiagram
 - **도구**는 모델이 부를 수 있게 알려 준 함수예요. 모델에게는 함수 몸통이 아니라 이름, 설명, 인자 모양(JSON 스키마)만 가요.
 - **도구 호출**은 모델이 "이 도구를 이 인자로 불러 주세요"라고 답하는 것이에요. 실행은 내 코드가 해요. 그래서 무엇을 실행할지 마지막으로 정하는 것도 내 코드예요.
 - **루프**는 도구 결과를 대화에 붙여 다시 묻고, 모델이 도구를 더 부르지 않을 때 끝나요. 끝나지 않을 수 있으니 횟수 상한을 꼭 둬요.
+
+### 더 깊이 보기
+
+[도구 호출 API로 직접 짜기](https://axroadmap.com/ax/tool-calling/) 글에서는 모델 회사마다 다른 도구 호출 형식과, 도구를 여러 개 한꺼번에 부를 때의 처리를 다뤄요.
 
 ## 실습
 
@@ -233,7 +237,6 @@ node ../tools/export.js slides tool-calling-slides.pdf
 - `convert_function_to_tool`은 `ollama` 0.6.5의 안쪽 함수(`ollama._utils`)예요. 버전이 바뀌면 `schema.py`를 먼저 확인해요.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요. M1 Max에서는 고른 도구와 인자가 모두 같았고, 도구 없이 물은 라떼 값(`153-04.txt`)만 4,000원이 아니라 4,500원이었어요(2026-12-23). 메뉴판을 보지 않고 맞힌 값이에요.
 - 클라우드 API(Claude, OpenAI)의 도구 호출 모양, 스트리밍 중 도구 호출, 병렬 실행, 도구 결과를 구조화 출력으로 받기는 1강에서 다루지 않아요. 같은 생각을 앱마다 다시 짜야 하는 불편이 2강 MCP의 출발점이에요.
-- "현업에서는" 링크: /ax/tool-calling
 
 </details>
 
@@ -241,6 +244,6 @@ node ../tools/export.js slides tool-calling-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: RAG 8강 · 그래프 RAG](../152-graph-rag) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 2강 · MCP는 왜 생겼나 →](../154-mcp-why)
+[← 이전: RAG 9강 · 문서가 바뀔 때 색인 맞추기](../233-rag-index-sync) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 2강 · MCP는 왜 생겼나 →](../154-mcp-why)
 
 <!-- /curriculum:nav -->

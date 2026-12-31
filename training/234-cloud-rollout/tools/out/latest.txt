@@ -1,0 +1,8 @@
+$ docker build -t shop-latest app
+$ docker image ls shop-latest
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+shop-latest:latest   3cbe76fade8b        384MB         94.6MB        
+$ docker build -t shop-latest app
+$ docker image ls shop-latest
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+shop-latest:latest   5e2d1334c043        384MB         94.6MB        

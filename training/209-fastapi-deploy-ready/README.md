@@ -95,7 +95,7 @@ uvicorn이 기본으로 남기는 로그에는 주소와 상태 코드는 있지
 
 ### 데이터베이스 상태 확인하기 (23~26쪽)
 
-데이터베이스가 꺼져도 쇼핑몰 서버는 계속 실행되고, `/`에는 200으로 응답해요. 하지만 상품을 조회한 요청은 모두 500으로 실패해요. `/health`는 데이터베이스에 `SELECT 1`을 보내 보고, 성공하면 200, 실패하면 503으로 응답해요. 클라우드는 이 주소에 몇 초마다 요청해서 고객의 요청을 이 서버로 보낼지 정해요.
+데이터베이스가 꺼져도 쇼핑몰 서버는 계속 실행되고, `/`에는 200으로 응답해요. 하지만 상품을 조회한 요청은 모두 500으로 실패해요. `/health`는 데이터베이스에 `SELECT 1`을 보내 보고, 성공하면 200, 실패하면 503으로 응답해요. 클라우드는 이 주소에 몇 초마다 요청해서 고객의 요청을 이 서버로 보낼지 정하거나 담당자에게 알려요. 다만 AWS의 ECS처럼 상태 확인에 실패한 서버를 새로 켜는 서비스에는 데이터베이스를 쓰지 않는 `/`를 적어요. `/health`를 적으면 데이터베이스가 멈춘 동안 멀쩡한 쇼핑몰 서버까지 계속 새로 켜요.
 
 데이터베이스를 다시 시작하면 풀에 있던 연결은 모두 끊겨요. 풀에 `check`를 설정하면 빌려주기 전에 연결을 확인하고, 끊긴 연결은 새 연결로 바꿔요. 고객 20명이 200번 요청했을 때, `check`가 없으면 10번이 실패했고 있으면 모두 성공했어요. 다만 요청이 한 건씩 들어올 때는 `check`가 있어도 처음 두 건이 5초 뒤에 실패했고, 세 번째부터 정상으로 돌아왔어요.
 
@@ -383,7 +383,7 @@ node ../tools/build_player.js slides fastapi-deploy-ready-slides.html
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, uvicorn 0.58.0, psycopg 3.3.10, psycopg-pool 3.3.4, httpx2 2.18.1, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 포트를 8000, 5432, 6379, 9000으로, 경로를 `/Users/haneul`로 바꿔 적었어요.
 - 부하 테스트 결과는 컴퓨터 성능과 그때 실행 중인 다른 프로그램에 따라 크게 달라져요. 수업에서는 숫자 자체보다 500이 없어졌는지, 고치기 전보다 몇 배 빨라졌는지를 봐요. 세 번 재서 가운데 값을 썼고, 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. `DEMO=load,workers`를 앞에 붙이면 그 부분만 다시 재요. 14쪽의 막대는 최대 연결 수로 계산해 그린 그림이고, 오른쪽 숫자는 잰 값이에요.
 - Linux에서 Ctrl+C, SIGTERM, SIGKILL을 모두 보내 봤어요. Windows에는 SIGTERM과 SIGKILL이 없어서 Ctrl+C로만 확인해요. 데이터베이스를 다시 실행한 직후 요청이 한 건씩 들어오면 끊긴 연결을 차례로 만나요. 처음 두 건은 5초 뒤에 500을 받았고 세 번째부터 정상이었어요. `/health`는 503이 세 번 나온 뒤 200이었어요.
-- 근거: 설치된 FastAPI, uvicorn, psycopg-pool, httpx2의 코드와 실행 결과, 공식 저장소에 있는 [docker stop 설명서](https://github.com/docker/cli/blob/master/docs/reference/commandline/container_stop.md)와 [psycopg의 연결 풀 문서](https://github.com/psycopg/psycopg/blob/master/docs/advanced/pool.rst)를 2026년 12월 28일에 확인했어요.
+- 근거: 설치된 FastAPI, uvicorn, psycopg-pool, httpx2의 코드와 실행 결과, 공식 저장소에 있는 [docker stop 설명서](https://github.com/docker/cli/blob/master/docs/reference/commandline/container_stop.md)와 [psycopg의 연결 풀 문서](https://github.com/psycopg/psycopg/blob/master/docs/advanced/pool.rst)를 2026년 12월 28일에 확인했어요. ECS가 상태 확인에 실패한 작업을 새것으로 바꾸는 것은 [ECS 서비스 문서](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)와 AWS의 [Implementing health checks](https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks)에서 2026년 12월 31일에 확인했어요.
 
 </details>
 

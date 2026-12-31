@@ -1,0 +1,2 @@
+$ DELETE FROM help_chunks WHERE model = 'mxbai-embed-large';
+DELETE 23

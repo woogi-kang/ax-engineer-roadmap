@@ -9,6 +9,10 @@
 - With other ports set, those are used for real and written as 8000, 5432, 6379 and 9100.
 - Timings: a timed command runs TIMES times (3) and the run with the median time is kept; all times go to facts.runs.
 Usage: python3 tools/demo.py
+  containers of its own:
+    docker run --name fastapi-lab-208 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:5432:5432 -d postgres:18
+    for db in shop_demo shop_test; do docker exec fastapi-lab-208 createdb -U postgres $db; done
+    docker run --name redis-lab-208 -p 127.0.0.1:6379:6379 -d redis:8
   env: API_PORT (8000), PG_PORT (5432), REDIS_PORT (6379), MAIL_PORT (9100), PG_CONTAINER (my-pg), REDIS_CONTAINER (my-redis), UV, UV_PYTHON
 """
 import fcntl, json, os, pty, re, select, shutil, signal, statistics, struct, subprocess, tempfile, termios, threading, time

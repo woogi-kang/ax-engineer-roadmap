@@ -4,7 +4,7 @@ from db import connect
 from settings import settings
 
 SQL = """
-SELECT products.name, orders.qty, products.price * orders.qty AS total
+SELECT products.name, orders.qty, orders.unit_price * orders.qty AS total
 FROM orders JOIN products ON products.id = orders.product_id
 WHERE orders.id = %s
 """

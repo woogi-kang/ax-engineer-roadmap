@@ -1,0 +1,8 @@
+$ aws cloudwatch put-metric-alarm --alarm-name shop-failing --alarm-description 'runbook.md의 "주문이 실패할 때"' --metrics file://cloud/shop-alarm.json --comparison-operator GreaterThanThreshold --threshold 5 --evaluation-periods 3 --datapoints-to-alarm 2 --treat-missing-data notBreaching --alarm-actions "$TOPIC"
+
+$ aws cloudwatch describe-alarms --query 'MetricAlarms[].[AlarmName,StateValue,Threshold]' --output table
+-------------------------------
+|       DescribeAlarms        |
++---------------+-----+-------+
+|  shop-failing |  OK |  5.0  |
++---------------+-----+-------+

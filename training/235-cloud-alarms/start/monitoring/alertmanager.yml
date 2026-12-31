@@ -1,0 +1,11 @@
+route:
+  receiver: 담당자
+  group_by: [alertname, path]
+  group_wait: 5s
+  group_interval: 10s
+  repeat_interval: 4h
+
+receivers:
+  - name: 담당자
+    webhook_configs:
+      - url: http://inbox:8080/alarm

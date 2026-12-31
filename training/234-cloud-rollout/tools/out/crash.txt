@@ -1,0 +1,9 @@
+$ uv run rollout.py v5
+  5%    5초  요청 9건  오류 0건(0.0%)  p95 4ms  기다리기
+  5%   10초  요청 22건  오류 0건(0.0%)  p95 3ms  기다리기
+  5%   16초  요청 36건  오류 7건(19.4%)  p95 3ms  오류율 초과
+v5 되돌림(오류율 초과), 5% 단계, 요청 36건, 오류 7건, p95 3ms
+$ cat door/split.conf
+split_clients $request_id $target {
+    *    stable;
+}

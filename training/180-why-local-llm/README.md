@@ -74,6 +74,10 @@ flowchart TB
 
 로컬이 공짜이거나 저절로 안전한 것은 아니에요. 기기값과 전기료가 들고, 기록 파일과 로그에 남은 고객 정보는 직접 챙겨야 해요.
 
+### 더 깊이 보기
+
+[로컬 LLM과 인프라](https://axroadmap.com/ax/local/) 글에서는 모델 크기와 GPU 메모리, 동시에 들어오는 요청 수로 회사 서버에 모델을 둘지 판단해요.
+
 ## 실습
 
 명령은 macOS 터미널에서 친 모양이에요. Windows는 설치만 PowerShell에서 하고, 나머지는 Git Bash나 PowerShell에서 같은 명령을 쳐요.

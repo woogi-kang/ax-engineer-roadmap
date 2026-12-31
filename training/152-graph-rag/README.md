@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.pdf) | [RAG 7강 · RAG 평가하기](../151-rag-eval) | [도구 호출과 MCP 1강 · 도구 호출 직접 짜기](../153-tool-calling) |
+| [브라우저로 열기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.pdf) | [RAG 7강 · RAG 평가하기](../151-rag-eval) | [RAG 9강 · 문서가 바뀔 때 색인 맞추기](../233-rag-index-sync) |
 
 <!-- /curriculum:top -->
 
@@ -60,6 +60,10 @@ flowchart TB
 - **Cypher**는 그래프에 묻는 말이에요. `(m:Menu)-[:CONTAINS]->(i:Ingredient)`처럼 그림 모양 그대로 패턴을 쓰면, 그 모양에 맞는 점과 선을 모두 찾아요.
 - **그래프 RAG**는 문서를 미리 사실로 바꿔 두고, 질문이 오면 사실을 꺼내 답하게 해요. "모두", "몇 개", "둘 다" 질문에 빠짐없이 답하기 좋아요. 대신 사실을 뽑는 단계에서 모델이 놓치거나 잘못 뽑으면 그래프도 틀려요.
 - 그래프에 선이 없다는 것은 "매뉴얼에 적혀 있지 않다"는 뜻이지 "들어가지 않는다"는 뜻이 아니에요. 치즈 케이크에 우유 선이 없다고 우유가 없다고 답하면 안 돼요.
+
+### 더 깊이 보기
+
+[그래프 RAG](https://axroadmap.com/ax/graph-rag/) 글에서는 그래프가 벡터 검색보다 나은 질문과 못한 질문을 나누고, 색인 비용까지 따져 섞어 쓸지 정해요.
 
 ## 실습
 
@@ -383,7 +387,7 @@ node ../tools/export.js slides graph-rag-slides.pdf
 - 152-05(우유), 152-15(견과류), 152-16(새우), 152-17(`hops.cypher`)은 2026-12-23 M1 Max의 Ollama 0.40.25(라이브러리 모델)와 `neo4j:2026.11` 컨테이너에서 받았어요. 이때 포트만 다른 번호로 바꿔 띄웠고 출력에는 포트가 나오지 않아요. 같은 명령을 두 번 돌린 답은 글자까지 같았어요. 6번의 SQL 세 가지는 PostgreSQL에서 돌려 확인했어요.
 - 버전: 이미지 `neo4j:2026.11`(Neo4j Community 2026.11.0, 공식 이미지), 파이썬 `neo4j` 6.4.1, `pgvector/pgvector:pg18`, `ollama` 0.6.5, 서버 Ollama 0.40.25(2026-12-21). 나머지 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. @@REST@@
 - 모델이 질문을 Cypher로 바꾸게 하기(Text2Cypher), 커뮤니티 요약을 만드는 Microsoft GraphRAG 방식, 그래프와 벡터를 한 데이터베이스에 두기(Neo4j 벡터 인덱스), LangChain의 그래프 도구는 8강에서 다루지 않아요. Text2Cypher는 모델이 쓴 쿼리를 그대로 실행하는 위험이 있어서, 여기서는 정해 둔 Cypher에 재료만 넘겨요.
-- "현업에서는" 링크는 /ax/graph-rag예요. 슬라이드에만 쓰는 출력(그래프의 사실 11개와 출처, `CREATE`와 `MERGE` 두 번씩, 치즈 케이크의 선, 소문자 관계 이름, `curl localhost:7474`, `docker ps`)은 `tools/gen_slides_extra.py`가 `tools/out/152-08.txt`~`152-13.txt`로 받아요. 모델은 부르지 않아요. 그래프는 읽기만 하고, `CREATE`와 `MERGE` 비교는 연습용 라벨 `Practice`로 만든 뒤 `Practice` 노드만 지워요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+- 슬라이드에만 쓰는 출력(그래프의 사실 11개와 출처, `CREATE`와 `MERGE` 두 번씩, 치즈 케이크의 선, 소문자 관계 이름, `curl localhost:7474`, `docker ps`)은 `tools/gen_slides_extra.py`가 `tools/out/152-08.txt`~`152-13.txt`로 받아요. 모델은 부르지 않아요. 그래프는 읽기만 하고, `CREATE`와 `MERGE` 비교는 연습용 라벨 `Practice`로 만든 뒤 `Practice` 노드만 지워요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 - 덱의 "브라우저 화면"은 7474에 `curl`로 물은 정보로 대신했어요. 그래프 그림은 152-08에서 읽은 사실 11개로 그렸어요. 152-06에서 옮긴 줄은 이모지와 마크다운 표시를 빼고 글자만 옮겼어요.
 
 </details>
@@ -392,6 +396,6 @@ node ../tools/export.js slides graph-rag-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: RAG 7강 · RAG 평가하기](../151-rag-eval) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 1강 · 도구 호출 직접 짜기 →](../153-tool-calling)
+[← 이전: RAG 7강 · RAG 평가하기](../151-rag-eval) · [커리큘럼](../README.md) · [다음: RAG 9강 · 문서가 바뀔 때 색인 맞추기 →](../233-rag-index-sync)
 
 <!-- /curriculum:nav -->

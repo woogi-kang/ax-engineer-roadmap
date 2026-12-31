@@ -1,0 +1,8 @@
+$ 버전
+Python 3.15.3
+SQLite 3.46.1
+fastapi 0.170.8
+uvicorn 0.58.0
+httpx2 2.18.4
+pydantic 2.14.4
+pytest 9.2.0

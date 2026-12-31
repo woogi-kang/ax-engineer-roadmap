@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: practice
+      POSTGRES_DB: shop_demo
+    volumes:
+      - ./shop.sql:/docker-entrypoint-initdb.d/shop.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      retries: 30
+
+  stable:
+    image: shop-rollout:${STABLE}
+    environment: &shop
+      DSN: host=db dbname=shop_demo user=postgres password=practice
+    healthcheck: &check
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 1s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+
+  canary:
+    image: shop-rollout:${CANARY}
+    environment: *shop
+    healthcheck: *check
+    ports:
+      - "18201:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  door:
+    image: nginx:1.31-alpine
+    ports:
+      - "18200:80"
+    volumes:
+      - ./door:/etc/nginx/conf.d:ro
+    depends_on:
+      stable:
+        condition: service_healthy
+      canary:
+        condition: service_healthy

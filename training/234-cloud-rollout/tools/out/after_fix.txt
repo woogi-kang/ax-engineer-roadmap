@@ -1,0 +1,5 @@
+$ curl localhost:18200
+{"version":"v3"}
+$ cat .env
+STABLE=v3
+CANARY=v3

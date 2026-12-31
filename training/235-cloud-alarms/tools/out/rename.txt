@@ -1,0 +1,2 @@
+$ docker compose exec db psql -U postgres -d shop_demo -c "ALTER TABLE orders RENAME COLUMN qty TO quantity"
+ALTER TABLE

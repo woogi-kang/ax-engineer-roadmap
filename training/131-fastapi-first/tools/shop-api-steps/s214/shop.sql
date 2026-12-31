@@ -21,6 +21,7 @@ CREATE TABLE orders (
   product_id integer NOT NULL REFERENCES products (id),
   user_id integer NOT NULL REFERENCES users (id),
   qty integer NOT NULL CHECK (qty BETWEEN 1 AND 10),
+  unit_price integer NOT NULL CHECK (unit_price > 0),
   status text NOT NULL DEFAULT '접수'
 );
 

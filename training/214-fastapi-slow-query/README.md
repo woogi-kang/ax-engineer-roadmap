@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- FastAPI 19강까지 만든 `~/shop-api`에서 이어서 해요. `uv run pytest`를 실행해 `48 passed`가 나오는지 확인하세요.
+- FastAPI 19강까지 만든 `~/shop-api`에서 이어서 해요. `uv run pytest`를 실행해 `48 passed`가 나오는지 확인하세요. `orders` 테이블에 `unit_price` 열이 없으면 [18강](../208-fastapi-job-queue) 실습 1을 먼저 해요. 열을 추가하지 않고 `many_orders.sql`을 실행하면 `column "unit_price" of relation "orders" does not exist` 오류가 나요.
 - `my-pg`와 `my-redis` 컨테이너가 실행 중이어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 실행해요.
 - 연습용 주문 100만 건을 `shop_demo`에 저장해요. 디스크를 100MB쯤 쓰고, 마지막에 테이블을 비울 때 그동안 넣은 내 주문도 함께 지워져요. 남기고 싶으면 `docker exec my-pg pg_dump -U postgres shop_demo > before-20.sql`로 먼저 백업하세요.
 - 터미널 세 개를 써요. 1번은 쇼핑몰 서버, 2번은 요청 보내기, 3번은 psql이에요. Windows에서는 Git Bash를 쓰고, 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 실행해요.
@@ -383,9 +383,9 @@ node ../tools/build_player.js slides fastapi-slow-query-slides.html
 
 - 버전은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10, PostgreSQL 18.7이에요. 2026년 12월 30일에 코어가 네 개인 Linux에서 실행했고, 화면에는 포트를 8000, 5432, 6379로, 경로를 `/Users/haneul`로 바꿔 적었어요.
 - 시간은 세 번에서 다섯 번 재서 중간값을 적었고, 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 코어 수가 다르면 `Parallel Seq Scan`과 `Workers` 줄이 없을 수 있고, 새 고객의 실행 계획도 다를 수 있어요. `many_orders.sql`에서 `setseed`를 쓰기 때문에 PostgreSQL 버전이 같으면 주문이 고객에게 똑같이 나뉘어요.
+- 2026년 12월 31일에 `orders`에 `unit_price` 열이 생겨서 `many_orders.sql`과 21쪽의 `INSERT`를 고치고, 21쪽만 다시 실행했어요. 나머지 시간과 실행 계획은 열을 추가하기 전에 잰 값이에요. 지금은 주문 한 행이 커져서 테이블이 50MB(6,370페이지)에서 57MB(7,353페이지)로 늘고, 실행 계획의 `Buffers`와 `cost`도 화면보다 크게 나와요. 주문 번호, 상품, 고객, 수량은 그대로예요.
 - 실습 8의 답: 완료된 주문 스무 건은 기본 키 인덱스를 큰 번호부터 거꾸로 읽어서 0.05ms에 찾아요. 거의 모든 행이 완료라서 50행만 읽고 스무 건을 채워요. `(status, id)` 인덱스를 쓸 때도 있는데, 어느 쪽이든 테이블을 모두 읽지는 않아요.
-- 21강부터의 `shop-api`는 이 강의의 `ORDER_COLS`, `OrderLine`, `indexes.sql`을 그대로 써요.
-- 14강처럼 SQLAlchemy를 쓰는 코드에서는 `selectinload`나 `joinedload`로 N+1 문제를 고쳐요. 이 강의에서는 SQL로만 다뤄요.
+- 21강부터의 `shop-api`는 이 강의의 `ORDER_COLS`, `OrderLine`, `indexes.sql`을 그대로 써요. 14강처럼 SQLAlchemy를 쓰는 코드에서는 `selectinload`나 `joinedload`로 N+1 문제를 고쳐요. 이 강의에서는 SQL로만 다뤄요.
 - 근거: 실행 결과와 PostgreSQL 18 문서의 [EXPLAIN 쓰기](https://www.postgresql.org/docs/18/using-explain.html), [인덱스 소개](https://www.postgresql.org/docs/18/indexes-intro.html), [여러 열을 묶은 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html), [LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html)을 2026년 12월 30일에 확인했어요.
 
 </details>

@@ -24,7 +24,9 @@ def main():
         for number in range(20):
             product_id = 1 if number % 2 == 0 else 3
             conn.execute(
-                "INSERT INTO orders (product_id, user_id, qty) VALUES (%s, 1, 1)", (product_id,)
+                "INSERT INTO orders (product_id, user_id, qty, unit_price)"
+                " SELECT id, 1, 1, price FROM products WHERE id = %s",
+                (product_id,),
             )
     forget("products")
     print("상품 4개, 고객 haneul과 관리자 boss, haneul의 주문 20건을 만들었어요")

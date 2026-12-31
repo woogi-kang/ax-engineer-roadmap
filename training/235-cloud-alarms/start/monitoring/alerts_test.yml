@@ -1,0 +1,31 @@
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+
+tests:
+  - name: 새벽에 주문 4건 가운데 1건만 실패하면 울리지 않아요
+    interval: 5s
+    input_series:
+      - series: shop_requests_total{path="/orders", result="2xx"}
+        values: 0x12 3x24
+      - series: shop_requests_total{path="/orders", result="5xx"}
+        values: 0x12 1x24
+    alert_rule_test:
+      - alertname: OrdersFailing
+        eval_time: 100s
+        exp_alerts: []
+
+  - name: 1분에 120건 가운데 절반이 실패하면 울려요
+    interval: 5s
+    input_series:
+      - series: shop_requests_total{path="/orders", result="2xx"}
+        values: 0+5x24
+      - series: shop_requests_total{path="/orders", result="5xx"}
+        values: 0+5x24
+    alert_rule_test:
+      - alertname: OrdersFailing
+        eval_time: 100s
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: 주문의 50%가 실패하고 있어요
+              runbook: runbook.md의 "주문이 실패할 때"

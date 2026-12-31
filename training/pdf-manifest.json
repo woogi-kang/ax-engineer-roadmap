@@ -129,7 +129,7 @@
     "htmlSha256": "7c9118cbb6089ec85f5e9fe0c5a61d6b5af31bf3d94a8da9b5514a45f4c1de27"
   },
   "44-python-postgres/python-postgres-slides.pdf": {
-    "htmlSha256": "9b5b341336ecf38bc8aace08bb9f87a82085a044bb6a3598a3d1e275331b743d"
+    "htmlSha256": "f677365993d68f1058d1f9b35c40e5150d3d820a8c9c9b3b9dcc583fea201ab4"
   },
   "45-numpy-pandas/numpy-pandas-slides.pdf": {
     "htmlSha256": "916869633dd3c1e29987ea48d5e5d9df3bf4d47b83fd41ef467fb6b34e3151c8"
@@ -327,10 +327,10 @@
     "htmlSha256": "6ec34590f304052c05e419281c70c052580fc0206f1343653f075efcf45c7401"
   },
   "114-supabase-database/supabase-database-slides.pdf": {
-    "htmlSha256": "30fc5bf5899144f5dfdea3b534ceebaa4ee922237ccffd77e9ca001766db64cc"
+    "htmlSha256": "7f50965084fe58a4fc87a8e06a509f27e47e9ef9a42f61cd629a5d906ad9e550"
   },
   "115-supabase-auth/supabase-auth-slides.pdf": {
-    "htmlSha256": "e9c1b72b06f137ad0a3b02eb19cf117d166661e55de7d1ac4f3021f00c191038"
+    "htmlSha256": "369e83234643203ad6648f41fb07a2512774f5e0a861a1e26f432a246e72109d"
   },
   "116-supabase-storage/supabase-storage-slides.pdf": {
     "htmlSha256": "3c695bfe54248f47d12e767b6275bc951ab387803ec1b3efff361b70766e8f42"
@@ -474,7 +474,7 @@
     "htmlSha256": "f1ab146dadf6c03ac0dd26bb3346b03b7bd63d70d0e986ffd555a890830ac40f"
   },
   "163-langgraph-interrupt/langgraph-interrupt-slides.pdf": {
-    "htmlSha256": "050bb3e9b5c085c82785a5729876b6a8a658bbd3a73e557656ebeb3754803ecd"
+    "htmlSha256": "13d4797d5d0831a8a1b2cd021453851ba64427220b0f154e7c05f27f1112b3ef"
   },
   "164-langsmith/langsmith-slides.pdf": {
     "htmlSha256": "94bae9a24e2e04c821c44346c7b8e3547f263db8e809a122a315a286953918ff"
@@ -600,10 +600,10 @@
     "htmlSha256": "67f22d13fbb272aa6eda385091c57da83691d8c3382b16b8327ba14d6f15c759"
   },
   "208-fastapi-job-queue/fastapi-job-queue-slides.pdf": {
-    "htmlSha256": "cb62a5956ae339da60a4098a1a263708f847134cc943941385521a0cf2f92be0"
+    "htmlSha256": "b9faa9365c397764d0dc97be1a424ef2fb9522f8d98f714838908ede5f9b9a0a"
   },
   "209-fastapi-deploy-ready/fastapi-deploy-ready-slides.pdf": {
-    "htmlSha256": "2aefea6fdf84ff7be55687c9e9fa8af79c8cc7b6db89baf4bcce9dba808cb56c"
+    "htmlSha256": "be3492bd1bd29151b3b87284ecf014fe10a2b7684dd20a1063e0c4e5995d1b0b"
   },
   "210-work-interview/work-interview-slides.pdf": {
     "htmlSha256": "ad9b13f7666b95951a042e8b3bdc0366aef89e38094707dd74be51399bf1f0c7"
@@ -618,7 +618,7 @@
     "htmlSha256": "d5a5f34c5a970b620f6df2b86b4d1d5d18e659d6430cc858c92641fc187828ec"
   },
   "214-fastapi-slow-query/fastapi-slow-query-slides.pdf": {
-    "htmlSha256": "5a14bedda522a46f697a5a09548cc804f8f0d2bb9a64ae0c2e5a54adf0d7db1f"
+    "htmlSha256": "e8f97d5fa6c863331ca6260c6c64fb81d9c27c159e7838f5803f4681ef2f77e9"
   },
   "215-fastapi-upload/fastapi-upload-slides.pdf": {
     "htmlSha256": "1926ab1f3adc8c2cc6017b04f18062d4689fb2f399030d12d7290028f5a54078"
@@ -648,7 +648,7 @@
     "htmlSha256": "17b8542d65fa94f4083b952c6ac0b7a839646a5acfccb0c689d565c6a57cbe0d"
   },
   "197-cloud-deploy/cloud-deploy-slides.pdf": {
-    "htmlSha256": "29f27b6227e1a13e661384bcac4053448b5478fdee9178cdbf17b5fac9b8bbd9"
+    "htmlSha256": "8008ca93bfaeb7b00664a453386825c3a0f6f8c57fbd85f60c614a13dd9cbbf6"
   },
   "198-cloud-storage-db/cloud-storage-db-slides.pdf": {
     "htmlSha256": "cdc30f9f5acc76c4afd0a386bef53bb79fbe18c4d0a255abe5996de381487055"
@@ -666,7 +666,7 @@
     "htmlSha256": "8c7c53ea408717c6b6756843eeb6906906fc8fb4623280a287bccfa6ff047906"
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
-    "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
+    "htmlSha256": "bb7da0558c9b7f5e5189605f169001185643f78d3126611fe031850c9e635c80"
   },
   "217-fastapi-ci/fastapi-ci-slides.pdf": {
     "htmlSha256": "f8079cf0abcedbc620736d352da2a3226c8e9b0dba0fd869d6f3a825f3186428"
@@ -681,7 +681,7 @@
     "htmlSha256": "39cd9ad9692862230ea8a59d0ab9ceca2aeb757f6e0ef0fc362c8fef67a8af63"
   },
   "226-official-skills/official-skills-slides.pdf": {
-    "htmlSha256": "1f370955d6628d7aaa89016a5b0d33b041a3ec86f078165d68dd9ded2703197c"
+    "htmlSha256": "9760505dc2abf863de9e045ede2f3ebe129497b1cccdaa847b8e849a584ce6a4"
   },
   "219-fastapi-layers/fastapi-layers-slides.pdf": {
     "htmlSha256": "3b3df0b0eabd120013117d34a785c6eccfe98cb48cdb64f3caadbfe6892372f1"
@@ -706,5 +706,17 @@
   },
   "231-fastapi-request-rules/fastapi-request-rules-slides.pdf": {
     "htmlSha256": "82f91a422219f0bd60be797e214c062d4df93c278e1790e84c26a786872a2f2a"
+  },
+  "232-llm-call-failures/llm-call-failures-slides.pdf": {
+    "htmlSha256": "4ea85c0b47f84ef6b4dc3bb78d2a370708fcf5514c0bc0b32d0088f66279664f"
+  },
+  "233-rag-index-sync/rag-index-sync-slides.pdf": {
+    "htmlSha256": "fa42757c1deed1d2a3d72d05e187901b57d159f14c5442056d5d0f53fc1163b7"
+  },
+  "234-cloud-rollout/cloud-rollout-slides.pdf": {
+    "htmlSha256": "2515fad4ffc571f1955bbe3a445ccff3756d356e53e6cb3ba423ba128d967850"
+  },
+  "235-cloud-alarms/cloud-alarms-slides.pdf": {
+    "htmlSha256": "fd26dba52d779589bc2d61456efaac840968dbc2a6ce5903dcb035a5733447ad"
   }
 }

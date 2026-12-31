@@ -1,0 +1,24 @@
+route:
+  receiver: 담당자
+  group_by: [alertname, path]
+  group_wait: 5s
+  group_interval: 10s
+  repeat_interval: 4h
+  routes:
+    - matchers: [alertname="Heartbeat"]
+      receiver: 정기 신호
+      group_wait: 0s
+      repeat_interval: 10s
+
+receivers:
+  - name: 담당자
+    webhook_configs:
+      - url: http://inbox:8080/alarm
+  - name: 정기 신호
+    webhook_configs:
+      - url: http://inbox:8080/heartbeat
+        send_resolved: false
+
+inhibit_rules:
+  - source_matchers: [severity="page"]
+    target_matchers: [severity="ticket"]

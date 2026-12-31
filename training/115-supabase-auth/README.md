@@ -42,7 +42,7 @@
 | 3 · 하나씩 보기 | 15~25 | `UserMenu`, 쿠키 속 토큰, `getClaims`와 `getSession`, `db/orders.sql`, `data/orders.ts`의 읽기와 추가, 상태 바꾸기와 지우기, `/cart`의 로그인 확인, a와 b의 내 주문, 표 전체와 사장님 확인(`isAdmin`, 401과 403), 브라우저용 API로 부른 `orders`(예상 문제), 역할 나누기 |
 | 4 · Next.js 19강과 비교 | 26~28 | Next.js 19강과 3강의 주문과 관리 화면, `user_id`를 폼으로 받았을 때, 토큰에서 꺼낼 때 |
 | 5 · 오류와 함정 | 29~32 | 로그인 화면의 영어 메시지, `connection()`을 뺀 `Date.now()` 오류, `app` 안에 둔 `proxy.ts`, 두 값을 빼먹은 500 |
-| 6 · 실제 상황 | 33~35 | 메일 확인을 켠 흐름(로컬 Mailpit), 클라우드의 Confirm email과 메일 한도, 사장님 확인 뒤에 하는 Vercel 배포 |
+| 6 · 실제 상황 | 33~35 | 메일 확인을 켠 흐름(로컬 Mailpit), 클라우드의 Confirm email과 메일 한도, 사장님 확인 뒤에 운영용 프로젝트로 하는 Vercel 배포 |
 | 정리 | 36~38 | 막힐 때 보는 표, 오늘 배운 것, 한 장 요약 |
 
 ## 핵심 개념
@@ -323,7 +323,13 @@ location: /login
 
 맨 처음의 `curl -s http://localhost:3000/api/orders`도 이제 주문 대신 같은 거절을 돌려줘요. 손님 계정도 봐요. 브라우저에서 b로 로그인하고 `http://localhost:3000/api/orders`를 열면 `{"error":"사장님만 할 수 있어요"}`가 보이고, `/admin`을 열면 `/my-orders`로 가요. a로 로그인하면 `/admin`과 `/admin/orders`가 열리고 주문 상태도 바뀌어요. 캐시를 비우는 주소도 a로 로그인한 브라우저에서 열면 전처럼 `{"revalidated":true}`가 와요.
 
-배포는 여기까지 확인한 뒤에 해요. Vercel에 `DATABASE_URL`, `ADMIN_USER_ID`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 넣고, 배포한 주소에 `/api/orders`를 붙여 쿠키 없는 `curl`로 401이 오는지 봐요.
+배포는 여기까지 확인한 뒤에 해요. 지금 쓰는 프로젝트에는 `a@example.com` 같은 연습 계정과 주문이 들어 있어서, 배포한 사이트는 [2강 실습 8](../114-supabase-database)에서 정한 대로 운영용 프로젝트에 연결해요.
+
+1. 1강처럼 운영용 프로젝트를 만들고, SQL Editor에서 `db/menus.sql`과 `db/orders.sql`을 차례로 실행해요.
+2. Vercel의 Environment Variables에서 Production만 골라 운영용 프로젝트의 `DATABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 넣고 배포해요. `DATABASE_URL` 끝에는 `?uselibpqcompat=true&sslmode=require`를 붙여요. Preview에는 `.env.local`의 연습용 값을 넣어요.
+3. 배포한 사이트에서 사장님 계정으로 가입해요. 새 프로젝트는 Confirm email이 켜져 있어서 메일의 링크를 눌러야 가입이 끝나요. 기본 메일은 프로젝트 팀원 주소로만 오니 Supabase에 가입한 이메일을 쓰고, 그 전에 Authentication의 URL Configuration에서 Site URL을 배포 주소로 바꿔요. 계정은 프로젝트마다 따로 저장돼서 `id`도 달라요. 운영용 프로젝트의 SQL Editor에서 `id`를 조회해 Production의 `ADMIN_USER_ID`에 넣고 다시 배포해요. 넣기 전에는 누구도 `/admin`을 열지 못해요.
+
+배포한 주소에 `/api/orders`를 붙여 쿠키 없는 `curl`로 401이 오는지 봐요.
 
 ### 8. (따라 치지 않아도 돼요) Data API로 orders 부르기
 

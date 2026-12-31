@@ -1,0 +1,8 @@
+$ docker compose ps -a --format 'table {{.Service}}\t{{.Status}}'
+SERVICE        STATUS
+alertmanager   Up 12 minutes
+app            Up 16 minutes
+customers      Up 28 minutes
+db             Exited (0) 50 seconds ago
+inbox          Up 40 minutes
+prometheus     Up 6 minutes

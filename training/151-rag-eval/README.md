@@ -66,6 +66,10 @@ flowchart LR
 - **정답**(correctness)은 질문에 맞는 답인지예요. 근거가 있어도 틀릴 수 있어요. 평일에 여는 시간을 물었는데 주말 시간을 말하면, 자료에 적힌 말이지만 틀린 답이에요.
 - **LLM 심판**은 근거 판정처럼 사람이 하나하나 보기 힘든 일을 모델에게 맡기는 거예요. 심판도 모델이라 틀려요. 처음에는 심판 판정을 사람이 다시 보고, 심판을 믿어도 되는지부터 확인해요.
 
+### 더 깊이 보기
+
+[평가 설계 심화](https://axroadmap.com/ax/evaluation/) 글에서는 LLM 심판의 점수를 사람의 검토와 비교하고, 운영하면서 나간 답도 일부 뽑아 채점해요.
+
 ## 실습
 
 파일은 [1강](../145-why-rag)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
@@ -367,7 +371,6 @@ python3 ../tools/fill_llm_responses.py 151-rag-eval
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요.
 - 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`, 저장소는 `pgvector/pgvector:pg18`(pgvector 1.0.0)이에요.
 - 평가 도구 라이브러리(Ragas 같은), 큰 모델을 심판으로 쓰기, 평가셋을 모델로 만들기, 배포 때마다 자동으로 재기는 7강에서 다루지 않아요. 자동으로 재기와 추적은 LangSmith와 LLM 운영 과목에서 다뤄요.
-- "현업에서는" 링크: /ax/evaluation
 
 슬라이드에만 쓰는 출력(손님 말투와 매뉴얼 말투로 물었을 때 정답 조각까지의 거리, 심판이 적은 판정 이유)은 `tools/gen_slides_extra.py`가 `tools/out/151-04.txt`, `151-05.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 

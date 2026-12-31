@@ -31,7 +31,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-끝 코드는 `131-fastapi-first/tools/shop-api-steps/s208`이고 테스트는 46개예요. `receipt.py`, `jobs.py`, `worker.py`가 늘었고 `settings.py`에 `mail_url`이 있어요. `GET /reports/sales`는 없어지고 `POST /reports`와 `GET /jobs/{job_id}`가 생겼어요.
+끝 코드는 `131-fastapi-first/tools/shop-api-steps/s208`이고 테스트는 46개예요. `receipt.py`, `jobs.py`, `worker.py`가 늘었고 `settings.py`에 `mail_url`이 있어요. `orders`에는 주문할 때의 가격을 저장하는 `unit_price` 열이 생겼고, 영수증은 이 값으로 계산해요. `GET /reports/sales`는 없어지고 `POST /reports`와 `GET /jobs/{job_id}`가 생겼어요.
 
 ## 근거
 

@@ -1,0 +1,3 @@
+$ docker compose exec prometheus promtool query instant http://localhost:9090 'histogram_quantile(0.95, sum by (path, le) (rate(shop_request_seconds_bucket[1m])))'
+{path="/products"} => 0.0095 @[1798694342.287]
+{path="/orders"} => 0.0095 @[1798694342.287]

@@ -80,6 +80,10 @@ flowchart TB
 
 모델은 남은 후보에서만 골라요. 그래서 칸 이름과 값은 스키마를 벗어나지 않지만, 녹차 라떼라는 뜻은 이 자리에서 사라져요. 후보는 흐름을 보여 주려고 지은 예시예요. 실제 후보와 확률을 보는 법은 1강 실습 3에 있어요.
 
+### 더 깊이 보기
+
+[LLM 엔지니어링](https://axroadmap.com/ax/models/) 글에서는 모델 여러 개의 구조화 출력을 같은 평가 기준으로 비교하고, 답의 근거가 원문에 있는지 확인해요.
+
 ## 실습
 
 [src/plain.py](./src/plain.py), [src/order.py](./src/order.py), [src/contact.py](./src/contact.py)를 받아 `llm-cafe` 폴더에 나란히 둬요. 아래 명령은 모두 이 폴더에서 쳐요.
@@ -371,7 +375,6 @@ python3 ../tools/fill_llm_responses.py 142-structured-output
 - 버전: `pydantic` 2.14.4, `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - M1 Max에서 라이브러리 모델로도 돌려 봤어요(2026-12-23). 실습 5의 "라떼 서른 잔이요"는 3잔, "라떼 스물다섯 잔이요"는 20잔으로 적혔고 둘 다 검사를 통과했어요. 실습 6은 `"없음"` 자리를 만들어도 라떼 3잔이었어요. 실습 7의 이름은 `김하늘이`로 뽑혔고, 메시지에서 번호를 빼면 `phone`이 빈 글자로 왔어요.
-- "현업에서는" 링크: /ax/models
 
 슬라이드에만 쓰는 출력(`format`을 붙여 받은 글자와 객체, `format` 없이 받은 답과 검사 오류, 손으로 넣은 틀린 JSON의 오류, `"없음"`을 더한 스키마, 규칙 한 줄을 더한 system, 연락처 뽑기, 잘린 JSON과 서른 잔)은 `tools/gen_slides_extra.py`가 `tools/out/142-06.txt`~`142-13.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 

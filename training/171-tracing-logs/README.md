@@ -59,6 +59,10 @@ docker start vdb
 | 상태, 실패 까닭(오류 종류와, 손님 글이 없는 짧은 문장) | API 키, 비밀번호 |
 | 출처 id, 검사에서 나온 문제 | 손님을 알아볼 수 있는 값 |
 
+### 더 깊이 보기
+
+[AX 서비스 운영](https://axroadmap.com/ax/operations/) 글에서는 추적 기록으로 오류와 비용을 비교하고, 자동 답변을 멈출 기준을 정해요.
+
 ## 실습
 
 이 강의 폴더의 [src](./src)를 통째로 복사해 새 프로젝트 폴더로 써요. `search.py`, `rag.py`는 RAG 5강과 같아요. 강의 폴더에서 아래 명령을 차례로 쳐요. 사이트에서 zip으로 받았다면 zip을 푼 폴더에서 쳐요.
@@ -271,7 +275,6 @@ node ../tools/export.js slides tracing-logs-slides.pdf
 - `rag.py`와 `traced_rag.py`에 500토큰 상한을 넣은 것은 2026-12-23이에요. 171-01의 두 답은 33토큰과 30토큰이라 상한에 걸리지 않아서 받은 그대로 둬요. 같은 날 M1 Max에서 `pgvector/pgvector:pg18` 컨테이너와 진짜 모델로 이 강의 명령을 모두 돌렸어요. 끝나지 않는 답은 두 번 물었고 두 번 모두 500토큰에서 잘렸어요. 컨테이너는 `localhost:54363`으로 띄우고 `search.py`의 포트만 바꿨어요.
 - 처음에는 모델 이름을 "qwen3:없는-모델"로 줬는데 `invalid model name (status code: 400)`이 나왔어요. 실제로 자주 보는 "받지 않은 모델"(404)이 나오도록 `qwen3:14b`로 바꿨어요.
 - Jaeger로 보내는 실습, 지표(metric), 로그 수집기(Loki 등)는 다루지 않아요. 덱에는 Jaeger 화면 그림을 한 장 넣을 수 있어요. Jaeger 이미지는 Docker 공식 이미지가 아니라 Jaeger 프로젝트가 올린 이미지라서, 실습에 넣는다면 pgvector처럼 CLAUDE.md에 예외로 밝혀요.
-- "현업에서는" 링크: /ax/operations
 
 </details>
 

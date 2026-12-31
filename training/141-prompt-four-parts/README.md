@@ -60,6 +60,10 @@
 - 예시 문장은 나중에 채점에 쓸 문장과 겹치지 않게 골라요. 겹치면 맞힌 게 아니라 베낀 거예요.
 - 이 강의에서는 네 칸을 `user` 말 하나에 다 넣어요. 늘 같은 역할과 지시는 3강의 `system` 규칙으로 옮겨도 돼요.
 
+### 더 깊이 보기
+
+[프롬프트·컨텍스트 설계 기초](https://axroadmap.com/ax/prompting/) 글에서는 고객 문의를 예로 지시와 자료를 나눠 적고, 고친 프롬프트를 같은 평가셋으로 비교해요.
+
 ## 실습
 
 [src/reviews.py](./src/reviews.py)를 받아 `llm-cafe` 폴더에 `chat.py`와 나란히 둬요. 프롬프트를 만드는 함수 세 개(`prompt_v0`, `prompt_v1`, `prompt_v2`)와, 프롬프트를 보내고 답을 돌려주는 `classify()`가 있어요.
@@ -317,7 +321,6 @@ python3 ../tools/fill_llm_responses.py 141-prompt-four-parts
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 141-02는 141-01 결과에서 `분류:` 줄을 읽어 만든 표예요(gen_responses.py가 만들어요).
 - 프롬프트 패턴의 근거는 Anthropic과 OpenAI의 공식 프롬프트 가이드(역할, 명확한 지시, 구분 표시, 예시)예요. 덱을 만들 때 각 문서의 최신 판을 다시 열어 확인하고 링크를 덱 노트에 적어요.
-- "현업에서는" 링크: /ax/prompting
 
 슬라이드에만 쓰는 출력(출력 형식 칸을 뺀 1번, 메뉴 소개 문구, 공지 다듬기, 역할과 지시를 `system`으로 옮긴 1번)은 `tools/gen_slides_extra.py`가 `tools/out/141-03.txt`~`141-06.txt`로 받아요. 프롬프트가 채워진 글자와 `분류:` 줄 개수는 `tools/gen.py`가 `src/reviews.py`의 함수, `src/count.py`의 다섯 줄, 받은 답으로 직접 계산해요. README 6번의 출력은 `141-03.txt`의 답을 이어 붙인 거예요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 

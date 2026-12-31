@@ -55,6 +55,10 @@
 | 결과를 터미널에서 읽기 | 실험마다 점수가 쌓이고, 두 실험을 나란히 비교해요 |
 | `create_anonymizer`로 가린 뒤 파일에 저장 | `Client(anonymizer=…)`로 가린 뒤 보내요 |
 
+### 더 깊이 보기
+
+[AX 서비스 운영](https://axroadmap.com/ax/operations/) 글에서는 추적 기록에서 오류와 비용을 비교하고, 자동화를 멈추거나 되돌릴 기준을 정해요.
+
 ## 실습
 
 6강까지 쓰던 `langchain-agent` 폴더에서 이어 해요. 이 강의 폴더의 [src](./src)에 든 파이썬 파일 열 개를 그 폴더에 바로 넣고, 명령도 모두 거기서 쳐요. `review_graph.py`는 5강과 같아서 덮어써도 돼요. 더 설치할 것은 없어요.
@@ -366,7 +370,6 @@ python3 ../tools/fill_llm_responses.py 164-langsmith
 - 화면 이름, 요금, 무료 한도는 자주 바뀌어서 README에 적지 않았어요. 덱을 만들 때 공식 문서와 맞춰요.
 - LLM이 채점하는 평가 함수(LLM-as-judge)는 RAG 7강에서 했으니 여기서는 규칙 검사 두 개만 써요. 프롬프트 관리(Prompt Hub), 사용자 피드백, 온라인 평가는 다루지 않아요.
 - `LocalTracer`는 수업용으로 줄인 코드예요. 실제로는 LangSmith를 쓰거나, LLM 운영 2강의 추적과 로그로 이어 가요.
-- "현업에서는" 링크: /ax/operations
 
 슬라이드와 3절에 쓰는 출력(모델 호출 실행 하나의 칸, 섞임 예시를 더한 뒤의 분류 채점, 전화번호가 남은 칸, 평가 함수의 `KeyError`)은 `tools/gen_slides_extra.py`가 `tools/out/164-07.txt`~`164-10.txt`로 받아요. 이미 받은 칸은 건너뛰어요. LangSmith 계정은 쓰지 않아요. 덱의 3·5파트는 코드와 흐름 그림만 보여 줘요. 첫 장은 5강의 실제 출력(5강 폴더의 `tools/out/162-01.txt`)을 다시 써요. 슬라이드 원본은 `tools/gen.py`가 만들어요.
 
