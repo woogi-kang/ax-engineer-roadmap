@@ -1,0 +1,60 @@
+/* 채용 현황 맨 위의 "공고에서 찾은 다섯 가지". 탭으로 하나씩 고르고, 막대와 준비할 것 아래에 설명과 근거 공고를 접어 둬요. */
+.wrap { margin-bottom: 72px; }
+.wrap > h2 { font-size: var(--fs-h2); line-height: 1.5; }
+.basis { margin: 2px 0 var(--sp-3); font-size: var(--fs-ui); line-height: 1.6; color: var(--mute); }
+
+.wrap .tabs { margin-bottom: 28px; }
+.tabs button { flex: none; min-height: 48px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--mute); white-space: nowrap; cursor: pointer; transition: color var(--t-fast); }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { border-color: var(--ink); font-weight: var(--fw-bold); color: var(--ink); }
+
+.wrap h3 { margin: 0 0 var(--sp-4); font-size: var(--fs-step); font-weight: var(--fw-bold); line-height: 1.45; word-break: keep-all; }
+.body { display: flex; justify-content: space-between; padding: var(--sp-2) 0; }
+.body > div:first-child { width: 60%; }
+.body > .prep { width: 33%; }
+.term { margin: var(--sp-3) 0 0; font-size: var(--fs-ui); line-height: 1.6; color: var(--mute); word-break: keep-all; }
+
+.bars { margin: 0; }
+.bars figcaption, .prep h4 { margin: 0 0 var(--sp-2); font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--mute); }
+.bars ul, .prep ul, .posts { list-style: none; margin: 0; padding: 0; }
+.bars li { display: flex; align-items: center; gap: 14px; min-height: 36px; font-size: var(--fs-ui); line-height: 1.4; }
+.bars li > span { flex: none; width: 150px; color: var(--sub); word-break: keep-all; }
+.bars li > i { flex: 1; min-width: 0; }
+.bars li > i > i { display: block; height: 12px; border-radius: var(--r-xs); background: var(--line2); }
+.bars li > b { flex: none; min-width: 40px; font-weight: var(--fw-medium); color: var(--sub); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars li[data-on] > span, .bars li[data-on] > b { font-weight: var(--fw-semibold); color: var(--ink); }
+.bars li[data-on] > i > i { background: var(--pri); }
+
+.prep p { font-size: var(--fs-body); line-height: 1.65; color: var(--ink); word-break: keep-all; }
+.prep ul { margin-top: 10px; }
+.prep a { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--ac); }
+.prep a:hover { color: var(--ac-hover); text-decoration: underline; text-underline-offset: 4px; }
+.prep svg { flex: none; width: 16px; height: 16px; }
+
+.posts li + li { border-top: 1px solid var(--line); }
+.posts li > * { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; color: var(--ink); }
+.posts li > * > span { display: grid; flex: 1; min-width: 0; }
+.posts b { font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.45; overflow-wrap: anywhere; }
+.posts small { font-size: var(--fs-ui); line-height: 1.5; color: var(--mute); word-break: keep-all; }
+.posts a:hover b { color: var(--ac); }
+.posts svg { flex: none; width: 18px; height: 18px; color: var(--mute); }
+
+.fold > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; list-style: none; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; color: var(--mute); cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { color: var(--ink); }
+.fold > summary > svg { flex: none; width: 16px; height: 16px; transition: transform var(--t-fast); }
+.fold[open] > summary > svg { transform: rotate(90deg); }
+.fold > div { padding-bottom: var(--sp-4); }
+.fold p { max-width: var(--w-text); margin: 0 0 var(--sp-2); font-size: var(--fs-ui); line-height: 1.65; color: var(--sub); word-break: keep-all; }
+.wrap > .fold { margin-top: var(--sp-4); padding-top: 4px; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .wrap { margin-bottom: 56px; }
+  .wrap .tabs { gap: 20px; }
+  .wrap h3 { font-size: var(--fs-h3); }
+  .body { display: block; }
+  .body > div:first-child, .body > .prep { width: auto; }
+  .body > .prep { margin-top: var(--sp-6); }
+  .bars li { gap: 10px; }
+  .bars li > span { width: 132px; }
+}

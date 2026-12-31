@@ -7,6 +7,8 @@ import { PageHead } from "@/components/ui";
 import { Fold } from "@/components/LibShow";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
+import { hiringInsights } from "@/lib/hiring-insights";
+import Findings from "./Findings";
 import Jobs from "./Jobs";
 import "../library.css";
 
@@ -45,6 +47,7 @@ export default async function JobsPage() {
         ]}
       />
       <PageHead title="채용 현황" lede="AX, AI 에이전트, FDE 공고를 달마다 모아요." />
+      <Findings data={hiringInsights()} source={ghBlob("research/hiring-insights.json")} />
       {hiringTotal > 0 ? (
         <Jobs
           months={months}

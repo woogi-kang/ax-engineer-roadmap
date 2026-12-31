@@ -84,7 +84,7 @@ function Detail({ job, roles, tags }: { job: Job } & Labels) {
   const lines: [string, React.ReactNode][] = [
     ["직무", [roles[job.role], job.family, job.relevance && `관련도 ${job.relevance}`].filter(Boolean).join(" · ")],
     ["조건", [job.location !== "미확인" && job.location, job.experience, job.employment !== "미확인" && job.employment, ...job.tags.map((t) => tags[t] ?? t)].filter(Boolean).join(" · ")],
-    ["필요한 기술", job.requiredSkills?.join(", ")],
+    ["공고 태그", job.requiredSkills?.join(", ")],
     ["있으면 좋은 기술", job.preferredSkills?.join(", ")],
     ["하는 일", job.responsibilities],
     ["모집", [statuses[job.status], job.deadline && `마감 ${job.deadline === "rolling" ? "상시 채용" : job.deadline.replace(/ *; */g, " · ")}`, job.published && `게시 ${job.published}`, `${job.checked} 확인`].filter(Boolean).join(" · ")],
@@ -220,9 +220,7 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
     ],
     [all.length, extraMonths, months],
   );
-  const monthIdx = months.findIndex((m) => m.month === view);
-  const month = monthIdx >= 0 ? months[monthIdx] : undefined;
-  const prevMonth = monthIdx >= 0 ? months[monthIdx + 1] : undefined;
+  const month = months.find((m) => m.month === view);
   const extraMonth = extraMonths.find((m) => m.key === view);
   const jobs = month ? month.postings : extraMonth ? extraMonth.postings : all;
   const roles: Record<string, string> = { ...monthlyRoles, "ai-agent": "AI 에이전트", ...(month ? {} : { other: "기타" }) };
@@ -294,7 +292,6 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
   if (skill && !skills.some(([x]) => x === skill)) skills.push([skill, skillCount.get(skill) ?? 0]);
   const dirty = !!(role || region || status || skill || exp || query.trim());
   const extra = all.length - views.slice(0, -1).reduce((sum, v) => sum + v.count, 0);
-  const diff = month && prevMonth ? month.postings.length - prevMonth.postings.length : 0;
 
   useEffect(() => {
     initialized.current = false;
@@ -364,6 +361,7 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
 
   return (
     <>
+      <h2 className={styles.head}>월별 공고</h2>
       <div className="lb-months">
         <div className="fchips" id="job-months" role="group" aria-label="수집 월과 범위">
           {views
@@ -386,20 +384,13 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
       </div>
 
       <div className={styles.total}>
-        <h2>
+        <h3>
           공고 <span role="status">{results.length}건</span>
-        </h2>
-        {dirty ? (
+        </h3>
+        {dirty && (
           <button type="button" className="lf-x" onClick={clearFilters}>
             조건 지우기
           </button>
-        ) : (
-          month &&
-          prevMonth && (
-            <p>
-              {Number(prevMonth.month.slice(5))}월보다 {diff === 0 ? "늘거나 줄지 않았어요" : `${Math.abs(diff)}건 ${diff > 0 ? "늘었어요" : "줄었어요"}`}
-            </p>
-          )
         )}
       </div>
       <div className={styles.bars}>
@@ -439,7 +430,7 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
         <div className={`lf-deep ${styles.deep}`} hidden={!deep}>
           <label className="search-in">
             <Search aria-hidden="true" />
-            <input type="search" placeholder="회사, 공고, 기술로 찾기" aria-label="회사, 공고, 기술로 찾기" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input type="search" placeholder="회사, 공고, 태그로 찾기" aria-label="회사, 공고, 태그로 찾기" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           <select className="sel" aria-label="경력" value={exp} onChange={(e) => setExp(e.target.value)}>
             <option value="">모든 경력</option>
@@ -450,8 +441,8 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
             ))}
           </select>
           {skills.length > 0 && (
-            <select className="sel" aria-label="많이 적힌 기술" value={skill} onChange={(e) => setSkill(e.target.value)}>
-              <option value="">모든 기술</option>
+            <select className="sel" aria-label="많이 붙은 공고 태그" value={skill} onChange={(e) => setSkill(e.target.value)}>
+              <option value="">모든 태그</option>
               {skills.map(([x, n]) => (
                 <option key={x} value={x}>
                   {x} {n}건
