@@ -56,7 +56,7 @@ const dateKo = (d: string) => d.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, "$1년 $2�
 export function hiringInsights() {
   const doc = readRmJson<Doc>("research/hiring-insights.json");
   const rows = doc.postings;
-  type Source = { id: string; company: string; title_original?: string; url?: string; sources?: { url: string }[] };
+  type Source = { id: string; company: string; title_original?: string; family?: string; url?: string; sources?: { url: string }[] };
   const known = new Map(
     ["research/hiring-additions.json", "research/hiring-signals.json"]
       .flatMap((f) => readRmJson<{ postings: Source[] }>(f).postings)
@@ -70,7 +70,7 @@ export function hiringInsights() {
     const row = rows.find((r) => r.id === id);
     const job = known.get(id);
     if (!row || !job) throw new Error(`research/hiring-insights.json: 공고 ${id}를 찾을 수 없어요`);
-    const title = job.title_original ?? "직무명 미확인";
+    const title = job.title_original ?? `${job.family ? job.family + " · " : ""}직무명 미확인`;
     const m = /^\[([^\]]+)\]\s*(.+)$/.exec(title);
     return {
       id,
