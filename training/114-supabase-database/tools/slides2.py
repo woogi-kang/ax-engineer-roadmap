@@ -151,9 +151,9 @@ for k, (t, lab, c) in enumerate(PARTS_):
     o.append(f'<div{rise(k + 1) if k else ""} style="position:absolute;left:910px;top:{yy}px;width:914px">'
              + p(f"font-family:{MONO};font-size:27px;font-weight:700;color:{c};white-space:nowrap", e(t))
              + (p(f"font-size:23px;color:{SUB};margin-top:6px;white-space:nowrap", e(lab)) if lab else "") + '</div>')
-o.append(note(96, 870, 1728, "비밀번호의 대괄호까지 지우고 넣어요. @, :, / 같은 글자가 있으면 퍼센트 인코딩해요.", INK, 28, rise(6)))
+o.append(note(96, 870, 1728, f'비밀번호의 대괄호까지 지우고 넣어요. @, :, / 같은 글자가 있으면 퍼센트 인코딩해요. 맨 뒤에 {mono("?uselibpqcompat=true&sslmode=require", SBC)}를 붙이면 연결을 암호화해요.', INK, 26, rise(6)))
 o.append(why("Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 풀러를 써요"))
-W("rt1", o, "배포할 때는 클라우드 프로젝트의 연결 문자열을 써요. Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 누르면 연결 방법이 몇 가지 나와요. 이 과정은 Transaction pooler 문자열을 써요. 모양을 나눠 보면 사용자가 postgres 뒤에 점과 프로젝트 ID를 붙인 모양이에요. 풀러가 여러 프로젝트를 함께 받아서 사용자 이름으로 어느 프로젝트인지 구분해요. 비밀번호 자리는 1강에서 프로젝트를 만들 때 정한 데이터베이스 비밀번호로 바꾸고, 대괄호도 지워요. 주소는 지역마다 다른 풀러 주소이고 포트는 6543이에요. 서버리스 환경은 요청마다 짧은 연결을 많이 여는데, 풀러가 그 연결들을 적은 수의 진짜 DB 연결에 나눠 태워 줘요. 비밀번호에 주소에 쓰이는 글자가 있으면 퍼센트 인코딩해요. 비밀번호 자리의 이름은 화면에 따라 [YOUR-DATABASE-PASSWORD]처럼 다르게 보일 수 있어요. 왼쪽은 실제 Connect 창이고 프로젝트 ID는 가렸어요. 창 가운데의 Transaction pooler uses IPv6 by default 안내는 전용 풀러 이야기예요. 우리가 쓰는 건 그 아래 Shared pooler라고 적힌 공유 풀러 문자열이고, 공유 풀러는 IPv4로 붙어서 IPv4 애드온 없이 써요.")
+W("rt1", o, "배포할 때는 운영용으로 따로 만든 클라우드 프로젝트의 연결 문자열을 써요. 연습용과 모양은 같고 프로젝트 ID와 비밀번호가 달라요. Supabase 대시보드에서 프로젝트를 열고 위쪽의 Connect를 누르면 연결 방법이 몇 가지 나와요. 이 과정은 Transaction pooler 문자열을 써요. 모양을 나눠 보면 사용자가 postgres 뒤에 점과 프로젝트 ID를 붙인 모양이에요. 풀러가 여러 프로젝트를 함께 받아서 사용자 이름으로 어느 프로젝트인지 구분해요. 비밀번호 자리는 1강에서 프로젝트를 만들 때 정한 데이터베이스 비밀번호로 바꾸고, 대괄호도 지워요. 주소는 지역마다 다른 풀러 주소이고 포트는 6543이에요. 서버리스 환경은 요청마다 짧은 연결을 많이 여는데, 풀러가 그 연결들을 적은 수의 진짜 DB 연결에 나눠 태워 줘요. 비밀번호에 주소에 쓰이는 글자가 있으면 퍼센트 인코딩해요. 비밀번호 자리의 이름은 화면에 따라 [YOUR-DATABASE-PASSWORD]처럼 다르게 보일 수 있어요. 왼쪽은 실제 Connect 창이고 프로젝트 ID는 가렸어요. 창 가운데의 Transaction pooler uses IPv6 by default 안내는 전용 풀러 이야기예요. 우리가 쓰는 건 그 아래 Shared pooler라고 적힌 공유 풀러 문자열이고, 공유 풀러는 IPv4로 붙어서 IPv4 애드온 없이 써요. Supabase는 암호화하지 않은 연결도 기본으로 받고, pg는 따로 적지 않으면 암호화 없이 연결해요. 그래서 문자열 맨 뒤에 uselibpqcompat=true와 sslmode=require를 붙여요. 붙이기 전과 후를 로컬 Postgres에서 조회한 결과는 README 실습 8에 있어요.")
 
 o = [sec("rt2")] + head(P6, "Direct, Session, Transaction: 무료 플랜의 Direct는 IPv6만 돼요")
 ROWS = [[cell("주소"), cell(("c", "db.[REF].supabase.co:5432")), cell(("c", "[POOLER-HOST]:5432")), cell(("c", "[POOLER-HOST]:6543", DATC))],
@@ -195,8 +195,8 @@ o.append(tint(2, 960 + 20, tcy2(2) - 13, 300, 52, GR, 0.25))
 o.append(caption(800, "getMenus는 빌드할 때 미리 페이지를 만들면서 DB를 읽어요. 그래서 빌드 환경에도 값이 있어야 해요", 3, INK, 28, 96, 820))
 o.append(f'<div{rise(4)} style="position:absolute;left:960px;top:{196 + tth + 26 + tth2 + 34}px;width:864px;box-sizing:border-box;padding:22px 28px;border-radius:14px;background:#FFFFFF;border:4px solid {ERRC}">'
          + p(f"font-size:28px;font-weight:700;line-height:1.45;color:{ERRC};word-break:keep-all", "지금 배포하면 주소를 아는 누구나 /admin에서 메뉴를 지워요")
-         + p(f"margin-top:6px;font-size:25px;line-height:1.45;color:{INK};word-break:keep-all", "3강에서 사장님 확인을 넣은 뒤에 이 값을 넣고 배포해요") + '</div>')
-W("rt4", o, "먼저 말해 둘게요. 지금 이 앱은 배포하지 않아요. /admin에 로그인 확인이 없는데 이제 메뉴는 모두가 함께 보는 데이터베이스에 있고 삭제 버튼도 있어요. 배포하면 주소를 아는 누구나 메뉴를 더하고 지울 수 있어요. 3강에서 사장님 확인을 넣고, 쿠키 없는 curl이 막히는 것을 본 뒤에 배포해요. 이 장은 그때 할 일을 미리 봐요. Next.js 10강에서 본 Environment Variables 화면에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요. 값을 넣지 않은 동안에는 push해도 빌드가 멈춰서 이 앱이 배포되지 않아요." + TERM)
+         + p(f"margin-top:6px;font-size:25px;line-height:1.45;color:{INK};word-break:keep-all", "3강에서 사장님 확인을 넣은 뒤에, 운영용 프로젝트의 문자열을 Production에 넣고 배포해요") + '</div>')
+W("rt4", o, "먼저 말해 둘게요. 지금 이 앱은 배포하지 않아요. /admin에 로그인 확인이 없는데 이제 메뉴는 모두가 함께 보는 데이터베이스에 있고 삭제 버튼도 있어요. 배포하면 주소를 아는 누구나 메뉴를 더하고 지울 수 있어요. 3강에서 사장님 확인을 넣고, 쿠키 없는 curl이 막히는 것을 본 뒤에 배포해요. 이 장은 그때 할 일을 미리 봐요. Next.js 10강에서 본 Environment Variables 화면에 DATABASE_URL을 넣어요. 이때 .env.local의 문자열을 그대로 넣지 않아요. 지금 쓰는 프로젝트는 연습용이라, 배포한 사이트가 같은 프로젝트를 쓰면 내 컴퓨터에서 메뉴를 지울 때 손님 화면에서도 사라져요. 운영용 Supabase 프로젝트를 하나 더 만들어 SQL Editor에서 db/menus.sql을 다시 실행하고, 그 프로젝트의 Transaction pooler 문자열을 Production에 넣어요. Preview에는 연습용 문자열을 넣어요. 무료 플랜은 켜 둔 프로젝트가 2개까지라 둘이면 한도가 차요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요. 값을 넣지 않은 동안에는 push해도 빌드가 멈춰서 이 앱이 배포되지 않아요." + TERM)
 
 o = [sec("rt5")] + head(P6, "Transaction 풀러에서는 이름 붙인 prepared statement를 피해요")
 EX = ["// 이 과정의 코드: 이름 없이 보내요", 'await pool.query("select * from menus where id = $1", [id]);', "",
@@ -238,7 +238,7 @@ RCP = [("메뉴를 여러 서버가 같이 써야 해요", "Postgres 표", "db/m
        ("연결을 나눠 써요", "lib/db.ts의 Pool 하나", "globalThis에 걸어 둬요", NXS),
        ("값을 SQL에 넣어요", "$1, $2 자리", "pool.query(sql, [name, price])", GR),
        ("DB 이름과 앱 이름이 달라요", "toMenu", "soldOut: row.sold_out", DATC),
-       ("배포해요 (3강 뒤에)", "Transaction pooler", "Vercel에 DATABASE_URL, 포트 6543", SBC)]
+       ("배포해요 (3강 뒤에)", "Transaction pooler", "Vercel Production에 운영용 프로젝트 값", SBC)]
 rows_ = []
 for when, what, code_, c in RCP:
     rows_.append(f'<div style="height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -246,7 +246,7 @@ for when, what, code_, c in RCP:
                  + p(f"width:460px;flex:none;font-size:28px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:23px;color:{SUB};white-space:pre", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 여러 서버가 같이 써야 하면 파일 대신 Postgres 표에 둬요. 표는 db/menus.sql로 만들고 RLS를 켜 둬요. Node에서는 pg로 붙고, 서버 전용 파일에는 server-only를 붙여요. 연결 정보는 .env.local의 DATABASE_URL에 두고 NEXT_PUBLIC_을 붙이지 않아요. lib/db.ts에서 Pool 하나를 만들어 globalThis에 걸어 두고 나눠 써요. 값은 $1, $2 자리로 따로 넘기고, DB 이름과 앱 이름이 다르면 toMenu에서 옮겨 담아요. 지금은 /admin을 누구나 열 수 있으니 아직 배포하지 않아요. 3강에서 사장님 확인을 넣은 뒤에 Transaction pooler 문자열을 Vercel에 넣어요. 그 3강에서는 손님이 가입하고 로그인하게 하고, 그때 처음으로 supabase-js를 써요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 여러 서버가 같이 써야 하면 파일 대신 Postgres 표에 둬요. 표는 db/menus.sql로 만들고 RLS를 켜 둬요. Node에서는 pg로 붙고, 서버 전용 파일에는 server-only를 붙여요. 연결 정보는 .env.local의 DATABASE_URL에 두고 NEXT_PUBLIC_을 붙이지 않아요. lib/db.ts에서 Pool 하나를 만들어 globalThis에 걸어 두고 나눠 써요. 값은 $1, $2 자리로 따로 넘기고, DB 이름과 앱 이름이 다르면 toMenu에서 옮겨 담아요. 지금은 /admin을 누구나 열 수 있으니 아직 배포하지 않아요. 3강에서 사장님 확인을 넣은 뒤에 운영용 프로젝트를 따로 만들고, 그 프로젝트의 Transaction pooler 문자열을 Vercel의 Production에 넣어요. 3강에서는 손님이 가입하고 로그인하게 하고, 그때 처음으로 supabase-js를 써요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "Supabase Postgres를 pg로 붙일 때 쓰는 것")
 CA = [("설치", "npm install pg server-only\nnpm install -D @types/pg"),
@@ -254,7 +254,7 @@ CA = [("설치", "npm install pg server-only\nnpm install -D @types/pg"),
       ("lib/db.ts", 'import "server-only";\nexport const pool = globalForDb.pool ?? new Pool({ connectionString, max: 5 });'),
       ("SQL", 'pool.query<MenuRow>("select … from menus order by id")\npool.query("insert … values ($1, $2) returning …", [name, price])\npool.query("update … set sold_out = not sold_out where id = $1 …", [id])'),
       ("스크립트", "node --env-file=.env.local try.mjs")]
-CB = [("배포", "Connect > Transaction pooler\npostgres.[REF]:[YOUR-PASSWORD]@…:6543\nVercel에는 3강 뒤에 넣어요"),
+CB = [("배포", "운영용 프로젝트를 따로 만들기\nConnect > Transaction pooler, 포트 6543\n끝에 ?uselibpqcompat=true&sslmode=require\n3강 뒤에 Vercel의 Production에 넣기"),
       ("RLS", "켜고 정책 없음\nData API로는 못 읽고, pg는 다 읽어요"),
       ("하지 않기", "NEXT_PUBLIC_DATABASE_URL\n클라이언트 컴포넌트에서 lib/db\n사장님 확인 없이 배포하기\n값을 SQL에 이어 붙이기\nTransaction 풀러에서 name 붙인 문장")]
 
@@ -273,7 +273,7 @@ def sheet(x, title, color, rows, w):
 
 o += sheet(96, "붙이고 읽고 쓰기", NXS, CA, 1060)
 o += sheet(1210, "배포와 주의", SBC, CB, 614)
-W("cheatsheet", o, "오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 다섯 가지예요. 배포는 3강에서 사장님 확인을 넣은 뒤에 해요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
+W("cheatsheet", o, "오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 다섯 가지예요. 배포는 3강에서 사장님 확인을 넣은 뒤에 운영용 프로젝트를 따로 만들어서 해요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", SBC, "가장 작은 예제", "min1", "min8"), ("Search", DATC, "하나씩 보기", "p3add", "p3rls"),

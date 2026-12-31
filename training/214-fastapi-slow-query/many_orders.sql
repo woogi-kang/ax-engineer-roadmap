@@ -6,15 +6,20 @@ ON CONFLICT (name) DO NOTHING;
 
 SELECT setseed(0.2);
 
-INSERT INTO orders (product_id, user_id, qty, status)
+INSERT INTO orders (product_id, user_id, qty, status, unit_price)
 SELECT
-  m.ids[1 + floor(random() * cardinality(m.ids))::int],
-  u.ids[1 + floor(random() * cardinality(u.ids))::int],
-  1 + floor(random() * 3)::int,
-  CASE WHEN n > 999970 THEN '접수' ELSE '완료' END
-FROM generate_series(1, 1000000) AS n,
-  (SELECT array_agg(id ORDER BY id) AS ids FROM products) AS m,
-  (SELECT array_agg(id ORDER BY id) AS ids FROM users) AS u;
+  product_id, user_id, qty, status,
+  (SELECT price FROM products WHERE products.id = picked.product_id)
+FROM (
+  SELECT
+    m.ids[1 + floor(random() * cardinality(m.ids))::int] AS product_id,
+    u.ids[1 + floor(random() * cardinality(u.ids))::int] AS user_id,
+    1 + floor(random() * 3)::int AS qty,
+    CASE WHEN n > 999970 THEN '접수' ELSE '완료' END AS status
+  FROM generate_series(1, 1000000) AS n,
+    (SELECT array_agg(id ORDER BY id) AS ids FROM products) AS m,
+    (SELECT array_agg(id ORDER BY id) AS ids FROM users) AS u
+) AS picked;
 
 VACUUM ANALYZE orders;
 SELECT count(*) AS "주문 수" FROM orders;

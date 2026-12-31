@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 3강의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, `lib/auth.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있어요. `a@example.com`은 사장님(`ADMIN_USER_ID`), `b@example.com`은 손님이에요. `/admin`은 사장님만 열어요.
-- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 3강 실습 7에서 넣은 Vercel 환경 변수를 그대로 써요.
+- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 3강 실습 7에서 넣은 Vercel 환경 변수를 그대로 써요. 버킷과 정책은 프로젝트마다 따로 있으니, 배포하기 전에 운영용 프로젝트에도 버킷 두 개를 만들고 `db/storage.sql`을 운영용 사장님의 번호로 고쳐 실행해요.
 - 슬라이드의 출력과 화면은 로컬 Supabase에서 받아서 주소가 `127.0.0.1`로 보여요. 내 화면에는 `<프로젝트>.supabase.co`로 나와요. 로컬 Supabase로 따라 하면 실습 6에서 `/menu`의 새 사진이 깨져요. 문제 해결 표의 `private IP` 줄을 봐요.
 - 폼은 Next.js 11강의 Server Action과 Next.js 12강의 `useActionState`를 그대로 써요.
 - 올릴 사진을 하나 준비해요. 1MB보다 작은 사진으로 시작하고, 큰 사진은 5파트에서 따로 해 봐요.

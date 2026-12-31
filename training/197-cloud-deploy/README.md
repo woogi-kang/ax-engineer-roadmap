@@ -183,7 +183,8 @@ aws ecs create-express-gateway-service \
 - 비밀 값을 꺼낼 권한도 줘야 해요. Cloud Run은 서비스 계정에 `roles/secretmanager.secretAccessor`를, ECS는 첫째 역할에 `secretsmanager:GetSecretValue`를 더해요. 빼먹으면 서비스가 안 켜져요.
 - AWS의 역할 두 개는 "이미지와 비밀 값을 가져올 권한"과 "로드 밸런서를 만들 권한"을 ECS에 빌려주는 거예요.
 - `--allow-unauthenticated`는 누구나 부를 수 있게 열어요. 빼면 구글 계정의 권한이 있는 사람만 불러요. 관리용 API라면 빼요.
-- `--health-check-path`는 ECS가 앱이 살아 있는지 물어볼 주소예요. 로그인해야 열리는 주소를 적으면 서버가 계속 다시 켜져요. 5강의 이미지에는 `/health`가 없어서 첫 주소 `/`를 적었어요. FastAPI 19강의 `/health`를 넣은 앱이라면 그 주소로 바꿔요.
+- `--health-check-path`는 ECS가 앱이 살아 있는지 물어볼 주소예요. ECS는 상태 확인에 실패한 서버를 새것으로 바꿔요. 그래서 `/`처럼 로그인도 데이터베이스도 쓰지 않고 200으로 답하는 주소를 적어요. 로그인해야 열리는 주소를 적으면 서버가 계속 다시 켜져요.
+- FastAPI 19강의 `/health`는 데이터베이스까지 확인하니 여기에 적지 마세요. 데이터베이스가 멈추면 멀쩡한 앱 서버까지 계속 새것으로 바뀌고, 서버를 바꿔도 데이터베이스는 돌아오지 않아요. `/health`는 503이 이어지면 담당자에게 알리는 알람에 써요.
 - 끝나면 `gcloud run services delete cafe-api --region asia-northeast3`이나 `aws ecs delete-express-gateway-service --service-arn 서비스_ARN`으로 지우고, AWS에서는 로드 밸런서까지 없어졌는지 봐요. ECS는 서비스를 지워도 클러스터, 작업 정의, 로그 그룹, 역할이 남으니 따로 지워요. 저장소의 이미지도 따로 지워요.
 
 **Lambda는 언제 쓰나요?** 파일이 올라오면 작게 줄이기, 매일 밤 한 번 정리하기처럼 짧고 가끔 도는 일 하나에 맞아요. 여러 주소를 가진 웹 API는 컨테이너가 편해요. 2026년 10월에 웹 서버를 그대로 올리는 Lambda Web Functions가 나왔지만, 나올 때는 Node.js만 됐어요.
@@ -250,7 +251,7 @@ claude -p "visits.py를 읽고, 서버가 여러 대로 늘거나 다시 켜지�
 | `502 Bad Gateway`, `Connection reset by peer` | 앱이 아직 켜지는 중이에요 | 5초쯤 뒤에 다시 불러요 |
 | `exec format error` | 이미지의 CPU 종류가 달라요 | `--platform linux/amd64`로 다시 만들어요 |
 | `Unable to assume the service linked role` (ECS) | ECS를 처음 쓰는 계정이라 역할이 막 만들어졌어요 | 1분쯤 뒤에 같은 명령을 다시 쳐요 |
-| 서버가 켜졌다 꺼지기를 되풀이해요 | 살아 있는지 묻는 주소가 200을 안 줘요 | 로그인 없이 답하는 주소로 바꿔요 |
+| 서버가 켜졌다 꺼지기를 되풀이해요 | 살아 있는지 묻는 주소가 200을 안 줘요 | `/`처럼 로그인도 데이터베이스도 쓰지 않는 주소로 바꿔요 |
 | 새로고침하면 로그인이 풀려요 | 로그인 정보가 한 서버의 메모리에 있어요 | 토큰이나 데이터베이스로 옮겨요 |
 
 ## 강사용
@@ -265,6 +266,7 @@ bash tools/demo.sh
 - 1~4절의 출력을 `tools/out/197-NN.txt`에 다시 받아요. 1분 안에 끝나요. 첫 답의 시간은 컴퓨터마다 달라요.
 - nginx는 서버 목록을 1초마다 다시 찾아요. 쉬지 않고 부르면 한 서버만 답해서, 2절의 명령은 2초씩 쉬어요.
 - 5절의 명령은 카페 API로는 돌려 보지 않았어요. 문서로 확인했고(2026-12-28), 2026-12-30에 연습용 공개 이미지로 두 곳에 배포해 봤어요. [ECS Express Mode 시작하기](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-getting-started.html), [만들어지는 자원과 기본값](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-work.html), [gcloud run deploy](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy), [최소 인스턴스](https://docs.cloud.google.com/run/docs/configuring/min-instances), [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting), [Lambda Web Functions](https://aws.amazon.com/blogs/aws/announcing-aws-lambda-web-functions-for-fast-consistent-web-app-performance-anywhere/)
+- 상태 확인에 실패한 작업을 새것으로 바꾸는 동작은 [ECS 서비스](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html)에서, 서버만 보는 확인과 데이터베이스까지 보는 확인을 나누는 기준은 [Implementing health checks](https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks)에서 확인했어요(2026-12-31). 데이터베이스를 멈춰 ECS가 서버를 바꾸는 모습은 직접 실행해 보지 않았어요.
 - 덱의 콘솔 화면은 2026-12-28과 12-30에 강사 계정에서 찍었어요. 12-30 화면은 자원을 켜서 찍고 바로 지웠어요. 계정 번호와 프로젝트 ID는 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. 배포가 끝난 화면은 카페 API 대신 연습용 공개 이미지로 찍었어요.
 
 </details>

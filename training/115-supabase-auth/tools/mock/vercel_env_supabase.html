@@ -23,6 +23,7 @@ h1{font-size:20px;font-weight:600}
 .sel{border:1px solid #d9d9d9;border-radius:6px;padding:6px 10px;display:inline-flex;gap:6px;align-items:center;background:#fff;color:#171717}
 .chk{display:inline-flex;align-items:center;gap:6px;margin-right:14px;color:#171717}
 .box{width:14px;height:14px;border-radius:3px;background:#171717;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.chk{vertical-align:middle}.box.off{background:#fff;border:1px solid #c7c7c7}
 .list .it{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #eaeaea}
 .list .it:first-child{border-top:0}
 .mono{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;font-weight:600}
@@ -38,17 +39,17 @@ h1{font-size:20px;font-weight:600}
   <h1>Environment Variables</h1>
   <div class="card">
    <div class="ch">
-    <div><div class="lbl">Environments</div><span class="chk"><span class="box">✓</span>Production</span><span class="chk"><span class="box">✓</span>Preview</span><span class="chk"><span class="box">✓</span>Development</span></div>
+    <div><div class="lbl">Environments</div><span class="chk"><span class="box">✓</span>Production</span><span class="chk"><span class="box off"></span>Preview</span><span class="chk"><span class="box off"></span>Development</span></div>
     <div class="row"><div class="k"><div class="lbl">Key</div><div class="in">ADMIN_USER_ID</div></div>
     <div class="v"><div class="lbl">Value</div><div class="in">00000000-0000-0000-0000-000000000000</div></div></div>
    </div>
    <div class="cf"><span>+ Add Another</span><span class="btn">Save</span></div>
   </div>
   <div class="card list">
-   <div class="it new"><span class="mono">NEXT_PUBLIC_SUPABASE_URL</span><span class="dots">••••••••••••</span><span class="pill">All Environments</span></div>
-   <div class="it new"><span class="mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</span><span class="dots">••••••••</span><span class="pill">All Environments</span></div>
-   <div class="it new"><span class="mono">DATABASE_URL</span><span class="dots">••••••••••••</span><span class="pill">All Environments</span></div>
-   <div class="it new"><span class="mono">ADMIN_USER_ID</span><span class="dots">••••••••••••</span><span class="pill">All Environments</span></div>
+   <div class="it new"><span class="mono">NEXT_PUBLIC_SUPABASE_URL</span><span class="dots">••••••••••••</span><span class="pill">Production</span></div>
+   <div class="it new"><span class="mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</span><span class="dots">••••••••</span><span class="pill">Production</span></div>
+   <div class="it new"><span class="mono">DATABASE_URL</span><span class="dots">••••••••••••</span><span class="pill">Production</span></div>
+   <div class="it new"><span class="mono">ADMIN_USER_ID</span><span class="dots">••••••••••••</span><span class="pill">Production</span></div>
   </div>
  </div>
 </div>

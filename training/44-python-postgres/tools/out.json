@@ -456,7 +456,7 @@
     "shop_demo=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
     " enrollment_id | member_id | course_id",
     "---------------+-----------+-----------",
-    "           188 |        10 |         5",
+    "           189 |        10 |         5",
     "           187 |        39 |        14",
     "(2 rows)"
    ]
@@ -575,6 +575,93 @@
     "- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'",
     "- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'",
     "- couldn't import psycopg 'python' implementation: libpq library not found"
+   ]
+  }
+ ],
+ "identity": [
+  {
+   "cmd": "ALTER TABLE enrollments ALTER COLUMN enrollment_id ADD GENERATED ALWAYS AS IDENTITY (START WITH 188)",
+   "cwd": "~",
+   "out": [
+    "ALTER TABLE"
+   ]
+  }
+ ],
+ "race-max": [
+  {
+   "cmd": "INSERT INTO enrollments (enrollment_id, member_id, course_id, enroll_month, status, pay_amount) VALUES ((SELECT MAX(enrollment_id) + 1 FROM enrollments), 10, 5, '2026-11', '신청', 60000) RETURNING enrollment_id;",
+   "cwd": "A",
+   "out": [
+    "BEGIN",
+    " enrollment_id ",
+    "---------------",
+    "           188",
+    "(1 row)",
+    "",
+    "INSERT 0 1",
+    "COMMIT"
+   ]
+  },
+  {
+   "cmd": "INSERT INTO enrollments (enrollment_id, member_id, course_id, enroll_month, status, pay_amount) VALUES ((SELECT MAX(enrollment_id) + 1 FROM enrollments), 11, 5, '2026-11', '신청', 60000) RETURNING enrollment_id;",
+   "cwd": "B",
+   "out": [
+    "ERROR:  duplicate key value violates unique constraint \"enrollments_pkey\"",
+    "DETAIL:  Key (enrollment_id)=(188) already exists."
+   ]
+  },
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "shop_demo=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 3;",
+    " enrollment_id | member_id | course_id",
+    "---------------+-----------+-----------",
+    "           188 |        10 |         5",
+    "           187 |        39 |        14",
+    "           186 |        26 |        14",
+    "(3 rows)"
+   ]
+  }
+ ],
+ "race-identity": [
+  {
+   "cmd": "INSERT INTO enrollments (member_id, course_id, enroll_month, status, pay_amount) VALUES (10, 5, '2026-11', '신청', 60000) RETURNING enrollment_id;",
+   "cwd": "A",
+   "out": [
+    "BEGIN",
+    " enrollment_id ",
+    "---------------",
+    "           188",
+    "(1 row)",
+    "",
+    "INSERT 0 1",
+    "COMMIT"
+   ]
+  },
+  {
+   "cmd": "INSERT INTO enrollments (member_id, course_id, enroll_month, status, pay_amount) VALUES (11, 5, '2026-11', '신청', 60000) RETURNING enrollment_id;",
+   "cwd": "B",
+   "out": [
+    " enrollment_id ",
+    "---------------",
+    "           189",
+    "(1 row)",
+    "",
+    "INSERT 0 1"
+   ]
+  },
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "shop_demo=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 3;",
+    " enrollment_id | member_id | course_id",
+    "---------------+-----------+-----------",
+    "           189 |        11 |         5",
+    "           188 |        10 |         5",
+    "           187 |        39 |        14",
+    "(3 rows)"
    ]
   }
  ]

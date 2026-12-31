@@ -6,9 +6,9 @@ MONTH = "2026-11"
 
 INSERT_SQL = """
 INSERT INTO enrollments
-  (enrollment_id, member_id, course_id, enroll_month, status, pay_amount)
+  (member_id, course_id, enroll_month, status, pay_amount)
 VALUES
-  ((SELECT MAX(enrollment_id) + 1 FROM enrollments), %s, %s, %s, '신청', %s)
+  (%s, %s, %s, '신청', %s)
 """
 FEE_SQL = "SELECT fee FROM courses WHERE course_id = %s"
 DONE_SQL = """
