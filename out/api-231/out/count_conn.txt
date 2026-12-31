@@ -1,0 +1,2 @@
+$ grep -n 'Depends(get_conn, scope="function")' *.py | wc -l
+15

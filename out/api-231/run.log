@@ -1,0 +1,138 @@
++ n=231
+++ ls -d /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/231-fastapi-request-rules
++ D=/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/231-fastapi-request-rules
++ cd /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/231-fastapi-request-rules
++ export NO_COLOR=1 LC_ALL=C.UTF-8 LANG=C.UTF-8 UV_PYTHON=3.15.3
++ NO_COLOR=1
++ LC_ALL=C.UTF-8
++ LANG=C.UTF-8
++ UV_PYTHON=3.15.3
++ unset CI GITHUB_ACTIONS
++ docker run --name fmt-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -d postgres:18
+Unable to find image 'postgres:18' locally
+18: Pulling from library/postgres
+873803346d99: Pulling fs layer
+ada86e5bad4b: Pulling fs layer
+b6c4ca832db2: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+1722ddc50835: Pulling fs layer
+88d96af4dbb1: Pulling fs layer
+a71e8e796aa0: Pulling fs layer
+88fd012a6f18: Pulling fs layer
+cbdfa47d949d: Pulling fs layer
+df96906c2f7d: Pulling fs layer
+387ca713888d: Pulling fs layer
+9c1f5d46005a: Pulling fs layer
+387ca713888d: Download complete
+9c1f5d46005a: Download complete
+b6c4ca832db2: Download complete
+1722ddc50835: Download complete
+88d96af4dbb1: Download complete
+2421cef28c0d: Download complete
+df96906c2f7d: Download complete
+873803346d99: Download complete
+6bfeadd4b680: Download complete
+88fd012a6f18: Download complete
+a71e8e796aa0: Download complete
+cbdfa47d949d: Download complete
+95e67d9a68c4: Download complete
+ada86e5bad4b: Download complete
+95e67d9a68c4: Pull complete
+88d96af4dbb1: Pull complete
+a71e8e796aa0: Pull complete
+88fd012a6f18: Pull complete
+cbdfa47d949d: Pull complete
+387ca713888d: Pull complete
+9c1f5d46005a: Pull complete
+873803346d99: Pull complete
+ada86e5bad4b: Pull complete
+b6c4ca832db2: Pull complete
+1722ddc50835: Pull complete
+df96906c2f7d: Pull complete
+Digest: sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc
+Status: Downloaded newer image for postgres:18
+53de472e30ce0843d3b840ec4a6ce322f2bfbc095097ded73b5cf8e0105f608f
++ docker run --name fmt-redis -p 6379:6379 -d redis:8
+Unable to find image 'redis:8' locally
+8: Pulling from library/redis
+950bdbea42bb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+56e4631888c8: Pulling fs layer
+9a4e1ad9185f: Pulling fs layer
+11ce85efd65c: Pulling fs layer
+418502f07e21: Pulling fs layer
+4f4fb700ef54: Already exists
+9cd1bbfe8d01: Download complete
+b71a1c764e7d: Download complete
+9a4e1ad9185f: Download complete
+418502f07e21: Download complete
+56e4631888c8: Download complete
+950bdbea42bb: Download complete
+9a4e1ad9185f: Pull complete
+950bdbea42bb: Pull complete
+11ce85efd65c: Download complete
+11ce85efd65c: Pull complete
+4f4fb700ef54: Pull complete
+418502f07e21: Pull complete
+56e4631888c8: Pull complete
+Digest: sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+Status: Downloaded newer image for redis:8
+aba0a25ae7ad0a049c3193b80270b7404f0e9d03fc44835136f76f0c1ee36fce
+++ seq 40
++ for i in $(seq 40)
++ docker exec fmt-pg pg_isready -h 127.0.0.1 -U postgres
+127.0.0.1:5432 - accepting connections
++ break
++ for b in format_demo format_test
++ docker exec fmt-pg createdb -U postgres format_demo
++ for b in format_demo format_test
++ docker exec fmt-pg createdb -U postgres format_test
+++ openssl rand -hex 32
++ export SECRET_KEY=ab2fe8e448eaab40ce5d17a0068e4199734831d95e0a96e69c35b8bbf85e3f7d 'DSN=host=localhost port=5432 dbname=format_demo user=postgres password=cafe1234' REDIS_URL=redis://localhost:6379/4
++ SECRET_KEY=ab2fe8e448eaab40ce5d17a0068e4199734831d95e0a96e69c35b8bbf85e3f7d
++ DSN='host=localhost port=5432 dbname=format_demo user=postgres password=cafe1234'
++ REDIS_URL=redis://localhost:6379/4
++ rm -rf /tmp/v
++ cp -r start /tmp/v
++ cd /tmp/v
++ uv sync --locked -q
++ cd /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap
++ cd training
++ PG_CONTAINER=fmt-pg
++ REDIS_CONTAINER=fmt-redis
++ PYTHON=/tmp/v/.venv/bin/python
++ python3 .follow.py 231
+[start] ['======================================= 89 passed in 12.47s ========================================']
+[2] curl localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": 1, "Qty": 5}' 
+   => {"id":21,"productId":1,"qty":1,"status":"접수"} 
+[2] curl localhost:8000/products -H "Authorization: Bearer $BOSS" --json '{"name": "   ", "price": 5200}' 
+   => {"id":5,"name":"   ","price":5200,"soldOut":false,"memo":null} 
+[3] curl localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": 1, "Qty": 5}' 
+   => {"code":"WRONG_INPUT","detail":"입력한 값을 확인해 주세요","requestId":"459e6ab2","fields":[{"name":"Qty","message":"모르는 이름이에요"}]} 
+[3] ['======================================= 89 passed in 12.56s ========================================']
+name 줄: ['    name: str', '    name: str | MISSING = MISSING', '    name: str', '    name: str = Field(min_length=1)', '    name: str']
+[4] curl -X PATCH localhost:8000/orders/3 -H "Authorization: Bearer $BOSS" --json '{"status": "완료"}' 
+   => {"id":3,"productId":1,"qty":1,"status":"완료"} 
+[4] curl -G localhost:8000/orders -H "Authorization: Bearer $TOKEN" --data-urlencode "status=완료" 
+   => {"items":[{"id":3,"productId":1,"qty":1,"status":"완료","productName":"스프링노트"}],"nextBefore":null} 
+[4] ['======================================= 89 passed in 12.49s ========================================']
+[5] curl -i localhost:8000/coupons -H "Authorization: Bearer $BOSS" --json '{"code": " a1 ", "amount": 1000, "star 
+   => {"code":"A1","amount":1000,"startsAt":"2026-12-31T15:00:00Z","endsAt":"2027-01-07T15:00:00Z","id":1} ['409']
+[5] curl localhost:8000/coupons -H "Authorization: Bearer $BOSS" --json '{"code": " new2027 ", "amount": 1000, "st 
+   => {"code":"WRONG_INPUT","detail":"입력한 값을 확인해 주세요","requestId":"5b218137","fields":[{"name":"body","message":"끝나는 시각은 시작하는 시각보다 늦어야 해요"}]} 
+[5] curl localhost:8000/coupons -H "Authorization: Bearer $BOSS" --json '{"code": " new2027 ", "amount": 1000, "st 
+   => {"code":"WRONG_INPUT","detail":"입력한 값을 확인해 주세요","requestId":"48f7c765","fields":[{"name":"startsAt","message":"시간대까지 적어 주세요. 예: +09:00"}]} 
+[5] curl localhost:8000/coupons -H "Authorization: Bearer $BOSS" --json '{"code": "새해!", "amount": 1000, "startsAt 
+   => {"code":"WRONG_INPUT","detail":"입력한 값을 확인해 주세요","requestId":"7a052e07","fields":[{"name":"code","message":"글자와 숫자만 적어 주세요"}]} 
+[return 없음] curl localhost:8000/coupons -H "Authorization: Bearer $BOSS" --json '{"code": " new2027 ", "amount": 1000, "st 
+   => {"code":"SERVER_ERROR","detail":"잠시 뒤에 다시 해 주세요. 문의 번호 7e6ab7e9","requestId":"7e6ab7e9"} 
+   log: ['psycopg.errors.NotNullViolation: null value in column "code" of relation "coupons" violates not-null constraint']
+[5] ['======================================= 89 passed in 12.52s ========================================']
+[6, 완성 파일로 이름을 바꾸고 packing.py만 그대로] ['======================================= 89 passed in 12.60s ========================================']
+[6] curl -N -m 2 localhost:8000/packing/orders -H "Authorization: Bearer $BOSS" 
+   => curl: (28) Operation timed out after 2002 milliseconds with 1542 bytes received 
+[6b] curl -N -m 2 localhost:8000/packing/orders -H "Authorization: Bearer $BOSS" 
+   => curl: (28) Operation timed out after 2002 milliseconds with 1522 bytes received 
+[8] ['======================================= 101 passed in 15.38s =======================================']
++ echo 'follow rc=0'
+follow rc=0
