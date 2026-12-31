@@ -88,11 +88,11 @@
 파이썬에서는 `sold_out`처럼 단어 사이에 밑줄을 넣고(snake_case), 자바스크립트에서는 `soldOut`처럼 다음 단어를 대문자로 시작해요(camelCase). 지금까지는 SQL마다 `sold_out AS "soldOut"`을 적어서 이름을 바꿨어요. 모델의 `alias_generator`에 `to_camel`을 적으면 요청을 받을 때와 응답을 보낼 때 모델에서 이름이 바뀌어요.
 
 ```mermaid
-flowchart LR
-    A["화면<br/>productId"] -->|요청| M["모델<br/>alias_generator"]
+flowchart TB
+    A["화면<br/>productId"] -->|"요청"| M["모델<br/>alias_generator"]
     M --> P["파이썬과 SQL<br/>product_id"]
-    P -->|반환 타입| M2["모델"]
-    M2 -->|응답| B["화면<br/>productId"]
+    P -->|"반환 타입"| M2["모델"]
+    M2 -->|"응답"| B["화면<br/>productId"]
     P -->|"model_dump()"| X["직접 만든 JSON<br/>product_id 그대로"]
 ```
 
