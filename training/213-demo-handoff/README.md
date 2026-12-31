@@ -58,6 +58,10 @@
 
 사장님의 한마디가 다섯 곳을 바꿔요. 업무 카드, 정답표(`messages.py`), 테스트, 코드, 답장 문구예요. 정답부터 바꾸고 코드를 나중에 고쳐요. 코드부터 고치면 무엇이 맞는 답인지 없이 고치게 돼요. 바뀌지 않은 조건은 앞서 쓴 테스트가 지켜 줘요.
 
+### 더 깊이 보기
+
+[사용자 정착과 구 프로세스 폐기](https://axroadmap.com/ax/adoption/) 글에서는 배포한 시스템을 담당자가 설명 없이 쓰는지 확인하고, 옛 절차를 끝낼 조건을 정해요.
+
 ## 실습
 
 3강까지 했으면 `~/cafe-orders`에서 이어 해요. 건너뛰었다면 [start](./start) 폴더의 파일을 새 `~/cafe-orders` 폴더에 넣고 `uv init --bare`, `uv add ollama pydantic pandas`, `uv add --dev pytest`를 쳐요. 그다음 강의 폴더나 zip을 푼 폴더에서 아래를 쳐요. Windows에서는 Git Bash에서 쳐요.

@@ -130,7 +130,7 @@ lab.plan_times("done", "SELECT id, product_id, qty, status FROM orders WHERE sta
 lab.facts["count_ms"] = lab.plan_times("count", "SELECT count(*) FROM orders")
 lab.plan_times("recent_done", "SELECT id, product_id, qty, status FROM orders WHERE status = '완료' ORDER BY id DESC LIMIT 20")
 lab.psql("status_count", ["SELECT status, count(*) FROM orders GROUP BY status"])
-INSERT = "INSERT INTO orders (product_id, user_id, qty) SELECT 1, 1 + n % 1000, 1 FROM generate_series(1, 100000) AS n"
+INSERT = "INSERT INTO orders (product_id, user_id, qty, unit_price) SELECT 1, 1 + n % 1000, 1, 4500 FROM generate_series(1, 100000) AS n"
 
 
 def insert_ms():
@@ -156,7 +156,7 @@ lab.psql("tail", ["SELECT id FROM orders ORDER BY id DESC LIMIT 1 OFFSET 899999"
 last = re.findall(r"\d{4,}", lab.sc["tail"][0]["out"])[0]
 lab.facts["last"] = int(last)
 lab.facts["before_ms"] = lab.plan_times("before", f"SELECT id, product_id, qty, status FROM orders WHERE id < {last} ORDER BY id DESC LIMIT 20")
-lab.psql("shift", ["SELECT id, status FROM orders ORDER BY id DESC LIMIT 3", "INSERT INTO orders (product_id, user_id, qty) VALUES (1, 1, 1)", "SELECT id, status FROM orders ORDER BY id DESC LIMIT 3 OFFSET 3"])
+lab.psql("shift", ["SELECT id, status FROM orders ORDER BY id DESC LIMIT 3", "INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (1, 1, 1, 4500)", "SELECT id, status FROM orders ORDER BY id DESC LIMIT 3 OFFSET 3"])
 MY20 = "SELECT id, product_id, qty, status FROM orders WHERE user_id = {} ORDER BY id DESC LIMIT 20"
 lab.sh("curl -s -X POST localhost:8000/users -H 'Content-Type: application/json' -d '{\"name\": \"newbie\", \"password\": \"shop-pass-1\"}'")
 new_id = int(lab.psql("", ["SELECT id FROM users WHERE name = 'newbie'"], keep=False)[0].split("\n")[2])

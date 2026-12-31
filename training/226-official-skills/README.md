@@ -61,6 +61,8 @@ FastAPI 스킬은 권하는 코드 모양을 담은 지식이에요. Next.js 스
 - **무엇을 실행하라고 하나요?** 설치, 삭제, 배포 명령을 찾아요. 맨 위의 `allowed-tools`와 `hooks`, 본문의 `` !`명령` `` 줄, 참고 파일과 함께 든 실행 파일도 열어 봐요. `` !`명령` ``은 모델이 글을 읽기 전에 실행되고, `allowed-tools`에 적힌 도구는 묻지 않고 쓸 수 있게 돼요.
 - **무엇을 밖으로 보내나요?** 내용을 보내는 주소와 끄는 방법을 찾아요.
 
+FastAPI 스킬은 이미 설치한 패키지 안에 있어서 바로 열어 볼 수 있어요. Next.js 스킬은 GitHub에만 있으니, 이름을 확인하고 GitHub에서 `SKILL.md`를 읽은 다음에 깔아요.
+
 ### 바로 가기와 복사본 (12쪽, 18쪽)
 
 `library-skills`는 바로 가기를 만들어요. FastAPI를 올리면 스킬도 그 버전으로 바뀌어요. `npx skills add`는 GitHub에서 복사해요. 언제 것을 받았는지는 `skills-lock.json`에 적히고, 새것으로 바꾸려면 `npx skills update`를 쳐요.
@@ -140,16 +142,33 @@ claude -p "/fastapi FastAPI로 메뉴 이름을 찾는 GET /menus/search 함수�
 
 `q`를 적은 줄이 `Annotated[…]`인지 `= Query(None, …)`인지 봐요. 교안을 만들 때 받은 세 번은 모두 옛 모양이었어요. 더 큰 모델을 쓰고 있으면 같은 문장으로 견줘 봐요.
 
-### 6. Next.js 스킬 하나만 깔기
+### 6. Next.js 스킬 읽고 하나만 깔기
 
 ```bash
 cd ~/practice/next-layers
 cp .env.example .env.local
 npm install
-npx skills add vercel/next.js --skill next-dev-loop -a claude-code -y
+npx skills add vercel/next.js --list
 ```
 
-`skills`를 받을지 물으면 `y`를 눌러요. 빨간 `[SKILLS_AUDIT_SKIPPED]` 줄이 나와도 `Installed 1 skill`이 보이면 깔린 거예요. `.claude/skills/next-dev-loop/SKILL.md`를 열어 무엇을 실행하라고 하는지 읽어요. `--skill`을 빼면 여덟 개가 한꺼번에 깔려요.
+`skills`를 받을지 물으면 `y`를 눌러요. `--list`는 스킬의 이름과 설명만 보여 주고 아무것도 깔지 않아요. `Found 8 skills` 아래에서 `next-dev-loop`를 찾아요.
+
+깔기 전에 본문을 읽어요. 브라우저로 [GitHub의 next-dev-loop 폴더](https://github.com/vercel/next.js/tree/canary/skills/next-dev-loop)를 열어 함께 든 파일이 있는지 보고, `SKILL.md`를 받아 열어요.
+
+```bash
+curl -s -o read-first.md https://raw.githubusercontent.com/vercel/next.js/canary/skills/next-dev-loop/SKILL.md
+code read-first.md
+```
+
+2단계처럼 세 가지 질문에 답을 적어요. 컴퓨터 전체에 프로그램을 까는 `npm i -g agent-browser@latest`가 한 줄 있고, 바로 아래에 사람에게 먼저 물으라고 적혀 있어요. 다 읽었으면 이 스킬 하나만 깔고, 깔린 것이 읽은 것과 같은지 확인해요.
+
+```bash
+npx skills add vercel/next.js --skill next-dev-loop -a claude-code -y
+diff read-first.md .claude/skills/next-dev-loop/SKILL.md
+rm read-first.md
+```
+
+빨간 `[SKILLS_AUDIT_SKIPPED]` 줄이 나와도 `Installed 1 skill`이 보이면 깔린 거예요. `diff`가 아무것도 출력하지 않으면 두 파일이 같아요. 다른 줄이 나오면 읽은 뒤에 레포가 바뀐 거라 그 줄을 마저 읽어요. `--skill`을 빼면 여덟 개가 한꺼번에 깔려요.
 
 ### 7. 개발 서버에 물어보기
 
@@ -291,6 +310,7 @@ uv run pytest -q test_order_rules.py test_layers.py
 | --- | --- |
 | `uvx library-skills --check` | 설치한 패키지 속 스킬 찾아보기 |
 | `uvx library-skills --skill fastapi --yes --claude` | FastAPI 스킬 하나만 잇기 |
+| `npx skills add vercel/next.js --list` | 깔지 않고 스킬 이름과 설명만 보기 |
 | `npx skills add vercel/next.js --skill next-dev-loop -a claude-code` | Next.js 스킬 하나만 복사하기 |
 | `npx skills update` | 복사한 스킬을 새것으로 바꾸기 |
 | `/fastapi`, `/cafe-order-rule` | 이름으로 불러 본문 읽히기 |
@@ -330,6 +350,7 @@ node ../tools/build_player.js slides official-skills-slides.html
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, library-skills 0.0.23, Node.js 26.15.1, Next.js 16.5.1, skills 1.13.1, Claude Code 2.1.358, Ollama 0.40.26. 2026년 12월 30일에 Linux에서 실행했어요. 경로는 `~/practice`, 포트는 3000으로 바꿔 적었어요.
 - 3~4쪽과 15쪽은 큰 모델을 쓰는 코딩 에이전트에게 한두 번씩 맡긴 기록이고, 13~14쪽은 4B 모델의 기록이에요. `tools/records`에 있어요. 횟수가 적어서 비율로 말하지 않아요.
 - 8단계의 1번 줄을 넣고 큰 모델에 쿠폰을 다시 맡겨 보지는 않았어요. 바꾼 파일 다섯 개는 `tools/style`에 있어요.
+- 6단계의 `--list`와 `curl`은 2026년 12월 31일에 skills 1.13.1로 다시 실행했어요. 받은 `SKILL.md`는 12월 30일에 `npx skills add`로 깔아 `tools/out/res.json`에 옮겨 둔 파일과 한 글자도 다르지 않았어요. 두 명령을 같은 날 이어서 치고 `diff`한 것은 아니에요.
 - 근거: [FastAPI의 AI 개발 문서](https://fastapi.tiangolo.com/ko/ai-development/), [Next.js 스킬](https://github.com/vercel/next.js/tree/canary/skills), [Vercel의 측정](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)을 2026년 12월 30일에 봤어요.
 
 </details>

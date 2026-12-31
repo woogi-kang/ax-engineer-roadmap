@@ -66,6 +66,10 @@ JSON-RPC는 stdio나 HTTP로 오가요.
 - 서버가 주는 세 가지는 누가 고르는지가 달라요. **도구**는 모델이 부를지 정하고, **리소스**(읽을 자료)는 앱이 골라 넣고, **프롬프트**(미리 만든 요청문)는 사람이 메뉴에서 골라요. 리소스와 프롬프트는 4강에서 만들어요.
 - 2026-07-28판부터는 처음에 연결을 맺는 절차(`initialize`)와 세션이 없어요. 요청마다 판 번호와 클라이언트 정보를 `_meta`에 붙여 보내서, 어느 서버 컴퓨터가 받아도 혼자 처리할 수 있어요. 서버를 여러 대로 늘리기 쉬워졌어요.
 
+### 더 깊이 보기
+
+[AI 에이전트와 도구 호출](https://axroadmap.com/ax/agents/) 글에서는 읽기만 하는 도구 서버를 만들고, 도구를 부르는 횟수와 예산을 제한해요.
+
 ## 실습
 
 1강에서 쓴 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일 세 개를 `llm-cafe` 바로 아래에 넣고, 명령도 그 폴더에서 쳐요.
@@ -234,7 +238,6 @@ node ../tools/export.js slides mcp-why-slides.pdf
 - 출력은 2026-12-21 클라우드 작업 컴퓨터에서 `mcp` 2.4.0(지원 판: 2024-11-05~2025-11-25 연결 절차 방식, 2026-07-28 봉투 방식)으로 실제로 실행해 옮겼어요. `clientInfo`의 `"name":"mcp","version":"0.1.0"`은 SDK가 붙이는 기본값이에요.
 - 명세 변경 사항: https://modelcontextprotocol.io/specification/2026-07-28/changelog 덱을 만들 때 다시 열어 확인하고 노트에 적어요.
 - 2026-07-28판에서 지원 중단 예정인 Roots, Sampling, Logging은 다루지 않아요. 구독(`subscriptions/listen`), 캐시 힌트(`ttlMs`, `cacheScope`), 확장(Extensions)은 이름만 소개해요.
-- "현업에서는" 링크: /ax/agents
 
 </details>
 

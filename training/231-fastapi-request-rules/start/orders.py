@@ -54,10 +54,10 @@ def create_order(
     if product["soldOut"]:
         raise ShopError(409, "SOLD_OUT", f"{product['name']} 상품은 품절이에요")
     sql = f"""
-    INSERT INTO orders (product_id, user_id, qty) VALUES (%s, %s, %s)
+    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)
     RETURNING {ORDER_COLS}
     """
-    saved = conn.execute(sql, (order.productId, user["id"], order.qty)).fetchone()
+    saved = conn.execute(sql, (order.productId, user["id"], order.qty, product["price"])).fetchone()
     tasks.add_task(add_job, "receipt", saved["id"])
     return saved
 

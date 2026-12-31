@@ -74,6 +74,10 @@ flowchart LR
 - **stdio 서버는 켜는 순간 내 권한으로 실행되는 프로그램**이에요. 도구 목록을 보려고 켤 때도 똑같아요. 그래서 모르는 서버는 켜기 전에 출처와 코드부터 봐요.
 - `read_only_hint`, `destructive_hint` 같은 **힌트는 서버가 스스로 적은 말**이에요. 코드를 읽은 서버에서만 믿어요.
 
+### 더 깊이 보기
+
+[위협 모델과 권한 매트릭스](https://axroadmap.com/ax/threat-model/) 글에서는 역할마다 쓸 수 있는 도구와 데이터를 표로 정하고, 서버에서 막아요.
+
 ## 실습
 
 4강까지 쓴 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일을 모두 `llm-cafe` 바로 아래에 넣고, `cafe_server.py`는 4강 것을 덮어써요. 새 [src/cafe_server.py](./src/cafe_server.py)는 4강 서버에 `cancel_order`를 더하고, 주문 번호 짓는 법을 바꾼 파일이에요.
@@ -398,7 +402,6 @@ node ../tools/export.js slides mcp-client-security-slides.pdf
 - `requestState`는 SDK가 암호화한 글자예요. `spy_cancel.py`가 앞부분만 남기고 줄여요.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - OAuth 실습, Sampling과 Roots(지원 중단 예정), URL 방식 묻기(`elicit_url`), 여러 서버를 한 클라이언트에 묶기(session group)는 5강에서 다루지 않아요. 에이전트 둘레의 권한과 훅은 AI 에이전트와 하네스 과목에서 이어요.
-- "현업에서는" 링크: /ax/threat-model
 
 </details>
 

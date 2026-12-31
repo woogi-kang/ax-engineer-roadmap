@@ -22,8 +22,7 @@
 
 - FastAPI 17강까지 만든 `~/shop-api`에서 이어서 해요. `uv run pytest`를 실행했을 때 테스트 41개가 통과하면 준비가 끝난 거예요. [10강](../178-retry-idempotency)의 멱등 키와 [15강](../205-fastapi-concurrency)의 `httpx2`도 다시 써요.
 - `my-pg`와 `my-redis` 컨테이너가 필요해요. 꺼져 있으면 `docker start my-pg my-redis`를 실행해요.
-- 터미널 네 개를 모두 `~/shop-api`에서 열어요. 1번은 쇼핑몰 서버(`uv run fastapi dev`), 2번은 메일 서버(`uv run mail_server.py`), 3번은 `curl`로 요청 보내기, 4번은 작업자(`uv run worker.py`, 실습 4부터)에 써요. Windows에서는 Git Bash 창 네 개를 써요.
-- 이 강의의 화면은 Linux에서 실행한 결과이고, Mac과 Windows에서는 실행해 보지 못했어요.
+- 터미널 네 개를 모두 `~/shop-api`에서 열어요. 1번은 쇼핑몰 서버(`uv run fastapi dev`), 2번은 메일 서버(`uv run mail_server.py`), 3번은 `curl`로 요청 보내기, 4번은 작업자(`uv run worker.py`, 실습 4부터)에 써요. Windows에서는 Git Bash 창 네 개를 써요. 이 강의의 화면은 Linux에서 실행한 결과이고, Mac과 Windows에서는 실행해 보지 못했어요.
 
 ## 구성
 
@@ -61,9 +60,11 @@
 | 주문 3건을 넣고 바로 강제 종료했을 때 나간 메일 | 재지 않았어요 | 0통 | 3통 |
 | 60명이 동시에 주문했을 때 가장 늦은 응답 | 재지 않았어요 | 3.5초 | 0.5초 |
 
-응답 시간만 보면 `BackgroundTasks`도 충분해요. 하지만 서버를 강제 종료하자 저장된 주문 세 건의 메일이 한 통도 나가지 않았어요. 작업 큐를 쓴 코드에서는 작업자를 강제 종료했다가 다시 실행하자 세 통이 모두 나갔어요.
+응답 시간만 보면 `BackgroundTasks`도 충분해요. 하지만 서버를 강제 종료하자 저장된 주문 세 건의 메일이 한 통도 나가지 않았어요. 작업 큐를 쓴 코드에서는 작업자를 강제 종료했다가 다시 실행하자 세 통이 모두 나갔어요. 주문이 몰릴 때도 결과가 달랐어요. `BackgroundTasks`에 넘긴 `def` 함수는 요청을 처리하는 스레드 40개를 함께 써요. 스레드가 모두 메일을 보내고 있으면 뒤에 들어온 주문은 빈 스레드가 생길 때까지 기다려요.
 
-주문이 몰릴 때도 결과가 달랐어요. `BackgroundTasks`에 넘긴 `def` 함수는 요청을 처리하는 스레드 40개를 함께 써요. 스레드가 모두 메일을 보내고 있으면 뒤에 들어온 주문은 빈 스레드가 생길 때까지 기다려요.
+### 주문할 때의 가격 저장하기 (4쪽)
+
+영수증 금액은 고객이 주문할 때의 가격으로 계산해야 해요. `products` 테이블에는 지금 판매하는 가격만 있어서, `products.price`에 수량을 곱하면 상품 가격을 바꾼 뒤에 보낸 영수증의 금액이 달라져요. 4,500원짜리 스프링노트 두 개를 주문한 뒤 가격을 5,000원으로 올리고 영수증을 다시 보냈더니 9,000원이던 금액이 10,000원으로 나왔어요. 그래서 주문을 저장할 때 그때의 가격을 `orders`의 `unit_price` 열에 함께 저장하고, 영수증은 이 값으로 계산해요.
 
 ### 응답한 뒤에 실행하기 (6~10쪽)
 
@@ -119,7 +120,21 @@ flowchart TB
 curl -O "https://axroadmap.com/decks/208-fastapi-job-queue/{mail_server.py,crash.py}"
 ```
 
-`settings.py`의 `redis_url` 아래에 `mail_url: str = "http://127.0.0.1:9100"`을 추가해요. `.env.example`의 맨 아래에도 `MAIL_URL=http://127.0.0.1:9100`을 적어 둬요. `.env`에 적지 않으면 `settings.py`의 기본값을 써요. 그다음 `receipt.py`를 새로 만들어요.
+`settings.py`의 `redis_url` 아래에 `mail_url: str = "http://127.0.0.1:9100"`을 추가해요. `.env.example`의 맨 아래에도 `MAIL_URL=http://127.0.0.1:9100`을 적어 둬요. `.env`에 적지 않으면 `settings.py`의 기본값을 써요.
+
+영수증 금액을 주문할 때의 가격으로 계산하도록 `orders` 테이블에 `unit_price` 열을 추가해요. 주문이 이미 있는 테이블에 `NOT NULL` 열을 바로 추가하면 넣을 값이 없어서 오류가 나요. 그래서 빈 열을 먼저 추가하고, 값을 채운 다음 `NOT NULL`을 설정해요. 지난 주문은 당시 가격을 알 수 없어서 지금 가격으로 채워요. 아래 세 줄을 `unit_price.sql`로 저장하고 두 데이터베이스에 한 번씩 실행해요.
+
+```sql
+ALTER TABLE orders ADD COLUMN unit_price integer CHECK (unit_price > 0);
+UPDATE orders SET unit_price = (SELECT price FROM products WHERE products.id = orders.product_id);
+ALTER TABLE orders ALTER COLUMN unit_price SET NOT NULL;
+```
+
+```bash
+for db in shop_demo shop_test; do docker exec -i my-pg psql -U postgres -d $db < unit_price.sql; done
+```
+
+테이블을 새로 만들 때도 이 열이 생기도록 `shop.sql`에서 `orders`의 `qty` 줄 아래에 `unit_price integer NOT NULL CHECK (unit_price > 0),`를 추가해요. `orders.py`의 `create_order`에서는 `INSERT` 문을 `INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)`로 바꾸고, 그 아래 `execute`에 넘기는 값의 끝에 `product["price"]`를 추가해요. 그다음 `receipt.py`를 새로 만들어요.
 
 ```python
 import httpx2
@@ -128,7 +143,7 @@ from db import connect
 from settings import settings
 
 SQL = """
-SELECT products.name, orders.qty, products.price * orders.qty AS total
+SELECT products.name, orders.qty, orders.unit_price * orders.qty AS total
 FROM orders JOIN products ON products.id = orders.product_id
 WHERE orders.id = %s
 """
@@ -158,7 +173,15 @@ ORDER='{"productId": 1, "qty": 2}'
 curl -w '\n%{time_total}초\n' localhost:8000/orders -H "$AUTH" --json "$ORDER"
 ```
 
-`-w`는 응답을 받은 뒤 걸린 시간을 출력하는 옵션이에요. 3초쯤 걸리고, 메일 서버에는 `메일을 보냈어요`가 나와요. `uv run pytest`는 실습 7에서 새 테스트 파일을 받은 뒤에 실행하세요. 그 전에 실행하면 테스트용 회원이 데이터베이스에 저장되거나, 테스트에서 만든 주문의 영수증 작업이 실제 큐에 들어가요.
+`-w`는 응답을 받은 뒤 걸린 시간을 출력하는 옵션이에요. 3초쯤 걸리고, 메일 서버에는 `메일을 보냈어요`가 나와요. 이번에는 상품 가격을 5,000원으로 바꾸고 방금 넣은 주문의 영수증을 다시 보내요. `주문_번호`에는 응답에서 받은 `id`를 적어요.
+
+```bash
+docker exec my-pg psql -U postgres -d shop_demo -c "UPDATE products SET price = 5000 WHERE id = 1"
+uv run python -c "from receipt import send_receipt; print(send_receipt(주문_번호))"
+docker exec my-pg psql -U postgres -d shop_demo -c "UPDATE products SET price = 4500 WHERE id = 1"
+```
+
+가격을 바꾼 뒤에도 `2번 주문 스프링노트 2개 9000원`처럼 주문할 때의 금액이 나와요. 마지막 명령은 가격을 되돌려요. `uv run pytest`는 실습 7에서 새 테스트 파일을 받은 뒤에 실행하세요. 그 전에 실행하면 테스트용 회원이 데이터베이스에 저장되거나, 테스트에서 만든 주문의 영수증 작업이 실제 큐에 들어가요.
 
 ### 2. 응답을 먼저 보내기
 
@@ -179,16 +202,7 @@ uv run crash.py fastapi
 
 ### 3. 작업을 큐에 넣기
 
-먼저 `redis-cli`로 큐를 직접 만들어 봐요. 리스트의 왼쪽에 넣고 오른쪽에서 꺼내요.
-
-```bash
-docker exec my-redis redis-cli LPUSH todo A
-docker exec my-redis redis-cli LPUSH todo B
-docker exec my-redis redis-cli BLMOVE todo doing RIGHT LEFT 1
-docker exec my-redis redis-cli DEL todo doing
-```
-
-먼저 넣은 A가 `doing`으로 옮겨져요. 같은 방식으로 작업을 저장하는 `jobs.py`를 만들어요.
+작업을 Redis의 리스트에 저장하는 `jobs.py`를 만들어요. 왼쪽에 넣고 오른쪽에서 꺼내므로 먼저 넣은 작업부터 처리해요.
 
 ```python
 from redis import Redis
@@ -212,12 +226,7 @@ def find_job(job_id):
     return store.hgetall(f"job:{job_id}")
 ```
 
-`orders.py`에서 `from receipt import send_receipt`를 지우고, `from db import …` 줄 아래에 `from jobs import add_job`을 추가해요. `add_task`가 있는 줄은 `tasks.add_task(add_job, "receipt", saved["id"])`로 바꿔요. 주문을 두 번 보내고 큐를 조회해요. 메일 서버에는 아무것도 나오지 않고, 큐에는 `2`와 `1`이 들어 있어요.
-
-```bash
-docker exec my-redis redis-cli LRANGE jobs:waiting 0 -1
-docker exec my-redis redis-cli HGETALL job:1
-```
+`orders.py`에서 `from receipt import send_receipt`를 지우고, `from db import …` 줄 아래에 `from jobs import add_job`을 추가해요. `add_task`가 있는 줄은 `tasks.add_task(add_job, "receipt", saved["id"])`로 바꿔요. 주문을 두 번 보내고 `docker exec my-redis redis-cli LRANGE jobs:waiting 0 -1`을 실행하면 큐에 `2`와 `1`이 들어 있어요. 메일 서버에는 아무것도 나오지 않아요. `docker exec my-redis redis-cli HGETALL job:1`로는 1번 작업의 내용을 조회해요.
 
 ### 4. 작업자 실행하기
 
@@ -345,9 +354,7 @@ def bring_back():
 curl -O "https://axroadmap.com/decks/208-fastapi-job-queue/{conftest.py,test_jobs.py,test_report.py}"
 ```
 
-파일을 받은 뒤 `uv run pytest`를 실행해서 `46 passed`가 나오면 완성이에요. 테스트는 Redis의 1번 데이터베이스를 써서, 작업자가 실행 중일 때 테스트해도 실제 작업에는 영향을 주지 않아요.
-
-`orders.py`의 `tasks.add_task(…)` 줄을 지우면 테스트가 몇 개 실패할지 먼저 적어 보고 실행해요. 1개가 실패해요. 확인한 뒤에는 코드를 되돌려요. 더 해 보고 싶으면 실패한 작업을 대기 큐에 다시 넣는 `POST /jobs/{job_id}/retry`를 만들어요. 상태가 `실패`가 아닌 작업이면 409로 응답해요.
+파일을 받은 뒤 `uv run pytest`를 실행해서 `46 passed`가 나오면 완성이에요. 테스트는 Redis의 1번 데이터베이스를 써서, 작업자가 실행 중일 때 테스트해도 실제 작업에는 영향을 주지 않아요. `orders.py`의 `tasks.add_task(…)` 줄을 지우면 테스트가 몇 개 실패할지 먼저 적어 보고 실행해요. 1개가 실패해요. 확인한 뒤에는 코드를 되돌려요. 더 해 보고 싶으면 실패한 작업을 대기 큐에 다시 넣는 `POST /jobs/{job_id}/retry`를 만들어요. 상태가 `실패`가 아닌 작업이면 409로 응답해요.
 
 ## 명령어 요약
 
@@ -364,29 +371,24 @@ curl -O "https://axroadmap.com/decks/208-fastapi-job-queue/{conftest.py,test_job
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | 상태가 계속 `기다리는 중`이에요 | 작업자가 실행 중이 아니에요 | 4번에서 `uv run worker.py`를 실행해요 |
-| 코드를 고쳤는데 결과가 그대로예요 | 작업자는 파일을 저장해도 다시 시작하지 않아요 | `Ctrl+C`로 종료하고 다시 실행해요 |
+| `null value in column "unit_price"` | `unit_price` 열은 추가했는데 `INSERT` 문을 고치지 않았어요 | 실습 1처럼 `INSERT` 문과 넘기는 값에 `unit_price`를 추가해요 |
 | `'NoneType' object is not subscriptable` | 주문이 저장되기 전에 조회했어요 | `Depends(get_conn, scope="function")`인지 확인해요 |
 | `Connection refused` | 메일 서버나 Redis가 꺼져 있어요 | 2번 터미널을 확인하고 `docker start my-redis`를 실행해요. Redis가 꺼지면 작업자도 종료되니 다시 실행해요 |
 | `InFailedSqlTransaction`이 여러 번 나와요 | 실습 7 전에 테스트를 실행해서 회원이 저장됐어요 | `docker exec -i my-pg psql -U postgres -d shop_test < shop.sql` |
 | 강제 종료했는데 메일이 나갔어요 | 2초가 지난 뒤에 종료했어요 | 주문과 `crash.py` 두 줄을 한꺼번에 붙여 넣어요. Windows에서 `crash.py`가 프로그램을 찾지 못하면 작업 관리자에서 `python.exe`를 끝내요 |
 | 주문하면 `401`이 와요 | 로그인한 지 30분이 지나 토큰이 만료됐어요 | 다시 로그인해서 새 토큰을 `AUTH=`에 넣어요 |
 
-<details>
-<summary>강사용: 자료 다시 만들기</summary>
+## 강사용
 
 ```bash
-docker run --name fastapi-lab-208 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:5432:5432 -d postgres:18
-for db in shop_demo shop_test; do docker exec fastapi-lab-208 createdb -U postgres $db; done
-docker run --name redis-lab-208 -p 127.0.0.1:6379:6379 -d redis:8
 PG_CONTAINER=fastapi-lab-208 REDIS_CONTAINER=redis-lab-208 python3 tools/demo.py
 python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify.py
 node ../tools/build_player.js slides fastapi-job-queue-slides.html
 ```
 
-- 완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s208`에 있어요. `demo.py`는 같은 폴더의 `s207`에서 시작해요. 두 컨테이너의 내용을 지우고 다시 만들어요. 수업에 쓰는 `my-pg`, `my-redis` 말고 새 컨테이너로 실행하세요. 포트가 겹치면 `API_PORT`, `PG_PORT`, `REDIS_PORT`, `MAIL_PORT`로 바꿔요. 화면에는 8000, 5432, 6379, 9100으로 적혀요. 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 동시에 주문한 값은 `rush_bg`와 `rush_queue`예요.
+- 완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s208`에 있어요. `demo.py`는 같은 폴더의 `s207`에서 시작해요. 두 컨테이너의 내용을 지우고 다시 만드니, 수업에 쓰는 `my-pg`, `my-redis` 말고 `demo.py` 맨 위에 적힌 명령으로 새 컨테이너를 만들어 실행하세요. 포트가 겹치면 `API_PORT`, `PG_PORT`, `REDIS_PORT`, `MAIL_PORT`로 바꿔요. 화면에는 8000, 5432, 6379, 9100으로 적혀요. 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 동시에 주문한 값은 `rush_bg`와 `rush_queue`예요.
+- 2026년 12월 31일에 `unit_price`를 추가했어요. 화면의 출력은 달라지지 않아서 `demo.py`를 다시 실행하지 않고, `res.json`에 저장된 `orders.py`와 `receipt.py`의 코드만 바꿨어요. 화면의 시간은 12월 28일에 잰 값이에요. 실습 1의 열 추가와 가격 확인은 12월 31일에 PostgreSQL 18.7, Python 3.13.18로 실행했어요.
 - `mail_server.py`는 메일을 만드는 2초 사이에 연결이 끊기면 보내지 않게 만들었어요. 실제 메일 회사는 요청을 받으면 연결이 끊겨도 끝까지 보내기도 해요. 그런 곳이라면 2파트에서 사라지는 것은 아직 보내지 못한 요청이에요. `crash.py`의 Windows 코드(PowerShell로 프로그램 목록 읽기)는 실행해 보지 못했어요. Linux에서는 쇼핑몰 서버와 작업자를 모두 종료해 봤어요. RQ와 Celery는 실행해 보지 않고 공식 문서와 PyPI에서 확인했어요. 근거: FastAPI의 [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)와 [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [BLMOVE](https://redis.io/docs/latest/commands/blmove/)와 [LMOVE](https://redis.io/docs/latest/commands/lmove/), RQ의 [Workers](https://python-rq.org/docs/workers/)와 [Exceptions & Retries](https://python-rq.org/docs/exceptions/), Celery의 [Introduction](https://docs.celeryq.dev/en/stable/getting-started/introduction.html), [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)를 2026년 12월 28일에 확인했어요.
-
-</details>
 
 ---
 

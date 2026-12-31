@@ -53,6 +53,10 @@
 | 서로 상관없는 조사를 따로 맡길 수 있을 때 | 앞 단계 결과를 보고 바로 다음을 정해야 할 때 |
 | 담당마다 권한을 다르게 주고 싶을 때 | 메인이 세부 내용을 직접 봐야 판단할 수 있을 때 |
 
+### 더 깊이 보기
+
+[멀티 에이전트](https://axroadmap.com/ax/multi-agent/) 글에서는 에이전트를 나눌지 다섯 질문으로 판단하고, 나눈 에이전트끼리 주고받을 내용과 권한을 정해요.
+
 ## 실습
 
 이 강의 폴더의 [project](./project)와 [src](./src)를 레포 밖에 나란히 복사해요. 4강과 같은 이유로 레포 밖에서 실행해요.
@@ -290,7 +294,6 @@ python3 ../tools/fill_llm_responses.py 169-subagents
 - 서브에이전트를 부르는 도구 이름은 Claude Code 2.1.63부터 `Task`에서 `Agent`로 바뀌었고, `Task`도 별칭으로 받아요(Claude Code 문서 "Create custom subagents", 2026-12-21 확인). 기다리기 설정, 앞머리 칸(`tools`, `model: inherit`, `background` 등)도 같은 문서에서 확인했어요. 모델을 고르는 순서는 같은 문서에서, `claude -p`가 뒤에서 도는 일을 기다리는 시간은 문서 "Run Claude Code programmatically"에서 다시 봤어요(2026-12-22 확인).
 - 169-03에서 메인이 고친 `menu.md`는 임시 폴더라 수업 폴더는 바뀌지 않아요.
 - 에이전트 팀(서로 메시지를 주고받는 여러 세션), 워크트리 나누기(`isolation: worktree`), 서브에이전트 기억(`memory`)은 다루지 않아요.
-- "현업에서는" 링크: /ax/multi-agent
 
 슬라이드 원본은 `tools/gen.py`가 `tools/out/169-01.txt`~`169-04.txt`와 `project/`, `src/`의 파일로 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 

@@ -13,8 +13,8 @@ S7 = [["next-dev-loop", "고친 뒤 실행 중인 앱에서 정말 되는지 확
       ["next-cache-components-adoption", "Cache Components를 켜고 막히는 화면을 고쳐요", "이미 켰어요"], ["next-cache-components-optimizer", "첫 화면에 바로 보이는 부분을 늘려요", "나중에"],
       ["next-partial-prefetching-adoption", "Partial Prefetching을 켜고 보이던 화면을 지켜요", "이미 켰어요"], ["next-partial-prefetching-optimizer", "누르기 전에 무엇을 미리 받을지 골라요", "나중에"]]
 o.append(table(96, 196, 1728, [("스킬", 680), ("하는 일", 798), ("우리 앱에서는", 250)], S7, 28, 84, attrs=STAGGER(1, 80), mono_cols=(0,), colors={(0, 0): PUR, (0, 2): PUR}))
-o.append(caption(906, "이름만 봐도 언제 쓸지 보여요. 우리 스킬 이름을 지을 때도 따라 할 점이에요", 2, size=34))
-W("seven", o, "Next.js 레포의 skills 폴더에 일곱 개가 있어요. 모두 일의 순서를 적은 스킬이에요. 카페 앱은 Cache Components와 Partial Prefetching을 이미 켜 두어서 켜는 스킬 두 개는 쓸 일이 없어요. 오늘 쓰는 것은 next-dev-loop예요. 코드를 고치면 개발 서버와 브라우저에서 정말 되는지 확인하라는 순서가 적혀 있어요. next-performance는 본문이 276낱말로 가장 짧고, Cache Components를 켜는 스킬은 5천 낱말 가까이 돼요.")
+o.append(caption(906, "깔기 전에 GitHub의 skills/next-dev-loop/SKILL.md를 열어 무엇을 실행하라고 하는지 읽어요", 2, size=34))
+W("seven", o, "Next.js 레포의 skills 폴더에 일곱 개가 있어요. 모두 일의 순서를 적은 스킬이에요. 카페 앱은 Cache Components와 Partial Prefetching을 이미 켜 두어서 켜는 스킬 두 개는 쓸 일이 없어요. 오늘 쓰는 것은 next-dev-loop예요. 코드를 고치면 개발 서버와 브라우저에서 정말 되는지 확인하라는 순서가 적혀 있어요. FastAPI 스킬처럼 이것도 깔기 전에 읽어요. npx skills add vercel/next.js --list를 치면 깔지 않고 이름과 설명만 볼 수 있고, 본문은 GitHub의 skills/next-dev-loop/SKILL.md에서 읽어요. 이름만 봐도 언제 쓸지 보이는 것은 우리 스킬 이름을 지을 때도 따라 할 점이에요. next-performance는 본문이 276낱말로 가장 짧고, Cache Components를 켜는 스킬은 5천 낱말 가까이 돼요.")
 
 o = [sec("add")] + head(P4, "--skill로 이름을 적어야 하나만 깔려요")
 al = [l for l in out("add", 0) if re.search(r"Found|Selected|copied|→|Done", l)]
@@ -27,7 +27,7 @@ yy = t1.top + t1.h + 40
 ed = editor(96, yy, 1180, ['"next-dev-loop": {', f'  "commit": "{LOCK["commit"][:16]}…",', "  …", f'  "source": "{LOCK["source"]}",', "  …", "}"], "skills-lock.json", 24, 3, lang="TS", folder="next-layers", min_fs=20, attrs=rise(3), nums=[3, 4, None, 7, None, 9])
 o.append(ed.html())
 o.append(note_box(1320, yy + 10, 504, b("복사본이라 멈춰 있어요", PUR) + "<br>언제 것을 깔았는지 여기 적혀요. 새것으로 바꾸려면 " + m("npx skills update", PUR), PUR, 3, 28))
-W("add", o, "이번에는 바로 가기가 아니라 복사본이에요. 스킬이 GitHub에만 있어서 레포를 받아 와 폴더를 복사해요. 그래서 Next.js를 올려도 스킬은 그대로예요. 대신 어느 커밋을 받았는지 skills-lock.json에 적어 둬요. uv.lock과 같은 일이에요. 화면에 31개를 찾았다고 나오는데, 이름을 적으면 숨겨 둔 내부용까지 세기 때문이에요. 이름을 빼고 깔아 보니 8개가 깔렸고, 그중 storm-concurrency는 Next.js를 시험하는 사람들이 쓰는 스킬이었어요. 숫자는 레포가 바뀌면 달라져요." + LINUX)
+W("add", o, "앞 장에서 읽은 스킬을 이제 깔아요. 이번에는 바로 가기가 아니라 복사본이에요. 스킬이 GitHub에만 있어서 레포를 받아 와 폴더를 복사해요. 그래서 Next.js를 올려도 스킬은 그대로예요. 대신 어느 커밋을 받았는지 skills-lock.json에 적어 둬요. uv.lock과 같은 일이에요. 깔린 파일이 GitHub에서 읽은 것과 같은지는 README 실습 6의 diff로 확인해요. 화면에 31개를 찾았다고 나오는데, 이름을 적으면 숨겨 둔 내부용까지 세기 때문이에요. 이름을 빼고 깔아 보니 8개가 깔렸고, 그중 storm-concurrency는 Next.js를 시험하는 사람들이 쓰는 스킬이었어요. 숫자는 레포가 바뀌면 달라져요." + LINUX)
 
 o = [sec("inside")] + head(P4, "이 스킬은 앱을 두 군데에서 봐요")
 o.append(box3(96, 300, 420, 200, "코드를 고쳐요", "사람이나 에이전트", INK, None, 36, 27))
@@ -231,11 +231,11 @@ o.append(note_box(96, 810, 1728, "나누면 파일이 늘고, 하나를 이해�
 W("when", o, "이 과목의 결론은 '늘 나눠요'가 아니에요. 주문은 입구가 둘이고 규칙이 늘고 있어서 나눴어요. 메뉴는 넣고 빼기뿐이라 1강에서 그대로 뒀어요. 에이전트를 쓴다고 해서 잘게 나눌수록 좋은 것도 아니에요. 큰 모델의 토큰은 줄지 않았고, 잘못 나눈 모양에서는 작은 모델이 더 자주 틀렸어요. 내 프로젝트의 파일 하나를 열고 왼쪽 네 줄 가운데 몇 개가 맞는지 세어 보세요. 하나도 없으면 그대로 두는 게 맞아요.")
 
 o = [sec("recap")] + head(PW_, "오늘 친 명령과 다음에 할 일")
-RC_ = [["찾아보기", "uvx library-skills --check", "설치한 패키지 속 스킬 보기"], ["잇기", "uvx library-skills --skill fastapi --yes --claude", "Claude Code가 보는 자리까지 잇기"], ["복사하기", "npx skills add vercel/next.js --skill next-dev-loop -a claude-code", "하나만 골라 받기"], ["부르기", "/fastapi, /cafe-order-rule", "이름으로 불러 본문을 읽히기"], ["물어보기", "node ask-dev.mjs", "개발 서버에 틀린 파일과 줄 묻기"]]
-o.append(table(96, 196, 1728, [("", 160), ("명령", 1140), ("하는 일", 428)], [[e(c) for c in r] for r in RC_], 27, 94, attrs=STAGGER(1, 100), mono_cols=(1,), colors={(r, 1): INK for r in range(5)}))
-o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:770px;width:1728px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:32px;padding:0 36px">'
+RC_ = [["찾아보기", "uvx library-skills --check", "설치한 패키지 속 스킬 보기"], ["잇기", "uvx library-skills --skill fastapi --yes --claude", "Claude Code가 보는 자리까지 잇기"], ["먼저 보기", "npx skills add vercel/next.js --list", "이름을 보고 SKILL.md 읽기"], ["복사하기", "npx skills add vercel/next.js --skill next-dev-loop -a claude-code", "하나만 골라 받기"], ["부르기", "/fastapi, /cafe-order-rule", "이름으로 불러 본문을 읽히기"], ["물어보기", "node ask-dev.mjs", "개발 서버에 틀린 파일과 줄 묻기"]]
+o.append(table(96, 196, 1728, [("", 160), ("명령", 1140), ("하는 일", 428)], [[e(c) for c in r] for r in RC_], 27, 80, attrs=STAGGER(1, 100), mono_cols=(1,), colors={(r, 1): INK for r in range(6)}))
+o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:790px;width:1728px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:32px;padding:0 36px">'
          + p(f"font-size:30px;font-weight:900;color:{GR};white-space:nowrap", "해 보기") + p(f"font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "next-layers에도 우리 스킬을 하나 써 보세요. 규칙은 rules/order.ts에만 더하고, npm test와 npx eslint .로 끝을 확인하는 스킬이에요.") + '</div>')
-W("recap", o, "명령은 이 다섯 줄이면 돼요. 스킬을 까는 일은 1분이고, 읽고 고르고 우리 약속과 맞추는 일이 진짜 일이에요. 해 보기는 오늘 쓴 우리 스킬을 Next.js 쪽에도 만들어 보는 거예요. 2강에서 만든 rules/order.ts, 규칙 시험, 방향을 지키는 ESLint 규칙이 이미 있으니 순서만 적으면 돼요. 이 과목은 여기서 끝나요. 다음에 새 프로젝트를 시작하면 규칙이 처음 두 군데에 적히는 순간을 눈여겨보세요. 그때가 나눌 때예요.")
+W("recap", o, "명령은 이 여섯 줄이면 돼요. 스킬을 까는 일은 1분이고, 읽고 고르고 우리 약속과 맞추는 일이 진짜 일이에요. 해 보기는 오늘 쓴 우리 스킬을 Next.js 쪽에도 만들어 보는 거예요. 2강에서 만든 rules/order.ts, 규칙 시험, 방향을 지키는 ESLint 규칙이 이미 있으니 순서만 적으면 돼요. 이 과목은 여기서 끝나요. 다음에 새 프로젝트를 시작하면 규칙이 처음 두 군데에 적히는 순간을 눈여겨보세요. 그때가 나눌 때예요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", OR, "스킬을 읽혔더니 말투가 둘이에요", "voices", "shapes"), ("Link", OFF, "FastAPI 스킬 열어 보고 깔기", "already", "link"), ("Search", BL, "불러 쓰면 무엇이 달라지나", "call", "vercel"),
