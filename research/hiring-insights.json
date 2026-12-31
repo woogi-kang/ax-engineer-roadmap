@@ -1,8 +1,8 @@
 {
   "classified_at": "2026-12-31",
   "work_type_agreement": {
-    "same": 168,
-    "of": 178
+    "same": 167,
+    "of": 177
   },
   "competencies": {
     "python": {
@@ -260,7 +260,6 @@
     {"id": "wanted:387368", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": null, "required": ["python", "backend", "operations", "monitoring", "problem"], "duties": []},
     {"id": "wanted:390445", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "customer", "newcomer": "experience", "required": ["frontend", "backend", "operations", "security"], "duties": []},
     {"id": "wanted:391393", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "llm", "agent", "operations", "evaluation", "problem"], "duties": ["evaluation"]},
-    {"id": "wanted:391557", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "open", "required": ["python", "frontend"], "duties": []},
     {"id": "wanted:391678", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "infra", "newcomer": null, "required": ["backend", "operations", "monitoring", "problem"], "duties": ["monitoring"]},
     {"id": "wanted:393009", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "product", "newcomer": "open", "required": ["python", "frontend", "backend", "sql"], "duties": []},
     {"id": "wanted:394101", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "agent", "operations", "evaluation", "monitoring", "problem", "communication", "security"], "duties": ["evaluation"]},

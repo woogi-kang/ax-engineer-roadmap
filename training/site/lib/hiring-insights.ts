@@ -125,7 +125,7 @@ export function hiringInsights() {
       value: ["", String(customer.length), ` / ${fde.length}건`],
       spoken: `${fde.length}건 중 ${customer.length}건`,
       title: "FDE 공고의 절반 가까이는 고객 회사에서 AI 앱을 만드는 일을 맡겨요",
-      sub: "FDE(Forward Deployed Engineer)는 고객사의 문제를 고객과 함께 푸는 개발자예요. 나머지 공고는 대부분 사내 업무 자동화, 제품 설치, 모델 연구예요.",
+      sub: "FDE(Forward Deployed Engineer)는 고객사의 문제를 고객과 함께 푸는 개발자예요. 나머지는 대부분 사내 자동화, 제품 설치, 모델 연구예요.",
       caption: `담당 업무를 읽은 FDE 공고 ${fde.length}건`,
       bars: works.map((w) => ({ label: w.label, n: w.n, on: w.key === "customer" })),
       note: `같은 기준으로 AX 공고는 ${byRole("ax").length}건 중 ${count(byRole("ax"), (r) => r.work === "internal")}건이 사내 업무 자동화였고, AI 에이전트 공고는 ${byRole("ai-agent").length}건 중 ${count(byRole("ai-agent"), (r) => r.work === "product")}건이 AI 제품 개발이었어요.`,
