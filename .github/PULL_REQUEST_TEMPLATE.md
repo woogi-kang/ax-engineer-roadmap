@@ -29,4 +29,4 @@
 - [ ] 변경된 링크를 직접 열어 봤다. / I opened and checked the changed links.
 - [ ] 새 역량 항목이 `이해·선택·적용·검증·실패 대응` 또는 `Understand · Choose · Apply · Verify · Handle failure` 형식을 따른다.
 - [ ] 한국어 문장의 번역투와 불필요한 추상 표현을 점검했다. / I reviewed Korean prose for translationese and unnecessary abstraction.
-- [ ] 한국어 추가·수정 구간에 `korean-humanizer`를 적용하고 사실·수치·출처와 한영 의미를 대조했다. / I applied `korean-humanizer` to added or revised Korean passages and checked facts, numbers, sources, and bilingual meaning.
+- [ ] 한국어 추가·수정 구간에 `humanizer-kr`를 적용하고(검토한 파일과 고친 곳을 PR 본문에 적음) 사실·수치·출처와 한영 의미를 대조했다. / I applied `humanizer-kr` to added or revised Korean passages and checked facts, numbers, sources, and bilingual meaning.

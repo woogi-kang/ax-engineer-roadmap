@@ -1,0 +1,2 @@
+$ node -e 'fetch("http://localhost:8000/products").then((res) => res.json()).then((products) => console.log(products.filter((p) => !p.soldOut).length + "개를 살 수 있어요"))'
+3개를 살 수 있어요

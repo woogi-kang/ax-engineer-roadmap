@@ -1,6 +1,6 @@
 # Producing one lesson
 
-[한국어](COURSE-WORKFLOW.md) · [Lesson 88 example](88-react-state-effect/README.md) · [Student catalog](https://axroadmap.com/lectures/)
+[한국어](COURSE-WORKFLOW.md) · [Python lesson 13 example](24-python-class/README.md) · [Student catalog](https://axroadmap.com/lectures/)
 
 **Choose the topic → produce slides and PDF → write the companion lesson and exercises → review content → upload the PDF → test the site → verify the release**
 
@@ -84,17 +84,13 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 
 ## 3. Write a lesson students can use independently
 
-**The lesson folder’s README is the web lesson.** Start with the question a student might ask at that slide. Compare the expected and observed results, identify the line responsible, then show how to test a change. Use conversational Korean. Group adjacent slides that answer a single question.
+**The lesson folder’s README is the web lesson.** Write in conversational Korean and follow "Lesson structure" below. When you explain code, show the output first, then point to the line that produced it. Include the error or wrong value that appears when that line is mistyped. Group slides that belong together into one section.
 
-### Lesson 88, pages 11–12
+### Python lesson 13, pages 21–23
 
-> **Why did one click add just one drink?**
+> The first parameter of a method is also `self`. Calling `a.discount(200)` passes `a`, the object before the dot, as `self`, so it does the same thing as `Product.discount(a, 200)`. Only the price of `a` drops to 800; `b` stays at 1,200.
 >
-> The screen shows zero. Both calls to `setQty(qty + 1)` in the click handler read the same zero. Each requests a new quantity of one.
->
-> Change both calls to `setQty(prev => prev + 1)`. The first calculation turns zero into one and the second receives that one and returns two. One click now adds two drinks.
->
-> Predict the results if you start at three, then try it. The two versions give four and five respectively.
+> If you leave out `self` and write `def intro():`, calling `a.intro()` fails with `takes 0 positional arguments but 1 was given`. The method accepts no arguments but received one.
 
 ### Headings used by the site
 
@@ -102,12 +98,25 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 | --- | --- |
 | `## 학습 목표` and `## 시작하기 전에` | Bulleted objectives, prerequisites, files and starting state. |
 | `## 구성` | Use the exact headers `파트`, `쪽`, `내용`. A range like `20~25` links to its first slide. Include the cover and closing slide. |
-| `## 핵심 개념` | Questions, causes and comparisons using the same input. Break long explanations into examples and diagrams. |
+| `## 핵심 개념` | The text shown in the site’s 강의 tab. Follow "Lesson structure" below. |
 | `## 실습` | Files, steps, expected output and a variation. Use language tags for code and separate blocks for output. The interactive exercise appears immediately before this heading. |
 | `## 명령어 요약` and `## 문제 해결` | When to use a command, actual error message, cause, fix and how to confirm success. |
 | `## 강사용` | Put reproduction details last. Everything from this heading onward stays out of the web lesson but remains public in Git. |
 
 In a bash block that students paste into a terminal, do not put a note after a command, as in `ls -a # hidden files too`. On macOS, zsh reads everything after `#` as part of the command. Put the note in the text or a table outside the block. The build stops when `check-markdown.mjs` finds such a line. For a block that shows the contents of a file such as `.env.example` or `.gitignore`, use that file's language, such as `dotenv` or `gitignore`, instead of bash.
+
+### Lesson structure
+
+Arrange the sections inside `## 핵심 개념` in this order. The opening quote and the objectives are collapsed on the site, so the situation must be described here. [Python lesson 13](24-python-class/README.md) and [lesson 19](176-pytest/README.md) are the models.
+
+1. 실무 상황: one scene from a company or service and the problem it caused, with a result confirmed by the lesson’s code
+2. 배우는 내용: a definition in one or two sentences and what students will do
+3. 필요한 이유: what changes with and without the technique
+4. Two to five body sections titled by the task, such as "값 조회하기"
+5. 장단점: a comparison that includes the drawbacks
+6. 선택 기준: when to use it and when not to
+
+Do not explain with metaphors. Shared examples follow the [shop example](templates/shop-example.md). Each lesson needs its own scene and first sentence. Read Korean text one sentence at a time and fix it; the automated check alone is not enough. The Korean guide lists the phrases to look for under "자주 나오는 버릇".
 
 ### Folders students download
 
@@ -185,6 +194,10 @@ Check the following, then stop the dev server. Fix discrepancies at the source a
 - [ ] Compare every slide, including the cover and recap, against the speaker notes, PDF, outline and commentary.
 - [ ] Inspect every page at 1920×1080. Compare the initial, intermediate and final states of animations with the PDF. Investigate layout warnings from `check.js` visually and check for `no text leaves its box` from `boxcheck.js`.
 - [ ] Follow the exercise from the student’s starting files. Test both answers and reproduce the error and fix. Show the instructor the same slide before and after edits.
+
+### Korean review
+
+Review every Korean text that goes on the site with the [humanizer-kr](https://github.com/hjongc/humanizer-kr) skill, pinned to commit `5e2dcf88d209214495077918f1c36a54f15542b3`. Use only its Clean up task, keep meaning, numbers, conditions, names, code and commands unchanged, and list the reviewed files and edits in the PR. The commands are in the [Korean guide](COURSE-WORKFLOW.md#한국어-검토).
 
 ## 5. Upload the reviewed PDF to R2
 

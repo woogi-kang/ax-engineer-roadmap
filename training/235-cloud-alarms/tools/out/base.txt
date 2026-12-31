@@ -1,0 +1,4 @@
+$ docker compose exec prometheus promtool query instant http://localhost:9090 'rate(process_cpu_seconds_total{job="shop"}[1m])'
+{instance="app:9100", job="shop"} => 0.00909090909090909 @[1798698133.752]
+$ docker compose exec prometheus promtool query instant http://localhost:9090 'max_over_time(shop_db_connections_used[1m])'
+{instance="app:9100", job="shop"} => 2 @[1798698133.892]

@@ -36,13 +36,15 @@
     "x_sold",
     "x_menu",
     "x_fetch",
+    "x_pick",
+    "x_pick_a",
     "trouble",
     "recap",
     "cheatsheet"
   ],
   "sections": {
     "p1": {
-      "description": "왜 번호를 직접 정하나요",
+      "description": "상태 코드를 직접 정하는 이유",
       "start": "why"
     },
     "p2": {
@@ -50,7 +52,7 @@
       "start": "find"
     },
     "p3": {
-      "description": "응답 모델로 나가는 모양 정하기",
+      "description": "응답 모델로 응답 형식 정하기",
       "start": "models"
     },
     "p4": {

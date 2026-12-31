@@ -2,7 +2,7 @@
   min-width: 0;
   color: var(--ink);
   line-height: 1.5;
-  font-size: 15px;
+  font-size: var(--fs-ui);
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
@@ -45,7 +45,7 @@
   width: 100%;
   height: 36px;
   fill: none;
-  stroke: var(--line2);
+  stroke: var(--line);
   stroke-width: 1.5;
 }
 
@@ -74,7 +74,7 @@
 .result strong { display: block; margin-bottom: 4px; color: var(--ink); }
 
 @container (max-width: 22rem) {
-  .visual .steps, .options button, .result { font-size: 14px; }
+  .visual .steps, .options button, .result { font-size: var(--fs-sm); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,50 @@
+name: shop-alarm
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: example-only
+      POSTGRES_DB: shop_demo
+    volumes:
+      - ./shop.sql:/docker-entrypoint-initdb.d/shop.sql:ro
+    healthcheck:
+      test: pg_isready -U postgres -d shop_demo
+      interval: 1s
+      retries: 30
+
+  app:
+    build: .
+    environment:
+      DSN: host=db dbname=shop_demo user=postgres password=example-only
+      SHOW_SOLD: ${SHOW_SOLD:-0}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  customers:
+    build: .
+    command: uv run --no-dev traffic.py
+    depends_on:
+      - app
+
+  inbox:
+    build: .
+    command: uv run --no-dev inbox.py
+    environment:
+      TZ: KST-9
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./monitoring:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    volumes:
+      - ./monitoring:/etc/alertmanager:ro
+    ports:
+      - "127.0.0.1:9093:9093"

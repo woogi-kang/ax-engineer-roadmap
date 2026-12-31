@@ -1,0 +1,2 @@
+$ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:5055/club-files/photos/poster.txt
+403

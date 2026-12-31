@@ -1,0 +1,10 @@
+$ uv run plan.py
+새것 2, 바뀐 것 4, 그대로 17, 지워진 것 2
+  새것: gift-wrap.md#1
+  새것: gift-wrap.md#2
+  바뀐 것: refund.md#1
+  바뀐 것: refund.md#2
+  바뀐 것: refund.md#3
+  바뀐 것: refund.md#4
+  지워진 것: autumn-event.md#1
+  지워진 것: autumn-event.md#2

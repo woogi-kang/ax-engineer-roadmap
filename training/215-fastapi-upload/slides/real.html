@@ -1,0 +1,21 @@
+<section id="real" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">6. 배포 전에 확인하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">실제 서비스에서 더 정해야 하는 것</h2>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:204px;width:10px;height:96px;border-radius:5px;background:#A33131"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:136px;top:222px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.45;color:#A33131">볼 수 있는 사람</p>
+<p data-build-in="rise order 1" style="position:absolute;left:460px;top:224px;width:1364px;font-size:34px;line-height:1.4;color:#1D2330;word-break:keep-all">신분증이나 진단서처럼 공개하면 안 되는 파일은 요청마다 권한을 확인해요</p>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:340px;width:10px;height:96px;border-radius:5px;background:#B26A00"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:136px;top:358px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.45;color:#B26A00">원본 보관</p>
+<p data-build-in="rise order 1" style="position:absolute;left:460px;top:360px;width:1364px;font-size:34px;line-height:1.4;color:#1D2330;word-break:keep-all">나중에 더 큰 크기가 필요하면 원본도 저장하고, 외부에는 공개하지 않아요</p>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:476px;width:10px;height:96px;border-radius:5px;background:#2459C9"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:136px;top:494px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.45;color:#2459C9">저장 위치</p>
+<p data-build-in="rise order 2" style="position:absolute;left:460px;top:496px;width:1364px;font-size:34px;line-height:1.4;color:#1D2330;word-break:keep-all">서버가 두 대면 폴더를 함께 쓰지 못해요. S3 같은 저장소에 저장해요</p>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:612px;width:10px;height:96px;border-radius:5px;background:#1F8A4C"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:136px;top:630px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.45;color:#1F8A4C">문서 파일</p>
+<p data-build-in="rise order 2" style="position:absolute;left:460px;top:632px;width:1364px;font-size:34px;line-height:1.4;color:#1D2330;word-break:keep-all">PDF와 엑셀도 크기, 종류, 저장할 이름을 확인하고 남는 파일을 정리해요</p>
+<div data-build-in="rise order 3" style="position:absolute;left:96px;top:748px;width:10px;height:96px;border-radius:5px;background:#5A3BB8"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:136px;top:766px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.45;color:#5A3BB8">처리 시간</p>
+<p data-build-in="rise order 3" style="position:absolute;left:460px;top:768px;width:1364px;font-size:34px;line-height:1.4;color:#1D2330;word-break:keep-all">큰 사진 한 장을 줄이는 데 0.3초쯤 걸려요. 여러 장은 22강에서 다뤄요</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:900px;width:1728px;font-size:36px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">바이러스 검사와 동영상 변환은 전용 서비스를 쓰는 경우가 많아요</p>
+<aside>이번 코드는 쇼핑몰 상품 사진에 맞춰 만들었어요. 실제 서비스에 쓰거나 다른 파일을 받으려면 화면의 다섯 가지를 더 정해야 해요. 폴더에 저장하는 방법은 서버가 한 대일 때만 쓸 수 있어요. 서버를 두 대로 늘리면 첫 번째 서버에 저장한 사진이 두 번째 서버에는 없기 때문이에요. S3에 파일을 저장하는 방법은 AWS와 GCP 7강에서 배워요. RAG 과목에서 PDF를 받을 때도 크기를 제한하고, 열어서 종류를 확인하고, 저장할 이름을 새로 만들고, 테이블과 저장소에 함께 저장해요. 0.3초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.</aside>
+</section>

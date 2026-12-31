@@ -1,3 +1,17 @@
-# 135 메뉴 CRUD와 REST 범위
+# 135 상품 CRUD와 REST 범위
 
-135 메뉴 CRUD와 REST(FastAPI 7강, 옛 계획 110)는 6강 끝 코드에서 7강 끝 코드로 가요. 사장님 부탁(유자차 더하기, 라떼 품절 풀기, 녹차 내리기)을 main.py를 고쳐 저장하는 것으로 하다 막히는 장면에서 시작해요. CRUD와 메서드와 SQL의 짝(2강 표), 주소 두 개 `/menus`와 `/menus/{menu_id}`, 받는 `MenuIn`(name, price `Field(gt=0)`, soldOut 기본 False, id 없음)과 돌려주는 `Menu`, `POST /menus`(201, `body.model_dump()`, print로 본 모델과 딕셔너리, 빼먹으면 `TypeError: 'MenuIn' object does not support item assignment`와 500, 손님이 보낸 id는 버려짐, 반환 타입이 id를 앞으로), `PUT /menus/{menu_id}`(딕셔너리 `update`, 빠진 칸의 422 missing), PATCH는 만들지 않고 405와 첫 길만 적힌 `allow: GET`, `DELETE /menus/{menu_id}`(`status_code=204`, `menus.remove`, 두 번째는 404), `len(menus) + 1`이 지운 뒤 번호를 겹치게 하는 재현과 반복문 `next_menu_id()`, 세 경로의 같은 404 세 줄(색으로만), `/docs`, price 0의 greater_than, 같은 POST 두 번, 204에 본문을 돌려주면 버려지거나 `AssertionError: Status code 204 must not have a response body`, 번호 없는 DELETE의 405와 주소창은 GET, 내린 메뉴 주문의 400, 저장하거나 다시 켜면 메모리 리스트가 처음으로 돌아가는 장면을 다뤄요. PATCH 구현, `model_dump(exclude_unset=True)`, APIRouter, 반복 줄이기 함수, 데이터베이스(8강), 인증은 135에서 다루지 않아요. 출력은 135의 `tools/demo.py`로 FastAPI 0.168.3, Pydantic 2.14.4, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.5.0을 실제로 실행해 옮기고, 경로는 `/Users/haneul`로 맞췄어요. `/docs`는 openapi.json으로 다시 그린 그림이에요.
+135 상품 CRUD와 REST(FastAPI 7강, 옛 계획 110)는 6강 완성 코드에서 시작해 7강 완성 코드로 끝나요.
+
+- 시작 장면: 관리자의 부탁 세 가지(지우개 등록, 볼펜 품절 해제, 가위 삭제)를 `main.py`를 고쳐 처리해 봐요.
+- 기본 개념: CRUD와 메서드와 SQL의 관계(2강 표), 주소 두 개 `/products`와 `/products/{product_id}`, 요청을 받는 `ProductIn`(name, price `Field(gt=0)`, soldOut 기본값 False, id 없음)과 응답 모델 `Product`.
+- `POST /products`: 201, `body.model_dump()`, print로 출력한 모델과 딕셔너리, 빠뜨렸을 때의 `TypeError: 'ProductIn' object does not support item assignment`와 500, 요청에 넣은 id가 버려지는 결과, 반환 타입에 따라 id가 앞으로 오는 응답.
+- `PUT /products/{product_id}`: 딕셔너리 `update`, 빠진 필드의 422 missing. PATCH는 만들지 않고 405와 가장 먼저 등록한 메서드만 나오는 `allow: GET`을 봐요.
+- `DELETE /products/{product_id}`: `status_code=204`, `products.remove`, 두 번째 요청의 404.
+- 상품 번호: `len(products) + 1`이 삭제한 뒤에 번호를 겹치게 하는 순서와 반복문으로 만든 `next_product_id()`.
+- 확인: 세 경로 함수에 똑같이 들어가는 404 세 줄(색으로만 표시), `/docs`.
+- 자주 나는 오류: price 0의 greater_than, 두 번 보낸 POST, 204에서 값을 반환했을 때 버려지는 본문과 `AssertionError: Status code 204 must not have a response body`, 번호 없는 DELETE의 405, 주소창에서 보내는 GET.
+- 적용: 삭제한 상품을 주문했을 때의 400, 저장하거나 다시 실행하면 메모리의 리스트가 처음으로 돌아가는 결과.
+
+PATCH 구현과 `model_dump(exclude_unset=True)`(228에서 다뤄요), APIRouter, 반복을 줄이는 함수, 데이터베이스(8강), 인증은 135에서 다루지 않아요.
+
+출력은 135의 `tools/demo.py`로 FastAPI 0.168.3, Pydantic 2.14.4, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.5.0에서 실행한 결과예요. 경로는 `/Users/haneul`로 맞췄고, `/docs`는 openapi.json을 보고 다시 그린 그림이에요.

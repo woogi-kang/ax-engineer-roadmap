@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T14:00:00Z"
+  },
+  "lists": "js",
+  "title": "화면과 API를 함께 보기",
+  "order": [
+    "cover",
+    "toc",
+    "allgreen",
+    "refused",
+    "faked",
+    "path",
+    "files",
+    "twoservers",
+    "threedb",
+    "resetpy",
+    "guard",
+    "first",
+    "vitestpick",
+    "testfirst",
+    "helpers",
+    "nofield",
+    "loginbox",
+    "header",
+    "forgot",
+    "orderok",
+    "reload",
+    "twopeople",
+    "kitchencode",
+    "sequence",
+    "coffee",
+    "fakereal",
+    "realunit",
+    "fixui",
+    "soldout",
+    "lost",
+    "commit",
+    "trace",
+    "status",
+    "matrix",
+    "howmany",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "통과한 테스트와 거절된 주문",
+      "start": "allgreen"
+    },
+    "p2": {
+      "description": "두 서버를 함께 실행하기",
+      "start": "files"
+    },
+    "p3": {
+      "description": "테스트부터 쓰고 로그인 추가하기",
+      "start": "testfirst"
+    },
+    "p4": {
+      "description": "고객 화면과 출고 화면 확인하기",
+      "start": "twopeople"
+    },
+    "p5": {
+      "description": "가짜 응답과 실제 응답 맞추기",
+      "start": "coffee"
+    },
+    "p6": {
+      "description": "실패 원인 찾기",
+      "start": "lost"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

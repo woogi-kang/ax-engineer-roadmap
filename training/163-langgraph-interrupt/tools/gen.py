@@ -375,10 +375,10 @@ o.append(c.band(2, 5, 7, SET, 0.24))
 o.append(nbox(1300, 200, 524, 124, "notify", FX, "끝나면 다시 안 돌아요", order=1, fs=34))
 o.append(arrow(1562, 332, 1562, 402, ST, 2))
 o.append(nbox(1300, 410, 524, 124, "wait", SET, "이어 갈 때 이것만 다시", order=2, fs=34))
-rows_ = [["문자, 메일 보내기", "앞 노드에서 끝내요"], ["결제, 주문 저장", "승인 뒤 노드로 옮겨요"], ["모델로 초안 쓰기", "앞 노드 (draft)"]]
+rows_ = [["문자, 메일 보내기", "앞 노드에서 끝내요"], ["결제, 주문 저장", "승인 뒤 노드 + 멱등 키"], ["모델로 초안 쓰기", "앞 노드 (draft)"]]
 o.append(table(1300, 580, 524, [("두 번 하면 안 되는 일", 280), ("둘 곳", 244)], rows_, fs=24, rowh=84, attrs=STAGGER(3, 90)))
-o.append(caption(c.top + c.h + 50, "1파트의 draft와 review_by_owner를 나눈 것도 같은 까닭이에요. 합치면 이어 갈 때 답글을 새로 써요.", 4, w=900))
-d.save("pit_fix", o, "고치는 법은 노드를 나누는 거예요. notify는 알림만 보내고 빈 딕셔너리를 돌려줘요. wait는 interrupt()로 멈추기만 해요. 이어 갈 때는 멈춘 wait만 다시 실행하니 알림은 한 번이에요. 문자, 결제, 주문 저장처럼 두 번 하면 안 되는 일은 interrupt() 앞에 두지 말고, 앞 노드에서 끝내거나 승인 뒤 노드로 옮겨요. 1파트 답글 그래프에서 draft와 review_by_owner를 나눈 것도 같은 까닭이에요. 둘을 합치면 이어 갈 때 모델이 답글을 새로 써서, 사장님이 본 초안과 다른 답글이 게시될 수 있어요.")
+o.append(caption(c.top + c.h + 50, "노드를 나눠도 결제한 직후 저장하기 전에 꺼지면 그 노드를 다시 실행해요. 결제와 메일에는 멱등 키를 함께 보내요.", 4, w=1100))
+d.save("pit_fix", o, "고치는 법은 노드를 나누는 거예요. notify는 알림만 보내고 빈 딕셔너리를 돌려줘요. wait는 interrupt()로 멈추기만 해요. 이어 갈 때는 멈춘 wait만 다시 실행하니 알림은 한 번이에요. 문자, 결제, 주문 저장처럼 두 번 하면 안 되는 일은 interrupt() 앞에 두지 말고, 앞 노드에서 끝내거나 승인 뒤 노드로 옮겨요. 1파트 답글 그래프에서 draft와 review_by_owner를 나눈 것도 같은 까닭이에요. 둘을 합치면 이어 갈 때 모델이 답글을 새로 써서, 사장님이 본 초안과 다른 답글이 게시될 수 있어요. 다만 노드를 나눈다고 결제가 반드시 한 번만 되는 것은 아니에요. 노드가 결제를 마치고 상태를 저장하기 전에 프로그램이 꺼지면, 이어 갈 때 그 노드를 다시 실행해요. 그래서 결제나 메일처럼 밖에 영향을 주는 일에는 FastAPI 10강에서 배운 멱등 키를 함께 보내요. README 실습 6의 crash_refund.py를 실행해 보면 환불이 키가 없을 때 2건, 있을 때 1건 기록돼요.")
 
 # =====================================================================================================================
 # part 6: 비교와 오류
@@ -442,7 +442,7 @@ o.append(c.lsp(3, 10, 5))
 o.append(c.mark(3, 13, "if saved.next:", SET))
 o.append(lspot_off(4))
 o.append(caption(c.top + c.h + 46, "next가 비어 있지 않은 대화가 아직 사장님을 기다리는 환불이에요.", 4))
-d.save("refund_code", o, "배운 것을 모아 환불 승인함을 만들어요. 환불 요청 하나가 대화 하나라서 refund-1, refund-2, refund-3처럼 thread_id를 따로 줘요. ask_owner가 주문과 금액을 넘기며 멈추고, 승인이면 refund 노드가 환불을 처리해요. 실제 환불 대신 print로 대신했어요. 환불처럼 돈이 오가는 일은 5파트에서 배운 대로 interrupt() 앞이 아니라 승인 뒤 노드에 뒀어요. show_waiting은 요청마다 get_state를 불러 next가 남은 것만 대기 중으로 찍어요. 위 두 함수는 refund_start.py에, show_waiting은 refund_inbox.py에 있어요. 모델은 쓰지 않아요.", part=("p7", "실제 상황"))
+d.save("refund_code", o, "배운 것을 모아 환불 승인함을 만들어요. 환불 요청 하나가 대화 하나라서 refund-1, refund-2, refund-3처럼 thread_id를 따로 줘요. ask_owner가 주문과 금액을 넘기며 멈추고, 승인이면 refund 노드가 환불을 처리해요. 실제 환불 대신 print로 대신했어요. 환불처럼 돈이 오가는 일은 5파트에서 배운 대로 interrupt() 앞이 아니라 승인 뒤 노드에 뒀어요. 실제 결제 서버에 보낼 때는 refund-2 같은 thread_id를 멱등 키로 함께 보내서, 이 노드가 다시 실행돼도 환불이 한 번만 되게 해요. show_waiting은 요청마다 get_state를 불러 next가 남은 것만 대기 중으로 찍어요. 위 두 함수는 refund_start.py에, show_waiting은 refund_inbox.py에 있어요. 모델은 쓰지 않아요.", part=("p7", "실제 상황"))
 
 o = d.page("refund_run", "7. 실제 상황", "다른 프로그램이 대기 중인 환불을 찾아 하나만 승인해요")
 t1 = Term(96, 200, 1728, [("cmd", "uv run refund_start.py")] + out_rows(O("163-12")), fs=24, title="터미널 · 첫째 프로그램, 요청 받기", sid="refund_run")
@@ -457,7 +457,7 @@ d.save("refund_run", o, "첫째 프로그램이 환불 요청 세 건을 받고 
 # =====================================================================================================================
 d.trouble([["이어 갔더니 KeyError: 'review'", "멈춘 적 없는 thread_id라 START부터 돌았어요", "멈출 때의 thread_id 그대로, get_state().next 먼저 확인"],
            ["psycopg.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"],
-           ["이어 갈 때 문자, 결제가 두 번 돼요", "interrupt() 앞의 코드가 다시 돌아요", "노드를 나눠 앞 노드나 승인 뒤 노드로"],
+           ["이어 갈 때 문자, 결제가 두 번 돼요", "interrupt() 앞의 코드가 다시 돌거나, 저장 전에 꺼졌어요", "노드를 나누고 멱등 키를 함께 보내기"],
            ["새 프로그램에서 get_state가 비어 있어요", "InMemorySaver는 프로그램과 함께 사라져요", "PostgresSaver로 바꾸기"],
            ["기다리던 리뷰가 승인 대기에서 사라졌어요", "같은 thread_id로 다른 리뷰를 넣었어요", "리뷰마다 다른 thread_id"]],
           "오늘 만난 오류와 증상을 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 셋째 줄은 오류 없이 일이 두 번 되는 증상이라 더 조심해요. 마지막 줄도 오류가 나지 않아요. 기다리는 리뷰가 있는 thread_id로 다른 리뷰를 넣으면 앞 리뷰의 자리를 덮어서, 사장님은 앞 리뷰를 승인할 수 없어요. thread_id를 리뷰마다 따로 주면 생기지 않아요.",
@@ -467,13 +467,13 @@ d.recap([("노드 안에서 멈추기", "interrupt", 'interrupt({"review": …, 
          ("기다리는지 확인", "get_state", "graph.get_state(config).next", ST),
          ("이어 가기", "Command(resume)", 'graph.invoke(Command(resume=값), config)', Q),
          ("DB에 저장", "PostgresSaver", "PostgresSaver.from_conn_string(DB)", SET),
-         ("두 번 하면 안 되는 일", "노드 나누기", "notify → wait", FX)],
+         ("두 번 하면 안 되는 일", "노드 나누기, 멱등 키", "notify → wait, 결제에는 thread_id", FX)],
         "7강에서는 그래프 안에서 모델을 몇 번 부르고 어디서 시간이 걸리는지 실행 기록으로 보고, 데이터셋으로 채점해요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 사람 차례가 필요한 줄에서 interrupt()로 멈추고, __interrupt__의 value로 화면을 그려요. get_state의 next로 기다리는 대화인지 확인하고, Command(resume=…)로 같은 thread_id에 결정을 보내요. 며칠 뒤에도 이어 가려면 PostgresSaver로 저장해요. 두 번 하면 안 되는 일은 멈추는 노드와 나눠 둬요.")
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 사람 차례가 필요한 줄에서 interrupt()로 멈추고, __interrupt__의 value로 화면을 그려요. get_state의 next로 기다리는 대화인지 확인하고, Command(resume=…)로 같은 thread_id에 결정을 보내요. 며칠 뒤에도 이어 가려면 PostgresSaver로 저장해요. 두 번 하면 안 되는 일은 멈추는 노드와 나눠 두고, 결제나 메일에는 thread_id처럼 바뀌지 않는 값을 멱등 키로 함께 보내요.")
 d.cheatsheet("멈추고 이어 가기",
              ("코드", SET, [("interrupt(값)", "이 줄에서 멈추고 값 넘기기"), ("__interrupt__", "멈춘 결과에 담긴 값"), ("get_state(config)", ".values 상태, .next 다음 노드"),
                           ("Command(resume=값)", "멈춘 노드부터 이어 가기"), ("PostgresSaver", "from_conn_string, setup()"), ("thread_id", "멈출 때와 이어 갈 때 같게")]),
-             ("기억할 것", ST, [("다시 실행", "멈춘 노드는 첫 줄부터 다시 돌아요"), ("끝난 노드", "이어 갈 때 다시 돌지 않아요"), ("InMemorySaver", "프로그램이 끝나면 사라져요"),
+             ("기억할 것", ST, [("다시 실행", "멈춘 노드는 첫 줄부터 다시 돌아요"), ("끝난 노드", "저장됐으면 다시 돌지 않아요"), ("InMemorySaver", "프로그램이 끝나면 사라져요"),
                             ("next == ()", "그래프가 끝났어요"), ("표 네 개", "checkpoints, writes, blobs, migrations"), ("4강 미들웨어", "안에서 interrupt()를 써요")]),
              "왼쪽은 오늘 쓴 코드, 오른쪽은 이어 갈 때 기억할 규칙이에요. 특히 멈춘 노드는 첫 줄부터 다시 돈다는 것을 기억해 두세요.", kw=(330, 260))
 

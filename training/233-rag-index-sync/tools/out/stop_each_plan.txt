@@ -1,0 +1,4 @@
+$ uv run plan.py
+새것 2, 바뀐 것 0, 그대로 21, 지워진 것 0
+  새것: refund.md#3
+  새것: refund.md#4

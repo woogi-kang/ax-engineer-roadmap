@@ -52,7 +52,7 @@
       "start": "w-why"
     },
     "p2": {
-      "description": "들여쓰기는 상자",
+      "description": "들여쓰기와 블록",
       "start": "i-box"
     },
     "p3": {

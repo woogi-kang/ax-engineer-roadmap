@@ -1,15 +1,18 @@
 // 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi } from "simple-icons";
-import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
+import { siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
+import { readPosts } from "../lib/blog-files.mjs";
+import { lessonThumbs } from "./lesson-thumbs.mjs";
+import { folderZip, linkedFolders, zip, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
 const PUB = path.join(SITE, "public");
 const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8"));
 
-for (const d of ["decks", "updates", "img", "projects"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
+for (const d of ["decks", "updates", "blog", "img", "projects"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
 
 // 별도 탭에서 여는 슬라이드에도 사이트 파비콘을 표시해요. 원본 덱은 그대로 둬요.
 const favicon = '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">';
@@ -53,8 +56,20 @@ function deck(srcDir, destDir, slides) {
   if (dir === "61-css-box-model") materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid"].includes(dir)) materials.push("tools/samples");
-  if (dir === "130-http-rest") materials.push("cafe_server.py");
-  if (dir === "136-fastapi-postgres") materials.push("cafe.sql");
+  if (dir === "130-http-rest") materials.push("shop_server.py", "products.json");
+  if (dir === "136-fastapi-postgres") materials.push("shop.sql");
+  if (dir === "191-fastapi-auth") materials.push("shop.sql", "test_auth.py");
+  if (dir === "204-fastapi-orm") materials.push("orm.sql", "products.sql", "tables.py", "auth.py", "conftest.py", "test_auth.py", "try_orm.py", "env.py");
+  if (dir === "205-fastapi-concurrency") materials.push("ask.py", "fee_server.py", "compare.py", "test_delivery.py", "test_report.py");
+  if (dir === "206-fastapi-realtime") materials.push("packing.html", "chat.html", "conftest.py", "test_packing.py", "test_chat.py");
+  if (dir === "207-fastapi-redis") materials.push("count.py", "race.py", "two_rooms.py", "conftest.py", "test_cache.py");
+  if (dir === "208-fastapi-job-queue") materials.push("mail_server.py", "crash.py", "conftest.py", "test_jobs.py", "test_report.py");
+  if (dir === "209-fastapi-deploy-ready") materials.push("load.py", "conftest.py", "test_delivery.py", "test_health.py");
+  if (dir === "214-fastapi-slow-query") materials.push("many_orders.sql", "load.py", "test_order_pages.py");
+  if (dir === "215-fastapi-upload") materials.push("make_photos.py", "photos.sql", "sweep.py", "test_photos.py", "conftest.py", "nginx.conf");
+  if (dir === "216-fastapi-bulk-upload") materials.push("make_photos.py", "send_photos.py", "compare_shrink.py", "upload.html", "photos_status.sql", "sweep.py", "test_photos.py", "conftest.py");
+  if (dir === "217-fastapi-ci") materials.push("Dockerfile", "dockerignore.txt", "compose.yml", "test.yml");
+  if (dir === "219-fastapi-layers") materials.push("test_layers.py");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);
@@ -106,10 +121,22 @@ for (const rel of linkedFolders(ROOT, [...courses, ...(cur.projects ?? []).map((
   fs.writeFileSync(to, folderZip(ROOT, rel));
   files++;
 }
+// AX 실무 과제의 실습 파일도 한 번에 받게 해요. 파일이 하나뿐인 과제는 그 파일을 바로 받아요
+for (const { slug, files: names } of createRequire(import.meta.url)("../lib/ax.ts").projects) {
+  if (names.length < 2) continue;
+  fs.mkdirSync(path.join(PUB, "decks/ax"), { recursive: true });
+  fs.writeFileSync(path.join(PUB, "decks/ax", `${slug}.zip`), zip(names.map((name) => ({ name, exec: false, data: fs.readFileSync(path.join(PUB, "ax", slug, name)) }))));
+  files++;
+}
 for (const u of cur.updates) {
   const img = path.join(ROOT, "updates", u.dir, "img");
   if (!fs.existsSync(img)) continue;
   for (const f of fs.readdirSync(img)) copy(path.join(img, f), path.join(PUB, "updates", u.dir, "img", f));
+}
+for (const post of readPosts(ROOT)) {
+  const img = path.join(ROOT, "blog", post.slug, "img");
+  if (!fs.existsSync(img)) continue;
+  for (const f of fs.readdirSync(img)) copy(path.join(img, f), path.join(PUB, "blog", post.slug, "img", f));
 }
 // 사이트 그림: assets/ (덱 표지, 도구 로고, 파트 그림)
 function copyTree(from, to, skip = () => false) {
@@ -121,6 +148,8 @@ function copyTree(from, to, skip = () => false) {
   }
 }
 copyTree(path.join(SITE, "assets"), path.join(PUB, "img"));
+await lessonThumbs(cur.chapters.map((c) => c.dir), path.join(PUB, "img", "lesson-thumbs.svg"));
+files++;
 // 실행 가능한 업무 사례의 결과 대시보드 그림을 정적 파일로 복사해요(HTML에 base64로 넣지 않아요).
 const RM = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : path.resolve(ROOT, "..");
 const caseDir = path.join(RM, "case-studies");
@@ -131,10 +160,17 @@ if (fs.existsSync(caseDir)) {
     if (fs.existsSync(png)) copy(png, path.join(PUB, "img", "cases", `${entry.name}-dashboard.png`));
   }
 }
-// 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
-for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi]) {
+// Next.js와 AI 도구도 같은 크기의 컬러 로고로 표시해요.
+for (const { slug, hex, path: shape } of [siOllama, siModelcontextprotocol, siLangchain]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
+  files++;
+}
+// 선으로 그린 과목 그림은 어두운 화면에서 밝은 강조색으로 바꿔 보여 줘요.
+for (const name of ["compare", "rag", "ops", "agent", "cloud", "layers"]) {
+  const svg = fs.readFileSync(path.join(SITE, "assets", "logos", name + ".svg"), "utf8");
+  if (!svg.includes("#1D4FD7")) throw new Error(name + ".svg의 선 색이 달라요.");
+  fs.writeFileSync(path.join(PUB, "img", "logos", name + "-dark.svg"), svg.replaceAll("#1D4FD7", "#A3C0FF"));
   files++;
 }
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)

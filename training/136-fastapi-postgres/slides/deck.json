@@ -47,11 +47,11 @@
   ],
   "sections": {
     "p1": {
-      "description": "왜 데이터베이스에 저장하나요",
+      "description": "데이터베이스에 저장하는 이유",
       "start": "why"
     },
     "p2": {
-      "description": "큰 그림",
+      "description": "요청이 처리되는 과정",
       "start": "big"
     },
     "p3": {
@@ -59,7 +59,7 @@
       "start": "prep"
     },
     "p4": {
-      "description": "연결을 빌려주는 get_conn",
+      "description": "요청마다 연결을 여는 get_conn",
       "start": "get_conn"
     },
     "p5": {

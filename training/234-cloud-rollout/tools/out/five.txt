@@ -1,0 +1,6 @@
+$ uv run traffic.py 50 20
+목록 500건 가운데 실패 0건
+주문 500건 가운데 실패 6건
+$ uv run measure.py 1000
+stable 요청   951건  오류   0건  오류율   0.0%  p95 8ms
+canary 요청    49건  오류   6건  오류율  12.2%  p95 7ms

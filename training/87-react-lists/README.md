@@ -44,14 +44,10 @@
 
 ## 핵심 개념
 
-```
-src/data/menu.ts      menus 배열 (데이터)
-        │
-        ▼  menus.map((m) => <MenuCard key={m.id} ... />)
-src/components/MenuList.tsx
-        │
-        ▼  카드 배열을 React가 차례로 그려요
-화면    [아메리카노] [라떼 품절] [모카] [녹차]
+```mermaid
+flowchart TB
+    A["src/data/menu.ts<br/>menus 배열 (데이터)"] -->|"menus.map((m) =#gt;<br/>#lt;MenuCard key={m.id} ... /#gt;)"| B["src/components/<br/>MenuList.tsx"]:::hot
+    B -->|"카드 배열을 React가<br/>차례로 그려요"| C["화면<br/>아메리카노 / 라떼 품절 / 모카 / 녹차"]
 ```
 
 - 모양(`MenuCard`)은 한 번만 적고, 값은 데이터 배열에 모아요. `map`이 배열의 칸마다 카드 하나를 돌려주고, JSX `{ }` 안에 놓인 카드 배열을 React가 차례로 그려요.

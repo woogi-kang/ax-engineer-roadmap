@@ -26,49 +26,54 @@ def run(cells, timeout=None):
 
 
 print("=== 1. 왜 필요한가")
-run(['def order(menu_name, size):\n    print(f"{menu_name} {size} 사이즈")\n\norder("latte", "M")\norder("coffee", "M")\norder("tea", "M")',
-     'order("cake")',
+run(['def order(product_name, size):\n    print(f"{product_name} {size} 사이즈")\n\norder("note", "A5")\norder("file", "A5")\norder("memo", "A5")',
+     'order("note")',
      'def calc():\n    total = 4500 * 2\n\ncalc()\nprint(total)',
-     'def order(menu_name, size="M"):\n    print(f"{menu_name} {size} 사이즈")\n\norder("latte")\norder("latte", "L")'])
+     'def order(product_name, size="A5"):\n    print(f"{product_name} {size} 사이즈")\n\norder("note")\norder("note", "A4")'])
 
 print("=== 2. 기본값과 키워드 인자")
-run(['def order(menu_name, size="M", qty=1):\n    print(f"{menu_name} {size} {qty}잔")\n\norder("latte")\norder("latte", "L")\norder("latte", "L", 2)\norder("latte", qty=3)',
-     'order(size="L", menu_name="tea")\norder("tea", qty=2, size="S")',
-     'def order(size="M", menu_name):\n    print(menu_name, size)',
-     'order(size="L", "tea")',
-     'print("coffee", "latte", sep=" / ")\nprint("coffee", end=" ")\nprint("latte")\nprint(sorted([5000, 4500, 6500], reverse=True))'])
+run(['def order(product_name, size="A5", qty=1):\n    print(f"{product_name} {size} {qty}개")\n\norder("note")\norder("note", "A4")\norder("note", "A4", 2)\norder("note", qty=3)',
+     'order(size="A4", product_name="memo")\norder("memo", qty=2, size="A6")',
+     'def order(size="A5", product_name):\n    print(product_name, size)',
+     'order(size="A4", "memo")',
+     'print("note", "pen", sep=" / ")\nprint("note", end=" ")\nprint("pen")\nprint(sorted([5000, 4500, 6500], reverse=True))'])
 
 print("=== 3. 지역 변수")
 run(['def calc():\n    total = 4500 * 2\n    print("안:", total)\n\ncalc()\nprint("밖:", total)',
      'def greet(name):\n    print(f"{name}님, 어서 오세요")\n\ngreet("kim")\nprint(name)',
-     'def add_stamp():\n    stamp = 0\n    stamp += 1\n    print("도장", stamp)\n\nadd_stamp()\nadd_stamp()\nadd_stamp()'])
+     'def add_order():\n    count = 0\n    count += 1\n    print("주문", count)\n\nadd_order()\nadd_order()\nadd_order()'])
 
 print("=== 4. 전역 변수")
-run(['shop = "우리 카페"\n\ndef hello():\n    print(f"{shop}에 어서 오세요")\n\nhello()',
+run(['shop = "우리 문구"\n\ndef hello():\n    print(f"{shop}에 어서 오세요")\n\nhello()',
      'price = 4500\n\ndef set_price():\n    price = 5000\n    print("안:", price)\n\nset_price()\nprint("밖:", price)',
      'count = 0\n\ndef visit():\n    count = count + 1\n\nvisit()',
      'count = 0\n\ndef visit():\n    global count\n    count = count + 1\n\nvisit()\nvisit()\nvisit()\nprint(count)',
      'def visit(count):\n    return count + 1\n\ncount = 0\ncount = visit(count)\ncount = visit(count)\ncount = visit(count)\nprint(count)'])
 
 print("=== 5. 리스트와 딕셔너리 넘기기")
-run(['def add_item(cart, name):\n    cart.append(name)\n\nmy_cart = ["coffee"]\nadd_item(my_cart, "cake")\nadd_item(my_cart, "latte")\nprint(my_cart)',
+run(['def add_item(cart, name):\n    cart.append(name)\n\nmy_cart = ["note"]\nadd_item(my_cart, "stamp")\nadd_item(my_cart, "pen")\nprint(my_cart)',
      'def add_one(n):\n    n += 1\n    print("안:", n)\n\nx = 1\nadd_one(x)\nprint("밖:", x)',
-     'def sell(stock, name):\n    stock[name] -= 1\n\nstock = {"coffee": 3, "latte": 1}\nsell(stock, "latte")\nsell(stock, "coffee")\nprint(stock)',
-     'def with_item(cart, name):\n    new_cart = cart.copy()\n    new_cart.append(name)\n    return new_cart\n\nmy_cart = ["coffee"]\nbig_cart = with_item(my_cart, "cake")\nprint(my_cart)\nprint(big_cart)'])
+     'def sell(stock, name):\n    stock[name] -= 1\n\nstock = {"note": 3, "pen": 1}\nsell(stock, "pen")\nsell(stock, "note")\nprint(stock)',
+     'def with_item(cart, name):\n    new_cart = cart.copy()\n    new_cart.append(name)\n    return new_cart\n\nmy_cart = ["note"]\nbig_cart = with_item(my_cart, "stamp")\nprint(my_cart)\nprint(big_cart)'])
 
 print("=== 6. 실습")
-run(['def take_order(stock, name, qty=1):\n    if stock[name] < qty:\n        print(f"{name} {qty}개: 재고가 {stock[name]}개뿐이에요")\n        return False\n    stock[name] -= qty\n    print(f"{name} {qty}개 나갔어요")\n    return True\n\nstock = {"coffee": 3, "latte": 1, "cake": 2}\ntake_order(stock, "coffee", 2)\ntake_order(stock, "latte")\ntake_order(stock, "latte")\ntake_order(stock, "cake", qty=3)\nprint(stock)',
-     'menu = {"coffee": 4500, "latte": 5000, "cake": 6500}\n\ndef calc_total(cart, menu):\n    total = 0\n    for name, qty in cart.items():\n        total += menu[name] * qty\n    return total\n\ndef print_receipt(cart, menu, rate=0):\n    total = calc_total(cart, menu)\n    sale = total * rate // 100\n    for name, qty in cart.items():\n        print(f"{name:<7}{qty}개 {menu[name] * qty:>7,}원")\n    print(f"할인   {rate:>2}% {sale:>7,}원")\n    print(f"결제       {total - sale:>7,}원")',
-     'cart1 = {"coffee": 2, "cake": 1}\ncart2 = {"latte": 3, "cake": 2}\nprint_receipt(cart1, menu)\nprint("---")\nprint_receipt(cart2, menu, rate=10)',
+run(['def take_order(stock, name, qty=1):\n    if stock[name] < qty:\n        print(f"{name} {qty}개: 재고가 {stock[name]}개뿐이에요")\n        return False\n    stock[name] -= qty\n    print(f"{name} {qty}개 주문 완료")\n    return True\n\nstock = {"note": 3, "pen": 1, "stamp": 2}\ntake_order(stock, "note", 2)\ntake_order(stock, "pen")\ntake_order(stock, "pen")\ntake_order(stock, "stamp", qty=3)\nprint(stock)',
+     'prices = {"note": 4500, "pen": 5000, "stamp": 6500}\n\ndef calc_total(cart, prices):\n    total = 0\n    for name, qty in cart.items():\n        total += prices[name] * qty\n    return total\n\ndef print_order(cart, prices, rate=0):\n    total = calc_total(cart, prices)\n    sale = total * rate // 100\n    for name, qty in cart.items():\n        print(f"{name:<7}{qty}개 {prices[name] * qty:>7,}원")\n    print(f"할인   {rate:>2}% {sale:>7,}원")\n    print(f"결제       {total - sale:>7,}원")',
+     'cart1 = {"note": 2, "stamp": 1}\ncart2 = {"pen": 3, "stamp": 2}\nprint_order(cart1, prices)\nprint("---")\nprint_order(cart2, prices, rate=10)',
      'def add_point(points, name, amount, rate=5):\n    points[name] = points.get(name, 0) + amount * rate // 100\n\npoints = {"kim": 300}\nadd_point(points, "kim", 9000)\nadd_point(points, "lee", 6500)\nadd_point(points, "lee", 10000, rate=10)\nprint(points)'])
 
 print("=== 7. 실습 칸에만 있는 셀 (하나씩 새 커널)")
-ORDER = 'def order(menu_name, size="M", qty=1):\n    print(f"{menu_name} {size} {qty}잔")\n\n'
-run([ORDER + 'order("latte", siz="L")'])
-run([ORDER + 'order("latte", menu_name="tea")'])
+ORDER = 'def order(product_name, size="A5", qty=1):\n    print(f"{product_name} {size} {qty}개")\n\n'
+run([ORDER + 'order("note", siz="A4")'])
+run([ORDER + 'order("note", product_name="memo")'])
 run(['total = 100\n\ndef calc():\n    total = 4500 * 2\n    print("안:", total)\n\ncalc()\nprint("밖:", total)'])
-run(['def add_cake(cart):\n    cart += ["cake"]\n\ndef change_cart(cart):\n    cart = ["tea"]\n\nmy_cart = ["coffee"]\nadd_cake(my_cart)\nchange_cart(my_cart)\nprint(my_cart)'])
+run(['def add_stamp(cart):\n    cart += ["stamp"]\n\ndef change_cart(cart):\n    cart = ["scissors"]\n\nmy_cart = ["note"]\nadd_stamp(my_cart)\nchange_cart(my_cart)\nprint(my_cart)'])
 # 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
 CALC = 'def calc():\n    total = 4500 * 2\n'
 run([CALC + '\ncalc()\nprint("밖:", total)'])
 run([CALC + '    return total\n\ntotal = calc()\nprint("밖:", total)'])
+
+print("=== 8. README의 실무 상황 (바깥 total을 바꾸는 함수와 고친 함수)")
+SHOW = 'print(order_total([4500, 6500]))\nprint(order_total([5000]))'
+run(['total = 0\n\ndef order_total(prices):\n    global total\n    for price in prices:\n        total += price\n    return total\n\n' + SHOW])
+run(['def order_total(prices):\n    total = 0\n    for price in prices:\n        total += price\n    return total\n\n' + SHOW])

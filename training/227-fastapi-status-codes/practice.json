@@ -1,0 +1,289 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "227-fastapi-status-codes/tools/practice.py. 터미널 셀은 tools/demo.py가 FastAPI 0.168.3 서버에 실제로 보낸 결과예요. 파이썬 셀은 이 실습에 맞게 줄인 코드예요.",
+ "cells": [
+  {
+   "id": "cards",
+   "page": 10,
+   "part": "2 · 질문 네 개로 고르기",
+   "title": "상황 열세 가지를 한 번에 보내기",
+   "steps": [
+    {
+     "cmd": "uv run cards.py",
+     "out": [
+      "201  새 상품을 등록했어요",
+      "202  매출 보고서 요청을 큐에 넣었어요",
+      "405  주문을 취소했고 보낼 내용이 없어요",
+      "422  수량에 0을 적었어요",
+      "400  본문에 적힌 99번 상품이 없어요",
+      "404  주소에 적힌 99번 상품이 없어요",
+      "400  고르는 사이 볼펜이 품절됐어요",
+      "405  이미 완료된 주문을 취소하려 해요",
+      "401  토큰 기한이 지났어요",
+      "403  고객이 상품을 지우려 해요",
+      "405  다른 고객의 주문을 열었어요",
+      "429  1분에 여섯 번째로 로그인해요",
+      "404  /order를 /orders로 완전히 옮겼어요"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "고치기 전이에요. 품절된 볼펜은 400, 주문 취소 두 줄과 다른 고객의 주문은 405, 마지막 줄은 404예요."
+    }
+   ]
+  },
+  {
+   "id": "moved",
+   "page": 14,
+   "part": "3 · 성공 응답과 주소 옮기기",
+   "title": "옮긴 주소로 주문 보내기",
+   "steps": [
+    {
+     "cmd": "curl -i -L localhost:8000/order -H \"Authorization: Bearer $TOKEN\" --json '{\"productId\": 1}'",
+     "out": [
+      "HTTP/1.1 302 Found",
+      "date: Wed, 30 Dec 2026 05:41:38 GMT",
+      "server: uvicorn",
+      "content-length: 0",
+      "location: /orders",
+      "x-request-id: 5ac928ff",
+      "vary: Origin",
+      "",
+      "HTTP/1.1 200 OK",
+      "date: Wed, 30 Dec 2026 05:41:38 GMT",
+      "server: uvicorn",
+      "content-length: 148",
+      "content-type: application/json",
+      "x-request-id: 417083f0",
+      "vary: Origin",
+      "",
+      "[{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"productId\":1,\"qty\":1,\"status\":\"완료\"},{\"id\":3,\"productId\":3,\"qty\":1,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "302로 옮겼을 때예요. 200이 왔지만 본문은 주문 목록이에요."
+    },
+    {
+     "cmd": "curl -i -L localhost:8000/order -H \"Authorization: Bearer $TOKEN\" --json '{\"productId\": 1}'",
+     "out": [
+      "HTTP/1.1 308 Permanent Redirect",
+      "date: Wed, 30 Dec 2026 05:41:40 GMT",
+      "server: uvicorn",
+      "content-length: 0",
+      "location: /orders",
+      "x-request-id: c97e96e6",
+      "vary: Origin",
+      "",
+      "HTTP/1.1 201 Created",
+      "date: Wed, 30 Dec 2026 05:41:40 GMT",
+      "server: uvicorn",
+      "content-length: 48",
+      "content-type: application/json",
+      "x-request-id: bb78ca32",
+      "vary: Origin",
+      "",
+      "{\"id\":4,\"productId\":1,\"qty\":1,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "308로 바꾸고 같은 명령을 실행했어요. 201이 오고 새 주문이 생겼어요."
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "page": 18,
+   "part": "4 · 400번대 구분하기",
+   "title": "품절된 볼펜에 다른 상태 코드 보내기",
+   "chain": "three",
+   "kind": "python",
+   "code": "products = {1: False, 2: True, 3: False}  # 상품 번호: 품절 여부\n\n\ndef answer(product_id, qty):\n    if not 1 <= qty <= 10:\n        return 422\n    if product_id not in products:\n        return 400\n    if products[product_id]:\n        return 400\n    return 201\n\n\nprint(\"필통 한 개\", answer(3, 1))\nprint(\"필통 0개\", answer(3, 0))\nprint(\"99번 상품\", answer(99, 1))\nprint(\"품절된 볼펜\", answer(2, 1))",
+   "expect": [
+    "필통 한 개 201",
+    "필통 0개 422",
+    "99번 상품 400",
+    "품절된 볼펜 409"
+   ],
+   "diff": "99번 상품과 품절된 볼펜이 둘 다 `400`이에요. 요청에는 틀린 값이 없는데 지금 재고 상태와 맞지 않는 쪽만 다른 상태 코드로 바꿔요."
+  },
+  {
+   "id": "again",
+   "page": 21,
+   "part": "4 · 400번대 구분하기",
+   "title": "품절된 볼펜을 두 번 주문하기",
+   "steps": [
+    {
+     "cmd": "curl -i localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" --json '{\"productId\": 2}'",
+     "out": [
+      "HTTP/1.1 409 Conflict",
+      "date: Wed, 30 Dec 2026 05:41:45 GMT",
+      "server: uvicorn",
+      "content-length: 45",
+      "content-type: application/json",
+      "x-request-id: 2d6c3c96",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"볼펜 상품은 품절이에요\"}"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "409로 바꾼 뒤예요."
+    },
+    {
+     "cmd": "curl -i localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" --json '{\"productId\": 2}'",
+     "out": [
+      "HTTP/1.1 409 Conflict",
+      "date: Wed, 30 Dec 2026 05:41:45 GMT",
+      "server: uvicorn",
+      "content-length: 45",
+      "content-type: application/json",
+      "x-request-id: 1792abfe",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"볼펜 상품은 품절이에요\"}"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "그대로 다시 보내도 409예요. 상품 목록을 새로 받고 다른 상품을 골라야 해요."
+    }
+   ]
+  },
+  {
+   "id": "cancel",
+   "page": 24,
+   "part": "4 · 400번대 구분하기",
+   "title": "주문을 취소하고 한 번 더 취소하기",
+   "steps": [
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/orders/3 -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 204 No Content",
+      "date: Wed, 30 Dec 2026 05:41:45 GMT",
+      "server: uvicorn",
+      "content-type: application/json",
+      "x-request-id: 68db263a",
+      "vary: Origin"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "접수 상태인 내 주문이라 취소됐어요. 본문은 없어요."
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/orders/3 -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 404 Not Found",
+      "date: Wed, 30 Dec 2026 05:41:46 GMT",
+      "server: uvicorn",
+      "content-length: 37",
+      "content-type: application/json",
+      "x-request-id: 242b834a",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"3번 주문은 없어요\"}"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "방금 취소해서 3번 주문이 없어요."
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/orders/2 -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 409 Conflict",
+      "date: Wed, 30 Dec 2026 05:41:46 GMT",
+      "server: uvicorn",
+      "content-length: 63",
+      "content-type: application/json",
+      "x-request-id: 3994b6db",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"이미 완료된 주문은 취소할 수 없어요\"}"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "2번은 이미 완료된 주문이에요."
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "page": 27,
+   "part": "5 · 500번대 구분하기",
+   "title": "데이터베이스가 꺼졌을 때 요청하기",
+   "steps": [
+    {
+     "cmd": "curl -i -w '\\n%{time_total}초\\n' localhost:8000/products/1",
+     "out": [
+      "HTTP/1.1 500 Internal Server Error",
+      "date: Wed, 30 Dec 2026 05:41:30 GMT",
+      "server: uvicorn",
+      "content-length: 71",
+      "content-type: application/json",
+      "x-request-id: d19f32b1",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"잠시 뒤에 다시 해 주세요. 문의 번호 d19f32b1\"}",
+      "5.022126초"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "고치기 전이에요. 마지막 줄은 응답을 받을 때까지 걸린 시간이에요."
+    },
+    {
+     "cmd": "curl -i -w '\\n%{time_total}초\\n' localhost:8000/products/1",
+     "out": [
+      "HTTP/1.1 503 Service Unavailable",
+      "date: Wed, 30 Dec 2026 05:42:13 GMT",
+      "server: uvicorn",
+      "retry-after: 10",
+      "content-length: 47",
+      "content-type: application/json",
+      "x-request-id: cc246c82",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"잠시 뒤에 다시 해 주세요\"}",
+      "5.002604초"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "예외 처리기를 추가한 뒤예요. 걸린 시간은 그대로예요."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "page": 29,
+   "part": "6 · 상태 코드를 받는 쪽 고치기",
+   "title": "실행되지 않는 조건 고치기",
+   "chain": "next",
+   "kind": "python",
+   "code": "def next_step(status):\n    if status is None or status in (408, 429) or status >= 500:\n        return \"기다렸다 다시 보내기\"\n    if status >= 400:\n        return \"멈추고 요청 고치기\"\n    if status == 401:\n        return \"다시 로그인하기\"\n    if status == 409:\n        return \"최신 내용 다시 받기\"\n    return \"그대로 쓰기\"\n\n\nfor status in (201, 401, 409, 422, 503, None):\n    print(status, next_step(status))",
+   "expect": [
+    "201 그대로 쓰기",
+    "401 다시 로그인하기",
+    "409 최신 내용 다시 받기",
+    "422 멈추고 요청 고치기",
+    "503 기다렸다 다시 보내기",
+    "None 기다렸다 다시 보내기"
+   ],
+   "diff": "401과 409도 `멈추고 요청 고치기`로 나와요. 조건의 순서를 바꿔서 401과 409에 맞는 할 일이 나오게 고쳐요."
+  },
+  {
+   "id": "end",
+   "page": 33,
+   "part": "6 · 상태 코드를 받는 쪽 고치기",
+   "title": "고친 뒤에 다시 보내기",
+   "steps": [
+    {
+     "cmd": "uv run cards.py",
+     "out": [
+      "201  새 상품을 등록했어요",
+      "202  매출 보고서 요청을 큐에 넣었어요",
+      "204  주문을 취소했고 보낼 내용이 없어요",
+      "422  수량에 0을 적었어요",
+      "400  본문에 적힌 99번 상품이 없어요",
+      "404  주소에 적힌 99번 상품이 없어요",
+      "409  고르는 사이 볼펜이 품절됐어요",
+      "409  이미 완료된 주문을 취소하려 해요",
+      "401  토큰 기한이 지났어요",
+      "403  고객이 상품을 지우려 해요",
+      "404  다른 고객의 주문을 열었어요",
+      "429  1분에 여섯 번째로 로그인해요",
+      "308  /order를 /orders로 완전히 옮겼어요"
+     ],
+     "cwd": "~/practice/shop-codes",
+     "note": "다섯 줄이 204, 409, 409, 404, 308로 바뀌었어요."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "Redis로 캐시와 요청 제한",
+  "order": [
+    "cover",
+    "toc",
+    "every",
+    "same",
+    "where",
+    "run",
+    "hello",
+    "life",
+    "incr",
+    "py",
+    "json",
+    "aside",
+    "cachepy",
+    "read",
+    "saved",
+    "conn",
+    "stale",
+    "early",
+    "putback",
+    "after",
+    "zero",
+    "guess",
+    "countup",
+    "login",
+    "six",
+    "notstop",
+    "off",
+    "guard",
+    "retry",
+    "shape",
+    "nocache",
+    "split",
+    "pubsub",
+    "passon",
+    "talk",
+    "joined",
+    "tests",
+    "left",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "캐시가 필요한 이유",
+      "start": "every"
+    },
+    "p2": {
+      "description": "Redis 명령어 익히기",
+      "start": "run"
+    },
+    "p3": {
+      "description": "상품 목록 60초 저장하기",
+      "start": "aside"
+    },
+    "p4": {
+      "description": "가격을 바꾼 뒤 캐시 지우기",
+      "start": "stale"
+    },
+    "p5": {
+      "description": "로그인 시도 제한하기",
+      "start": "guess"
+    },
+    "p6": {
+      "description": "Redis 장애와 자주 하는 실수",
+      "start": "off"
+    },
+    "p7": {
+      "description": "서버 두 개를 실행할 때",
+      "start": "split"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

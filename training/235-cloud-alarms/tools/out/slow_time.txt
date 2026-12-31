@@ -1,0 +1,2 @@
+$ curl -s -o /dev/null -w '%{time_total}\n' localhost:8000/products
+1.504222

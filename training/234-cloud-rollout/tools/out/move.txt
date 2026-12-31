@@ -1,0 +1,14 @@
+$ docker compose exec -T db psql -U postgres -d shop_demo -c "SELECT count(*) AS orders, count(paid_price) AS filled FROM orders"
+ orders | filled 
+--------+--------
+  17000 |   1421
+(1 row)
+$ docker compose exec -T db psql -U postgres -d shop_demo -v ON_ERROR_STOP=1 < move.sql
+SET
+UPDATE 15579
+ALTER TABLE
+$ docker compose exec -T db psql -U postgres -d shop_demo -c "SELECT count(*) AS orders, count(paid_price) AS filled FROM orders"
+ orders | filled 
+--------+--------
+  17000 |  17000
+(1 row)

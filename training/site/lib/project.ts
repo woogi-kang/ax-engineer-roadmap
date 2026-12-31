@@ -3,8 +3,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./content";
+import { publicImageSize } from "./image-size";
 import { mapRepoLink, renderMarkdown, zipName } from "./markdown";
 import { renderInline } from "./inline";
+import displayData from "@/content/project-display.json";
 
 /** README에 이 순서로 있어야 하는 절이에요. 없거나 순서가 다르면 빌드를 멈춰요. */
 export const PROJECT_SECTIONS = ["완성하면", "준비", "단계", "마무리 체크리스트", "더 해 보기", "예시 답안"] as const;
@@ -27,9 +29,7 @@ export type ProjectText = {
   hero: ProjectFig | null;
   doneIntro: string;
   expect: string;
-  expectCount: number;
   outputs: string;
-  done: string;
   prep: string;
   steps: ProjectStep[];
   checklist: string[];
@@ -77,6 +77,11 @@ function splitAt(md: string, mark: string) {
 
 const escAttr = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+const sizeAttr = (src: string) => {
+  const size = publicImageSize(src);
+  return size ? ` width="${size.width}" height="${size.height}"` : "";
+};
+
 /** README의 그림 줄(![설명](./img/이름.png))을 그림 칸으로 바꿔요. 칸이 좁아 글자가 작게 보이니 누르면 새 창에 원본을 열어요. 파일이 아직 없으면 점선 자리로 보여 줘요. */
 function figures(dir: string, md: string) {
   let fence = false;
@@ -91,7 +96,7 @@ function figures(dir: string, md: string) {
       const src = `/projects/${dir}/img/${name}.${ext}`;
       const cap = `<figcaption>${escAttr(alt)}</figcaption>`;
       if (fs.existsSync(file))
-        return `<figure class="proj-fig" data-alt="${escAttr(alt)}"><a class="proj-fig-open" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${escAttr(alt)}" loading="lazy" /><span>새 창으로 크게 보기</span></a>${cap}</figure>`;
+        return `<figure class="proj-fig" data-alt="${escAttr(alt)}"><a class="proj-fig-open" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${escAttr(alt)}"${sizeAttr(src)} loading="lazy" /><span>새 창으로 크게 보기</span></a>${cap}</figure>`;
       return `<figure class="proj-fig proj-slot" data-alt="${escAttr(alt)}"><div class="proj-slot-box" role="img" aria-label="${escAttr(alt)} (그림 준비 중)"><b>그림 준비 중</b><code>${name}.${ext}</code></div>${cap}</figure>`;
     })
     .join("\n");
@@ -195,13 +200,48 @@ export async function projectText(dir: string): Promise<ProjectText> {
     hero,
     doneIntro: (dp.get("") ?? "").trim() ? await render((dp.get("") ?? "").trim()) : "",
     expect: expectMd ? await render(expectMd) : "",
-    expectCount: expectMd.split("\n").filter((l) => /^- /.test(l)).length,
     outputs: (dp.get("결과물") ?? "").trim() ? await render((dp.get("결과물") ?? "").trim()) : "",
-    done: await render(get("완성하면")),
     prep: await render(get("준비")),
     steps,
     checklist,
     more: await render(get("더 해 보기")),
     answer: await render(get("예시 답안")),
   };
+}
+
+/** 화면에 접힌 채로 보이는 글(content/project-display.json). README와 어긋나면 빌드를 멈춰요. */
+export type ProjectFile = { name: string; role: "받아요" | "채워요" | "새로 써요" | "고쳐요" };
+export type ProjectRun = { label?: string; cmd: string; outLabel?: string; out: string };
+export type ProjectDisplay = { lede: string; run: ProjectRun | null; steps: string[]; files: ProjectFile[]; more: boolean };
+type RawDisplay = { lede: string; run: ProjectRun | null; steps: string[]; files: (string | string[])[]; more?: boolean };
+const displays = displayData as Record<string, RawDisplay>;
+
+/** 시작 파일과 예시 답안을 견줘 파일이 할 일을 정해요. */
+function fileRole(dir: string, name: string): ProjectFile["role"] | null {
+  const find = (kind: "starter" | "solution") => projectFiles(dir, kind).filter((f) => name.endsWith("/") ? f.startsWith(name) : f === name || f.endsWith("/" + name));
+  const read = (kind: string, f: string) => fs.readFileSync(path.join(ROOT, "projects", dir, kind, f));
+  const [given, answer] = [find("starter"), find("solution")];
+  if (!given.length) return answer.length ? "새로 써요" : null;
+  return answer.length && !read("starter", given[0]).equals(read("solution", answer[0])) ? "채워요" : "받아요";
+}
+
+export function projectDisplay(dir: string, stepCount: number): ProjectDisplay {
+  const d = displays[dir];
+  const fail = (why: string): never => { throw new Error(`content/project-display.json의 ${dir}: ${why}`); };
+  if (!d) return fail("항목이 없어요");
+  for (const key of Object.keys(displays)) if (!fs.existsSync(path.join(ROOT, "projects", key, "README.md"))) throw new Error(`content/project-display.json: 없는 미니 프로젝트 ${key}`);
+  if (d.steps.length !== stepCount) fail(`steps가 ${d.steps.length}개인데 README의 단계는 ${stepCount}개예요`);
+  // 결과 글은 README나 예시 답안에 있는 글만 써요. 지어낸 출력이 들어가지 않게 해요
+  const plain = (t: string) => t.replace(/`/g, "").replace(/\s+/g, " ").trim();
+  const readme = fs.readFileSync(path.join(ROOT, "projects", dir, "README.md"), "utf8");
+  const answers = projectFiles(dir, "solution").filter((f) => !/\.(png|jpg|webp|ipynb|csv)$/.test(f)).map((f) => fs.readFileSync(path.join(ROOT, "projects", dir, "solution", f), "utf8"));
+  const source = plain([readme, ...answers].join("\n"));
+  for (const t of [...d.steps, ...(d.run?.out.split("\n") ?? [])]) if (!source.includes(plain(t))) fail(`README와 예시 답안에 없는 글이에요: ${t}`);
+  for (const line of d.run?.cmd.split("\n") ?? []) if (!source.includes(plain(line))) fail(`README와 예시 답안에 없는 명령이에요: ${line}`);
+  const files = d.files.map((f): ProjectFile => {
+    if (typeof f === "string") return { name: f, role: fileRole(dir, f) ?? fail(`시작 파일과 예시 답안에 ${f}가 없어요`) };
+    if (!readme.includes(f[0])) fail(`README에 ${f[0]}가 없어요`);
+    return { name: f[0], role: f[1] as ProjectFile["role"] };
+  });
+  return { lede: d.lede, run: d.run, steps: d.steps, files, more: d.more ?? false };
 }

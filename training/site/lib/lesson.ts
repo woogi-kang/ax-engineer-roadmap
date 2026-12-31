@@ -27,6 +27,12 @@ const svg = (paths: string[], cls: string): Element =>
   );
 const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M4 16V8a2 2 0 0 1 2-2"];
 const CHECK = ["M20 6 9 17l-5-5"];
+const CHEVRON = ["m9 18 6-6-6-6"];
+/** 누르면 펼쳐지는 줄. 강의의 "막힐 때"가 써요(components/lesson/lesson-body.css). */
+const fold = (title: ElementContent[], body: ElementContent[]) =>
+  h("details", "fold", [h("summary", null, [h("span", null, title), svg(CHEVRON, "go")]), h("div", "fold-b", body)]);
+/** 표의 한 칸을 마침표가 있는 한 문장으로 바꿔요. */
+const sentence = (cell: ElementContent[]) => h("span", null, [...cell, t(/[.!?]\s*$/.test(toString(h("p", null, cell))) ? " " : ". ")]);
 const FLOW_ARROW = ["M5 12h14", "m13 6 6 6-6 6"];
 const FLOW_ARROW_DOWN = ["M12 5v14", "m6 13 6 6 6-6"];
 const FLOW_ARROW_UP = ["M12 19V5", "m6 11 6-6 6 6"];
@@ -179,7 +185,8 @@ function parseFlowDiagram(text: string): ParsedFlow | null {
     lines.slice(1).every((l) => /^\s*[├└]─\s+/.test(l))
   ) {
     const firstSteps = splitHorizontalLine(lines[0]);
-    if (firstSteps && firstSteps.length >= 2) {
+    // 줄기에서 갈라지는 그림(─┬)은 한 줄로 펴면 갈래가 사라져서 원문을 보여요.
+    if (firstSteps && firstSteps.length >= 2 && !/[┬┴┼]/.test(lines[0])) {
       const subItems = lines
         .slice(1)
         .map((l) => l.replace(/^\s*[├└]─\s+/, "").replace(/\s{2,}/g, " — ").trim());
@@ -220,6 +227,8 @@ function parseFlowDiagram(text: string): ParsedFlow | null {
     }
   }
   if (cuts.length < 1 || cuts.length > 4) return null;
+  // 어느 줄이든 글자가 칸 경계에 걸리면 낱말이 잘려요. 되돌아오는 화살표(◀)도 카드로는 못 그려요. 이럴 때는 원문을 보여요.
+  if (/◀/.test(text) || lines.some((l) => cuts.some(([s, e]) => !/^[\s─▶]*$/.test(sliceByWidth(l, s, e))))) return null;
 
   const ranges: [number, number][] = [];
   let prev = 0;
@@ -316,22 +325,10 @@ export function rehypeLesson() {
       if (tb && /^문제 해결/.test(sec)) {
         const { head, body } = rows(tb);
         if (head.length >= 2) {
-          out.push(
-            h(
-              "div",
-              "fixes",
-              body.map((r) =>
-                h("div", "fix", [
-                  h("div", "fix-m", [h("span", "fix-k", [t(head[0])]), h("div", null, r[0].children)]),
-                  h(
-                    "dl",
-                    null,
-                    r.slice(1).flatMap((c, i) => [h("dt", null, [t(head[i + 1] ?? "")]), h("dd", null, c.children)]),
-                  ),
-                ]),
-              ),
-            ),
-          );
+          // 앞의 다섯 줄만 먼저 보이고, 나머지는 한 번 더 접어요.
+          const folds = body.map((r) => fold(r[0].children, r.slice(1).map((c) => sentence(c.children))));
+          const rest = folds.length > 6 ? folds.splice(5) : [];
+          out.push(h("div", "folds", [...folds, ...(rest.length ? [fold([t(`오류 ${rest.length}개 더 보기`)], rest)] : [])]));
           continue;
         }
       }
@@ -408,7 +405,11 @@ export function rehypeLesson() {
           const box = h("div", "cb", [h("div", "cb-h", headItems), bodyEl]);
           box.properties = { ...box.properties, className: clsList };
           (parent.children as ElementContent[])[i] = box;
-        } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
+        } else {
+          // Mermaid 도해 칸은 MermaidRenderer가 그려요. 코드 칸으로 싸지 않아요
+          const names = (c.properties?.className as string[] | undefined) ?? [];
+          if (!names.includes("cb") && !names.includes("ax-mermaid")) wrap(c);
+        }
       });
     };
     wrap(tree);

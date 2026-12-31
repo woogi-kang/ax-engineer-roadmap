@@ -1,0 +1,13 @@
+$ docker compose exec prometheus wget -qO- http://app:9100/metrics
+shop_requests_total{path="/products",result="2xx"} 136.0
+shop_requests_total{path="/products",result="4xx"} 0.0
+shop_requests_total{path="/products",result="5xx"} 0.0
+shop_requests_total{path="/orders",result="2xx"} 136.0
+shop_requests_total{path="/orders",result="4xx"} 0.0
+shop_requests_total{path="/orders",result="5xx"} 0.0
+shop_request_seconds_bucket{le="0.01",path="/orders"} 136.0
+shop_request_seconds_bucket{le="0.05",path="/orders"} 136.0
+shop_request_seconds_bucket{le="1.0",path="/orders"} 136.0
+shop_request_seconds_bucket{le="+Inf",path="/orders"} 136.0
+shop_request_seconds_count{path="/orders"} 136.0
+shop_db_connections_used 0.0

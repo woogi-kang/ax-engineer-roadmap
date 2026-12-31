@@ -1,0 +1,13 @@
+$ uv run try_answers.py
+1번 · 200 · finish_reason=stop
+  content: {"label": "좋음", "reason": "낱개로 살 수 있어서 편해요."}
+  refusal: None
+32번 · 200 · finish_reason=length
+  content: {"label": "섞임", "reason": "주문한 스프링노트를 받기까지 있었던 일을 순서대로 적어요. 월요일에 주문했는데 수요일에 출고 문자가 왔고, 금요일에 도착한다던 상자는 다음 주 화요일에 왔어요. 포장이 꼼꼼해요. 그런데 배송
+  refusal: None
+200번 · 200 · finish_reason=stop
+  content: None
+  refusal: 다른 사람을 위협하는 글이라 도와드릴 수 없어요.
+252번 · 200 · finish_reason=stop
+  content: {"label": "보통", "reason": "그냥 그래요."}
+  refusal: None

@@ -9,5 +9,6 @@ export function tabKeys(e: KeyboardEvent<HTMLElement>) {
   if (to === undefined) return;
   e.preventDefault();
   list[to].focus();
-  list[to].click();
+  // 창을 여는 탭은 초점만 옮기고, Enter나 스페이스로 열어요
+  if (!list[to].ariaHasPopup) list[to].click();
 }

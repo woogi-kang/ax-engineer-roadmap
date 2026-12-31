@@ -1,40 +1,6 @@
 // 수업 안의 작은 비교 그림이에요. 값은 각 수업 본문에 적힌 숫자와 같아요.
 import "./study-figures.css";
 
-/** 지체상금률 비교(/ax/workbench/). 사내 상한은 볼 수 있는 역할에게만 선으로 보여 줘요. */
-export function RateBars({ spec, rate, limit }: { spec: string; rate: number; limit: number | null }) {
-  const w = (v: number) => `${(v / 0.16) * 100}%`;
-  const rows = [
-    { t: `시방서 ${spec}`, v: rate, c: limit === null ? undefined : rate > limit ? "bad" : undefined },
-    { t: "국가계약법 기준", v: 0.125, c: "q" },
-  ];
-  return (
-    <figure className="fg">
-      <figcaption>하루 지체상금률(늦으면 하루마다 무는 비율)</figcaption>
-      <div className="fg-bars">
-        {rows.map((r) => (
-          <div className="fg-row" key={r.t}>
-            <span>{r.t}</span>
-            <span className="fg-track">
-              <i className={r.c} style={{ width: w(r.v) }} />
-              {limit !== null && <span className="fg-limit" style={{ left: w(limit) }} />}
-            </span>
-            <b>{r.v}%</b>
-          </div>
-        ))}
-        {limit === null && (
-          <div className="fg-row">
-            <span>사내 상한</span>
-            <span className="fg-track fg-none" />
-            <b>권한 없음</b>
-          </div>
-        )}
-      </div>
-      <p className="fg-note">{limit === null ? "사내 상한은 법무팀과 임원만 볼 수 있어요." : `검은 선이 사내 상한 ${limit.toFixed(2)}%예요.`}</p>
-    </figure>
-  );
-}
-
 /** 두 버전의 담당자 시간(/tips/harness/operations/) */
 export function ReviewTime() {
   return (

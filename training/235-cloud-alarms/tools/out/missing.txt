@@ -1,0 +1,6 @@
+$ date +%T
+14:41:06
+$ docker compose stop app
+$ docker compose logs -f inbox --no-log-prefix
+14:41:44 [울림] 지금 확인 | MetricsMissing | 쇼핑몰의 지표가 들어오지 않아요
+14:41:44        할 일: runbook.md의 "지표가 끊겼을 때"

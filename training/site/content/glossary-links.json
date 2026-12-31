@@ -1,16 +1,54 @@
 {
-  "_설명": "용어 사전(/glossary/)의 용어와 로드맵 주제, 강의 챕터를 잇는 표예요. 키는 로드맵 레포 용어 안내 표의 '용어' 칸 그대로예요. topics는 그 용어가 '알아야 할 것'이나 본문에서 직접 다뤄지는 주제, chapters는 같은 동작을 수업에서 실제로 해 보는 챕터예요. 근거가 없으면 비워 둬요.",
+  "_설명": "용어 사전(/glossary/)의 묶음과 짧은 뜻(groups), 용어와 로드맵 주제, 강의를 잇는 표(terms)예요. 용어 이름은 로드맵 레포 용어 안내 표의 '용어' 칸 그대로예요. 표에 용어가 늘면 groups에도 넣어야 빌드가 돼요. topics는 그 용어를 직접 다루는 주제, chapters는 같은 동작을 해 보는 강의예요. 근거가 없으면 비워 둬요.",
+  "groups": [
+    { "key": "role", "title": "직무", "terms": [
+      ["AX", "회사 업무에 AI를 붙여 일하는 방식을 바꾸는 일"],
+      ["AX 엔지니어", "AI가 도울 업무를 찾아 시스템에 잇고 운영하는 사람"],
+      ["FDE(Forward Deployed Engineer)", "고객 곁에서 제품을 실제 업무에 맞게 만드는 엔지니어"],
+      ["캡스톤", "배운 것을 모아 처음부터 끝까지 만들어 보는 마지막 실습"]
+    ] },
+    { "key": "ai", "title": "AI", "terms": [
+      ["LLM", "글을 읽고 쓰는 모델. 같은 말을 넣어도 답이 달라질 수 있어요"],
+      ["프롬프트", "모델에 주는 지시와 맥락"],
+      ["토큰", "모델이 글을 처리하고 비용을 세는 단위"],
+      ["컨텍스트", "모델이 이번에 참고하는 지시, 문서, 대화"],
+      ["RAG", "관련 문서를 찾아 모델에게 함께 주는 방식"],
+      ["환각(Hallucination)", "근거 없는 내용을 사실처럼 쓰는 일"],
+      ["에이전트(Agent)", "목표를 위해 여러 번 판단하고 도구를 쓰는 시스템"],
+      ["에이전트 루프(Agent Loop)", "보고, 다음 할 일을 고르고, 결과를 확인하는 반복"],
+      ["도구 호출", "모델이 검색이나 조회 같은 기능을 요청하는 방식"],
+      ["평가 세트", "정상, 경계, 실패 사례와 기대 결과를 모은 시험지"],
+      ["회귀 평가", "모델이나 프롬프트를 바꾼 뒤 나빠진 곳이 없는지 다시 재는 일"],
+      ["하네스", "평가, 승인, 기록, 복구를 되풀이해서 적용하는 공통 틀"]
+    ] },
+    { "key": "safe", "title": "연결과 안전", "terms": [
+      ["API", "시스템끼리 정해진 모양으로 주고받는 통로"],
+      ["MCP", "AI와 바깥 도구를 잇는 방식을 맞추려는 약속"],
+      ["스키마", "입력과 출력에 어떤 항목이 들어가는지 정한 규격"],
+      ["담당자 승인", "AI의 제안을 권한 있는 사람이 보고 허용하는 절차"],
+      ["최소 권한", "꼭 필요한 읽기와 쓰기만 허락하는 원칙"],
+      ["프롬프트 인젝션(Prompt Injection)", "문서에 지시를 숨겨 AI를 속이려는 시도"],
+      ["개인 식별 정보(PII)", "이름이나 전화번호처럼 누구인지 알아낼 수 있는 정보"],
+      ["Fail-Closed", "판단이 애매하면 통과시키지 않고 막는 방식"],
+      ["샌드박스", "실제 고객과 업무에 영향을 주지 않는 시험 환경"],
+      ["로그", "누가 언제 무엇을 실행했고 어떻게 됐는지 남긴 기록"],
+      ["롤백", "문제가 생기면 이전 상태로 되돌리는 것"],
+      ["수동 대체", "자동화가 멈췄을 때 사람이 이어 가는 절차"],
+      ["터미널", "글자로 명령을 입력해 컴퓨터를 다루는 화면"],
+      ["Git", "파일이 바뀐 기록을 남기고 되돌리는 도구"]
+    ] }
+  ],
   "terms": {
     "LLM": { "topics": ["llm-foundations"] },
-    "프롬프트": { "topics": ["llm-foundations"] },
-    "토큰": { "topics": ["llm-foundations"] },
+    "프롬프트": { "topics": ["llm-foundations"], "chapters": ["141"] },
+    "토큰": { "topics": ["llm-foundations"], "chapters": ["170"] },
     "컨텍스트": { "topics": ["llm-foundations", "04-data-and-context"] },
-    "RAG": { "topics": ["llm-foundations"] },
+    "RAG": { "chapters": ["145"], "topics": ["llm-foundations"] },
     "에이전트(Agent)": { "topics": ["agent-systems"] },
     "에이전트 루프(Agent Loop)": { "topics": ["agent-systems"], "chapters": ["18"] },
-    "도구 호출": { "topics": ["tools-and-mcp"], "chapters": ["19"] },
+    "도구 호출": { "topics": ["tools-and-mcp"], "chapters": ["153"] },
     "API": { "topics": ["software-and-api"], "chapters": ["31"] },
-    "MCP": { "topics": ["tools-and-mcp"] },
+    "MCP": { "topics": ["tools-and-mcp"], "chapters": ["154"] },
     "스키마": { "topics": ["software-and-api", "llm-foundations"], "chapters": ["37"] },
     "평가 세트": { "topics": ["evaluation-and-testing", "01-safe-assistant"] },
     "회귀 평가": { "topics": ["evaluation-and-testing"] },
@@ -20,12 +58,7 @@
     "로그": { "topics": ["production-operations"], "chapters": ["29", "31"] },
     "롤백": { "topics": ["production-operations", "06-production-deployment"], "chapters": ["43"] },
     "수동 대체": { "topics": ["production-operations"] },
-    "하네스": { "topics": ["08-standardization-and-scale"] }
-  },
-  "codes": {
-    "P1~P5": { "href": "/roadmap/#stage-4" },
-    "A0~A4": { "href": "/roadmap/05-execution-contracts/" },
-    "M0~M4": { "repo": "organization-maturity" },
-    "근거 단계": { "href": "/library/" }
+    "하네스": { "topics": ["08-standardization-and-scale"], "chapters": ["166"] },
+    "프롬프트 인젝션(Prompt Injection)": { "topics": ["security-and-privacy"], "chapters": ["143"] }
   }
 }

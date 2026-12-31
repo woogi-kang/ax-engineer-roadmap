@@ -1,0 +1,2 @@
+$ docker compose logs --no-log-prefix canary | grep Error | tail -1
+KeyError: 4

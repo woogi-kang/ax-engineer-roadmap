@@ -1,0 +1,11 @@
+services:
+  aws:
+    image: motoserver/moto
+    ports:
+      - "127.0.0.1:5055:5000"
+
+  gcp:
+    image: fsouza/fake-gcs-server
+    command: -scheme http -public-host localhost:4443
+    ports:
+      - "127.0.0.1:4443:4443"

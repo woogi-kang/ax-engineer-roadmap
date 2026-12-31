@@ -1,0 +1,155 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "229-fastapi-response-format/tools/practice.py. 터미널 셀은 tools/demo.py가 FastAPI 0.168.3 서버에 실제로 보낸 결과예요. 파이썬 셀은 이 실습에 맞게 줄인 코드예요.",
+ "cells": [
+  {
+   "id": "empty",
+   "page": 4,
+   "part": "1 · 목록을 리스트로만 보낼 때",
+   "title": "마지막 페이지를 빈 목록으로 확인하기",
+   "steps": [
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=2&before=3\" -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "[{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\",\"productName\":\"필통\"},{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\",\"productName\":\"스프링노트\"}]"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "마지막 두 건이에요. 응답만 보고는 끝인지 알 수 없어요."
+    },
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=2&before=1\" -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "[]"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "한 번 더 요청해서 빈 목록을 받은 뒤에야 끝인 것을 알 수 있어요."
+    }
+   ]
+  },
+  {
+   "id": "plus",
+   "page": 7,
+   "part": "2 · 목록에 다음 페이지 담기",
+   "title": "딱 맞게 끝나는 목록 고치기",
+   "chain": "plus",
+   "kind": "python",
+   "code": "orders = [5, 4, 3, 2, 1]\n\n\ndef read_orders(before, limit):\n    rows = [n for n in orders if n < before][:limit]\n    next_before = rows[-1] if len(rows) == limit else None\n    return {\"items\": rows, \"nextBefore\": next_before}\n\n\nprint(read_orders(99, 3))\nprint(read_orders(3, 2))",
+   "expect": [
+    "{'items': [5, 4, 3], 'nextBefore': 3}",
+    "{'items': [2, 1], 'nextBefore': None}"
+   ],
+   "diff": "2번과 1번이 마지막인데 `nextBefore`가 1이에요. `limit`보다 한 건을 더 꺼내서 다음 페이지가 있는지 확인하고, 보낼 때는 `limit`건만 남겨요."
+  },
+  {
+   "id": "run",
+   "page": 9,
+   "part": "2 · 목록에 다음 페이지 담기",
+   "title": "nextBefore로 이어서 받기",
+   "steps": [
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=2\" -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "{\"items\":[{\"id\":20,\"productId\":3,\"qty\":1,\"status\":\"접수\",\"productName\":\"필통\"},{\"id\":19,\"productId\":1,\"qty\":1,\"status\":\"접수\",\"productName\":\"스프링노트\"}],\"nextBefore\":19}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "다음 요청에는 before=19를 넣어요."
+    },
+    {
+     "cmd": "curl \"localhost:8000/orders?limit=2&before=3\" -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "{\"items\":[{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\",\"productName\":\"필통\"},{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\",\"productName\":\"스프링노트\"}],\"nextBefore\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "마지막 페이지라서 nextBefore가 null이에요."
+    }
+   ]
+  },
+  {
+   "id": "numbered",
+   "page": 11,
+   "part": "3 · 페이지 번호와 커서 비교하기",
+   "title": "페이지 번호로 상품 목록 보기",
+   "steps": [
+    {
+     "cmd": "curl \"localhost:8000/v2/products?page=1&size=3\"",
+     "out": [
+      "{\"items\":[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false,\"memo\":null},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true,\"memo\":\"1월 8일 입고\"},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false,\"memo\":null}],\"page\":1,\"size\":3,\"total\":4}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "전체 4개 가운데 첫 페이지예요."
+    },
+    {
+     "cmd": "curl \"localhost:8000/v2/products?page=2&size=3\"",
+     "out": [
+      "{\"items\":[{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false,\"memo\":\"왼손용\"}],\"page\":2,\"size\":3,\"total\":4}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "두 번째 페이지에는 한 개만 남아요."
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "page": 15,
+   "part": "4 · 응답을 감싸는 세 가지 방법",
+   "title": "같은 상품을 두 가지 모양으로 받기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/products/1",
+     "out": [
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false,\"memo\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "감싸지 않은 응답이에요."
+    },
+    {
+     "cmd": "curl localhost:8000/wrapped/products/1",
+     "out": [
+      "{\"success\":true,\"data\":{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false,\"memo\":null},\"error\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "모두 감싼 응답이에요. 상품은 data 안에 있어요."
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "page": 17,
+   "part": "4 · 응답을 감싸는 세 가지 방법",
+   "title": "감싼 응답의 상태 코드 고치기",
+   "chain": "status",
+   "kind": "python",
+   "code": "products = {1: \"스프링노트\", 2: \"볼펜\"}\n\n\ndef answer(product_id):\n    if product_id not in products:\n        return 200, {\"success\": False, \"data\": None, \"error\": {\"message\": \"없는 상품이에요\"}}\n    return 200, {\"success\": True, \"data\": products[product_id], \"error\": None}\n\n\nfor product_id in (1, 99):\n    status, body = answer(product_id)\n    print(status, \"성공\" if status < 400 else \"실패\", body[\"success\"])",
+   "expect": [
+    "200 성공 True",
+    "404 실패 False"
+   ],
+   "diff": "없는 상품인데 상태 코드가 200이라 화면이 성공으로 처리해요. 실패했을 때 보내는 상태 코드를 바꿔요."
+  },
+  {
+   "id": "leak",
+   "page": 21,
+   "part": "5 · 응답 모델로 보낼 값 정하기",
+   "title": "원가가 보이는 응답 찾기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/products/1",
+     "out": [
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false,\"memo\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "SQL에서 원가를 조회했지만 반환 타입 Product에 없어서 빠졌어요."
+    },
+    {
+     "cmd": "curl localhost:8000/products/1",
+     "out": [
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false,\"memo\":null,\"cost\":2100}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "JSONResponse를 직접 반환해서 원가 2,100원이 나갔어요."
+    }
+   ]
+  }
+ ]
+}

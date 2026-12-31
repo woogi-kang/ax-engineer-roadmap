@@ -32,6 +32,7 @@ test("serve the listed PDF inline and leave static assets alone", async () => {
   assert.equal(res.headers.get("Content-Type"), "application/pdf");
   assert.equal(res.headers.get("Content-Disposition"), 'inline; filename="demo-slides.pdf"');
   assert.equal(res.headers.get("ETag"), `"${sha256}"`);
+  assert.equal(res.headers.get("X-Robots-Tag"), "noindex, follow");
   assert.equal(await res.text(), data);
   assert.equal(await (await send({ path: "demo.html", storage: null })).text(), "static");
 });

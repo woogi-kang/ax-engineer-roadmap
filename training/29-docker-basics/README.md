@@ -62,14 +62,11 @@
 | localhost | 지금 쓰는 내 컴퓨터를 부르는 이름. 숫자로는 127.0.0.1 | 우리 집 |
 | 포트 | 프로그램이 요청을 받는 문 번호. `localhost:8080`의 8080 | 가게 문 |
 
-```
-Docker Hub (nginx, python …)
-   │  docker pull
-   ▼
-내 컴퓨터의 이미지 nginx
-   │  docker run
-   ▼
-컨테이너 web, web2 …
+```mermaid
+flowchart LR
+    H["Docker Hub<br/>nginx, python …"] -->|"docker pull"| I["내 컴퓨터의<br/>이미지 nginx"]:::hot
+    I -->|"docker run"| A["컨테이너 web"]
+    I -->|"docker run"| B["컨테이너 web2 …"]
 ```
 
 자주 보는 컨테이너 상태는 세 가지예요.

@@ -1,0 +1,162 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "217-fastapi-ci/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 실제로 돌린 결과예요.",
+ "cells": [
+  {
+   "id": "leak",
+   "page": 4,
+   "part": "테스트 없이 병합한 PR",
+   "title": "병합한 코드에서 내 주문 조회하기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $CUSTOMER\"",
+     "out": [
+      "[{\"id\":3,\"productId\":4,\"qty\":1,\"status\":\"접수\",\"productName\":\"가위\"},{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\",\"productName\":\"필통\"},{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\",\"productName\":\"스프링노트\"}]"
+     ],
+     "cwd": "~/shop-api",
+     "note": "haneul이 주문한 것은 1번 하나예요. 2번과 3번은 다른 사람의 주문이에요."
+    }
+   ]
+  },
+  {
+   "id": "early",
+   "page": 12,
+   "part": "러너에 테스트 환경 만들기",
+   "title": "컨테이너를 시작하고 바로 접속하기",
+   "steps": [
+    {
+     "cmd": "docker run -d --name early-pg -e POSTGRES_PASSWORD=only-for-test -p 5433:5432 postgres:18 > /dev/null; sleep 0.5; docker exec early-pg psql -h localhost -U postgres -c 'SELECT 1'; docker rm -f early-pg > /dev/null",
+     "out": [
+      "psql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused",
+      "\tIs the server running on that host and accepting TCP/IP connections?"
+     ],
+     "cwd": "~/shop-api",
+     "note": "컨테이너는 시작됐지만 PostgreSQL은 아직 접속을 받지 못해요."
+    }
+   ]
+  },
+  {
+   "id": "up",
+   "page": 26,
+   "part": "이미지 실행하고 되돌리기",
+   "title": "새 이미지 실행하기",
+   "steps": [
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      " Network shop-api_default Creating",
+      " Network shop-api_default Created",
+      " Container shop-api-worker-1 Creating",
+      " Container shop-api-app-1 Creating",
+      " Container shop-api-worker-1 Created",
+      " Container shop-api-app-1 Created",
+      " Container shop-api-worker-1 Starting",
+      " Container shop-api-app-1 Starting",
+      " Container shop-api-worker-1 Started",
+      " Container shop-api-app-1 Started"
+     ],
+     "cwd": "~/shop-api",
+     "note": "서버와 작업자 컨테이너가 함께 실행돼요."
+    },
+    {
+     "cmd": "curl localhost:8000/health",
+     "out": [
+      "{\"status\":\"ok\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "데이터베이스까지 연결됐어요."
+    },
+    {
+     "cmd": "curl localhost:8000/",
+     "out": [
+      "{\"message\":\"우리 문구 API 버전 2예요\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "첫 화면에 새 버전의 문구가 나와요."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "page": 27,
+   "part": "이미지 실행하고 되돌리기",
+   "title": "이전 이미지로 되돌리기",
+   "steps": [
+    {
+     "cmd": "TAG=e8c3a905a2e4e49974b39c0105e965b26499649b docker compose up -d",
+     "out": [
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
+      " 63a24e37032a Pulling fs layer 0B",
+      " 9f8d37c48c14 Pulling fs layer 0B",
+      " 40748add9f4f Pulling fs layer 0B",
+      " 15bd0a17d3ab Pulling fs layer 0B",
+      " 9f8d37c48c14 Pulling fs layer 0B",
+      " 40748add9f4f Pulling fs layer 0B",
+      " 63a24e37032a Pulling fs layer 0B",
+      " 0d036bf243e7 Pulling fs layer 0B",
+      " 9efff08795ba Pulling fs layer 0B",
+      " 5d05b0375d67 Pulling fs layer 0B",
+      " 00caf0a5f013 Pulling fs layer 0B",
+      " 47459a90fed6 Pulling fs layer 0B",
+      " bb4254242af3 Pulling fs layer 0B",
+      " 15bd0a17d3ab Pulling fs layer 0B",
+      " 0d036bf243e7 Pulling fs layer 0B",
+      " 9efff08795ba Pulling fs layer 0B",
+      " 47459a90fed6 Pulling fs layer 0B",
+      " 5d05b0375d67 Pulling fs layer 0B",
+      " 00caf0a5f013 Pulling fs layer 0B",
+      " bb4254242af3 Pulling fs layer 0B",
+      " 9efff08795ba Already exists 0B",
+      " bb4254242af3 Already exists 0B",
+      " 5d05b0375d67 Already exists 0B",
+      " 40748add9f4f Already exists 0B",
+      " 66d8396e5825 Download complete 0B",
+      " 44136fa355b3 Already exists 0B",
+      " 9f8d37c48c14 Already exists 0B",
+      " 15bd0a17d3ab Already exists 0B",
+      " 9f8d37c48c14 Already exists 0B",
+      " 0d036bf243e7 Already exists 0B",
+      " 40748add9f4f Already exists 0B",
+      " 5d05b0375d67 Already exists 0B",
+      " 63a24e37032a Already exists 0B",
+      " 47459a90fed6 Already exists 0B",
+      " 15bd0a17d3ab Already exists 0B",
+      " 47459a90fed6 Already exists 0B",
+      " 66d8396e5825 Download complete 0B",
+      " 00caf0a5f013 Already exists 0B",
+      " 0d036bf243e7 Already exists 0B",
+      " 44136fa355b3 Already exists 0B",
+      " 63a24e37032a Already exists 0B",
+      " 9efff08795ba Already exists 0B",
+      " 00caf0a5f013 Already exists 0B",
+      " bb4254242af3 Already exists 0B",
+      " 9f8d37c48c14 Pull complete 0B",
+      " 9f8d37c48c14 Pull complete 0B",
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
+      " Container shop-api-worker-1 Recreate",
+      " Container shop-api-app-1 Recreate",
+      " Container shop-api-worker-1 Recreated",
+      " Container shop-api-app-1 Recreated",
+      " Container shop-api-worker-1 Starting",
+      " Container shop-api-app-1 Starting",
+      " Container shop-api-worker-1 Started",
+      " Container shop-api-app-1 Started"
+     ],
+     "cwd": "~/shop-api",
+     "note": "TAG에는 이전 커밋의 번호를 적어요."
+    },
+    {
+     "cmd": "curl localhost:8000/",
+     "out": [
+      "{\"message\":\"우리 문구 API예요\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "이전 버전의 문구가 다시 나와요."
+    }
+   ]
+  }
+ ]
+}

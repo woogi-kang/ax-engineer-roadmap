@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [Next.js 20강 · 로그인과 권한](../177-auth-session) | [Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) |
+| [브라우저로 열기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/113-supabase-intro/supabase-intro-slides.pdf) | [Next.js 21강 · E2E 테스트](../223-next-e2e) | [Supabase 2강 · 데이터베이스 사용하기](../114-supabase-database) |
 
 <!-- /curriculum:top -->
 
@@ -43,12 +43,19 @@
 
 ## 핵심 개념
 
-```
-브라우저 ──▶ Next 서버 (next-cafe) ──▶ Supabase 프로젝트
-                                        ├─ Postgres      pg, DATABASE_URL       2강
-                                        ├─ Auth          supabase-js            3강
-                                        ├─ Storage       supabase-js            4강
-                                        └─ Data API      표마다 주소, 이 과정은 닫아 두고 안 써요
+```mermaid
+flowchart LR
+    B["브라우저"] --> N["Next 서버<br/>next-cafe"]
+    subgraph S["Supabase 프로젝트"]
+        P[("Postgres<br/>pg, DATABASE_URL · 2강")]
+        A["Auth<br/>supabase-js · 3강"]
+        T["Storage<br/>supabase-js · 4강"]
+        D["Data API<br/>표마다 주소"]:::off
+    end
+    N --> P
+    N --> A
+    N --> T
+    N -.->|"닫아 두고 안 써요"| D
 ```
 
 - Supabase 프로젝트 하나에 Postgres 데이터베이스, 표마다 주소가 생기는 Data API, 가입과 로그인을 맡는 Auth, 파일을 두는 Storage가 같이 켜져요. 내 노트북을 꺼도 켜져 있어요. 무료 플랜은 1주일 쉬면 멈춰요.
@@ -345,6 +352,6 @@ node ../tools/playshots.js supabase-intro-slides.html /home/claude/review/113/pl
 
 <!-- curriculum:nav -->
 
-[← 이전: Next.js 20강 · 로그인과 권한](../177-auth-session) · [커리큘럼](../README.md) · [다음: Supabase 2강 · 데이터베이스 사용하기 →](../114-supabase-database)
+[← 이전: Next.js 21강 · E2E 테스트](../223-next-e2e) · [커리큘럼](../README.md) · [다음: Supabase 2강 · 데이터베이스 사용하기 →](../114-supabase-database)
 
 <!-- /curriculum:nav -->

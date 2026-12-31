@@ -1,0 +1,5 @@
+$ bash check.sh
+200  GET  /
+503  GET  /health
+500  GET  /products
+500  POST /orders

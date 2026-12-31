@@ -1,0 +1,22 @@
+$ docker build -t cafe-api .
+[+] Building 5.8s (9/9) FINISHED                                                               docker:default
+ => [internal] load build definition from Dockerfile                                                     0.0s
+ => => transferring dockerfile: 188B                                                                     0.0s
+ => [internal] load metadata for docker.io/astral/uv:python3.15-trixie-slim                              0.0s
+ => [internal] load .dockerignore                                                                        0.0s
+ => => transferring context: 2B                                                                          0.0s
+ => [1/4] FROM docker.io/astral/uv:python3.15-trixie-slim@sha256:864fec3566dc96fed76c6cc5aeb3b7d4f508f8  0.0s
+ => => resolve docker.io/astral/uv:python3.15-trixie-slim@sha256:864fec3566dc96fed76c6cc5aeb3b7d4f508f8  0.0s
+ => [internal] load build context                                                                        0.0s
+ => => transferring context: 1.42kB                                                                      0.0s
+ => CACHED [2/4] WORKDIR /app                                                                            0.0s
+ => [3/4] COPY . .                                                                                       0.0s
+ => [4/4] RUN uv sync --locked --no-dev                                                                  1.3s
+ => exporting to image                                                                                   4.3s
+ => => exporting layers                                                                                  3.1s
+ => => exporting manifest sha256:099208094f9c652c6e9e6e1fded2da3d01fcfcb21e6a97b6ec7e67bf3af77353        0.0s
+ => => exporting config sha256:c579c7a11788fa98d7654862186cb043ba22942abea5e538d53033a24ce593e6          0.0s
+ => => exporting attestation manifest sha256:8a6eb41c3881c8e023b69a70e8d08d14e3d648fbbcbabfaa318e2e71b0  0.0s
+ => => exporting manifest list sha256:0d49de15699baf9a04b5a0c414cab4474158d21ba02d25e90d0b72f9fc0d4d8f   0.0s
+ => => naming to docker.io/library/cafe-api:latest                                                       0.0s
+ => => unpacking to docker.io/library/cafe-api:latest                                                    1.1s

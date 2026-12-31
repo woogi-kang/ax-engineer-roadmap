@@ -42,23 +42,23 @@
   ],
   "sections": {
     "p1": {
-      "description": "왜 막히나요",
+      "description": "CORS로 막힌 화면",
       "start": "why"
     },
     "p2": {
-      "description": "큰 그림",
+      "description": "출처와 CORS 검사",
       "start": "big"
     },
     "p3": {
-      "description": "길 하나: Vite proxy",
+      "description": "방법 1: Vite proxy",
       "start": "proxy_big"
     },
     "p4": {
-      "description": "길 둘: CORSMiddleware",
+      "description": "방법 2: CORSMiddleware",
       "start": "cors_code"
     },
     "p5": {
-      "description": "두 길 비교",
+      "description": "두 방법 비교",
       "start": "compare"
     },
     "p6": {

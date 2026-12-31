@@ -3,17 +3,17 @@ from pydantic import BaseModel, Field
 
 app = FastAPI()
 
-menus = [
-    {"id": 1, "name": "아메리카노", "price": 4500, "soldOut": False},
-    {"id": 2, "name": "라떼", "price": 5000, "soldOut": True},
-    {"id": 3, "name": "모카", "price": 5500, "soldOut": False},
-    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},
+products = [
+    {"id": 1, "name": "스프링노트", "price": 4500, "soldOut": False},
+    {"id": 2, "name": "볼펜", "price": 5000, "soldOut": True},
+    {"id": 3, "name": "필통", "price": 5500, "soldOut": False},
+    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},
 ]
 
 orders = []
 
 
-class Menu(BaseModel):
+class Product(BaseModel):
     id: int
     name: str
     price: int
@@ -21,42 +21,42 @@ class Menu(BaseModel):
 
 
 class OrderIn(BaseModel):
-    menuId: int
+    productId: int
     qty: int = Field(default=1, ge=1, le=10)
 
 
 class Order(BaseModel):
     id: int
-    menuId: int
+    productId: int
     qty: int
     status: str
 
 
-def find_menu(menu_id: int) -> dict | None:
-    for m in menus:
-        if m["id"] == menu_id:
-            return m
+def find_product(product_id: int) -> dict | None:
+    for p in products:
+        if p["id"] == product_id:
+            return p
     return None
 
 
 @app.get("/")
 def home():
-    return {"message": "우리 카페 API예요"}
+    return {"message": "우리 문구 API예요"}
 
 
-@app.get("/menus")
-def read_menus(maxPrice: int | None = None) -> list[Menu]:
+@app.get("/products")
+def read_products(maxPrice: int | None = None) -> list[Product]:
     if maxPrice is None:
-        return menus
-    return [m for m in menus if m["price"] <= maxPrice]
+        return products
+    return [p for p in products if p["price"] <= maxPrice]
 
 
-@app.get("/menus/{menu_id}")
-def read_menu(menu_id: int) -> Menu:
-    menu = find_menu(menu_id)
-    if menu is None:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
-    return menu
+@app.get("/products/{product_id}")
+def read_product(product_id: int) -> Product:
+    product = find_product(product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
+    return product
 
 
 @app.get("/orders")
@@ -66,14 +66,14 @@ def read_orders() -> list[Order]:
 
 @app.post("/orders", status_code=201)
 def create_order(order: OrderIn) -> Order:
-    menu = find_menu(order.menuId)
-    if menu is None:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
-    if menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{menu['name']}는 품절이에요")
+    product = find_product(order.productId)
+    if product is None:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
+    if product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{product['name']} 상품은 품절이에요")
     new = {
         "id": len(orders) + 1,
-        "menuId": order.menuId,
+        "productId": order.productId,
         "qty": order.qty,
         "status": "접수",
     }

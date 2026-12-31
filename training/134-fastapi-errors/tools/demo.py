@@ -4,14 +4,14 @@ Two steps, because port 8000 is shared with other work:
     python3 tools/demo.py setup                                  # uv init + uv add in a temp folder (no server)
     flock /tmp/cafe-8000.lock python3 tools/demo.py run          # every server scene, one after another
 
-- The project is made the way 3강 made it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`, in a temp folder
-  (/tmp/cafe134/cafe-api). Outputs show the student's path /Users/haneul/cafe-api instead.
+- The project is made the way 3강 made it: `uv init --no-package shop-api`, `uv add "fastapi[standard]"`, in a temp folder
+  (/tmp/shop134/shop-api). Outputs show the student's path /Users/haneul/shop-api instead.
 - Each scene writes one main.py, starts `uv run fastapi dev` (a fresh server, so order numbers begin at 1), sends the
   commands through a pseudo terminal (script) the way a student's terminal shows them, and stops the server and its
   children (the whole process group) before the next scene.
 - The start code is git tag s133 of the reference repo, the end code is s134. Middle steps are made from s134 by
   string replacement (taking parts away), so the end code stays the tag's code letter for letter (checked below).
-- 2강's practice server (130-http-rest/cafe_server.py) is started with `uv run cafe_server.py` for the error/detail
+- 2강's practice server (130-http-rest/shop_server.py) is started with `uv run shop_server.py` for the error/detail
   comparison, under the same lock.
 - fetch runs with Node v26.15.1 (NODE=..., the class version) after Prettier, in /Users/haneul/web like 5강.
 """
@@ -19,12 +19,12 @@ import fcntl, json, os, pty, re, shutil, signal, struct, subprocess, sys, termio
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-REF = os.environ.get("CAFE_REF", "/home/claude/w/cafe-api")
+REF = os.environ.get("SHOP_REF", "/home/claude/w/shop-api")
 UV = os.environ.get("UV", "/usr/local/bin/uv")
 NODE = os.environ.get("NODE", "/tmp/node-v26.15.1-linux-x64/bin/node")
-TMP = "/tmp/cafe134"
-PROJ = os.path.join(TMP, "cafe-api")
-SHOWN = "/Users/haneul/cafe-api"
+TMP = "/tmp/shop134"
+PROJ = os.path.join(TMP, "shop-api")
+SHOWN = "/Users/haneul/shop-api"
 OUTF = os.path.join(HERE, "out", "res.json")
 
 ENV = {**os.environ, "NO_COLOR": "1", "PYTHONUNBUFFERED": "1", "TERM": "xterm-256color", "COLUMNS": "120"}
@@ -48,8 +48,8 @@ def rep(src, a, b):
     return src.replace(a, b, 1)
 
 
-RAISE404 = '        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")'
-MENU_CLS = '''class Menu(BaseModel):
+RAISE404 = '        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")'
+PRODUCT_CLS = '''class Product(BaseModel):
     id: int
     name: str
     price: int
@@ -59,59 +59,59 @@ MENU_CLS = '''class Menu(BaseModel):
 '''
 ORDER_CLS = '''class Order(BaseModel):
     id: int
-    menuId: int
+    productId: int
     qty: int
     status: str
 
 
 '''
-CHECKS = '''    menu = find_menu(order.menuId)
-    if menu is None:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
-    if menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{menu['name']}는 품절이에요")
+CHECKS = '''    product = find_product(order.productId)
+    if product is None:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
+    if product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{product['name']} 상품은 품절이에요")
 '''
 
 # step 4 of the lesson, taking the models away from the end code: status_code=201 is there, no return types
 S201 = FINAL
-for a in (MENU_CLS, ORDER_CLS, " -> list[Menu]", " -> Menu", " -> list[Order]", " -> Order"):
+for a in (PRODUCT_CLS, ORDER_CLS, " -> list[Product]", " -> Product", " -> list[Order]", " -> Order"):
     S201 = rep(S201, a, "")
 # step 3: no status_code=201 yet (the POST still answers 200)
 BODY400 = rep(S201, '@app.post("/orders", status_code=201)', '@app.post("/orders")')
-# step 1: only read_menu raises; create_order is still 5강's
+# step 1: only read_product raises; create_order is still 5강's
 FIND = rep(BODY400, CHECKS, "")
 # step 2: what runs after raise (a middle step, prints around it)
-AFTER = rep(FIND, RAISE404, '        print("없는 번호:", menu_id)\n' + RAISE404 + '\n        print("이 줄은 실행되지 않아요")')
+AFTER = rep(FIND, RAISE404, '        print("없는 번호:", product_id)\n' + RAISE404 + '\n        print("이 줄은 실행되지 않아요")')
 # response model jobs: an extra key that the model leaves out, a typo that the model catches
-MEMO_NO = rep(S201, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "원두 주문하기"},')
-MEMO_YES = rep(FINAL, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "원두 주문하기"},')
-PRISE = rep(FINAL, '{"id": 3, "name": "모카", "price": 5500', '{"id": 3, "name": "모카", "prise": 5500')
+MEMO_NO = rep(S201, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "노트 발주하기"},')
+MEMO_YES = rep(FINAL, '"price": 4500, "soldOut": False},', '"price": 4500, "soldOut": False, "memo": "노트 발주하기"},')
+PRISE = rep(FINAL, '{"id": 3, "name": "필통", "price": 5500', '{"id": 3, "name": "필통", "prise": 5500')
 # pitfalls
-RET_NO = rep(rep(FINAL, RAISE404, RAISE404.replace("raise", "return")), "def read_menu(menu_id: int) -> Menu:", "def read_menu(menu_id: int):")
+RET_NO = rep(rep(FINAL, RAISE404, RAISE404.replace("raise", "return")), "def read_product(product_id: int) -> Product:", "def read_product(product_id: int):")
 RET_YES = rep(FINAL, RAISE404, RAISE404.replace("raise", "return"))
 STRCODE = rep(FINAL, "status_code=404", 'status_code="404"')
 NOIMPORT = rep(FINAL, "from fastapi import FastAPI, HTTPException", "from fastapi import FastAPI")
 
-# the first step really is 5강's code plus find_menu and the raise (nothing else moved)
+# the first step really is 5강's code plus find_product and the raise (nothing else moved)
 _back = rep(rep(FIND, "from fastapi import FastAPI, HTTPException", "from fastapi import FastAPI"),
-            '''def find_menu(menu_id: int) -> dict | None:
-    for m in menus:
-        if m["id"] == menu_id:
-            return m
+            '''def find_product(product_id: int) -> dict | None:
+    for p in products:
+        if p["id"] == product_id:
+            return p
     return None
 
 
 ''', "")
-_back = rep(_back, '''    menu = find_menu(menu_id)
-    if menu is None:
+_back = rep(_back, '''    product = find_product(product_id)
+    if product is None:
 ''' + RAISE404 + '''
-    return menu
-''', '''    for m in menus:
-        if m["id"] == menu_id:
-            return m
-    return {"message": f"{menu_id}번 메뉴는 없어요"}
+    return product
+''', '''    for p in products:
+        if p["id"] == product_id:
+            return p
+    return {"message": f"{product_id}번 상품은 없어요"}
 ''')
-assert _back == START, "FIND is not s133 + find_menu + raise"
+assert _back == START, "FIND is not s133 + find_product + raise"
 
 
 def post(body, i=False, q="'"):
@@ -239,8 +239,8 @@ def srv_cwd(srv):
     return getattr(srv, "cwd", PROJ)
 
 
-MENU9 = """async function main() {
-  const res = await fetch("http://localhost:8000/menus/9");
+PRODUCT9 = """async function main() {
+  const res = await fetch("http://localhost:8000/products/9");
   console.log(res.status, res.ok);
   const data = await res.json();
   console.log(data);
@@ -248,11 +248,11 @@ MENU9 = """async function main() {
 
 main();
 """
-ORDER_JS = """async function order(menuId, qty) {
+ORDER_JS = """async function order(productId, qty) {
   const res = await fetch("http://localhost:8000/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ menuId: menuId, qty: qty }),
+    body: JSON.stringify({ productId: productId, qty: qty }),
   });
   const data = await res.json();
   if (res.ok) {
@@ -278,7 +278,7 @@ main();
 def setup():
     shutil.rmtree(TMP, ignore_errors=True)
     os.makedirs(TMP)
-    log = [{"cmd": "uv init --no-package cafe-api", "out": sh(UV + " init --no-package cafe-api", TMP, ENV)},
+    log = [{"cmd": "uv init --no-package shop-api", "out": sh(UV + " init --no-package shop-api", TMP, ENV)},
            {"cmd": 'uv add "fastapi[standard]"', "out": sh(UV + ' add "fastapi[standard]"', PROJ, ENV)}]
     RES["setup"] = log
 
@@ -295,40 +295,40 @@ def versions():
 def run():
     assert os.path.isdir(PROJ), "run `python3 tools/demo.py setup` first"
     versions()
-    P99, P2, P1, P0 = post('{"menuId": 99, "qty": 1}', True), post('{"menuId": 2, "qty": 1}', True), post('{"menuId": 1, "qty": 2}', True), post('{"menuId": 1, "qty": 0}', True)
+    P99, P2, P1, P0 = post('{"productId": 99, "qty": 1}', True), post('{"productId": 2, "qty": 1}', True), post('{"productId": 1, "qty": 2}', True), post('{"productId": 1, "qty": 0}', True)
 
     # ---- why: 5강's end code says 200 to everything ----
-    scene("start", START, [P99, P2, "curl -i localhost:8000/menus/9", P1, "curl localhost:8000/orders", ("openapi", "start")])
-    scene("start_js", START, [("node", "menu9_start", MENU9), ("node", "order_start", ORDER_JS)])   # a fresh server: orders from 1
+    scene("start", START, [P99, P2, "curl -i localhost:8000/products/9", P1, "curl localhost:8000/orders", ("openapi", "start")])
+    scene("start_js", START, [("node", "product9_start", PRODUCT9), ("node", "order_start", ORDER_JS)])   # a fresh server: orders from 1
     # ---- part 2: raise HTTPException ----
-    scene("find", FIND, ["curl -i localhost:8000/menus/9", "curl -i localhost:8000/menus/2"])
-    scene("after", AFTER, ["curl -i localhost:8000/menus/9", "curl -i localhost:8000/menus/1"])
+    scene("find", FIND, ["curl -i localhost:8000/products/9", "curl -i localhost:8000/products/2"])
+    scene("after", AFTER, ["curl -i localhost:8000/products/9", "curl -i localhost:8000/products/1"])
     scene("body400", BODY400, [P99, P2, P1, P0])
     scene("s201", S201, [P1, "curl localhost:8000/orders"])
     # ---- part 3: response models ----
-    scene("memo_no", MEMO_NO, ["curl localhost:8000/menus/1", "curl localhost:8000/menus"])
-    scene("memo_yes", MEMO_YES, ["curl localhost:8000/menus/1", "curl localhost:8000/menus"])
-    scene("prise", PRISE, ["curl -i localhost:8000/menus/3", "curl -i localhost:8000/menus/1", "curl -i localhost:8000/menus"])
+    scene("memo_no", MEMO_NO, ["curl localhost:8000/products/1", "curl localhost:8000/products"])
+    scene("memo_yes", MEMO_YES, ["curl localhost:8000/products/1", "curl localhost:8000/products"])
+    scene("prise", PRISE, ["curl -i localhost:8000/products/3", "curl -i localhost:8000/products/1", "curl -i localhost:8000/products"])
     # ---- the end code, every request of the deck ----
-    scene("final", FINAL, ["curl -i localhost:8000/menus/9", "curl -i localhost:8000/menus/2", "curl -i localhost:8000/menus/abc",
-                           "curl -i localhost:8000/menu/9", P99, P2, P1, P0, "curl localhost:8000/orders",
-                           'curl "localhost:8000/menus?maxPrice=5000"', "curl -i -X DELETE localhost:8000/menus/1",
-                           """curl -i -X POST -d '{"menuId": 1, "qty": 2}' localhost:8000/orders""", ("openapi", "final")])
-    scene("final_js", FINAL, [("node", "menu9_final", MENU9), ("node", "order_final", ORDER_JS), "curl localhost:8000/orders"])
+    scene("final", FINAL, ["curl -i localhost:8000/products/9", "curl -i localhost:8000/products/2", "curl -i localhost:8000/products/abc",
+                           "curl -i localhost:8000/product/9", P99, P2, P1, P0, "curl localhost:8000/orders",
+                           'curl "localhost:8000/products?maxPrice=5000"', "curl -i -X DELETE localhost:8000/products/1",
+                           """curl -i -X POST -d '{"productId": 1, "qty": 2}' localhost:8000/orders""", ("openapi", "final")])
+    scene("final_js", FINAL, [("node", "product9_final", PRODUCT9), ("node", "order_final", ORDER_JS), "curl localhost:8000/orders"])
     # ---- pitfalls ----
-    scene("ret_no", RET_NO, ["curl -i localhost:8000/menus/9"])
-    scene("ret_yes", RET_YES, ["curl -i localhost:8000/menus/9"])
-    scene("strcode", STRCODE, ["curl -i localhost:8000/menus/9", "curl -i localhost:8000/menus/1"])
-    scene("noimport", NOIMPORT, ["curl -i localhost:8000/menus/9", "curl -i localhost:8000/menus/1"])
+    scene("ret_no", RET_NO, ["curl -i localhost:8000/products/9"])
+    scene("ret_yes", RET_YES, ["curl -i localhost:8000/products/9"])
+    scene("strcode", STRCODE, ["curl -i localhost:8000/products/9", "curl -i localhost:8000/products/1"])
+    scene("noimport", NOIMPORT, ["curl -i localhost:8000/products/9", "curl -i localhost:8000/products/1"])
 
     # ---- 2강's practice server: the same requests, error instead of detail ----
     lab = os.path.join(TMP, "http-lab")
     shutil.rmtree(lab, ignore_errors=True)
     os.makedirs(lab)
-    shutil.copy(os.path.join(CH, "..", "130-http-rest", "cafe_server.py"), lab)
-    srv = Server(cmd=[UV, "run", "cafe_server.py"], cwd=lab, ready="카페 연습 서버를 켰어요")
+    shutil.copy(os.path.join(CH, "..", "130-http-rest", "shop_server.py"), lab)
+    srv = Server(cmd=[UV, "run", "shop_server.py"], cwd=lab, ready="쇼핑몰 연습 서버를 켰어요")
     srv.cwd = lab
-    scene("practice", None, ["curl -i localhost:8000/menus/9", post('{"menuId": 99, "qty": 1}', True), post('{"menuId": 2, "qty": 1}', True)], srv=srv)
+    scene("practice", None, ["curl -i localhost:8000/products/9", post('{"productId": 99, "qty": 1}', True), post('{"productId": 2, "qty": 1}', True)], srv=srv)
 
     # the end code is the tag's code, letter for letter
     open(os.path.join(PROJ, "main.py"), "w").write(FINAL)

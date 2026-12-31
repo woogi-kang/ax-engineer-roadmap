@@ -1,0 +1,360 @@
+{
+  "v": 1,
+  "kind": "replay",
+  "source": "190-fastapi-testing/tools/practice.py. 화면은 tools/demo.py가 pytest 9.2.0, FastAPI 0.168.3, PostgreSQL 18.6에서 실행한 것이에요.",
+  "cells": [
+    {
+      "id": "twice",
+      "kind": "replay",
+      "page": 5,
+      "part": "두 번째 실행부터 실패하는 테스트",
+      "title": "같은 테스트를 두 번 실행하기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.72s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "둘 다 통과했어요. 코드를 그대로 두고 한 번 더 실행해요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert 5 == 4",
+            "E        +  where 5 = len([{'id': 1, 'name': '스프링노트', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '볼펜', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '가위', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '지우개', 'price': 5200, 'soldOut': False}])",
+            "E        +    where [{'id': 1, 'name': '스프링노트', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '볼펜', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '가위', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '지우개', 'price': 5200, 'soldOut': False}] = json()",
+            "E        +      where json = <Response [200 OK]>.json",
+            "FAILED test_first.py::test_read_products - AssertionError: assert 5 == 4",
+            "1 failed, 1 passed in 0.73s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "목록 테스트가 상품 다섯 개를 받아 실패했어요. 실패 화면은 E 줄과 요약만 옮겼어요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM products\"",
+          "out": [
+            " id |    name    | price | sold_out",
+            "----+------------+-------+----------",
+            "  1 | 스프링노트 |  4500 | f",
+            "  2 | 볼펜       |  5000 | t",
+            "  3 | 필통       |  5500 | f",
+            "  4 | 가위       |  4800 | f",
+            "  5 | 지우개     |  5200 | f",
+            "  6 | 지우개     |  5200 | f",
+            "(6 rows)"
+          ],
+          "cwd": "~/shop-api",
+          "note": "테스트가 등록한 지우개 두 개가 shop_demo에 남아 있어요."
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "kind": "replay",
+      "page": 13,
+      "part": "테스트용 데이터베이스에 연결하기",
+      "title": "shop_test에 연결하고 두 번 실행하기",
+      "steps": [
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -c \"CREATE DATABASE shop_test\"",
+          "out": [
+            "CREATE DATABASE"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "docker exec -i my-pg psql -U postgres -d shop_test < shop.sql",
+          "out": [
+            "DROP TABLE",
+            "DROP TABLE",
+            "NOTICE:  table \"orders\" does not exist, skipping",
+            "NOTICE:  table \"products\" does not exist, skipping",
+            "CREATE TABLE",
+            "CREATE TABLE",
+            "INSERT 0 4"
+          ],
+          "cwd": "~/shop-api",
+          "note": "NOTICE 두 줄은 지울 테이블이 아직 없다는 알림이에요. 그대로 두면 돼요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.72s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "get_conn을 shop_test에 연결하는 함수로 교체하고 실행했어요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert 5 == 4",
+            "E        +  where 5 = len([{'id': 1, 'name': '스프링노트', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '볼펜', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '가위', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '지우개', 'price': 5200, 'soldOut': False}])",
+            "E        +    where [{'id': 1, 'name': '스프링노트', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '볼펜', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '가위', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '지우개', 'price': 5200, 'soldOut': False}] = json()",
+            "E        +      where json = <Response [200 OK]>.json",
+            "FAILED test_first.py::test_read_products - AssertionError: assert 5 == 4",
+            "1 failed, 1 passed in 0.74s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "두 번째 실행은 아직 실패해요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT count(*) FROM products\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/shop-api",
+          "note": "shop_demo의 상품은 네 개 그대로예요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM products\"",
+          "out": [
+            " count",
+            "-------",
+            "     6",
+            "(1 row)"
+          ],
+          "cwd": "~/shop-api",
+          "note": "지우개 두 개는 shop_test에 저장됐어요."
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "kind": "replay",
+      "page": 16,
+      "part": "테스트가 끝나면 ROLLBACK하기",
+      "title": "ROLLBACK하는 테스트를 세 번 실행하기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.75s"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.75s"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.73s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "세 번 다 통과해요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM products\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/shop-api",
+          "note": "등록 테스트를 세 번 실행해도 상품은 네 개예요."
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "replay",
+      "page": 21,
+      "part": "fixture로 준비와 정리 묶기",
+      "title": "준비와 정리가 실행되는 순서 보기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q --setup-show test_products.py::test_create_product",
+          "out": [
+            "        SETUP    F conn",
+            "        SETUP    F client (fixtures used: conn)",
+            "        test_products.py::test_create_product (fixtures used: client, conn) .",
+            "        TEARDOWN F client",
+            "        TEARDOWN F conn",
+            "1 passed in 0.04s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "conn, client 순서로 준비하고 반대 순서로 정리해요."
+        },
+        {
+          "cmd": "uv run pytest -q --setup-show test_products.py::test_create_product",
+          "out": [
+            "        SETUP    F conn",
+            "        SETUP    F client (fixtures used: conn)",
+            "        test_products.py::test_create_product (fixtures used: client, conn) F",
+            "        TEARDOWN F client",
+            "        TEARDOWN F conn",
+            "E       assert 201 == 200",
+            "1 failed in 0.05s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "기대값을 일부러 200으로 잘못 적고 실행했어요. 테스트가 실패해도 TEARDOWN 두 줄이 나와요. 필요한 줄만 옮겼어요."
+        }
+      ]
+    },
+    {
+      "id": "all",
+      "kind": "replay",
+      "page": 25,
+      "part": "테스트 14개로 늘리기",
+      "title": "14개를 모두 실행하고 상품 수 확인하기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q test_products.py",
+          "out": [
+            ".......                                                                          [100%]",
+            "7 passed in 0.11s"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "uv run pytest -q test_orders.py",
+          "out": [
+            ".......                                                                          [100%]",
+            "7 passed in 0.11s"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.20s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "상품 7개와 주문 7개예요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.19s"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT count(*) FROM products\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/shop-api"
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM products\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/shop-api",
+          "note": "두 데이터베이스 모두 상품이 네 개예요."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "kind": "replay",
+      "page": 32,
+      "part": "실제 상황",
+      "title": "동료가 고친 코드에서 고장 찾기",
+      "steps": [
+        {
+          "cmd": "curl \"localhost:8000/products?maxPrice=4900\"",
+          "out": [
+            "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
+          ],
+          "cwd": "~/shop-api",
+          "note": "4,900원 이하 상품은 제대로 나와요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert '2번 상품은 없어요' == '볼펜 상품은 품절이에요'",
+            "E         - 볼펜 상품은 품절이에요",
+            "E         + 2번 상품은 없어요",
+            "E       AssertionError: assert ['스프링노트'] == ['스프링노트', '가위']",
+            "E         Right contains one more item: '가위'",
+            "E         Use -v to get more diff",
+            "FAILED test_orders.py::test_sold_out_is_400 - AssertionError: assert '2번 상품은 없어...",
+            "FAILED test_products.py::test_read_products_max_price - AssertionError: assert ['스프...",
+            "2 failed, 12 passed in 0.17s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "품절 안내가 달라졌고 목록에서 가위가 빠졌어요. E 줄과 요약만 옮겼어요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert '2번 상품은 없어요' == '볼펜 상품은 품절이에요'",
+            "E         - 볼펜 상품은 품절이에요",
+            "E         + 2번 상품은 없어요",
+            "FAILED test_orders.py::test_sold_out_is_400 - AssertionError: assert '2번 상품은 없어...",
+            "1 failed, 13 passed in 0.16s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "products.py의 <를 <=로 되돌리고 다시 실행했어요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.27s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "orders.py의 if도 다시 둘로 나눴어요."
+        }
+      ]
+    },
+    {
+      "id": "commit",
+      "kind": "replay",
+      "page": 35,
+      "part": "실제 상황",
+      "title": "테스트는 통과하는데 상품이 저장되지 않는 서버",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.24s"
+          ],
+          "cwd": "~/shop-api",
+          "note": "get_conn에서 COMMIT이 빠졌는데도 14개가 통과해요."
+        },
+        {
+          "cmd": "curl -X POST localhost:8000/products -H \"Content-Type: application/json\" -d '{\"name\": \"지우개\", \"price\": 5200}'",
+          "out": [
+            "{\"id\":5,\"name\":\"지우개\",\"price\":5200,\"soldOut\":false}"
+          ],
+          "cwd": "~/shop-api",
+          "note": "서버를 켜고 등록하면 201과 함께 5번 상품이 와요."
+        },
+        {
+          "cmd": "curl localhost:8000/products/5",
+          "out": [
+            "{\"detail\":\"5번 상품은 없어요\"}"
+          ],
+          "cwd": "~/shop-api",
+          "note": "바로 조회하면 없는 상품이에요. COMMIT하지 않아 저장되지 않았어요."
+        }
+      ]
+    }
+  ]
+}

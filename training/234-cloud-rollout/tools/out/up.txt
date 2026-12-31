@@ -1,0 +1,4 @@
+$ docker build -t shop-rollout:v1 --build-arg VERSION=v1 app
+$ docker compose up -d --wait
+$ curl localhost:18200
+{"version":"v1"}

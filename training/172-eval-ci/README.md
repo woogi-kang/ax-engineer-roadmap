@@ -57,6 +57,10 @@ ollama list
 - **CI(지속 통합)**: 코드를 올릴 때마다 정해 둔 검사를 저절로 돌리는 것이에요. GitHub에서는 GitHub Actions가 이 일을 해요.
 - **LLM 심판의 일치율**: 심판 판정이 사람 판정과 같은 비율이에요. 이 값이 낮으면 심판 점수를 통과 기준으로 쓰면 안 돼요.
 
+### 더 깊이 보기
+
+[평가 설계 심화](https://axroadmap.com/ax/evaluation/) 글에서는 정상, 경계, 실패 사례로 평가셋을 만들고, LLM 심판의 점수가 사람의 판정과 맞는지 확인해요.
+
 ## 실습
 
 이 강의 폴더의 [project](./project)를 통째로 복사해요. 사이트에서 zip으로 받았다면 zip을 푼 폴더에서 쳐요. 점으로 시작하는 `.github`는 Finder에 안 보이지만 함께 복사돼요. 복사한 뒤 `ls -a`로 볼 수 있어요.
@@ -333,7 +337,6 @@ node ../tools/export.js slides eval-ci-slides.pdf
 - 2절의 v4 표는 v2와 답이 같고 "뷰는 예쁜데 커피가 너무 써요."만 나쁨으로 답하는 가짜 서버로 `run_eval.py`를 돌린 결과예요.
 - `replies.json`의 사람 판정은 교안을 만들며 제가 붙인 값이에요. 강사가 다시 판정해서 바꿔도 돼요. 바꾸면 일치율도 다시 받아요.
 - `agree += same`은 참을 1, 거짓을 0으로 더해요. 수강생이 물으면 `if same: agree += 1`과 같다고 설명해요.
-- "현업에서는" 링크: /ax/evaluation
 
 </details>
 

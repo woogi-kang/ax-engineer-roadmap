@@ -1,0 +1,3 @@
+$ uv run --env-file local.env ask.py
+모집은 3월 13일까지예요.
+57 15

@@ -1,0 +1,102 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "테이블 변경 기록과 ORM",
+  "order": [
+    "cover",
+    "toc",
+    "wipe",
+    "alter",
+    "plan",
+    "copy",
+    "setup",
+    "class",
+    "try",
+    "tables",
+    "session",
+    "select",
+    "get",
+    "insert",
+    "update",
+    "delete",
+    "when",
+    "init",
+    "rev1",
+    "file",
+    "empty",
+    "stamp",
+    "memo",
+    "notnull",
+    "default",
+    "apply",
+    "history",
+    "rename",
+    "lost",
+    "review",
+    "e_behind",
+    "e_target",
+    "e_commit",
+    "e_venv",
+    "fresh",
+    "deploy",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "변경 파일이 필요한 이유",
+      "start": "wipe"
+    },
+    "p2": {
+      "description": "테이블을 파이썬 클래스로 적기",
+      "start": "copy"
+    },
+    "p3": {
+      "description": "SQL과 ORM 비교하기",
+      "start": "select"
+    },
+    "p4": {
+      "description": "테이블을 만드는 변경 파일",
+      "start": "init"
+    },
+    "p5": {
+      "description": "주문에 요청 사항 추가하기",
+      "start": "memo"
+    },
+    "p6": {
+      "description": "열 이름 바꾸기",
+      "start": "rename"
+    },
+    "p7": {
+      "description": "자주 나는 오류",
+      "start": "e_behind"
+    },
+    "p8": {
+      "description": "함께 개발하고 배포하기",
+      "start": "fresh"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -4,7 +4,7 @@
 
 /* 백업 다섯 줄 */
 .copies + .end { scroll-margin-top: calc(var(--top-h) + var(--sp-10)); outline: none; }
-p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none; margin-top: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line2); background: var(--bg); }
+p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none; margin-top: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); background: var(--bg); }
 .clock b { font-family: var(--font-mono); font-size: var(--fs-h3); }
 .clock span { margin-left: var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
 .copies { margin: 0; padding: 0; list-style: none; }
@@ -22,8 +22,8 @@ p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none
 .knobs .how { margin: 0; font-size: var(--fs-ui); color: var(--sub); }
 .pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
 .pick legend { margin-bottom: var(--sp-1); padding: 0; font-size: var(--fs-ui); font-weight: var(--fw-bold); }
-.pick label { position: relative; display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: center; cursor: pointer; }
-.pick label:has(:checked) { border-color: var(--ac); background: var(--ac-s); font-weight: var(--fw-bold); }
+.pick label { position: relative; display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: center; cursor: pointer; }
+.pick label:has(:checked) { border-color: var(--pri); background: var(--ac-s); font-weight: var(--fw-bold); }
 .pick label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .case { scroll-margin: calc(var(--top-h) + var(--sp-4)) 0 var(--sp-4); }
@@ -32,7 +32,7 @@ p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none
 .money { max-width: var(--w-text); margin-top: var(--sp-3); font-size: var(--fs-ui); }
 .money p { margin: 0; }
 .bar { position: relative; height: 10px; margin: var(--sp-1) 0; border-radius: var(--r-s); background: var(--surface-subtle); }
-.bar i { display: block; height: 100%; border-radius: var(--r-s); background: var(--ac); }
+.bar i { display: block; height: 100%; border-radius: var(--r-s); background: var(--pri); }
 .bar i[data-over] { background: var(--err); }
 .bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -2px; background: var(--ink); }
 .money .parts { font-size: var(--fs-sm); color: var(--sub); }
@@ -40,7 +40,7 @@ p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none
 /* 사고 한 건이 한 칸 */
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
 .tiles.many { margin: var(--sp-4) 0; }
-.tiles > * { display: grid; align-content: space-between; gap: 2px; min-width: 0; min-height: 60px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
+.tiles > * { display: grid; align-content: space-between; gap: 2px; min-width: 0; min-height: 60px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
 .tiles.many > * { min-height: 76px; }
 .tiles > span { color: var(--mute); background: var(--surface-subtle); }
 .tiles button[data-tone="ok"] { border-color: var(--ok-line); }
@@ -53,7 +53,7 @@ p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none
 .calendar { min-width: 0; margin: var(--sp-4) 0 0; }
 .calendar figcaption { font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-1); margin-top: var(--sp-2); }
-.days > span { display: grid; align-content: start; min-height: 58px; padding: 2px; border: 1px solid var(--line); border-radius: var(--r-s); font-size: var(--fs-xs); line-height: var(--lh-snug); text-align: center; }
+.days > span { display: grid; align-content: start; min-height: 58px; padding: 2px; border: 1px solid var(--line); border-radius: var(--r-s); font-size: var(--fs-sm); line-height: var(--lh-snug); text-align: center; }
 .days small { font-size: inherit; color: var(--mute); }
 .days em { font-style: normal; font-weight: var(--fw-bold); color: var(--ac); }
 .days [data-state="good"] { border-color: var(--ok-line); background: var(--ok-s); color: var(--ok); }
@@ -75,7 +75,7 @@ p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none
 @container (max-width: 620px) {
   .tiles, .tiles.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* 준비를 바꾸는 동안에도 사고 네 건의 결과와 비용이 보이게 붙여 둬요. */
-  .board { position: sticky; top: var(--top-h); z-index: 2; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line2); background: var(--bg); }
+  .board { position: sticky; top: var(--top-h); z-index: 2; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line); background: var(--bg); }
   .board .tiles { gap: var(--sp-1); }
   .board .tiles button { gap: 0; padding: var(--sp-1) var(--sp-2); }
   .board .money { margin-top: var(--sp-2); }

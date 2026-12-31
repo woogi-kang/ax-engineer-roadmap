@@ -1,8 +1,6 @@
 #interactive {
-  max-width: var(--w-text);
-  margin-block: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line2);
+  max-width: none; /* 강의 칸을 다 써서 코드 칸이 눌리지 않게 해요 */
+  margin-top: var(--sp-6);
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
@@ -19,7 +17,7 @@
 #interactive :is(button,select,input) { font: inherit; color: inherit; max-width: 100%; min-width: 0; }
 #interactive :is(button,select,input[type=text],input[type=number]) {
   background: var(--card); border: 1px solid var(--line2); border-radius: var(--r-s);
-  padding: 7px 12px; min-height: 40px; font-weight: 550; font-size: var(--fs-ui); line-height: 1.45;
+  padding: 8px 14px; min-height: 44px; font-weight: 550; font-size: var(--fs-ui); line-height: 1.45;
 }
 #interactive button { display: inline-flex; gap: 6px; align-items: center; justify-content: center; cursor: pointer; }
 #interactive button:hover:enabled { border-color: var(--ac); }
@@ -27,11 +25,11 @@
 #interactive button.link { padding-inline: 6px; min-width: 40px; background: none; border: none; }
 #interactive button[data-step] { width: auto; padding: 0 11px; gap: 0; }
 #interactive button[aria-pressed=true] { background: var(--ac-s); color: var(--ac); border-color: var(--ac); }
-#interactive button.primary { background: var(--ac); color: var(--ac-ink); border-color: var(--ac); }
+#interactive button.primary { background: var(--pri); color: var(--pri-ink); border-color: var(--pri); }
 #interactive button.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
 #interactive button.wrong { background: var(--err-s); color: var(--err); border-color: var(--err); }
 #interactive .exp-kicker { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); }
-#interactive .exp-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--r-full); background: var(--ac-s); color: var(--ac); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+#interactive .exp-badge { font-size: var(--fs-ui); color: var(--mute); }
 #interactive .exp-how { margin-top: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
 #interactive .exp-step-count { font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; }
 #interactive .exp-step-tag { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: var(--r-s); background: var(--hover); color: var(--sub); font-size: var(--fs-xs); font-weight: var(--fw-bold); vertical-align: 0.1em; }
@@ -44,7 +42,7 @@
 #interactive .exp-think { margin-top: 16px; border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); padding: 12px 14px; }
 #interactive .exp-think summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0; list-style: none; }
 #interactive .exp-think summary::-webkit-details-marker { display: none; }
-#interactive .exp-think-k { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ac); background: var(--ac-s); padding: 2px 8px; border-radius: var(--r-full); }
+#interactive .exp-think-k { font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--mute); }
 #interactive .exp-think-q { flex: 1 1 220px; color: var(--ink); font-size: var(--fs-ui); }
 #interactive .exp-think-cta { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--sub); border: 1px solid var(--line2); border-radius: var(--r-s); padding: 3px 9px; }
 #interactive .exp-think[open] .exp-think-cta { background: var(--hover); }
@@ -171,10 +169,10 @@
 #interactive .tt-term code { background: var(--ide-code); border: 1px solid var(--ide-line); color: var(--syn-fg); padding: 1px 6px; font-size: var(--fs-sm); }
 #interactive .tt-next code { margin-left: 6px; }
 #interactive .tt-queue { list-style: none; display: flex; flex-direction: column; gap: 6px; counter-reset: q; }
-#interactive .tt-queue li { counter-increment: q; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+#interactive .tt-queue li { counter-increment: q; display: grid; grid-template-columns: 2ch minmax(0, 1fr); justify-items: start; align-items: baseline; gap: 4px 10px; }
 #interactive .tt-queue li::before { content: counter(q); width: 2ch; text-align: right; color: var(--ide-gutter); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 #interactive .tt-queue li.ask code { border-color: var(--ide-warn); }
-#interactive .tt-queue small { color: var(--ide-warn); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+#interactive .tt-queue small { grid-column: 2; color: var(--ide-warn); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 #interactive .tt-print { border-top: 1px solid var(--ide-line); padding: 8px 14px 12px; }
 #interactive .tt-print small { color: var(--ide-mute); font-size: var(--fs-xs); }
 #interactive .tt-print pre { padding: 4px 0 0; }

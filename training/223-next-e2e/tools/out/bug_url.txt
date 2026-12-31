@@ -1,0 +1,84 @@
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/order.spec.ts:8:1 › 품절인 라떼에는 담는 버튼이 없어요 (588ms)
+  ✘  2 e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (5.8s)
+  ✓  3 e2e/order.spec.ts:32:1 › 이름을 비우면 주문이 저장되지 않아요 (669ms)
+  ✘  4 e2e/order.spec.ts:43:1 › 사장님이 완료로 바꾸면 손님 화면도 바뀌어요 (5.3s)
+
+
+  1) e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('하늘 님 · 아메리카노 2잔')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('하늘 님 · 아메리카노 2잔') with timeout 5000ms
+      - waiting for getByText('하늘 님 · 아메리카노 2잔')
+
+
+      27 |
+      28 |   await page.getByRole("link", { name: "주문 현황 보기" }).click();
+    > 29 |   await expect(page.getByText("하늘 님 · 아메리카노 2잔")).toBeVisible();
+         |                                                   ^
+      30 | });
+      31 |
+      32 | test("이름을 비우면 주문이 저장되지 않아요", async ({ page, request }) => {
+        at /home/me/next-cafe/e2e/order.spec.ts:29:51
+
+    Error Context: test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/order.spec.ts:43:1 › 사장님이 완료로 바꾸면 손님 화면도 바뀌어요 ─────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('준비 중')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('준비 중') with timeout 5000ms
+      - waiting for getByText('준비 중')
+
+
+      50 |   });
+      51 |   await page.goto("/orders");
+    > 52 |   await expect(page.getByText("준비 중")).toBeVisible();
+         |                                        ^
+      53 |
+      54 |   const owner = await browser.newPage();
+      55 |   await owner.goto("/admin/orders");
+        at /home/me/next-cafe/e2e/order.spec.ts:52:40
+
+    Error Context: test-results/order-사장님이-완료로-바꾸면-손님-화면도-바뀌어요/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-사장님이-완료로-바꾸면-손님-화면도-바뀌어요/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-사장님이-완료로-바꾸면-손님-화면도-바뀌어요/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ─────────────────────────────────────────────
+    e2e/order.spec.ts:43:1 › 사장님이 완료로 바꾸면 손님 화면도 바뀌어요 ──────────────────────────────────────────────
+  2 passed (14.2s)
+(node:6347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[exit 1]

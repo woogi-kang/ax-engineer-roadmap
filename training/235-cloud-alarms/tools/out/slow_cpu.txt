@@ -1,0 +1,2 @@
+$ docker compose exec prometheus promtool query instant http://localhost:9090 'rate(process_cpu_seconds_total{job="shop"}[1m])'
+{instance="app:9100", job="shop"} => 0.048727272727272716 @[1798698002.59]

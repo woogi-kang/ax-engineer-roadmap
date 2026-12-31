@@ -57,7 +57,7 @@
     "10"
    ],
    "page": 8,
-   "title": "함수를 다른 함수에 넘길 수 있어요",
+   "title": "함수를 다른 함수에 넘기기",
    "part": "2. 함수를 값처럼, lambda"
   },
   {
@@ -92,7 +92,7 @@
     "비쌈 보통"
    ],
    "page": 11,
-   "title": "매개변수 여러 개, 한 줄 if else도 돼요",
+   "title": "매개변수 여러 개와 한 줄 if else",
    "part": "2. 함수를 값처럼, lambda"
   },
   {
@@ -105,7 +105,7 @@
     "[4500, 5000, 6500]"
    ],
    "page": 12,
-   "title": "for 세 줄이 map 한 줄이 돼요",
+   "title": "for 세 줄을 map 한 줄로 바꿔요",
    "part": "3. map"
   },
   {
@@ -117,7 +117,7 @@
     "[5000, 5500, 7000]"
    ],
    "page": 14,
-   "title": "map만 찍으면 <map object>가 나와요",
+   "title": "map 결과를 그대로 출력하면 <map object>가 나와요",
    "part": "3. map"
   },
   {
@@ -130,18 +130,18 @@
     "7000"
    ],
    "page": 14,
-   "title": "map만 찍으면 <map object>가 나와요",
+   "title": "map 결과를 그대로 출력하면 <map object>가 나와요",
    "part": "3. map"
   },
   {
    "id": "r3c4",
    "chain": "r3",
-   "code": "print(list(map(str, prices)))\nprint(\", \".join(map(str, prices)))\nprint(list(map(int, [\"3\", \"1\", \"2\"])))\nprint(list(map(len, [\"coffee\", \"latte\", \"tea\"])))",
+   "code": "print(list(map(str, prices)))\nprint(\", \".join(map(str, prices)))\nprint(list(map(int, [\"3\", \"1\", \"2\"])))\nprint(list(map(len, [\"note\", \"pen\", \"scissors\"])))",
    "expect": [
     "['4500', '5000', '6500']",
     "4500, 5000, 6500",
     "[3, 1, 2]",
-    "[6, 5, 3]"
+    "[4, 3, 8]"
    ],
    "page": 15,
    "title": "이미 있는 함수도 이름만 넘겨요",
@@ -156,7 +156,7 @@
     "[5000, 6500]"
    ],
    "page": 16,
-   "title": "for와 if로 골라 담던 일을 filter 한 줄로",
+   "title": "for와 if로 고르던 값을 filter 한 줄로 골라요",
    "part": "4. filter"
   },
   {
@@ -172,9 +172,9 @@
   {
    "id": "r4c3",
    "chain": "r4",
-   "code": "stock = {\"coffee\": 3, \"latte\": 0, \"cake\": 2, \"tea\": 0}\nprint(list(filter(lambda m: stock[m] > 0, stock)))",
+   "code": "stock = {\"note\": 3, \"pen\": 0, \"stamp\": 2, \"scissors\": 0}\nprint(list(filter(lambda name: stock[name] > 0, stock)))",
    "expect": [
-    "['coffee', 'cake']"
+    "['note', 'stamp']"
    ],
    "page": 18,
    "title": "딕셔너리를 넘기면 키가 하나씩 들어가요",
@@ -302,40 +302,40 @@
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\nprint(list(map(lambda m: menu[m] * 11 // 10, menu)))\n\ndef line(m):\n    new = menu[m] * 11 // 10\n    return f\"{m:<7}{menu[m]:>6,}원 → {new:>6,}원\"\n\nprint(\"\\n\".join(map(line, menu)))",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\nprint(list(map(lambda name: prices[name] * 11 // 10, prices)))\n\ndef line(name):\n    new = prices[name] * 11 // 10\n    return f\"{name:<7}{prices[name]:>6,}원 → {new:>6,}원\"\n\nprint(\"\\n\".join(map(line, prices)))",
    "expect": [
     "[4950, 5500, 7150]",
-    "coffee  4,500원 →  4,950원",
-    "latte   5,000원 →  5,500원",
-    "cake    6,500원 →  7,150원"
+    "note    4,500원 →  4,950원",
+    "pen     5,000원 →  5,500원",
+    "stamp   6,500원 →  7,150원"
    ],
    "page": 25,
-   "title": "메뉴 가격을 10% 올린 표를 만들어요",
+   "title": "10% 올린 가격표 만들기",
    "part": "6. 실습"
   },
   {
    "id": "r6c2",
    "chain": "r6",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500, \"tea\": 4000}\nstock = {\"coffee\": 3, \"latte\": 0, \"cake\": 2, \"tea\": 5}\nprint(list(filter(lambda m: stock[m] > 0, menu)))\nprint(list(filter(lambda m: stock[m] > 0 and menu[m] < 5000, menu)))",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500, \"scissors\": 4000}\nstock = {\"note\": 3, \"pen\": 0, \"stamp\": 2, \"scissors\": 5}\nprint(list(filter(lambda name: stock[name] > 0, prices)))\nprint(list(filter(lambda name: stock[name] > 0 and prices[name] < 5000, prices)))",
    "expect": [
-    "['coffee', 'cake', 'tea']",
-    "['coffee', 'tea']"
+    "['note', 'stamp', 'scissors']",
+    "['note', 'scissors']"
    ],
    "page": 26,
-   "title": "품절이 아니고 5000원 미만인 메뉴를 골라요",
+   "title": "품절이 아니고 5000원 미만인 상품 고르기",
    "part": "6. 실습"
   },
   {
    "id": "r6c3",
    "chain": "r6",
-   "code": "orders = [(\"kim\", \"latte\", 2), (\"lee\", \"cake\", 1), (\"park\", \"coffee\", 3), (\"kim\", \"tea\", 1)]\nmany = list(filter(lambda o: o[2] >= 2, orders))\nprint(many)\nprint(list(map(lambda o: o[0], many)))\nprint(sum(map(lambda o: o[2], orders)))",
+   "code": "orders = [(\"kim\", \"pen\", 2), (\"lee\", \"stamp\", 1), (\"park\", \"note\", 3), (\"kim\", \"scissors\", 1)]\nmany = list(filter(lambda o: o[2] >= 2, orders))\nprint(many)\nprint(list(map(lambda o: o[0], many)))\nprint(sum(map(lambda o: o[2], orders)))",
    "expect": [
-    "[('kim', 'latte', 2), ('park', 'coffee', 3)]",
+    "[('kim', 'pen', 2), ('park', 'note', 3)]",
     "['kim', 'park']",
     "7"
    ],
    "page": 27,
-   "title": "튜플로 적은 주문 기록을 고르고 꺼내요",
+   "title": "튜플로 적은 주문 기록에서 필요한 값만 꺼내기",
    "part": "6. 실습"
   }
  ]

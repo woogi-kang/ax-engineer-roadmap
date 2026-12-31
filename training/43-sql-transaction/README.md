@@ -61,9 +61,11 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 
 ## 핵심 개념
 
-```
-BEGIN;  ──  UPDATE …  DELETE …  INSERT …  ──┬──  COMMIT;    확정, 다른 창에도 보여요
-저장 지점     (아직 내 창에만 있어요)         └──  ROLLBACK;  BEGIN 때로 한꺼번에 돌아가요
+```mermaid
+flowchart LR
+    B["BEGIN;<br/>저장 지점"] --> W["UPDATE …<br/>DELETE …<br/>INSERT …<br/>아직 내 창에만 있어요"]:::hot
+    W -->|"COMMIT;"| C["확정<br/>다른 창에도 보여요"]
+    W -->|"ROLLBACK;"| R["BEGIN 때로<br/>한꺼번에 돌아가요"]
 ```
 
 - psql은 `BEGIN`이 없으면 문장 하나를 칠 때마다 바로 저장해요(자동 커밋). 그래서 `BEGIN` 없이 친 `UPDATE`는 `ROLLBACK`으로 돌아가지 않고 `WARNING:  there is no transaction in progress`가 나와요.

@@ -1,14 +1,14 @@
 """Generates every slide of the deck "첫 FastAPI 서버" (FastAPI 3강) and slides/deck.json.
 
-Story: React 13강 served menus.json with `uv run python -m http.server 8000`; an order sent there by POST gets
-501 Unsupported method. 2강's practice server (cafe_server.py) takes the order, but it is 191 lines of standard library
-code nobody read. Today the students write the same kind of server themselves with FastAPI in 20 lines (~/cafe-api,
+Story: React 13강 served products.json with `uv run python -m http.server 8000`; an order sent there by POST gets
+501 Unsupported method. 2강's practice server (shop_server.py) takes the order, but it is 191 lines of standard library
+code nobody read. Today the students write the same kind of server themselves with FastAPI in 20 lines (~/shop-api,
 tag s131 of the answer repository). Part 1: why and the big picture (client, uvicorn, FastAPI, function, JSON) and
 what an API server is. Part 2: uv init --no-package, uv add "fastapi[standard]" (zsh and the brackets), pyproject.toml.
-Part 3: the smallest server (import, app, @app.get("/"), uv run fastapi dev, curl, Ctrl+C). Part 4: the menus list and
-GET /menus, return value to JSON. Part 5: reading the answers with curl (-i, the server log, 404, 405, saving restarts
+Part 3: the smallest server (import, app, @app.get("/"), uv run fastapi dev, curl, Ctrl+C). Part 4: the products list and
+GET /products, return value to JSON. Part 5: reading the answers with curl (-i, the server log, 404, 405, saving restarts
 the server). Part 6: /docs and /openapi.json (redrawn from the real openapi.json; there is no browser here).
-Part 7: comparison with the earlier servers (http.server, cafe_server.py, nginx; web server and app server).
+Part 7: comparison with the earlier servers (http.server, shop_server.py, nginx; web server and app server).
 Part 8: errors. Part 9: real situations. Then trouble, recap, cheatsheet.
 
 Every terminal line is real: tools/demo.py ran uv 0.14.0, Python 3.15.3, FastAPI 0.168.3 (fastapi-cli 0.0.34,
@@ -48,10 +48,8 @@ RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per role on every slide (as in 2강)
 FN = SLATE         # the Python function that makes the answer (new role in this deck)
 CW = "#F6F5F1"
+# used once, in the note of page 3 (every terminal line in the deck is real)
 VER = "FastAPI 0.168.3(fastapi-cli 0.0.34, Uvicorn 0.58.0)"
-CURLN = f" 출력은 {VER}을 uv 0.14.0과 Python 3.15.3으로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul로 맞췄고, date 헤더는 그때 시각이에요."
-DEVN = f" 서버 화면은 {VER}의 uv run fastapi dev를 100칸 터미널에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 맞췄고, 괄호 안의 프로세스 번호는 켤 때마다 달라요."
-UVN = " 출력은 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 결과이고, 경로는 /Users/haneul로 맞췄어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -311,7 +309,7 @@ def table(x, y, w, cols, rows, fs=26, rowh=72, head_color=SUB, attrs="", colors=
 def py_ed(x, y, w, lines, start=1, fs=30, **kw):
     """The VS Code editor with main.py (Python colors)."""
     kw.setdefault("fname", "main.py")
-    kw.setdefault("path", "cafe-api › main.py")
+    kw.setdefault("path", "shop-api › main.py")
     return Ed(x, y, w, lines, fs=fs, start=start, lang="PY", syntax="py", **kw)
 
 

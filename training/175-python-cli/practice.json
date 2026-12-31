@@ -9,7 +9,7 @@
    "page": 8,
    "title": "준비",
    "part": "1. 파일 이름이 코드 안에 있으면",
-   "code": "with open(\"mon.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('아메리카노 4500 2\\n라떼 5000 1\\n아메리카노 4500 2\\n모카 5500 1\\n')\nwith open(\"tue.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('라떼 5000 3\\n아메리카노 4500 1\\n모카 5500 2\\n')\n\n\ndef read_orders(lines):\n    orders = []\n    for line in lines:\n        menu, price, qty = line.split()\n        orders.append((menu, int(price), int(qty)))\n    return orders\n\n\ndef sales_by_menu(orders):\n    sales = {}\n    for menu, price, qty in orders:\n        sales[menu] = sales.get(menu, 0) + price * qty\n    return sales",
+   "code": "with open(\"mon.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('스프링노트 4500 2\\n볼펜 5000 1\\n스프링노트 4500 2\\n필통 5500 1\\n')\nwith open(\"tue.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('볼펜 5000 3\\n스프링노트 4500 1\\n필통 5500 2\\n')\n\n\ndef read_orders(lines):\n    orders = []\n    for line in lines:\n        product, price, qty = line.split()\n        orders.append((product, int(price), int(qty)))\n    return orders\n\n\ndef sales_by_product(orders):\n    sales = {}\n    for product, price, qty in orders:\n        sales[product] = sales.get(product, 0) + price * qty\n    return sales",
    "hidden": true
   },
   {
@@ -18,12 +18,12 @@
    "page": 8,
    "title": "명령에서 받은 이름으로 파일 열기",
    "part": "1. 파일 이름이 코드 안에 있으면",
-   "code": "import sys\n\nfor name in [\"mon.txt\", \"tue.txt\"]:\n    sys.argv = [\"report.py\", name]\n\n    with open(\"mon.txt\", encoding=\"utf-8\") as f:\n        orders = read_orders(f)\n    print(sys.argv, sales_by_menu(orders))",
+   "code": "import sys\n\nfor name in [\"mon.txt\", \"tue.txt\"]:\n    sys.argv = [\"report.py\", name]\n\n    with open(\"mon.txt\", encoding=\"utf-8\") as f:\n        orders = read_orders(f)\n    print(sys.argv, sales_by_product(orders))",
    "expect": [
-    "['report.py', 'mon.txt'] {'아메리카노': 18000, '라떼': 5000, '모카': 5500}",
-    "['report.py', 'tue.txt'] {'라떼': 15000, '아메리카노': 4500, '모카': 11000}"
+    "['report.py', 'mon.txt'] {'스프링노트': 18000, '볼펜': 5000, '필통': 5500}",
+    "['report.py', 'tue.txt'] {'볼펜': 15000, '스프링노트': 4500, '필통': 11000}"
    ],
-   "diff": "고쳐 보는 칸이에요. sys.argv에 넣은 값은 uv run report.py mon.txt, uv run report.py tue.txt를 차례로 친 것과 같아요. 둘째 줄에 화요일 매출이 나오게 파일을 여는 줄을 고쳐요."
+   "diff": "코드를 고쳐 봐요. sys.argv에는 uv run report.py mon.txt와 uv run report.py tue.txt를 실행했을 때 들어오는 값을 차례로 넣었어요. 출력의 둘째 줄이 화요일 매출이 되도록 파일을 여는 줄을 고쳐요."
   },
   {
    "id": "b0",
@@ -31,7 +31,7 @@
    "page": 12,
    "title": "준비",
    "part": "2. 옵션과 도움말 (argparse)",
-   "code": "def at_least(sales, minimum):\n    return {menu: won for menu, won in sales.items() if won >= minimum}",
+   "code": "def at_least(sales, minimum):\n    return {product: won for product, won in sales.items() if won >= minimum}",
    "hidden": true
   },
   {
@@ -40,24 +40,24 @@
    "page": 12,
    "title": "--min으로 받은 값을 숫자로 바꾸기",
    "part": "2. 옵션과 도움말 (argparse)",
-   "code": "import argparse\nimport sys\n\nsys.argv = [\"report.py\", \"tue.txt\", \"--min\", \"10000\"]\nparser = argparse.ArgumentParser()\nparser.add_argument(\"file\")\nparser.add_argument(\"--min\", default=0)\nargs = parser.parse_args()\nprint(at_least({\"라떼\": 15000, \"아메리카노\": 4500, \"모카\": 11000}, args.min))",
+   "code": "import argparse\nimport sys\n\nsys.argv = [\"report.py\", \"tue.txt\", \"--min\", \"10000\"]\nparser = argparse.ArgumentParser()\nparser.add_argument(\"file\")\nparser.add_argument(\"--min\", default=0)\nargs = parser.parse_args()\nprint(at_least({\"볼펜\": 15000, \"스프링노트\": 4500, \"필통\": 11000}, args.min))",
    "expect": [
-    "{'라떼': 15000, '모카': 11000}"
+    "{'볼펜': 15000, '필통': 11000}"
    ],
-   "diff": "고쳐 보는 칸이에요. 비교하는 줄에서 멈춰요. add_argument 한 줄만 고쳐서 라떼와 모카가 남게 해요."
+   "diff": "코드를 고쳐 봐요. 지금은 at_least에서 금액을 비교하다가 멈춰요. --min을 등록하는 add_argument 줄만 고쳐서 볼펜과 필통이 남게 해요."
   },
   {
    "id": "b2",
    "chain": "b2",
    "page": 14,
-   "title": "--total을 값 없는 스위치로 만들기",
+   "title": "--total을 값 없는 옵션으로 만들기",
    "part": "2. 옵션과 도움말 (argparse)",
    "code": "import argparse\nimport sys\n\nfor words in [[\"tue.txt\", \"--total\"], [\"tue.txt\"]]:\n    sys.argv = [\"report.py\"] + words\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"file\")\n    parser.add_argument(\"--total\")\n    args = parser.parse_args()\n    print(args.file, args.total)",
    "expect": [
     "tue.txt True",
     "tue.txt False"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 --total 뒤에 값을 적으라고 멈춰요. 적으면 True, 안 적으면 False가 나오게 고쳐요."
+   "diff": "코드를 고쳐 봐요. 지금은 --total 뒤에 값이 없다는 오류로 멈춰요. --total을 적으면 True, 안 적으면 False가 나오게 고쳐요."
   },
   {
    "id": "c0",
@@ -65,7 +65,7 @@
    "page": 18,
    "title": "준비",
    "part": "3. 파이프와 표준 오류",
-   "code": "with open(\"mon.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('아메리카노 4500 2\\n라떼 5000 1\\n아메리카노 4500 2\\n모카 5500 1\\n')\n\n\ndef read_orders(lines):\n    orders = []\n    for line in lines:\n        menu, price, qty = line.split()\n        orders.append((menu, int(price), int(qty)))\n    return orders\n\n\ndef sales_by_menu(orders):\n    sales = {}\n    for menu, price, qty in orders:\n        sales[menu] = sales.get(menu, 0) + price * qty\n    return sales",
+   "code": "with open(\"mon.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('스프링노트 4500 2\\n볼펜 5000 1\\n스프링노트 4500 2\\n필통 5500 1\\n')\n\n\ndef read_orders(lines):\n    orders = []\n    for line in lines:\n        product, price, qty = line.split()\n        orders.append((product, int(price), int(qty)))\n    return orders\n\n\ndef sales_by_product(orders):\n    sales = {}\n    for product, price, qty in orders:\n        sales[product] = sales.get(product, 0) + price * qty\n    return sales",
    "hidden": true
   },
   {
@@ -74,12 +74,12 @@
    "page": 18,
    "title": "-를 적으면 표준 입력에서 읽기",
    "part": "3. 파이프와 표준 오류",
-   "code": "import io\nimport sys\n\nfor name in [\"mon.txt\", \"-\"]:\n    sys.stdin = io.StringIO(\"라떼 5000 3\\n모카 5500 2\\n\")\n\n    with open(name, encoding=\"utf-8\") as f:\n        orders = read_orders(f)\n    print(name, sum(sales_by_menu(orders).values()))",
+   "code": "import io\nimport sys\n\nfor name in [\"mon.txt\", \"-\"]:\n    sys.stdin = io.StringIO(\"볼펜 5000 3\\n필통 5500 2\\n\")\n\n    with open(name, encoding=\"utf-8\") as f:\n        orders = read_orders(f)\n    print(name, sum(sales_by_product(orders).values()))",
    "expect": [
     "mon.txt 28500",
     "- 26000"
    ],
-   "diff": "고쳐 보는 칸이에요. sys.stdin에 넣은 두 줄은 파이프로 들어온 글이에요. mon.txt는 파일에서, -는 sys.stdin에서 읽어 합계 28500과 26000이 나오게 해요."
+   "diff": "코드를 고쳐 봐요. sys.stdin에 넣은 두 줄은 파이프로 들어온 주문이라고 생각해요. 이름이 mon.txt면 파일에서, -면 sys.stdin에서 읽어서 합계 28500과 26000이 나오게 고쳐요."
   },
   {
    "id": "c2",
@@ -87,12 +87,12 @@
    "page": 21,
    "title": "숫자가 아닌 줄 모아 두기",
    "part": "3. 파이프와 표준 오류",
-   "code": "def read_orders(lines):\n    orders = []\n    bad = []\n    for line in lines:\n        parts = line.split()\n        if len(parts) == 3:\n            orders.append((parts[0], int(parts[1]), int(parts[2])))\n        else:\n            bad.append(line.strip())\n    return orders, bad\n\n\nlines = [\"라떼 5000 2\", \"모카 5500 두잔\", \"녹차 오천원 1\", \"아메리카노 4500\"]\norders, bad = read_orders(lines)\nprint(orders)\nprint(bad)",
+   "code": "def read_orders(lines):\n    orders = []\n    bad = []\n    for line in lines:\n        parts = line.split()\n        if len(parts) == 3:\n            orders.append((parts[0], int(parts[1]), int(parts[2])))\n        else:\n            bad.append(line.strip())\n    return orders, bad\n\n\nlines = [\"볼펜 5000 2\", \"필통 5500 두개\", \"가위 오천원 1\", \"스프링노트 4500\"]\norders, bad = read_orders(lines)\nprint(orders)\nprint(bad)",
    "expect": [
-    "[('라떼', 5000, 2)]",
-    "['모카 5500 두잔', '녹차 오천원 1', '아메리카노 4500']"
+    "[('볼펜', 5000, 2)]",
+    "['필통 5500 두개', '가위 오천원 1', '스프링노트 4500']"
    ],
-   "diff": "고쳐 보는 칸이에요. 두잔에서 멈추지 않고, 틀린 줄 세 개가 bad에 모이게 if 줄의 조건을 더해요."
+   "diff": "코드를 고쳐 봐요. 지금은 두개를 숫자로 바꾸다가 멈춰요. 틀린 줄 세 개가 bad에 모이도록 if 줄에 조건을 추가해요."
   },
   {
    "id": "d0",
@@ -100,22 +100,22 @@
    "page": 23,
    "title": "준비",
    "part": "3. 파이프와 표준 오류",
-   "code": "import contextlib\nimport io\nimport sys\n\n\ndef pipe(first, second):\n    box = io.StringIO()\n    with contextlib.redirect_stdout(box):\n        first()\n    second(box.getvalue().splitlines())\n\n\ndef bars(lines):\n    for line in lines:\n        menu, won = line.split()\n        print(\"#\" * (int(won) // 1000), menu)",
+   "code": "import contextlib\nimport io\nimport sys\n\n\ndef pipe(first, second):\n    box = io.StringIO()\n    with contextlib.redirect_stdout(box):\n        first()\n    second(box.getvalue().splitlines())\n\n\ndef bars(lines):\n    for line in lines:\n        product, won = line.split()\n        print(\"#\" * (int(won) // 1000), product)",
    "hidden": true
   },
   {
    "id": "d1",
    "chain": "d",
    "page": 23,
-   "title": "안내를 파이프에서 빼내기",
+   "title": "안내를 파이프로 넘기지 않기",
    "part": "3. 파이프와 표준 오류",
-   "code": "import sys\n\ndef report():\n    print(\"건너뜀:\", \"모카 5500 두잔\")\n    print(\"아메리카노\", 13500)\n    print(\"라떼\", 10000)\n\npipe(report, bars)",
+   "code": "import sys\n\ndef report():\n    print(\"건너뜀:\", \"필통 5500 두개\")\n    print(\"스프링노트\", 13500)\n    print(\"볼펜\", 10000)\n\npipe(report, bars)",
    "expect": [
-    "건너뜀: 모카 5500 두잔",
-    "############# 아메리카노",
-    "########## 라떼"
+    "건너뜀: 필통 5500 두개",
+    "############# 스프링노트",
+    "########## 볼펜"
    ],
-   "diff": "고쳐 보는 칸이에요. pipe는 앞 함수가 표준 출력으로 내보낸 글만 뒤 함수에 넘겨요. 건너뜀 줄은 화면에 남고 막대 두 줄이 그려지게 해요."
+   "diff": "코드를 고쳐 봐요. pipe는 앞 함수가 표준 출력으로 내보낸 글만 뒤 함수에 넘겨요. 건너뜀 안내는 화면에 나오고, 막대는 두 줄이 그려지게 고쳐요."
   },
   {
    "id": "e0",
@@ -123,50 +123,50 @@
    "page": 27,
    "title": "준비",
    "part": "4. 종료 코드",
-   "code": "with open(\"mon.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('아메리카노 4500 2\\n라떼 5000 1\\n아메리카노 4500 2\\n모카 5500 1\\n')\n\n\n\ndef run_and(func, name, after):\n    code = 0\n    try:\n        func(name)\n    except SystemExit as e:\n        code = e.code or 0\n    print(\"종료 코드\", code)\n    if code == 0:\n        print(after)",
+   "code": "with open(\"mon.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write('스프링노트 4500 2\\n볼펜 5000 1\\n스프링노트 4500 2\\n필통 5500 1\\n')\n\n\n\ndef run_and(func, name, after):\n    code = 0\n    try:\n        func(name)\n    except SystemExit as e:\n        code = e.code or 0\n    print(\"종료 코드\", code)\n    if code == 0:\n        print(after)",
    "hidden": true
   },
   {
    "id": "e1",
    "chain": "e",
    "page": 27,
-   "title": "실패했을 때 1을 남기기",
+   "title": "실패했을 때 종료 코드 1 남기기",
    "part": "4. 종료 코드",
-   "code": "import os\nimport sys\n\ndef main(name):\n    if not os.path.exists(name):\n        print(\"파일이 없어요:\", name, file=sys.stderr)\n        return\n    print(\"매출을 찍었어요:\", name)\n\nfor name in [\"mon.txt\", \"sun.txt\"]:\n    run_and(main, name, \"보고서를 보냈어요\")",
+   "code": "import os\nimport sys\n\ndef main(name):\n    if not os.path.exists(name):\n        print(\"파일이 없어요:\", name, file=sys.stderr)\n        return\n    print(\"매출을 출력했어요:\", name)\n\nfor name in [\"mon.txt\", \"sun.txt\"]:\n    run_and(main, name, \"보고서를 보냈어요\")",
    "expect": [
-    "매출을 찍었어요: mon.txt",
+    "매출을 출력했어요: mon.txt",
     "종료 코드 0",
     "보고서를 보냈어요",
     "파일이 없어요: sun.txt",
     "종료 코드 1"
    ],
-   "diff": "고쳐 보는 칸이에요. run_and는 main(파일) && echo처럼, 종료 코드가 0일 때만 보냈다고 찍어요. sun.txt는 없는 파일이에요. 이때 1이 남고 보냈다는 글이 안 나오게 고쳐요."
+   "diff": "코드를 고쳐 봐요. run_and는 터미널의 &&처럼, main의 종료 코드가 0일 때만 보고서를 보냈다고 출력해요. 없는 파일인 sun.txt에서는 종료 코드 1이 남고 보냈다는 글이 나오지 않게 고쳐요."
   },
   {
    "id": "f1",
    "chain": "f",
    "page": 30,
-   "title": "옵션이 환경 변수를 이기게 하기",
+   "title": "옵션을 환경 변수보다 먼저 쓰기",
    "part": "5. 환경 변수와 비밀 값",
    "code": "import argparse\nimport os\nimport sys\n\nos.environ[\"REPORT_MIN\"] = \"10000\"\nfor words in [[\"mon.txt\"], [\"mon.txt\", \"--min\", \"5500\"]]:\n    sys.argv = [\"report.py\"] + words\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"file\")\n    parser.add_argument(\"--min\", type=int, default=0)\n    args = parser.parse_args()\n    args.min = int(os.environ.get(\"REPORT_MIN\", \"0\"))\n    print(words, \"기준\", args.min)",
    "expect": [
     "['mon.txt'] 기준 10000",
     "['mon.txt', '--min', '5500'] 기준 5500"
    ],
-   "diff": "고쳐 보는 칸이에요. --min 5500을 적었는데도 10000이 나와요. 둘째 줄이 기준 5500이 되게, 환경 변수를 읽는 자리를 default로 옮겨요."
+   "diff": "코드를 고쳐 봐요. --min 5500을 적었는데도 기준이 10000으로 나와요. 환경 변수를 읽는 코드를 default로 옮겨서 둘째 줄의 기준이 5500이 되게 고쳐요."
   },
   {
    "id": "g1",
    "chain": "g",
    "page": 31,
-   "title": "비밀 값은 찍지 않고 빈 값도 잡기",
+   "title": "비밀 값은 출력하지 않고 빈 값도 확인하기",
    "part": "5. 환경 변수와 비밀 값",
-   "code": "import os\n\nfor value in [\"demo-secret-123\", \"\"]:\n    os.environ[\"CAFE_API_KEY\"] = value\n    key = os.environ.get(\"CAFE_API_KEY\")\n    if key is None:\n        print(\"CAFE_API_KEY가 없어요\")\n    else:\n        print(\"CAFE_API_KEY가 있어요:\", key)",
+   "code": "import os\n\nfor value in [\"demo-secret-123\", \"\"]:\n    os.environ[\"SHOP_API_KEY\"] = value\n    key = os.environ.get(\"SHOP_API_KEY\")\n    if key is None:\n        print(\"SHOP_API_KEY가 없어요\")\n    else:\n        print(\"SHOP_API_KEY가 있어요:\", key)",
    "expect": [
-    "CAFE_API_KEY가 있어요",
-    "CAFE_API_KEY가 없어요"
+    "SHOP_API_KEY가 있어요",
+    "SHOP_API_KEY가 없어요"
    ],
-   "diff": "고쳐 보는 칸이에요. 첫째 줄은 값을 찍지 않고 있다고만 말하고, 값이 빈 둘째 줄은 없다고 나오게 해요. .env.example을 복사하고 값을 안 채우면 빈 값이 들어와요."
+   "diff": "코드를 고쳐 봐요. 키가 있으면 값은 빼고 있다고만 출력하고, 키가 빈 값이면 없다고 출력하게 고쳐요. .env.example을 복사하고 값을 채우지 않으면 빈 값이 들어와요."
   }
  ]
 }

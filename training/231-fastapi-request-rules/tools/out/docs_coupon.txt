@@ -1,0 +1,2 @@
+$ curl localhost:8000/openapi.json | uv run python -c "import json, sys; print(list(json.load(sys.stdin)['components']['schemas']['CouponIn']['properties']))"
+['code', 'amount', 'startsAt', 'endsAt']

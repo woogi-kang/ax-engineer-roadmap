@@ -41,21 +41,21 @@
 | 3 · 하나씩 보기 | 14~19 | `addMenu`의 `$1, $2`, `toggleMenuSoldOut`의 `update`, 바뀐 파일과 그대로인 페이지, `deleteMenu`의 `delete`와 `/admin`의 삭제 버튼, `globalThis`가 있을 때와 없을 때 Pool 개수, Data API는 `[]`이고 pg는 4줄 |
 | 4 · 비교 | 20~21 | Next.js 19강의 파일 저장과 2강의 Postgres 저장, 서버의 pg와 Data API |
 | 5 · 오류와 함정 | 22~27 | `DATABASE_URL` 없음, 틀린 비밀번호 `28P01`, 클라이언트 컴포넌트의 `lib/db`, `NEXT_PUBLIC_DATABASE_URL`이 `.next/static`에 새는 것, 값을 SQL에 이어 붙이기, `--env-file`을 빠뜨린 `node` |
-| 6 · 실제 상황 | 28~32 | Connect 창의 Transaction pooler 문자열, 세 가지 연결 방식, `.env.example`에 자리 적기, 배포를 3강 뒤로 미루는 까닭과 표를 읽는 빌드, prepared statement |
+| 6 · 실제 상황 | 28~32 | Connect 창의 Transaction pooler 문자열, 세 가지 연결 방식, `.env.example`에 자리 적기, 배포를 3강 뒤로 미루는 까닭과 운영용 프로젝트, 표를 읽는 빌드, prepared statement |
 | 마무리 | 33~35 | 막힐 때, 정리, 한 장 요약 |
 
 ## 핵심 개념
 
-```
-브라우저 ──GET /menu──▶ Next 서버
-                         app/menu/page.tsx      getMenus() 그대로
-                         data/menus.ts          함수 속만 SQL로
-                         lib/db.ts              Pool 하나, server-only
-                              │ DATABASE_URL
-                              ▼
-                         Supabase Postgres      menus 표, RLS 켜짐, 정책 없음
-                              ▲
-브라우저 ··publishable 키··▶ Data API ··········  표를 못 읽어요  (이 과정은 쓰지 않아요)
+```mermaid
+flowchart LR
+    B["브라우저"] -->|"GET /menu"| N
+    subgraph N["Next 서버"]
+        direction TB
+        P["app/menu/page.tsx<br/>getMenus() 그대로"] --> M["data/menus.ts<br/>함수 속만 SQL로"]:::hot --> L["lib/db.ts<br/>Pool 하나, server-only"]
+    end
+    N -->|"DATABASE_URL"| D[("Supabase Postgres<br/>menus 표, RLS 켜짐,<br/>정책 없음")]
+    B -.->|"publishable 키"| A["Data API<br/>이 과정은 쓰지 않아요"]:::off
+    A -.->|"표를 못 읽어요"| D
 ```
 
 - 표는 서버의 `pg`로만 읽고 써요. `DATABASE_URL`의 사용자는 `postgres` 역할이고 표의 주인이라서 RLS를 건너뛰어요. 누가 무엇을 할 수 있는지는 서버 코드가 정해요.
@@ -320,7 +320,15 @@ export async function removeMenu(id: number) {
 DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres
 ```
 
-Vercel에는 아직 `DATABASE_URL`을 넣지 않아요. 3강 실습 7에서 사장님 확인을 넣고 쿠키 없는 `curl`이 막히는 것을 본 뒤에, Next.js 10강에서 본 Settings, Environment Variables에 `.env.local`과 같은 문자열을 넣고 배포해요. Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler가 맞아요. `getMenus`는 빌드할 때 페이지를 미리 만들면서 표를 읽어서, 값이 없으면 빌드가 이렇게 멈춰요. 그래서 그 전에 `git push origin main`을 해도 이 앱은 배포되지 않아요.
+Vercel에는 아직 `DATABASE_URL`을 넣지 않아요. 3강 실습 7에서 사장님 확인을 넣고 쿠키 없는 `curl`이 막히는 것을 본 뒤에 아래 두 가지를 준비하고 배포해요.
+
+**운영용 프로젝트를 따로 만들어요.** 지금 쓰는 프로젝트에는 연습하며 바꾼 메뉴가 들어 있고, 3강에서는 예시 계정도 만들어요. 배포한 사이트에 `.env.local`과 같은 문자열을 넣으면 내 컴퓨터에서 메뉴를 지울 때 손님 화면에서도 사라져요. Vercel의 Production에는 새로 만든 운영용 프로젝트의 문자열을 넣고, `.env.local`과 Vercel의 Preview에는 지금 쓰는 연습용 프로젝트의 문자열을 넣어요. 새 프로젝트에는 표가 없으니 SQL Editor에서 `db/menus.sql`을 한 번 더 실행해요. 무료 플랜은 켜 둔 프로젝트가 2개까지라서 연습용과 운영용이면 한도가 차요([Supabase 요금 안내](https://supabase.com/docs/guides/platform/billing-on-supabase)).
+
+**데이터베이스 연결을 암호화해요.** Supabase는 암호화하지 않은 연결도 기본으로 받고([SSL 안내](https://supabase.com/docs/guides/platform/ssl-enforcement)), `pg`는 따로 적지 않으면 암호화 없이 연결해요. 연결 문자열 맨 뒤에 `?uselibpqcompat=true&sslmode=require`를 붙이면 `lib/db.ts`를 고치지 않아도 암호화해요. 자체 서명 인증서를 넣은 로컬 Postgres 18에 연결하고 `pg_stat_ssl`을 조회하면 붙이기 전에는 `{ ssl: false, version: null }`, 붙인 뒤에는 `{ ssl: true, version: 'TLSv1.3' }`이 나와요. `?sslmode=require`만 붙이면 지금 `pg`는 인증서까지 확인해서 `Error: self-signed certificate in certificate chain`으로 멈춰요.
+
+`.env.local`에도 똑같이 붙이고 dev를 껐다 켜서 `/menu`가 열리는지 봐요. 그다음 대시보드의 Database Settings, SSL Configuration에서 Enforce SSL on incoming connections를 켜면 암호화하지 않은 연결은 끊겨요. 이렇게 연결하면 주고받는 내용은 암호화하지만 서버의 인증서는 확인하지 않아요. 다른 서버가 Supabase인 척하는 것까지 막으려면 대시보드에서 인증서를 내려받아 `sslmode=verify-full&sslrootcert=인증서 파일 경로`로 적어요.
+
+Vercel 같은 서버리스는 짧은 연결을 많이 열어서 6543번 Transaction pooler가 맞아요. `getMenus`는 빌드할 때 페이지를 미리 만들면서 표를 읽어서, 값이 없으면 빌드가 이렇게 멈춰요. 그래서 `DATABASE_URL`을 넣기 전에는 `git push origin main`을 해도 이 앱은 배포되지 않아요.
 
 ```text
 Error: Failed to collect configuration for /api/menus
@@ -353,6 +361,7 @@ Error: Failed to collect page data for /api/menus
 | Data API가 `[]`를 돌려줘요 | 표 권한은 있고 RLS 정책이 없어요 | 정상이에요. 표는 서버의 pg로 읽어요 |
 | 빌드에서 `Failed to collect page data` | 빌드 환경에 `DATABASE_URL`이 없어요 | 내 컴퓨터면 `.env.local`을 확인해요. Vercel이면 3강에서 사장님 확인을 넣은 뒤에 환경 변수를 넣고 다시 배포해요 |
 | `.next/static`에서 연결 문자열이 보여요 | `NEXT_PUBLIC_DATABASE_URL`을 썼어요 | 이름은 `DATABASE_URL` 하나만 쓰고, 이미 올렸다면 데이터베이스 비밀번호를 바꿔요 |
+| `self-signed certificate in certificate chain` | 연결 문자열에 `sslmode=require`만 적었어요 | 끝을 `?uselibpqcompat=true&sslmode=require`로 고쳐요 |
 | `syntax error at or near "s"` (`42601`) | 값을 SQL 문자열에 이어 붙였어요 | 값은 `$1` 자리로 따로 보내요 |
 
 ## 강사용
@@ -372,7 +381,9 @@ Error: Failed to collect page data for /api/menus
 - 23쪽의 틀린 비밀번호는 dev를 켠 채 값만 바꾸면 옛 Pool이 남아 그대로 저장돼서, dev를 다시 켠 뒤의 로그와 화면을 썼어요.
 - 로컬 Data API는 키를 검사하지 않아서 키 없이 물어도 `[]`가 와요. 19쪽은 publishable 키를 붙인 요청만 보여 줘요.
 - 28쪽의 Connect 창은 강사 계정에서 2026-12-15에 찍었어요. 프로젝트 ID는 모자이크로 가렸어요.
-- 31쪽의 Vercel Environment Variables 화면(`vercel-env.png`)은 캡처가 아니라 다시 그린 그림이에요. 실제 화면을 찍지 않고 `tools/mock/vercel-env.html`을 `node ../tools/mockshot.js tools/mock/vercel-env.html tools/out/shots/vercel-env.png 820 560`으로 그렸어요. 메뉴와 단추 모양은 실제 Vercel과 다를 수 있고, 값(`postgres.abcdefghijklmnop:example-password@…`)은 예시예요. 그림 아래에도 다시 그린 화면이라고 적었어요. 실제 화면을 찍으면 같은 이름으로 바꿔 넣고 `gen.py`를 다시 실행해요.
+- 31쪽의 Vercel Environment Variables 화면(`vercel-env.png`)은 캡처가 아니라 다시 그린 그림이에요. 실제 화면을 찍지 않고 `tools/mock/vercel-env.html`을 `node ../tools/mockshot.js tools/mock/vercel-env.html tools/out/shots/vercel-env.png 820 560`으로 그렸어요. 메뉴와 단추 모양은 실제 Vercel과 다를 수 있고, 값(`postgres.prodabcdefghijk:example-password@…`)은 예시예요. 그림 아래에도 다시 그린 화면이라고 적었어요. 실제 화면을 찍으면 같은 이름으로 바꿔 넣고 `gen.py`를 다시 실행해요.
+- 실습 8의 암호화 결과는 2026-12-31에 `postgres:18`(18.7) 컨테이너에 연습용 인증 기관으로 서명한 인증서를 넣고, Node.js 22.24.0과 `pg` 8.23.1(pg-connection-string 2.14.1)로 `select ssl, version from pg_stat_ssl where pid = pg_backend_pid()`를 조회한 결과예요. `pg_hba.conf`를 `hostssl`만 받게 바꾸면 붙이지 않은 문자열은 `no pg_hba.conf entry … no encryption`으로 거절되고, 붙인 문자열은 연결됐어요. `sslmode=verify-full&sslrootcert=./ca.crt`도 연결됐어요. 클라우드 풀러에서는 확인하지 않았어요. 풀러를 거치면 `pg_stat_ssl`은 풀러와 데이터베이스 사이의 연결을 보여 주니, 클라우드에서는 Enforce SSL을 켠 뒤에도 연결되는지로 확인해요. Vercel에서 `sslrootcert`를 쓰려면 인증서 파일이 배포에 들어가야 하는데 이 방법도 시험하지 않았어요.
+- 운영용 프로젝트를 나누는 근거는 Supabase 문서 [Managing Environments](https://supabase.com/docs/guides/deployment/managing-environments), Production과 Preview에 다른 값을 넣는 법은 Vercel 문서 [Environment variables](https://vercel.com/docs/environment-variables), `sslmode` 값의 뜻은 [pg-connection-string README](https://github.com/brianc/node-postgres/tree/master/packages/pg-connection-string)와 [node-postgres SSL](https://node-postgres.com/features/ssl)이에요. 모두 2026-12-31에 확인했어요.
 - 연결 문자열 세 가지의 주소, 포트, IPv4와 IPv6, 사용자 이름 모양과 prepared statement 내용은 Supabase 문서(Connect to your database)를 옮겼어요. 클라우드 Transaction pooler에서 next-cafe를 직접 실행해 보지는 않았어요.
 
 다시 만들 때는 이 챕터 폴더에서 `python3 tools/gen.py slides`, `node ../tools/build_player.js slides supabase-database-slides.html`, `node ../tools/boxcheck.js slides` 순서로 쳐요. 출력과 화면을 다시 받는 순서는 `tools/capture.sh`에 있어요. 돌리기 전에 로컬 Supabase 스택, Next.js 19강의 공지 서버(127.0.0.1:8000), 글꼴 목업 서버(127.0.0.1:3912)를 켜고, 비밀번호와 작업 폴더를 `DBPW`, `PROJ`로 넘겨요. 8단계(Pool 개수)는 파일을 직접 저장하며 받는 장면이라 주석으로만 적었어요.

@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T07:00:00Z"
+  },
+  "lists": "js",
+  "title": "사진 한 장 받기",
+  "order": [
+    "cover",
+    "toc",
+    "json",
+    "base64",
+    "form",
+    "first",
+    "evil",
+    "note",
+    "bytes",
+    "open",
+    "name",
+    "big",
+    "limit",
+    "memory",
+    "pixels",
+    "maxpix",
+    "lying",
+    "gps",
+    "small",
+    "kinds",
+    "places",
+    "sql",
+    "leftover",
+    "order",
+    "show",
+    "seen",
+    "sweep",
+    "refused",
+    "tests",
+    "nginx",
+    "real",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "폼으로 사진 받기",
+      "start": "json"
+    },
+    "p2": {
+      "description": "파일 이름과 종류 확인하기",
+      "start": "evil"
+    },
+    "p3": {
+      "description": "파일 크기와 화소 수 제한하기",
+      "start": "big"
+    },
+    "p4": {
+      "description": "방향을 바로잡고 줄여서 저장하기",
+      "start": "lying"
+    },
+    "p5": {
+      "description": "파일은 폴더에, 이름은 테이블에",
+      "start": "places"
+    },
+    "p6": {
+      "description": "배포 전에 확인하기",
+      "start": "refused"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

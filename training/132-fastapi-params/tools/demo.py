@@ -1,24 +1,24 @@
 """Runs every command of FastAPI 4강 (경로와 쿼리 매개변수) for real and saves the outputs to tools/out/res.json.
 
-- The project is made the way students make it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`,
+- The project is made the way students make it: `uv init --no-package shop-api`, `uv add "fastapi[standard]"`,
   then main.py starts as tag s131 of the answer repo and ends as tag s132 (checked byte for byte at the end).
 - One `uv run fastapi dev` server runs per scene. Between steps main.py is rewritten and the scene waits for the
   dev server's reload ("Application startup complete."), the way a student saves the file in VS Code.
 - The dev server runs in a pseudo terminal too: fastapi-cli prints its level bar (▕) only on a terminal and falls back to
   "INFO:     ..." when its output is a file.
 - curl runs in a pseudo terminal (script), as in 2강. The zsh scene feeds an interactive zsh 5.9 its line.
-- The project lives in a temporary folder; every path in the saved text is changed to /Users/haneul/cafe-api.
+- The project lives in a temporary folder; every path in the saved text is changed to /Users/haneul/shop-api.
 - Port 8000 is shared with other jobs: run the whole script under the lock, `flock /tmp/cafe-8000.lock python3 tools/demo.py`.
-Usage: flock /tmp/cafe-8000.lock python3 tools/demo.py   (CAFE_API=/path/to/cafe-api repo, UV=/path/to/uv override)
+Usage: flock /tmp/cafe-8000.lock python3 tools/demo.py   (SHOP_API=/path/to/shop-api repo, UV=/path/to/uv override)
 """
 import json, os, pty, re, shutil, signal, subprocess, tempfile, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UV = os.environ.get("UV", "/usr/local/bin/uv")
-REPO = os.environ.get("CAFE_API", "/home/claude/w/cafe-api")
-SHOW = "/Users/haneul/cafe-api"
+REPO = os.environ.get("SHOP_API", "/home/claude/w/shop-api")
+SHOW = "/Users/haneul/shop-api"
 TMP = tempfile.mkdtemp(prefix="demo132-")
-PROJ = os.path.join(TMP, "cafe-api")
+PROJ = os.path.join(TMP, "shop-api")
 ENV = {**os.environ, "NO_COLOR": "1", "COLUMNS": "100", "TERM": "xterm-256color"}
 for k in list(ENV):
     if "proxy" in k.lower():
@@ -32,63 +32,63 @@ def tagged(tag):
 
 
 S131, S132 = tagged("s131"), tagged("s132")
-HEAD = S131.split('@app.get("/menus")')[0]          # imports, app, menus, home()
-MENUS_ALL = '''@app.get("/menus")
-def read_menus():
-    return menus
+HEAD = S131.split('@app.get("/products")')[0]          # imports, app, products, home()
+PRODUCTS_ALL = '''@app.get("/products")
+def read_products():
+    return products
 '''
-MENUS_Q = '''@app.get("/menus")
-def read_menus(maxPrice: int | None = None):
+PRODUCTS_Q = '''@app.get("/products")
+def read_products(maxPrice: int | None = None):
     if maxPrice is None:
-        return menus
-    return [m for m in menus if m["price"] <= maxPrice]
+        return products
+    return [p for p in products if p["price"] <= maxPrice]
 '''
-MENUS_NOT = '''@app.get("/menus")
-def read_menus(maxPrice: int | None = None):
+PRODUCTS_NOT = '''@app.get("/products")
+def read_products(maxPrice: int | None = None):
     if not maxPrice:
-        return menus
-    return [m for m in menus if m["price"] <= maxPrice]
+        return products
+    return [p for p in products if p["price"] <= maxPrice]
 '''
-MENUS_REQ = '''@app.get("/menus")
-def read_menus(maxPrice: int):
-    return [m for m in menus if m["price"] <= maxPrice]
+PRODUCTS_REQ = '''@app.get("/products")
+def read_products(maxPrice: int):
+    return [p for p in products if p["price"] <= maxPrice]
 '''
 ONE_BY_ONE = '''
 
-@app.get("/menus/1")
-def read_menu_1():
-    return menus[0]
+@app.get("/products/1")
+def read_product_1():
+    return products[0]
 
 
-@app.get("/menus/2")
-def read_menu_2():
-    return menus[1]
+@app.get("/products/2")
+def read_product_2():
+    return products[1]
 '''
 
 
-def one(hint, show=False, path="{menu_id}"):
-    pr = '    print("menu_id:", menu_id, type(menu_id))\n' if show else ""
+def one(hint, show=False, path="{product_id}"):
+    pr = '    print("product_id:", product_id, type(product_id))\n' if show else ""
     return f'''
 
-@app.get("/menus/{path}")
-def read_menu(menu_id{hint}):
-{pr}    for m in menus:
-        if m["id"] == menu_id:
-            return m
-    return {{"message": f"{{menu_id}}번 메뉴는 없어요"}}
+@app.get("/products/{path}")
+def read_product(product_id{hint}):
+{pr}    for p in products:
+        if p["id"] == product_id:
+            return p
+    return {{"message": f"{{product_id}}번 상품은 없어요"}}
 '''
 
 
 CODE = {
     "s131": S131,
-    "why": HEAD + MENUS_ALL + ONE_BY_ONE,
-    "nohint_print": HEAD + MENUS_ALL + one("", True),
-    "int_print": HEAD + MENUS_ALL + one(": int", True),
-    "path": HEAD + MENUS_ALL + one(": int"),
-    "required": HEAD + MENUS_REQ + one(": int"),
-    "falsy": HEAD + MENUS_NOT + one(": int"),
-    "mismatch": HEAD + MENUS_Q + one(": int", path="{id}"),
-    "s132": HEAD + MENUS_Q + one(": int"),
+    "why": HEAD + PRODUCTS_ALL + ONE_BY_ONE,
+    "nohint_print": HEAD + PRODUCTS_ALL + one("", True),
+    "int_print": HEAD + PRODUCTS_ALL + one(": int", True),
+    "path": HEAD + PRODUCTS_ALL + one(": int"),
+    "required": HEAD + PRODUCTS_REQ + one(": int"),
+    "falsy": HEAD + PRODUCTS_NOT + one(": int"),
+    "mismatch": HEAD + PRODUCTS_Q + one(": int", path="{id}"),
+    "s132": HEAD + PRODUCTS_Q + one(": int"),
 }
 assert CODE["s131"] == S131 and CODE["s132"] == S132, "the end code must be tag s132 letter for letter"
 
@@ -205,7 +205,7 @@ def zsh_lines(cmds):
 
 def main():
     os.makedirs(TMP, exist_ok=True)
-    init = sh(f"{UV} init --no-package cafe-api", TMP)
+    init = sh(f"{UV} init --no-package shop-api", TMP)
     add = sh(f'{UV} add "fastapi[standard]"')
     pyv = sh(f"{UV} run python --version")
     pkgs = sh(f"{UV} pip list")
@@ -216,80 +216,80 @@ def main():
     RES["setup"] = {"init": init, "add_tail": add.splitlines()[-3:]}
     RES["code"] = CODE
 
-    # 1. why: s131 has no address for one menu, then one function per menu
+    # 1. why: s131 has no address for one product, then one function per product
     scene("why", "s131", [
-        "curl localhost:8000/menus/1",
+        "curl localhost:8000/products/1",
         ("code", "why"),
-        "curl localhost:8000/menus/1",
-        "curl localhost:8000/menus/2",
-        "curl localhost:8000/menus/3",
-        "curl -i localhost:8000/menus/3",
+        "curl localhost:8000/products/1",
+        "curl localhost:8000/products/2",
+        "curl localhost:8000/products/3",
+        "curl -i localhost:8000/products/3",
     ])
     # 2. a path parameter, first without a type hint (the str trap), then with : int
     scene("hint", "nohint_print", [
-        "curl localhost:8000/menus/3",
-        "curl localhost:8000/menus/1",
+        "curl localhost:8000/products/3",
+        "curl localhost:8000/products/1",
         ("code", "int_print"),
-        "curl localhost:8000/menus/3",
-        "curl localhost:8000/menus/9",
-        "curl localhost:8000/menus/abc",
+        "curl localhost:8000/products/3",
+        "curl localhost:8000/products/9",
+        "curl localhost:8000/products/abc",
         ("code", "path"),
-        "curl localhost:8000/menus/3",
-        "curl -i localhost:8000/menus/9",
-        "curl -i localhost:8000/menus/abc",
-        "curl localhost:8000/menus/abc",
-        "curl -i localhost:8000/menus/2.5",
+        "curl localhost:8000/products/3",
+        "curl -i localhost:8000/products/9",
+        "curl -i localhost:8000/products/abc",
+        "curl localhost:8000/products/abc",
+        "curl -i localhost:8000/products/2.5",
     ])
     # 3. the query parameter (end code s132)
     scene("query", "path", [
         ("code", "s132"),
-        "curl localhost:8000/menus",
-        'curl "localhost:8000/menus?maxPrice=5000"',
-        'curl "localhost:8000/menus?maxPrice=4500"',
-        'curl -i "localhost:8000/menus?maxPrice=abc"',
-        'curl "localhost:8000/menus?maxPrice=abc"',
-        'curl "localhost:8000/menus?maxprice=5000"',
-        'curl "localhost:8000/menus/3?maxPrice=5000"',
-        "curl localhost:8000/menus/4",
-        'curl "localhost:8000/menus?maxPrice=5000&maxPrice=4500"',
-        "curl -i localhost:8000/menus/",
-        "curl localhost:8000/menus/",
-        "curl -L localhost:8000/menus/",
-        "curl -i localhost:8000/menus/9",
-        "curl -i localhost:8000/menus/2",
-        'curl "localhost:8000/menus?maxPrice=0"',
+        "curl localhost:8000/products",
+        'curl "localhost:8000/products?maxPrice=5000"',
+        'curl "localhost:8000/products?maxPrice=4500"',
+        'curl -i "localhost:8000/products?maxPrice=abc"',
+        'curl "localhost:8000/products?maxPrice=abc"',
+        'curl "localhost:8000/products?maxprice=5000"',
+        'curl "localhost:8000/products/3?maxPrice=5000"',
+        "curl localhost:8000/products/4",
+        'curl "localhost:8000/products?maxPrice=5000&maxPrice=4500"',
+        "curl -i localhost:8000/products/",
+        "curl localhost:8000/products/",
+        "curl -L localhost:8000/products/",
+        "curl -i localhost:8000/products/9",
+        "curl -i localhost:8000/products/2",
+        'curl "localhost:8000/products?maxPrice=0"',
         ("code", "falsy"),
-        'curl "localhost:8000/menus?maxPrice=0"',
+        'curl "localhost:8000/products?maxPrice=0"',
         ("code", "s132"),
     ])
     # 4. a required query parameter (no default), then back to s132
     scene("required", "required", [
-        "curl -i localhost:8000/menus",
-        "curl localhost:8000/menus",
-        'curl "localhost:8000/menus?maxPrice=5000"',
+        "curl -i localhost:8000/products",
+        "curl localhost:8000/products",
+        'curl "localhost:8000/products?maxPrice=5000"',
         ("code", "s132"),
-        "curl localhost:8000/menus",
+        "curl localhost:8000/products",
     ])
-    # 5. the path says {id}, the function says menu_id
+    # 5. the path says {id}, the function says product_id
     scene("mismatch", "mismatch", [
-        "curl -i localhost:8000/menus/3",
-        "curl localhost:8000/menus/3",
-        'curl "localhost:8000/menus/3?menu_id=3"',
+        "curl -i localhost:8000/products/3",
+        "curl localhost:8000/products/3",
+        'curl "localhost:8000/products/3?product_id=3"',
         ("code", "s132"),
-        "curl localhost:8000/menus/3",
+        "curl localhost:8000/products/3",
     ])
 
     # 6. zsh and the question mark, and the docs schema, against the end code
     open(os.path.join(PROJ, "main.py"), "w").write(CODE["s132"])
     srv = Server()
-    z = zsh_lines(["curl localhost:8000/menus?maxPrice=5000", 'curl "localhost:8000/menus?maxPrice=5000"'])
+    z = zsh_lines(["curl localhost:8000/products?maxPrice=5000", 'curl "localhost:8000/products?maxPrice=5000"'])
     z_log = srv.new_lines()
     api = subprocess.run("curl -s localhost:8000/openapi.json", shell=True, env=ENV, capture_output=True, text=True).stdout
     srv.stop()
     RES["scenes"]["zsh"] = {"rows": z, "server": z_log}
     RES["openapi"] = json.loads(api)
 
-    # the openapi of the mismatch code (menu_id becomes a query parameter)
+    # the openapi of the mismatch code (product_id becomes a query parameter)
     open(os.path.join(PROJ, "main.py"), "w").write(CODE["mismatch"])
     srv = Server()
     RES["openapi_mismatch"] = json.loads(subprocess.run("curl -s localhost:8000/openapi.json", shell=True, env=ENV, capture_output=True, text=True).stdout)

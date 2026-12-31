@@ -1,0 +1,99 @@
+$ uv run pytest
+======================================= test session starts ========================================
+platform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/haneul/practice/shop-codes
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 48 items
+
+test_auth.py ...F.....                                                                       [ 18%]
+test_cache.py .....                                                                          [ 29%]
+test_chat.py ...                                                                             [ 35%]
+test_delivery.py ....                                                                        [ 43%]
+test_health.py ..                                                                            [ 47%]
+test_jobs.py .....                                                                           [ 58%]
+test_orders.py .F....F                                                                       [ 72%]
+test_packing.py ....                                                                         [ 81%]
+test_products.py .......                                                                     [ 95%]
+test_report.py ..                                                                            [100%]
+
+============================================= FAILURES =============================================
+______________________________________ test_same_name_is_400 _______________________________________
+
+client = <starlette.testclient.TestClient object at 0x7ff0fa217a80>
+customer = {'Authorization': 'Bearer …'}
+
+    def test_same_name_is_400(client, customer):
+        res = client.post("/users", json={"name": "하늘", "password": "shop-pass-1"})
+>       assert res.status_code == 400
+E       assert 409 == 400
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+test_auth.py:28: AssertionError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-30 11:55:15,370 INFO e9bf0cae testclient POST /users 201 53ms
+2026-12-30 11:55:15,427 INFO d66ea626 testclient POST /token 200 56ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 e9bf0cae testclient POST /users 201 53ms
+INFO     shop:logs.py:22 d66ea626 testclient POST /token 200 56ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-30 11:55:15,481 INFO 3e3c4ae4 testclient POST /users 409 52ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 3e3c4ae4 testclient POST /users 409 52ms
+_______________________________________ test_sold_out_is_400 _______________________________________
+
+client = <starlette.testclient.TestClient object at 0x7ff0fa0d45a0>
+customer = {'Authorization': 'Bearer …'}
+
+    def test_sold_out_is_400(client, customer):
+        res = client.post("/orders", json={"productId": 2}, headers=customer)
+>       assert res.status_code == 400
+E       assert 409 == 400
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+test_orders.py:13: AssertionError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-30 11:55:18,948 INFO 430d2bcd testclient POST /users 201 52ms
+2026-12-30 11:55:19,003 INFO 1b226aea testclient POST /token 200 53ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 430d2bcd testclient POST /users 201 52ms
+INFO     shop:logs.py:22 1b226aea testclient POST /token 200 53ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-30 11:55:19,007 INFO 58a4eb87 testclient POST /orders 409 2ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 58a4eb87 testclient POST /orders 409 2ms
+______________________________ test_ordered_product_cannot_be_deleted ______________________________
+
+client = <starlette.testclient.TestClient object at 0x7ff0fa0d7570>
+customer = {'Authorization': 'Bearer …'}
+admin = {'Authorization': 'Bearer …'}
+
+    def test_ordered_product_cannot_be_deleted(client, customer, admin):
+        client.post("/orders", json={"productId": 1}, headers=customer)
+        res = client.delete("/products/1", headers=admin)
+>       assert res.status_code == 400
+E       assert 409 == 400
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+test_orders.py:27: AssertionError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-30 11:55:19,585 INFO 8c0403d2 testclient POST /users 201 51ms
+2026-12-30 11:55:19,640 INFO 83fb52ed testclient POST /token 200 53ms
+2026-12-30 11:55:19,696 INFO 746776ef testclient POST /users 201 54ms
+2026-12-30 11:55:19,750 INFO aac69676 testclient POST /token 200 53ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 8c0403d2 testclient POST /users 201 51ms
+INFO     shop:logs.py:22 83fb52ed testclient POST /token 200 53ms
+INFO     shop:logs.py:22 746776ef testclient POST /users 201 54ms
+INFO     shop:logs.py:22 aac69676 testclient POST /token 200 53ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-30 11:55:19,755 INFO 07176c5b testclient POST /orders 201 3ms
+2026-12-30 11:55:19,759 INFO 73b2c1f7 testclient DELETE /products/1 409 2ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 07176c5b testclient POST /orders 201 3ms
+INFO     shop:logs.py:22 73b2c1f7 testclient DELETE /products/1 409 2ms
+===================================== short test summary info ======================================
+FAILED test_auth.py::test_same_name_is_400 - assert 409 == 400
+FAILED test_orders.py::test_sold_out_is_400 - assert 409 == 400
+FAILED test_orders.py::test_ordered_product_cannot_be_deleted - assert 409 == 400
+=================================== 3 failed, 45 passed in 8.26s ===================================

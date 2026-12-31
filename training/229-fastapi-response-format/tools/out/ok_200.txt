@@ -1,0 +1,2 @@
+$ node -e 'fetch("http://localhost:8000/wrapped/products/99").then(async (res) => console.log(res.status, "res.ok =", res.ok, await res.text()))'
+200 res.ok = true {"success":false,"data":null,"error":{"message":"99번 상품은 없어요"}}

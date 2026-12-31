@@ -4,28 +4,28 @@
    "scene": "table",
    "lang": "sql",
    "slide": 11,
-   "name": "같은 키로 두 번",
-   "title": "넣지 못한 주문도 번호를 쓸까?",
-   "why": "ON CONFLICT DO NOTHING은 겹치면 아무것도 넣지 않아요. 그런데 번호는 겹치는지 보기 전에 뽑아요.",
+   "name": "같은 키로 두 번 보내기",
+   "title": "저장하지 못한 주문도 번호를 쓸까?",
+   "why": "ON CONFLICT DO NOTHING은 키가 겹치면 저장하지 않아요. 하지만 번호는 겹치는지 확인하기 전에 정해요.",
    "setup": [
-    "CREATE TABLE cafe_order (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, idem_key TEXT NOT NULL UNIQUE, menu_id INTEGER NOT NULL, qty INTEGER NOT NULL)"
+    "CREATE TABLE shop_order (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, idem_key TEXT NOT NULL UNIQUE, product_id INTEGER NOT NULL, qty INTEGER NOT NULL)"
    ],
    "start": {
-    "cafe_order": {
+    "shop_order": {
      "cols": [
       "id",
       "idem_key",
-      "menu_id",
+      "product_id",
       "qty"
      ],
      "rows": []
     }
    },
-   "intro": "키 칸 idem_key에 UNIQUE를 건 빈 주문 표가 있어요. 같은 주문을 두 번 보낸 다음 새 주문을 보내요.",
+   "intro": "idem_key 열에 UNIQUE를 건 빈 주문 테이블이에요. 같은 주문을 두 번 보낸 다음 새 주문을 보내요.",
    "steps": [
     {
-     "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
-     "note": "처음 보는 키라서 넣었어요. RETURNING이 새 번호 1을 돌려줘요.",
+     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+     "note": "처음 보는 키라서 저장했어요. RETURNING이 새 번호 1을 반환해요.",
      "result": {
       "cols": [
        "id"
@@ -37,11 +37,11 @@
       ]
      },
      "tables": {
-      "cafe_order": {
+      "shop_order": {
        "cols": [
         "id",
         "idem_key",
-        "menu_id",
+        "product_id",
         "qty"
        ],
        "rows": [
@@ -56,8 +56,8 @@
      }
     },
     {
-     "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
-     "note": "이미 있는 키예요. 표는 그대로이고 RETURNING도 빈 표예요. 서버는 이걸 보고 다시 온 주문인 줄 알아요.",
+     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 2)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+     "note": "이미 있는 키라서 테이블은 그대로이고 RETURNING의 결과도 0행이에요. 서버는 0행이면 다시 온 주문이라고 판단해요.",
      "result": {
       "cols": [
        "id"
@@ -66,8 +66,8 @@
      }
     },
     {
-     "run": "SELECT id FROM cafe_order WHERE idem_key = 'lab-1';",
-     "note": "처음 저장한 번호를 찾아 같은 답을 돌려줘요.",
+     "run": "SELECT id FROM shop_order WHERE idem_key = 'lab-1';",
+     "note": "처음 저장한 번호를 찾아서 처음과 같은 주문 번호로 응답해요.",
      "result": {
       "cols": [
        "id"
@@ -80,8 +80,8 @@
      }
     },
     {
-     "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-2', 1, 1)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
-     "note": "새 주문이 3번이에요. 2번은 못 넣은 주문이 뽑아 갔어요.",
+     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-2', 1, 1)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+     "note": "새 주문은 3번이에요. 2번은 저장하지 못한 두 번째 INSERT가 썼어요.",
      "result": {
       "cols": [
        "id"
@@ -93,11 +93,11 @@
       ]
      },
      "tables": {
-      "cafe_order": {
+      "shop_order": {
        "cols": [
         "id",
         "idem_key",
-        "menu_id",
+        "product_id",
         "qty"
        ],
        "rows": [
@@ -120,41 +120,41 @@
    ],
    "predict": {
     "after": 4,
-    "ask": "lab-1을 두 번 보냈고 표에는 한 건이에요. 이제 새 키 lab-2를 보내면 몇 번 주문이 될까요?",
+    "ask": "lab-1을 두 번 보냈고 테이블에는 한 건이 있어요. 이제 새 키 lab-2를 보내면 몇 번 주문이 될까요?",
     "options": [
      "2",
      "3"
     ],
     "answer": "3",
-    "expr": "SELECT id FROM cafe_order WHERE idem_key = 'lab-2'",
-    "why": "겹쳐서 못 넣은 주문도 번호는 하나 썼어요. 건너뛴 번호가 있어도 주문이 사라진 게 아니에요."
+    "expr": "SELECT id FROM shop_order WHERE idem_key = 'lab-2'",
+    "why": "저장하지 못한 두 번째 INSERT가 2번을 썼어요. 중간 번호가 비어도 주문이 사라진 것은 아니에요."
    },
    "again": {
-    "run": "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('lab-1', 1, 5)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+    "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 5)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
     "result": {
      "cols": [
       "id"
      ],
      "rows": []
     },
-    "ask": "마지막 화면에서 같은 키 lab-1로 다섯 잔을 보내면 lab-1의 qty는 얼마가 될까요?",
+    "ask": "마지막 화면에서 같은 키 lab-1로 다섯 개를 보내면 lab-1의 qty는 얼마가 될까요?",
     "options": [
      "2",
      "5",
      "7"
     ],
     "answer": "2",
-    "expr": "SELECT qty FROM cafe_order WHERE idem_key = 'lab-1'",
-    "why": "DO NOTHING은 있던 줄을 건드리지 않아요. 그래서 서버가 내용을 견줘 보고, 다르면 422로 알려 줘야 해요."
+    "expr": "SELECT qty FROM shop_order WHERE idem_key = 'lab-1'",
+    "why": "DO NOTHING은 기존 행을 고치지 않아요. 그래서 서버가 내용을 비교하고, 다르면 422로 응답해야 해요."
    }
   },
   {
    "scene": "code",
    "lang": "python",
    "slide": 25,
-   "name": "늘어나는 기다림",
-   "title": "네 번 보내는 동안 모두 몇 초를 쉴까?",
-   "why": "보낼 때마다 한도를 두 배로 늘리면 서버가 회복할 틈이 생겨요. 네 번 보내면 그 사이에 세 번 쉬어요.",
+   "name": "두 배씩 늘어나는 대기 한도",
+   "title": "네 번 보내는 동안 길면 몇 초를 기다릴까?",
+   "why": "기다리는 한도를 두 배씩 늘리면 바쁜 서버에 요청이 덜 쌓여요. 네 번 보내면 그 사이에 세 번 기다려요.",
    "code": [
     "wait = 1",
     "pauses = []",
@@ -162,7 +162,7 @@
     "pauses.append(wait); wait = wait * 2",
     "pauses.append(wait); wait = wait * 2"
    ],
-   "intro": "네 번 모두 503이 왔어요. 반복문을 한 바퀴씩 펼쳐 적었어요. pauses에는 쉬는 한도(초)를 모아요.",
+   "intro": "네 번 모두 503을 받은 상황이에요. 반복문을 한 번씩 풀어 적었고, pauses에는 기다리는 한도(초)를 모아요.",
    "steps": [
     {
      "line": 1,
@@ -186,7 +186,7 @@
        "value": "[]"
       }
      ],
-     "note": "쉬는 한도를 모을 리스트예요."
+     "note": "기다리는 한도를 모을 리스트예요."
     },
     {
      "line": 3,
@@ -200,7 +200,7 @@
        "value": "[1]"
       }
      ],
-     "note": "첫 번째가 503이에요. 1초까지 쉬고, 다음 한도를 2초로 늘려요."
+     "note": "첫 번째 응답이 503이에요. 1초까지 기다리고, 다음 한도를 2초로 늘려요."
     },
     {
      "line": 4,
@@ -214,7 +214,7 @@
        "value": "[1, 2]"
       }
      ],
-     "note": "두 번째도 503이에요. 2초까지 쉬고, 다음은 4초예요."
+     "note": "두 번째도 503이에요. 2초까지 기다리고, 다음 한도는 4초예요."
     },
     {
      "line": 5,
@@ -228,12 +228,12 @@
        "value": "[1, 2, 4]"
       }
      ],
-     "note": "세 번째도 503이에요. 4초까지 쉬고 네 번째를 보내요. 네 번째가 마지막이라 그 뒤에는 쉬지 않아요."
+     "note": "세 번째도 503이에요. 4초까지 기다렸다가 네 번째를 보내요. 네 번째가 마지막이라 그 뒤에는 기다리지 않아요."
     }
    ],
    "predict": {
     "after": 5,
-    "ask": "네 번째를 보낼 때까지 길면 모두 몇 초를 쉴까요?",
+    "ask": "네 번째 요청을 보낼 때까지 길면 모두 몇 초를 기다릴까요?",
     "options": [
      "3",
      "7",
@@ -241,7 +241,7 @@
     ],
     "answer": "7",
     "expr": "sum(pauses)",
-    "why": "1초, 2초, 4초를 더해 7초예요. 실제로는 random.uniform(0, wait)로 고르니 이보다 짧아요."
+    "why": "1초, 2초, 4초를 더해 7초예요. 실제로는 random.uniform(0, wait)로 정하므로 대개 이보다 짧아요."
    },
    "again": {
     "code": [
@@ -259,7 +259,7 @@
       "value": "[1, 2, 4, 5, 5]"
      }
     ],
-    "ask": "한도를 min(wait * 2, 5)로 늘리며 다섯 번 쉬면 pauses는 어떻게 될까요?",
+    "ask": "한도를 min(wait * 2, 5)로 늘리며 다섯 번 기다리면 pauses는 어떻게 될까요?",
     "options": [
      "[1, 2, 4, 5, 5]",
      "[1, 2, 4, 8, 16]",
@@ -267,7 +267,7 @@
     ],
     "answer": "[1, 2, 4, 5, 5]",
     "expr": "pauses",
-    "why": "두 배로 늘다가 5초를 넘으려는 순간부터 5초에 멈춰요. 여러 번 보낼 때 한없이 길어지는 것을 막아요."
+    "why": "두 배로 늘린 값이 5초보다 크면 5초를 써요. 여러 번 보내도 한도가 5초보다 길어지지 않아요."
    }
   },
   {
@@ -275,8 +275,8 @@
    "lang": "sql",
    "slide": 30,
    "name": "DO UPDATE",
-   "title": "또 실패하면 줄이 하나 더 생길까?",
-   "why": "DO UPDATE는 키가 겹치면 있던 줄을 고쳐요. excluded는 지금 넣으려던 값이에요.",
+   "title": "또 실패하면 행이 하나 더 생길까?",
+   "why": "DO UPDATE는 키가 겹치면 기존 행을 고쳐요. excluded는 이번에 넣으려던 값이에요.",
    "setup": [
     "CREATE TABLE dead_letter (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, idem_key TEXT NOT NULL UNIQUE, reason TEXT NOT NULL, tries INTEGER NOT NULL)"
    ],
@@ -291,11 +291,11 @@
      "rows": []
     }
    },
-   "intro": "끝까지 안 된 주문을 적는 표예요. 보기 쉽게 body와 resent_at 열은 뺐어요. 같은 주문이 네 번씩 두 차례 실패해요.",
+   "intro": "실패한 주문을 저장하는 테이블이에요. 보기 쉽게 body와 resent_at 열은 뺐어요. 같은 주문이 네 번씩 두 차례 실패해요.",
    "steps": [
     {
      "run": "INSERT INTO dead_letter (idem_key, reason, tries)\nVALUES ('k1-0001', '503', 4)\nON CONFLICT (idem_key) DO UPDATE\nSET reason = excluded.reason,\n    tries = dead_letter.tries + excluded.tries;",
-     "note": "처음 적는 키라서 그냥 넣었어요. 네 번 보냈다고 남았어요.",
+     "note": "처음 넣는 키라서 새 행으로 저장됐고, tries는 4예요.",
      "out": "INSERT 0 1",
      "tables": {
       "dead_letter": {
@@ -318,7 +318,7 @@
     },
     {
      "run": "INSERT INTO dead_letter (idem_key, reason, tries)\nVALUES ('k1-0001', 'timed out', 4)\nON CONFLICT (idem_key) DO UPDATE\nSET reason = excluded.reason,\n    tries = dead_letter.tries + excluded.tries;",
-     "note": "같은 키라 있던 줄을 고쳤어요. 이유는 새 값으로 바뀌고, 횟수는 있던 4에 새 4를 더했어요.",
+     "note": "같은 키가 있어서 기존 행을 고쳤어요. reason은 새 값으로 바뀌고, tries는 기존 4에 새 4를 더해 8이 됐어요.",
      "out": "INSERT 0 1",
      "tables": {
       "dead_letter": {
@@ -341,7 +341,7 @@
     },
     {
      "run": "SELECT count(*) FROM dead_letter;",
-     "note": "두 번 실패했지만 한 줄이에요.",
+     "note": "두 차례 실패했지만 행은 하나예요.",
      "result": {
       "cols": [
        "count"
@@ -356,15 +356,15 @@
    ],
    "predict": {
     "after": 2,
-    "ask": "같은 주문이 네 번 더 실패했어요. 같은 문장을 다시 돌리면 표에 몇 줄이 있고 tries는 얼마일까요?",
+    "ask": "같은 주문이 네 번 더 실패했어요. 같은 SQL을 다시 실행하면 테이블에는 몇 행이 있고 tries는 얼마일까요?",
     "options": [
-     "한 줄, 4",
-     "한 줄, 8",
-     "두 줄, 4와 4"
+     "한 행, 4",
+     "한 행, 8",
+     "두 행, 4와 4"
     ],
-    "answer": "한 줄, 8",
-    "expr": "SELECT CASE count(*) WHEN 1 THEN '한 줄, ' || max(tries) ELSE '두 줄, 4와 4' END FROM dead_letter",
-    "why": "키가 겹쳐서 있던 줄을 고쳤고, SET이 dead_letter.tries에 excluded.tries를 더하라고 적혀 있어요."
+    "answer": "한 행, 8",
+    "expr": "SELECT CASE count(*) WHEN 1 THEN '한 행, ' || max(tries) ELSE '두 행, 4와 4' END FROM dead_letter",
+    "why": "키가 겹쳐서 기존 행을 고쳤고, SET에서 dead_letter.tries와 excluded.tries를 더했어요."
    },
    "again": {
     "run": "INSERT INTO dead_letter (idem_key, reason, tries)\nVALUES ('k1-0001', '503', 4)\nON CONFLICT (idem_key) DO UPDATE\nSET tries = excluded.tries;",
@@ -387,7 +387,7 @@
       ]
      }
     },
-    "ask": "마지막 화면에서 SET을 tries = excluded.tries로만 적으면 이 줄은 어떻게 될까요?",
+    "ask": "마지막 화면에서 SET에 tries = excluded.tries만 적으면 이 행은 어떻게 될까요?",
     "options": [
      "503, 4",
      "timed out, 4",
@@ -395,7 +395,7 @@
     ],
     "answer": "timed out, 4",
     "expr": "SELECT reason || ', ' || tries FROM dead_letter",
-    "why": "SET에 적은 열만 바뀌어요. reason은 안 적었으니 그대로이고, tries는 더하지 않고 새 값 4로 바꿔요."
+    "why": "SET에 적은 열만 바뀌어요. reason은 적지 않아서 그대로이고, tries는 더하지 않고 새 값 4로 바뀌어요."
    }
   }
  ]

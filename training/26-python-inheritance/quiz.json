@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "복사해서 만든 두 클래스에서 `Dog`의 문구만 `사료를`로 고쳤어요. 무엇이 찍히나요?",
+          "q": "복사해서 만든 두 클래스에서 `Dog`의 문구만 `사료를`로 고쳤어요. 무엇이 출력되나요?",
           "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def eat(self):\n        print(f\"{self.name}가 사료를 먹어요\")\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n    def eat(self):\n        print(f\"{self.name}가 밥을 먹어요\")\nc = Cat(\"나비\")\nc.eat()",
           "choices": [
             "`나비가 사료를 먹어요`",
@@ -14,11 +14,11 @@
           ],
           "answer": 1,
           "notes": [
-            "`Dog`와 `Cat`은 따로 적은 클래스예요. `Dog`를 고쳐도 `Cat`은 그대로예요.",
+            "`Dog`와 `Cat`은 따로 적은 클래스라서 `Dog`를 고쳐도 `Cat`은 그대로예요.",
             "",
-            "`Cat`에도 `eat`가 적혀 있어서 오류 없이 불려요."
+            "`Cat`에도 `eat`가 적혀 있어서 오류 없이 실행돼요."
           ],
-          "explain": "복사한 코드는 서로 이어져 있지 않아요. 문구를 바꾸려면 `Cat`의 `eat`도 따로 고쳐야 해요.",
+          "explain": "`Cat`의 `eat`에는 `밥을`이 그대로 남아 있어요. 두 동물의 문구를 모두 바꾸려면 `Cat`의 `eat`도 따로 고쳐야 해요.",
           "page": 4,
           "verify": "py"
         },
@@ -32,11 +32,11 @@
           ],
           "answer": 2,
           "notes": [
-            "이름을 붙이는 일은 다른 동물과 같아서 `Animal`에게서 물려받아요.",
+            "이름을 저장하는 일은 다른 동물과 같아서 `Animal`에서 물려받아요.",
             "밥 먹는 문구도 다른 동물과 같아서 다시 적지 않아요.",
             ""
           ],
-          "explain": "자식 클래스에는 부모와 다른 점만 적어요. 오리는 우는 소리만 달라서 `speak`를 적어요.",
+          "explain": "자식 클래스에는 부모와 다른 점만 적어요. 오리는 우는 소리만 다르니 `speak`를 적어요.",
           "page": 5
         }
       ]
@@ -46,26 +46,26 @@
       "questions": [
         {
           "id": "c1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Cup:\n    size = \"M\"\n    def __init__(self, menu):\n        self.menu = menu\na = Cup(\"라테\")\nCup.size = \"L\"\nb = Cup(\"모카\")\nprint(a.size, b.size)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Notebook:\n    size = \"A5\"\n    def __init__(self, name):\n        self.name = name\na = Notebook(\"줄노트\")\nNotebook.size = \"A4\"\nb = Notebook(\"모눈노트\")\nprint(a.size, b.size)",
           "choices": [
-            "`L L`",
-            "`M L`",
-            "`M M`"
+            "`A4 A4`",
+            "`A5 A4`",
+            "`A5 A5`"
           ],
           "answer": 0,
           "notes": [
             "",
-            "`a`가 먼저 만들어졌어도 `size` 칸을 따로 들고 있지 않아요. 꺼낼 때마다 틀의 값을 봐요.",
-            "틀 이름으로 바꾼 값은 앞으로 만들 컵과 이미 만든 컵에 모두 보여요."
+            "`a`를 먼저 만들었어도 `a`에는 `size` 속성이 없어서, 조회할 때마다 클래스의 값을 읽어요.",
+            "클래스 이름으로 바꾼 값은 이미 만든 노트와 앞으로 만들 노트에 모두 적용돼요."
           ],
-          "explain": "`a`와 `b`에는 `size` 칸이 없어서 틀의 `Cup.size`를 같이 봐요. 만든 순서와 상관없이 지금 틀에 적힌 `L`이 나와요.",
+          "explain": "`a`와 `b`에는 `size` 속성이 없어서 클래스의 `Notebook.size`를 함께 읽어요. 객체를 만든 순서와 상관없이 지금 클래스에 있는 `A4`가 나와요.",
           "page": 7,
           "verify": "py"
         },
         {
           "id": "c2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "class Ticket:\n    sold = 5\n    def __init__(self, seat):\n        self.seat = seat\n        Ticket.sold = Ticket.sold + 1\ntickets = [Ticket(\"A1\"), Ticket(\"A2\"), Ticket(\"A3\"), Ticket(\"A4\")]\nprint(Ticket.sold)",
           "choices": [
             "`4`",
@@ -75,16 +75,16 @@
           "answer": 2,
           "notes": [
             "`sold`는 0이 아니라 5에서 시작해요.",
-            "표를 네 번 만들었으니 `__init__`도 네 번 불려요. 부를 때마다 1씩 더해요.",
+            "티켓을 네 장 만들면 `__init__`도 네 번 실행되고, 실행될 때마다 1을 더해요.",
             ""
           ],
-          "explain": "표를 만들 때마다 `__init__`이 불려서 틀의 `Ticket.sold`에 1을 더해요. 5에서 네 번 더해 9예요.",
+          "explain": "티켓을 만들 때마다 `__init__`이 실행돼서 클래스의 `Ticket.sold`에 1을 더해요. 5에서 시작해 1을 네 번 더하니 9예요.",
           "page": 8,
           "verify": "py"
         },
         {
           "id": "c3",
-          "q": "도서관 책을 클래스로 만들어요. `class Book:` 바로 아래에 클래스 변수로 두면 좋은 값은 무엇인가요?",
+          "q": "도서관 책을 `Book` 클래스로 만들어요. `class Book:` 바로 아래에 클래스 변수로 둘 값은 무엇인가요?",
           "choices": [
             "지금 책을 빌려 간 사람의 이름",
             "모든 책에 똑같은 하루 연체료",
@@ -92,11 +92,11 @@
           ],
           "answer": 1,
           "notes": [
-            "빌려 간 사람은 책마다 달라요. `self.이름`으로 책에 붙여요.",
+            "빌려 간 사람은 책마다 달라서 `self.이름`으로 책 객체에 저장해요.",
             "",
-            "빌려진 횟수도 책마다 따로 세야 해서 `self.이름`으로 붙여요."
+            "빌려진 횟수도 책마다 따로 세야 해서 `self.이름`으로 저장해요."
           ],
-          "explain": "모든 객체가 같은 값을 쓰면 틀에 하나만 적어요. 연체료를 바꿀 때도 `Book.fee = ...` 한 줄이면 돼요.",
+          "explain": "모든 책이 같은 값을 쓰니 클래스에 하나만 적어요. 연체료가 바뀌면 `Book.fee = ...` 한 줄만 실행하면 돼요.",
           "page": 9
         }
       ]
@@ -106,7 +106,7 @@
       "questions": [
         {
           "id": "i1",
-          "q": "고양이 클래스에는 `eat`만 다시 적었어요. 무엇이 찍히나요?",
+          "q": "고양이 클래스에는 `eat`만 다시 적었어요. 무엇이 출력되나요?",
           "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def eat(self):\n        print(f\"{self.name}가 밥을 먹어요\")\n    def speak(self):\n        print(f\"{self.name}가 소리를 내요\")\nclass Cat(Animal):\n    def eat(self):\n        print(f\"{self.name}가 생선을 먹어요\")\nc = Cat(\"나비\")\nc.speak()",
           "choices": [
             "`나비가 생선을 먹어요`",
@@ -115,35 +115,35 @@
           ],
           "answer": 1,
           "notes": [
-            "부른 메서드는 `eat`가 아니라 `speak`예요.",
+            "호출한 메서드는 `eat`가 아니라 `speak`예요.",
             "",
             "`Cat`에 없는 메서드는 부모인 `Animal`에서 찾아요."
           ],
-          "explain": "파이썬은 `Cat`에서 `speak`를 먼저 찾고, 없어서 `Animal`로 올라가요. 덮어쓴 메서드는 `eat` 하나예요.",
+          "explain": "파이썬은 `Cat`에서 `speak`를 먼저 찾고, 없어서 `Animal`에서 찾아요. `Cat`에서 재정의한 메서드는 `eat` 하나예요.",
           "page": 12,
           "verify": "py"
         },
         {
           "id": "i2",
-          "q": "`Animal`의 `eat`는 `초코가 밥을 먹어요`를 찍어요. `Dog`를 아래처럼 만들고 `d.eat()`를 부르면 무엇이 나오나요?",
+          "q": "`Animal`의 `eat`는 `초코가 밥을 먹어요`를 출력해요. `Dog`를 아래처럼 만들고 `d.eat()`를 호출하면 무엇이 나오나요?",
           "code": "class Dog(Animal):\n    def eat(self):\n        print(f\"{self.name}가 꼬리를 흔들어요\")\n        super().eat()\nd = Dog(\"초코\")\nd.eat()",
           "choices": [
-            "꼬리 줄이 먼저, 밥 줄이 다음에 나와요",
-            "밥 줄이 먼저, 꼬리 줄이 다음에 나와요",
-            "꼬리 줄만 나오고 밥 줄은 안 나와요"
+            "꼬리 문구가 먼저, 밥 문구가 나중에 나와요",
+            "밥 문구가 먼저, 꼬리 문구가 나중에 나와요",
+            "꼬리 문구만 나오고 밥 문구는 나오지 않아요"
           ],
           "answer": 0,
           "notes": [
             "",
             "`super().eat()`를 적은 자리에서 부모의 `eat`가 실행돼요. 여기서는 둘째 줄이에요.",
-            "덮어쓴 메서드 안에서 `super().eat()`로 부모 것을 불러서 밥 줄도 나와요."
+            "재정의한 메서드 안에서 `super().eat()`로 부모의 메서드를 호출하니 밥 문구도 나와요."
           ],
-          "explain": "메서드 안의 줄은 위에서부터 실행돼요. 자기 줄을 먼저 찍고, 그다음 `super().eat()`가 부모의 줄을 찍어요.",
+          "explain": "메서드 안의 줄은 위에서부터 실행돼요. 그래서 `Dog`의 `print`가 먼저 실행되고, 그다음 `super().eat()`로 부모의 `eat`가 실행돼요.",
           "page": 13
         },
         {
           "id": "i3",
-          "q": "`Dog`와 `Cat`은 `Animal`의 자식이에요. 아래 코드는 무엇을 찍나요?",
+          "q": "`Dog`와 `Cat`은 `Animal`의 자식이에요. 아래 코드는 무엇을 출력하나요?",
           "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\nclass Dog(Animal):\n    pass\nclass Cat(Animal):\n    pass\nanimals = [Dog(\"초코\"), Cat(\"나비\"), Dog(\"보리\"), Animal(\"하마\")]\nprint(len([x for x in animals if isinstance(x, Animal)]))",
           "choices": [
             "`1`",
@@ -152,11 +152,11 @@
           ],
           "answer": 2,
           "notes": [
-            "`Animal`로 바로 만든 하마만 세지 않아요. 자식 클래스로 만든 객체도 `True`예요.",
-            "2는 `isinstance(x, Dog)`로 물었을 때의 개수예요.",
+            "`Animal`로 바로 만든 하마뿐 아니라 자식 클래스로 만든 객체도 `True`예요.",
+            "2는 `isinstance(x, Dog)`로 확인했을 때의 개수예요.",
             ""
           ],
-          "explain": "`isinstance(x, Animal)`은 `Animal`이나 그 자식으로 만든 객체면 `True`예요. 개 둘, 고양이, 하마가 모두 세어져요.",
+          "explain": "`isinstance(x, Animal)`은 `Animal`이나 그 자식으로 만든 객체면 `True`예요. 개 두 마리와 고양이, 하마를 모두 세니 4예요.",
           "page": 16,
           "verify": "py"
         }
@@ -167,7 +167,7 @@
       "questions": [
         {
           "id": "k1",
-          "q": "노트북에서 셀을 이 순서로 실행했어요. 마지막 줄은 무엇을 찍나요?",
+          "q": "노트북에서 셀을 이 순서로 실행했어요. 마지막 줄은 무엇을 출력하나요?",
           "code": "# [1]\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def eat(self):\n        print(f\"{self.name}가 밥을 먹어요\")\n# [2]\nclass Dog(Animal):\n    pass\nd = Dog(\"초코\")\n# [3] 문구만 고친 셀\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def eat(self):\n        print(f\"{self.name}가 사료를 먹어요\")\n# [4]\nd.eat()",
           "choices": [
             "`초코가 밥을 먹어요`",
@@ -178,27 +178,27 @@
           "notes": [
             "",
             "`[2]`의 `Dog`는 고치기 전 `Animal`을 물려받았어요. `[2]`를 다시 실행해야 바뀌어요.",
-            "`Animal`을 다시 만들어도 `d`는 그대로 남아 있어서 `eat`를 부를 수 있어요."
+            "`Animal`을 다시 만들어도 `d`는 그대로 남아 있어서 `eat`를 호출할 수 있어요."
           ],
-          "explain": "`[3]`은 이름이 같은 새 `Animal`을 만들어요. 이미 만든 `Dog`와 `d`는 옛 `Animal`을 계속 써요. 부모를 고쳤으면 아래 셀도 차례로 다시 실행해요.",
+          "explain": "`[3]`은 이름이 같은 새 `Animal`을 만들어요. 이미 만든 `Dog`와 `d`는 고치기 전의 `Animal`을 계속 써요. 부모를 고쳤으면 아래 셀도 차례로 다시 실행해요.",
           "page": 18,
           "verify": "py"
         },
         {
           "id": "k2",
-          "q": "음료 클래스 `Drink`를 물려받기 알맞은 것은 무엇인가요?",
+          "q": "상품 클래스 `Product`를 물려받기 알맞은 것은 무엇인가요?",
           "choices": [
-            "`class Cafe(Drink)`: 음료를 파는 카페",
-            "`class Latte(Drink)`: 우유를 넣은 라테",
-            "`class Cup(Drink)`: 음료를 담는 컵"
+            "`class Shop(Product)`: 상품을 파는 쇼핑몰",
+            "`class Notebook(Product)`: 종이 크기가 정해진 노트",
+            "`class Cart(Product)`: 상품을 담는 장바구니"
           ],
           "answer": 1,
           "notes": [
-            "카페는 음료의 한 종류가 아니에요. 음료 리스트를 들고 있는 클래스로 따로 만들어요.",
+            "쇼핑몰은 상품의 한 종류가 아니에요. 클래스를 따로 만들고 상품 리스트를 속성으로 저장해요.",
             "",
-            "컵은 음료의 한 종류가 아니라 음료를 담는 물건이에요."
+            "장바구니는 상품을 담아 두는 곳이라 상품의 한 종류로 볼 수 없어요."
           ],
-          "explain": "\"라테는 음료의 한 종류예요\"가 자연스러우니 상속해요. 한 종류가 아니면 클래스를 따로 만들어요.",
+          "explain": "노트는 상품의 한 종류라서 `Product`를 물려받아요. 한 종류가 아니면 상속하지 않고 클래스를 따로 만들어요.",
           "page": 19
         }
       ]
@@ -208,42 +208,42 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`Card`의 `__init__`은 `name`과 `stamps` 칸을 붙여요. 자식 `VipCard`의 `__init__`에 `self.level = level`만 적고 `add()`를 부르니 `AttributeError: 'VipCard' object has no attribute 'stamps'`가 났어요. 어디를 고칠까요?",
+          "q": "`Member`의 `__init__`은 `name`과 `points` 속성을 저장해요. 자식 `VipMember`의 `__init__`에 `self.level = level`만 적고 `add()`를 호출하니 `AttributeError: 'VipMember' object has no attribute 'points'`가 났어요. 어디를 고칠까요?",
           "choices": [
-            "`VipCard`의 `__init__` 첫 줄에 `super().__init__(name)`을 적어요",
-            "`Card`의 `add` 첫 줄에 `self.stamps = 0`을 적어요",
-            "`VipCard`에 `self.stamps + 2`를 하는 `add`를 새로 적어요"
+            "`VipMember`의 `__init__` 첫 줄에 `super().__init__(name)`을 적어요",
+            "`Member`의 `add` 첫 줄에 `self.points = 0`을 적어요",
+            "`VipMember`에 2점씩 적립하는 `add`를 새로 적어요"
           ],
           "answer": 0,
           "notes": [
             "",
-            "오류는 사라져요. 하지만 `add()`를 부를 때마다 0에서 다시 시작해서 도장이 쌓이지 않아요.",
-            "새로 적은 `add`도 `self.stamps`를 읽어서 같은 오류가 나요."
+            "오류는 사라지지만, `add()`를 호출할 때마다 0에서 다시 시작해서 점수가 쌓이지 않아요.",
+            "새로 적은 `add`도 `self.points`를 읽어서 같은 오류가 나요."
           ],
-          "explain": "자식에 `__init__`을 새로 적으면 부모의 `__init__`은 저절로 불리지 않아요. `super().__init__(name)`을 불러야 `name`과 `stamps` 칸이 붙어요.",
+          "explain": "자식에 `__init__`을 새로 적으면 부모의 `__init__`은 자동으로 실행되지 않아요. `super().__init__(name)`을 호출해야 `name`과 `points` 속성이 생겨요.",
           "page": 20
         },
         {
           "id": "e2",
           "q": "부모 `Animal`의 `__init__`은 `self, name`을 받아요. 자식 `Dog`의 `__init__`에 `super().__init__()`이라고만 적고 `Dog(\"초코\", \"푸들\")`을 실행하면 어떻게 되나요?",
           "choices": [
-            "`name` 칸이 없는 개가 만들어져요",
-            "`name`이 모자라서 `TypeError`가 나요",
-            "`초코`가 저절로 넘어가 잘 만들어져요"
+            "`name` 속성이 없는 개가 만들어져요",
+            "`name`이 빠져서 `TypeError`가 나요",
+            "`초코`가 자동으로 넘어가 잘 만들어져요"
           ],
           "answer": 1,
           "notes": [
-            "칸이 없는 채로 넘어가지 않아요. 부모의 `__init__`을 부르는 줄에서 멈춰요.",
+            "부모의 `__init__`을 호출하는 줄에서 오류가 나서 개 객체가 만들어지지 않아요.",
             "",
-            "저절로 들어가는 것은 `self`뿐이에요. `name`은 괄호에 직접 적어야 해요."
+            "자동으로 들어가는 값은 `self`뿐이라 `name`은 괄호에 직접 적어야 해요."
           ],
-          "explain": "`super()`로 부를 때 `self`는 파이썬이 넣어 주지만 나머지는 우리가 넣어요. `super().__init__(name)`으로 적어요.",
+          "explain": "`super()`로 호출할 때 `self`는 파이썬이 넣어 주지만 나머지 인자는 직접 넣어야 해요. `super().__init__(name)`으로 고쳐요.",
           "page": 21
         },
         {
           "id": "e3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Card:\n    goal = 10\n    def up(self):\n        self.goal = self.goal + 5\na = Card()\nb = Card()\na.up()\na.up()\nprint(a.goal, b.goal, Card.goal)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Member:\n    goal = 10\n    def up(self):\n        self.goal = self.goal + 5\na = Member()\nb = Member()\na.up()\na.up()\nprint(a.goal, b.goal, Member.goal)",
           "choices": [
             "`20 20 20`",
             "`15 10 10`",
@@ -251,11 +251,11 @@
           ],
           "answer": 2,
           "notes": [
-            "`self.goal = ...`은 `a`에만 칸을 붙여요. `b`와 틀의 값은 그대로예요.",
-            "두 번째 `up()`은 틀의 10이 아니라 `a`에 붙은 15에서 시작해요.",
+            "`self.goal = ...`은 `a`에만 속성을 만들어요. `b`와 클래스의 값은 그대로예요.",
+            "두 번째 `up()`은 클래스의 10이 아니라 `a`에 저장된 15에서 시작해요.",
             ""
           ],
-          "explain": "첫 `up()`은 틀의 10을 읽어 `a`에 15를 붙이고, 두 번째는 그 15를 20으로 바꿔요. 모든 카드의 목표를 바꾸려면 `Card.goal = ...`로 적어요.",
+          "explain": "첫 번째 `up()`은 클래스의 10을 읽어 `a`에 15를 저장하고, 두 번째 `up()`은 `a`의 15를 읽어 20으로 바꿔요. 모든 회원의 목표를 바꾸려면 `Member.goal = ...`로 적어요.",
           "page": 24,
           "verify": "py"
         }
@@ -266,27 +266,27 @@
       "questions": [
         {
           "id": "p1",
-          "q": "VIP 카드의 `add`를 아래처럼 만들었어요. 무엇이 찍히나요?",
-          "code": "class Card:\n    goal = 8\n    def __init__(self, name):\n        self.name = name\n        self.stamps = 0\n    def add(self):\n        self.stamps = self.stamps + 1\n    def __str__(self):\n        return f\"{self.name}: {Card.goal - self.stamps}개 남음\"\nclass VipCard(Card):\n    def add(self):\n        super().add()\n        super().add()\nkim = Card(\"kim\")\nlee = VipCard(\"lee\")\nkim.add()\nlee.add()\nlee.add()\nprint(lee)",
+          "q": "VIP 회원의 `add`를 아래처럼 만들었어요. 무엇이 출력되나요?",
+          "code": "class Member:\n    goal = 8\n    def __init__(self, name):\n        self.name = name\n        self.points = 0\n    def add(self):\n        self.points = self.points + 1\n    def __str__(self):\n        return f\"{self.name}: {Member.goal - self.points}점 남음\"\nclass VipMember(Member):\n    def add(self):\n        super().add()\n        super().add()\nkim = Member(\"kim\")\nlee = VipMember(\"lee\")\nkim.add()\nlee.add()\nlee.add()\nprint(lee)",
           "choices": [
-            "`lee: 6개 남음`",
-            "`lee: 4개 남음`",
-            "`lee: 3개 남음`"
+            "`lee: 6점 남음`",
+            "`lee: 4점 남음`",
+            "`lee: 3점 남음`"
           ],
           "answer": 1,
           "notes": [
-            "`VipCard`의 `add`는 부모의 `add`를 두 번 불러요. 한 번에 2개씩 쌓여요.",
+            "`VipMember`의 `add`는 부모의 `add`를 두 번 호출해서 한 번에 2점씩 쌓여요.",
             "",
-            "`kim`에게 찍은 도장은 `lee`에게 더해지지 않아요. `stamps`는 카드마다 따로 있어요."
+            "`points`는 회원마다 따로 있어서 `kim`에게 적립한 점수는 `lee`에게 더해지지 않아요."
           ],
-          "explain": "`lee.add()` 한 번에 도장이 2개 쌓여요. 두 번 불러 4개가 되고, 목표 8개에서 4개가 남아요.",
+          "explain": "`lee.add()` 한 번에 2점이 쌓이니 두 번 호출하면 4점이고, 목표 8점까지 4점이 남아요.",
           "page": 26,
           "verify": "py"
         },
         {
           "id": "p2",
-          "q": "미니 붕어빵의 묶음 개수를 모두 더하려고 해요. 무엇이 찍히나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\nclass MiniBread(Bread):\n    def __init__(self, flavor, price, qty):\n        super().__init__(flavor, price)\n        self.qty = qty\nmenu = [Bread(\"팥\", 1000), MiniBread(\"팥\", 300, 5), MiniBread(\"치즈\", 400, 8)]\nprint(sum([m.qty for m in menu if isinstance(m, MiniBread)]))",
+          "q": "묶음 상품의 묶음 개수를 모두 더하는 코드예요. 무엇이 출력되나요?",
+          "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\nclass BundleProduct(Product):\n    def __init__(self, name, price, qty):\n        super().__init__(name, price)\n        self.qty = qty\nproducts = [Product(\"연필\", 1000), BundleProduct(\"연필\", 300, 5), BundleProduct(\"자\", 400, 8)]\nprint(sum([product.qty for product in products if isinstance(product, BundleProduct)]))",
           "choices": [
             "`13`",
             "`5`",
@@ -295,10 +295,10 @@
           "answer": 0,
           "notes": [
             "",
-            "미니 붕어빵은 두 개예요. 묶음 개수 5와 8을 모두 더해요.",
-            "보통 붕어빵에는 `qty` 칸이 없어요. 하지만 `if`가 미니 붕어빵만 골라서 `qty`를 꺼내니 오류가 나지 않아요."
+            "5는 첫 번째 묶음 상품의 개수예요. 두 번째 묶음 상품의 8도 더해야 해요.",
+            "일반 상품에는 `qty` 속성이 없지만, `if`로 묶음 상품만 골라 `qty`를 읽기 때문에 오류가 나지 않아요."
           ],
-          "explain": "`isinstance(m, MiniBread)`가 `True`인 붕어빵은 두 개예요. 5와 8을 더해 13이에요.",
+          "explain": "`isinstance(product, BundleProduct)`가 `True`인 상품은 두 개예요. 5와 8을 더해 13이에요.",
           "page": 28,
           "verify": "py"
         }

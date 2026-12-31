@@ -1,0 +1,5 @@
+$ uv run try_copy.py
+base    {'mail': True, 'kinds': ['주문 접수', '할인 소식']}
+same    {'mail': True, 'kinds': ['주문 접수', '할인 소식']}
+shallow {'mail': False, 'kinds': ['주문 접수', '할인 소식']}
+deep    {'mail': True, 'kinds': ['주문 접수']}

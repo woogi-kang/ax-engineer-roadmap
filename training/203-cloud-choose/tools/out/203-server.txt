@@ -1,0 +1,18 @@
+$ python3 quote.py plan-server.json
+동아리 모집 신청 서비스, 서버 한 대로 직접
+
+[AWS]
+t3.micro: 730 시간 x $0.013 = $9.49
+gp3: 10 GB·월 x $0.0912 = $0.91
+공인 IPv4: 730 시간 x $0.005 = $3.65
+S3 Standard: 20 GB·월 x $0.025 = $0.50
+합계 $14.55
+
+[GCP]
+e2-micro: 730 시간 x $0.010745715 = $7.84
+Balanced PD: 10 GB·월 x $0.13 = $1.30
+외부 IPv4: 730 시간 x $0.005 = $3.65
+Cloud Storage Standard: 20 GB·월 x $0.023 = $0.46
+합계 $13.25
+
+단가 확인한 날 2026-12-28, 서울 (ap-northeast-2, asia-northeast3)

@@ -1,0 +1,125 @@
+/* 강의 화면의 틀(components/ReadingFrame.tsx): 짙은 띠, 과목 목차, 글, 이 글의 차례 */
+html:has(.rd) { --top-h: 52px; }
+body:has(.rd) > .top { display: none; }
+body:has(.rd) .shell { padding-top: var(--top-h); }
+.main:has(.rd) { width: 100%; padding: 0; }
+/* 강의 화면은 이전, 다음 강의로 끝나요 */
+body:has(.rd) .ft { display: none; }
+
+/* 강의 띠 */
+.rd-bar { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; gap: var(--sp-2); height: 52px; padding: 0 var(--sp-6); background: var(--bar-bg); color: var(--bar-ink); }
+.rd-home { display: flex; align-items: center; min-height: 44px; }
+.rd-home span { width: 36px; height: 20px; background: url("/brand/header-bar.svg") center / contain no-repeat; }
+.rd-crumb { flex: 1; min-width: 0; margin-left: var(--sp-2); white-space: nowrap; display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-ui); color: var(--bar-mute); }
+.rd-crumb :is(a, svg) { flex: none; }
+.rd-crumb svg { width: 14px; height: 14px; }
+.rd-crumb a:hover { color: var(--bar-ink); }
+.rd-crumb b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-semibold); color: var(--bar-ink); }
+.rd-mini { display: none; }
+.rd-go { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+.rd-go a { display: flex; align-items: center; height: 32px; padding: 0 var(--sp-3); border-radius: var(--r-b); background: var(--bar-btn); font-size: var(--fs-ui); font-weight: var(--fw-medium); white-space: nowrap; }
+.rd-go a:hover { background: var(--pri); color: var(--pri-ink); }
+.rd-go svg { display: none; }
+.rd-bar :focus-visible { outline-color: var(--bar-ink); }
+
+/* 세 칸: 과목 목차, 글, 이 글의 차례 */
+.rd { display: grid; grid-template-columns: minmax(0, 1fr); }
+.rd-main { width: min(var(--rd-w, var(--w-read)), 100% - 40px); margin-inline: auto; padding: var(--sp-6) 0 48px; min-width: 0; }
+.rd-side, .rd-toc { display: none; }
+
+@media (min-width: 961px) {
+  .rd { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+  .rd-side { display: block; }
+  .rd-main { padding-block: 48px 72px; }
+}
+@media (min-width: 1280px) {
+  .rd { grid-template-columns: var(--side-w) minmax(0, 1fr) 214px; }
+  .rd-toc { display: block; }
+}
+
+/* 탭이 있는 강의(/chapters/, /extras/)는 넓은 칸을 써요. 코드와 표, 실습이 눌리지 않게요.
+   노트북에서는 글 폭이 먼저라서, 1400px보다 좁으면 이 글의 차례를 접어요. */
+.rd:has(#panel-lesson) { --rd-w: var(--w-wide); }
+@media (min-width: 961px) {
+  .rd:has(#panel-lesson) > .rd-main { width: min(var(--rd-w), 100% - 64px); }
+}
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .rd:has(#panel-lesson) { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+  .rd:has(#panel-lesson) > .rd-toc { display: none; }
+}
+
+/* 과목 목차 */
+.rd-side { position: sticky; top: var(--top-h); align-self: start; height: calc(100vh - var(--top-h)); height: calc(100dvh - var(--top-h)); overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-8) var(--sp-4) 48px; border-right: 1px solid var(--line); font-size: var(--fs-ui); }
+.rd-course { display: flex; align-items: center; gap: 10px; padding: 0 var(--sp-3); margin-bottom: var(--sp-4); }
+.rd-course b { flex: 1; min-width: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.5; }
+.rd-side small { flex: none; font-size: var(--fs-ui); font-weight: var(--fw-regular); color: var(--mute); }
+.rd-side ul { list-style: none; margin: 0; padding: 0; }
+.rd-side li a { display: block; margin-bottom: 2px; padding: 9px var(--sp-3); border-radius: var(--r-b); line-height: 22px; color: var(--sub); }
+.rd-side details li a { padding-left: var(--sp-4); }
+.rd-side li a:hover { background: var(--hover); }
+.rd-side li a[aria-current] { background: var(--ac-s); color: var(--ac); font-weight: var(--fw-semibold); }
+.rd-side summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-b); font-size: var(--fs-body); font-weight: var(--fw-semibold); cursor: pointer; }
+.rd-side summary:hover { background: var(--hover); }
+.rd-side summary span { flex: 1; min-width: 0; line-height: 1.4; }
+.rd-side summary svg { width: 16px; height: 16px; flex: none; color: var(--mute); transform: rotate(-90deg); transition: transform var(--t-fast); }
+.rd-side details[open] > summary svg { transform: none; }
+
+/* 선 그림을 쓰는 과정(AX 엔지니어링): 이름을 한 단계 작게 적고, 아래에 실무 과제를 따로 묶어요 */
+.rd-course > svg { flex: none; width: 26px; height: 26px; color: var(--ac); }
+.rd-course:has(> svg) { margin-bottom: 14px; }
+.rd-course:has(> svg) b { font-size: var(--fs-title); }
+.rd-more > b { display: block; margin: var(--sp-5) 0 6px var(--sp-3); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.5; color: var(--mute); }
+.rd-more li a { margin: 0; }
+
+/* 이 글의 차례 */
+.rd-toc { padding: 60px var(--sp-6) 0 0; }
+.rd-toc nav { position: sticky; top: calc(var(--top-h) + 60px); max-height: calc(100vh - var(--top-h) - 80px); overflow-y: auto; display: grid; padding-bottom: var(--sp-6); font-size: var(--fs-ui); line-height: 22px; }
+.rd-toc b { margin-bottom: 10px; font-weight: var(--fw-semibold); }
+.rd-toc a { padding: 6px 0; color: var(--mute); }
+.rd-toc a.sub { padding-left: var(--sp-3); }
+.rd-toc a:hover { color: var(--ink); }
+.rd-toc a[aria-current] { color: var(--ac); font-weight: var(--fw-semibold); }
+
+/* 글 끝의 다음 강의: 그림과 이름, 이어서 보기 */
+.pn-next { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+.pn-next .pn-go { display: flex; align-items: center; gap: var(--sp-4); }
+.pn-next .pn-go > svg:first-child { flex: none; border-radius: var(--r-b); background: var(--surface-subtle); }
+.pn-next .pn-go > span { flex: 1; min-width: 0; }
+.pn-next small { display: block; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--mute); }
+.pn-next b { display: block; font-size: 20px; line-height: 1.4; }
+.pn-next .pn-go:hover b { color: var(--ac); }
+.pn-next .btn { font-style: normal; }
+.pn-next .pn-go > svg:last-child { display: none; width: 22px; height: 22px; flex: none; }
+.pn-back { display: none; }
+@media (max-width: 960px) {
+  .pn-back { display: flex; align-items: center; min-height: 44px; margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+}
+@media (max-width: 720px) {
+  .pn-next b { font-size: var(--fs-lede); }
+  .pn-next .pn-go .btn { display: none; }
+  .pn-next .pn-go > svg:last-child { display: block; }
+}
+
+/* 강의 제목 */
+.rd-head { --mark-size: 52px; display: flex; align-items: center; gap: var(--sp-4); }
+.rd-head h1 { min-width: 0; line-height: 1.3; }
+.rd-lede { margin-top: var(--sp-3); }
+
+@media (max-width: 960px) {
+  /* 휴대폰에서는 과목과 순서, 목록, 다음 강의만 둬요. 이전 강의는 글 끝에 있어요. */
+  .rd-bar { gap: 14px; padding: 0 var(--sp-4); }
+  .rd-home span { width: 32px; height: 18px; }
+  .rd-crumb, .rd-go .rd-prev { display: none; }
+  .rd-mini { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-semibold); }
+  .rd-go { gap: 0; margin-right: -12px; }
+  .rd-go a { height: 44px; padding: 0 7px; background: none; color: var(--bar-mute); }
+  .rd-go a:hover { background: none; color: var(--bar-ink); }
+  .rd-go .rd-next { padding: 0 12px 0 7px; color: var(--bar-ink); }
+  .rd-go .rd-next svg { display: block; width: 20px; height: 20px; }
+  .rd-go .rd-next .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rd-head { --mark-size: 40px; gap: var(--sp-3); }
+  .rd-head h1 { font-size: var(--fs-num); }
+}
+@media (max-width: 720px) {
+  .rd-bar { position: absolute; }
+}

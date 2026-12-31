@@ -1,0 +1,15 @@
+[project]
+name = "review-job"
+version = "0.1.0"
+description = "우리 문구 리뷰 분류"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.168.3",
+    "httpx2>=2.18.1",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

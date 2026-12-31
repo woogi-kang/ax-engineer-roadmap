@@ -1,0 +1,224 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "205-fastapi-concurrency/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 FastAPI 서버에 요청을 보내 받은 결과예요.",
+ "cells": [
+  {
+   "id": "three",
+   "page": 3,
+   "part": "응답 시간을 재서 원인 찾기",
+   "title": "async def에서 1초를 기다리면 요청이 차례로 밀려요",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 응답  200  1.0초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "요청이 하나면 1초예요."
+    },
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees",
+     "out": [
+      "1번째 응답  200  1.0초",
+      "2번째 응답  200  2.0초",
+      "3번째 응답  200  3.0초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "세 개를 동시에 보내면 세 번째 응답은 3초예요."
+    },
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees /products",
+     "out": [
+      "1번째 응답  200  1.0초",
+      "2번째 응답  200  2.0초",
+      "3번째 응답  200  3.0초",
+      "/products  200  2.94초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "배송비와 상관없는 상품 목록도 3초 가까이 걸려요."
+    }
+   ]
+  },
+  {
+   "id": "remove",
+   "page": 5,
+   "part": "응답 시간을 재서 원인 찾기",
+   "title": "async를 지운 뒤 같은 요청 보내기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees /products",
+     "out": [
+      "1번째 응답  200  1.0초",
+      "2번째 응답  200  1.0초",
+      "3번째 응답  200  1.0초",
+      "/products  200  0.02초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "세 요청 모두 1초이고 상품 목록은 바로 열려요."
+    }
+   ]
+  },
+  {
+   "id": "forty",
+   "page": 8,
+   "part": "동시 처리와 병렬 처리의 차이",
+   "title": "요청 40개와 50개 비교하기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 40 /delivery-fees",
+     "out": [
+      "가장 빠른 응답  200  1.0초",
+      "가장 늦은 응답  200  1.0초"
+     ],
+     "cwd": "~/shop-api"
+    },
+    {
+     "cmd": "uv run ask.py 50 /delivery-fees",
+     "out": [
+      "가장 빠른 응답  200  1.0초",
+      "가장 늦은 응답  200  1.9초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "41번째부터는 앞의 40개가 끝나야 시작해요."
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "page": 12,
+   "part": "택배사 서버에 배송비 요청하기",
+   "title": "await로 세 곳에 차례로 요청하기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 응답  200  3.0초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "세 곳에 1초씩, 모두 3초예요."
+    },
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees /products",
+     "out": [
+      "1번째 응답  200  3.0초",
+      "2번째 응답  200  3.0초",
+      "3번째 응답  200  3.0초",
+      "/products  200  0.02초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "상품 목록은 바로 열리지만 배송비는 그대로 3초예요."
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "page": 13,
+   "part": "세 곳에 동시에 요청하기",
+   "title": "gather로 세 곳에 동시에 요청하기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 응답  200  1.0초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "3초가 1초로 줄었어요."
+    },
+    {
+     "cmd": "curl localhost:8000/delivery-fees",
+     "out": [
+      "[{\"company\":\"빠른배송\",\"fee\":3500},{\"company\":\"동네배송\",\"fee\":3000},{\"company\":\"새벽배송\",\"fee\":2500}]"
+     ],
+     "cwd": "~/shop-api",
+     "note": "gather에 적은 순서대로 나와요."
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "page": 18,
+   "part": "세 곳에 동시에 요청하기",
+   "title": "새벽배송 응답이 10초 걸릴 때",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 응답  500  5.0초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "제한 시간을 정하기 전이에요. 5초 뒤에 500이 와요."
+    },
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 응답  200  2.0초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "timeout=2와 except를 추가한 뒤예요."
+    },
+    {
+     "cmd": "curl localhost:8000/delivery-fees",
+     "out": [
+      "[{\"company\":\"빠른배송\",\"fee\":3500},{\"company\":\"동네배송\",\"fee\":3000}]"
+     ],
+     "cwd": "~/shop-api",
+     "note": "응답한 두 곳의 배송비만 나와요."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "page": 22,
+   "part": "계산을 프로세스로 나누기",
+   "title": "차례로, 스레드, 프로세스로 같은 계산하기",
+   "steps": [
+    {
+     "cmd": "uv run compare.py",
+     "out": [
+      "차례로       3.320초",
+      "스레드 4개   3.480초",
+      "프로세스 4개 0.969초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "지점마다 2천만 건을 더해요. 프로세스로 나눴을 때만 짧아졌어요."
+    },
+    {
+     "cmd": "uv run compare.py 1000",
+     "out": [
+      "차례로       0.000초",
+      "스레드 4개   0.002초",
+      "프로세스 4개 0.072초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "지점마다 1,000건만 더하면 프로세스로 나눈 쪽이 가장 느려요."
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "page": 24,
+   "part": "계산을 프로세스로 나누기",
+   "title": "매출을 프로세스로 나눠 계산하면서 상품 목록 열기",
+   "steps": [
+    {
+     "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /products",
+     "out": [
+      "1번째 응답  200  1.6초",
+      "/products  200  0.02초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "매출을 계산하는 동안에도 상품 목록이 바로 열려요."
+    },
+    {
+     "cmd": "curl localhost:8000/reports/sales",
+     "out": [
+      "{\"detail\":\"Not authenticated\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "관리자만 요청할 수 있어서 토큰이 없으면 401이에요."
+    }
+   ]
+  }
+ ]
+}

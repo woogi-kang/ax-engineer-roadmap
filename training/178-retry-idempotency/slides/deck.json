@@ -53,7 +53,7 @@
       "start": "cover"
     },
     "lost": {
-      "description": "답만 잃어버린 주문",
+      "description": "응답이 오지 않은 주문",
       "start": "story"
     },
     "conflict": {
@@ -65,15 +65,15 @@
       "start": "key"
     },
     "again": {
-      "description": "기다렸다 다시 하기",
+      "description": "기다렸다 다시 보내기",
       "start": "post"
     },
     "dead": {
-      "description": "끝까지 안 된 주문 모으기",
+      "description": "실패한 주문 모아 두기",
       "start": "dead"
     },
     "real": {
-      "description": "실제 앱에서는",
+      "description": "실제 서비스에서 쓸 때",
       "start": "real"
     },
     "trouble": {

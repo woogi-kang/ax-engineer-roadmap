@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T10:00:00Z"
+  },
+  "lists": "js",
+  "title": "테스트부터 배포까지 자동으로",
+  "order": [
+    "cover",
+    "toc",
+    "tidy",
+    "leak",
+    "knew",
+    "map",
+    "file",
+    "steps",
+    "first",
+    "missing",
+    "services",
+    "ready",
+    "sql",
+    "key",
+    "green",
+    "red",
+    "read",
+    "block",
+    "loop",
+    "job",
+    "dockerfile",
+    "tags",
+    "perm",
+    "public",
+    "compose",
+    "up",
+    "back",
+    "tables",
+    "more",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "테스트 없이 병합한 PR",
+      "start": "tidy"
+    },
+    "p2": {
+      "description": "워크플로 파일 작성하기",
+      "start": "file"
+    },
+    "p3": {
+      "description": "러너에 테스트 환경 만들기",
+      "start": "services"
+    },
+    "p4": {
+      "description": "실패한 PR의 병합 막기",
+      "start": "red"
+    },
+    "p5": {
+      "description": "통과한 코드로 이미지 만들기",
+      "start": "job"
+    },
+    "p6": {
+      "description": "이미지 실행하고 되돌리기",
+      "start": "compose"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

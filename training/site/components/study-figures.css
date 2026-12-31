@@ -1,5 +1,5 @@
 /* 수업 안의 작은 비교 그림: 지체상금률, 담당자 시간, 재전송 순서 */
-.fg { margin: var(--sp-6) 0; max-width: var(--w-text); }
+.fg { margin: var(--sp-6) 0; max-width: var(--w-read); }
 .fg > figcaption { margin-bottom: var(--sp-3); font-weight: var(--fw-semibold); }
 .fg-note { margin-top: var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
 
@@ -12,7 +12,6 @@
 .fg-track i + i { border-left: 2px solid var(--bg); }
 .fg-track .q { background: var(--mute); }
 .fg-track .bad { background: var(--err); }
-.fg-limit { position: absolute; inset-block: -6px; width: 2px; background: var(--ink); }
 
 /* 요청과 응답 순서 */
 .fg-seq { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-10); max-width: none; }
@@ -33,7 +32,6 @@
   .fg-seq { grid-template-columns: minmax(0, 1fr); }
 }
 
-.fg .fg-none { background: none; border: 1px dashed var(--line2); }
 
 /* 사고 시간선 */
 .fg-time ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 2fr 1.4fr 1fr; border-top: 4px solid var(--rt-1); }

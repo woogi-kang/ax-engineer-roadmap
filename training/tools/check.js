@@ -21,7 +21,7 @@ td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical
 aside{display:none}
 </style></head><body>`;
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   let files = fs.readdirSync(dir).filter(f => f.endsWith('.html'));
   if (only.length) files = files.filter(f => only.includes(f.replace('.html', '')));

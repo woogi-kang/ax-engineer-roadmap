@@ -1,0 +1,6 @@
+$ docker run --rm cafe-api
+ValidationError: 2 validation errors for Settings
+dsn
+  Field required [type=missing, input_value={}, input_type=dict]
+secret_key
+  Field required [type=missing, input_value={}, input_type=dict]

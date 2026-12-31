@@ -1,35 +1,35 @@
 """Runs every command of the deck "React와 Next.js에 붙이기" (FastAPI 9강) for real and saves tools/out/res.json.
 
-    bash tools/setup.sh        # once: cafe-api, my-cafe, next-cafe in $WORK
+    bash tools/setup.sh        # once: shop-api, my-shop, next-shop in $WORK
     python3 tools/demo.py
 
-- cafe-api: main.py is s136 (start) or s137 (end) of 131's cafe-api-steps, or a variant of them made here for one error
+- shop-api: main.py is s136 (start) or s137 (end) of 131's shop-api-steps, or a variant of them made here for one error
   scene. The database is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234, database
-  shop_demo). s136's cafe.sql is loaded again at the start of a scene (it DROPS menus and orders), so ids start at 1.
-- my-cafe: the Vite project setup.sh made. vite.config.ts and src/ are swapped per scene; `npm run dev` serves 5173.
-- next-cafe: the Next.js project setup.sh made. data/menus.ts is swapped; `npm run dev` serves 3000.
+  shop_demo). s136's shop.sql is loaded again at the start of a scene (it DROPS products and orders), so ids start at 1.
+- my-shop: the Vite project setup.sh made. vite.config.ts and src/ are swapped per scene; `npm run dev` serves 5173.
+- next-shop: the Next.js project setup.sh made. data/products.ts is swapped; `npm run dev` serves 3000.
 - The servers and curl run in pseudo terminals: fastapi-cli prints its level bar (▕) only on a terminal and falls back to
   "INFO:     ..." when its output is a file. Paths under $WORK are written as /Users/haneul.
 - API_PORT, VITE_PORT, NEXT_PORT and PG_PORT change the real ports; the saved text still says 8000, 5173, 3000 and 5432.
 - What Chrome shows (the CORS message, the screens) is drawn by gen.py from these outputs.
-Also runs `npx tsc -p tsconfig.app.json --noEmit` and `npm run build` on my-cafe's last shape and `npx tsc --noEmit` on
-next-cafe's last shape, and saves their output.
-  env: WORK (/tmp/l137), UV, UV_PYTHON, CAFE_REPO (a repo made by make_repo.sh)
+Also runs `npx tsc -p tsconfig.app.json --noEmit` and `npm run build` on my-shop's last shape and `npx tsc --noEmit` on
+next-shop's last shape, and saves their output.
+  env: WORK (/tmp/l137), UV, UV_PYTHON, SHOP_REPO (a repo made by make_repo.sh)
 """
 import fcntl, json, os, pty, re, select, shutil, signal, struct, subprocess, tempfile, termios, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FRONT = os.path.join(HERE, "front")
 WORK = os.environ.get("WORK", "/tmp/l137")
-API, CAFE, NEXT = (os.path.join(WORK, n) for n in ("cafe-api", "my-cafe", "next-cafe"))
+API, SHOP, NEXT = (os.path.join(WORK, n) for n in ("shop-api", "my-shop", "next-shop"))
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT, VITE_PORT, NEXT_PORT, PG_PORT = (os.environ.get(k, v) for k, v in (("API_PORT", "8000"), ("VITE_PORT", "5173"), ("NEXT_PORT", "3000"), ("PG_PORT", "5432")))
 PORTS = [("8000", API_PORT), ("5173", VITE_PORT), ("3000", NEXT_PORT)]
 PG = os.environ.get("PG_CONTAINER", "my-pg")
-BACKBONE = os.environ.get("CAFE_REPO")
+BACKBONE = os.environ.get("SHOP_REPO")
 if not BACKBONE:
     BACKBONE = os.path.join(tempfile.mkdtemp(prefix="l137-"), "steps")
-    subprocess.run(["bash", os.path.join(HERE, "..", "..", "131-fastapi-first", "tools", "cafe-api-steps", "make_repo.sh"), BACKBONE], check=True, capture_output=True)
+    subprocess.run(["bash", os.path.join(HERE, "..", "..", "131-fastapi-first", "tools", "shop-api-steps", "make_repo.sh"), BACKBONE], check=True, capture_output=True)
 HOME = "/Users/haneul"
 ENV = {**os.environ, "NO_COLOR": "1", "NEXT_TELEMETRY_DISABLED": "1", "TERM": "xterm-256color"}
 for k in ("CI", "FORCE_COLOR"):
@@ -45,7 +45,7 @@ def git_show(ref):
     return subprocess.run(["git", "-C", BACKBONE, "show", ref], capture_output=True, text=True, check=True).stdout
 
 
-S136, S137, SQL = git_show("s136:main.py"), git_show("s137:main.py"), git_show("s136:cafe.sql")
+S136, S137, SQL = git_show("s136:main.py"), git_show("s137:main.py"), git_show("s136:shop.sql")
 CORS_BLOCK = """app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -63,8 +63,8 @@ MAIN = {
     "bottom": S137.replace("\n" + CORS_BLOCK, "") + "\n\n" + CORS_BLOCK,
 }
 assert MAIN["bottom"].count("add_middleware") == 1 and MAIN["slash"] != S137
-VITE_92 = open(os.path.join(HERE, "..", "start", "my-cafe", "vite.config.ts")).read()
-VITE_END = open(os.path.join(FRONT, "end", "my-cafe", "vite.config.ts")).read()
+VITE_92 = open(os.path.join(HERE, "..", "start", "my-shop", "vite.config.ts")).read()
+VITE_END = open(os.path.join(FRONT, "end", "my-shop", "vite.config.ts")).read()
 
 
 def clean(s):
@@ -119,8 +119,8 @@ def sh(cmd, cwd=API):
 
 
 def reset_db():
-    open(os.path.join(API, "cafe.sql"), "w").write(SQL)
-    subprocess.run(f"docker exec -i {PG} psql -q -U postgres -d shop_demo < cafe.sql", shell=True, cwd=API, env=ENV, check=True, capture_output=True)
+    open(os.path.join(API, "shop.sql"), "w").write(SQL)
+    subprocess.run(f"docker exec -i {PG} psql -q -U postgres -d shop_demo < shop.sql", shell=True, cwd=API, env=ENV, check=True, capture_output=True)
 
 
 def port_open(port):
@@ -199,8 +199,8 @@ def fastapi(variant):
 
 
 def vite(config):
-    open(os.path.join(CAFE, "vite.config.ts"), "w").write(real(config))
-    return Proc("vite", "npm run dev" + ("" if VITE_PORT == "5173" else f" -- --port {VITE_PORT} --strictPort"), CAFE, VITE_PORT)
+    open(os.path.join(SHOP, "vite.config.ts"), "w").write(real(config))
+    return Proc("vite", "npm run dev" + ("" if VITE_PORT == "5173" else f" -- --port {VITE_PORT} --strictPort"), SHOP, VITE_PORT)
 
 
 def run(name, steps, procs):
@@ -229,10 +229,10 @@ def main():
         "node": sh("node -v"), "packages": sh(f"{UV} run python -c \"import fastapi,pydantic,starlette,uvicorn,psycopg;"
                                               "print(fastapi.__version__,pydantic.VERSION,starlette.__version__,uvicorn.__version__,psycopg.__version__)\""),
         "fastapi_cli": sh(f"{UV} run fastapi --version"),
-        "vite": json.load(open(os.path.join(CAFE, "node_modules/vite/package.json")))["version"],
-        "react": json.load(open(os.path.join(CAFE, "node_modules/react/package.json")))["version"],
-        "tailwind": json.load(open(os.path.join(CAFE, "node_modules/tailwindcss/package.json")))["version"],
-        "typescript_vite": json.load(open(os.path.join(CAFE, "node_modules/typescript/package.json")))["version"],
+        "vite": json.load(open(os.path.join(SHOP, "node_modules/vite/package.json")))["version"],
+        "react": json.load(open(os.path.join(SHOP, "node_modules/react/package.json")))["version"],
+        "tailwind": json.load(open(os.path.join(SHOP, "node_modules/tailwindcss/package.json")))["version"],
+        "typescript_vite": json.load(open(os.path.join(SHOP, "node_modules/typescript/package.json")))["version"],
         "next": json.load(open(os.path.join(NEXT, "node_modules/next/package.json")))["version"],
         "typescript_next": json.load(open(os.path.join(NEXT, "node_modules/typescript/package.json")))["version"],
         "postgres": subprocess.run(["docker", "exec", PG, "psql", "-U", "postgres", "-d", "shop_demo", "-tAc", "SHOW server_version"],
@@ -245,24 +245,24 @@ def main():
     reset_db()
     api = fastapi("s136")
     RES["scenes"]["api_start_136"] = api.first
-    run("why", ["curl -i localhost:8000/menus " + origin("http://localhost:5173")], [api])
+    run("why", ["curl -i localhost:8000/products " + origin("http://localhost:5173")], [api])
 
     # ---- 2. path 1, Vite proxy (the server is still s136). First 92's proxy (no rewrite), then the rewrite.
     v = vite(VITE_92)
     RES["scenes"]["vite_start"] = v.first
-    run("e_rewrite", ["curl -i localhost:5173/api/menus"], [api, v])
+    run("e_rewrite", ["curl -i localhost:5173/api/products"], [api, v])
 
     def to_end():
-        open(os.path.join(CAFE, "vite.config.ts"), "w").write(real(VITE_END))
+        open(os.path.join(SHOP, "vite.config.ts"), "w").write(real(VITE_END))
         time.sleep(2.5)
         return "vite.config.ts: rewrite"
-    run("proxy", [to_end, "curl localhost:5173/api/menus", "curl -i localhost:5173/api/menus"], [api, v])
+    run("proxy", [to_end, "curl localhost:5173/api/products", "curl -i localhost:5173/api/products"], [api, v])
 
     # ---- 2b. Next.js, while the server is still s136 (no CORS): the server component asks FastAPI. No Origin, no check.
     nx = Proc("next", "npm run dev" + ("" if NEXT_PORT == "3000" else f" -- -p {NEXT_PORT}"), NEXT, NEXT_PORT)
     RES["scenes"]["next_start"] = nx.first
-    run("next", ["curl -s localhost:3000/menu | grep -o \"녹차\"",
-                 "curl -s localhost:3000/menu | grep -o \"아메리카노\""], [api, v, nx])
+    run("next", ["curl -s localhost:3000/products | grep -o \"가위\"",
+                 "curl -s localhost:3000/products | grep -o \"스프링노트\""], [api, v, nx])
 
     # ---- 3. path 2, CORSMiddleware: save s137 over s136 while the server runs (fastapi dev reloads)
     def to_137():
@@ -270,36 +270,36 @@ def main():
         api.started(2)
         return "main.py: s137"
     run("cors", [to_137,
-                 "curl -i localhost:8000/menus " + origin("http://localhost:5173"),
-                 "curl -i localhost:8000/menus " + origin("http://localhost:3000"),
-                 "curl -i localhost:8000/menus",
+                 "curl -i localhost:8000/products " + origin("http://localhost:5173"),
+                 "curl -i localhost:8000/products " + origin("http://localhost:3000"),
+                 "curl -i localhost:8000/products",
                  "curl -i -X OPTIONS localhost:8000/orders " + origin("http://localhost:5173")
                  + " -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'",
                  "curl -i -X OPTIONS localhost:8000/orders " + origin("http://localhost:3000")
                  + " -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'",
-                 "curl -i -X POST localhost:8000/orders " + origin("http://localhost:5173") + " " + J + "'{\"menuId\": 1, \"qty\": 1}'",
-                 "curl -i localhost:8000/menus " + origin("http://127.0.0.1:5173"),
+                 "curl -i -X POST localhost:8000/orders " + origin("http://localhost:5173") + " " + J + "'{\"productId\": 1, \"qty\": 1}'",
+                 "curl -i localhost:8000/products " + origin("http://127.0.0.1:5173"),
                  ], [api, v, nx])
 
-    # ---- 4. orders through the proxy (what MenuCard's fetch sends)
+    # ---- 4. orders through the proxy (what ProductCard's fetch sends)
     reset_db()
-    run("order", ["curl -i -X POST localhost:5173/api/orders " + J + "'{\"menuId\": 1, \"qty\": 1}'",
-                  "curl -i -X POST localhost:5173/api/orders " + J + "'{\"menuId\": 2, \"qty\": 1}'",
-                  "curl -i -X POST localhost:5173/api/orders -d '{\"menuId\": 1, \"qty\": 1}'",
-                  "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: text/plain;charset=UTF-8\" -d '{\"menuId\": 1, \"qty\": 1}'",
+    run("order", ["curl -i -X POST localhost:5173/api/orders " + J + "'{\"productId\": 1, \"qty\": 1}'",
+                  "curl -i -X POST localhost:5173/api/orders " + J + "'{\"productId\": 2, \"qty\": 1}'",
+                  "curl -i -X POST localhost:5173/api/orders -d '{\"productId\": 1, \"qty\": 1}'",
+                  "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: text/plain;charset=UTF-8\" -d '{\"productId\": 1, \"qty\": 1}'",
                   "curl localhost:5173/api/orders"], [api, v, nx])
 
     # ---- 6. real situations (one database for the three, the way a class runs them in a row)
     reset_db()
-    run("x_yuja", ["curl -i -X POST localhost:8000/menus " + J + "'{\"name\": \"유자차\", \"price\": 5200}'",
-                   "curl localhost:5173/api/menus"], [api, v, nx])
-    run("x_latte", ["curl -i -X PUT localhost:8000/menus/2 " + J + "'{\"name\": \"라떼\", \"price\": 5000, \"soldOut\": false}'",
-                    "curl localhost:5173/api/menus",
-                    "curl -i -X POST localhost:5173/api/orders " + J + "'{\"menuId\": 2, \"qty\": 1}'",
-                    "curl -i -X POST localhost:5173/api/orders " + J + "'{\"menuId\": 5, \"qty\": 1}'",
+    run("x_eraser", ["curl -i -X POST localhost:8000/products " + J + "'{\"name\": \"지우개\", \"price\": 5200}'",
+                   "curl localhost:5173/api/products"], [api, v, nx])
+    run("x_pen", ["curl -i -X PUT localhost:8000/products/2 " + J + "'{\"name\": \"볼펜\", \"price\": 5000, \"soldOut\": false}'",
+                    "curl localhost:5173/api/products",
+                    "curl -i -X POST localhost:5173/api/orders " + J + "'{\"productId\": 2, \"qty\": 1}'",
+                    "curl -i -X POST localhost:5173/api/orders " + J + "'{\"productId\": 5, \"qty\": 1}'",
                     "curl localhost:8000/orders"], [api, v, nx])
-    run("x_stale", ["curl -X PUT localhost:8000/menus/2 " + J + "'{\"name\": \"라떼\", \"price\": 5000, \"soldOut\": true}'",
-                    "curl -i -X POST localhost:5173/api/orders " + J + "'{\"menuId\": 2, \"qty\": 1}'",
+    run("x_stale", ["curl -X PUT localhost:8000/products/2 " + J + "'{\"name\": \"볼펜\", \"price\": 5000, \"soldOut\": true}'",
+                    "curl -i -X POST localhost:5173/api/orders " + J + "'{\"productId\": 2, \"qty\": 1}'",
                     "curl localhost:8000/orders"], [api, v, nx])
 
     # ---- 7. errors on the server side: trailing slash, the middleware at the bottom
@@ -307,24 +307,24 @@ def main():
     for variant in ("slash", "bottom"):
         reset_db()
         a2 = fastapi(variant)
-        run("e_" + variant, ["curl -i localhost:8000/menus " + origin("http://localhost:5173")], [a2])
+        run("e_" + variant, ["curl -i localhost:8000/products " + origin("http://localhost:5173")], [a2])
         a2.stop()
 
     # ---- 8. FastAPI off: Vite proxy, Next server, curl
-    run("e_off", ["curl -i localhost:5173/api/menus",
-                  "curl localhost:8000/menus",
-                  "curl -s -o /dev/null -w \"%{http_code}\\n\" localhost:3000/menu"], [v, nx])
+    run("e_off", ["curl -i localhost:5173/api/products",
+                  "curl localhost:8000/products",
+                  "curl -s -o /dev/null -w \"%{http_code}\\n\" localhost:3000/products"], [v, nx])
     RES["scenes"]["vite_stop"] = v.stop()
     RES["scenes"]["next_stop"] = nx.stop()
     open(os.path.join(API, "main.py"), "w").write(real(S137))
 
     # ---- type checks and build of the last shapes (no servers)
-    RES["checks"]["my_cafe_tsc"] = sh("npx tsc -p tsconfig.app.json --noEmit; echo exit=$?", CAFE)
-    RES["checks"]["my_cafe_build"] = sh("npm run build; echo exit=$?", CAFE)
+    RES["checks"]["my_shop_tsc"] = sh("npx tsc -p tsconfig.app.json --noEmit; echo exit=$?", SHOP)
+    RES["checks"]["my_shop_build"] = sh("npm run build; echo exit=$?", SHOP)
     RES["checks"]["next_tsc"] = sh("npx tsc --noEmit; echo exit=$?", NEXT)
-    for rel in ("vite.config.ts", "src/components/MenuList.tsx", "src/components/MenuCard.tsx"):
-        RES["files"]["my-cafe/" + rel] = open(os.path.join(FRONT, "end", "my-cafe", rel)).read()
-    RES["files"]["next-cafe/data/menus.ts"] = open(os.path.join(FRONT, "end", "next-cafe", "data", "menus.ts")).read()
+    for rel in ("vite.config.ts", "src/components/ProductList.tsx", "src/components/ProductCard.tsx"):
+        RES["files"]["my-shop/" + rel] = open(os.path.join(FRONT, "end", "my-shop", rel)).read()
+    RES["files"]["next-shop/data/products.ts"] = open(os.path.join(FRONT, "end", "next-shop", "data", "products.ts")).read()
 
     RES["main"] = MAIN
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
@@ -334,8 +334,8 @@ def main():
 
 if __name__ == "__main__":
     # the projects get the deck's last shapes before the run (the scenes swap only vite.config.ts and main.py)
-    shutil.copytree(os.path.join(FRONT, "end", "my-cafe"), CAFE, dirs_exist_ok=True)
-    open(os.path.join(NEXT, "data", "menus.ts"), "w").write(real(open(os.path.join(FRONT, "end", "next-cafe", "data", "menus.ts")).read()))
+    shutil.copytree(os.path.join(FRONT, "end", "my-shop"), SHOP, dirs_exist_ok=True)
+    open(os.path.join(NEXT, "data", "products.ts"), "w").write(real(open(os.path.join(FRONT, "end", "next-shop", "data", "products.ts")).read()))
     try:
         main()
     finally:

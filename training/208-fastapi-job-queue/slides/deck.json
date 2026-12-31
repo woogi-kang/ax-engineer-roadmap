@@ -1,0 +1,97 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T07:30:00Z"
+  },
+  "lists": "js",
+  "title": "오래 걸리는 일 맡기기",
+  "order": [
+    "cover",
+    "toc",
+    "wait",
+    "receipt",
+    "line",
+    "bg",
+    "lost",
+    "memory",
+    "early",
+    "enough",
+    "idea",
+    "hand",
+    "jobs",
+    "add",
+    "peek",
+    "worker",
+    "four",
+    "work",
+    "zero",
+    "failed",
+    "accept",
+    "report",
+    "post",
+    "poll",
+    "die",
+    "back",
+    "count",
+    "twice",
+    "key",
+    "two",
+    "gap",
+    "tests",
+    "mutate",
+    "tools",
+    "left",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "응답이 3초 걸리는 주문",
+      "start": "wait"
+    },
+    "p2": {
+      "description": "응답한 뒤에 메일 보내기",
+      "start": "bg"
+    },
+    "p3": {
+      "description": "Redis에 작업 저장하기",
+      "start": "idea"
+    },
+    "p4": {
+      "description": "작업자로 하나씩 처리하기",
+      "start": "worker"
+    },
+    "p5": {
+      "description": "202로 접수하고 상태 알려 주기",
+      "start": "accept"
+    },
+    "p6": {
+      "description": "작업자가 강제 종료됐을 때",
+      "start": "die"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "two"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

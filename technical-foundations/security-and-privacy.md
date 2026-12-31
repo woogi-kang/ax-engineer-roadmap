@@ -77,7 +77,7 @@ Claude Enterprise inference hooks는 실행 전 정책 판정을 적용하는 �
 ### 신뢰 경계·AI 게이트웨이와 샌드박스 격리 계층
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["사용자·외부 문서<br/>(비신뢰 영역)"] --> GW["AI 게이트웨이 (신뢰 경계)<br/>• 한국어 PII 5종 마스킹<br/>• 프롬프트 인젝션 탐지<br/>• 추론·텔레메트리 이중 송출 차단<br/>• RBAC 캐시 격리"]
     GW -->|"차단·보류"| AUD["감사 로그 (audit_logs)"]
     GW -->|"통과"| RT["모델·에이전트 런타임<br/>(샌드박스 격리)"]

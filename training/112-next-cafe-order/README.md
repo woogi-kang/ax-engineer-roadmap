@@ -49,15 +49,29 @@
 
 ## 핵심 개념
 
-```
-브라우저                                        Next 서버
-/menu?q=카      ─ URL(15강) ─────────────────▶  menu/page.tsx: getMenus()로 읽고 q로 거르기
-[−] 2잔 [+]     ─ Zustand cart(16강), 브라우저에만
-/cart [주문하기] ─ placeOrder(FormData) ─────▶  cart/actions.ts: JSON.parse, zod, addOrder
-                ◀─ { message, orderId } ────    data/orders.json에 한 줄 더하기
-  sendOrder: orderId가 있으면 clear()
-/orders         ─ useQuery 5초마다 GET ─────▶  /api/orders: getOrders()  (17강)
-/admin/orders   ─ useMutation PATCH ────────▶  /api/orders/1: updateOrderStatus()  (18강)
+```mermaid
+flowchart TB
+    subgraph B["브라우저"]
+        M["/menu?q=카<br/>주소에 검색어 (15강)"]
+        C["/cart 주문하기<br/>Zustand cart (16강)<br/>sendOrder"]
+        O["/orders<br/>useQuery 5초마다"]
+        A["/admin/orders<br/>useMutation"]
+    end
+    subgraph S["Next 서버"]
+        P["menu/page.tsx<br/>getMenus()로 읽고<br/>q로 거르기"]
+        T["cart/actions.ts<br/>JSON.parse, zod,<br/>addOrder"]
+        G["/api/orders<br/>getOrders() (17강)"]
+        U["/api/orders/1<br/>updateOrderStatus()<br/>(18강)"]
+    end
+    D[("data/orders.json")]
+    M -->|"q=카"| P
+    C -->|"placeOrder<br/>(FormData)"| T
+    O -->|"GET"| G
+    A -->|"PATCH"| U
+    T -->|"한 줄 더하기"| D
+    G -->|"읽기"| D
+    U -->|"상태 고치기"| D
+    class C,T hot
 ```
 
 **새로 쓰는 코드는 두 파일이에요.** 18강과 19강의 끝 모양을 비교하면 `app/cart/actions.ts`와 `components/OrderForm.tsx`가 새로 생기고, `app/cart/page.tsx`에는 `<OrderForm />` 두 줄만 더해져요. 끝에서 `CartList`에 빼기 버튼을 달아요. 나머지는 11~18강에서 만든 것을 그대로 불러요.

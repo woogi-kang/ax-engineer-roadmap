@@ -1,0 +1,5 @@
+$ aws ec2 terminate-instances --instance-ids i-8e0aeb66a734b4cd0 --query 'TerminatingInstances[0].CurrentState.Name' --output text
+shutting-down
+$ aws ec2 describe-volumes --query 'Volumes[].[VolumeId,Size,State]' --output text
+$ aws ec2 describe-addresses --query 'Addresses[].[PublicIp,AllocationId]' --output text
+127.48.49.125	eipalloc-04ac4bc2acde19509

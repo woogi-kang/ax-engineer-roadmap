@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "모델 호출이 실패할 때",
+  "order": [
+    "cover",
+    "toc",
+    "rush",
+    "limits",
+    "map",
+    "errors",
+    "split",
+    "credit",
+    "slow",
+    "timeout",
+    "loop",
+    "same",
+    "mixed",
+    "after",
+    "ends",
+    "layers",
+    "sweep",
+    "sem",
+    "pace",
+    "tokens",
+    "two00",
+    "read",
+    "longer",
+    "store",
+    "resume",
+    "done",
+    "race",
+    "reserve",
+    "settle",
+    "field",
+    "choose",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "한꺼번에 보낸 300건",
+      "start": "rush"
+    },
+    "p2": {
+      "description": "실패를 나누고 제한 시간 정하기",
+      "start": "errors"
+    },
+    "p3": {
+      "description": "간격을 늘려 다시 보내기",
+      "start": "loop"
+    },
+    "p4": {
+      "description": "한도에 맞춰 보내기",
+      "start": "sweep"
+    },
+    "p5": {
+      "description": "200을 확인하고 하나씩 저장하기",
+      "start": "two00"
+    },
+    "p6": {
+      "description": "고객별 하루 한도와 실무 기준",
+      "start": "race"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

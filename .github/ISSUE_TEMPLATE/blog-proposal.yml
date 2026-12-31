@@ -1,0 +1,55 @@
+name: Blog post proposal
+description: axroadmap.com 블로그에 올릴 글감을 제안합니다. / Propose a post for the axroadmap.com blog (posts are in Korean).
+title: "[Blog] "
+labels:
+  - blog
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 분류 / Category
+      options:
+        - 뉴스 / News
+        - 팁 / Tip
+        - 후기 / Hands-on review
+    validations:
+      required: true
+  - type: textarea
+    id: topic
+    attributes:
+      label: 어떤 글인가요? / What is the post about?
+      description: 읽는 사람이 무엇을 알게 되거나 할 수 있게 되는지 두세 문장으로 적어 주세요. / In two or three sentences, say what readers will learn or be able to do.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 근거 / Evidence
+      description: 뉴스는 공식 발표 링크, 팁은 실행한 환경, 후기는 써 본 버전과 기간을 적어 주세요. / For news, link the official announcement. For a tip, give the environment you ran it in. For a review, give the version and how long you used it.
+    validations:
+      required: true
+  - type: dropdown
+    id: writer
+    attributes:
+      label: 누가 쓰나요? / Who writes it?
+      options:
+        - 직접 쓰고 싶습니다 / I want to write it
+        - 주제만 제안합니다 / I am only suggesting the topic
+    validations:
+      required: true
+  - type: textarea
+    id: interest
+    attributes:
+      label: 이해관계 / Interests
+      description: 다루는 회사·제품과의 관계나 제공받은 것이 있으면 적어 주세요. 없으면 "없음"으로 적습니다. / Disclose any relationship with the company or product, and anything you received. Write "none" if there is none.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 확인 / Confirm
+      options:
+        - label: 회사·고객·동료의 비공개 정보가 없습니다. / It contains no confidential information about a company, customer, or colleague.
+          required: true
+        - label: 글을 쓰게 되면 MIT 라이선스로 공개하는 데 동의합니다. / If I write it, I agree to publish it under the MIT License.
+          required: true

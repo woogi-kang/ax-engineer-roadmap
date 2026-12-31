@@ -1427,19 +1427,18 @@ P4 = {12: {"%s, %s, %s": 'id="s3"', "…%s": 'id="s4"'}, 22: {"member_id, course
 html_, g = ed("e-enr", "main.py", L[4:], 96, 200, 1110, fs=20, start=5, marks={k - 4: v for k, v in P4.items()})
 o.append(html_)
 o.append(ed_spot(g, 14, 4, 1, bar=GR))
-o.append(ed_spot(g, 8, 1, 2, bar=GR))
+o.append(ed_spot(g, 6, 1, 2, bar=GR))
 o.append(ed_spot(g, 18, 1, 3, bar=GR))
 o.append(lspot_off(4))
 NX = 1240
-notes_ = [("① 수강료 꺼내기", "fetchone()으로 강좌 한 줄을 받고 row[\"fee\"]로 수강료를 꺼내요. 5번 강좌면 60000이에요.", 1),
-          ("② 번호는 SQL이 정해요", "가장 큰 enrollment_id + 1을 6강의 서브쿼리로 구해요.", 2),
-          ("③ %s 네 개, 값 네 개", "member_id, course_id, MONTH, fee가 순서대로 들어가요.", 3)]
-yy = 214
-for hd_, body_, od in notes_:
-    o += side(NX, yy, 584, hd_, body_, GR, od, 28, 24)
-    yy += 190
-o.append(p(f"position:absolute;left:{NX}px;top:{yy + 10}px;width:584px;font-size:23px;line-height:1.55;color:{GRAY}", "누가 무엇을 신청하는지는 맨 위 MEMBER_ID와 COURSE_ID에 적어 둬요. 두 값을 바꿔 실행하면 다른 신청이 들어가요.", bi("rise", 4)))
-W("enroll", o, "수강 신청을 넣는 enroll 함수를 만들어요. enroll 함수는 회원 번호와 강좌 번호를 받아서 신청 표에 한 줄을 넣어요. 첫 번째로 할 일은 신청한 강좌의 수강료 꺼내기예요. 수강료를 코드에 손으로 적으면 강좌마다 틀리기 쉽고, 값이 바뀔 때마다 고쳐야 해요. 그래서 courses 표에서 그 강좌 번호의 fee를 SELECT하고, fetchone()으로 한 줄을 받아요. dict_row를 썼으니 row[\"fee\"]로 수강료를 꺼내요. 두 번째로, enrollments 표는 번호를 직접 적어야 해요. 그래서 VALUES 첫 칸에 6강에서 배운 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. 세 번째로 INSERT의 퍼센트 s 네 개에 회원 번호, 강좌 번호, 달, 수강료가 순서대로 들어가요. 누가 무엇을 신청하는지는 맨 위 MEMBER_ID와 COURSE_ID에 적어 둬요. 두 값을 바꿔 실행하면 다른 신청이 들어가요.")
+o += side(NX, 206, 584, "① 수강료 꺼내기", "fetchone()으로 강좌 한 줄을 받고 row[\"fee\"]로 수강료를 꺼내요. 5번 강좌면 60000이에요.", GR, 1, 28, 24)
+o += side(NX, 368, 584, "② 번호는 PostgreSQL이 만들어요", "INSERT에 enrollment_id를 적지 않아요. 치기 전에 README의 <b>처음으로 돌리기</b>로 번호 열을 IDENTITY로 바꿔요.", GR, 2, 28, 24)
+IDL = ["ALTER TABLE enrollments", "  ALTER COLUMN enrollment_id", "  ADD GENERATED ALWAYS AS IDENTITY", "  (START WITH 188);"]
+assert " ".join(l.strip() for l in IDL) == C("identity") + ";"
+o.append(code("idsql", NX, 540, 584, [e(l) for l in IDL], fs=23, attrs=bi("rise", 2), pad=20, lh=1.4)[0])
+o += side(NX, 740, 584, "③ %s 네 개, 값 네 개", "member_id, course_id, MONTH, fee가 순서대로 들어가요.", GR, 3, 28, 24)
+o.append(p(f"position:absolute;left:{NX}px;top:880px;width:584px;font-size:23px;line-height:1.55;color:{GRAY}", "누가 무엇을 신청하는지는 맨 위 MEMBER_ID와 COURSE_ID에 적어 둬요. 두 값을 바꿔 실행하면 다른 신청이 들어가요.", bi("rise", 4)))
+W("enroll", o, "수강 신청을 넣는 enroll 함수를 만들어요. enroll 함수는 회원 번호와 강좌 번호를 받아서 신청 표에 한 줄을 넣어요. 첫 번째로 할 일은 신청한 강좌의 수강료 꺼내기예요. 수강료를 코드에 손으로 적으면 강좌마다 틀리기 쉽고, 값이 바뀔 때마다 고쳐야 해요. 그래서 courses 표에서 그 강좌 번호의 fee를 SELECT하고, fetchone()으로 한 줄을 받아요. dict_row를 썼으니 row[\"fee\"]로 수강료를 꺼내요. 두 번째로, INSERT에 enrollment_id가 없어요. 번호는 PostgreSQL이 만들어요. sports.sql의 enrollments 표는 번호를 직접 적는 표라서, 코드를 치기 전에 README의 처음으로 돌리기로 sports.sql을 다시 넣고 번호 열을 2강에서 배운 IDENTITY로 바꿔요. 187번까지 있으니 188번부터 시작해요. SELECT MAX로 가장 큰 번호를 구해서 1을 더하면, 두 명이 동시에 신청할 때 둘 다 188번을 받아서 한 명은 중복 키 오류가 나요. 실제로 재현한 결과는 README 실습 4에 있어요. 세 번째로 INSERT의 퍼센트 s 네 개에 회원 번호, 강좌 번호, 달, 수강료가 순서대로 들어가요. 누가 무엇을 신청하는지는 맨 위 MEMBER_ID와 COURSE_ID에 적어 둬요. 두 값을 바꿔 실행하면 다른 신청이 들어가요.")
 
 # ---------- run and check ----------
 o = frame("check", EB[3], "실행하면 psql에서도 188번 줄이 보여요", CP[3])
@@ -1495,8 +1494,8 @@ o.append(f'<div{bi("rise", 1)}>' + t.html() + '</div>')
 o += tag(t, 1, "신청했다는 메시지는 찍혔어요", GR, 1, gap=40)
 el = li(t, "TypeError")
 o += tag(t, el, "30번 강좌가 없어서 row가 None", RED, 2, gap=40)
-o.append(caption("오류로 블록을 빠져나가서 psycopg가 ROLLBACK했어요. 188번 줄은 생기지 않았어요.", t.y + t.h + 26, 4, size=28))
-W("rollback", o, "실제로 확인해 봐요. 19쪽에서 넣은 신청이 저장돼 있으니 README의 처음으로 돌리기부터 해요. with 블록 안에서 신청을 두 번 했어요. 5번 강좌 신청은 성공해서 메시지까지 찍혔어요. 30번 강좌는 없는 강좌라서 fetchone()이 None을 돌려줬고, None에서 fee를 꺼내다가 TypeError가 났어요. 오류 때문에 블록을 빠져나갔으니 psycopg는 COMMIT 대신 ROLLBACK을 보냈어요. psql에서 세어 보면 여전히 187줄이에요. 메시지가 찍혔어도 첫 번째 신청은 저장되지 않았어요. 신청과 결제처럼 함께 성공해야 하는 일을 한 블록에 두면 반만 저장되는 일을 막을 수 있어요. 없는 강좌를 미리 막는 방법은 실제 상황 2에서 봐요." + REAL)
+o.append(caption("오류로 블록을 빠져나가서 psycopg가 ROLLBACK했어요. 188번 줄은 없고, 다음 신청은 189번이에요.", t.y + t.h + 26, 4, size=28))
+W("rollback", o, "실제로 확인해 봐요. 19쪽에서 넣은 신청이 저장돼 있으니 README의 처음으로 돌리기부터 해요. with 블록 안에서 신청을 두 번 했어요. 5번 강좌 신청은 성공해서 메시지까지 찍혔어요. 30번 강좌는 없는 강좌라서 fetchone()이 None을 돌려줬고, None에서 fee를 꺼내다가 TypeError가 났어요. 오류 때문에 블록을 빠져나갔으니 psycopg는 COMMIT 대신 ROLLBACK을 보냈어요. psql에서 세어 보면 여전히 187줄이에요. 메시지가 찍혔어도 첫 번째 신청은 저장되지 않았어요. IDENTITY가 만든 번호는 ROLLBACK해도 되돌아가지 않아요. 그래서 188번은 비어 있고, 다음 신청은 189번을 받아요. 신청과 결제처럼 함께 성공해야 하는 일을 한 블록에 두면 반만 저장되는 일을 막을 수 있어요. 없는 강좌를 미리 막는 방법은 실제 상황 2에서 봐요." + REAL)
 
 # ---------- without with ----------
 o = frame("nocommit", EB[3], "with 없이 연결하면 commit()을 직접 불러야 저장돼요", CP[3])
@@ -1655,9 +1654,9 @@ t = TT(run_rows("dup"), 1220, 206, size=22, w=604, tid="t-dup", maxb=520)
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 t2 = PT(rewrap(D["dup"][1]["out"], 48), 1220, t.y + t.h + 24, size=21, w=604, tid="t-dup2", maxb=990)
 o.append(f'<div{bi("rise", 4)}>' + t2.html() + '</div>')
-o += [p(f"position:absolute;left:1220px;top:{t2.y + t2.h + 20}px;width:604px;font-size:24px;line-height:1.5;color:{SUB}", "188번 한 줄만 들어갔어요.", bi("rise", 4))]
+o += [p(f"position:absolute;left:1220px;top:{t2.y + t2.h + 20}px;width:604px;font-size:24px;line-height:1.5;color:{SUB}", "189번 한 줄만 들어갔어요. 188번은 21쪽에서 취소된 신청이 썼어요.", bi("rise", 4))]
 o.append(caption(f"강좌가 없으면 {kw('if not row')}로, 이미 신청했으면 {kw('fetchone()')} 결과로 먼저 막고 {kw('return')}으로 끝내요.", 900, 5, size=28))
-W("r-dup", o, "두 번째 실제 상황이에요. 4파트에서 없는 강좌를 신청했다가 TypeError가 났어요. 같은 강좌를 두 번 신청하는 것도 막아야 해요. 신청하기 전에 두 가지를 먼저 물어봐요. 수강료를 꺼낸 fetchone() 결과가 None이면 없는 강좌예요. 파이썬 프로그래밍 6강에서 배운 대로 None은 False로 읽혀서 if not row로 쓸 수 있어요. 메시지를 찍고 파이썬 프로그래밍 8강에서 배운 return으로 함수를 바로 끝내요. 그다음 같은 회원, 같은 강좌, 같은 달의 신청이 있는지 SELECT해요. 한 줄이라도 있으면 막아요. 30번, 5번, 5번 순서로 세 번 불렀더니 없는 강좌, 신청, 이미 신청 순서로 찍혔고, psql에서는 188번 한 줄만 들어갔어요." + REAL)
+W("r-dup", o, "두 번째 실제 상황이에요. 4파트에서 없는 강좌를 신청했다가 TypeError가 났어요. 같은 강좌를 두 번 신청하는 것도 막아야 해요. 신청하기 전에 두 가지를 먼저 물어봐요. 수강료를 꺼낸 fetchone() 결과가 None이면 없는 강좌예요. 파이썬 프로그래밍 6강에서 배운 대로 None은 False로 읽혀서 if not row로 쓸 수 있어요. 메시지를 찍고 파이썬 프로그래밍 8강에서 배운 return으로 함수를 바로 끝내요. 그다음 같은 회원, 같은 강좌, 같은 달의 신청이 있는지 SELECT해요. 한 줄이라도 있으면 막아요. 30번, 5번, 5번 순서로 세 번 불렀더니 없는 강좌, 신청, 이미 신청 순서로 찍혔고, psql에서는 189번 한 줄만 들어갔어요. 188번이 비어 있는 것은 21쪽에서 취소된 신청이 그 번호를 이미 썼기 때문이에요. 처음으로 돌리기를 하고 바로 치면 188번이 나와요." + REAL)
 
 o = frame("r-receipt", EB[5], "실제 상황 3 · 회원 한 명의 11월 신청 내역을 영수증처럼 찍어요", CP[5])
 L = src("receipt")

@@ -111,6 +111,10 @@ function checkReact(name, dir, i, data, saved) {
   }
 }
 
+// 옛 틀의 글은 `코드`를 코드 모양으로 그려요. 짝이 안 맞는 백틱은 글자 그대로 보여요.
+for (const [dir, scene] of Object.entries(old)) for (const s of Object.values(scene).flat(3))
+  if (typeof s === "string" && (s.match(/`/g) ?? []).length % 2) fail(dir, `짝이 안 맞는 백틱: ${s.slice(0, 50)}`);
+
 let reactCount = 0;
 const listed = fs.readdirSync(DIR, { recursive: true }).filter((f) => f.endsWith(".json")); // 번외는 extras/주제.json이에요.
 const files = listed.filter((f) => !f.startsWith("recorded" + path.sep));

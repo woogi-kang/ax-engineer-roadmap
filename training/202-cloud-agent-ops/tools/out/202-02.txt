@@ -1,0 +1,7 @@
+$ bash inventory.sh
+[꺼진 서버]
+i-27a279955bae13be0	old-test
+[안 붙은 디스크]
+vol-bf2b20d77b366546b	50
+[안 붙은 공인 IP]
+eipalloc-a8f8c654fd1ec645d	127.224.67.194

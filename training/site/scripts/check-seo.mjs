@@ -1,6 +1,7 @@
 // 정적 빌드 결과(out/)의 SEO 필수 요소(sitemap, feed, robots, headers, canonical, OG, JSON-LD)를 검증해요.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
@@ -52,6 +53,9 @@ const htmlFiles = fs
 
 let checked = 0;
 let jsonLdCount = 0;
+const titles = new Map();
+const descriptions = new Map();
+const attrs = (tag) => Object.fromEntries(Array.from(tag.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g), (m) => [m[1].toLowerCase(), m[2]]));
 
 for (const rel of htmlFiles) {
   const firstSeg = rel.split("/")[0];
@@ -85,12 +89,27 @@ for (const rel of htmlFiles) {
     errors.push(`meta description 누락: ${route}`);
   }
 
+  // 같은 제목이나 설명이 두 화면에 있으면 검색 엔진이 둘을 구별하지 못해요
+  const title = /<title>([^<]+)<\/title>/i.exec(html)?.[1];
+  for (const [seen, value, label] of [[titles, title, "title"], [descriptions, desc, "description"]]) {
+    if (!value) continue;
+    if (seen.has(value)) errors.push(`${label} 중복: ${seen.get(value)} 와 ${route}`);
+    else seen.set(value, route);
+  }
+  if (desc && desc.length > 170) errors.push(`meta description이 너무 길어요 (${route}): ${desc.length}자`);
+
+  // layout의 RSS 연결이 페이지 metadata에 덮여 빠진 적이 있어서 화면마다 확인해요
+  if (!Array.from(html.matchAll(/<link\b[^>]*>/g), (m) => attrs(m[0])).some((l) => l.rel === "alternate" && l.type === "application/rss+xml" && l.href?.endsWith("/feed.xml"))) {
+    errors.push(`RSS 연결 누락: ${route}`);
+  }
+  if ((html.split("<script>self.__next_f")[0].match(/<h1[\s>]/g) ?? []).length !== 1) errors.push(`h1이 하나가 아니에요: ${route}`);
+
   const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html)?.[1];
   if (canonical !== expectedUrl) {
     errors.push(`canonical 불일치 (${route}): 기대=${expectedUrl}, 실제=${canonical ?? "없음"}`);
   }
 
-  for (const prop of ["og:title", "og:description", "og:url", "og:image"]) {
+  for (const prop of ["og:title", "og:description", "og:url", "og:image", "og:image:width", "og:image:height"]) {
     if (!new RegExp(`<meta\\s+property="${prop}"\\s+content="[^"]+"`, "i").test(html)) {
       errors.push(`${prop} 누락: ${route}`);
     }
@@ -117,13 +136,47 @@ for (const rel of htmlFiles) {
   } else {
     for (const raw of ldBlocks) {
       try {
-        JSON.parse(raw);
+        const data = JSON.parse(raw);
         jsonLdCount++;
+        if (data["@type"] === "BreadcrumbList") {
+          const items = data.itemListElement;
+          if (items.length < 2) errors.push(`빵 부스러기 항목이 둘보다 적어요: ${route}`);
+          for (const { item } of items) {
+            if (!item || item.includes("#") || (item !== `${ORIGIN}/` && !sitemapUrls.has(item))) errors.push(`빵 부스러기 주소가 색인 페이지가 아니에요 (${route}): ${item}`);
+          }
+        }
+        for (const key of ["datePublished", "dateModified"]) {
+          if (data[key] && !/[+-]\d{2}:\d{2}$|Z$/.test(data[key])) errors.push(`${key}에 시간대가 없어요 (${route}): ${data[key]}`);
+        }
+        if (data.datePublished && data.dateModified && data.dateModified < data.datePublished) errors.push(`수정일이 공개일보다 앞서요: ${route}`);
       } catch (err) {
         errors.push(`JSON-LD 파싱 오류 (${route}): ${err.message}`);
       }
     }
   }
+}
+
+// 앞날이 적힌 lastmod는 검색 엔진이 날짜를 믿지 않게 만들어요. 빌드 서버와 한국의 시차만큼 하루를 더 봐줘요.
+const limit = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+for (const [, date] of sitemapXml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+  if (date.slice(0, 10) > limit) errors.push(`sitemap.xml에 앞날이 적혔어요: ${date}`);
+}
+
+// 수정일을 알 수 없는 화면은 여기에 적은 것뿐이에요. Git 기록이 모자라면 날짜를 비우고 빌드하므로 경고만 남겨요.
+const UNDATED = new Set(["/start/", "/glossary/", "/legal/", "/ax/lab/", "/ax/workbench/"]);
+const undated = Array.from(sitemapXml.matchAll(/<url>(.*?)<\/url>/gs), (m) => m[1])
+  .filter((entry) => !entry.includes("<lastmod>"))
+  .map((entry) => /<loc>([^<]+)<\/loc>/.exec(entry)[1].slice(ORIGIN.length))
+  .filter((route) => !UNDATED.has(route) && !/^\/ax\/projects\/[^/]+\/$/.test(route));
+if (undated.length) {
+  let full = false;
+  try {
+    const cwd = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : SITE;
+    full = execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() === "false";
+  } catch {}
+  const message = `sitemap.xml에서 수정일이 빠진 페이지 ${undated.length}개: ${undated.slice(0, 5).join(", ")}`;
+  if (full) errors.push(message);
+  else console.warn(`check-seo: 경고 Git 기록이 모자라요. ${message}`);
 }
 
 for (const url of sitemapUrls) {

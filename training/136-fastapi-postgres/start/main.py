@@ -3,23 +3,23 @@ from pydantic import BaseModel, Field
 
 app = FastAPI()
 
-menus = [
-    {"id": 1, "name": "아메리카노", "price": 4500, "soldOut": False},
-    {"id": 2, "name": "라떼", "price": 5000, "soldOut": True},
-    {"id": 3, "name": "모카", "price": 5500, "soldOut": False},
-    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},
+products = [
+    {"id": 1, "name": "스프링노트", "price": 4500, "soldOut": False},
+    {"id": 2, "name": "볼펜", "price": 5000, "soldOut": True},
+    {"id": 3, "name": "필통", "price": 5500, "soldOut": False},
+    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},
 ]
 
 orders = []
 
 
-class MenuIn(BaseModel):
+class ProductIn(BaseModel):
     name: str
     price: int = Field(gt=0)
     soldOut: bool = False
 
 
-class Menu(BaseModel):
+class Product(BaseModel):
     id: int
     name: str
     price: int
@@ -27,75 +27,75 @@ class Menu(BaseModel):
 
 
 class OrderIn(BaseModel):
-    menuId: int
+    productId: int
     qty: int = Field(default=1, ge=1, le=10)
 
 
 class Order(BaseModel):
     id: int
-    menuId: int
+    productId: int
     qty: int
     status: str
 
 
-def find_menu(menu_id: int) -> dict | None:
-    for m in menus:
-        if m["id"] == menu_id:
-            return m
+def find_product(product_id: int) -> dict | None:
+    for p in products:
+        if p["id"] == product_id:
+            return p
     return None
 
 
-def next_menu_id() -> int:
+def next_product_id() -> int:
     biggest = 0
-    for m in menus:
-        if m["id"] > biggest:
-            biggest = m["id"]
+    for p in products:
+        if p["id"] > biggest:
+            biggest = p["id"]
     return biggest + 1
 
 
 @app.get("/")
 def home():
-    return {"message": "우리 카페 API예요"}
+    return {"message": "우리 문구 API예요"}
 
 
-@app.get("/menus")
-def read_menus(maxPrice: int | None = None) -> list[Menu]:
+@app.get("/products")
+def read_products(maxPrice: int | None = None) -> list[Product]:
     if maxPrice is None:
-        return menus
-    return [m for m in menus if m["price"] <= maxPrice]
+        return products
+    return [p for p in products if p["price"] <= maxPrice]
 
 
-@app.get("/menus/{menu_id}")
-def read_menu(menu_id: int) -> Menu:
-    menu = find_menu(menu_id)
-    if menu is None:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
-    return menu
+@app.get("/products/{product_id}")
+def read_product(product_id: int) -> Product:
+    product = find_product(product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
+    return product
 
 
-@app.post("/menus", status_code=201)
-def create_menu(body: MenuIn) -> Menu:
+@app.post("/products", status_code=201)
+def create_product(body: ProductIn) -> Product:
     new = body.model_dump()
-    new["id"] = next_menu_id()
-    menus.append(new)
+    new["id"] = next_product_id()
+    products.append(new)
     return new
 
 
-@app.put("/menus/{menu_id}")
-def replace_menu(menu_id: int, body: MenuIn) -> Menu:
-    menu = find_menu(menu_id)
-    if menu is None:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
-    menu.update(body.model_dump())
-    return menu
+@app.put("/products/{product_id}")
+def replace_product(product_id: int, body: ProductIn) -> Product:
+    product = find_product(product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
+    product.update(body.model_dump())
+    return product
 
 
-@app.delete("/menus/{menu_id}", status_code=204)
-def delete_menu(menu_id: int):
-    menu = find_menu(menu_id)
-    if menu is None:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
-    menus.remove(menu)
+@app.delete("/products/{product_id}", status_code=204)
+def delete_product(product_id: int):
+    product = find_product(product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
+    products.remove(product)
 
 
 @app.get("/orders")
@@ -105,14 +105,14 @@ def read_orders() -> list[Order]:
 
 @app.post("/orders", status_code=201)
 def create_order(order: OrderIn) -> Order:
-    menu = find_menu(order.menuId)
-    if menu is None:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
-    if menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{menu['name']}는 품절이에요")
+    product = find_product(order.productId)
+    if product is None:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
+    if product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{product['name']} 상품은 품절이에요")
     new = {
         "id": len(orders) + 1,
-        "menuId": order.menuId,
+        "productId": order.productId,
         "qty": order.qty,
         "status": "접수",
     }

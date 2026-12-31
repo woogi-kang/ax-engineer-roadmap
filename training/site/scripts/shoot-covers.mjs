@@ -22,7 +22,7 @@ function fix() {
   document.querySelectorAll("[class*=toast],[class*=hint],[class*=fs-tip]").forEach((e) => e.remove());
 }
 
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ["--font-render-hinting=none"] });
 const ctx = await b.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 0.5 });
 await ctx.addInitScript(() => { try { localStorage.setItem("slides-anim", "off"); } catch {} });
 const p = await ctx.newPage();

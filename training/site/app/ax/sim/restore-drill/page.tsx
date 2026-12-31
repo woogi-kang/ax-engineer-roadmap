@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimRestoreDrill from "@/components/sim/SimRestoreDrill";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function RestoreDrillSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="백업은 있다고 했잖아요"
-        lede="가상의 B스타트업 개발자가 되어 보세요. AI 코딩 도구가 지운 운영 자료를 백업으로 되돌리고, 다음 사고에 쓸 준비를 정해요." />
+      <SimHead slug="restore-drill" />
       <SimRestoreDrill />
     </div>
   );

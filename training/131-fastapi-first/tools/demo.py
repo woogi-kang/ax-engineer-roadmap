@@ -4,9 +4,9 @@
   0x03 written to that terminal, so the program gets SIGINT the same way as from the keyboard.
 - The home folder is a stand-in of the same length as /Users/haneul (/tmp/q131/hnl), so rich's line wrapping is the same;
   every path is written back as /Users/haneul before saving. uv's cache and the Python it installed are the machine's own.
-- ~/cafe-server/api/menus.json is React 13강's file (served by `uv run python -m http.server 8000`) and ~/http-lab/cafe_server.py
+- ~/cafe-server/api/products.json is React 13강's file (served by `uv run python -m http.server 8000`) and ~/http-lab/shop_server.py
   is 2강's practice server (copied from ../../130-http-rest).
-- main.py goes through the stages the deck shows and ends exactly as tag s131 of the cafe-api answer repository
+- main.py goes through the stages the deck shows and ends exactly as tag s131 of the shop-api answer repository
   (git show s131:main.py); the script checks that and stores the result under "final".
 - Port 8000 is shared with other lessons' scripts: run the whole script under the lock.
 Usage: flock /tmp/cafe-8000.lock python3 tools/demo.py
@@ -15,14 +15,14 @@ import fcntl, json, os, re, shutil, signal, struct, subprocess, termios, threadi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-REPO = os.environ.get("CAFE_API_REPO", "/home/claude/w/cafe-api")
+REPO = os.environ.get("SHOP_API_REPO", "/home/claude/w/shop-api")
 FAKE = "/tmp/q131/hnl"          # same length as the path shown on the slides
 SHOWN = "/Users/haneul"
 assert len(FAKE) == len(SHOWN)
 H = FAKE
-CAFE = os.path.join(H, "cafe-server")
+SHOP = os.path.join(H, "cafe-server")
 LAB = os.path.join(H, "http-lab")
-C = os.path.join(H, "cafe-api")
+C = os.path.join(H, "shop-api")
 UV = "/usr/local/bin/uv"
 ENV = {k: v for k, v in os.environ.items() if "proxy" not in k.lower()}
 ENV.pop("UV_NATIVE_TLS", None)
@@ -31,11 +31,11 @@ ENV.update(HOME=H, TERM="xterm-256color", LANG="C.UTF-8", UV_CACHE_DIR="/root/.c
 RES = {"versions": {}, "scenes": {}, "files": {}}
 LIVE = []
 
-MENUS_92 = """[
-  { "id": 1, "name": "아메리카노", "price": 4500, "soldOut": false },
-  { "id": 2, "name": "라떼", "price": 5000, "soldOut": true },
-  { "id": 3, "name": "모카", "price": 5500, "soldOut": false },
-  { "id": 4, "name": "녹차", "price": 4800, "soldOut": false }
+PRODUCTS_92 = """[
+  { "id": 1, "name": "스프링노트", "price": 4500, "soldOut": false },
+  { "id": 2, "name": "볼펜", "price": 5000, "soldOut": true },
+  { "id": 3, "name": "필통", "price": 5500, "soldOut": false },
+  { "id": 4, "name": "가위", "price": 4800, "soldOut": false }
 ]
 """
 
@@ -52,15 +52,15 @@ app = FastAPI()
 
 @app.get("/")
 def home():
-    return {"message": "우리 카페 API예요"}
+    return {"message": "우리 문구 API예요"}
 """
-YUJA = S131.replace('    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},\n',
-                    '    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},\n    {"id": 5, "name": "유자차", "price": 5200, "soldOut": False},\n')
-LATTE = S131.replace('"name": "라떼", "price": 5000, "soldOut": True', '"name": "라떼", "price": 5000, "soldOut": False')
-NORET = S131.replace("def read_menus():\n    return menus", "def read_menus():\n    menus")
-SYNTAX = S131.replace("def read_menus():", "def read_menus()")
-RENAMED = S131.replace("app = FastAPI()", "cafe = FastAPI()").replace("@app.get", "@cafe.get")
-for a, b in ((YUJA, S131), (LATTE, S131), (NORET, S131), (SYNTAX, S131), (RENAMED, S131)):
+ERASER = S131.replace('    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},\n',
+                    '    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},\n    {"id": 5, "name": "지우개", "price": 5200, "soldOut": False},\n')
+PEN = S131.replace('"name": "볼펜", "price": 5000, "soldOut": True', '"name": "볼펜", "price": 5000, "soldOut": False')
+NORET = S131.replace("def read_products():\n    return products", "def read_products():\n    products")
+SYNTAX = S131.replace("def read_products():", "def read_products()")
+RENAMED = S131.replace("app = FastAPI()", "shop = FastAPI()").replace("@app.get", "@shop.get")
+for a, b in ((ERASER, S131), (PEN, S131), (NORET, S131), (SYNTAX, S131), (RENAMED, S131)):
     assert a != b
 
 
@@ -202,31 +202,31 @@ def zsh_line(line, cwd):
 
 def main():
     shutil.rmtree(H, ignore_errors=True)
-    os.makedirs(os.path.join(CAFE, "api"))
+    os.makedirs(os.path.join(SHOP, "api"))
     os.makedirs(LAB)
-    open(os.path.join(CAFE, "api", "menus.json"), "w").write(MENUS_92)
-    shutil.copy(os.path.join(CH, "..", "130-http-rest", "cafe_server.py"), LAB)
+    open(os.path.join(SHOP, "api", "products.json"), "w").write(PRODUCTS_92)
+    shutil.copy(os.path.join(CH, "..", "130-http-rest", "shop_server.py"), LAB)
     assert port_free(), "port 8000 is busy"
     SC = RES["scenes"]
-    J = "-H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'"
+    J = "-H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'"
 
     # ---- why: React 13강's file server cannot take an order ----
-    srv, first, _ = server("uv run python -m http.server 8000", CAFE, "Serving HTTP")
-    SC["why"] = {"start": first, "steps": [step(srv, "curl localhost:8000/api/menus.json", CAFE),
-                                           step(srv, "curl -i -X POST localhost:8000/orders " + J, CAFE)]}
+    srv, first, _ = server("uv run python -m http.server 8000", SHOP, "Serving HTTP")
+    SC["why"] = {"start": first, "steps": [step(srv, "curl localhost:8000/api/products.json", SHOP),
+                                           step(srv, "curl -i -X POST localhost:8000/orders " + J, SHOP)]}
     SC["why"]["stopped"] = stop(srv)
 
     # ---- 2강's practice server: it works, but it is a long file nobody read ----
-    srv, first, _ = server("uv run cafe_server.py", LAB, "켰어요")
-    SC["practice"] = {"start": first, "steps": [step(srv, "curl -i localhost:8000/menus", LAB), step(srv, "curl localhost:8000/menus", LAB),
-                                                step(srv, 'curl "localhost:8000/menus?maxPrice=5000"', LAB), step(srv, "curl localhost:8000/menus/2", LAB),
-                                                step(srv, "curl -i localhost:8000/menus/9", LAB),
-                                                step(srv, "curl -i -X POST localhost:8000/menus", LAB), step(srv, "curl -i -X POST localhost:8000/orders " + J, LAB)]}
+    srv, first, _ = server("uv run shop_server.py", LAB, "켰어요")
+    SC["practice"] = {"start": first, "steps": [step(srv, "curl -i localhost:8000/products", LAB), step(srv, "curl localhost:8000/products", LAB),
+                                                step(srv, 'curl "localhost:8000/products?maxPrice=5000"', LAB), step(srv, "curl localhost:8000/products/2", LAB),
+                                                step(srv, "curl -i localhost:8000/products/9", LAB),
+                                                step(srv, "curl -i -X POST localhost:8000/products", LAB), step(srv, "curl -i -X POST localhost:8000/orders " + J, LAB)]}
     SC["practice"]["stopped"] = stop(srv)
-    SC["wc_practice"] = {"cmd": "wc -l cafe_server.py", "out": once("wc -l cafe_server.py", LAB)}
+    SC["wc_practice"] = {"cmd": "wc -l shop_server.py", "out": once("wc -l shop_server.py", LAB)}
 
     # ---- the project ----
-    SC["init"] = {"cmd": "uv init --no-package cafe-api", "out": once("uv init --no-package cafe-api", H)}
+    SC["init"] = {"cmd": "uv init --no-package shop-api", "out": once("uv init --no-package shop-api", H)}
     SC["ls"] = {"cmd": "ls", "out": once("ls", C)}
     SC["ls_a"] = {"cmd": "ls -a", "out": once("ls -a", C)}
     SC["cat_main0"] = {"cmd": "cat main.py", "out": once("cat main.py", C)}
@@ -255,33 +255,33 @@ def main():
     dev["home"] = [step(srv, "curl localhost:8000/"), step(srv, "curl -i localhost:8000/")]
     dev["to131"] = reload(srv, S131)
     dev["s131"] = [step(srv, c) for c in (
-        "curl localhost:8000/menus", "curl localhost:8000/", "curl -i localhost:8000/menus", "curl -v localhost:8000/menus",
-        "curl -i localhost:8000/menus/2", "curl -i localhost:8000/orders", "curl -i -X POST localhost:8000/menus",
-        'curl "localhost:8000/menus?maxPrice=5000"', "curl localhost:8000/menus/2", "curl -X POST localhost:8000/orders " + J,
+        "curl localhost:8000/products", "curl localhost:8000/", "curl -i localhost:8000/products", "curl -v localhost:8000/products",
+        "curl -i localhost:8000/products/2", "curl -i localhost:8000/orders", "curl -i -X POST localhost:8000/products",
+        'curl "localhost:8000/products?maxPrice=5000"', "curl localhost:8000/products/2", "curl -X POST localhost:8000/orders " + J,
         "curl localhost:8000/openapi.json", "curl -i localhost:8000/docs", "curl -i localhost:8000/openapi.json")]
     # save and the server restarts by itself
-    dev["yuja_reload"] = reload(srv, YUJA)
-    dev["yuja"] = [step(srv, "curl localhost:8000/menus")]
-    dev["yuja_back"] = reload(srv, S131)
-    dev["yuja_back_curl"] = [step(srv, "curl localhost:8000/menus")]
-    dev["latte_reload"] = reload(srv, LATTE)
-    dev["latte"] = [step(srv, "curl localhost:8000/menus")]
-    dev["latte_back"] = reload(srv, S131)
-    dev["latte_back_curl"] = [step(srv, "curl localhost:8000/menus")]
+    dev["eraser_reload"] = reload(srv, ERASER)
+    dev["eraser"] = [step(srv, "curl localhost:8000/products")]
+    dev["eraser_back"] = reload(srv, S131)
+    dev["eraser_back_curl"] = [step(srv, "curl localhost:8000/products")]
+    dev["pen_reload"] = reload(srv, PEN)
+    dev["pen"] = [step(srv, "curl localhost:8000/products")]
+    dev["pen_back"] = reload(srv, S131)
+    dev["pen_back_curl"] = [step(srv, "curl localhost:8000/products")]
     dev["noret_reload"] = reload(srv, NORET)
-    dev["noret"] = [step(srv, "curl -i localhost:8000/menus"), step(srv, "curl localhost:8000/")]
+    dev["noret"] = [step(srv, "curl -i localhost:8000/products"), step(srv, "curl localhost:8000/")]
     dev["noret_back"] = reload(srv, S131)
     dev["syntax_reload"] = reload(srv, SYNTAX, "SyntaxError")
     time.sleep(1.5)
     dev["syntax_reload"] += srv.new(0.5)
     # the reloader still holds port 8000 but no app answers: curl waits until Ctrl+C (or -m seconds)
-    hang = P("curl localhost:8000/menus", C)
+    hang = P("curl localhost:8000/products", C)
     time.sleep(4)
     hang.ctrl_c()
-    dev["syntax"] = [{"cmd": "curl localhost:8000/menus", "out": hang.done(10), "waited": "4 s, then Ctrl+C", "server": srv.new(0.3)},
-                     step(srv, "curl -m 5 localhost:8000/menus")]
+    dev["syntax"] = [{"cmd": "curl localhost:8000/products", "out": hang.done(10), "waited": "4 s, then Ctrl+C", "server": srv.new(0.3)},
+                     step(srv, "curl -m 5 localhost:8000/products")]
     dev["syntax_back"] = reload(srv, S131)
-    dev["syntax_back_curl"] = [step(srv, "curl localhost:8000/menus")]
+    dev["syntax_back_curl"] = [step(srv, "curl localhost:8000/products")]
     # the same command in a second terminal while the first server runs
     two = P("uv run fastapi dev", C)
     two.wait_for("rror", 40)
@@ -289,7 +289,7 @@ def main():
     dev["after_second"] = srv.new(0.5)
     dev["stopped"] = stop(srv)
     SC["dev"] = dev
-    SC["off"] = [{"cmd": "curl localhost:8000/menus", "out": once("curl localhost:8000/menus")},
+    SC["off"] = [{"cmd": "curl localhost:8000/products", "out": once("curl localhost:8000/products")},
                  {"cmd": "curl -i localhost:8000/", "out": once("curl -i localhost:8000/")}]
 
     # ---- fastapi dev cannot find the file / still finds a renamed app ----

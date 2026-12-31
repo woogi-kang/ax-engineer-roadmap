@@ -2,7 +2,7 @@
   container-type: inline-size;
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -54,7 +54,7 @@
   width: 100%;
   left: 50%;
   top: 50%;
-  background: var(--line2);
+  background: var(--line);
 }
 
 .event:last-child .point::before { display: none; }
@@ -64,8 +64,8 @@
   box-sizing: content-box;
   background: var(--card);
 }
-.event time { color: var(--sub); font-size: 14px; }
-.detail { display: block; font-size: 14px; color: var(--sub); padding-inline: 4px; }
+.event time { color: var(--sub); font-size: var(--fs-sm); }
+.detail { display: block; font-size: var(--fs-sm); color: var(--sub); padding-inline: 4px; }
 .active { color: var(--ac); }
 .hold { color: var(--warn); }
 .done { color: var(--ok); }
