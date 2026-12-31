@@ -27,15 +27,15 @@ export type Posting = { id: string; company: string; title: string; url: string 
 export type FindingBar = { label: string; n: number; of?: number; on?: boolean };
 export type Finding = {
   key: string;
-  /** 줄 앞에 보이는 값. [작은 글, 큰 글, 작은 글] */
-  value: [string, string, string];
-  /** 화면을 읽어 주는 프로그램이 읽을 값 */
-  spoken: string;
+  /** 탭에 쓰는 짧은 이름 */
+  tab: string;
   title: string;
-  sub: string;
   caption: string;
   bars: FindingBar[];
-  note: string;
+  /** 막대만으로 뜻이 모자랄 때 막대 아래에 쓰는 글 */
+  term?: string;
+  /** 접어 두는 자세한 설명 */
+  detail: string[];
   prep: string;
   links: [string, string][];
   examples: Posting[];
@@ -45,7 +45,7 @@ export type Finding = {
 const DEV = ["frontend", "backend", "sql", "operations", "cloud"];
 const TALK = ["problem", "communication"];
 const AI = ["llm", "agent"];
-/** 다섯째 줄에서 이미 할 줄 안다고 보는 일곱 가지 */
+/** 다섯째 탭에서 이미 할 줄 안다고 보는 일곱 가지 */
 const BASE = ["python", "frontend", "backend", "sql", "llm", "agent", "ai-coding"];
 /** 필수 역량을 이만큼 채우면 맞는 공고로 세요. */
 const FIT = 0.75;
@@ -122,13 +122,12 @@ export function hiringInsights() {
   const findings: Finding[] = [
     {
       key: "work",
-      value: ["", String(customer.length), ` / ${fde.length}건`],
-      spoken: `${fde.length}건 중 ${customer.length}건`,
-      title: "FDE 공고의 절반 가까이는 고객 회사에서 AI 앱을 만드는 일을 맡겨요",
-      sub: "FDE(Forward Deployed Engineer)는 고객사의 문제를 고객과 함께 푸는 개발자예요. 나머지는 대부분 사내 자동화, 제품 설치, 모델 연구예요.",
+      tab: "FDE가 하는 일",
+      title: "FDE 공고의 절반 가까이는 고객 회사에서 AI 앱을 만드는 일이에요",
       caption: `담당 업무를 읽은 FDE 공고 ${fde.length}건`,
       bars: works.map((w) => ({ label: w.label, n: w.n, on: w.key === "customer" })),
-      note: `같은 기준으로 AX 공고는 ${byRole("ax").length}건 중 ${count(byRole("ax"), (r) => r.work === "internal")}건이 사내 업무 자동화였고, AI 에이전트 공고는 ${byRole("ai-agent").length}건 중 ${count(byRole("ai-agent"), (r) => r.work === "product")}건이 AI 제품 개발이었어요.`,
+      term: "FDE(Forward Deployed Engineer)는 고객사의 문제를 고객과 함께 푸는 개발자예요.",
+      detail: [`같은 기준으로 AX 공고는 ${byRole("ax").length}건 중 ${count(byRole("ax"), (r) => r.work === "internal")}건이 사내 업무 자동화였고, AI 에이전트 공고는 ${byRole("ai-agent").length}건 중 ${count(byRole("ai-agent"), (r) => r.work === "product")}건이 AI 제품 개발이었어요.`],
       prep: "지원하기 전에 담당 업무를 끝까지 읽고, 고객 회사에서 일하는지, 무엇을 만드는지 확인해요.",
       links: [
         ["AX 엔지니어란?", "/ax-engineer/"],
@@ -143,13 +142,15 @@ export function hiringInsights() {
     },
     {
       key: "dev",
-      value: ["", String(aiDev), ` / ${ai.length}건`],
-      spoken: `${ai.length}건 중 ${aiDev}건`,
-      title: "AI 개발이 필수인 공고 대부분이 백엔드, 배포 같은 개발·운영 역량도 함께 요구해요",
-      sub: `LLM, RAG, 에이전트 개발을 필수로 적은 공고 ${ai.length}건 가운데 화면, 백엔드, 데이터베이스, 클라우드, 운영 중 하나라도 함께 요구한 공고예요.`,
+      tab: "함께 요구하는 역량",
+      title: "AI 개발이 필수인 공고는 대부분 백엔드나 배포 같은 역량도 함께 요구해요",
       caption: `AI 개발이 필수인 공고 ${ai.length}건이 함께 요구하는 것`,
       bars: DEV.map((k) => ({ label: name(k), n: count(ai, (r) => r.required.includes(k)), on: true })).sort((a, b) => b.n - a.n),
-      note: `한 공고가 여러 역량을 요구하면 막대마다 셌어요. 이 다섯 가지를 하나도 적지 않은 공고는 ${ai.length - aiDev}건이고, 그 가운데 ${aiOnly}건은 문제 정의와 소통도 적지 않았어요.`,
+      term: `${ai.length}건 중 ${aiDev}건이 이 다섯 가지 가운데 하나 이상을 요구해요.`,
+      detail: [
+        "LLM, RAG, 에이전트 개발을 필수로 적은 공고에서 셌어요.",
+        `한 공고가 여러 역량을 요구하면 막대마다 셌어요. 이 다섯 가지를 하나도 적지 않은 공고는 ${ai.length - aiDev}건이고, 그 가운데 ${aiOnly}건은 문제 정의와 소통도 적지 않았어요.`,
+      ],
       prep: "RAG나 에이전트를 만들었다면 API 서버와 데이터베이스를 붙이고, 배포해서 다른 사람이 써 보게 해요.",
       links: [
         ["FastAPI", "/lectures/fastapi/"],
@@ -163,13 +164,14 @@ export function hiringInsights() {
     },
     {
       key: "duties",
-      value: ["", String(evaluation.n), ` / ${evaluation.of}건`],
-      spoken: `${evaluation.of}건 중 ${evaluation.n}건`,
-      title: "AI 결과를 평가하는 일을 맡기면서 필수 조건에는 적지 않은 공고가 많아요",
-      sub: "담당 업무에 평가가 나온 공고에서 셌어요. 업무 시스템 연동과 권한·보안은 이런 공고의 비율이 더 높아요.",
+      tab: "AI 결과 평가",
+      title: "AI 결과 평가는 필수 조건에 없어도 맡기는 공고가 많아요",
       caption: "담당 업무에는 적고 필수 조건에는 적지 않은 공고",
       bars: ["evaluation", "monitoring", "integration", "security"].map((k) => ({ label: name(k), ...gap(k), on: k === "evaluation" })),
-      note: `담당 업무를 읽은 공고 ${count(rows, (r) => !!r.work)}건에서 셌어요. 담당 업무에 이 네 가지가 나오는지는 한 번만 읽고 표시해서, 다른 네 가지 결과보다 덜 정확할 수 있어요.`,
+      detail: [
+        "업무 시스템 연동과 권한·보안은 담당 업무에만 적은 비율이 더 높아요.",
+        `담당 업무를 읽은 공고 ${count(rows, (r) => !!r.work)}건에서 셌어요. 담당 업무에 이 네 가지가 나오는지는 한 번만 읽고 표시해서, 다른 네 가지 결과보다 덜 정확할 수 있어요.`,
+      ],
       prep: "만든 AI를 어떤 질문으로 시험했고 몇 개를 맞혔는지 기록해 두면 면접에서 보여 줄 수 있어요.",
       links: [
         ["RAG 평가하기", "/chapters/151-rag-eval/"],
@@ -183,13 +185,14 @@ export function hiringInsights() {
     },
     {
       key: "newcomer",
-      value: ["", String(open.length), ` / ${newcomers.length}건`],
-      spoken: `${newcomers.length}건 중 ${open.length}건`,
+      tab: "신입 지원 조건",
       title: "신입 가능 공고 열 건 중 여섯 건은 석사나 실무 경험이 없어도 지원할 수 있어요",
-      sub: `나머지 ${newcomers.length - open.length}건은 신입을 받지만 석사, 논문, 실무 경험 가운데 하나를 요구해요.`,
       caption: `신입을 받는다고 적은 공고 ${newcomers.length}건`,
       bars: Object.entries(doc.newcomer_gates).map(([k, g]) => ({ label: g.ko, n: count(newcomers, (r) => r.newcomer === k), on: k === "open" })),
-      note: `신입 가능 공고의 필수 조건에 가장 많이 나온 것은 파이썬(${count(newcomers, (r) => r.required.includes("python"))}건), 고객·비개발자 소통(${count(newcomers, (r) => r.required.includes("communication"))}건), 문제·요구사항 정의(${count(newcomers, (r) => r.required.includes("problem"))}건)였어요.`,
+      detail: [
+        `나머지 ${newcomers.length - open.length}건은 신입을 받지만 석사, 논문, 실무 경험 가운데 하나를 요구해요.`,
+        `신입 가능 공고의 필수 조건에 가장 많이 나온 것은 파이썬(${count(newcomers, (r) => r.required.includes("python"))}건), 고객·비개발자 소통(${count(newcomers, (r) => r.required.includes("communication"))}건), 문제·요구사항 정의(${count(newcomers, (r) => r.required.includes("problem"))}건)였어요.`,
+      ],
       prep: "직접 만든 결과물을 하나 고르고, 누가 어떤 문제를 겪었고 무엇이 나아졌는지 설명할 수 있게 준비해요.",
       links: [
         ["미니 프로젝트", "/lectures/projects/"],
@@ -203,13 +206,12 @@ export function hiringInsights() {
     },
     {
       key: "next",
-      value: [`${base} → `, String(next[0].n), "건"],
-      spoken: `${base}건에서 ${next[0].n}건으로`,
-      title: "일곱 가지 역량에 배포·운영 경험을 더하면 맞는 공고가 가장 많이 늘어요",
-      sub: `파이썬, 백엔드 등 일곱 가지를 갖췄다고 보고, AI 앱을 만드는 공고 ${apps.length}건 중 필수 역량의 4분의 3 이상을 채우는 공고를 셌어요.`,
+      tab: "하나 더 갖출 역량",
+      title: "기본 역량 일곱 가지에 배포·운영 경험을 더하면 맞는 공고가 가장 많이 늘어요",
       caption: "일곱 가지에 하나를 더 갖췄을 때 필수 역량이 맞는 공고",
       bars: [...next.map((b, i) => ({ label: b.label, n: b.n, on: i === 0 })), { label: "일곱 가지만", n: base }],
-      note: `일곱 가지는 파이썬, 화면 개발, 백엔드, SQL, LLM·RAG, 에이전트, AI 코딩 도구예요. ${apps.length}건은 고객 현장 개발, 사내 업무 자동화, AI 제품 개발 공고를 합한 수예요. 연차, 학력, 근무 조건은 계산에 넣지 않았으니 합격 가능성으로 읽지 마세요.`,
+      term: "일곱 가지는 파이썬, 화면 개발, 백엔드, SQL, LLM·RAG, 에이전트, AI 코딩 도구예요. 필수 역량의 4분의 3 이상을 갖췄으면 맞는 공고로 셌어요.",
+      detail: [`AI 앱을 만드는 공고 ${apps.length}건은 고객 현장 개발, 사내 업무 자동화, AI 제품 개발 공고를 합한 수예요. 연차, 학력, 근무 조건은 계산에 넣지 않았으니 합격 가능성으로 읽지 마세요.`],
       prep: "만든 앱을 배포해 며칠이라도 운영하고, 생긴 오류와 고친 방법을 적어 둬요.",
       links: [
         ["배포 준비", "/chapters/209-fastapi-deploy-ready/"],
@@ -224,6 +226,8 @@ export function hiringInsights() {
   const last = dates.at(-1)!;
   return {
     findings,
+    /** 공고를 읽은 달. 2026년 10월과 12월 */
+    months: [...new Set(dates.map((d) => dateKo(d).replace(/ \d+일$/, "")))].map((m, i, all) => (i && m.slice(0, 5) === all[i - 1].slice(0, 5) ? m.slice(6) : m)).join("과 "),
     total: rows.length,
     closed: count(rows, (r) => r.closed),
     agreement: doc.work_type_agreement,

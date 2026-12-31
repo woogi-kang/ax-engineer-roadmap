@@ -361,6 +361,7 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
 
   return (
     <>
+      <h2 className={styles.head}>월별 공고</h2>
       <div className="lb-months">
         <div className="fchips" id="job-months" role="group" aria-label="수집 월과 범위">
           {views
@@ -383,9 +384,9 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
       </div>
 
       <div className={styles.total}>
-        <h2>
+        <h3>
           공고 <span role="status">{results.length}건</span>
-        </h2>
+        </h3>
         {dirty && (
           <button type="button" className="lf-x" onClick={clearFilters}>
             조건 지우기

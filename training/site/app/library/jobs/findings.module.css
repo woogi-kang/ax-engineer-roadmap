@@ -1,45 +1,36 @@
-/* 채용 현황 맨 위의 "공고에서 찾은 다섯 가지". 줄마다 값, 문장, 화살괄호를 두고 누르면 막대와 근거 공고가 펼쳐져요. */
-.wrap { margin-bottom: 52px; }
+/* 채용 현황 맨 위의 "공고에서 찾은 다섯 가지". 탭으로 하나씩 고르고, 막대와 준비할 것 아래에 설명과 근거 공고를 접어 둬요. */
+.wrap { margin-bottom: 72px; }
 .wrap > h2 { font-size: var(--fs-h2); line-height: 1.5; }
-.basis { margin: 4px 0 var(--sp-3); font-size: var(--fs-body); line-height: 1.6; color: var(--mute); }
-.wrap summary { list-style: none; cursor: pointer; }
-.wrap summary::-webkit-details-marker { display: none; }
-.wrap summary > svg { flex: none; width: 18px; height: 18px; color: var(--mute); transition: transform var(--t-fast); }
-.wrap details[open] > summary > svg { transform: rotate(90deg); }
+.basis { margin: 2px 0 var(--sp-3); font-size: var(--fs-ui); line-height: 1.6; color: var(--mute); }
 
-.item > summary { display: flex; align-items: center; gap: 18px; padding: 14px 0; }
-.item > summary:hover .text > b { color: var(--ac); }
-.value { flex: none; width: 128px; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; white-space: nowrap; color: var(--mute); font-variant-numeric: tabular-nums; }
-.value b { font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--ink); }
-.text { display: grid; flex: 1; min-width: 0; }
-.text > b { font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: 1.45; word-break: keep-all; }
-.text > span { margin-top: 1px; font-size: var(--fs-ui); line-height: 1.5; color: var(--mute); word-break: keep-all; }
+.wrap .tabs { margin-bottom: 28px; }
+.tabs button { flex: none; min-height: 48px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--mute); white-space: nowrap; cursor: pointer; transition: color var(--t-fast); }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { border-color: var(--ink); font-weight: var(--fw-bold); color: var(--ink); }
 
-.body { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: var(--sp-6); padding: var(--sp-2) 0 var(--sp-8) 146px; }
-.body > div:first-child { width: 57%; }
-.body > div:nth-child(2) { width: 37%; }
-.body > .wide { width: 100%; }
-.body h3 { margin-bottom: 4px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.5; color: var(--mute); }
-.body p { font-size: var(--fs-body); line-height: 1.65; color: var(--sub); word-break: keep-all; }
-.body .note { margin-top: var(--sp-3); font-size: var(--fs-ui); line-height: 1.6; color: var(--mute); }
+.wrap h3 { margin: 0 0 var(--sp-4); font-size: var(--fs-step); font-weight: var(--fw-bold); line-height: 1.45; word-break: keep-all; }
+.body { display: flex; justify-content: space-between; padding: var(--sp-2) 0; }
+.body > div:first-child { width: 60%; }
+.body > .prep { width: 33%; }
+.term { margin: var(--sp-3) 0 0; font-size: var(--fs-ui); line-height: 1.6; color: var(--mute); word-break: keep-all; }
 
 .bars { margin: 0; }
-.bars figcaption { margin-bottom: 6px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.5; color: var(--mute); }
-.bars ul { list-style: none; margin: 0; padding: 0; }
-.bars li { display: flex; align-items: center; gap: 10px; min-height: 34px; font-size: var(--fs-ui); line-height: 1.4; }
-.bars li > span { flex: none; width: 148px; font-weight: var(--fw-medium); color: var(--sub); word-break: keep-all; }
+.bars figcaption, .prep h4 { margin: 0 0 var(--sp-2); font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--mute); }
+.bars ul, .prep ul, .posts { list-style: none; margin: 0; padding: 0; }
+.bars li { display: flex; align-items: center; gap: 14px; min-height: 36px; font-size: var(--fs-ui); line-height: 1.4; }
+.bars li > span { flex: none; width: 150px; color: var(--sub); word-break: keep-all; }
 .bars li > i { flex: 1; min-width: 0; }
-.bars li > i > i { display: block; height: 16px; border-radius: var(--r-xs); background: var(--line2); }
-.bars li > b { flex: none; min-width: 40px; font-weight: var(--fw-semibold); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.bars li[data-on] > span { font-weight: var(--fw-semibold); color: var(--ink); }
+.bars li > i > i { display: block; height: 12px; border-radius: var(--r-xs); background: var(--line2); }
+.bars li > b { flex: none; min-width: 40px; font-weight: var(--fw-medium); color: var(--sub); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars li[data-on] > span, .bars li[data-on] > b { font-weight: var(--fw-semibold); color: var(--ink); }
 .bars li[data-on] > i > i { background: var(--pri); }
 
-.links { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
-.links a { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--ac); }
-.links a:hover { color: var(--ac-hover); text-decoration: underline; text-underline-offset: 4px; }
-.links svg { flex: none; width: 16px; height: 16px; }
+.prep p { font-size: var(--fs-body); line-height: 1.65; color: var(--ink); word-break: keep-all; }
+.prep ul { margin-top: 10px; }
+.prep a { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; font-size: var(--fs-body); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--ac); }
+.prep a:hover { color: var(--ac-hover); text-decoration: underline; text-underline-offset: 4px; }
+.prep svg { flex: none; width: 16px; height: 16px; }
 
-.posts { list-style: none; margin: 0; padding: 0; }
 .posts li + li { border-top: 1px solid var(--line); }
 .posts li > * { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; color: var(--ink); }
 .posts li > * > span { display: grid; flex: 1; min-width: 0; }
@@ -48,25 +39,22 @@
 .posts a:hover b { color: var(--ac); }
 .posts svg { flex: none; width: 18px; height: 18px; color: var(--mute); }
 
-.all > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--ac); }
-.all > summary:hover { color: var(--ac-hover); }
-.wrap .all > summary > svg { width: 16px; height: 16px; color: inherit; }
-.wrap > .all { border-top: 1px solid var(--line); padding-top: 4px; }
-.wrap > .all > summary { font-weight: var(--fw-medium); color: var(--mute); }
-.method { max-width: var(--w-text); padding-bottom: var(--sp-2); }
-.method p { margin: 0 0 var(--sp-2); font-size: var(--fs-ui); line-height: 1.65; color: var(--sub); word-break: keep-all; }
+.fold > summary { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; list-style: none; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; color: var(--mute); cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { color: var(--ink); }
+.fold > summary > svg { flex: none; width: 16px; height: 16px; transition: transform var(--t-fast); }
+.fold[open] > summary > svg { transform: rotate(90deg); }
+.fold > div { padding-bottom: var(--sp-4); }
+.fold p { max-width: var(--w-text); margin: 0 0 var(--sp-2); font-size: var(--fs-ui); line-height: 1.65; color: var(--sub); word-break: keep-all; }
+.wrap > .fold { margin-top: var(--sp-4); padding-top: 4px; border-top: 1px solid var(--line); }
 
-@media (max-width: 1000px) {
-  .body { padding-left: 0; }
-}
 @media (max-width: 860px) {
-  .wrap { margin-bottom: 40px; }
-  .item > summary { position: relative; display: block; padding: 14px 30px 14px 0; }
-  .wrap .item > summary > svg { position: absolute; top: 20px; right: 0; }
-  .value { display: block; width: auto; }
-  .text > b { font-size: var(--fs-body); }
-  .body { display: block; padding-bottom: var(--sp-6); }
-  .body > div:first-child, .body > div:nth-child(2) { width: auto; }
-  .body > * + * { margin-top: var(--sp-5); }
-  .bars li > span { width: 118px; }
+  .wrap { margin-bottom: 56px; }
+  .wrap .tabs { gap: 20px; }
+  .wrap h3 { font-size: var(--fs-h3); }
+  .body { display: block; }
+  .body > div:first-child, .body > .prep { width: auto; }
+  .body > .prep { margin-top: var(--sp-6); }
+  .bars li { gap: 10px; }
+  .bars li > span { width: 132px; }
 }
