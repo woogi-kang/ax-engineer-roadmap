@@ -1,0 +1,5 @@
+[1440] /chapters/228-fastapi-partial-update/
+   오류 Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://localhost:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost' that is not equal to the supplied origin. / Failed to load resource: net::ERR_FAILED
+[390] /chapters/228-fastapi-partial-update/
+   오류 Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://localhost:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost' that is not equal to the supplied origin. / Failed to load resource: net::ERR_FAILED
+검수: 화면 1개 × 폭 2 = 2번, 문제 2건, 깨진 내부 링크 0개

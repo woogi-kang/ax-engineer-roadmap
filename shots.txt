@@ -1,0 +1,76 @@
+/chapters/228-fastapi-partial-update/
+/chapters/229-fastapi-response-format/
+/chapters/230-fastapi-error-format/
+/chapters/231-fastapi-request-rules/
+229 4 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(4)
+    - locator resolved to <button role="tab" type="button" aria-pressed="true" aria-selected="true">…</bu
+228 4 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(4)
+    - locator resolved to <button role="tab" type="button" aria-pressed="true" aria-selected="true">…</bu
+230 4 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(4)
+    - locator resolved to <button role="tab" type="button" aria-pressed="true" aria-selected="true">…</bu
+231 4 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(4)
+    - locator resolved to <button role="tab" type="button" aria-pressed="true" aria-selected="true">…</bu
+229 5 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(5)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+228 5 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(5)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+230 5 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(5)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+231 5 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(5)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+229 6 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(6)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+228 6 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(6)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+230 6 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(6)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+231 6 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(6)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+229 7 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(7)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+228 7 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(7)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+230 7 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(7)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+231 7 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(7)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+229 8 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(8)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
+228 8 locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('[role=tab]').nth(8)
+    - locator resolved to <button role="tab" type="button" aria-pressed="false" aria-selected="false">…</
