@@ -291,8 +291,8 @@ def main():
         if not f.startswith("__"):
             write(f, step_file("s191", f))
     write("README.md", "")
-    secret = os.urandom(32).hex()
-    write(".env", f'DSN="host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"\nSECRET_KEY={secret}\nALLOW_ORIGIN=http://localhost:5173\nFEE_URL=http://127.0.0.1:9000\n')
+    ENV["SECRET_KEY"] = os.urandom(32).hex()   # only in this process, never in a file
+    write(".env", 'DSN="host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"\nALLOW_ORIGIN=http://localhost:5173\nFEE_URL=http://127.0.0.1:9000\n')
     subprocess.run([UV, "sync"], cwd=PROJ, env=ENV, capture_output=True, check=True)
     steps("uv_add", ["uv add httpx2"])
     pk = subprocess.run([UV, "pip", "list"], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
