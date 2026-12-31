@@ -1,0 +1,26 @@
+$ uv run pytest
+======================================= test session starts ========================================
+platform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/haneul/practice/shop-format
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 101 items
+
+test_auth.py .........                                                                       [  8%]
+test_cache.py .....                                                                          [ 13%]
+test_chat.py ...                                                                             [ 16%]
+test_codes.py .....                                                                          [ 21%]
+test_delivery.py ....                                                                        [ 25%]
+test_errors.py ..........                                                                    [ 35%]
+test_format.py .......                                                                       [ 42%]
+test_health.py ..                                                                            [ 44%]
+test_jobs.py .....                                                                           [ 49%]
+test_order_pages.py .......                                                                  [ 56%]
+test_orders.py .......                                                                       [ 63%]
+test_packing.py ....                                                                         [ 67%]
+test_patch.py ............                                                                   [ 79%]
+test_products.py .......                                                                     [ 86%]
+test_report.py ..                                                                            [ 88%]
+test_rules.py ............                                                                   [100%]
+
+======================================= 101 passed in 14.83s =======================================

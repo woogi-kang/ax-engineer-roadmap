@@ -1,0 +1,2 @@
+$ curl localhost:8000/products/1
+{"id":1,"name":"스프링노트","price":4500,"soldOut":false,"memo":null,"cost":2100}

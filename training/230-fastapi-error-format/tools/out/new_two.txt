@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/products -H "Authorization: Bearer $BOSS" --json '{"price": 0}'
+HTTP/1.1 422 Unprocessable Content
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+content-length: 218
+content-type: application/json
+x-request-id: c7a4190c
+vary: Origin
+
+{"code":"WRONG_INPUT","detail":"입력한 값을 확인해 주세요","requestId":"c7a4190c","fields":[{"name":"name","message":"꼭 적어야 해요"},{"name":"price","message":"0보다 큰 수를 적어 주세요"}]}

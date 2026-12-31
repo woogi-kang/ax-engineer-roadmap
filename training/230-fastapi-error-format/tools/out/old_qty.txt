@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": 1, "qty": 0}'
+HTTP/1.1 422 Unprocessable Content
+date: Thu, 31 Dec 2026 02:39:40 GMT
+server: uvicorn
+content-length: 139
+content-type: application/json
+x-request-id: a51d64d5
+vary: Origin
+
+{"detail":[{"type":"greater_than_equal","loc":["body","qty"],"msg":"Input should be greater than or equal to 1","input":0,"ctx":{"ge":1}}]}

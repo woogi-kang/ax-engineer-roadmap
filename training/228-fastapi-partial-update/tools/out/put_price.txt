@@ -1,0 +1,2 @@
+$ curl -X PUT localhost:8000/products/2 -H "Authorization: Bearer $BOSS" --json '{"name": "볼펜", "price": 5300}'
+{"id":2,"name":"볼펜","price":5300,"soldOut":false,"memo":null}

@@ -1,0 +1,2 @@
+$ uv run python -c "from datetime import datetime, timezone; print(datetime(2027, 1, 1) < datetime.now(timezone.utc))" 2>&1 | tail -1
+TypeError: can't compare offset-naive and offset-aware datetimes

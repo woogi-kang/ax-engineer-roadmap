@@ -12,6 +12,6 @@
 - 자주 나는 오류: price 0의 greater_than, 두 번 보낸 POST, 204에서 값을 반환했을 때 버려지는 본문과 `AssertionError: Status code 204 must not have a response body`, 번호 없는 DELETE의 405, 주소창에서 보내는 GET.
 - 적용: 삭제한 상품을 주문했을 때의 400, 저장하거나 다시 실행하면 메모리의 리스트가 처음으로 돌아가는 결과.
 
-PATCH 구현, `model_dump(exclude_unset=True)`, APIRouter, 반복을 줄이는 함수, 데이터베이스(8강), 인증은 135에서 다루지 않아요.
+PATCH 구현과 `model_dump(exclude_unset=True)`(228에서 다뤄요), APIRouter, 반복을 줄이는 함수, 데이터베이스(8강), 인증은 135에서 다루지 않아요.
 
 출력은 135의 `tools/demo.py`로 FastAPI 0.168.3, Pydantic 2.14.4, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.5.0에서 실행한 결과예요. 경로는 `/Users/haneul`로 맞췄고, `/docs`는 openapi.json을 보고 다시 그린 그림이에요.

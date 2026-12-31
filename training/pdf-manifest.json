@@ -693,6 +693,18 @@
     "htmlSha256": "21234efcd34b4d677245793711a7eb32956eb8da167fea64fcda240e98609d77"
   },
   "227-fastapi-status-codes/fastapi-status-codes-slides.pdf": {
-    "htmlSha256": "2c80647f0894038e2ccf5f6bcf64adb3b05e084e66ff872e3b5bc8f237b0c392"
+    "htmlSha256": "24d122685f774b2c066f52ccbe5138622c4903b639cd95f34142c0002332cb63"
+  },
+  "228-fastapi-partial-update/fastapi-partial-update-slides.pdf": {
+    "htmlSha256": "47a1262a0224d4fb06d46eddcd05945c1036ffcf5028218dd231bbfde2cfa2a9"
+  },
+  "229-fastapi-response-format/fastapi-response-format-slides.pdf": {
+    "htmlSha256": "2703b97622212bf6fea48303886d99d1d8a3b4ce67cc9a986b358cebcf4c9d20"
+  },
+  "230-fastapi-error-format/fastapi-error-format-slides.pdf": {
+    "htmlSha256": "89b972e2d8d36cbe5d056fac38c45ead06d275f795f3c7b246bfe7ecf1eebff8"
+  },
+  "231-fastapi-request-rules/fastapi-request-rules-slides.pdf": {
+    "htmlSha256": "82f91a422219f0bd60be797e214c062d4df93c278e1790e84c26a786872a2f2a"
   }
 }

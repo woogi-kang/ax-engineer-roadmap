@@ -1,0 +1,2 @@
+$ curl "localhost:8000/v2/products?page=2&size=3"
+{"items":[{"id":4,"name":"가위","price":4800,"soldOut":false,"memo":"왼손용"}],"page":2,"size":3,"total":4}
