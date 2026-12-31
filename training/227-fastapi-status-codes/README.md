@@ -1,12 +1,12 @@
 # FastAPI 27강 · 상황에 맞는 상태 코드 고르기
 
-> 19강까지 나온 상태 코드에 302, 308, 409를 더하고, 상황에 맞는 코드를 고르는 순서를 정해요. 그 순서대로 실습 앱의 서버를 고쳐요. 주문 화면도 받은 상태 코드에 따라 상품 목록을 새로 받거나, 로그인 화면을 다시 보여 주거나, 주문 버튼을 잠시 잠그게 바꿔요. FastAPI 과목의 마지막 강의예요.
+> 19강까지 나온 상태 코드에 302, 308, 409를 더하고, 상황에 맞는 코드를 고르는 순서를 정해요. 그 순서대로 실습 앱의 서버를 고쳐요. 주문 화면도 받은 상태 코드에 따라 상품 목록을 새로 받거나, 로그인 화면을 다시 보여 주거나, 주문 버튼을 잠시 잠그게 바꿔요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/227-fastapi-status-codes/fastapi-status-codes-slides.html) · [PDF 받기](https://axroadmap.com/decks/227-fastapi-status-codes/fastapi-status-codes-slides.pdf) | [FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/227-fastapi-status-codes/fastapi-status-codes-slides.html) · [PDF 받기](https://axroadmap.com/decks/227-fastapi-status-codes/fastapi-status-codes-slides.pdf) | [FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) | [FastAPI 28강 · 보낸 필드만 고치기](../228-fastapi-partial-update) |
 
 <!-- /curriculum:top -->
 
@@ -26,7 +26,7 @@
 - `my-pg`와 `my-redis` 컨테이너가 필요해요. 꺼져 있으면 `docker start my-pg my-redis`를 실행해요.
 - `~/shop-api`는 그대로 두고 새 폴더 `~/practice/shop-codes`와 새 데이터베이스 `codes_demo`, `codes_test`를 써요.
 - 터미널은 서버를 실행할 창과 요청을 보낼 창, 두 개를 열어요. Windows에서는 Git Bash를 써요.
-- 1로 시작하는 상태 코드, 캐시와 304, 410과 412, 오류 본문 표준(RFC 9457), 예외 처리기를 여러 개 쓰는 방법은 다루지 않아요.
+- 1로 시작하는 상태 코드, 캐시와 304, 410과 412는 다루지 않아요. 오류 본문의 모양과 예외 처리기를 여러 개 쓰는 방법은 [30강](../230-fastapi-error-format)에서 배워요.
 
 ## 구성
 
@@ -393,6 +393,6 @@ node ../tools/build_player.js slides fastapi-status-codes-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 26강 · 부하 테스트](../225-fastapi-load-test) · [커리큘럼](../README.md) · [다음: FastAPI 28강 · 보낸 필드만 고치기 →](../228-fastapi-partial-update)
 
 <!-- /curriculum:nav -->

@@ -1,0 +1,24 @@
+<section id="speed" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">3. 페이지 번호와 커서 비교하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">페이지 번호는 뒤쪽 페이지일수록 느려져요</h2>
+<p style="position:absolute;left:96px;top:206px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:700;line-height:1.4;color:#4A5262">주문 100만 건이 든 테이블에서 20건을 조회한 시간</p>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:280px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">1페이지</p>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:330px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;color:#4A5262">OFFSET 0</p>
+<div data-build-in="wipe order 1" style="position:absolute;left:520px;top:288px;width:6px;height:60px;border-radius:8px;background:#B26A00"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:550px;top:292px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#B26A00">0.04ms</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:408px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">45,001페이지</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:458px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;color:#4A5262">OFFSET 900000</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:520px;top:416px;width:900px;height:60px;border-radius:8px;background:#A33131"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:1444px;top:420px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#A33131">130ms</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:536px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">같은 위치를 커서로</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:586px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;color:#4A5262">id < 100001</p>
+<div data-build-in="wipe order 3" style="position:absolute;left:520px;top:544px;width:6px;height:60px;border-radius:8px;background:#1F8A4C"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:550px;top:548px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1F8A4C">0.07ms</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:664px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">전체 개수 세기</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:714px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;color:#4A5262">count(*)</p>
+<div data-build-in="wipe order 4" style="position:absolute;left:520px;top:672px;width:334px;height:60px;border-radius:8px;background:#A33131"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:878px;top:676px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#A33131">48ms</p>
+<p data-build-in="rise order 5" style="position:absolute;left:96px;top:830px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">OFFSET은 건너뛸 90만 행도 읽어요. 커서는 인덱스에서 그 번호를 바로 찾아요.</p>
+<p data-build-in="rise order 5" style="position:absolute;left:96px;top:890px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:400;line-height:1.4;color:#4A5262">고객 한 명의 주문 200건만 세면 0.12ms예요. 세는 범위가 넓을 때만 느려요.</p>
+<aside>주문이 100만 건 든 연습용 테이블에서 시간을 쟀어요. 첫 페이지는 어느 방법이든 빨라요. 90만 건을 건너뛰는 뒤쪽 페이지는 130밀리초가 걸렸어요. OFFSET이 건너뛸 행도 하나씩 읽으면서 세기 때문이에요. 같은 위치를 커서로 찾으면 0.07밀리초예요. 인덱스는 어떤 값이 어느 행에 있는지 미리 정리해 둔 것이라, 여기서 주문 번호를 바로 찾아요. 전체 개수를 세는 데도 48밀리초가 걸려요. 고객 한 명의 주문만 세면 빨라요. 상품이 수천 개인 관리 화면에서도 이런 차이를 느끼기 어려우니 페이지 번호를 써도 괜찮아요. PostgreSQL 18.7에서 열한 번씩 실행한 중앙값이에요.</aside>
+</section>

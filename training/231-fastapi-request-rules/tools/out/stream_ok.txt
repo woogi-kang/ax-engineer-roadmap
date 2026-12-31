@@ -1,0 +1,3 @@
+$ curl -N -m 2 localhost:8000/packing/orders -H "Authorization: Bearer $BOSS" 2>/dev/null | head -2
+data: {"id": 1, "productId": 1, "qty": 1, "status": "\uc811\uc218"}
+id: 1

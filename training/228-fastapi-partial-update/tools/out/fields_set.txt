@@ -1,0 +1,2 @@
+$ uv run python -c "from models import ProductPatch; print(ProductPatch.model_validate_json('{\"price\": 5300}').model_fields_set)"
+{'price'}

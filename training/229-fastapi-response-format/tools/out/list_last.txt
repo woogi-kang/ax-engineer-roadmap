@@ -1,0 +1,2 @@
+$ curl "localhost:8000/orders?limit=2&before=3" -H "Authorization: Bearer $TOKEN"
+[{"id":2,"productId":3,"qty":1,"status":"접수","productName":"필통"},{"id":1,"productId":1,"qty":1,"status":"접수","productName":"스프링노트"}]
