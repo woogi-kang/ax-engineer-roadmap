@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- [6강](../134-fastapi-errors)의 `HTTPException`, [13강](../191-fastapi-auth)의 로그인, [27강](../227-fastapi-status-codes)의 상태 코드를 들었으면 따라 할 수 있어요. 요청마다 문의 번호를 만드는 미들웨어는 [19강](../209-fastapi-deploy)에서 만든 코드이고, 시작 파일에 들어 있어요.
+- [6강](../134-fastapi-errors)의 `HTTPException`, [13강](../191-fastapi-auth)의 로그인, [27강](../227-fastapi-status-codes)의 상태 코드를 들었으면 따라 할 수 있어요. 요청마다 문의 번호를 만드는 미들웨어는 [19강](../209-fastapi-deploy-ready)에서 만든 코드이고, 시작 파일에 들어 있어요.
 - [29강](../229-fastapi-response-format)의 `~/practice/shop-format` 폴더를 이어서 써요. 29강을 듣지 않았으면 [28강](../228-fastapi-partial-update) 실습 1번의 순서대로 폴더와 데이터베이스를 먼저 만들어요. 시작 파일은 29강 완성 코드에서 27강 때 화면에 적어 둔 수량 안내 한 줄을 뺀 거예요. 이 안내는 서버가 보낸 문구로 바꿔요.
 - 안내를 여러 언어로 보내는 방법과, Sentry처럼 오류를 모아 주는 서비스는 다루지 않아요.
 
