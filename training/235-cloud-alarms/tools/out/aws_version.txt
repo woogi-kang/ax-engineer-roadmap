@@ -1,0 +1,2 @@
+$ aws --version
+aws-cli/2.44.11 Python/3.14.11 Linux/6.18.44-fc-v5796 docker/x86_64.amzn.2023

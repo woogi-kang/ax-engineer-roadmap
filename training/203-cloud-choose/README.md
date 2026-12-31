@@ -1,12 +1,12 @@
 # AWS와 GCP 12강 · 어느 클라우드를 고를까요
 
-> 열한 강 동안 같은 일을 AWS 이름과 GCP 이름으로 나란히 배웠어요. 마지막으로 하나를 골라요. "어디가 더 좋은가"가 아니라 "지금 내 상황에서 무엇이 먼저인가"로 고르고, 같은 서비스를 두 클라우드의 단가로 셈해서 어디서 돈이 갈리는지 봐요. 견적 초안은 에이전트에게 맡기고, 숫자는 사람이 확인해요.
+> 열한 강 동안 같은 일을 AWS 이름과 GCP 이름으로 나란히 배웠어요. 이제 하나를 골라요. "어디가 더 좋은가"가 아니라 "지금 내 상황에서 무엇이 먼저인가"로 고르고, 같은 서비스를 두 클라우드의 단가로 셈해서 어디서 돈이 갈리는지 봐요. 견적 초안은 에이전트에게 맡기고, 숫자는 사람이 확인해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.html) · [PDF 받기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.pdf) | [AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) | [풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기](../219-fastapi-layers) |
+| [브라우저로 열기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.html) · [PDF 받기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.pdf) | [AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) | [AWS와 GCP 13강 · 조금씩 배포하고 되돌리기](../234-cloud-rollout) |
 
 <!-- /curriculum:top -->
 
@@ -259,6 +259,6 @@ bash tools/demo.sh
 
 <!-- curriculum:nav -->
 
-[← 이전: AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기 →](../219-fastapi-layers)
+[← 이전: AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) · [커리큘럼](../README.md) · [다음: AWS와 GCP 13강 · 조금씩 배포하고 되돌리기 →](../234-cloud-rollout)
 
 <!-- /curriculum:nav -->

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.html) · [PDF 받기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.pdf) | [RAG 8강 · 그래프 RAG](../152-graph-rag) | [도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) |
+| [브라우저로 열기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.html) · [PDF 받기](https://axroadmap.com/decks/153-tool-calling/tool-calling-slides.pdf) | [RAG 9강 · 문서가 바뀔 때 색인 맞추기](../233-rag-index-sync) | [도구 호출과 MCP 2강 · MCP는 왜 생겼나](../154-mcp-why) |
 
 <!-- /curriculum:top -->
 
@@ -241,6 +241,6 @@ node ../tools/export.js slides tool-calling-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: RAG 8강 · 그래프 RAG](../152-graph-rag) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 2강 · MCP는 왜 생겼나 →](../154-mcp-why)
+[← 이전: RAG 9강 · 문서가 바뀔 때 색인 맞추기](../233-rag-index-sync) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 2강 · MCP는 왜 생겼나 →](../154-mcp-why)
 
 <!-- /curriculum:nav -->

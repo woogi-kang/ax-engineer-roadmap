@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/219-fastapi-layers/fastapi-layers-slides.html) · [PDF 받기](https://axroadmap.com/decks/219-fastapi-layers/fastapi-layers-slides.pdf) | [AWS와 GCP 12강 · 어느 클라우드를 고를까요](../203-cloud-choose) | [풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기](../220-next-layers) |
+| [브라우저로 열기](https://axroadmap.com/decks/219-fastapi-layers/fastapi-layers-slides.html) · [PDF 받기](https://axroadmap.com/decks/219-fastapi-layers/fastapi-layers-slides.pdf) | [AWS와 GCP 14강 · 지표와 알람, 장애 대응](../235-cloud-alarms) | [풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기](../220-next-layers) |
 
 <!-- /curriculum:top -->
 
@@ -393,6 +393,6 @@ node ../tools/build_player.js slides fastapi-layers-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: AWS와 GCP 12강 · 어느 클라우드를 고를까요](../203-cloud-choose) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기 →](../220-next-layers)
+[← 이전: AWS와 GCP 14강 · 지표와 알람, 장애 대응](../235-cloud-alarms) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기 →](../220-next-layers)
 
 <!-- /curriculum:nav -->

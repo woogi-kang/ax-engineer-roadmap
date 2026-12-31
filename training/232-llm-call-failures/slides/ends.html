@@ -1,0 +1,21 @@
+<section id="ends" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 간격을 늘려 다시 보내기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">다시 보내기를 끝내는 조건 세 가지</h2>
+<p data-build-in="rise order 1" data-dimgroup="ends" style="position:absolute;left:96px;top:210px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;line-height:1.4;color:#4A5262">횟수</p>
+<p data-build-in="rise order 1" data-dimgroup="ends" style="position:absolute;left:96px;top:262px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:70px;font-weight:700;line-height:1.4;color:#2459C9">4번</p>
+<p data-build-in="rise order 1" data-dimgroup="ends" style="position:absolute;left:560px;top:224px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#2459C9">TRIES</p>
+<p data-build-in="rise order 1" data-dimgroup="ends" style="position:absolute;left:560px;top:284px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:33px;font-weight:400;line-height:1.4;color:#1D2330">네 번을 보내도 안 되면 실패로 적고 다음 리뷰로 넘어가요</p>
+<div style="position:absolute;left:96px;top:382px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 2" data-dimgroup="ends" style="position:absolute;left:96px;top:410px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;line-height:1.4;color:#4A5262">서버가 알려 준 시간</p>
+<p data-build-in="rise order 2" data-dimgroup="ends" style="position:absolute;left:96px;top:462px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:70px;font-weight:700;line-height:1.4;color:#5A3BB8">20초</p>
+<p data-build-in="rise order 2" data-dimgroup="ends" style="position:absolute;left:560px;top:424px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#5A3BB8">MAX_AFTER</p>
+<p data-build-in="rise order 2" data-dimgroup="ends" style="position:absolute;left:560px;top:484px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:33px;font-weight:400;line-height:1.4;color:#1D2330">retry-after가 20초보다 길면 기다리지 않고 바로 실패로 끝내요</p>
+<div style="position:absolute;left:96px;top:582px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 3" data-dimgroup="ends" style="position:absolute;left:96px;top:610px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;line-height:1.4;color:#4A5262">전체 시간</p>
+<p data-build-in="rise order 3" data-dimgroup="ends" style="position:absolute;left:96px;top:662px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:70px;font-weight:700;line-height:1.4;color:#B26A00">30초</p>
+<p data-build-in="rise order 3" data-dimgroup="ends" style="position:absolute;left:560px;top:624px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#B26A00">JOB_SECONDS</p>
+<p data-build-in="rise order 3" data-dimgroup="ends" style="position:absolute;left:560px;top:684px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:33px;font-weight:400;line-height:1.4;color:#1D2330">보내고 기다린 시간을 모두 더해 30초가 지나면 끊어요</p>
+<div style="position:absolute;left:96px;top:782px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:850px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">실패한 리뷰는 저장하지 않아요. 나중에 다시 실행하면 그 리뷰만 또 보내요.</p>
+<aside>언제까지 다시 보낼지를 정해 두지 않으면 프로그램이 끝나지 않아요. 횟수, 서버가 알려 준 시간, 전체 시간 가운데 하나라도 넘으면 멈춰요. retry-after가 몇 분이나 되면 그동안 기다리는 것보다 실패로 끝내고 나중에 다시 실행하는 편이 나아요. 네 번, 20초, 30초는 모두 이 강의에서 고른 값이에요. 밤에 실행하는 작업이면 늘리고, 고객이 화면에서 기다리는 기능이면 줄여요. 실패한 리뷰의 번호와 이유는 마지막에 출력해서 확인해요.</aside>
+</section>

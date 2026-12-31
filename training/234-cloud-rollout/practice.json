@@ -1,0 +1,212 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "234-cloud-rollout/tools/practice.py. 터미널 셀은 tools/demo.py가 2026-12-31에 Docker로 실제로 실행한 결과예요. 파이썬 셀은 이 실습에 맞게 줄인 코드예요.",
+ "cells": [
+  {
+   "id": "latest",
+   "page": 4,
+   "part": "1 · 되돌릴 이미지에 이름 붙이기",
+   "title": "같은 이름으로 두 번 만들기",
+   "steps": [
+    {
+     "cmd": "docker build -t shop-latest app",
+     "out": [],
+     "cwd": "~/practice/cloud-rollout"
+    },
+    {
+     "cmd": "docker image ls shop-latest",
+     "out": [
+      "IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA",
+      "shop-latest:latest   3cbe76fade8b        384MB         94.6MB"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "v1 이미지예요."
+    },
+    {
+     "cmd": "docker build -t shop-latest app",
+     "out": [],
+     "cwd": "~/practice/cloud-rollout"
+    },
+    {
+     "cmd": "docker image ls shop-latest",
+     "out": [
+      "IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA",
+      "shop-latest:latest   5e2d1334c043        384MB         94.6MB"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "ID가 바뀌었고 앞의 이미지는 목록에 없어요."
+    }
+   ],
+   "diff": "빌드 진행 글자는 뺐어요. 이미지 ID는 컴퓨터마다 달라요."
+  },
+  {
+   "id": "smoke",
+   "page": 8,
+   "part": "2 · 요청 5%만 새 버전으로 보내기",
+   "title": "새 버전에 직접 요청하기",
+   "steps": [
+    {
+     "cmd": "docker compose up -d --wait canary",
+     "out": [],
+     "cwd": "~/practice/cloud-rollout"
+    },
+    {
+     "cmd": "curl localhost:18201",
+     "out": [
+      "{\"version\":\"v2\"}"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "18201번은 nginx를 거치지 않고 canary로 연결돼요."
+    },
+    {
+     "cmd": "curl localhost:18201/orders --json '{\"product_id\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":5,\"total\":8100}"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "4,500원짜리 두 권을 10% 할인했어요."
+    }
+   ]
+  },
+  {
+   "id": "five",
+   "page": 9,
+   "part": "2 · 요청 5%만 새 버전으로 보내기",
+   "title": "버전별로 오류 세기",
+   "steps": [
+    {
+     "cmd": "uv run traffic.py 50 20",
+     "out": [
+      "목록 500건 가운데 실패 0건",
+      "주문 500건 가운데 실패 6건"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "두 버전을 합친 결과예요."
+    },
+    {
+     "cmd": "uv run measure.py 1000",
+     "out": [
+      "stable 요청   951건  오류   0건  오류율   0.0%  p95 8ms",
+      "canary 요청    49건  오류   6건  오류율  12.2%  p95 7ms"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "같은 1,000건을 버전별로 나눴어요."
+    }
+   ],
+   "diff": "요청을 무작위로 나눠서 건수는 실행할 때마다 달라요."
+  },
+  {
+   "id": "p95",
+   "page": 9,
+   "part": "2 · 요청 5%만 새 버전으로 보내기",
+   "title": "평균과 p95 비교하기",
+   "chain": "p95",
+   "kind": "python",
+   "code": "from math import ceil\n\ntimes = [12, 9, 11, 10, 9, 13, 10, 12, 11, 9, 10, 14, 9, 11, 10, 12, 9, 10, 640, 700]\n\naverage = sum(times) / len(times)\np95 = sorted(times)[ceil(len(times) * 0.95) - 1]\nprint(\"평균\", average)\nprint(\"p95\", p95)",
+   "expect": [
+    "평균 76.55",
+    "p95 640"
+   ]
+  },
+  {
+   "id": "judge",
+   "page": 13,
+   "part": "3 · 기준을 정하고 스크립트에 맡기기",
+   "title": "4건만 보고 통과시키는 문제 고치기",
+   "chain": "judge",
+   "kind": "python",
+   "code": "RULES = {\"min_requests\": 60, \"stop_errors\": 3, \"max_error_rate\": 1.0}\n\n\ndef judge(count, errors, time_is_up):\n    rate = 100 * errors / count if count else 0\n    if rate > RULES[\"max_error_rate\"] and errors >= RULES[\"stop_errors\"]:\n        return \"오류율 초과\"\n    if not time_is_up:\n        return \"기다리기\"\n    if rate > RULES[\"max_error_rate\"]:\n        return \"오류율 초과\"\n    return \"통과\"\n\n\nfor count, errors, time_is_up in ((32, 3, False), (30, 0, False), (4, 0, True), (120, 0, True)):\n    print(f\"{count}건 가운데 {errors}건:\", judge(count, errors, time_is_up))",
+   "expect": [
+    "32건 가운데 3건: 오류율 초과",
+    "30건 가운데 0건: 기다리기",
+    "4건 가운데 0건: 요청 부족",
+    "120건 가운데 0건: 통과"
+   ],
+   "diff": "시간이 끝났을 때 `count`가 `RULES[\"min_requests\"]`보다 적으면 `\"요청 부족\"`을 반환하는 조건을 추가해요."
+  },
+  {
+   "id": "rollback",
+   "page": 14,
+   "part": "3 · 기준을 정하고 스크립트에 맡기기",
+   "title": "기준을 넘은 v2 되돌리기",
+   "steps": [
+    {
+     "cmd": "uv run rollout.py v2",
+     "out": [
+      "  5%    5초  요청 10건  오류 2건(20.0%)  p95 6ms  기다리기",
+      "  5%   10초  요청 15건  오류 2건(13.3%)  p95 6ms  기다리기",
+      "  5%   15초  요청 32건  오류 3건(9.4%)  p95 6ms  오류율 초과",
+      "v2 되돌림(오류율 초과), 5% 단계, 요청 32건, 오류 3건, p95 6ms"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "오류가 3건이 되고 1%를 넘은 때에 멈췄어요."
+    }
+   ],
+   "diff": "멈추는 시각과 건수는 실행할 때마다 달라요."
+  },
+  {
+   "id": "odds",
+   "page": 19,
+   "part": "4 · 요청이 적은 서비스",
+   "title": "오류를 한 건도 못 볼 확률",
+   "chain": "odds",
+   "kind": "python",
+   "code": "rate = 0.01\n\nfor count in (60, 100, 300):\n    print(f\"요청 {count}건: {(1 - rate) ** count:.1%}\")",
+   "expect": [
+    "요청 60건: 54.7%",
+    "요청 100건: 36.6%",
+    "요청 300건: 4.9%"
+   ]
+  },
+  {
+   "id": "rename",
+   "page": 21,
+   "part": "5 · 되돌아가지 않는 데이터베이스",
+   "title": "열 이름을 바꾼 뒤의 주문",
+   "steps": [
+    {
+     "cmd": "docker compose exec -T db psql -U postgres -d shop_demo -c \"ALTER TABLE orders RENAME COLUMN unit_price TO paid_price\"",
+     "out": [
+      "ALTER TABLE"
+     ],
+     "cwd": "~/practice/cloud-rollout"
+    },
+    {
+     "cmd": "uv run traffic.py 50 10",
+     "out": [
+      "목록 250건 가운데 실패 0건",
+      "주문 250건 가운데 실패 250건"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "v3가 저장할 열이 없어져서 모든 주문이 실패해요."
+    }
+   ]
+  },
+  {
+   "id": "expand",
+   "page": 23,
+   "part": "5 · 되돌아가지 않는 데이터베이스",
+   "title": "새 열을 추가한 뒤의 주문",
+   "steps": [
+    {
+     "cmd": "docker compose exec -T db psql -U postgres -d shop_demo -v ON_ERROR_STOP=1 < expand.sql",
+     "out": [
+      "SET",
+      "ALTER TABLE"
+     ],
+     "cwd": "~/practice/cloud-rollout"
+    },
+    {
+     "cmd": "uv run traffic.py 50 10",
+     "out": [
+      "목록 250건 가운데 실패 0건",
+      "주문 250건 가운데 실패 0건"
+     ],
+     "cwd": "~/practice/cloud-rollout",
+     "note": "v3의 코드에는 새 열이 없지만 주문은 그대로 돼요."
+    }
+   ]
+  }
+ ]
+}

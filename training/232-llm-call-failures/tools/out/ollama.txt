@@ -1,0 +1,7 @@
+$ MODEL_URL=http://127.0.0.1:11434/v1 MODEL=qwen3:4b-instruct-2507-q4_K_M MODEL_SECONDS=120 AT_ONCE=1 uv run classify.py 5
+전체 5건, 이미 끝난 0건, 보낼 5건
+110.9초, 받은 응답: {200: 5}
+저장하지 못한 리뷰 0건 []
+   2건 완료 섞임
+   2건 완료 좋음
+   1건 완료 나쁨

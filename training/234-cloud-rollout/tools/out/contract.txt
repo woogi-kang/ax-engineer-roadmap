@@ -1,0 +1,9 @@
+$ docker compose exec -T db psql -U postgres -d shop_demo -v ON_ERROR_STOP=1 < contract.sql
+SET
+ALTER TABLE
+ALTER TABLE
+$ uv run traffic.py 50 10
+목록 250건 가운데 실패 0건
+주문 250건 가운데 실패 0건
+$ curl localhost:18200
+{"version":"v5"}

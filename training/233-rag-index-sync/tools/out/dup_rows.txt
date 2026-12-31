@@ -1,0 +1,7 @@
+$ SELECT left(hash, 8) AS hash, count(*), string_agg(doc || '#' || no, ', ' ORDER BY doc) AS place FROM help_chunks GROUP BY hash HAVING count(*) > 1;
+   hash   | count |               place               
+----------+-------+-----------------------------------
+ 62819895 |     2 | shipping-2027.md#2, shipping.md#2
+ 70881f86 |     2 | shipping-2027.md#3, shipping.md#3
+ b54a6141 |     2 | contact.md#1, refund.md#4
+(3 rows)

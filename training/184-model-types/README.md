@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/184-model-types/model-types-slides.html) · [PDF 받기](https://axroadmap.com/decks/184-model-types/model-types-slides.pdf) | [LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) | [로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델](../185-decision-models) |
+| [브라우저로 열기](https://axroadmap.com/decks/184-model-types/model-types-slides.html) · [PDF 받기](https://axroadmap.com/decks/184-model-types/model-types-slides.pdf) | [LLM API와 프롬프팅 7강 · 모델 호출이 실패할 때](../232-llm-call-failures) | [로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델](../185-decision-models) |
 
 <!-- /curriculum:top -->
 
@@ -311,6 +311,6 @@ node ../tools/export.js slides model-types-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) · [커리큘럼](../README.md) · [다음: 로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델 →](../185-decision-models)
+[← 이전: LLM API와 프롬프팅 7강 · 모델 호출이 실패할 때](../232-llm-call-failures) · [커리큘럼](../README.md) · [다음: 로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델 →](../185-decision-models)
 
 <!-- /curriculum:nav -->

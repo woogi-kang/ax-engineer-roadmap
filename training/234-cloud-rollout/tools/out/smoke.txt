@@ -1,0 +1,5 @@
+$ docker compose up -d --wait canary
+$ curl localhost:18201
+{"version":"v2"}
+$ curl localhost:18201/orders --json '{"product_id": 1, "qty": 2}'
+{"id":5,"total":8100}

@@ -1,0 +1,9 @@
+{
+  "steps": [5, 25, 100],
+  "watch_seconds": 40,
+  "check_seconds": 5,
+  "min_requests": 60,
+  "stop_errors": 3,
+  "max_error_rate": 1.0,
+  "max_p95_ms": 300
+}

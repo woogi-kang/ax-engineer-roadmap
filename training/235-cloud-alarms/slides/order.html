@@ -1,0 +1,21 @@
+<section id="order" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 장애 연습과 기록</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">장애가 났을 때 할 일을 평소에 순서대로 적어 둬요</h2>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:210px;width:72px;height:72px;border-radius:50%;background:#0F7C86;color:#FFFFFF;font-size:39px;font-weight:900;line-height:72px;text-align:center">1</p>
+<p data-build-in="rise order 1" style="position:absolute;left:200px;top:214px;white-space:nowrap;font-size:42px;font-weight:900;line-height:1.35;color:#0F7C86">시각을 적고 알려요</p>
+<p data-build-in="rise order 1" style="position:absolute;left:760px;top:218px;width:1064px;word-break:keep-all;font-size:36px;line-height:1.45;color:#1D2330">"확인하고 있어요" 한 줄이면 돼요. 여러 명이 따로 고치는 일을 막아요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:350px;width:72px;height:72px;border-radius:50%;background:#3F5873;color:#FFFFFF;font-size:39px;font-weight:900;line-height:72px;text-align:center">2</p>
+<p data-build-in="rise order 2" style="position:absolute;left:200px;top:354px;white-space:nowrap;font-size:42px;font-weight:900;line-height:1.35;color:#3F5873">고객이 겪는 일을 확인해요</p>
+<p data-build-in="rise order 2" style="position:absolute;left:760px;top:358px;width:1064px;word-break:keep-all;font-size:36px;line-height:1.45;color:#1D2330">bash check.sh로 어느 주소가 실패하는지 봐요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:490px;width:72px;height:72px;border-radius:50%;background:#A33131;color:#FFFFFF;font-size:39px;font-weight:900;line-height:72px;text-align:center">3</p>
+<p data-build-in="rise order 3" style="position:absolute;left:200px;top:494px;white-space:nowrap;font-size:42px;font-weight:900;line-height:1.35;color:#A33131">먼저 되돌려요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:760px;top:498px;width:1064px;word-break:keep-all;font-size:36px;line-height:1.45;color:#1D2330">방금 한 배포, 켠 기능, 멈춘 서버를 원래대로 돌려요</p>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:630px;width:72px;height:72px;border-radius:50%;background:#1F8A4C;color:#FFFFFF;font-size:39px;font-weight:900;line-height:72px;text-align:center">4</p>
+<p data-build-in="rise order 4" style="position:absolute;left:200px;top:634px;white-space:nowrap;font-size:42px;font-weight:900;line-height:1.35;color:#1F8A4C">회복을 확인해요</p>
+<p data-build-in="rise order 4" style="position:absolute;left:760px;top:638px;width:1064px;word-break:keep-all;font-size:36px;line-height:1.45;color:#1D2330">check.sh를 다시 실행하고 해결 알람을 기다려요</p>
+<p data-build-in="fade order 5" style="position:absolute;left:96px;top:770px;width:72px;height:72px;border-radius:50%;background:#B26A00;color:#FFFFFF;font-size:39px;font-weight:900;line-height:72px;text-align:center">5</p>
+<p data-build-in="rise order 5" style="position:absolute;left:200px;top:774px;white-space:nowrap;font-size:42px;font-weight:900;line-height:1.35;color:#B26A00">그다음 원인을 찾아요</p>
+<p data-build-in="rise order 5" style="position:absolute;left:760px;top:778px;width:1064px;word-break:keep-all;font-size:36px;line-height:1.45;color:#1D2330">로그와 지표는 남아 있으니 주문이 되는 상태에서 봐요</p>
+<div id="why" data-build-in="rise order 6" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF6FA;border:2px solid #A9D7E6"><p style="flex:none;font-size:24px;font-weight:900;color:#0F7C86;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">급할 때는 단계를 빠뜨리기 쉬워서, 평소에 적고 동료와 한 번 따라 해 봐요</p></div>
+<aside>장애 때 할 일을 순서대로 적어 둔 문서를 runbook이라고 해요. 먼저 시각을 적고 팀에 알린 다음, 고객에게 무슨 일이 생기는지 확인해요. 그리고 원인을 찾기 전에 방금 바꾼 것부터 되돌려요. 이전 버전으로 되돌리는 방법은 13강에서 배웠어요. 고객이 주문할 수 있는지 다시 확인하고, 원인은 마지막에 찾아요. AWS의 Well-Architected 문서는 알람마다 맡은 사람과 대응 순서를 정하고, 적은 runbook을 동료에게 따라 하게 해서 빠진 곳을 고치라고 해요.</aside>
+</section>
