@@ -6,7 +6,8 @@
   shop_demo and shop_test. Each scene loads a shop.sql first (it DROPS the tables), so the rows and the ids are always the same.
 - The server is `uv run fastapi dev` in a pseudo terminal, as in 8강's demo.py. curl, psql and pytest get a pseudo terminal too.
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432.
-- SECRET_KEY is made by `openssl rand -hex 32` on every run and thrown away with the scratch folder.
+- The server's SECRET_KEY is made on every run and lives only in this process's environment, never in a file. The key the lesson
+  shows from `openssl rand -hex 32` is a sample of that command, and no server here uses it.
 - The expired token and the changed token are made here with the run's own key (the notes say so).
 Usage: python3 tools/demo.py
   env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, UV_PYTHON, SHOP_REPO (a repo made by make_repo.sh),
@@ -122,9 +123,10 @@ def put(ref, names):
             os.remove(os.path.join(PROJ, n))
 
 
-def write_env(secret=None):
+def write_env(extra=""):
+    """The project's .env. extra is a line the lesson adds. The key of the run is never written here (see ENV["SECRET_KEY"])."""
     dsn = real('DSN="host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"')
-    write(".env", dsn + "\n" + (f"SECRET_KEY={secret}\n" if secret is not None else "") + "ALLOW_ORIGIN=http://localhost:5173\n")
+    write(".env", dsn + "\n" + extra + "ALLOW_ORIGIN=http://localhost:5173\n")
 
 
 def port_free():
@@ -291,8 +293,7 @@ def main():
     steps("old_code", ["curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}')], srv)
     srv.stop()
     RES["scenes"]["uv_add"] = [{"cmd": 'uv add "pwdlib[argon2]" pyjwt', "out": sh(f'{UV} add "pwdlib[argon2]" pyjwt')}]
-    secret = sh("openssl rand -hex 32")
-    RES["scenes"]["secret"] = [{"cmd": "openssl rand -hex 32", "out": secret}]
+    RES["scenes"]["secret"] = [{"cmd": "openssl rand -hex 32", "out": sh("openssl rand -hex 32")}]
     pk = subprocess.run([UV, "pip", "list"], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
     RES["versions"] = {"uv": sh(f"{UV} --version"), "python": sh(f"{UV} run python --version"), "curl": sh("curl --version").splitlines()[0],
                        "openssl": sh("openssl version"), "server": sh(f"{PSQL} -tA -c 'SHOW server_version'"),
@@ -302,9 +303,10 @@ def main():
     put("s191", CODE_FILES)
     write_env()
     RES["scenes"]["e_key"] = [{"cmd": "uv run fastapi dev", "out": sh(f"{UV} run fastapi dev --port {API_PORT}")}]
-    write_env("cafe1234")
+    write_env("SECRET_KEY=cafe1234\n")
     RES["scenes"]["e_short"] = [{"cmd": "uv run fastapi dev", "out": sh(f"{UV} run fastapi dev --port {API_PORT}")}]
-    write_env(secret)
+    write_env()
+    ENV["SECRET_KEY"] = os.urandom(32).hex()   # only in this process, never in a file
 
     # ---- the password stored as it is ----
     write("auth.py", variant(auth, ("password_hash.hash(body.password)", "body.password")))
@@ -351,11 +353,11 @@ print(jwt.decode(token, options={{"verify_signature": False}}))
     h_, p_, s_ = tok.split(".")
     pay = unb64(p_)
     fake = ".".join([h_, b64({**pay, "sub": "2"}), s_])
-    old = json.loads(subprocess.run([UV, "run", "python", "-c", f"import jwt, json; print(json.dumps(jwt.encode({{'sub': '1', 'exp': {int(time.time()) - 60}}}, '{secret}', algorithm='HS256')))"],
+    old = json.loads(subprocess.run([UV, "run", "python", "-c", f"import jwt, json, os; print(json.dumps(jwt.encode({{'sub': '1', 'exp': {int(time.time()) - 60}}}, os.environ['SECRET_KEY'], algorithm='HS256')))"],
                                     cwd=PROJ, env=ENV, capture_output=True, text=True, check=True).stdout)
     RES["facts"]["token"] = {"token": tok, "header": unb64(h_), "payload": pay, "fake": fake, "fake_payload": unb64(fake.split(".")[1]), "old": old, "old_payload": unb64(old.split(".")[1])}
     ENV["FAKE"], ENV["OLD"] = fake, old
-    ENV["NOEXP"] = subprocess.run([UV, "run", "python", "-c", f"import jwt; print(jwt.encode({{'sub': '1'}}, '{secret}', algorithm='HS256'))"],
+    ENV["NOEXP"] = subprocess.run([UV, "run", "python", "-c", "import jwt, os; print(jwt.encode({'sub': '1'}, os.environ['SECRET_KEY'], algorithm='HS256'))"],
                                   cwd=PROJ, env=ENV, capture_output=True, text=True, check=True).stdout.strip()
     steps("me", ["curl -i localhost:8000/users/me", "curl -i localhost:8000/users/me " + AUTH(), "curl -i localhost:8000/users/me " + AUTH("FAKE"),
                  "curl -i localhost:8000/users/me " + AUTH("OLD"), 'curl -i localhost:8000/users/me -H "Authorization: $TOKEN"',
