@@ -1,0 +1,2 @@
+$ curl localhost:8000/alerts
+{"mail":true,"kinds":["주문 접수","배송 시작","할인 소식"],"night":{"start":21,"end":8}}

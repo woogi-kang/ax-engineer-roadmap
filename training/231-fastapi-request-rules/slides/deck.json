@@ -1,0 +1,83 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "요청 모델에 규칙 적기",
+  "order": [
+    "cover",
+    "toc",
+    "lost",
+    "quiet",
+    "places",
+    "forbid",
+    "inmodel",
+    "webhook",
+    "name",
+    "conn",
+    "user",
+    "filter",
+    "clean",
+    "period",
+    "indb",
+    "camel",
+    "snake",
+    "stream",
+    "zone",
+    "money",
+    "split",
+    "heir",
+    "tests",
+    "cost",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "조용히 사라지는 값",
+      "start": "lost"
+    },
+    "p2": {
+      "description": "모르는 이름 거절하기",
+      "start": "forbid"
+    },
+    "p3": {
+      "description": "자주 쓰는 규칙에 이름 붙이기",
+      "start": "name"
+    },
+    "p4": {
+      "description": "값을 정리하고 서로 비교하기",
+      "start": "clean"
+    },
+    "p5": {
+      "description": "이름, 날짜, 금액의 규칙",
+      "start": "camel"
+    },
+    "p6": {
+      "description": "요청과 응답의 모델 나누기",
+      "start": "split"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

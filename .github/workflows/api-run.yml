@@ -1,0 +1,44 @@
+name: FastAPI 28~31강 실행 (합치지 않는 브랜치)
+on: {push: {branches: [sample/api-run]}}
+permissions: {contents: read}
+concurrency: {group: api-run, cancel-in-progress: true}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {n: "${{ steps.x.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "n=$(tr -s ' \n' '\n' < training/.api-run | jq -Rnc '[inputs|select(.!="")]')" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {n: "${{ fromJson(needs.list.outputs.n) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 26.15.1}
+      - run: |
+          python3 -m pip install -q --break-system-packages uv==0.14.0
+          sudo cp $(which uv) /usr/local/bin/uv
+          uv python install 3.15.3
+      - run: bash training/.api-run.sh ${{ matrix.n }} > run.log 2>&1; tail -80 run.log
+      - if: always()
+        run: |
+          d=$(ls -d training/${{ matrix.n }}-*); mkdir -p up; tail -c 300000 run.log > up/run.log; cp -r $d/tools/out up/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "api-${{ matrix.n }}", path: up}
+  save:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out}
+      - run: |
+          git init -q -b sample/api-out . && git add out && git -c user.name=bot -c user.email=noreply@anthropic.com commit -qm "$GITHUB_SHA"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/sample/api-out

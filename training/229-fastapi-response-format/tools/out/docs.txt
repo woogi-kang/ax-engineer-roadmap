@@ -1,0 +1,3 @@
+$ curl localhost:8000/openapi.json | uv run python -c "import json, sys; doc = json.load(sys.stdin); print([name for name in doc['components']['schemas'] if 'Page' in name]); print(doc['paths']['/products']['get']['deprecated'])"
+['ApiResponse_Page_OrderLine__', 'NumberedPage_Product_', 'Page_OrderLine_']
+True

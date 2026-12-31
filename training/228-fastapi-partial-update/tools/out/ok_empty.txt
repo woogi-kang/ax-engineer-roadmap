@@ -1,0 +1,10 @@
+$ curl -i -X PATCH localhost:8000/products/2 -H "Authorization: Bearer $BOSS" --json '{}'
+HTTP/1.1 400 Bad Request
+date: Thu, 31 Dec 2026 02:17:51 GMT
+server: uvicorn
+content-length: 57
+content-type: application/json
+x-request-id: 4d1276c8
+vary: Origin
+
+{"detail":"바꿀 값을 하나 이상 보내 주세요"}

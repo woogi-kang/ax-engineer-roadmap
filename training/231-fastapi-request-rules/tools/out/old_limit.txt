@@ -1,0 +1,2 @@
+$ curl "localhost:8000/orders?Limit=5" -H "Authorization: Bearer $TOKEN" | uv run python -c "import json, sys; print(len(json.load(sys.stdin)['items']), '건')"
+20 건

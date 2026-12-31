@@ -1,0 +1,2 @@
+$ curl "localhost:8000/v2/products?page=1&size=3"
+{"items":[{"id":1,"name":"스프링노트","price":4500,"soldOut":false,"memo":null},{"id":2,"name":"볼펜","price":5000,"soldOut":true,"memo":"1월 8일 입고"},{"id":3,"name":"필통","price":5500,"soldOut":false,"memo":null}],"page":1,"size":3,"total":4}

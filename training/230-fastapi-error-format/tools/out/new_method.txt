@@ -1,0 +1,11 @@
+$ curl -i -X DELETE localhost:8000/orders
+HTTP/1.1 405 Method Not Allowed
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+allow: GET
+content-length: 105
+content-type: application/json
+x-request-id: 3f1eb1ad
+vary: Origin
+
+{"code":"NO_METHOD","detail":"이 주소에서는 할 수 없는 요청이에요","requestId":"3f1eb1ad"}

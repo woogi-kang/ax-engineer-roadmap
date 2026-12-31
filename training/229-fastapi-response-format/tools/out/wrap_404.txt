@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/wrapped/products/99
+HTTP/1.1 404 Not Found
+date: Thu, 31 Dec 2026 02:40:02 GMT
+server: uvicorn
+content-length: 77
+content-type: application/json
+x-request-id: 1061fafe
+vary: Origin
+
+{"success":false,"data":null,"error":{"message":"99번 상품은 없어요"}}

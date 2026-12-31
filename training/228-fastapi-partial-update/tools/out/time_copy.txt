@@ -1,0 +1,2 @@
+$ uv run python -m timeit -s "from copy import copy, deepcopy; data = [{'id': n, 'kinds': ['주문 접수']} for n in range(1000)]" "copy(data)"
+200000 loops, best of 5: 1.74 usec per loop

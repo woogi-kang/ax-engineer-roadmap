@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "228-fastapi-partial-update/tools/practice.py. 터미널 셀은 tools/demo.py가 FastAPI 0.168.3 서버에 실제로 보낸 결과예요. 파이썬 셀은 이 실습에 맞게 줄인 코드예요.",
+ "cells": [
+  {
+   "id": "put",
+   "page": 3,
+   "part": "1 · PUT으로 가격만 고치기",
+   "title": "PUT으로 볼펜 가격만 고치기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/products/2",
+     "out": [
+      "{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true,\"memo\":\"1월 8일 입고\"}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "고치기 전의 볼펜이에요. 품절이고 입고 안내가 있어요."
+    },
+    {
+     "cmd": "curl -X PUT localhost:8000/products/2 -H \"Authorization: Bearer $BOSS\" --json '{\"name\": \"볼펜\", \"price\": 5300}'",
+     "out": [
+      "{\"id\":2,\"name\":\"볼펜\",\"price\":5300,\"soldOut\":false,\"memo\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "이름과 가격만 보냈어요. 품절이 풀리고 안내 문구가 null이 됐어요."
+    }
+   ]
+  },
+  {
+   "id": "dump",
+   "page": 8,
+   "part": "2 · 보낸 값만 저장하기",
+   "title": "model_dump() 옵션 비교하기",
+   "steps": [
+    {
+     "cmd": "uv run try_dump.py",
+     "out": [
+      "그대로          {'name': None, 'price': 5300, 'memo': None}",
+      "exclude_unset   {'price': 5300, 'memo': None}",
+      "exclude_none    {'price': 5300}",
+      "{\"product\": \"볼펜\", \"at\": \"2027-01-08T09:00:00Z\"}",
+      "Traceback (most recent call last):",
+      "  File \"/Users/haneul/practice/shop-format/try_dump.py\", line 26, in <module>",
+      "    print(json.dumps(pen.model_dump(), ensure_ascii=False))",
+      "          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 241, in dumps",
+      "    **kw).encode(obj)",
+      "          ~~~~~~^^^^^",
+      "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 202, in encode",
+      "    chunks = self.iterencode(o, _one_shot=True)",
+      "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 263, in iterencode",
+      "    return _iterencode(o, 0)",
+      "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/encoder.py\", line 182, in default",
+      "    raise TypeError(f'Object of type {o.__class__.__name__} '",
+      "                    f'is not JSON serializable')",
+      "TypeError: Object of type datetime is not JSON serializable",
+      "when serializing dict item 'at'"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "첫 세 줄이 옵션별 결과예요. 마지막 오류는 날짜를 그대로 json.dumps()에 넣어서 일부러 낸 거예요."
+    }
+   ]
+  },
+  {
+   "id": "merge",
+   "page": 10,
+   "part": "2 · 보낸 값만 저장하기",
+   "title": "보내지 않은 값을 지키는 코드로 고치기",
+   "chain": "merge",
+   "kind": "python",
+   "code": "saved = {\"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True, \"memo\": \"1월 8일 입고\"}\ndefaults = {\"name\": None, \"price\": None, \"soldOut\": None, \"memo\": None}\n\n\ndef change(sent):\n    body = defaults | sent\n    return saved | body\n\n\nprint(change({\"price\": 5300}))\nprint(change({\"memo\": None}))",
+   "expect": [
+    "{'name': '볼펜', 'price': 5300, 'soldOut': True, 'memo': '1월 8일 입고'}",
+    "{'name': '볼펜', 'price': 5000, 'soldOut': True, 'memo': None}"
+   ],
+   "diff": "`defaults`의 `None`이 저장된 값을 덮어썼어요. 보낸 값인 `sent`만 저장된 값에 합치도록 고쳐요."
+  },
+  {
+   "id": "null",
+   "page": 16,
+   "part": "3 · null과 빠진 값 구분하기",
+   "title": "null을 보낸 요청 세 가지",
+   "steps": [
+    {
+     "cmd": "curl -i -X PATCH localhost:8000/products/2 -H \"Authorization: Bearer $BOSS\" --json '{\"price\": null}'",
+     "out": [
+      "HTTP/1.1 422 Unprocessable Content",
+      "date: Thu, 31 Dec 2026 02:17:51 GMT",
+      "server: uvicorn",
+      "content-length: 108",
+      "content-type: application/json",
+      "x-request-id: 114ee4db",
+      "vary: Origin",
+      "",
+      "{\"detail\":[{\"type\":\"int_type\",\"loc\":[\"body\",\"price\"],\"msg\":\"Input should be a valid integer\",\"input\":null}]}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "가격은 null이 될 수 없어서 422예요."
+    },
+    {
+     "cmd": "curl -i -X PATCH localhost:8000/products/2 -H \"Authorization: Bearer $BOSS\" --json '{\"memo\": null, \"soldOut\": false}'",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Thu, 31 Dec 2026 02:17:51 GMT",
+      "server: uvicorn",
+      "content-length: 65",
+      "content-type: application/json",
+      "x-request-id: 7837c4ce",
+      "vary: Origin",
+      "",
+      "{\"id\":2,\"name\":\"볼펜\",\"price\":5300,\"soldOut\":false,\"memo\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "memo는 null을 보내도 되는 필드라서 안내 문구가 지워졌어요."
+    },
+    {
+     "cmd": "curl -i -X PATCH localhost:8000/products/2 -H \"Authorization: Bearer $BOSS\" --json '{}'",
+     "out": [
+      "HTTP/1.1 400 Bad Request",
+      "date: Thu, 31 Dec 2026 02:17:51 GMT",
+      "server: uvicorn",
+      "content-length: 57",
+      "content-type: application/json",
+      "x-request-id: 4d1276c8",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"바꿀 값을 하나 이상 보내 주세요\"}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "고칠 값이 하나도 없어서 400이에요."
+    }
+   ]
+  },
+  {
+   "id": "sale",
+   "page": 19,
+   "part": "4 · model_copy로 고친 사본 만들기",
+   "title": "할인가가 0원보다 작을 때",
+   "steps": [
+    {
+     "cmd": "curl -i \"localhost:8000/products/1/sale?off=5000\" -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Thu, 31 Dec 2026 02:17:52 GMT",
+      "server: uvicorn",
+      "content-length: 74",
+      "content-type: application/json",
+      "x-request-id: fe8bbf9e",
+      "vary: Origin",
+      "",
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":-500,\"soldOut\":false,\"memo\":null}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "사본을 검사하지 않은 코드예요. 가격이 -500원인데 200이 왔어요."
+    },
+    {
+     "cmd": "curl -i \"localhost:8000/products/1/sale?off=5000\" -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "HTTP/1.1 400 Bad Request",
+      "date: Thu, 31 Dec 2026 02:17:51 GMT",
+      "server: uvicorn",
+      "content-length: 57",
+      "content-type: application/json",
+      "x-request-id: 3c3d73c6",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"할인한 가격은 0원보다 커야 해요\"}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "ProductIn으로 다시 검사한 뒤예요."
+    }
+   ]
+  },
+  {
+   "id": "copy",
+   "page": 23,
+   "part": "5 · 얕은 복사와 깊은 복사",
+   "title": "다음 고객의 설정이 바뀌지 않게 고치기",
+   "chain": "copy",
+   "kind": "python",
+   "code": "from copy import copy\n\nBASE = {\"mail\": True, \"kinds\": [\"주문 접수\", \"배송 시작\"]}\n\n\ndef make_alerts(sale):\n    mine = copy(BASE)\n    if sale:\n        mine[\"kinds\"].append(\"할인 소식\")\n    return mine\n\n\nprint(\"첫 고객\", make_alerts(False)[\"kinds\"])\nprint(\"동의한 고객\", make_alerts(True)[\"kinds\"])\nprint(\"다음 고객\", make_alerts(False)[\"kinds\"])",
+   "expect": [
+    "첫 고객 ['주문 접수', '배송 시작']",
+    "동의한 고객 ['주문 접수', '배송 시작', '할인 소식']",
+    "다음 고객 ['주문 접수', '배송 시작']"
+   ],
+   "diff": "동의하지 않은 다음 고객에게도 할인 소식이 있어요. `copy`는 바깥 딕셔너리만 새로 만들어서 안쪽 리스트를 `BASE`와 같이 써요. 안쪽까지 새로 만드는 함수로 바꿔요."
+  },
+  {
+   "id": "trycopy",
+   "page": 24,
+   "part": "5 · 얕은 복사와 깊은 복사",
+   "title": "복사 방법마다 출력 비교하기",
+   "steps": [
+    {
+     "cmd": "uv run try_copy.py",
+     "out": [
+      "base    {'mail': True, 'kinds': ['주문 접수', '할인 소식']}",
+      "same    {'mail': True, 'kinds': ['주문 접수', '할인 소식']}",
+      "shallow {'mail': False, 'kinds': ['주문 접수', '할인 소식']}",
+      "deep    {'mail': True, 'kinds': ['주문 접수']}"
+     ],
+     "cwd": "~/practice/shop-format",
+     "note": "mail은 shallow에서만 바뀌었고, 할인 소식은 base와 same에도 들어갔어요."
+    }
+   ]
+  },
+  {
+   "id": "nest",
+   "page": 27,
+   "part": "5 · 얕은 복사와 깊은 복사",
+   "title": "안쪽 값 하나만 바꾸기",
+   "chain": "nest",
+   "kind": "python",
+   "code": "alerts = {\"mail\": True, \"night\": {\"start\": 21, \"end\": 8}}\nsent = {\"night\": {\"start\": 22}}\n\nnew = alerts | sent\nprint(new)",
+   "expect": [
+    "{'mail': True, 'night': {'start': 22, 'end': 8}}"
+   ],
+   "diff": "끝나는 시각 `end`가 사라졌어요. 안쪽 `night`를 먼저 합친 다음 바깥에 넣어요."
+  }
+ ]
+}

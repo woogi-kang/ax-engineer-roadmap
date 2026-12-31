@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": 1, "Qty": 5}'
+HTTP/1.1 422 Unprocessable Content
+date: Thu, 31 Dec 2026 02:43:46 GMT
+server: uvicorn
+content-length: 157
+content-type: application/json
+x-request-id: e920dc0e
+vary: Origin
+
+{"code":"WRONG_INPUT","detail":"입력한 값을 확인해 주세요","requestId":"e920dc0e","fields":[{"name":"Qty","message":"모르는 이름이에요"}]}

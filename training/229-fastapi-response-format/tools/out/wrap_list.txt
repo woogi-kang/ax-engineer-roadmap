@@ -1,0 +1,2 @@
+$ curl "localhost:8000/wrapped/orders?limit=1" -H "Authorization: Bearer $TOKEN"
+{"success":true,"data":{"items":[{"id":20,"productId":3,"qty":1,"status":"접수","productName":"필통"}],"nextBefore":20},"error":null}

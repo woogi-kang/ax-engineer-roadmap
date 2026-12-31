@@ -1,0 +1,5 @@
+$ uv run try_webhook.py
+Strict orderId=3 state='배송 완료'
+Strict extra_forbidden ('driver',)
+Loose orderId=3 state='배송 완료'
+Loose orderId=3 state='배송 완료'

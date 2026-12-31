@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T03:00:00Z"
+  },
+  "lists": "js",
+  "title": "목록과 성공 응답의 형식",
+  "order": [
+    "cover",
+    "toc",
+    "twenty",
+    "empty",
+    "bare",
+    "object",
+    "plus_one",
+    "generic",
+    "run",
+    "screen",
+    "numbered",
+    "drift",
+    "speed",
+    "choose",
+    "three",
+    "wrapcode",
+    "always200",
+    "real",
+    "pick",
+    "cost_safe",
+    "cost_leak",
+    "respmodel",
+    "nulls",
+    "breaks",
+    "add",
+    "v2",
+    "tests",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "목록을 리스트로만 보낼 때",
+      "start": "twenty"
+    },
+    "p2": {
+      "description": "목록에 다음 페이지 담기",
+      "start": "object"
+    },
+    "p3": {
+      "description": "페이지 번호와 커서 비교하기",
+      "start": "numbered"
+    },
+    "p4": {
+      "description": "응답을 감싸는 세 가지 방법",
+      "start": "three"
+    },
+    "p5": {
+      "description": "응답 모델로 보낼 값 정하기",
+      "start": "cost_safe"
+    },
+    "p6": {
+      "description": "쓰고 있는 응답 바꾸기",
+      "start": "breaks"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

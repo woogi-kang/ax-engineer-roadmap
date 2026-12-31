@@ -1,0 +1,1 @@
+psycopg.errors.NotNullViolation: null value in column "price" of relation "products" violates not-null constraint

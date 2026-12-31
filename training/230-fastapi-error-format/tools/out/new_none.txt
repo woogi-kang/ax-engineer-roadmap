@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/products/99
+HTTP/1.1 404 Not Found
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+content-length: 81
+content-type: application/json
+x-request-id: 68b35516
+vary: Origin
+
+{"code":"NO_PRODUCT","detail":"99번 상품은 없어요","requestId":"68b35516"}

@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/coupons -H "Authorization: Bearer $BOSS" --json '{"code": " new2027 ", "amount": 1000, "startsAt": "2027-01-01T00:00:00+09:00", "endsAt": "2027-01-08T00:00:00+09:00"}'
+HTTP/1.1 201 Created
+date: Thu, 31 Dec 2026 02:43:46 GMT
+server: uvicorn
+content-length: 105
+content-type: application/json
+x-request-id: 93983f68
+vary: Origin
+
+{"code":"NEW2027","amount":1000,"startsAt":"2026-12-31T15:00:00Z","endsAt":"2027-01-07T15:00:00Z","id":1}
