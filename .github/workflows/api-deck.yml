@@ -1,0 +1,34 @@
+name: 28~31강 사이트 화면 찍기 (합치지 않는 브랜치)
+on: {push: {branches: [sample/api-deck]}}
+permissions: {contents: write}
+concurrency: {group: api-deck, cancel-in-progress: true}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {NEXT_TELEMETRY_DISABLED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version-file: .python-version}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: training/site/.node-version, cache: npm, cache-dependency-path: training/site/package-lock.json}
+      - working-directory: training/site
+        run: |
+          npm ci --no-fund --no-audit
+          npm install --no-save --package-lock=false --no-fund --no-audit playwright@1.66.0
+          npx playwright install --with-deps chromium
+          npm run prebuild > /tmp/o-pre.txt 2>&1 || { grep -v "^✔\|^ℹ" /tmp/o-pre.txt | tail -60; node scripts/copy-assets.mjs; node scripts/copy-engines.mjs; }
+          npx next build > /tmp/build.txt 2>&1 || (tail -40 /tmp/build.txt; exit 1)
+          (cd out && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          mkdir -p /tmp/o/shots
+          for n in 227 228 229 230 231; do node scripts/qa.cjs $n- > /tmp/o/qa-$n.txt 2>&1 & done; wait
+          THEME=dark node scripts/qa.cjs 230- > /tmp/o/qa-dark.txt 2>&1 || true
+          cp /tmp/shots.cjs . 2>/dev/null || cp ../.shots.cjs shots.cjs
+          node shots.cjs > /tmp/o/shots.txt 2>&1 || true
+          cat /tmp/o/*.txt
+      - if: always()
+        run: |
+          mkdir -p /tmp/o; cd /tmp/o; git init -q -b x . && git add -f . && git -c user.name=bot -c user.email=noreply@anthropic.com commit -qm "$GITHUB_SHA"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/sample/api-deck-out
