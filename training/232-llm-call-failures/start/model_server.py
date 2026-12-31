@@ -10,7 +10,6 @@ import asyncio
 import json
 import math
 import random
-import re
 import time
 
 import uvicorn
@@ -104,8 +103,8 @@ async def chat(request: Request):
 
     if model == "always-drip":
         return StreamingResponse(drip(), media_type="application/json")
-    found = re.search(r"<review>(.*)</review>", body["messages"][-1]["content"], re.S)
-    answer, refusal = verdict(found[1].strip()) if found else (CHAT, None)
+    review = body["messages"][-1]["content"].partition("<review>")[2].partition("</review>")[0].strip()
+    answer, refusal = verdict(review) if review else (CHAT, None)
     limit, reason, used = body.get("max_tokens", 1000), "stop", math.ceil(len(answer or refusal) * 0.6)
     if used > limit:
         answer, reason, used = answer[: int(limit / 0.6)], "length", limit
