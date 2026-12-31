@@ -1,0 +1,5 @@
+$ date +%T
+14:47:21
+$ docker compose stop prometheus
+$ docker compose logs -f inbox --no-log-prefix
+14:51:49 [신호] 60초 동안 정기 신호가 없어요. 알람 경로부터 확인하세요

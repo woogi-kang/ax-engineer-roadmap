@@ -1,0 +1,3 @@
+$ uv run try_stop.py together
+refund.md 조각 4개를 지웠어요
+2개를 넣은 순간 프로그램이 꺼졌어요

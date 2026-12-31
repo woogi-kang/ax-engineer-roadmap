@@ -1,0 +1,14 @@
+[
+  {"Id": "app", "ReturnData": false, "MetricStat": {"Period": 300, "Stat": "Sum", "Metric": {
+    "Namespace": "AWS/ApplicationELB", "MetricName": "HTTPCode_Target_5XX_Count",
+    "Dimensions": [{"Name": "LoadBalancer", "Value": "app/shop/50dc6c495c0c9188"}]}}},
+  {"Id": "lb", "ReturnData": false, "MetricStat": {"Period": 300, "Stat": "Sum", "Metric": {
+    "Namespace": "AWS/ApplicationELB", "MetricName": "HTTPCode_ELB_5XX_Count",
+    "Dimensions": [{"Name": "LoadBalancer", "Value": "app/shop/50dc6c495c0c9188"}]}}},
+  {"Id": "req", "ReturnData": false, "MetricStat": {"Period": 300, "Stat": "Sum", "Metric": {
+    "Namespace": "AWS/ApplicationELB", "MetricName": "RequestCount",
+    "Dimensions": [{"Name": "LoadBalancer", "Value": "app/shop/50dc6c495c0c9188"}]}}},
+  {"Id": "failed", "ReturnData": false, "Expression": "FILL(app, 0) + FILL(lb, 0)"},
+  {"Id": "total", "ReturnData": false, "Expression": "FILL(req, 0) + FILL(lb, 0)"},
+  {"Id": "ratio", "Label": "실패한 요청(%)", "ReturnData": true, "Expression": "IF(total >= 100, 100 * failed / total, 0)"}
+]

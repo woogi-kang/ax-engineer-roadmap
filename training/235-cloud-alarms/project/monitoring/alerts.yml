@@ -1,0 +1,37 @@
+groups:
+  - name: shop
+    rules:
+      - alert: OrdersFailing
+        expr: |
+          sum(rate(shop_requests_total{path="/orders", result="5xx"}[1m]))
+            / sum(rate(shop_requests_total{path="/orders"}[1m])) > 0.05
+          and sum(increase(shop_requests_total{path="/orders"}[1m])) >= 20
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: 주문의 {{ $value | humanizePercentage }}가 실패하고 있어요
+          runbook: runbook.md의 "주문이 실패할 때"
+
+      - alert: PagesSlow
+        expr: |
+          histogram_quantile(0.95, sum by (path, le) (rate(shop_request_seconds_bucket{path=~"/orders|/products"}[1m]))) > 1
+          and sum by (path) (increase(shop_request_seconds_count[1m])) >= 20
+        for: 30s
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.path }}의 p95가 {{ $value | printf \"%.1f\" }}초예요"
+          runbook: runbook.md의 "화면이 느릴 때"
+
+      - alert: MetricsMissing
+        expr: absent(up{job="shop"} == 1)
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: 쇼핑몰의 지표가 들어오지 않아요
+          runbook: runbook.md의 "지표가 끊겼을 때"
+
+      - alert: Heartbeat
+        expr: vector(1)

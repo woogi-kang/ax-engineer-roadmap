@@ -1,0 +1,2 @@
+$ docker compose exec prometheus promtool query instant http://localhost:9090 'sum(rate(shop_requests_total{path="/orders", result="5xx"}[1m])) / sum(rate(shop_requests_total{path="/orders"}[1m]))'
+{} => 0 @[1798694342.126]

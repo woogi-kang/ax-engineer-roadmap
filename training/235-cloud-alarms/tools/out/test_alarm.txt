@@ -1,0 +1,1 @@
+$ docker compose exec alertmanager amtool alert add TestAlarm severity=page --annotation='summary="시험이에요. 보이면 답해 주세요"' --alertmanager.url=http://localhost:9093

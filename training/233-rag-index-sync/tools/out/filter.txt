@@ -1,0 +1,5 @@
+$ uv run try_filter.py
+관리자용 조각: 50
+hnsw.iterative_scan = off: 0개
+hnsw.iterative_scan = strict_order: 10개
+인덱스 사용: True

@@ -1,0 +1,12 @@
+$ docker compose exec -w /etc/prometheus prometheus promtool test rules alerts_test.yml
+Processing test file: alerts_test.yml
+
+  FAILED:
+    name: 새벽에 주문 4건 가운데 1건만 실패하면 울리지 않아요,
+    alertname: OrdersFailing, time: 1m40s, 
+        exp:[], 
+        got:[
+            0:
+              Labels:{alertname="OrdersFailing", severity="page"}
+              Annotations:{runbook="runbook.md의 \"주문이 실패할 때\"", summary="주문의 25%가 실패하고 있어요"}
+            ]

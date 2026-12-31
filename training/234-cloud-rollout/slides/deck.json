@@ -1,0 +1,91 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "조금씩 배포하고 되돌리기",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "latest",
+    "tags",
+    "map",
+    "split",
+    "smoke",
+    "five",
+    "minute",
+    "reload",
+    "rules",
+    "judge",
+    "rollback",
+    "fixed",
+    "swap",
+    "after",
+    "few",
+    "odds",
+    "small",
+    "rename",
+    "why",
+    "expand",
+    "both",
+    "move",
+    "steps",
+    "ways",
+    "gcloud",
+    "ecs",
+    "express",
+    "work",
+    "skip",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "되돌릴 이미지에 이름 붙이기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "요청 5%만 새 버전으로 보내기",
+      "start": "split"
+    },
+    "p3": {
+      "description": "기준을 정하고 스크립트에 맡기기",
+      "start": "rules"
+    },
+    "p4": {
+      "description": "요청이 적은 서비스",
+      "start": "few"
+    },
+    "p5": {
+      "description": "되돌아가지 않는 데이터베이스",
+      "start": "rename"
+    },
+    "p6": {
+      "description": "실무에서 쓰는 방식",
+      "start": "ways"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,2 @@
+$ aws sns subscribe --topic-arn "$TOPIC" --protocol email --notification-endpoint oncall@example.com --query SubscriptionArn --output text
+arn:aws:sns:ap-northeast-2:123456789012:shop-oncall:49e70099-3845-42f3-9659-0dedc4b4a8b3

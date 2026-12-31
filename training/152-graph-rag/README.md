@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.pdf) | [RAG 7강 · RAG 평가하기](../151-rag-eval) | [도구 호출과 MCP 1강 · 도구 호출 직접 짜기](../153-tool-calling) |
+| [브라우저로 열기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/152-graph-rag/graph-rag-slides.pdf) | [RAG 7강 · RAG 평가하기](../151-rag-eval) | [RAG 9강 · 문서가 바뀔 때 색인 맞추기](../233-rag-index-sync) |
 
 <!-- /curriculum:top -->
 
@@ -396,6 +396,6 @@ node ../tools/export.js slides graph-rag-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: RAG 7강 · RAG 평가하기](../151-rag-eval) · [커리큘럼](../README.md) · [다음: 도구 호출과 MCP 1강 · 도구 호출 직접 짜기 →](../153-tool-calling)
+[← 이전: RAG 7강 · RAG 평가하기](../151-rag-eval) · [커리큘럼](../README.md) · [다음: RAG 9강 · 문서가 바뀔 때 색인 맞추기 →](../233-rag-index-sync)
 
 <!-- /curriculum:nav -->

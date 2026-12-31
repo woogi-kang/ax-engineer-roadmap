@@ -666,7 +666,7 @@
     "htmlSha256": "8c7c53ea408717c6b6756843eeb6906906fc8fb4623280a287bccfa6ff047906"
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
-    "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
+    "htmlSha256": "bb7da0558c9b7f5e5189605f169001185643f78d3126611fe031850c9e635c80"
   },
   "217-fastapi-ci/fastapi-ci-slides.pdf": {
     "htmlSha256": "f8079cf0abcedbc620736d352da2a3226c8e9b0dba0fd869d6f3a825f3186428"
@@ -706,5 +706,17 @@
   },
   "231-fastapi-request-rules/fastapi-request-rules-slides.pdf": {
     "htmlSha256": "82f91a422219f0bd60be797e214c062d4df93c278e1790e84c26a786872a2f2a"
+  },
+  "232-llm-call-failures/llm-call-failures-slides.pdf": {
+    "htmlSha256": "4ea85c0b47f84ef6b4dc3bb78d2a370708fcf5514c0bc0b32d0088f66279664f"
+  },
+  "233-rag-index-sync/rag-index-sync-slides.pdf": {
+    "htmlSha256": "fa42757c1deed1d2a3d72d05e187901b57d159f14c5442056d5d0f53fc1163b7"
+  },
+  "234-cloud-rollout/cloud-rollout-slides.pdf": {
+    "htmlSha256": "2515fad4ffc571f1955bbe3a445ccff3756d356e53e6cb3ba423ba128d967850"
+  },
+  "235-cloud-alarms/cloud-alarms-slides.pdf": {
+    "htmlSha256": "fd26dba52d779589bc2d61456efaac840968dbc2a6ce5903dcb035a5733447ad"
   }
 }
