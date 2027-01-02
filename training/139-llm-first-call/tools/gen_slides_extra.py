@@ -4,7 +4,7 @@ Ollama 서버가 켜져 있고 qwen3:4b-instruct-2507-q4_K_M를 받아 둔 컴�
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/의 예제를 임시 폴더의 llm-cafe로 복사해 바꿔 가며 실행하고, 결과는 tools/out/139-07.txt~139-14.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
+src/의 예제를 임시 폴더의 llm-shop로 복사해 바꿔 가며 실행하고, 결과는 tools/out/139-07.txt~139-14.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
 """
 
 import os
@@ -42,7 +42,7 @@ def variant(name: str, old: str, new: str, src: str = "main.py") -> None:
 
 
 work = Path(tempfile.mkdtemp())
-proj = work / "llm-cafe"
+proj = work / "llm-shop"
 proj.mkdir()
 try:
     for f in ("main.py", "ask.py"):
@@ -58,8 +58,8 @@ try:
         save("139-08", run([PY, "whole.py"]))
 
     # num_predict로 답 길이 막기
-    variant("short.py", '    messages=[{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}],\n',
-            '    messages=[{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}],\n'
+    variant("short.py", '    messages=[{"role": "user", "content": "스프링노트를 한 문장으로 소개해 주세요."}],\n',
+            '    messages=[{"role": "user", "content": "스프링노트를 한 문장으로 소개해 주세요."}],\n'
             '    options={"temperature": 0, "num_predict": 10},\n')
     code = (proj / "short.py").read_text(encoding="utf-8").replace(
         "print(response.message.content)",
@@ -75,7 +75,7 @@ try:
         '    for i in range(3):\n'
         '        response = ollama.chat(\n'
         '            model=MODEL,\n'
-        '            messages=[{"role": "user", "content": "새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],\n'
+        '            messages=[{"role": "user", "content": "새 상품 이름을 하나만 지어 주세요. 이름만 답하세요."}],\n'
         '            options={"temperature": temperature},\n'
         '        )\n'
         '        print(temperature, response.message.content)\n',

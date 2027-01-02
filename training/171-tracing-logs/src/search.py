@@ -3,7 +3,7 @@ import psycopg
 from pgvector import Vector
 from pgvector.psycopg import register_vector
 
-DSN = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DSN = "postgresql://postgres:shop1234@localhost:5432/postgres"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 
 

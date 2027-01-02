@@ -1,6 +1,6 @@
 <section id="rerank_cost" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
-<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 다시 고르기</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">리랭크는 질문 하나에 모델을 다섯 번 더 불러요</h2>
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 모델로 다시 고르기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">질문 하나에 모델 호출이 다섯 번 늘어요</h2>
 <p data-build-in="rise order 1" style="position:absolute;left:96px;top:270px;width:220px;line-height:60px;font-size:36px;font-weight:700;color:#1D2330;white-space:nowrap">찾고 섞기</p>
 <p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:320px;top:270px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #2459C9;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#2459C9;white-space:nowrap">ollama.embed</p>
 <p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:592px;top:270px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #A23B72;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#A23B72;white-space:nowrap">SELECT</p>
@@ -12,6 +12,6 @@
 <p data-build-in="rise order 2" data-delay="360" style="position:absolute;left:1082px;top:480px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #0F7C86;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#0F7C86;white-space:nowrap">ollama.chat</p>
 <p data-build-in="rise order 2" data-delay="480" style="position:absolute;left:1336px;top:480px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #0F7C86;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#0F7C86;white-space:nowrap">ollama.chat</p>
 <p data-build-in="fade order 2" style="position:absolute;left:1606px;top:490px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#0F7C86">← 후보 수만큼</p>
-<p data-build-in="rise order 3" style="position:absolute;left:96px;top:700px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">모델 한 번이 임베딩이나 SQL보다 훨씬 오래 걸려요. 그래서 후보를 5개 안으로 줄이고, 리랭크는 그 몇 개에만 써요.</p>
-<aside>10분 질문 하나를 처리할 때 부르는 것을 세어 봤어요. 찾고 섞는 데는 질문 임베딩 한 번과 SQL 두 번이면 돼요. 리랭크는 섞은 후보 5개마다 4B 모델을 한 번씩, 모두 다섯 번 불러요. 모델은 답을 글자로 써야 해서 한 번 부를 때마다 임베딩이나 SQL보다 훨씬 오래 걸려요. 후보 수만큼 느려지니 후보를 늘리지 말고, 리랭크는 꼭 필요할 때만 써요.</aside>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:700px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">회사에서는 리랭크에 제한 시간을 둬요. 시간을 넘기면 섞은 순서를 그대로 써서 답이 멈추지 않게 해요.</p>
+<aside>10일 질문 하나를 처리할 때의 호출 횟수를 세었어요. 찾고 섞는 데는 질문을 임베딩하는 요청 한 번과 SQL 두 번이 필요해요. 리랭크는 후보 5개마다 4B 모델을 한 번씩, 모두 다섯 번 호출해요. 후보를 늘리면 호출도 그만큼 늘어요. 시간은 컴퓨터마다 달라서 재지 않았으니, 실습에서 time 명령으로 직접 재 봐요. 서비스에서 쓸 때는 제한 시간을 정하고, 넘으면 섞은 순서를 그대로 써요. 리랭크를 순서가 자주 틀리는 질문에만 쓰는 방법도 있어요.</aside>
 </section>

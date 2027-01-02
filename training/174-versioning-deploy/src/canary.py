@@ -8,7 +8,7 @@ from config import CANARY_PROMPT, MODEL, STABLE_PROMPT
 
 HERE = Path(__file__).resolve().parent
 REVIEWS = json.loads((HERE / "data" / "reviews.json").read_text(encoding="utf-8"))
-PERCENT_FILE = HERE / "canary.json"  # 새 판을 받는 손님 비율. 0이면 되돌리기예요
+PERCENT_FILE = HERE / "canary.json"  # 새 판을 받는 고객 비율. 0이면 되돌리기예요
 
 
 def load_percent() -> int:
@@ -20,7 +20,7 @@ def load_percent() -> int:
 
 
 def pick_version(customer_id: str) -> str:
-    # 같은 손님은 늘 같은 판을 받아요. hash()는 실행마다 달라서 crc32를 써요.
+    # 같은 고객은 늘 같은 판을 받아요. hash()는 실행마다 달라서 crc32를 써요.
     bucket = zlib.crc32(customer_id.encode()) % 100
     if bucket < load_percent():
         return CANARY_PROMPT
@@ -51,4 +51,4 @@ if __name__ == "__main__":
     for version in [STABLE_PROMPT, CANARY_PROMPT]:
         rows = [row for row in log if row["prompt"] == version]
         correct = sum(row["correct"] for row in rows)
-        print(f"{version}: 손님 {len(rows)}명, 맞힘 {correct}")
+        print(f"{version}: 고객 {len(rows)}명, 맞힘 {correct}")

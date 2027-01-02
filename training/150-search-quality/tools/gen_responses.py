@@ -1,4 +1,4 @@
-"""150강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""150강 README의 출력을 실제로 실행해서 받아요.
 
 4강의 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요. chunks 표가 없으면 store.py부터 실행해요.
 
@@ -35,7 +35,7 @@ def psql(sql: str) -> str:
 
 save("150-01", run("filter.py"))
 save("150-02", psql("CREATE EXTENSION IF NOT EXISTS pg_trgm;\n"
-                    "SELECT source, no, round(word_similarity('스콘', content)::numeric, 2) AS score\n"
+                    "SELECT source, no, round(word_similarity('지우개', content)::numeric, 2) AS score\n"
                     "FROM chunks ORDER BY score DESC LIMIT 3;"))
 save("150-03", run("compare.py"))
 save("150-04", run("rerank_demo.py"))

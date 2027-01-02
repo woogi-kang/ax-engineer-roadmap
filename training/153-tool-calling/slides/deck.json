@@ -35,7 +35,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "가격을 지어낸 챗봇",
       "start": "made_up"
     },
     "p2": {
@@ -43,19 +43,19 @@
       "start": "code_tools"
     },
     "p3": {
-      "description": "한 번 묻기",
+      "description": "모델의 요청 읽기",
       "start": "one_step"
     },
     "p4": {
-      "description": "루프 짜기",
+      "description": "반복문 만들기",
       "start": "loop_code"
     },
     "p5": {
-      "description": "막아 두기",
+      "description": "잘못된 요청 처리하기",
       "start": "max_steps"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "실무에서 쓰기",
       "start": "x_total"
     },
     "intro": {

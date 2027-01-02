@@ -9,10 +9,10 @@ from rules import by_rule
 
 
 def by_both(text: str) -> str:
-    """모델은 칸을 뽑고, 판정은 코드가 해요."""
+    """모델은 주문 항목만 뽑고, 판정은 코드가 해요."""
     order = read_order(text)
     if order is None:
-        return "사람"  # 못 읽은 글은 사람에게 넘겨요
+        return "사람"  # 모델이 못 읽은 글은 사람이 봐요
     return decide(order, TODAY)[0]
 
 

@@ -47,13 +47,13 @@ proc.wait(timeout=30)
 work = Path(tempfile.mkdtemp())
 try:
     text = (SRC / "server.py").read_text(encoding="utf-8")
-    text = text.replace('    if menu not in PRICES:', '    print("가격을 찾아요:", menu)\n    if menu not in PRICES:', 1)
+    text = text.replace('    if product not in PRICES:', '    print("가격을 찾아요:", product)\n    if product not in PRICES:', 1)
     (work / "server.py").write_text(text, encoding="utf-8")
     shutil.copy(SRC / "client.py", work / "client.py")
     out = run([sys.executable, "client.py"], cwd=work)
-    save("154-06", out.replace(str(work), "~/cafe-mcp"))
+    save("154-06", out.replace(str(work), "~/shop-mcp"))
     # 08: 같은 print를 표준 오류로 보내면
-    text = text.replace('print("가격을 찾아요:", menu)', 'print("가격을 찾아요:", menu, file=sys.stderr)').replace("from mcp", "import sys\n\nfrom mcp", 1)
+    text = text.replace('print("가격을 찾아요:", product)', 'print("가격을 찾아요:", product, file=sys.stderr)').replace("from mcp", "import sys\n\nfrom mcp", 1)
     (work / "server.py").write_text(text, encoding="utf-8")
     save("154-08", run([sys.executable, "client.py"], cwd=work))
 finally:

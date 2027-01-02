@@ -1,11 +1,11 @@
 // 노드 두 개와 관계 하나를 손으로 만들어 봐요.
-CREATE (:Menu {name: '라떼'})-[:CONTAINS]->(:Ingredient {name: '우유'});
-CREATE (:Menu {name: '바닐라 라떼'});
-MATCH (m:Menu {name: '바닐라 라떼'}), (i:Ingredient {name: '우유'})
+CREATE (:Product {name: '스프링노트'})-[:CONTAINS]->(:Material {name: '니켈'});
+CREATE (:Product {name: '바인더'});
+MATCH (m:Product {name: '바인더'}), (i:Material {name: '니켈'})
 CREATE (m)-[:CONTAINS]->(i);
 
-MATCH (m:Menu)-[:CONTAINS]->(i:Ingredient {name: '우유'})
-RETURN m.name AS menu, i.name AS ingredient;
+MATCH (m:Product)-[:CONTAINS]->(i:Material {name: '니켈'})
+RETURN m.name AS product, i.name AS material;
 
 // 연습한 노드를 모두 지워요.
 MATCH (n) DETACH DELETE n;

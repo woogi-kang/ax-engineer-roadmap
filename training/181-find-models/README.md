@@ -1,6 +1,6 @@
 # 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요
 
-> Hugging Face에서 찾은 모델을 Ollama로 받아 실행해요. 긴 모델 이름에서 크기와 압축을 읽고, 내 일에 써도 되는지 라이선스까지 확인해요. 1강에서 설치한 Ollama와 `pull`, `run`, `ls`를 이어서 써요.
+> 긴 모델 이름에서 크기와 압축 방식을 읽고, Hugging Face에서 찾은 모델을 Ollama로 받아 실행해요. 모델 카드와 라이선스를 확인해서 쇼핑몰 업무에 써도 되는 모델인지도 가려내요.
 
 <!-- curriculum:top -->
 
@@ -10,92 +10,167 @@
 
 <!-- /curriculum:top -->
 
-> 터미널 출력은 2026-12-23에 Mac(M1 Max)의 Ollama 0.40.25로 실제로 받은 결과예요. 모델의 답은 칠 때마다 달라요. 저장소의 파일과 라이선스도 바뀔 수 있어요.
+> 터미널 출력은 2026-12-23에 Mac(M1 Max)의 Ollama 0.40.25로 받은 결과예요. 모델의 답은 실행할 때마다 달라요. 저장소의 파일과 라이선스도 같은 날 확인한 내용이라 지금은 바뀌었을 수 있어요.
 
 ## 학습 목표
 
-- 모델 이름에서 크기, 쓰임, 압축을 읽어요.
-- safetensors, GGUF, MLX를 구분하고 Ollama로 받을 저장소를 골라요.
+- 모델 이름을 보고 크기, 용도, 압축 방식을 말해요.
+- safetensors, GGUF, MLX 형식을 구분하고 Ollama로 받을 수 있는 저장소를 골라요.
 - `hf.co/사용자/저장소:압축`으로 Hugging Face의 모델을 받아 실행해요.
-- 모델 카드와 `ollama show`에서 원본, 할 수 있는 일, 라이선스를 찾아요.
-- 받을 수 있는 모델과 일에 써도 되는 모델이 다르다는 것을 예로 설명해요.
+- 모델 카드와 `ollama show`에서 원본, 기능, 라이선스를 찾아요.
+- 내려받을 수는 있지만 업무에는 쓸 수 없는 모델의 예를 들어요.
 
 ## 시작하기 전에
 
-| 할 일 | 강의 |
-| --- | :---: |
-| Ollama 설치, `pull`, `run`, `ls`, `rm` | 로컬 LLM 시작하기 1강 |
-| 1강 모델 `qwen3:4b-instruct-2507-q4_K_M` 받아 두기 | 로컬 LLM 시작하기 1강 |
-
-오늘 받는 모델은 639MB예요. Hugging Face 계정은 없어도 돼요.
+- [1강](../180-why-local-llm)에서 Ollama를 설치하고 `qwen3:4b-instruct-2507-q4_K_M`을 받아 둬야 해요. `pull`, `run`, `ls`, `rm` 명령도 이어서 써요.
+- 실습에서 모델 하나(639MB)를 더 받아요. Hugging Face 계정은 없어도 돼요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
-| --- | :---: | --- |
-| 1 · 들어가기 | 3~5 | 그대로 넣었다가 막힌 이름, 모델이 모이는 곳, 읽는 순서 네 가지 |
-| 2 · 이름과 형식 읽기 | 6~8 | 이름 조각 다섯 개, 자주 나오는 조각, 파일 형식 세 가지 |
-| 3 · 받아서 실행하기 | 9~11 | `hf.co` 이름, 받기와 목록, 라떼 질문 |
-| 4 · 카드와 라이선스 | 12~15 | 모델 카드, `ollama show`, 라이선스 네 가지, 동의가 필요한 모델 |
-| 5 · 오류와 함정 | 16~18 | 없는 압축 이름, 동의가 필요한 저장소, 뜻이 틀린 답 |
-| 6 · 실제 상황 | 19~21 | 가게 안내문, 추천받은 저장소, 맥에서만 쓸 모델 |
-| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| --- | --- | --- |
+| 1 · 들어가기 | 3~5 | 형식이 맞지 않아 받지 못한 모델, 모델을 찾는 곳, 받기 전에 확인할 네 가지 |
+| 2 · 이름과 형식 읽기 | 6~8 | 모델 이름의 다섯 부분, 자주 나오는 표기, 파일 형식 세 가지 |
+| 3 · 받아서 실행하기 | 9~11 | `hf.co` 이름 적기, 모델 받기, 첫 질문에 틀린 답 |
+| 4 · 모델 카드와 라이선스 | 12~15 | 카드에서 찾을 항목, `ollama show`, 라이선스 비교, 동의가 필요한 모델 |
+| 5 · 오류와 틀린 답 | 16~18 | 없는 압축 이름, 동의가 필요한 저장소의 오류, 낱말을 잘못 읽은 답 |
+| 6 · 업무에 적용하기 | 19~21 | 안내문에 쓸 모델, 추천받은 저장소, 맥에서만 쓸 모델 |
+| 정리 | 22~24 | 막힐 때 보는 표, 상황별 정리, 한 장 요약 |
 
 ## 핵심 개념
 
-### 이름 읽기
+### 이름을 그대로 넣었는데 받지 못한 모델 (3, 8쪽)
+
+`ollama pull hf.co/Qwen/Qwen3-0.6B`를 실행하자 `Repository is not GGUF` 오류가 나왔어요. 쇼핑몰의 상품 소개 글을 써 볼 작은 모델을 찾다가, 모델을 올리고 내려받는 사이트인 Hugging Face에서 본 이름을 그대로 옮겨 적었을 뿐이에요.
+
+Qwen3 0.6B를 올린 저장소는 여러 개예요. 만든 팀이 올린 원본이 있고, 다른 사람이 파일 형식을 바꾸거나 용량을 줄여 올린 것도 있어요. `unsloth`라는 사용자의 저장소 한 곳에만 GGUF 파일이 스물여섯 개 있어요. 이 가운데 내 프로그램에서 실행되고 회사 업무에 써도 되는 파일을 골라야 해요.
+
+### 배우는 내용 (4~5쪽)
+
+모델을 받기 전에 이름, 파일 형식, 모델 카드, 라이선스를 차례로 확인해요. 모델 카드는 모델을 올린 사람이 저장소 첫 화면에 적는 소개 글이에요.
+
+```mermaid
+flowchart TB
+    N["이름<br/>크기와 용도가 맞나요"] --> F["파일 형식<br/>GGUF 파일이 있나요"]
+    F --> C["모델 카드<br/>원본과 기능이 적혀 있나요"]
+    C --> L["라이선스<br/>업무에 써도 되나요"]:::hot
+    L --> P["ollama pull로 받기"]
+    P --> T["실제로 쓸 질문으로 시험하기"]
+```
+
+확인하다가 맞지 않는 것이 나오면 받지 않고 다른 모델을 찾아요.
+
+### 필요한 이유 (11, 14, 16쪽)
+
+확인하지 않고 모델을 받거나 썼을 때의 결과예요.
+
+| 확인하지 않은 것 | 결과 |
+| --- | --- |
+| 파일 형식 | 원본 저장소의 이름을 넣었더니 `Repository is not GGUF`로 끝났어요 |
+| 압축 이름 | 저장소에 없는 `Q9_9`를 적었더니 `not a valid quantization scheme`으로 끝났어요 |
+| 모델의 크기 | 파라미터가 6억 개인 작은 모델을 썼더니 라떼를 시간을 나타내는 말로 설명했어요 |
+| 라이선스 | EXAONE 4.5는 동의 절차 없이 받을 수 있지만 상업적으로 쓸 수 없어요 |
+
+앞의 두 가지는 오류가 나와서 바로 알 수 있어요. 틀린 답과 라이선스는 아무 메시지도 나오지 않으니 직접 확인해야 해요.
+
+### 모델 이름 읽기 (6~7쪽)
+
+1강에서 받은 모델의 이름은 다섯 부분으로 나뉘어요.
 
 ```
 qwen3 : 4b - instruct - 2507 - q4_K_M
-이름    크기   쓰임      나온 때  압축
+이름    크기   용도      버전    압축
 ```
 
-| 조각 | 뜻 |
+| 표기 | 뜻 |
 | --- | --- |
-| `4b`, `0.6B` | 모델 안에 든 숫자(파라미터)의 개수예요. b는 10억이라 4b는 약 40억 개예요 |
-| `30B-A3B` | 전체는 300억 개인데 한 번에 쓰는 것은 30억 개예요. 3강에서 봐요 |
-| `base` | 글을 이어 쓰기만 배운 판이에요 |
-| `instruct`, `it`, `chat` | 부탁을 따르게 다듬은 판이에요. 처음에는 이것을 골라요 |
-| `thinking` | 답하기 전에 생각 글을 쓰는 판이에요 |
-| `Q4_K_M`, `Q8_0` | 숫자 하나를 약 4비트, 약 8비트로 줄였다는 뜻이에요. 이렇게 줄이는 일을 양자화라고 해요 |
+| `4b`, `0.6B` | 모델 안에 저장된 숫자(파라미터)의 개수예요. b는 10억이라서 4b는 약 40억 개예요 |
+| `30B-A3B` | 파라미터는 300억 개인데 한 번에 30억 개만 골라 계산해요. [3강](../182-model-size)에서 다뤄요 |
+| `base` | 글을 이어 쓰는 것만 학습한 모델이에요. 질문에 답하지 않고 질문을 이어 쓸 때도 있어요 |
+| `instruct`, `it`, `chat` | 사람의 지시를 따르도록 더 학습한 모델이에요. 처음 쓸 때는 이 가운데서 골라요 |
+| `thinking` | 답하기 전에 추론 과정(생각 글)을 길게 쓰는 모델이에요. 답이 늦게 나와요 |
+| `2507` | 2025년 7월에 나온 버전이에요 |
+| `Q4_K_M`, `Q8_0` | 파라미터 하나를 약 4비트, 약 8비트로 줄여 저장했다는 뜻이에요. 이렇게 줄이는 방법을 양자화라고 해요 |
 
-이름 짓는 법은 모델마다 달라요. 모르는 조각은 모델 카드에서 찾아요.
+이름을 짓는 방법은 모델마다 조금씩 달라요. 모르는 표기는 모델 카드에서 찾아봐요.
 
-### 파일 형식
+### 파일 형식 구분하기 (8쪽)
 
-같은 Qwen3 0.6B가 세 가지 형식으로 올라와 있어요.
+같은 Qwen3 0.6B도 형식과 압축에 따라 파일 크기와 쓸 수 있는 프로그램이 달라요.
 
-| 형식 | 저장소 | 크기 | 쓰는 곳 |
+| 형식 | 저장소 | 크기 | 쓸 수 있는 곳 |
 | --- | --- | ---: | --- |
-| safetensors | `Qwen/Qwen3-0.6B` | 1,503MB | 원본이에요. 여러 도구가 읽어요 |
+| safetensors | `Qwen/Qwen3-0.6B` | 1,503MB | 만든 팀이 올린 원본이고, 여러 도구가 읽어요 |
 | GGUF, Q8_0 | `Qwen/Qwen3-0.6B-GGUF` | 639MB | llama.cpp와 Ollama |
 | GGUF, Q4_K_M | `unsloth/Qwen3-0.6B-GGUF` | 396MB | llama.cpp와 Ollama |
 | MLX, 4bit | `mlx-community/Qwen3-0.6B-4bit` | 335MB | Apple Silicon Mac |
 
-MLX 파일도 확장자는 `safetensors`예요. 저장소 이름이나 카드에서 MLX인지 확인해요.
+llama.cpp는 GGUF 파일을 읽어 모델을 실행하는 프로그램이고, Ollama가 안에서 이 프로그램을 써요. 그래서 `hf.co` 이름으로 받으려면 저장소에 GGUF 파일이 있어야 해요. MLX 파일도 확장자는 `safetensors`라서, 저장소 이름이나 모델 카드에서 MLX인지 확인해요.
 
-### 모델을 받는 곳
+### 모델을 받는 곳 (4, 9쪽)
 
-- **Hugging Face**에는 만든 곳이 올린 원본과 다른 사람이 형식을 바꾼 변환본이 함께 있어요. 모델 카드와 라이선스도 여기서 읽어요.
-- Ollama 라이브러리는 바로 실행하게 묶어 둔 목록이에요. 이름에 `hf.co`가 없어요.
-- LM Studio는 앱 안에서 Hugging Face 모델을 검색해 받아요. Docker Model Runner는 `docker model pull`로 받아요. 도구 비교는 4강에서 해요.
-
-### 라이선스
-
-가중치(모델 안의 숫자)를 공개했다는 말이 마음대로 써도 된다는 뜻은 아니에요. 아래는 2026-12-23에 원문에서 읽은 내용이에요.
-
-| 모델 | 라이선스 | 읽은 내용 |
+| 받는 곳 | 이름을 적는 방법 | 특징 |
 | --- | --- | --- |
-| Qwen3, Qwen3.5, gpt-oss | Apache 2.0 | 상업 이용을 허락해요. 다른 사람에게 넘길 때 라이선스 글을 함께 전해요 |
-| EXAONE 4.5 | [EXAONE 라이선스](https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B/raw/main/LICENSE) | 연구와 교육용이에요. 상업 이용을 금지해요 |
-| Kanana 2 decide | [Kanana Open License](https://huggingface.co/kakaocorp/kanana-2-v-decide-3b-2611/raw/main/LICENSE) | 내 서비스 운영은 돼요. API로 되팔거나 기기에 넣어 제공하려면 따로 계약해요 |
-| d1-omni | [LFM 라이선스](https://huggingface.co/LiquidAI/d1-Omni-2B-GGUF/raw/main/LICENSE) | 연 매출 1,000만 달러를 기준으로 상업 이용을 제한해요 |
+| Ollama 라이브러리 | `qwen3:4b-instruct-2507-q4_K_M` | Ollama에서 바로 실행되는 모델만 모아 둔 목록이에요 |
+| Hugging Face | `hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0` | 원본과 변환본이 함께 있고, 모델 카드와 라이선스도 여기서 읽어요 |
 
-이 표는 어디를 읽는지 보여 주는 예예요. 서비스를 내기 전에는 원문을 다시 읽고 회사 담당자에게 확인해요.
+Hugging Face의 모델은 `hf.co/사용자/저장소:압축` 순서로 적어요. 압축을 적지 않으면 저장소에 `Q4_K_M`이 있을 때 그 파일을 받아요. LM Studio와 Docker Model Runner로도 모델을 받을 수 있는데, 도구를 비교하는 내용은 [4강](../183-local-runtimes)에 있어요.
+
+### 라이선스 확인하기 (14~15쪽)
+
+모델 파일을 공개했어도 쓸 수 있는 범위는 라이선스마다 달라요. 아래는 2026-12-23에 원문에서 읽은 내용이에요.
+
+| 모델 | 라이선스 | 원문에서 읽은 내용 |
+| --- | --- | --- |
+| Qwen3, Qwen3.5, gpt-oss | Apache 2.0 | 상업적으로 써도 돼요. 다른 사람에게 넘길 때는 라이선스 글을 함께 전달해요 |
+| EXAONE 4.5 | [EXAONE 라이선스](https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B/raw/main/LICENSE) | 연구와 교육에만 쓸 수 있고 상업적 이용을 금지해요 |
+| Kanana 2 decide | [Kanana Open License](https://huggingface.co/kakaocorp/kanana-2-v-decide-3b-2611/raw/main/LICENSE) | 내 서비스에 쓸 수 있어요. API로 되팔거나 기기에 넣어 제공하려면 따로 계약해야 해요 |
+| d1-omni | [LFM 라이선스](https://huggingface.co/LiquidAI/d1-Omni-2B-GGUF/raw/main/LICENSE) | 연 매출 1,000만 달러를 기준으로 상업적 이용을 제한해요 |
+
+내 컴퓨터에서만 실행해도 쇼핑몰 업무에 쓰면 상업적 이용이에요. 라이선스는 바뀔 수 있으니 서비스를 공개하기 전에 원문을 다시 읽고 회사 담당자에게 확인해요.
+
+모델 페이지에 로그인해서 조건에 동의해야 받을 수 있는 모델도 있어요. 이런 모델을 gated 모델이라고 해요. 접근을 신청하면 이름과 이메일이 모델을 올린 쪽에 전달되니, 회사 업무라면 어떤 계정으로 신청할지 먼저 정해요.
+
+### 받은 모델 시험하기 (11, 18쪽)
+
+639MB짜리 Qwen3 0.6B에 상품 소개를 맡기기 전에, 쉬운 외래어를 아는지 확인하려고 "라떼를 한 문장으로 소개해 주세요."라고 물었어요. 모델은 이렇게 답했어요.
+
+> 라테는 시각적으로 시간이 오래 지속되는 것을 나타내는 표현으로, 아침부터 오후까지 다양한 상황에서 사용됩니다.
+
+문장은 자연스럽지만 커피 이야기가 아니에요. 답 앞에 나온 추론 과정을 보면 라떼를 영어 낱말 late(늦은)로 읽었어요. 추론 과정을 끄는 `--think=false`를 붙였는데도 출력됐으니, 옵션대로 작동하는지도 실행해서 확인해야 해요. 한 번 받은 결과라서 다시 물으면 다른 답이 나올 수 있어요. 실제로 맡길 일에서 질문을 세 개쯤 골라 넣어 보고, 답이 틀리면 한 단계 큰 모델에 같은 질문을 해요.
+
+### 실무에서 쓰는 방식 (20, 24쪽)
+
+| 연습에서 한 것 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
+| --- | --- | --- | --- |
+| 내가 확인하고 바로 받기 | 써도 되는 모델을 목록으로 만들고 저장소, 라이선스, 확인한 날짜를 적어요 | 담당자가 바뀌면 그 모델을 써도 되는지 처음부터 다시 확인해야 해요 | 실습 6번의 표에 확인한 날짜 추가하기 |
+| 이름과 압축만 적기 | `ollama ls`에 나오는 ID도 적고 서버마다 같은지 비교해요 | 올린 사람이 파일을 바꾸면 같은 이름으로 다른 모델을 받게 돼요 | 실습 2번에서 내 ID를 `54d053a1b435`와 비교하기 |
+| 필요할 때 Hugging Face에서 받기 | 받은 파일을 사내 저장소에도 보관해요 | 저장소가 삭제되면 같은 모델을 다시 받지 못해요 | 실습 7번에서 모델을 지운 뒤 와이파이를 끄고 다시 받아 보기 |
+
+- **버전 고정**: 파이썬의 `huggingface_hub`로 파일을 받으면 기본으로 `main` 브랜치의 최신 파일을 받아요. [`revision`에 커밋 해시 전체를 적으면](https://huggingface.co/docs/huggingface_hub/guides/download) 저장소가 바뀌어도 같은 파일을 받아요.
+- **파일 안전**: 파이썬의 pickle 형식으로 저장한 모델은 파일을 여는 순간 그 안의 코드가 실행될 수 있어요. Hugging Face도 올라온 파일을 검사하지만 [모두 찾아내지는 못한다고 안내해요](https://huggingface.co/docs/hub/security-pickle). `pytorch_model.bin` 같은 pickle 파일 대신 safetensors나 GGUF를 골라요.
+- **원본 확인**: 변환본의 모델 카드는 변환한 사람이 적어요. 카드의 `base_model`에서 원본을 찾아 원본의 라이선스도 읽어요.
+
+모델을 바꿀 때 같은 질문으로 비교하는 방법은 [로컬 모델 골라 쓰기 3강](../186-compare-models)에서 배워요. 사내 저장소를 만드는 방법은 이 과정에서 다루지 않아요.
+
+### 장단점 (4, 16쪽)
+
+| 받는 곳 | 장점 | 단점 |
+| --- | --- | --- |
+| Ollama 라이브러리 | 이름이 짧고 형식을 확인하지 않아도 바로 실행돼요 | 목록에 있는 모델과 압축만 받을 수 있어요 |
+| 만든 팀의 GGUF 저장소 | 원본과 라이선스가 분명해요 | 압축 종류가 적을 수 있어요. Qwen의 0.6B 저장소에는 `Q8_0` 하나뿐이에요 |
+| 다른 사람의 변환본 | 압축 종류가 많아요. unsloth의 저장소에는 스물여섯 개가 있어요 | 무엇을 어떻게 바꿨는지, 원본의 라이선스가 무엇인지 더 확인해야 해요 |
+
+### 선택 기준 (19~21쪽)
+
+- 쓰려는 모델이 Ollama 라이브러리에 있으면 거기서 받아요. 없으면 만든 팀이 올린 GGUF를 찾고, 그것도 없거나 필요한 압축이 없으면 원본을 밝힌 변환본을 골라요.
+- 쇼핑몰 안내문을 쓸 모델로 EXAONE 4.5 33B와 qwen3 4b instruct를 비교하면, 상업적 이용을 금지한 EXAONE이 먼저 빠져요. 남은 qwen3 4b는 Apache 2.0이고 2.5GB예요.
+- 원본이나 라이선스가 적혀 있지 않은 저장소는 지인이 추천했더라도 업무에 쓰지 않아요.
+- Apple Silicon Mac에서만 쓰면 MLX 파일도 후보예요. Windows를 쓰는 동료와 함께 쓰려면 GGUF를 골라요.
 
 ## 실습
 
-### 1. 원본 저장소 이름을 그대로 넣어 보기
+### 1. 원본 저장소의 이름을 그대로 넣어 보기 (3쪽)
 
 ```bash
 ollama pull hf.co/Qwen/Qwen3-0.6B
@@ -105,11 +180,9 @@ ollama pull hf.co/Qwen/Qwen3-0.6B
 Error: pull model manifest: 400: {"error":"Repository is not GGUF or is not compatible with llama.cpp"}
 ```
 
-저장소는 있는데 형식이 안 맞아요. llama.cpp는 GGUF 파일을 읽어 답을 만드는 프로그램이고, Ollama도 이것을 써요.
+저장소는 있지만 llama.cpp가 읽을 수 있는 GGUF 파일이 없어서 나는 오류예요.
 
-### 2. GGUF 저장소에서 받기
-
-이름은 `hf.co/사용자/저장소:압축` 순서로 적어요. 모델 페이지의 Use this model에서 Ollama를 고르면 명령을 복사할 수 있어요. 목록에 없으면 Hugging Face 설정의 Local Apps에서 켜요.
+### 2. GGUF 저장소에서 받기 (9~10쪽)
 
 ```bash
 ollama pull hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0
@@ -121,11 +194,18 @@ writing manifest
 success
 ```
 
-이미 받은 컴퓨터에서 다시 친 결과라 짧아요. 압축을 안 적으면 저장소에 `Q4_K_M`이 있을 때 그 파일을 받아요. 이 저장소에는 `Q8_0` 하나만 있어요.
+이미 받은 컴퓨터에서 다시 실행한 결과예요. 처음 받을 때는 진행 막대가 먼저 나와요. 명령을 직접 적지 않고 모델 페이지의 Use this model 메뉴에서 Ollama를 골라 복사해도 돼요. 메뉴에 Ollama가 없으면 Hugging Face 설정의 Local Apps에서 켜요.
 
-### 3. 라떼를 물어보기
+`ollama ls`를 실행하면 `hf.co`로 시작하는 이름과 ID, 크기가 나와요. ID는 모델의 내용으로 만든 값이라서, 다른 컴퓨터에서 받은 모델과 같은지 비교할 때 써요.
 
-`--think=false`는 답하기 전에 쓰는 생각 글을 끄는 옵션이에요.
+```
+NAME                                    ID              SIZE      MODIFIED
+hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0         54d053a1b435    639 MB    5 seconds ago
+```
+
+### 3. 받은 모델에 질문하기 (11, 18쪽)
+
+`--think=false`는 답하기 전에 쓰는 추론 과정을 끄는 옵션이에요.
 
 ```bash
 ollama run hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0 --think=false '라떼를 한 문장으로 소개해 주세요.'
@@ -133,20 +213,15 @@ ollama run hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0 --think=false '라떼를 한 문장�
 
 ```
 Okay, the user wants a sentence introducing "Late". Let me start by thinking about what "Late" typically refers to. …
-(생각 글을 줄였어요)
+(중간 생략)
 </think>
 
 라테는 시각적으로 시간이 오래 지속되는 것을 나타내는 표현으로, 아침부터 오후까지 다양한 상황에서 사용됩니다.
 ```
 
-두 가지가 눈에 띄어요.
+옵션을 붙였는데도 추론 과정과 `</think>`가 출력됐어요. 내 업무에서 쓸 질문 세 개를 골라 이 모델과 1강의 `qwen3:4b-instruct-2507-q4_K_M`에 똑같이 물어보고, 답을 비교해 보세요.
 
-- 라떼를 영어 낱말 late(늦은)로 읽었어요. 0.6B는 아주 작아서 이런 일이 있어요.
-- 생각을 껐는데도 생각 글과 `</think>`가 나왔어요. 받은 모델이 옵션대로 움직이는지도 직접 봐야 해요.
-
-내 일에서 실제로 쓸 질문 세 개를 넣어 보고, 답이 엉뚱하면 한 단계 큰 모델로 같은 질문을 해요.
-
-### 4. 받은 모델의 정보 읽기
+### 4. 받은 모델의 정보 읽기 (13쪽)
 
 ```bash
 ollama show qwen3:4b-instruct-2507-q4_K_M
@@ -167,11 +242,13 @@ ollama show qwen3:4b-instruct-2507-q4_K_M
     completion
 ```
 
-아래쪽 `Parameters`와 `License` 칸은 줄였어요. `parameters`와 `quantization`은 이름에서 읽은 것과 같아요. `context length`는 한 번에 볼 수 있는 글의 길이이고, 3강에서 메모리와 함께 봐요. `Capabilities`에 `vision`이 있으면 사진도 받아요.
+뒤에 나오는 `Parameters`와 `License` 부분은 생략했어요. `parameters`와 `quantization`은 이름에서 읽은 4b, q4_K_M과 같아요. `context length`는 모델이 한 번에 볼 수 있는 글의 길이이고, 3강에서 메모리와 함께 다뤄요. `Capabilities`에 `vision`이 있으면 사진도 입력할 수 있어요.
 
-여기 `thinking`이 있어도 이 판은 생각 글 없이 답해요. 이 칸만 믿지 말고 한 번 물어보세요.
+이 모델은 `Capabilities`에 `thinking`이 있는데도 1강에서 추론 과정 없이 바로 답했어요. 여기에 나온 기능도 한 번 실행해서 확인해요.
 
-### 5. 라이선스 확인하기
+### 5. 라이선스 확인하기 (14쪽)
+
+`| head -3`을 붙이면 앞의 세 줄만 나와요. 빼면 원문을 끝까지 볼 수 있어요.
 
 ```bash
 ollama show qwen3:4b-instruct-2507-q4_K_M --license | head -3
@@ -183,60 +260,56 @@ ollama show qwen3:4b-instruct-2507-q4_K_M --license | head -3
                         http://www.apache.org/licenses/
 ```
 
-`| head -3`은 앞의 세 줄만 보여 줘요. 빼면 원문이 끝까지 나와요.
+### 6. 모델 카드에서 여섯 가지 찾기 (12쪽)
 
-### 6. 모델 카드 여섯 줄 채우기
+[Qwen/Qwen3-0.6B-GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF)를 열고 아래 항목을 찾아보세요. 오른쪽은 2026-12-23에 읽은 값이에요.
 
-[Qwen/Qwen3-0.6B-GGUF](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF)를 열어 찾아보세요. 오른쪽은 2026-12-23에 읽은 값이에요.
-
-| 찾을 것 | 읽은 값 |
+| 찾을 항목 | 읽은 값 |
 | --- | --- |
 | 올린 곳 | Qwen. 모델을 만든 팀이에요 |
 | 원본 | `Qwen/Qwen3-0.6B` |
-| 하는 일 | `text-generation` |
+| 하는 일 | `text-generation`, 글을 만들어요 |
 | 파일 | `Qwen3-0.6B-Q8_0.gguf`, 639MB |
 | 라이선스 | `apache-2.0` |
-| 접근 | 동의 없이 받을 수 있어요 |
+| 접근 조건 | 동의 없이 받을 수 있어요 |
 
-이제 관심 있는 모델 하나를 골라 같은 표를 채워요. 원본이나 라이선스 칸이 비면 일에는 쓰지 않아요.
+관심 있는 모델을 하나 골라 같은 표를 채워 보세요. 원본이나 라이선스를 찾을 수 없는 모델은 업무에 쓰지 않아요.
 
-### 7. 정리하기
-
-시험이 끝난 모델은 지워서 디스크를 비워요.
+### 7. 시험한 모델 지우기
 
 ```bash
 ollama rm hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0
 ```
 
-1강에서 받은 `qwen3:4b-instruct-2507-q4_K_M`은 다음 강의에서도 쓰니 남겨 둬요.
+1강에서 받은 `qwen3:4b-instruct-2507-q4_K_M`은 다음 강의에서도 쓰니 지우지 마세요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `ollama pull hf.co/사용자/저장소:압축` | Hugging Face의 GGUF 모델을 받아요 |
-| `ollama run hf.co/사용자/저장소:압축 "질문"` | 받은 모델에 물어요 |
-| `ollama run 모델이름 --think=false "질문"` | 생각 글을 끄고 물어요. 모델에 따라 안 꺼질 수 있어요 |
-| `ollama show 모델이름` | 크기, 압축, 할 수 있는 일을 봐요 |
-| `ollama show 모델이름 --license` | 라이선스 원문을 봐요 |
-| `ollama ls` | 받아 둔 이름을 봐요 |
-| `ollama rm 모델이름` | 모델 파일을 지워요 |
+| `ollama pull hf.co/사용자/저장소:압축` | Hugging Face의 GGUF 모델 받기 |
+| `ollama run hf.co/사용자/저장소:압축 "질문"` | 받은 모델에 질문하기 |
+| `ollama run 모델이름 --think=false "질문"` | 추론 과정을 끄고 질문하기. 모델에 따라 꺼지지 않을 수 있어요 |
+| `ollama show 모델이름` | 크기, 압축, 기능 보기 |
+| `ollama show 모델이름 --license` | 라이선스 원문 보기 |
+| `ollama ls` | 받아 둔 모델의 이름과 ID 보기 |
+| `ollama rm 모델이름` | 모델 파일 지우기 |
 
 ## 문제 해결
 
-| 메시지 | 원인 | 해결 |
+| 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `Repository is not GGUF or is not compatible with llama.cpp` | 저장소에 Ollama가 읽을 GGUF가 없어요 | 같은 모델을 GGUF로 올린 저장소를 찾아요 |
-| `The specified tag is not a valid quantization scheme` | 쌍점 뒤에 적은 압축이 없어요 | 모델 페이지의 Files and versions에서 파일 이름을 보고 옮겨 적어요 |
-| `realm host "huggingface.co" does not match original host "hf.co"` | 동의가 필요한 저장소를 로그인하지 않고 받을 때 나왔어요 | 모델 페이지를 열어 접근 신청 안내가 있는지 봐요 |
-| `pull model manifest: file does not exist` | Ollama 라이브러리에 그 이름이 없어요 | Hugging Face 모델이면 `hf.co/`부터 적어요 |
-| 답 앞에 긴 영어 글이 나와요 | 답하기 전에 쓴 생각 글이에요 | 생각 글을 쓰지 않는 `instruct` 판을 골라요 |
-| 답이 엉뚱해요 | 모델이 너무 작을 수 있어요 | 한 단계 큰 모델로 같은 질문을 해요 |
+| `Repository is not GGUF or is not compatible with llama.cpp` | 저장소에 Ollama가 읽을 GGUF 파일이 없어요 | 같은 모델을 GGUF로 올린 저장소를 찾아요 |
+| `The specified tag is not a valid quantization scheme` | 콜론 뒤에 적은 압축이 저장소에 없어요 | 모델 페이지의 Files and versions에서 파일 이름을 보고 옮겨 적어요 |
+| `realm host "huggingface.co" does not match original host "hf.co"` | 동의가 필요한 저장소를 로그인하지 않고 받을 때 나왔어요 | 모델 페이지에 접근을 신청하라는 안내가 있는지 확인해요 |
+| `pull model manifest: file does not exist` | Ollama 라이브러리에 그 이름이 없어요 | Hugging Face의 모델이면 이름 앞에 `hf.co/`를 붙여요 |
+| 답 앞에 긴 영어 글이 나와요 | 모델이 답하기 전에 추론 과정을 썼어요 | 이름에 `instruct`가 있는 모델을 써 봐요 |
+| 질문과 관계없는 답이 나와요 | 모델이 너무 작을 수 있어요 | 한 단계 큰 모델에 같은 질문을 해요 |
 
 ## 강사용
 
 <details>
-<summary>출력 다시 받기와 확인한 곳</summary>
+<summary>출력 다시 받기와 확인한 문서</summary>
 
 ```bash
 python3 tools/gen_responses.py
@@ -246,13 +319,13 @@ node ../tools/build_player.js slides find-models-slides.html
 node ../tools/export.js slides find-models-slides.pdf
 ```
 
-- 출력은 2026-12-23에 Ollama 0.40.25로 받았어요. `ollama ls`는 이 강의에 나오는 모델만 남기고 걸러 냈어요.
+- 출력은 2026-12-23에 Ollama 0.40.25로 받았어요. `ollama ls`에는 이 강의에 나오는 모델만 남겼어요.
 - 파일 크기, 라이선스 이름, 동의가 필요한지는 같은 날 Hugging Face의 공개 API에서 읽었어요.
 - `hf.co` 이름과 기본 압축은 [Hugging Face의 Ollama 문서](https://huggingface.co/docs/hub/ollama), 동의 절차는 [Gated models 문서](https://huggingface.co/docs/hub/models-gated)에서 확인했어요.
-- `realm host` 오류가 왜 그 문장으로 나오는지는 확인하지 못했어요. 동의하고 로그인한 상태로 받는 일도 해 보지 않았어요.
-- 0.6B 모델이 `--think=false`에도 생각 글을 찍은 원인은 확인하지 못했어요. 라떼 답은 한 번 받은 결과예요.
-- LM Studio와 Docker Model Runner로 받는 길은 문서로만 확인했어요. Windows에서는 돌려 보지 않았어요.
-- 실제 상황의 추천받은 저장소는 연습하려고 지은 예예요.
+- `realm host` 오류에 동의 이야기가 나오지 않는 이유는 확인하지 못했어요. 동의하고 로그인한 상태로 받는 것도 해 보지 않았어요.
+- 0.6B 모델이 `--think=false`에도 추론 과정을 출력한 원인은 확인하지 못했어요. 라떼 답은 한 번 받은 결과예요.
+- LM Studio와 Docker Model Runner로 받는 방법은 문서로만 확인했고, Windows에서는 실행해 보지 않았어요.
+- 20쪽의 추천받은 저장소는 연습하려고 지은 예예요.
 
 </details>
 

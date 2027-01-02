@@ -1,34 +1,34 @@
 {
   "v": 1,
   "kind": "python",
-  "source": "파이썬 3.13으로 실행한 출력. 주문 글과 기록은 이 강의의 data와 tools/out에서 가져왔고, 모델은 부르지 않아요. 모델이 뽑은 칸은 딕셔너리로 적어 뒀어요",
+  "source": "파이썬 3.13으로 실행한 출력. 주문 글과 기록은 이 강의의 data와 tools/out에서 가져왔고, 모델은 호출하지 않아요. 모델이 뽑은 항목은 딕셔너리로 적어 뒀어요",
   "cells": [
     {
       "id": "r2a",
       "chain": "r2a",
-      "code": "NOTICE = {\n    \"못 먹는 음식\": \"매니저가 직접 전화해요. 재료를 확인하기 전에 답하지 않아요.\",\n    \"변경·취소·불만\": \"매니저가 앞 주문을 찾아 직접 답해요.\",\n}\n\ndef lines(order):\n    return \", \".join(f\"{menu} {qty}개\" for menu, qty in order[\"items\"])\n\ndef draft(order, kind, why):\n    if kind == \"접수\":\n        return f\"주문 확인했어요. {order['day']} {order['time']}, {lines(order)}, {order['way']} 맞으실까요?\"\n    if kind == \"되묻기\":\n        return f\"주문 고마워요. 빠진 것이 있어요. {why}도 알려 주세요.\"\n    return NOTICE.get(why, f\"사장님께 먼저 여쭤봐요. 합쳐서 {why}예요.\")\n\n# 모델이 글에서 뽑은 칸이에요. 개수나 문구를 바꿔 봐요\norder = {\"items\": [(\"아메리카노\", 18), (\"쿠키\", 6)], \"day\": \"14일\", \"time\": \"오후 3시\", \"way\": \"찾으러 감\"}\n\nprint(draft(order, \"접수\", \"\"))\nprint(draft(order, \"되묻기\", \"날짜, 시각\"))\nprint(draft(order, \"사람\", \"40개\"))\nprint(draft(order, \"사람\", \"못 먹는 음식\"))",
+      "code": "NOTICE = {\n    \"소재 알레르기\": \"담당자가 직접 전화해요. 들어간 소재를 확인하기 전에 답하지 않아요.\",\n    \"변경·취소·불만\": \"담당자가 앞 주문을 찾아 직접 답해요.\",\n}\n\ndef lines(order):\n    return \", \".join(f\"{product} {qty}개\" for product, qty in order[\"items\"])\n\ndef draft(order, kind, why):\n    if kind == \"접수\":\n        return f\"주문 확인했어요. {order['day']} {order['time']}, {lines(order)}, {order['way']} 맞으실까요?\"\n    if kind == \"되묻기\":\n        return f\"주문 고마워요. 빠진 것이 있어요. {why}도 알려 주세요.\"\n    return NOTICE.get(why, f\"관리자께 먼저 여쭤봐요. 합쳐서 {why}예요.\")\n\n# 모델이 글에서 뽑은 항목이에요. 개수나 문구를 바꿔 보세요\norder = {\"items\": [(\"형광펜\", 18), (\"엽서\", 6)], \"day\": \"14일\", \"time\": \"오후 3시\", \"way\": \"방문 수령\"}\n\nprint(draft(order, \"접수\", \"\"))\nprint(draft(order, \"되묻기\", \"날짜, 시각\"))\nprint(draft(order, \"사람\", \"40개\"))\nprint(draft(order, \"사람\", \"소재 알레르기\"))",
       "expect": [
-        "주문 확인했어요. 14일 오후 3시, 아메리카노 18개, 쿠키 6개, 찾으러 감 맞으실까요?",
+        "주문 확인했어요. 14일 오후 3시, 형광펜 18개, 엽서 6개, 방문 수령 맞으실까요?",
         "주문 고마워요. 빠진 것이 있어요. 날짜, 시각도 알려 주세요.",
-        "사장님께 먼저 여쭤봐요. 합쳐서 40개예요.",
-        "매니저가 직접 전화해요. 재료를 확인하기 전에 답하지 않아요."
+        "관리자께 먼저 여쭤봐요. 합쳐서 40개예요.",
+        "담당자가 직접 전화해요. 들어간 소재를 확인하기 전에 답하지 않아요."
       ],
       "page": 6,
-      "title": "판정마다 다른 문구를 코드로 채워요",
+      "title": "판정에 맞는 문구를 코드로 채워요",
       "part": "2. 시연 만들기"
     },
     {
       "id": "r2b",
       "chain": "r2b",
-      "code": "def lines(order):\n    return \", \".join(f\"{menu} {qty}개\" for menu, qty in order[\"items\"])\n\ndef bakery_line(order):\n    line = f\"{order['day']} | {order['time']} | {lines(order)} | {order['way']}\"\n    # 배달이면 배달할 곳을 뒤에 붙이는 두 줄을 여기에 넣어요\n    return line\n\norders = [\n    {\"items\": [(\"아메리카노\", 18)], \"day\": \"14일\", \"time\": \"오후 3시\", \"way\": \"찾으러 감\", \"place\": \"없음\"},\n    {\"items\": [(\"샌드위치\", 24)], \"day\": \"3월 18일\", \"time\": \"오전 11시\", \"way\": \"배달\", \"place\": \"새봄초등학교\"},\n]\nfor order in orders:\n    print(bakery_line(order))",
+      "code": "def lines(order):\n    return \", \".join(f\"{product} {qty}개\" for product, qty in order[\"items\"])\n\ndef maker_line(order):\n    line = f\"{order['day']} | {order['time']} | {lines(order)} | {order['way']}\"\n    # 퀵이면 받을 곳을 뒤에 붙이는 두 줄을 여기에 넣어요\n    return line\n\norders = [\n    {\"items\": [(\"형광펜\", 18)], \"day\": \"14일\", \"time\": \"오후 3시\", \"way\": \"방문 수령\", \"place\": \"없음\"},\n    {\"items\": [(\"바인더\", 24)], \"day\": \"3월 18일\", \"time\": \"오전 11시\", \"way\": \"퀵\", \"place\": \"새봄초등학교\"},\n]\nfor order in orders:\n    print(maker_line(order))",
       "expect": [
-        "14일 | 오후 3시 | 아메리카노 18개 | 찾으러 감",
-        "3월 18일 | 오전 11시 | 샌드위치 24개 | 배달 | 새봄초등학교"
+        "14일 | 오후 3시 | 형광펜 18개 | 방문 수령",
+        "3월 18일 | 오전 11시 | 바인더 24개 | 퀵 | 새봄초등학교"
       ],
       "page": 10,
-      "title": "제빵 목록에 배달할 곳을 넣어요",
+      "title": "제작 담당에게 줄 목록에 퀵 받을 곳을 넣어요",
       "part": "2. 시연 만들기",
-      "diff": "고쳐 보는 칸이에요. 수업에서는 적어만 둔 구멍이에요. `place` 칸이 생겼다고 치고, 배달 줄에만 배달할 곳이 붙게 해 보세요."
+      "diff": "직접 고치는 코드예요. 모델이 받을 곳을 `place`로 뽑아 준다고 가정했어요. 퀵으로 보내는 줄에만 받을 곳이 붙게 해 보세요."
     },
     {
       "id": "r3a",
@@ -38,37 +38,37 @@
         "그대로 쓴 초안 3개 / 초안 4개 (75%)"
       ],
       "page": 13,
-      "title": "초안이 나온 줄만 골라 비율을 세요",
+      "title": "초안이 나온 줄만 골라 비율을 계산해요",
       "part": "3. 써 보게 하기",
-      "diff": "고쳐 보는 칸이에요. 사람에게 넘긴 글까지 분모에 들어가서 38%로 나와요. 한 줄을 고쳐 초안이 나온 글만 세 보세요."
+      "diff": "직접 고치는 코드예요. 지금은 사람에게 넘긴 글까지 세어서 38%가 나와요. 한 줄을 고쳐 초안이 나온 글만 세어 보세요."
     },
     {
       "id": "r4a",
       "chain": "r4a",
-      "code": "from datetime import date\n\nDELIVERY_ENDS = date(2026, 3, 16)\n\ndef decide(order):\n    # 배달을 그만둔 날부터는 (\"되묻기\", \"배달 안 함\")을 돌려주는 두 줄을 넣어요\n    lost = [name for name in (\"시각\", \"받는 방법\") if order[name] == \"없음\"]\n    if lost:\n        return \"되묻기\", \", \".join(lost)\n    return \"접수\", \"\"\n\ndef make(day, time=\"오후 2시\", way=\"배달\"):\n    return {\"day\": date(2026, 3, day), \"시각\": time, \"받는 방법\": way}\n\ntests = [\n    (\"15일 배달\", make(15), (\"접수\", \"\")),\n    (\"16일 배달\", make(16), (\"되묻기\", \"배달 안 함\")),\n    (\"18일 배달, 시각 없음\", make(18, time=\"없음\"), (\"되묻기\", \"배달 안 함\")),\n    (\"18일 찾으러 감\", make(18, way=\"찾으러 감\"), (\"접수\", \"\")),\n]\nfor name, order, want in tests:\n    got = decide(order)\n    print(\"통과\" if got == want else f\"실패 {got}\", name)",
+      "code": "from datetime import date\n\nDELIVERY_ENDS = date(2026, 3, 16)\n\ndef decide(order):\n    # 퀵을 그만 보내는 날부터는 (\"되묻기\", \"퀵 안 보냄\")을 반환하는 두 줄을 넣어요\n    lost = [name for name in (\"시각\", \"받는 방법\") if order[name] == \"없음\"]\n    if lost:\n        return \"되묻기\", \", \".join(lost)\n    return \"접수\", \"\"\n\ndef make(day, time=\"오후 2시\", way=\"퀵\"):\n    return {\"day\": date(2026, 3, day), \"시각\": time, \"받는 방법\": way}\n\ntests = [\n    (\"15일 퀵\", make(15), (\"접수\", \"\")),\n    (\"16일 퀵\", make(16), (\"되묻기\", \"퀵 안 보냄\")),\n    (\"18일 퀵, 시각 없음\", make(18, time=\"없음\"), (\"되묻기\", \"퀵 안 보냄\")),\n    (\"18일 방문 수령\", make(18, way=\"방문 수령\"), (\"접수\", \"\")),\n]\nfor name, order, want in tests:\n    got = decide(order)\n    print(\"통과\" if got == want else f\"실패 {got}\", name)",
       "expect": [
-        "통과 15일 배달",
-        "통과 16일 배달",
-        "통과 18일 배달, 시각 없음",
-        "통과 18일 찾으러 감"
+        "통과 15일 퀵",
+        "통과 16일 퀵",
+        "통과 18일 퀵, 시각 없음",
+        "통과 18일 방문 수령"
       ],
       "page": 17,
-      "title": "먼저 적은 테스트에 코드를 맞춰요",
+      "title": "먼저 적은 테스트에 맞게 코드를 고쳐요",
       "part": "4. 조건이 바뀌면",
-      "diff": "고쳐 보는 칸이에요. 테스트 네 개 가운데 두 개가 실패해요. `tests`는 그대로 두고 `decide()`만 고쳐 모두 통과하게 해 보세요. 두 줄을 `lost` 뒤에 두면 무엇이 실패하는지도 봐요."
+      "diff": "직접 고치는 코드예요. 지금은 테스트 네 개 가운데 두 개가 실패해요. `tests`는 그대로 두고 `decide()`만 고쳐 모두 통과시켜 보세요. 두 줄을 `if lost:` 뒤로 옮기면 어떤 테스트가 실패하는지도 확인해 보세요."
     },
     {
       "id": "r5a",
       "chain": "r5a",
-      "code": "ASKED = [  # 4주 기록 105건에서 손님에게 다시 물은 횟수\n    1, 0, 1, 2, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 3, 1, 0, 3, 0, 0, 0, 2, 0, 0, 0, 1,\n    0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 2,\n    0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2, 1, 0, 0, 0, 2, 1, 1, 0, 0, 0, 2, 3, 0, 0, 0, 2, 1, 1, 2, 0, 0, 1, 0, 3,\n]\nnow = sum(ASKED)\nat_once = sum(1 for n in ASKED if n >= 1)\nprint(f\"지난 4주 {now}번, 한 번에 다 물었다면 {at_once}번\")\n\n# 한 번에 물어도 또 빠뜨리는 손님이 있다고 쳐요. 숫자를 바꿔 봐요\nfor again in [5, 10, 20]:\n    guess = at_once + again\n    print(f\"{again}건은 한 번 더 물었다면 {guess}번, 줄어든 횟수 {now - guess}번\")",
+      "code": "ASKED = [  # 4주 기록 105건에서 고객에게 다시 물은 횟수\n    1, 0, 1, 2, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 3, 1, 0, 3, 0, 0, 0, 2, 0, 0, 0, 1,\n    0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 1, 1, 0, 1, 1, 1, 2, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 2,\n    0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2, 1, 0, 0, 0, 2, 1, 1, 0, 0, 0, 2, 3, 0, 0, 0, 2, 1, 1, 2, 0, 0, 1, 0, 3,\n]\nnow = sum(ASKED)\nat_once = sum(1 for n in ASKED if n >= 1)\nprint(f\"지난 4주 {now}번, 모두 한 번에 물었다면 {at_once}번\")\n\n# 한 번에 물어도 답을 또 빠뜨리는 고객이 있다고 가정해요. 숫자를 바꿔 보세요\nfor again in [5, 10, 20]:\n    guess = at_once + again\n    print(f\"{again}건은 한 번 더 물었다면 {guess}번, 줄어든 횟수 {now - guess}번\")",
       "expect": [
-        "지난 4주 68번, 한 번에 다 물었다면 46번",
+        "지난 4주 68번, 모두 한 번에 물었다면 46번",
         "5건은 한 번 더 물었다면 51번, 줄어든 횟수 17번",
         "10건은 한 번 더 물었다면 56번, 줄어든 횟수 12번",
         "20건은 한 번 더 물었다면 66번, 줄어든 횟수 2번"
       ],
       "page": 19,
-      "title": "어림을 조금 덜 좋게 잡아 봐요",
+      "title": "다시 묻는 횟수를 조심스럽게 어림해요",
       "part": "5. 넘기기"
     }
   ]

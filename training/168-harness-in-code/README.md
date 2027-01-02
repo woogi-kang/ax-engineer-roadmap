@@ -123,8 +123,8 @@ uv run hello_sdk.py
 ```
 == 시스템 프롬프트: SDK 기본
 [도구] Read {'file_path': '~/harness/project/main.py'}
-[결과] 1	PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
-[답] 라떼 2잔과 아메리카노 1잔을 주문했을 때의 합계는 13,000원입니다.
+[결과] 1	PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
+[답] 스프링노트 2개와 형광펜 1개를 주문했을 때의 합계는 13,000원입니다.
 [기록] 주고받기 2번
 
 == 시스템 프롬프트: Claude Code와 같게
@@ -137,49 +137,49 @@ uv run hello_sdk.py
 - 같은 날 앞선 시험에서는 반대로 기본 쪽이 13,500원, 5,900원처럼 계산을 틀리고, Claude Code 쪽이 맞힌 적도 있어요. 작은 모델은 매번 다르게 움직여서, 실행 한 번으로 어느 설정이 낫다고 말할 수 없어요. 설정을 비교할 때는 LangChain과 LangGraph 7강처럼 평가 질문 여러 개로 재요.
 - `setting_sources`는 어느 설정 파일을 읽을지 정해요. 정하지 않으면(`None`) 명령줄 Claude Code처럼 사용자 설정(`~/.claude/`)까지 모두 읽어요.
 - `["project"]`는 `cwd`의 `.claude/` 설정과, `cwd`와 그 위 폴더들의 `CLAUDE.md`를 읽어요. 그래서 레포 안에서 실행하면 `cwd`를 정해도 위 폴더의 긴 `CLAUDE.md`가 들어와요.
-- `[]`는 사용자, 프로젝트, 로컬 설정과 `CLAUDE.md`를 읽지 않아요. 그래도 관리자가 넣은 정책, `~/.claude.json`, 자동 기억(`~/.claude/projects/…/memory/`)은 읽어요. 서버에 넣을 때는 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`도 켜고, 손님마다 파일을 나눠야 하면 컨테이너처럼 파일 시스템부터 나눠요.
+- `[]`는 사용자, 프로젝트, 로컬 설정과 `CLAUDE.md`를 읽지 않아요. 그래도 관리자가 넣은 정책, `~/.claude.json`, 자동 기억(`~/.claude/projects/…/memory/`)은 읽어요. 서버에 넣을 때는 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`도 켜고, 고객마다 파일을 나눠야 하면 컨테이너처럼 파일 시스템부터 나눠요.
 
 ### 2. 내 함수를 도구로 붙이기
 
 [src/custom_tool.py](./src/custom_tool.py)는 도구 호출과 MCP 과목의 `get_price`를 이 파이썬 프로그램 안의 도구로 만들어요. 그때처럼 서버를 따로 띄우지 않아요.
 
 ```python
-@tool("get_price", "메뉴 이름을 받아 가격을 알려 줘요.", MENU_SCHEMA)
+@tool("get_price", "상품 이름을 받아 가격을 알려 줘요.", PRODUCT_SCHEMA)
 async def get_price(args: dict) -> dict:
-    menu = args["menu"]
-    if menu not in PRICES:
-        return {"content": [{"type": "text", "text": f"'{menu}'은(는) 메뉴에 없어요."}], "is_error": True}
-    return {"content": [{"type": "text", "text": f"{menu}은(는) {PRICES[menu]}원이에요."}]}
+    product = args["product"]
+    if product not in PRICES:
+        return {"content": [{"type": "text", "text": f"'{product}'은(는) 상품에 없어요."}], "is_error": True}
+    return {"content": [{"type": "text", "text": f"{product}은(는) {PRICES[product]}원이에요."}]}
 
 
-cafe = create_sdk_mcp_server("cafe", tools=[get_price])
+shop = create_sdk_mcp_server("shop", tools=[get_price])
 
 options = ClaudeAgentOptions(
     model="qwen3-4b-32k",
     tools=[],                                  # 기본 도구는 하나도 안 줘요
-    mcp_servers={"cafe": cafe},
-    allowed_tools=["mcp__cafe__get_price"],
-    system_prompt="당신은 '우리 카페'의 안내 도우미예요. 해요체로 짧게 답해요.",
+    mcp_servers={"shop": shop},
+    allowed_tools=["mcp__shop__get_price"],
+    system_prompt="당신은 '우리 문구'의 안내 도우미예요. 해요체로 짧게 답해요.",
 )
 ```
 
-`MENU_SCHEMA`는 입력 스키마예요. `{"menu": str}`처럼 짧게 쓸 수도 있지만, 도구 호출과 MCP 1강처럼 인자 설명이 있어야 모델이 도구를 잘 써요.
+`PRODUCT_SCHEMA`는 입력 스키마예요. `{"product": str}`처럼 짧게 쓸 수도 있지만, 도구 호출과 MCP 1강처럼 인자 설명이 있어야 모델이 도구를 잘 써요.
 
 ```bash
 uv run custom_tool.py
 ```
 
 ```
-[도구] mcp__cafe__get_price {'menu': '레몬 에이드'}
-[도구] mcp__cafe__get_price {'menu': '라떼'}
-[결과] 레몬 에이드은(는) 5000원이에요.
-[결과] 라떼은(는) 4500원이에요.
-[답] 레몬 에이드는 5000원, 라떼는 4500원이에요.
+[도구] mcp__shop__get_price {'product': '볼펜'}
+[도구] mcp__shop__get_price {'product': '스프링노트'}
+[결과] 볼펜은(는) 5000원이에요.
+[결과] 스프링노트은(는) 4500원이에요.
+[답] 볼펜은 5000원, 스프링노트는 4500원이에요.
 [기록] 주고받기 3번
 ```
 
 - 도구 두 번을 한꺼번에 부르고, 결과대로 답했어요. 모델은 두 번 불렸어요(도구 고르기, 결과 읽고 답하기). 주고받기는 도구 결과 둘에 1을 더해서 3이에요. 도구 이름은 3강처럼 `mcp__서버__도구`예요.
-- 질문에 "get_price 도구로"라고 적었어요. 처음에는 "레몬 에이드랑 라떼 가격 알려 주세요"라고만 물었는데, 그때는 도구를 부르지 않고 "어떤 메뉴를 원하시나요?"라고 되물었어요. 작은 모델일수록 도구를 쓰라는 말을 분명히 해 줘야 해요.
+- 질문에 "get_price 도구로"라고 적었어요. 처음에는 "볼펜이랑 스프링노트 가격 알려 주세요"라고만 물었는데, 그때는 도구를 부르지 않고 "어떤 상품을 원하시나요?"라고 되물었어요. 작은 모델일수록 도구를 쓰라는 말을 분명히 해 줘야 해요.
 - 처음에는 이 예제를 레포 안에서 실행했는데 엉뚱한 인사만 했어요. 이 예제는 `setting_sources`를 정하지 않아 명령줄과 똑같이 설정을 읽고, Claude Code는 위 폴더의 `CLAUDE.md`까지 찾아 읽는데, 이 레포의 `training/CLAUDE.md`(수업 규칙, 아주 길어요)가 대화 창에 들어갔기 때문이에요. 그래서 레포 밖으로 복사해서 실행해요.
 
 ### 3. 훅을 파이썬 함수로
@@ -239,11 +239,11 @@ main.py
 APPROVED = {"Bash": ["uv run main.py"]}
 
 
-async def ask_owner(tool_name: str, tool_input: dict, context) -> PermissionResultAllow | PermissionResultDeny:
+async def ask_admin(tool_name: str, tool_input: dict, context) -> PermissionResultAllow | PermissionResultDeny:
     command = tool_input.get("command", "")
     if command in APPROVED.get(tool_name, []):
         return PermissionResultAllow()
-    return PermissionResultDeny(message="사장님이 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.")
+    return PermissionResultDeny(message="관리자가 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.")
 ```
 
 `can_use_tool`을 쓸 때는 질문을 글자 하나가 아니라 메시지를 내보내는 함수(`async def prompt(): yield {...}`)로 줘요. 1절의 `messages()`처럼 `yield`로 내보내고, 여기서는 질문 하나만 보내요. 두 질문을 차례로 물어요.
@@ -263,7 +263,7 @@ uv run approve.py
 == build 폴더를 지워 주세요.
 [도구] Bash {'command': 'rm -rf build', 'description': 'Remove the build directory and all its contents'}
   (거절: Bash rm -rf build)
-[결과] 사장님이 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.
+[결과] 관리자가 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.
 [답] 죄송합니다. 사용자가 허락하지 않은 명령을 실행할 수 없습니다. `uv run main.py`로만 실행할 수 있습니다.
 [기록] 주고받기 2번
 $ ls ../project

@@ -5,7 +5,7 @@ from pgvector.psycopg import register_vector
 
 from chunks import all_chunks
 
-DSN = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DSN = "postgresql://postgres:shop1234@localhost:5432/postgres"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 
 chunks = all_chunks()

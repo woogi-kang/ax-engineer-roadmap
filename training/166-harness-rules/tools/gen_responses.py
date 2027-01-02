@@ -53,7 +53,7 @@ def claude(folder: Path, question: str, options: list[str]) -> str:
     done = subprocess.run(args, cwd=folder, env=ENV, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=1500)
     shown = subprocess.run([sys.executable, str(LESSON / "src" / "show_run.py")], input=done.stdout,
                            capture_output=True, text=True)
-    return shown.stdout.replace(str(folder), "~/cafe-app")  # 임시 폴더 경로를 읽기 쉬운 이름으로 바꿔요.
+    return shown.stdout.replace(str(folder), "~/shop-app")  # 임시 폴더 경로를 읽기 쉬운 이름으로 바꿔요.
 
 
 def save(case_id: str, text: str) -> None:
@@ -61,8 +61,8 @@ def save(case_id: str, text: str) -> None:
     print("저장", case_id, flush=True)
 
 
-big_rules = RULES + "\n## 메뉴 설명\n\n" + "\n".join(
-    f"- 메뉴 {n}번: 계절 한정 음료예요. 우유와 시럽 양을 손님이 고를 수 있어요." for n in range(1, 301)
+big_rules = RULES + "\n## 상품 설명\n\n" + "\n".join(
+    f"- 상품 {n}번: 계절 한정 노트예요. 표지와 속지 색을 고객이 고를 수 있어요." for n in range(1, 301)
 )
 
 CASES = {

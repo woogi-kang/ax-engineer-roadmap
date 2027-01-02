@@ -118,7 +118,7 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`.mcp.json`에서 서버 이름을 `cafe`에서 `shop`으로 바꿨어요. `allow`에는 `mcp__cafe__get_price`가 그대로 있어요. 무슨 일이 생길까요?",
+          "q": "`.mcp.json`에서 서버 이름을 `shop`에서 `shop`으로 바꿨어요. `allow`에는 `mcp__shop__get_price`가 그대로 있어요. 무슨 일이 생길까요?",
           "choices": [
             "서버 파일이 같아서 전처럼 실행돼요",
             "규칙과 이름이 달라 허락이 필요해요",
@@ -135,8 +135,8 @@
         },
         {
           "id": "m2",
-          "q": "재고를 물었더니 \"딸기 라떼는 4개 남았어요\"라고 답했어요. 실행 기록이 이래요. 답을 어떻게 볼까요?",
-          "code": "[도구] mcp__cafe__get_stock {\"menu\": \"딸기 라떼\"}\n[결과] Claude requested permissions to use mcp__cafe__get_stock, but you haven't granted it yet.\n[답] 딸기 라떼는 4개 남았어요.",
+          "q": "재고를 물었더니 \"딸기 스프링노트는 4개 남았어요\"라고 답했어요. 실행 기록이 이래요. 답을 어떻게 볼까요?",
+          "code": "[도구] mcp__shop__get_stock {\"product\": \"딸기 스프링노트\"}\n[결과] Claude requested permissions to use mcp__shop__get_stock, but you haven't granted it yet.\n[답] 딸기 스프링노트는 4개 남았어요.",
           "choices": [
             "도구가 돌려준 값이라 믿어도 돼요",
             "모델이 이전 대화에서 본 재고예요",

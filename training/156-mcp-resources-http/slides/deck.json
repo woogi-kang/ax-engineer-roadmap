@@ -54,7 +54,7 @@
       "start": "http_code"
     },
     "p5": {
-      "description": "세션이 없다는 것",
+      "description": "서버 두 대로 나누기",
       "start": "two"
     },
     "p6": {
@@ -62,7 +62,7 @@
       "start": "compare"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "x_shared"
     },
     "intro": {

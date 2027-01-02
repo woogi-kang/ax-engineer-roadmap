@@ -9,9 +9,9 @@ MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 
 class Fact(BaseModel):
-    menu: str
-    relation: Literal["들어감", "섞일 수 있음", "바꿀 수 있음"]
-    ingredient: str
+    product: str
+    relation: Literal["들어감", "묻을 수 있음", "바꿀 수 있음"]
+    material: str
 
 
 class Facts(BaseModel):
@@ -19,13 +19,13 @@ class Facts(BaseModel):
 
 
 def extract(text: str) -> list[Fact]:
-    """조각 하나에서 (메뉴, 관계, 재료) 사실을 뽑아요."""
+    """조각 하나에서 (상품, 관계, 소재) 사실을 뽑아요."""
     prompt = f"""[지시]
-아래 자료에서 메뉴와 재료 사이의 사실을 모두 뽑아요.
-- 들어감: 메뉴에 그 재료가 들어가요.
-- 섞일 수 있음: 메뉴에 그 재료가 아주 적게 섞일 수 있어요.
-- 바꿀 수 있음: 메뉴의 재료를 그 재료로 바꿀 수 있어요.
-메뉴 이름과 재료 이름은 자료에 적힌 낱말 그대로 써요. 한 메뉴에 재료가 여럿이면 사실을 따로따로 적어요.
+아래 자료에서 상품과 소재 사이의 사실을 모두 뽑아요.
+- 들어감: 상품에 그 소재가 들어가요.
+- 묻을 수 있음: 상품에 그 소재가 아주 적게 묻을 수 있어요.
+- 바꿀 수 있음: 상품의 소재를 그 소재로 바꿀 수 있어요.
+상품 이름과 소재 이름은 자료에 적힌 낱말 그대로 써요. 한 상품에 소재가 여럿이면 사실을 따로따로 적어요.
 
 [자료]
 <doc>
@@ -44,4 +44,4 @@ if __name__ == "__main__":
     for chunk in split_paragraphs(MANUAL / "allergy.md"):
         print(f"== allergy.md#{chunk['no']} ==")
         for fact in extract(chunk["content"]):
-            print(f"  ({fact.menu}) -[{fact.relation}]-> ({fact.ingredient})")
+            print(f"  ({fact.product}) -[{fact.relation}]-> ({fact.material})")

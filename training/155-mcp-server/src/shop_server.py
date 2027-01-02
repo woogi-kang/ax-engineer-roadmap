@@ -7,18 +7,18 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
-mcp = MCPServer("cafe", instructions="'우리 카페'의 메뉴 가격, 영업시간, 주문을 다루는 서버예요.")
+mcp = MCPServer("shop", instructions="'우리 문구'의 상품 가격, 수령 창구 운영 시간, 주문을 다루는 서버예요.")
 
-PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000}
+PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000}
 HOURS = {"평일": "오전 8시부터 오후 9시까지", "주말": "오전 10시부터 오후 8시까지"}
 ORDERS_FILE = Path(__file__).resolve().parent / "orders.json"
 
-Menu = Literal["아메리카노", "라떼", "레몬 에이드"]
+Product = Literal["형광펜", "스프링노트", "볼펜"]
 
 
 class Order(BaseModel):
     order_id: str
-    menu: str
+    product: str
     qty: int
     total: int
 
@@ -34,24 +34,24 @@ def save_orders(orders: dict) -> None:
 
 
 @mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
-def get_price(menu: str) -> str:
-    """메뉴 이름을 받아 가격을 알려 줘요. 메뉴는 아메리카노, 라떼, 레몬 에이드예요."""
-    if menu not in PRICES:
-        raise ToolError(f"'{menu}'은(는) 메뉴에 없어요.")
-    return f"{menu}은(는) {PRICES[menu]}원이에요."
+def get_price(product: str) -> str:
+    """상품 이름을 받아 가격을 알려 줘요. 상품은 형광펜, 스프링노트, 볼펜이에요."""
+    if product not in PRICES:
+        raise ToolError(f"'{product}'은(는) 상품 목록에 없어요.")
+    return f"{product}은(는) {PRICES[product]}원이에요."
 
 
 @mcp.tool(annotations=ToolAnnotations(read_only_hint=True))
 def get_hours(day: Literal["평일", "주말"]) -> str:
-    """평일 또는 주말의 영업시간을 알려 줘요."""
+    """평일 또는 주말의 수령 창구 운영 시간을 알려 줘요."""
     return HOURS[day]
 
 
 @mcp.tool()
-def place_order(menu: Menu, qty: Annotated[int, Field(ge=1, le=20, description="잔 수")]) -> Order:
-    """주문을 하나 받아 저장하고, 주문 번호와 합계를 돌려줘요."""
+def place_order(product: Product, qty: Annotated[int, Field(ge=1, le=20, description="개수")]) -> Order:
+    """주문을 하나 받아 저장하고, 주문 번호와 합계를 알려 줘요."""
     orders = load_orders()
-    order = Order(order_id=f"A{len(orders) + 1}", menu=menu, qty=qty, total=PRICES[menu] * qty)
+    order = Order(order_id=f"A{len(orders) + 1}", product=product, qty=qty, total=PRICES[product] * qty)
     orders[order.order_id] = order.model_dump()
     save_orders(orders)
     return order

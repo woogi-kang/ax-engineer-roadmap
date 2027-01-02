@@ -5,7 +5,7 @@ import ollama
 from chunks import MANUAL, split_fixed, split_paragraphs
 
 EMBED_MODEL = "qwen3-embedding:0.6b"
-QUESTION = "와이파이 비밀번호는 어디서 봐요?"
+QUESTION = "송장 번호는 어디서 봐요?"
 SIZE = 60
 
 

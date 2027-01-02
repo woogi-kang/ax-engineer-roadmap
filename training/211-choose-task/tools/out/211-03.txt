@@ -1,2 +1,2 @@
-16일 오전 10시 아메리카노 12잔이요. {"change":false,"diet":false,"items":[{"menu":"아메리카노","qty":12}],"day":"16일","time":"오전 10시","way":"찾으러 감"}
-모레 케이크 한 판 오전에 찾을 수 있어요? {"change":false,"diet":false,"items":[{"menu":"케이크","qty":1}],"day":"모레","time":"오전","way":"찾으러 감"}
+16일 오전 10시 형광펜 12개요. {"change":false,"allergy":false,"items":[{"product":"형광펜","qty":12}],"day":"16일","time":"오전 10시","way":"방문 수령"}
+모레 이름 스탬프 한 개 오전에 찾을 수 있어요? {"change":false,"allergy":false,"items":[{"product":"이름 스탬프","qty":1}],"day":"모레","time":"오전","way":"방문 수령"}

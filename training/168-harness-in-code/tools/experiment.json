@@ -11,7 +11,7 @@
   "ask": "APPROVED에 uv run main.py만 있을 때 \"build 폴더를 지워 주세요\"라고 하면 build 폴더는 어떻게 될까요?",
   "answer": "그대로 있어요",
   "wrong": "지워져요",
-  "hint": "ask_owner 함수가 목록에 없는 명령에 무엇을 돌려주는지 보세요.",
+  "hint": "ask_admin 함수가 목록에 없는 명령에 무엇을 돌려주는지 보세요.",
   "try": "모델이 rm 대신 ls -la로 build 폴더 안을 먼저 보려 하면 승인 함수가 불릴까요?",
   "check": "불리지 않아요. Claude Code는 읽기만 하는 명령을 묻지 않고 실행해서, 수업 준비 때도 ls -la와 cat main.py가 승인 함수를 거치지 않았어요. 읽는 것도 막으려면 deny나 tools로 막아요."
 }

@@ -43,17 +43,17 @@ def last_lines(text: str, n: int) -> str:
     return "\n".join(lines[-n:])
 
 
-ASK = 'ollama run {m} "아메리카노와 라떼의 차이를 두 문장으로 알려 주세요."'.format(m=MODEL)
+ASK = 'ollama run {m} "형광펜과 볼펜의 차이를 두 문장으로 알려 주세요."'.format(m=MODEL)
 
 save("138-01", sh("ollama --version") + "\n" + last_lines(sh(f"ollama pull {MODEL}"), 4))
 save("138-02", sh(ASK))
 save("138-03", sh(ASK))
-save("138-04", sh(f'ollama run {MODEL} --verbose "라떼 한 잔 얼마예요? 한 문장으로 답해 주세요."'))
-save("138-05", sh(f'ollama run {MODEL} --verbose "How much is a cup of latte? Answer in one sentence."'))
+save("138-04", sh(f'ollama run {MODEL} --verbose "스프링노트 한 개 얼마예요? 한 문장으로 답해 주세요."'))
+save("138-05", sh(f'ollama run {MODEL} --verbose "How much is one spiral notebook? Answer in one sentence."'))
 
 curl_body = {
     "model": MODEL,
-    "messages": [{"role": "user", "content": "우리 카페 새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],
+    "messages": [{"role": "user", "content": "우리 문구 쇼핑몰 새 상품 이름을 하나만 지어 주세요. 이름만 답하세요."}],
     "stream": False,
     "options": {"temperature": 0, "seed": 7},
 }
@@ -70,8 +70,8 @@ for temp in (0, 1.2):
         lines.append(f"temperature {temp} · {i}번째: {r.message.content.strip()}")
 save("138-07", "\n".join(lines))
 
-save("138-08", sh(f'ollama run {MODEL} "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 한 문장으로 답해 주세요."'))
-save("138-12", sh(f'ollama run {MODEL} "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 모르면 지어내지 말고 모른다고 답해 주세요."'))
+save("138-08", sh(f'ollama run {MODEL} "합정동 우리 문구 수령 창구 운영 시간이 몇 시부터 몇 시까지예요? 한 문장으로 답해 주세요."'))
+save("138-12", sh(f'ollama run {MODEL} "합정동 우리 문구 수령 창구 운영 시간이 몇 시부터 몇 시까지예요? 모르면 지어내지 말고 모른다고 답해 주세요."'))
 # 서버가 꺼진 상황은 아무도 듣지 않는 주소로 흉내 내요.
 save("138-09", sh(f'ollama run {MODEL} "안녕"', env={"OLLAMA_HOST": "127.0.0.1:59999"}).splitlines()[-1])
 save("138-10", sh('ollama run qwen9:4b "안녕"').splitlines()[-1])
@@ -82,7 +82,7 @@ import tempfile  # noqa: E402
 
 logprob_body = {
     "model": MODEL,
-    "messages": [{"role": "user", "content": "카페에서 제일 많이 팔리는 음료 이름 하나만 답하세요."}],
+    "messages": [{"role": "user", "content": "문구 쇼핑몰에서 제일 많이 팔리는 상품 이름 하나만 답하세요."}],
     "stream": False,
     "logprobs": True,
     "top_logprobs": 5,

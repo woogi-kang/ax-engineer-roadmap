@@ -12,7 +12,7 @@ async def main() -> None:
         listed = await client.list_tools()
         for tool in listed.tools:
             print("도구:", tool.name, "-", tool.description)
-        result = await client.call_tool("get_price", {"menu": "라떼"})
+        result = await client.call_tool("get_price", {"product": "스프링노트"})
         print("결과:", result.content[0].text)
 
 

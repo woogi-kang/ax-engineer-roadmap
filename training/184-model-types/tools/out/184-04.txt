@@ -1,5 +1,10 @@
-우리 카페 날짜 없음
-  아메리카노 2 2개 9,000원
-  라떼 1 1개 5,000원
+우리 문구 날짜 없음
+  스프링노트 2 1개 9,000원
+  볼펜 1 1개 5,000원
 적힌 합계 14,000원, 더한 합계 14,000원
 맞아요
+Downloading cpython-3.13.18-linux-x86_64-gnu (download) (30.2MiB)
+ Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+Downloading pydantic-core (2.2MiB)
+ Downloaded pydantic-core
+Installed 12 packages in 7ms

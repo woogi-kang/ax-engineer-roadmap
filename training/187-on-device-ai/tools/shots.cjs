@@ -1,8 +1,8 @@
 /* 187강의 화면을 실제 Chromium에서 받아요. gen_responses.py가 서버를 켠 뒤 불러요.
    쓰는 법: node tools/shots.cjs http://127.0.0.1:8000 (경우 이름…)
    none은 LanguageModel이 없는 Firefox, unavailable은 Chromium이 실제로 준 값이에요.
-   available과 downloadable만 흉내예요.
-   흉내 낸 경우는 src/fake-model.js를 페이지에 먼저 넣고 window.fakeStatus만 바꿔요. */
+   available과 downloadable만 가짜 모델을 써요.
+   이 두 경우에는 src/fake-model.js를 페이지에 먼저 넣고 window.fakeStatus만 바꿔요. */
 const fs = require("fs");
 const path = require("path");
 const { chromium, firefox } = require("playwright");

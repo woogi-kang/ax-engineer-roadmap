@@ -1,8 +1,8 @@
-"""도구 호출과 MCP 1강에서 직접 짠 루프예요. 비교하려고 그대로 옮겨 왔어요."""
+"""도구 호출과 MCP 1강에서 직접 만든 반복문이에요. 비교하려고 그대로 가져왔어요."""
 
 import ollama
 
-from cafe_tools import TOOLS
+from shop_tools import TOOLS
 
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
@@ -22,4 +22,4 @@ def run(question: str, max_steps: int = 5) -> str:
     return "도구를 너무 많이 불러서 멈췄어요."
 
 
-print(run("토요일엔 몇 시까지 해요? 레몬 에이드 가격도 알려 주세요."))
+print(run("토요일엔 수령 창구 몇 시까지 해요? 볼펜 가격도 알려 주세요."))

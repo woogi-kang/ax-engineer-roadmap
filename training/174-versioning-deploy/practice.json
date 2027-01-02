@@ -37,7 +37,7 @@
   {
    "id": "v4a",
    "chain": "v4a",
-   "code": "import zlib\n\npercent = 50  # 0, 10, 30, 100으로 바꿔 봐요\n\ndef bucket(customer_id):\n    return zlib.crc32(customer_id.encode()) % 100\n\nnew = 0\nfor number in range(1, 11):\n    customer_id = f\"C-{number:03d}\"\n    version = \"v1\"\n    if bucket(customer_id) < percent:\n        version = \"v2\"\n        new += 1\n    print(customer_id, f\"{bucket(customer_id):>3}번 칸\", version)\nprint(f\"v2를 받는 손님 {new}명\")\n\nmany = [f\"C-{number:05d}\" for number in range(10_000)]\nshare = sum(bucket(c) < percent for c in many) / len(many)\nprint(f\"손님 만 명이면 {share:.1%}\")",
+   "code": "import zlib\n\npercent = 50  # 0, 10, 30, 100으로 바꿔 봐요\n\ndef bucket(customer_id):\n    return zlib.crc32(customer_id.encode()) % 100\n\nnew = 0\nfor number in range(1, 11):\n    customer_id = f\"C-{number:03d}\"\n    version = \"v1\"\n    if bucket(customer_id) < percent:\n        version = \"v2\"\n        new += 1\n    print(customer_id, f\"{bucket(customer_id):>3}번 칸\", version)\nprint(f\"v2를 받는 고객 {new}명\")\n\nmany = [f\"C-{number:05d}\" for number in range(10_000)]\nshare = sum(bucket(c) < percent for c in many) / len(many)\nprint(f\"고객 만 명이면 {share:.1%}\")",
    "expect": [
     "C-001  66번 칸 v1",
     "C-002  64번 칸 v1",
@@ -49,20 +49,20 @@
     "C-008  34번 칸 v2",
     "C-009  44번 칸 v2",
     "C-010  97번 칸 v1",
-    "v2를 받는 손님 4명",
-    "손님 만 명이면 50.0%"
+    "v2를 받는 고객 4명",
+    "고객 만 명이면 50.0%"
    ],
    "page": 15,
-   "title": "비율을 바꾸며 손님이 어느 칸에 드는지 봐요",
+   "title": "비율을 바꾸며 고객이 어느 칸에 드는지 봐요",
    "part": "4. 나눠 내보내기"
   },
   {
    "id": "v4b",
    "chain": "v4b",
-   "code": "# 연습용으로 지어낸 기록이에요. (프롬프트 판, 맞았는지)\nLOG = [(\"v1\", True)] * 6 + [(\"v2\", True)] * 4 + [(\"v1\", False)] * 2  # 줄을 더해 봐요\n\nfor version in [\"v1\", \"v2\"]:\n    rows = [correct for name, correct in LOG if name == version]\n    if rows:\n        print(f\"{version}: 손님 {len(rows)}명, 맞힘 {sum(rows)} ({sum(rows) / len(rows):.0%})\")\n    else:\n        print(f\"{version}: 손님 없음\")",
+   "code": "# 연습용으로 지어낸 기록이에요. (프롬프트 판, 맞았는지)\nLOG = [(\"v1\", True)] * 6 + [(\"v2\", True)] * 4 + [(\"v1\", False)] * 2  # 줄을 더해 봐요\n\nfor version in [\"v1\", \"v2\"]:\n    rows = [correct for name, correct in LOG if name == version]\n    if rows:\n        print(f\"{version}: 고객 {len(rows)}명, 맞힘 {sum(rows)} ({sum(rows) / len(rows):.0%})\")\n    else:\n        print(f\"{version}: 고객 없음\")",
    "expect": [
-    "v1: 손님 8명, 맞힘 6 (75%)",
-    "v2: 손님 4명, 맞힘 4 (100%)"
+    "v1: 고객 8명, 맞힘 6 (75%)",
+    "v2: 고객 4명, 맞힘 4 (100%)"
    ],
    "page": 16,
    "title": "판별로 모아 맞힌 비율을 비교해요",

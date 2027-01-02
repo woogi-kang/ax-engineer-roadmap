@@ -39,14 +39,14 @@ sh(f'ollama run {MODEL} "안녕"')
 save("138-14", sh("ollama ps"))
 save("138-15", sh(f"ollama show {MODEL}"))
 
-ask = [{"role": "user", "content": "우리 카페 딸기라떼 소개 문구를 한 문장으로 써 주세요."}]
+ask = [{"role": "user", "content": "우리 문구 쇼핑몰의 벚꽃 스프링노트 소개 글을 한 문장으로 써 주세요."}]
 lines = []
 for i in range(1, 4):
     r = ollama.chat(model=MODEL, messages=ask, options={"temperature": 1.0})
     lines.append(f"{i}번째: {r.message.content.strip()}")
 save("138-16", "\n".join(lines))
 
-ask = [{"role": "user", "content": "라떼가 한 잔에 4500원이에요. 3잔이면 얼마예요? 숫자만 답하세요."}]
+ask = [{"role": "user", "content": "스프링노트가 한 개에 4500원이에요. 3개면 얼마예요? 숫자만 답하세요."}]
 lines = []
 for temp in (1.5, 0):
     for i in range(1, 4):
@@ -57,7 +57,7 @@ save("138-17", "\n".join(lines))
 # 답의 토큰 조각: logprobs로 받은 답의 토큰을 차례로 적어요. 한글 한 글자가 두 조각으로 나뉘면 앞 조각은 ''로 보여요.
 import json  # noqa: E402
 
-body = {"model": MODEL, "messages": [{"role": "user", "content": "라떼 한 잔 얼마예요? 한 문장으로 답해 주세요."}],
+body = {"model": MODEL, "messages": [{"role": "user", "content": "스프링노트 한 개 얼마예요? 한 문장으로 답해 주세요."}],
         "stream": False, "logprobs": True, "top_logprobs": 3, "options": {"temperature": 0}}
 r = sh("curl -s http://localhost:11434/api/chat -d '" + json.dumps(body, ensure_ascii=False) + "'")
 data = json.loads(r)

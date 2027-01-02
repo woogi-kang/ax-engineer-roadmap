@@ -34,8 +34,8 @@ def sh(cmd: str, cwd: Path) -> str:
 
 work = Path(tempfile.mkdtemp())
 try:
-    save("139-01", sh("uv init --no-package llm-cafe", work) + "\n" + sh("uv add ollama", work / "llm-cafe"))
-    proj = work / "llm-cafe"
+    save("139-01", sh("uv init --no-package llm-shop", work) + "\n" + sh("uv add ollama", work / "llm-shop"))
+    proj = work / "llm-shop"
     shutil.copy(SRC / "main.py", proj / "main.py")
     shutil.copy(SRC / "ask.py", proj / "ask.py")
     save("139-02", sh("uv run main.py", proj))

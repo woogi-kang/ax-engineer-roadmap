@@ -1,18 +1,49 @@
 {
   "page": 24,
-  "name": "저장소를 메모리 저장소로 바꾸면 1등 조각의 숫자는 어떻게 될까?",
-  "why": "InMemoryVectorStore는 코사인 유사도(클수록 가까움)를, PGVectorStore는 코사인 거리(작을수록 가까움)를 돌려줘요. 유사도는 1에서 거리를 뺀 값이에요.",
-  "labels": ["저장소", "와이파이 질문 1등 숫자"],
-  "frames": [
-    ["pgvector에서 찾아요", ["PGVectorStore", "0.510"], "seats.md 1번, 거리는 작을수록 가까워요."],
-    ["저장소만 바꿔요", ["InMemoryVectorStore", "?"], "add_documents와 similarity_search_with_score 이름은 그대로예요."],
-    ["같은 질문을 물어요", ["InMemoryVectorStore", "0.490"], "1등은 같은 seats.md 1번이에요."],
-    ["2등, 3등도 봐요", ["InMemoryVectorStore", "0.202, 0.167"], "pgvector의 0.798, 0.833을 1에서 뺀 값이에요."]
+  "name": "저장소를 바꾸면 가장 가까운 조각의 숫자는 어떻게 달라질까?",
+  "why": "PGVectorStore는 작을수록 가까운 코사인 거리를, InMemoryVectorStore는 클수록 가까운 코사인 유사도를 반환해요. 유사도는 1에서 거리를 뺀 값이에요.",
+  "labels": [
+    "저장소",
+    "송장 번호 질문에서 받은 숫자"
   ],
-  "ask": "와이파이 질문의 1등 조각이 pgvector에서 0.510이었어요. 저장소만 InMemoryVectorStore로 바꾸면 1등 숫자는 얼마일까요?",
-  "answer": "0.490",
-  "wrong": "0.510",
-  "hint": "메모리 저장소의 숫자는 클수록 가까운 쪽이에요.",
-  "try": "pgvector에서 2등이던 0.798짜리 조각은 메모리 저장소에서 몇이 될까요?",
-  "check": "0.202예요. 1에서 0.798을 뺀 값이고, 순서는 그대로 2등이에요."
+  "frames": [
+    [
+      "pgvector에서 검색해요",
+      [
+        "PGVectorStore",
+        "0.669"
+      ],
+      "1등은 shipping.md 1번이에요. 거리는 작을수록 가까워요."
+    ],
+    [
+      "저장소만 바꿔요",
+      [
+        "InMemoryVectorStore",
+        "?"
+      ],
+      "add_documents와 similarity_search_with_score는 그대로 써요."
+    ],
+    [
+      "같은 질문을 검색해요",
+      [
+        "InMemoryVectorStore",
+        "0.331"
+      ],
+      "1등은 똑같이 shipping.md 1번이에요."
+    ],
+    [
+      "2등과 3등도 봐요",
+      [
+        "InMemoryVectorStore",
+        "0.285, 0.214"
+      ],
+      "1에서 pgvector의 거리 0.715와 0.786을 뺀 값이에요."
+    ]
+  ],
+  "ask": "송장 번호를 묻는 질문에서 1등 조각의 거리는 pgvector에서 0.669였어요. 저장소만 InMemoryVectorStore로 바꾸면 1등의 숫자는 얼마일까요?",
+  "answer": "0.331",
+  "wrong": "0.669",
+  "hint": "메모리 저장소의 숫자는 클수록 가까워요.",
+  "try": "0.7보다 작은 조각만 쓰는 조건을 그대로 두면 메모리 저장소에서는 조각 세 개 가운데 몇 개가 통과할까요?",
+  "check": "세 개가 모두 통과해요. 0.331, 0.285, 0.214는 모두 0.7보다 작아요. pgvector에서는 0.669인 조각 하나만 통과했어요."
 }

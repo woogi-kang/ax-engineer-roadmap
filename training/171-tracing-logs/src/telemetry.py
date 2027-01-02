@@ -18,7 +18,7 @@ exporter = MemoryExporter()
 provider = TracerProvider()
 provider.add_span_processor(SimpleSpanProcessor(exporter))
 trace.set_tracer_provider(provider)
-tracer = trace.get_tracer("cafe-rag")
+tracer = trace.get_tracer("shop-rag")
 
 
 def show_trace(trace_id: int) -> None:

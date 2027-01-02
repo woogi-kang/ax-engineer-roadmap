@@ -33,23 +33,23 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "섞임이 빠진 프롬프트",
       "start": "regress"
     },
     "p2": {
-      "description": "점수로 막기",
+      "description": "점수로 통과와 실패 정하기",
       "start": "dataset"
     },
     "p3": {
-      "description": "나빠진 프롬프트",
+      "description": "틀린 리뷰 읽기",
       "start": "v3_out"
     },
     "p4": {
-      "description": "PR마다 돌리기",
+      "description": "PR마다 평가하기",
       "start": "yaml_on"
     },
     "p5": {
-      "description": "심판 맞춰 보기",
+      "description": "심판 모델 확인하기",
       "start": "replies"
     },
     "intro": {

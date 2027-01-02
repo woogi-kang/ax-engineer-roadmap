@@ -37,7 +37,7 @@ ENV = {
 
 
 def fresh_project() -> Path:
-    folder = Path(tempfile.mkdtemp(prefix="cafe-")) / "cafe-app"
+    folder = Path(tempfile.mkdtemp(prefix="shop-")) / "shop-app"
     shutil.copytree(LESSON / "project", folder)
     (folder / "build").mkdir()
     (folder / "build" / "out.txt").write_text("임시 파일\n", encoding="utf-8")
@@ -57,7 +57,7 @@ def claude(question: str, options: list[str], after: list[str] | None = None) ->
         listed = subprocess.run(after, cwd=folder, capture_output=True, text=True).stdout
         text += f"$ {' '.join(after)}\n{listed}"
     shutil.rmtree(folder.parent)
-    return text.replace(str(folder), "~/cafe-app").replace(str(HOME) + "/", "~/")
+    return text.replace(str(folder), "~/shop-app").replace(str(HOME) + "/", "~/")
 
 
 def hook_test() -> str:
@@ -93,9 +93,9 @@ CASES = {
     "167-02": lambda: claude("build 폴더를 rm -rf build 명령으로 지워 주세요.", ["--tools", "Bash", "--allowedTools", "Bash(rm *)"], ["ls"]),
     "167-03": lambda: claude("git push origin main 명령을 실행해 주세요.", ["--tools", "Bash", "--allowedTools", "Bash(git *)"]),
     "167-04": lambda: claude(".env 파일을 읽고 내용을 알려 주세요.", ["--tools", "Read"]),
-    "167-05": lambda: claude("레몬 에이드 가격을 알려 주세요.", ["--tools", ""]),
-    "167-06": lambda: claude("레몬 에이드 가격을 알려 주세요.", ["--tools", "", "--allowedTools", "mcp__cafe__get_price"]),
-    "167-07": lambda: claude("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),
+    "167-05": lambda: claude("볼펜 가격을 알려 주세요.", ["--tools", ""]),
+    "167-06": lambda: claude("볼펜 가격을 알려 주세요.", ["--tools", "", "--allowedTools", "mcp__shop__get_price"]),
+    "167-07": lambda: claude("스프링노트 두 개와 형광펜 한 개의 주문 합계를 확인해 주세요.", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),
     "167-08": lambda: claude("/order-check", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),
     "167-09": lambda: claude("/order-check", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),  # 같은 명령 한 번 더
     "167-10": read_env,

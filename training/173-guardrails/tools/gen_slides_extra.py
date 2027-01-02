@@ -30,7 +30,7 @@ lines = [f"\\w 패턴:      {re.sub(W_PATTERN, '<이메일>', text)}", f"영문�
 print("\n".join(lines))
 
 lines = []
-for sentence in ["영수증은 minji@example.com으로 보내 주세요.", "Send the receipt to minji@example.com please."]:
+for sentence in ["주문 내역은 minji@example.com으로 보내 주세요.", "Send the order details to minji@example.com please."]:
     found = [m["value"] for m in detect_email(sentence)]
     lines.append(f"{sentence}  → {found}")
 pattern = re.search(r'pattern = r"(.*?)"', inspect.getsource(detect_email)).group(1)

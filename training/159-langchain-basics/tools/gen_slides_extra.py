@@ -38,7 +38,7 @@ TEMPLATE = (SRC / "template.py").read_text(encoding="utf-8")
 ns = {}
 exec(TEMPLATE.split("filled = ")[0], ns)  # model과 prompt만 만들어요.
 prompt = ns["prompt"]
-filled = prompt.invoke({"review": "라떼는 고소한데 자리가 너무 좁아요."})
+filled = prompt.invoke({"review": "스프링노트는 튼튼한데 배송이 너무 느려요."})
 lines = []
 for m in filled.to_messages():
     lines.append(f"[{m.type}]")
@@ -47,28 +47,28 @@ save("159-05", "\n".join(lines))
 
 # 06 빈칸 이름이 틀렸을 때 (첫 줄만)
 try:
-    prompt.invoke({"text": "라떼는 고소한데 자리가 너무 좁아요."})
+    prompt.invoke({"text": "스프링노트는 튼튼한데 배송이 너무 느려요."})
 except KeyError as err:
     save("159-06", f"KeyError: {err.args[0].splitlines()[0]}")
 
 # 07 틀에 JSON 예시를 그대로 넣었을 때, 중괄호를 두 번 쓴 틀
 bad = ChatPromptTemplate.from_messages([("human", '리뷰를 나눠요. 예: {"분류": "좋음"}\n<review>{review}</review>')])
 try:
-    bad.invoke({"review": "직원분이 친절해요!"})
+    bad.invoke({"review": "상담원이 친절해요!"})
 except KeyError as err:
     first = err.args[0].splitlines()[0]
 good = ChatPromptTemplate.from_messages([("human", '리뷰를 나눠요. 예: {{"분류": "좋음"}}\n<review>{review}</review>')])
-save("159-07", f"KeyError: {first}\n---\n" + good.invoke({"review": "직원분이 친절해요!"}).to_messages()[0].content)
+save("159-07", f"KeyError: {first}\n---\n" + good.invoke({"review": "상담원이 친절해요!"}).to_messages()[0].content)
 
 model = init_chat_model(MODEL, temperature=0, seed=7)
 
 # 08 chat_basics.py와 같은 질문의 response_metadata 칸 이름
-reply = model.invoke([SystemMessage("당신은 '우리 카페'의 주문 도우미예요. 해요체로 한 문장만 답해요."), HumanMessage("라떼를 소개해 주세요.")])
+reply = model.invoke([SystemMessage("당신은 '우리 문구'의 주문 도우미예요. 해요체로 한 문장만 답해요."), HumanMessage("스프링노트를 소개해 주세요.")])
 meta = reply.response_metadata
 save("159-08", "\n".join(f"{k}: {meta[k]}" for k in meta if k != "message"))
 
 # 09 stream.py와 같은 질문의 조각을 더해 보기
-chunks = list(model.stream("아메리카노, 라떼, 레몬 에이드를 쉼표로 이어 한 줄로 적어 주세요."))
+chunks = list(model.stream("형광펜, 스프링노트, 볼펜을 쉼표로 이어 한 줄로 적어 주세요."))
 total = chunks[0]
 for c in chunks[1:]:
     total = total + c
@@ -78,7 +78,7 @@ save("159-09", f"조각 수: {len(chunks)}\n첫 조각: {type(chunks[0]).__name_
 ns = {}
 exec((SRC / "structured.py").read_text(encoding="utf-8").split("order = ")[0], ns)
 try:
-    order = ns["reader"].invoke("라떼 서른 잔 주세요.")
+    order = ns["reader"].invoke("스프링노트 서른 개 주세요.")
     save("159-10", f"{type(order).__name__} {order}")
 except (OutputParserException, ValidationError) as err:
     save("159-10", "\n".join(str(err).splitlines()[:3]))

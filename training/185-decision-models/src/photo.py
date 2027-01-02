@@ -11,7 +11,7 @@ def yes(path, question):
         image = base64.b64encode(f.read()).decode()
     response = ollama.systemone(
         model=MODEL,
-        state="손님이 보낸 그림이에요.",
+        state="고객이 보낸 그림이에요.",
         images=[image],
         questions={"q": {"type": "noul", "instructions": question}},
     )
@@ -22,7 +22,7 @@ if __name__ == "__main__":
     for path, question in [
         ("img/box_ok.png", "상자가 찢어지거나 구멍이 났나요?"),
         ("img/box_torn.png", "상자가 찢어지거나 구멍이 났나요?"),
-        ("img/receipt_cafe.png", "환불이 끝났다는 표시가 있나요?"),
+        ("img/receipt_shop.png", "환불이 끝났다는 표시가 있나요?"),
         ("img/receipt_refund.png", "환불이 끝났다는 표시가 있나요?"),
     ]:
         print(f"{yes(path, question):.3f} {path} · {question}")

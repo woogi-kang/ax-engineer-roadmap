@@ -42,7 +42,7 @@
       "start": "kinds"
     },
     "p3": {
-      "description": "터미널에서 사진 묻기",
+      "description": "터미널에서 사진으로 질문하기",
       "start": "pull"
     },
     "p4": {
@@ -50,11 +50,11 @@
       "start": "shape"
     },
     "p5": {
-      "description": "오류와 함정",
+      "description": "오류와 틀린 값",
       "start": "typo"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "j_receipt"
     },
     "intro": {

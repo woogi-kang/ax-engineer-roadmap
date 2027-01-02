@@ -43,7 +43,7 @@
       "start": "ask_wide"
     },
     "p3": {
-      "description": "기록과 견주기",
+      "description": "기록과 비교하기",
       "start": "columns"
     },
     "p4": {

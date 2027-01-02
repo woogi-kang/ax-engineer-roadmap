@@ -1,6 +1,6 @@
 # 도구 호출과 MCP 2강 · MCP는 왜 생겼나
 
-> 1강에서 가격 도구를 만들었지만, 그 도구는 내 파이썬 루프 안에서만 쓸 수 있어요. Claude Code에서도, 회사 챗봇에서도, 친구가 만든 앱에서도 쓰려면 앱마다 연결 코드를 또 짜야 해요. MCP(Model Context Protocol)는 "도구를 가진 쪽(서버)"과 "모델을 쓰는 쪽(클라이언트)"이 주고받는 말을 하나로 정한 약속이에요. 이 강의에서는 1강의 가격 도구를 열 줄짜리 MCP 서버로 바꾸고, 클라이언트와 서버 사이를 실제로 오가는 JSON 메시지를 한 줄씩 들여다봐요. 명세는 지금 판인 2026-07-28을 따라요.
+> 1강의 가격 조회 함수를 MCP 서버로 바꾸고, 파이썬 클라이언트로 연결해서 실행해요. 둘이 실제로 주고받은 JSON 여섯 줄을 요청과 응답으로 나눠 읽고, 필수 항목을 뺀 요청에는 어떤 오류가 오는지도 확인해요. MCP 명세는 2026-07-28 버전을 따르고, 모델은 호출하지 않아요.
 
 <!-- curriculum:top -->
 
@@ -10,22 +10,20 @@
 
 <!-- /curriculum:top -->
 
-> 출력 칸은 파이썬 MCP SDK `mcp` 2.4.0으로 실제로 실행한 결과예요. 이 강의는 모델을 부르지 않아요.
-
 ## 학습 목표
 
-- 앱 N개와 도구 M개를 이으면 연결 코드가 N×M개가 되는 문제를 설명하고, MCP가 이를 N+M으로 줄이는 방법을 그려요.
-- 호스트, 클라이언트, 서버가 각각 무엇인지 말해요.
-- 서버가 주는 세 가지(도구, 리소스, 프롬프트)를 누가 고르는지(모델, 앱, 사람)로 나눠요.
-- MCP 메시지가 JSON-RPC 한 줄이라는 것을 보고, `server/discover`, `tools/list`, `tools/call`을 읽어요.
-- 2026-07-28판에서 바뀐 점(연결 절차와 세션이 없어짐, 요청마다 판 번호를 붙임)을 말해요.
+- 앱과 도구를 하나씩 직접 연결할 때와 MCP로 연결할 때 필요한 연결 코드의 수를 비교해요.
+- 호스트, 클라이언트, 서버가 하는 일을 구분해요.
+- 도구, 리소스, 프롬프트를 각각 누가 골라 쓰는지 설명해요.
+- `MCPServer`로 서버를 만들고 `Client`로 도구 목록을 받아 실행해요.
+- `server/discover`, `tools/list`, `tools/call`의 요청과 응답을 `id`로 짝지어 읽어요.
+- 요청마다 `_meta`에 명세 버전을 넣는 이유를 설명해요.
 
 ## 시작하기 전에
 
-| 할 일 | 강의 |
-| --- | :---: |
-| JSON | 자바스크립트 7강 |
-| 도구, `tool_calls`, 도구 결과 돌려주기 | 1강 |
+- 도구, `tool_calls`, 도구 결과를 대화에 붙이는 방법은 [1강](../153-tool-calling)에서, JSON은 [자바스크립트 7강](../72-js-json)에서 배웠어요.
+- `async`와 `await`는 [FastAPI 15강](../205-fastapi-concurrency)에서 배웠어요. 이 강의에서는 MCP 함수 앞에 `await`를 붙이는 만큼만 써요.
+- 1강에서 쓴 `llm-shop` 폴더에 파이썬 MCP SDK를 설치해요. 출력은 모두 이 버전으로 실행한 결과예요.
 
 ```bash
 uv add "mcp==2.4.0"
@@ -35,58 +33,144 @@ uv add "mcp==2.4.0"
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 1 · 들어가기 | 3~5 | 앱마다 다시 짜는 연결 코드(3×3), 약속 하나로 3+3, MCP가 맞춰 주는 것과 아닌 것 |
-| 2 · 세 역할 | 6~7 | 호스트, 클라이언트, 서버, stdio로 서버를 하위 프로그램으로 켜기 |
-| 3 · 서버가 주는 세 가지 | 8~9 | 도구(모델), 리소스(앱), 프롬프트(사람), `server/discover`의 `capabilities` |
-| 4 · 열 줄짜리 서버 | 10~12 | `MCPServer`와 `@mcp.tool()`, `Client`로 목록 받고 부르기, 1.x `FastMCP` 오류 |
-| 5 · 오가는 말 보기 | 13~18 | `tee`로 엿보기, JSON-RPC 여섯 줄, `server/discover`, `tools/list`, `tools/call`, 서버의 `print()` |
-| 6 · 2026-07-28판 | 19~21 | 봉투 열쇠가 빠진 요청, `_meta` 없는 옛 요청과 `initialize`, 세션이 없어진 까닭 |
-| 7 · 실제 상황 | 22~23 | 쓰는 서비스마다 서버 붙이기, 회사 주문 시스템을 MCP로 열기 |
-| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 들어가기 | 1~2 | 표지, 오늘의 순서 |
+| 1 · 앱마다 만든 연결 코드 | 3~5 | 직접 연결하면 9벌, MCP로 연결하면 6벌, MCP가 정하지 않는 것 |
+| 2 · 호스트, 클라이언트, 서버 | 6~7 | 세 역할, 서버를 하위 프로그램으로 켜는 stdio |
+| 3 · 서버가 제공하는 세 가지 | 8~9 | 도구, 리소스, 프롬프트를 고르는 쪽, `capabilities` |
+| 4 · 가격 서버 만들기 | 10~12 | `MCPServer`와 `@mcp.tool()`, `Client`, 옛 `FastMCP` 예제의 오류 |
+| 5 · 주고받은 메시지 읽기 | 13~18 | `tee`로 기록하기, JSON 여섯 줄, 요청과 응답 세 쌍, 서버의 `print()` |
+| 6 · 요청마다 보내는 정보 | 19~21 | `_meta`의 필수 항목, 옛 버전의 연결 절차, 세션을 없앤 이유 |
+| 7 · 실무에서 쓰기 | 22~23 | 남이 만든 서버를 연결하기 전에 확인할 것, 사내 시스템을 서버로 열기 |
+| 정리 | 24~26 | 막힐 때 보는 표, 상황별 정리, 한 장 요약 |
 
 ## 핵심 개념
 
+### 인자 이름을 바꾸자 멈춘 사내 챗봇 (3쪽)
+
+가격 도구의 인자 이름을 `product`에서 `product_name`으로 바꿨더니, 1강에서 만든 챗봇은 잘 됐는데 사내 챗봇은 `TypeError`로 멈췄어요. 1강의 도구는 파이썬 파일 안의 `TOOLS`에 등록해서 쓰기 때문에, 사내 챗봇에는 도구 설명을 보내고 함수를 실행하는 코드를 따로 만들어 두었어요. 그 코드에는 옛 이름이 그대로 남아 있었어요.
+
+연결할 앱과 도구가 늘면 고칠 곳도 함께 늘어요. 가격 조회를 Claude Code에서도 쓰고 GitHub와 데이터베이스까지 연결하면, 앱 3개에 도구 묶음이 3개라서 연결 코드가 9벌 필요해요.
+
+### 배우는 내용 (4, 6쪽)
+
+MCP(Model Context Protocol)는 AI 앱과 도구를 가진 프로그램이 메시지를 주고받는 규칙이에요. 어떤 이름의 요청을 보내고 어떤 형식으로 답할지 정해 두었기 때문에, 이 규칙을 따르는 앱은 누가 만든 서버든 같은 방법으로 도구를 찾아 실행해요.
+
 ```mermaid
 flowchart TB
-    subgraph H["호스트 (Claude Code, 챗봇 앱, 내 파이썬 프로그램)"]
+    subgraph H["호스트 (Claude Code, 챗봇, 내 프로그램)"]
         M["모델"] <--> C1["MCP 클라이언트"]:::hot
         M <--> C2["MCP 클라이언트"]
         M <--> C3["MCP 클라이언트"]
     end
-    C1 <-->|"JSON-RPC"| S1["카페 MCP 서버<br/>도구, 리소스, 프롬프트"]
+    C1 <-->|"JSON-RPC"| S1["쇼핑몰 MCP 서버<br/>도구, 리소스, 프롬프트"]
     C2 <-->|"JSON-RPC"| S2["GitHub MCP 서버"]
     C3 <-->|"JSON-RPC"| S3["DB MCP 서버"]
 ```
 
-JSON-RPC는 stdio나 HTTP로 오가요.
+- **호스트**는 사람이 쓰는 AI 앱이에요. Claude Code나 사내 챗봇, 직접 만든 파이썬 프로그램이 호스트가 돼요.
+- **클라이언트**는 호스트 안에서 서버 하나와 메시지를 주고받는 부분이에요. 서버를 세 개 연결하면 클라이언트도 세 개가 생겨요.
+- **서버**는 도구나 자료를 제공하는 프로그램이에요. 모델은 서버와 직접 통신하지 않고, 호스트가 중간에서 도구 목록과 결과를 전달해요.
 
-- **호스트**는 사람이 쓰는 앱이에요. Claude Code, 챗봇 화면, 내가 짠 파이썬 프로그램이 호스트가 될 수 있어요.
-- **클라이언트**는 호스트 안에서 서버 하나와 말을 주고받는 부분이에요. 서버가 셋이면 클라이언트도 셋이에요.
-- **서버**는 도구나 자료를 가진 쪽이에요. 한 번 만들면 MCP를 아는 모든 호스트가 같은 서버를 써요. 앱 N개와 서버 M개가 각자 MCP만 맞추면 되니 연결은 N+M번이면 돼요.
-- 서버가 주는 세 가지는 누가 고르는지가 달라요. **도구**는 모델이 부를지 정하고, **리소스**(읽을 자료)는 앱이 골라 넣고, **프롬프트**(미리 만든 요청문)는 사람이 메뉴에서 골라요. 리소스와 프롬프트는 4강에서 만들어요.
-- 2026-07-28판부터는 처음에 연결을 맺는 절차(`initialize`)와 세션이 없어요. 요청마다 판 번호와 클라이언트 정보를 `_meta`에 붙여 보내서, 어느 서버 컴퓨터가 받아도 혼자 처리할 수 있어요. 서버를 여러 대로 늘리기 쉬워졌어요.
+이번에는 1강의 가격 조회를 서버로 만들고, 클라이언트와 서버가 주고받는 메시지를 기록해서 읽어요.
 
-### 더 깊이 보기
+### 필요한 이유 (3~5쪽)
 
-[AI 에이전트와 도구 호출](https://axroadmap.com/ax/agents/) 글에서는 읽기만 하는 도구 서버를 만들고, 도구를 부르는 횟수와 예산을 제한해요.
+| 비교할 것 | 앱마다 직접 연결하기 | MCP로 연결하기 |
+| --- | ---: | ---: |
+| 앱 3개, 도구 묶음 3개 | 3 × 3 = 9벌 | 3 + 3 = 6벌 |
+| 앱을 1개 더 추가 | 4 × 3 = 12벌 | 4 + 3 = 7벌 |
+| 도구의 인자를 바꿀 때 | 앱 3개의 코드를 고쳐요 | 서버 1개를 고쳐요 |
+
+앱은 MCP로 요청하는 코드를, 도구 쪽은 MCP로 답하는 코드를 한 번씩만 만들면 돼요. 다만 MCP가 정하는 것은 메시지를 주고받는 방법까지예요. 도구가 설명대로 동작하는지, 서버를 믿어도 되는지, 실행하기 전에 사람에게 확인할지는 호스트를 만들거나 쓰는 사람이 정해야 해요.
+
+### 서버가 제공하는 세 가지 (8~9쪽)
+
+| 종류 | 누가 고르나요 | 쇼핑몰 서버의 예 |
+| --- | --- | --- |
+| 도구(tool) | 모델이 질문을 읽고 쓸지 정해요 | `get_price`로 가격 조회하기 |
+| 리소스(resource) | 앱이 골라 대화에 넣어요 | 오늘의 상품 목록 `products://today` 읽기 |
+| 프롬프트(prompt) | 사람이 앱의 메뉴에서 골라요 | 리뷰 답장을 쓰는 요청문 `review_reply`로 시작하기 |
+
+이번 강의에서는 도구만 만들고, 리소스와 프롬프트는 [4강](../156-mcp-resources-http)에서 만들어요. 서버의 응답에 있는 `capabilities`는 이 셋 가운데 무엇을 물어볼 수 있는지 알려 줘요. 우리 서버는 도구 하나만 만들었는데도 SDK가 셋을 모두 적어요. 프롬프트 목록을 물으면 빈 목록이 와요.
+
+### 서버와 클라이언트 만들기 (7, 10~12쪽)
+
+함수 위에 `@mcp.tool()`을 적으면 서버가 그 함수를 도구로 등록해요. 이렇게 `@`로 시작하는 줄이 데코레이터이고, FastAPI에서 쓴 `@app.get()`과 같은 문법이에요. 도구 설명은 1강처럼 함수 이름, 타입 힌트, docstring으로 만들어져요.
+
+클라이언트와 서버는 stdio 방식으로 통신해요. 클라이언트가 서버를 하위 프로그램으로 켜고, 서버의 표준 입력에 요청을 한 줄씩 보내고, 표준 출력에서 응답을 한 줄씩 읽어요. 같은 컴퓨터 안에서만 쓰니 주소와 포트를 정하지 않아요. 다른 컴퓨터의 서버에는 HTTP로 연결하고, 이 방식도 4강에서 배워요.
+
+### 주고받은 메시지 읽기 (13~18쪽)
+
+클라이언트가 서버에 연결해서 도구를 한 번 실행하는 동안 JSON이 여섯 줄 오갔어요. 요청 세 개와 응답 세 개예요.
+
+| `id` | `method` | 요청하는 내용 | 응답 |
+| :---: | --- | --- | --- |
+| 1 | `server/discover` | 지원하는 명세 버전과 제공하는 것 | `supportedVersions`, `capabilities` |
+| 2 | `tools/list` | 도구 목록 | 이름, 설명, 인자의 종류를 적은 `inputSchema` |
+| 3 | `tools/call` | 도구 실행 | 모델이 읽을 글 `content`, 프로그램이 쓸 값 `structuredContent` |
+
+모든 줄은 JSON-RPC 2.0 형식이에요. JSON-RPC는 실행할 기능의 이름과 값을 JSON으로 보내는 규칙이고, 요청과 응답은 같은 `id`로 짝을 지어요. `tools/list`의 응답에는 1강에서 모델에게 보낸 도구 설명과 거의 같은 내용이 들어 있어요. 호스트는 이 목록을 모델에게 보내고, 모델이 도구를 요청하면 `tools/call`로 서버에 전달해요.
+
+stdio 서버의 표준 출력은 이 메시지만 보내는 데 써요. 도구 안에서 `print()`를 쓰면 그 글도 표준 출력으로 나가서, 클라이언트가 JSON으로 읽으려다 `Failed to parse JSONRPC message from server` 오류를 내요. 서버의 기록은 표준 오류(`sys.stderr`)로 보내요.
+
+### 요청마다 필요한 정보 보내기 (19~21쪽)
+
+여섯 줄을 보면 요청마다 `_meta`가 있어요. 이 요청이 따르는 명세 버전과 클라이언트의 정보를 적는 곳이에요. SDK의 오류 글에서는 여기에 필요한 항목을 봉투(envelope)라고 불러요.
+
+| `_meta`의 항목 | 뜻 | 빠뜨리면 |
+| --- | --- | --- |
+| `protocolVersion` | 명세 버전 | 옛 버전의 요청으로 읽어서 연결 절차부터 하라는 오류가 와요 |
+| `clientCapabilities` | 클라이언트가 지원하는 기능 | 필수 항목이 없다는 오류가 와요 |
+| `clientInfo` | 클라이언트의 이름과 버전 | 오류는 나지 않지만, 명세는 넣으라고 권해요 |
+
+2025-11-25 버전까지는 `initialize`로 먼저 연결하고, 서버는 보통 그 연결의 정보(세션)를 저장했어요. 서버 컴퓨터를 여러 대 켜면 다음 요청도 세션을 저장한 컴퓨터로 보내야 했어요. [2026-07-28 버전](https://modelcontextprotocol.io/specification/2026-07-28/changelog)은 이 절차와 세션을 없애고 필요한 정보를 요청마다 보내게 바꿨어요. 그래서 어느 컴퓨터가 요청을 받아도 처리할 수 있어요.
+
+### 실무에서 쓰는 방식 (22쪽)
+
+회사에서는 서버를 직접 만들기보다 이미 있는 서버를 연결할 때가 많아요. stdio 서버는 켜는 순간 내 계정의 권한으로 실행되는 프로그램이라서, 연결하기 전에 확인할 것이 있어요.
+
+| 연습 코드 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
+| --- | --- | --- | --- |
+| 직접 만든 서버 켜기 | 만든 곳과 패키지 이름을 확인하고, 버전을 `==`로 고정해요 | 이름이 비슷한 가짜 패키지를 설치할 수 있어요 | [공식 레지스트리](https://registry.modelcontextprotocol.io/)에서 쓰는 서비스를 찾아, 이름 앞부분이 그 회사의 도메인이나 GitHub 계정인지 보기 |
+| 내 계정으로 바로 실행하기 | 컨테이너 안에서 실행하고 필요한 폴더만 연결해요 | 내 계정으로 읽을 수 있는 파일을 서버도 모두 읽을 수 있어요 | [5강](../157-mcp-client-security)에서 서버를 켜는 순간 실행되는 코드 보기 |
+| 도구 하나만 연결하기 | 쓰지 않는 서버는 설정에서 빼요 | 도구 설명이 모두 모델에게 가서 토큰이 늘어요 | `list_tools()`로 도구 수 세기 |
+| 각자 컴퓨터에서 켜기 | 내 파일이 필요 없는 서버는 한 곳에서 HTTP로 열어요 | 사람마다 버전이 다르고, 고칠 때마다 모두 다시 설치해요 | [4강](../156-mcp-resources-http)의 HTTP 서버 |
+
+네 가지 모두 MCP 문서의 [로컬 서버 보안 안내](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security)에서 권하는 방법이에요. [레지스트리](https://modelcontextprotocol.io/registry/about)는 서버를 올린 사람이 그 계정이나 도메인의 주인인지 확인하지만, 코드가 안전한지는 검사하지 않아요. MCP 공식 저장소의 [예제 서버](https://github.com/modelcontextprotocol/servers)도 학습용이라고 적혀 있으니 그대로 서비스에 쓰지 않아요.
+
+### 장단점
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| 앱 안에 함수로 두기 | 파일 하나로 끝나고, 다른 프로그램을 켜지 않아도 돼요 | 다른 앱에서 쓰려면 연결 코드를 다시 만들어요 |
+| MCP 서버로 만들기 | Claude Code처럼 소스 코드를 고칠 수 없는 앱에도 연결해요 | 서버를 켜고 버전과 권한을 관리하는 일이 늘어요 |
+| 이미 있는 서버 연결하기 | 도구를 만들지 않아도 돼요 | 만든 곳과 코드를 확인해야 하고, 업데이트 뒤에 도구가 바뀔 수 있어요 |
+
+### 선택 기준 (23쪽)
+
+- 도구를 앱 하나에서만 쓰면 1강처럼 함수로 둬요.
+- 같은 도구를 앱 두 개 이상에서 쓰거나, Claude Code 같은 앱에 사내 시스템을 연결할 때 MCP 서버로 만들어요.
+- 모델이 고를 필요 없이 정해진 시간에 실행하는 일은 MCP를 거치지 않고 코드에서 API를 바로 호출해요.
+
+읽기만 하는 도구 서버를 만들고 호출 횟수와 예산을 제한하는 과정은 [AI 에이전트와 도구 호출](https://axroadmap.com/ax/agents/)에서 이어서 볼 수 있어요.
 
 ## 실습
 
-1강에서 쓴 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일 세 개를 `llm-cafe` 바로 아래에 넣고, 명령도 그 폴더에서 쳐요.
+[src](./src)에 있는 파이썬 파일 세 개를 `llm-shop` 바로 아래에 넣고, 명령도 이 폴더에서 실행해요.
 
-### 1. 열 줄짜리 MCP 서버
+### 1. 가격 서버 읽기 (10쪽)
 
-[src/server.py](./src/server.py)는 1강의 `get_price()`를 MCP 서버의 도구로 열어요.
+[server.py](./src/server.py)는 1강의 `get_price()`를 MCP 서버의 도구로 등록해요.
 
 ```python
 from mcp.server.mcpserver import MCPServer
 
-mcp = MCPServer("cafe")
+mcp = MCPServer("shop")
 
 
 @mcp.tool()
-def get_price(menu: str) -> str:
-    """메뉴 이름을 받아 가격을 알려 줘요."""
+def get_price(product: str) -> str:
+    """상품 이름을 받아 가격을 알려 줘요."""
     ...
 
 
@@ -94,23 +178,20 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-- 함수 위의 `@mcp.tool()`처럼 `@`로 시작하는 줄을 데코레이터라고 해요. 지금은 "이 함수를 서버에 도구로 등록한다"는 표시로 읽으면 돼요. 1강처럼 함수 이름, 타입 힌트, docstring이 도구 설명이 돼요.
-- `mcp.run()`은 아무것도 안 적으면 **stdio** 방식으로 열려요. 표준 입력으로 한 줄씩 받고, 표준 출력으로 한 줄씩 답해요. 서버를 직접 켜면 입력을 기다리며 멈춰 있어요. 끌 때는 `Ctrl+D`로 입력을 닫아요. Windows는 `Ctrl+Z`를 누르고 Enter예요. 입력을 기다리는 중이라 `Ctrl+C`는 한 번으로 안 꺼질 수 있어요.
+`mcp.run()`에 아무것도 적지 않으면 stdio로 열려요. 이 파일을 직접 실행하면 아무것도 출력하지 않고 요청을 기다리는데, 정상이에요. `Ctrl+D`를 누르면 입력이 닫히고 서버가 꺼져요. Windows에서는 `Ctrl+Z`를 누르고 Enter를 눌러요. `Ctrl+C`는 한 번에 꺼지지 않을 수 있어요.
 
-### 2. 파이썬 클라이언트로 불러 보기
+### 2. 클라이언트로 도구 실행하기 (11쪽)
 
-[src/client.py](./src/client.py)는 서버를 하위 프로그램으로 켜고 도구 목록을 받은 뒤 도구를 불러요.
+[client.py](./src/client.py)는 서버를 켜고, 도구 목록을 받고, 도구를 실행해요.
 
 ```python
 server = StdioServerParameters(command=sys.executable, args=["server.py"])
 async with Client(server) as client:
     listed = await client.list_tools()
-    result = await client.call_tool("get_price", {"menu": "라떼"})
+    result = await client.call_tool("get_price", {"product": "스프링노트"})
 ```
 
-- `sys.executable`은 지금 이 파이썬의 경로예요. 같은 가상환경의 파이썬으로 서버를 켜요.
-- 서버를 켜면 그 파일의 코드가 내 권한으로 실행돼요. 도구 목록만 보려고 켤 때도 똑같아요. 남이 만든 서버는 출처와 코드를 먼저 보고 켜요. 순서는 5강에서 직접 해 봐요.
-- `async`와 `await`는 기다리는 동안 다른 일을 할 수 있게 하는 문법이에요. 지금은 "MCP 함수 앞에는 `await`를 붙이고, `async def` 안에서 쓴다"까지만 알면 돼요.
+`sys.executable`은 지금 실행 중인 파이썬의 경로예요. 서버도 같은 가상환경의 파이썬으로 켜려고 적었어요.
 
 ```bash
 uv run client.py
@@ -118,13 +199,15 @@ uv run client.py
 
 ```
 맞춘 명세 판: 2026-07-28
-도구: get_price - 메뉴 이름을 받아 가격을 알려 줘요.
-결과: 라떼은(는) 4500원이에요.
+도구: get_price - 상품 이름을 받아 가격을 알려 줘요.
+결과: 스프링노트은(는) 4500원이에요.
 ```
 
-### 3. 오가는 말 보기
+첫 줄은 클라이언트와 서버가 함께 쓰기로 정한 명세 버전이에요. 결과는 1강과 같지만, `client.py`에는 `get_price` 함수가 없고 서버에 실행을 요청해서 받았어요.
 
-[src/spy.py](./src/spy.py)는 서버를 `tee`로 감싸 클라이언트와 서버 사이를 오간 줄을 `wire.log`에 남기고 찍어요. macOS와 리눅스, Windows는 Git Bash에서 돌아가요.
+### 3. 주고받은 메시지 보기 (13~17쪽)
+
+[spy.py](./src/spy.py)는 `tee` 명령으로 클라이언트와 서버가 주고받은 줄을 `wire.log`에 저장하고 출력해요. `tee`는 받은 글을 다음 프로그램에 넘기면서 파일에도 저장하는 명령이에요. macOS, 리눅스, Windows의 Git Bash에서 실행해요.
 
 ```bash
 uv run spy.py
@@ -132,58 +215,34 @@ uv run spy.py
 
 ```
 {"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"mcp","version":"0.1.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
-{"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","capabilities":{"prompts":{"listChanged":true},"resources":{"listChanged":true,"subscribe":true},"tools":{"listChanged":true}},"resultType":"complete","supportedVersions":["2026-07-28"],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}
+{"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","capabilities":{"prompts":{"listChanged":true},"resources":{"listChanged":true,"subscribe":true},"tools":{"listChanged":true}},"resultType":"complete","supportedVersions":["2026-07-28"],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"shop","version":""}}}}
 {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"mcp","version":"0.1.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
-{"jsonrpc":"2.0","id":2,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"메뉴 이름을 받아 가격을 알려 줘요.","inputSchema":{"type":"object","properties":{"menu":{"type":"string"}},"required":["menu"]},"name":"get_price","outputSchema":{"properties":{"result":{"type":"string"}},"required":["result"],"type":"object"}}],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}
-{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"mcp","version":"0.1.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
-{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"라떼은(는) 4500원이에요.","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"result":"라떼은(는) 4500원이에요."},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}
+{"jsonrpc":"2.0","id":2,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"상품 이름을 받아 가격을 알려 줘요.","inputSchema":{"type":"object","properties":{"product":{"type":"string"}},"required":["product"]},"name":"get_price","outputSchema":{"properties":{"result":{"type":"string"}},"required":["result"],"type":"object"}}],"ttlMs":0,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"shop","version":""}}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_price","arguments":{"product":"스프링노트"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"mcp","version":"0.1.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"스프링노트은(는) 4500원이에요.","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"result":"스프링노트은(는) 4500원이에요."},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"shop","version":""}}}}
 ```
 
-여섯 줄이 요청과 답 세 쌍이에요. 순서는 `spy.py`가 부른 순서예요. `Client`가 서버에 붙으며 첫 쌍을, `list_tools()`가 둘째 쌍을, `call_tool()`이 셋째 쌍을 만들었어요.
+같은 `id`를 가진 줄끼리 짝을 지어 보세요. 1번은 `Client`가 서버에 연결할 때, 2번은 `list_tools()`, 3번은 `call_tool()`에서 보냈어요. 마지막 줄의 `content`와 `structuredContent`에는 같은 결과가 들어 있어요.
 
-| 순서 | `method` | 하는 일 |
-| :---: | --- | --- |
-| 1 | `server/discover` | 서버가 어떤 판을 지원하고 무엇(도구, 리소스, 프롬프트)을 주는지 물어요 |
-| 2 | `tools/list` | 도구 목록과 각 도구의 `inputSchema`(인자 모양)를 받아요 |
-| 3 | `tools/call` | 도구 이름과 인자를 보내고 결과(`content`, `structuredContent`)를 받아요 |
+### 4. 요청을 직접 보내기 (19~20쪽)
 
-- 모든 줄이 `"jsonrpc":"2.0"`으로 시작하는 JSON-RPC 메시지예요. 요청과 답은 같은 `id`로 짝을 지어요.
-- 요청마다 `_meta`에 판 번호(`protocolVersion`), 클라이언트 이름(`clientInfo`), 클라이언트가 할 수 있는 일(`clientCapabilities`)이 붙어 있어요. 이게 2026-07-28판의 "봉투"예요.
-- 1강에서 모델에게 보낸 도구 설명(`name`, `description`, 인자 스키마)이 `tools/list`의 답에 거의 그대로 들어 있어요. 클라이언트는 이걸 받아 모델에게 넘겨요.
-
-### 4. 봉투 없이 말 걸기
-
-서버에 직접 한 줄을 넣어 봐요. `clientCapabilities`를 빼고 보내면 이렇게 답해요.
+`_meta`에서 `clientCapabilities`를 빼고 서버에 한 줄을 보내요.
 
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}' | uv run server.py
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"product":"스프링노트"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}' | uv run server.py
 ```
 
 ```
 {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"params._meta is missing the required envelope key(s): io.modelcontextprotocol/clientCapabilities"}}
 ```
 
-판 번호와 `clientCapabilities`는 꼭 있어야 해요. `clientInfo`는 없어도 받아 주지만, 누가 보냈는지 알 수 있게 명세가 넣기를 권해요.
-
-이번에는 빠진 열쇠를 채워서 보내 봐요. 맞는 요청은 `echo`로 보내지 않고 켜 둔 서버에 붙여 넣어요. `echo`는 한 줄을 보내자마자 입력을 닫고, stdio 서버는 입력이 닫히면 꺼져요. 그래서 도구 결과를 쓰기 전에 꺼져 아무것도 안 찍힐 수 있어요.
-
-```bash
-uv run server.py
-```
-
-멈춰 있는 화면에 이 줄을 붙여 넣고 Enter를 눌러요.
+이번에는 빠진 항목을 넣어 보내요. 올바른 요청은 `echo`로 보내지 않고, 켜 둔 서버에 붙여 넣어요. `echo`는 한 줄을 보내고 바로 입력을 닫아서, 서버가 도구 결과를 보내기 전에 꺼질 수 있어요. `uv run server.py`를 실행한 다음 아래 줄을 붙여 넣고 Enter를 눌러요.
 
 ```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"product":"스프링노트"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}
 ```
 
-```
-{"jsonrpc":"2.0","id":1,"result":{"content":[{"text":"라떼은(는) 4500원이에요.","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"result":"라떼은(는) 4500원이에요."},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}
-```
-
-`id`가 같은 답이 왔어요. `Ctrl+D`를 누르면(Windows는 `Ctrl+Z`와 Enter) 입력이 닫히고 서버가 꺼져요.
-
-`_meta`를 통째로 빼면 서버는 옛 방식(2025-11-25까지)의 요청으로 읽고, 연결 절차를 먼저 하라고 해요.
+`result`의 `content`에 "스프링노트은(는) 4500원이에요."가 들어 있으면 성공이에요. 서버를 끄고, 이번에는 `_meta`를 모두 빼서 보내요.
 
 ```bash
 echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run server.py
@@ -193,41 +252,41 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run serve
 {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"Received request before initialization was complete","data":""}}
 ```
 
-옛 판에서는 `initialize`로 연결을 맺어야 다른 요청을 받았어요. SDK 2.4.0은 두 방식을 모두 알아들어서, 옛 클라이언트도 그 절차를 거치면 이 서버를 쓸 수 있어요. 우리가 쓰는 `Client`는 먼저 `server/discover`로 새 방식을 물어보고, 서버가 모르면 옛 방식으로 바꿔요.
+서버가 옛 버전의 요청으로 읽어서, `initialize`로 연결하기 전에 요청이 왔다고 답했어요. SDK 2.4.0은 두 방식을 모두 지원해요. `Client`는 `server/discover`를 먼저 보내고, 서버가 새 방식을 모르면 옛 방식으로 연결해요.
+
+### 5. 변형: 운영 시간 도구 추가하기
+
+1강의 `HOURS`와 `get_hours()`를 `server.py`에 옮기고 도구로 등록해 보세요. `client.py`를 다시 실행해서 `도구:`로 시작하는 줄이 두 개가 되면 성공이에요. `client.py`는 고치지 않아도 돼요.
 
 ## 명령어 요약
 
 | 코드 | 하는 일 |
 | --- | --- |
 | `MCPServer("이름")` | MCP 서버 만들기 |
-| `@mcp.tool()` | 함수를 도구로 등록 |
-| `mcp.run()` | stdio로 서버 열기 |
-| `Client(StdioServerParameters(command, args))` | 서버를 하위 프로그램으로 켜고 붙기 |
-| `await client.list_tools()`, `await client.call_tool(이름, 인자)` | 도구 목록 받기, 도구 부르기 |
+| `@mcp.tool()` | 바로 아래 함수를 도구로 등록하기 |
+| `mcp.run()` | stdio 방식으로 요청 기다리기 |
+| `Client(StdioServerParameters(command, args))` | 서버를 하위 프로그램으로 켜고 연결하기 |
+| `await client.list_tools()` | 도구 목록 받기 |
+| `await client.call_tool(이름, 인자)` | 서버에 도구 실행 요청하기 |
 
 ## 문제 해결
 
-| 메시지·증상 | 원인 | 해결 |
+| 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `ModuleNotFoundError: No module named 'mcp.server.fastmcp'` | 인터넷의 옛 예제(SDK 1.x)를 따라 했어요. 2.x에서 `FastMCP`가 `MCPServer`로 바뀌었어요 | `from mcp.server.mcpserver import MCPServer` |
-| `uv run server.py`가 아무것도 안 하고 멈춰 있어요 | stdio 서버는 입력을 기다려요 | 정상이에요. 클라이언트가 켜고 끄는 서버예요. 직접 켰으면 `Ctrl+D`(Windows는 `Ctrl+Z`와 Enter)로 꺼요 |
-| 맞는 요청을 `echo`로 보냈는데 아무 답도 없어요 | 답을 쓰기 전에 입력이 닫혀 서버가 꺼졌어요 | 서버를 켜 둔 채로 그 줄을 붙여 넣어요 |
-| `{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"params._meta is missing the required envelope key(s): io.modelcontextprotocol/clientCapabilities"}}` | 2026-07-28판 요청에 봉투 값이 빠졌어요 | 직접 보내지 말고 SDK의 `Client`를 써요 |
-| 서버에서 `print()`를 했더니 클라이언트가 깨져요 | stdio 서버의 표준 출력은 JSON-RPC만 오가는 길이에요 | `server.py` 맨 위에 `import sys`를 적고, 찍을 것은 `print(..., file=sys.stderr)`로 보내요 |
+| `ModuleNotFoundError: No module named 'mcp.server.fastmcp'` | SDK 1.x로 쓴 예제예요. 2.x에서 `FastMCP`의 이름이 `MCPServer`로 바뀌었어요 | `from mcp.server.mcpserver import MCPServer`로 고쳐요 |
+| `uv run server.py`가 멈춘 것처럼 보여요 | 표준 입력으로 요청이 오기를 기다리고 있어요 | `Ctrl+D`(Windows는 `Ctrl+Z`와 Enter)로 끄고 `client.py`를 실행해요 |
+| 올바른 요청을 `echo`로 보냈는데 답이 없어요 | 답하기 전에 입력이 닫혀서 서버가 꺼졌어요 | 서버를 켜 둔 채로 요청을 붙여 넣어요 |
+| `params._meta is missing the required envelope key(s)` | `_meta`에 필수 항목이 없어요 | 오류에 적힌 항목을 넣거나 SDK의 `Client`를 써요 |
+| `Received request before initialization was complete` | `_meta`에 명세 버전이 없어요 | `protocolVersion`을 넣거나 SDK의 `Client`를 써요 |
+| `Failed to parse JSONRPC message from server` | 서버의 도구에서 `print()`를 썼어요 | `import sys`를 적고 `print(..., file=sys.stderr)`로 바꿔요 |
 
 ## 강사용
 
 <details>
-<summary>출력 채우기와 파일 구조</summary>
+<summary>출력 다시 받기, 파일 구조, 버전</summary>
 
 ```bash
 uv run --with "mcp==2.4.0" tools/gen_responses.py
-python3 ../tools/fill_llm_responses.py 154-mcp-why
-```
-
-슬라이드에만 쓰는 출력(옛 방식 `initialize` 뒤의 답, 서버에서 `print()`를 했을 때와 `stderr`로 보냈을 때, 1.x `FastMCP` 불러오기 오류)은 `tools/gen_slides_extra.py`가 `tools/out/154-05.txt`~`154-08.txt`로 받아요. 고친 서버는 임시 폴더의 사본이라 `src/`는 그대로예요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
-
-```bash
 uv run --with "mcp==2.4.0" tools/gen_slides_extra.py
 python3 tools/gen.py slides
 python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
@@ -235,9 +294,10 @@ node ../tools/build_player.js slides mcp-why-slides.html
 node ../tools/export.js slides mcp-why-slides.pdf
 ```
 
-- 출력은 2026-12-21 클라우드 작업 컴퓨터에서 `mcp` 2.4.0(지원 판: 2024-11-05~2025-11-25 연결 절차 방식, 2026-07-28 봉투 방식)으로 실제로 실행해 옮겼어요. `clientInfo`의 `"name":"mcp","version":"0.1.0"`은 SDK가 붙이는 기본값이에요.
-- 명세 변경 사항: https://modelcontextprotocol.io/specification/2026-07-28/changelog 덱을 만들 때 다시 열어 확인하고 노트에 적어요.
-- 2026-07-28판에서 지원 중단 예정인 Roots, Sampling, Logging은 다루지 않아요. 구독(`subscriptions/listen`), 캐시 힌트(`ttlMs`, `cacheScope`), 확장(Extensions)은 이름만 소개해요.
+- `gen_responses.py`는 README의 출력(`154-01`~`154-04`), `gen_slides_extra.py`는 슬라이드에만 쓰는 출력(`154-05`~`154-08`)을 저장해요. 고친 서버는 임시 폴더의 사본이라 `src/`는 바뀌지 않아요. 슬라이드 원본은 `tools/gen.py`, 함께 쓰는 그리기 도구는 `../tools/llmdeck.py`예요.
+- 출력은 2027년 1월 2일에 리눅스 서버(GitHub Actions)에서 Python 3.13과 `mcp` 2.4.0으로 실행해 받았어요. `clientInfo`의 `"name":"mcp","version":"0.1.0"`은 SDK의 기본값이에요.
+- 2026-07-28 버전에서 지원을 중단할 예정인 Roots, Sampling, Logging은 다루지 않아요. `listChanged`, `ttlMs`, `cacheScope`는 이름만 나와요.
+- 확인한 문서(2027년 1월 3일): MCP의 [변경 사항](https://modelcontextprotocol.io/specification/2026-07-28/changelog), [도구](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [로컬 서버 보안](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security), [레지스트리](https://modelcontextprotocol.io/registry/about).
 
 </details>
 

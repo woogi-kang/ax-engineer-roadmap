@@ -38,15 +38,15 @@
   {
    "id": "r167c",
    "chain": "r167c",
-   "code": "from fnmatch import fnmatch\n\nrules = {\n    \"allow\": [\"Bash(uv run *)\", \"Bash(git *)\", \"mcp__cafe__get_price\"],\n    \"ask\": [],\n    \"deny\": [\"Bash(git push *)\"],\n}\n\ndef decide(call):\n    \"\"\"deny, ask, allow 순서로 보고 처음 맞은 규칙으로 정해요. 별표만 흉내 낸 작은 판이에요.\"\"\"\n    for kind in [\"deny\", \"ask\", \"allow\"]:\n        if any(fnmatch(call, rule) for rule in rules[kind]):\n            return kind\n    return \"사람에게 물어요\"\n\ncalls = [\n    \"Bash(uv run main.py)\",\n    \"Bash(uv run python -c print(open('.env').read()))\",\n    \"Bash(git status)\",\n    \"Bash(git push origin main)\",\n    \"Bash(git commit -m 메뉴)\",\n    \"mcp__cafe__get_price\",\n    \"mcp__cafe__set_price\",\n]\n\nfor call in calls:\n    print(f\"{decide(call):<8}\", call)",
+   "code": "from fnmatch import fnmatch\n\nrules = {\n    \"allow\": [\"Bash(uv run *)\", \"Bash(git *)\", \"mcp__shop__get_price\"],\n    \"ask\": [],\n    \"deny\": [\"Bash(git push *)\"],\n}\n\ndef decide(call):\n    \"\"\"deny, ask, allow 순서로 보고 처음 맞은 규칙으로 정해요. 별표만 흉내 낸 작은 판이에요.\"\"\"\n    for kind in [\"deny\", \"ask\", \"allow\"]:\n        if any(fnmatch(call, rule) for rule in rules[kind]):\n            return kind\n    return \"사람에게 물어요\"\n\ncalls = [\n    \"Bash(uv run main.py)\",\n    \"Bash(uv run python -c print(open('.env').read()))\",\n    \"Bash(git status)\",\n    \"Bash(git push origin main)\",\n    \"Bash(git commit -m 상품)\",\n    \"mcp__shop__get_price\",\n    \"mcp__shop__set_price\",\n]\n\nfor call in calls:\n    print(f\"{decide(call):<8}\", call)",
    "expect": [
     "allow    Bash(uv run main.py)",
     "사람에게 물어요 Bash(uv run python -c print(open('.env').read()))",
     "allow    Bash(git status)",
     "deny     Bash(git push origin main)",
-    "ask      Bash(git commit -m 메뉴)",
-    "allow    mcp__cafe__get_price",
-    "사람에게 물어요 mcp__cafe__set_price"
+    "ask      Bash(git commit -m 상품)",
+    "allow    mcp__shop__get_price",
+    "사람에게 물어요 mcp__shop__set_price"
    ],
    "page": 14,
    "title": "넓은 allow를 좁히기",

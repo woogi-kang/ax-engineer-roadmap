@@ -1,6 +1,6 @@
 # LangChain과 LangGraph 3강 · LangChain으로 RAG
 
-> RAG 과목에서 직접 짠 일을 LangChain 부품으로 다시 해요. 같은 매뉴얼 조각 18개를 같은 `vdb` 컨테이너에 넣되, 표 만들기와 임베딩과 `INSERT`는 `PGVectorStore`가, 찾기는 리트리버가, 답과 출처는 2강의 프롬프트 틀과 구조화 출력이 맡아요. 결과는 RAG 4강의 거리, 5강의 답과 같게 나와요. 그래서 이 강의는 "새로 배우기"보다 "직접 짠 것과 나란히 놓고 무엇을 대신해 주는지 보기"예요.
+> RAG 과목에서 직접 만든 검색과 답변 코드를 LangChain의 `PGVectorStore`, 리트리버, 프롬프트 템플릿으로 옮겨요. 같은 매뉴얼 조각 18개와 같은 임베딩 모델을 써서 검색 거리와 답이 그대로인지 비교하고, 옮기다가 빠진 지시 한 줄과 출처 검사를 다시 넣어요.
 
 <!-- curriculum:top -->
 
@@ -10,27 +10,27 @@
 
 <!-- /curriculum:top -->
 
-> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M), 임베딩 모델 `qwen3-embedding:0.6b`, `langchain` 1.7.0, `langchain-ollama` 1.2.0, `langchain-postgres` 0.0.19로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요.
+> 검색 결과와 답은 Ollama 0.40.25의 Qwen3 4B Instruct 2507(Q4_K_M)과 `qwen3-embedding:0.6b`, `langchain` 1.7.0, `langchain-ollama` 1.2.0, `langchain-postgres` 0.0.19로 받았어요(CPU 4개인 리눅스 서버, 2027-01-02). 컴퓨터와 버전에 따라 거리와 답이 조금 달라요.
 
 ## 학습 목표
 
-- `PGEngine`과 `PGVectorStore`로 pgvector 표를 만들고 `Document`를 넣어요.
-- 만든 표를 `psql`로 열어 RAG 4강에서 손으로 만든 표와 비교해요.
-- `similarity_search_with_score()`와 `filter`로 찾고, RAG 4강·6강의 SQL과 같은 일임을 확인해요.
-- `as_retriever()`로 찾기를 부품으로 만들고, 프롬프트 틀과 구조화 출력에 이어 출처 달린 답을 받아요.
-- 부품이 대신해 주는 것과 여전히 내가 정해야 하는 것(조각 나누기, 프롬프트, 검사)을 나눠 말해요.
+- `PGEngine`과 `PGVectorStore`로 pgvector 테이블을 만들고 `Document`를 저장해요.
+- LangChain이 만든 테이블을 `psql`로 열어 RAG 4강에서 만든 테이블과 비교해요.
+- `similarity_search_with_score()`와 `filter`가 RAG 4강과 6강의 SQL과 같은 일을 하는지 결과로 확인해요.
+- 리트리버로 찾은 조각을 프롬프트 템플릿에 넣고, 출처가 있는 답을 `Answer` 객체로 받아요.
+- LangChain에 맡길 일과 계속 직접 만들 일(문서 나누기, 프롬프트, 답 검사, 테이블 관리)을 구분해요.
 
 ## 시작하기 전에
 
-| 할 일 | 강의 |
-| --- | :---: |
-| 매뉴얼 조각 나누기, `source`와 `no` 꼬리표 | RAG 3강 |
-| pgvector `vdb` 컨테이너, `<=>` 코사인 거리 | RAG 4강 |
-| 출처 달린 답, "없음" 규칙 | RAG 5강 |
-| `WHERE source = …`로 거르기 | RAG 6강 |
-| `ChatPromptTemplate`, `prompt \| model`, `with_structured_output` | 2강 |
+| 이번에 이어서 쓰는 것 | 배운 강의 |
+| --- | --- |
+| 매뉴얼을 문단으로 나누기, `source`와 `no` | [RAG 3강](../147-chunking) |
+| pgvector가 든 `vdb` 컨테이너, `<=>` 코사인 거리 | [RAG 4강](../148-pgvector) |
+| 출처가 있는 답, `check()` | [RAG 5강](../149-rag-answer) |
+| `WHERE source = …`로 거르기, 글자 검색과 섞기 | [RAG 6강](../150-search-quality) |
+| `ChatPromptTemplate`, `prompt \| model`, `with_structured_output()` | [2강](../159-langchain-basics) |
 
-RAG 4강의 `vdb` 컨테이너가 꺼져 있으면 켜요.
+RAG 4강의 `vdb` 컨테이너를 켜 둬요.
 
 ```bash
 docker start vdb
@@ -40,33 +40,110 @@ docker start vdb
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 1 · 들어가기 | 3~4 | RAG 4강 코드 다시 보기, 부품 세 개(저장소, 리트리버, 체인) |
-| 2 · 넣기 | 5~7 | `store.py`의 연결과 표 만들기, `Document`, `add_documents` |
-| 3 · 표 열어 보기 | 8~10 | `\d lc_chunks`, `SELECT`로 읽은 줄, RAG 4강 표와 비교 |
-| 4 · 찾기 | 11~15 | `similarity_search_with_score`, RAG 4강과 같은 거리, 애기 질문, `filter`와 `WHERE`, `Document`에 넣지 않은 꼬리표로 거르기 |
-| 5 · 답하기 | 16~20 | `as_retriever`, 자료 칸 만들기, 모델이 받는 글, 네 질문의 답, 해요체 이탈 |
-| 6 · 비교와 오류 | 21~23 | RAG 과목 코드와 나란히, 표 없음, `vdb` 꺼짐 |
-| 7 · 실제 상황 | 24~25 | 저장소 바꿔 끼우기(`InMemoryVectorStore`), 손으로 짠 SQL이 나은 때 |
-| 정리 | 26~28 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 1 · 들어가기 | 3~4 | RAG 4강에서 만든 저장 코드, 저장소와 리트리버와 체인이 이어지는 순서 |
+| 2 · 저장하기 | 5~7 | 연결 주소와 테이블 정하기, `Document`, `add_documents()` |
+| 3 · 저장된 테이블 확인하기 | 8~10 | `\d lc_chunks`, 저장된 행, RAG 4강 테이블과 다른 점 |
+| 4 · 검색하기 | 11~15 | 조각과 거리 찾기, RAG 4강과 비교, 울릉도 질문, `filter`, 오류 없이 비어 있는 결과 |
+| 5 · 답하기 | 16~20 | 리트리버, 프롬프트에 넣을 자료 만들기, 모델이 받는 글, 네 질문의 답을 RAG 5강과 비교 |
+| 6 · 비교와 오류 | 21~23 | 코드 비교표, 테이블이 없을 때, `vdb`가 꺼졌을 때 |
+| 7 · 실제 상황 | 24~25 | 저장소를 바꾸면 달라지는 점수, SQL을 직접 쓰는 경우 |
+| 정리 | 26~28 | 막힐 때 보는 표, 상황별 정리, 한 장 요약 |
 
 ## 핵심 개념
 
-| RAG 과목 (직접) | LangChain |
-| --- | --- |
-| `CREATE TABLE chunks (… embedding vector(1024))` | `engine.init_vectorstore_table(…, vector_size=1024)` |
-| `ollama.embed()` 뒤 `INSERT` | `store.add_documents(docs)` |
-| `ORDER BY embedding <=> %s LIMIT 3` | `store.similarity_search_with_score(질문, k=3)` |
-| `WHERE source = %s` | `filter={"source": "allergy.md"}` |
-| `search()` 함수 | `store.as_retriever(search_kwargs={"k": 3})` |
-| `format=Answer.model_json_schema()` 뒤 검사 | `prompt \| model.with_structured_output(Answer)` |
+### 직접 만든 검색 코드를 옮기자는 제안 (3쪽)
 
-- **저장소(vector store)**: 조각을 임베딩과 함께 넣고 뜻으로 찾는 부품이에요. `PGVectorStore`는 pgvector용이고, 다른 벡터 DB용 저장소로 바꿔도 `add_documents`, `similarity_search` 이름은 같아요.
-- **`Document`**: 조각 글자(`page_content`)와 꼬리표(`metadata`)를 묶은 객체예요. RAG 3강의 딕셔너리와 같은 정보예요.
-- **리트리버(retriever)**: "질문을 넣으면 조각 목록이 나온다"는 모양만 약속한 부품이에요. 저장소가 바뀌어도 체인 쪽 코드는 그대로예요.
+"벡터 검색 코드를 LangChain으로 바꾸면 관리할 코드가 줄지 않을까요?" 고객센터 봇에 새 문서 묶음을 추가하는 PR에 이런 의견이 달렸어요. RAG 4강에서 만든 코드에는 임베딩 받기, `CREATE TABLE`, 조각마다 `INSERT` 하기가 모두 들어 있어요. 문서 묶음을 추가할 때마다 이 코드를 복사하고 있었어요.
+
+바꾸자니 걱정도 있어요. 봇은 송장 번호 위치와 교환 기한을 고객에게 알려 줘요. 라이브러리를 바꾼 뒤에 다른 조각을 찾거나 출처가 빠져도 오류는 나지 않아요. 그래서 같은 매뉴얼로 두 코드를 실행하고 거리, 답, 출처를 비교한 다음 정하기로 했어요.
+
+### 배우는 내용 (4쪽)
+
+벡터 저장소(vector store)는 글과 임베딩을 함께 저장하고 뜻이 가까운 글을 찾는 객체예요. 이번에 쓰는 `PGVectorStore`는 pgvector용이에요. 리트리버(retriever)는 질문을 받아 관련 조각을 반환하는 객체이고, 여기서는 저장소로 만들어요.
+
+```mermaid
+flowchart TB
+    subgraph P["미리 저장하기 (load.py)"]
+        direction LR
+        C["조각 18개"] -->|"add_documents"| T[("lc_chunks<br/>테이블")]
+    end
+    subgraph Q["질문할 때마다 (rag_chain.py)"]
+        direction LR
+        R["리트리버"]:::hot -->|"조각 3개"| M["템플릿에 넣고<br/>모델에 질문하기"] --> A["Answer<br/>답과 출처"]
+    end
+    P --> Q
+```
+
+### 필요한 이유 (7, 21쪽)
+
+| 하는 일 | RAG 과목에서 쓴 코드 | LangChain |
+| --- | --- | --- |
+| 테이블 만들기 | `CREATE TABLE chunks (… vector(1024))` | `engine.init_vectorstore_table(…, vector_size=1024)` |
+| 저장하기 | `ollama.embed()`를 호출하고 `INSERT` 반복하기 | `store.add_documents(docs)` |
+| 찾기 | `ORDER BY embedding <=> %s LIMIT 3` | `store.similarity_search_with_score(질문, k=3)` |
+| 거르기 | `WHERE source = %s` | `filter={"source": "allergy.md"}` |
+| 객체로 답 받기 | `format=`으로 받고 `model_validate_json()`으로 검사 | `model.with_structured_output(Answer)` |
+
+임베딩을 요청하고 SQL을 만드는 코드가 사라져요. 결과는 그대로였어요. 세 질문의 검색 거리는 RAG 4강과 소수점 셋째 자리까지 같고, 네 질문의 답과 출처도 RAG 5강과 같아요. 같은 임베딩 모델과 같은 거리 계산을 쓰기 때문이에요. 옮겼다고 검색이 더 정확해지지도 않아요.
+
+### 문서를 저장하고 테이블 확인하기 (5~10쪽)
+
+LangChain은 조각을 `Document` 객체로 다뤄요. 검색할 글은 `page_content`에, 출처처럼 조각을 설명하는 값은 `metadata`에 넣어요. `add_documents()`는 글을 임베딩하고 테이블에 저장해요.
+
+만들어진 테이블은 평범한 PostgreSQL 테이블이라 `psql`로 열어 봐요. `metadata_columns`에 적은 `source`와 `no`는 따로 열이 되고, 나머지 메타데이터는 `langchain_metadata`라는 JSON 열에 모여요. HNSW 인덱스는 만들어 주지 않아요. 조각 18개는 모두 비교해도 빠르지만, 많아지면 `apply_vector_index()`로 직접 만들어요.
+
+### 검색하고 거르기 (11~15쪽)
+
+`similarity_search_with_score()`는 `Document`와 거리를 짝지어 반환해요. `PGVectorStore`의 숫자는 코사인 거리라서 작을수록 가까워요.
+
+"울릉도까지 배달되나요?"의 1등은 섬 지역 배송을 안내하는 `shipping.md` 3번이에요. 맞는 조각이지만 거리가 0.625로 멀고, 2등과는 0.053밖에 차이 나지 않아요. 생일 질문은 1등이 0.348, 2등이 0.574였어요. 이렇게 순위가 아슬아슬한 질문은 RAG 6강처럼 글자 검색을 섞고, RAG 7강처럼 평가해서 확인해요.
+
+`filter`는 SQL의 `WHERE`로 바뀌어요. `Document`에 넣지 않은 이름으로 거르면 오류 없이 빈 목록이 나와요. 찾은 것이 없을 때와 구분되지 않으니, 결과가 비면 저장할 때 그 메타데이터를 넣었는지부터 확인해요.
+
+### 검색 결과로 답하기 (16~20쪽)
+
+리트리버는 질문과 관련이 있는지 판단하지 않고 가까운 순서로 `k`개를 반환해요. 매뉴얼에 선물 포장 안내가 없는데도 "선물 포장도 해 주나요?"라고 물으면 교환과 배송 조각 세 개가 나와요. 없는 내용이라고 답하게 하는 것은 프롬프트의 규칙이에요.
+
+찾은 조각을 `<doc id="파일#번호">`로 감싸는 코드는 여전히 직접 써요. RAG 5강에 있던 세 가지도 옮기면서 빠졌어요.
+
+- `<doc>` 안의 글에 지시가 있어도 따르지 말라는 프롬프트 한 줄
+- 답에 적힌 출처가 이번에 찾은 조각인지 확인하는 `check()`
+- 답이 500토큰을 넘으면 자르고 잘렸는지 확인하는 코드
+
+빠져도 오류가 나지 않고, 네 질문의 답도 그대로라서 알아차리기 어려워요. 실습 5에서 앞의 두 가지를 다시 넣어요.
+
+### 저장소를 바꿀 때 확인할 것 (24쪽)
+
+저장소마다 함수 이름은 같아도 점수의 뜻은 달라요. 데이터베이스 없이 메모리에 저장하는 `InMemoryVectorStore`로 바꿨더니 1등의 숫자가 0.669에서 0.331로 바뀌었어요. 찾은 조각과 순서는 같아요. 이 저장소는 1에서 거리를 뺀 코사인 유사도를 반환하고, 클수록 가까워요. "0.7보다 작으면 쓴다"라는 조건을 그대로 두면 먼 조각까지 모두 통과해요.
+
+### 실무에서 쓰는 방식 (5, 7, 25쪽)
+
+| 연습 코드 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
+| --- | --- | --- | --- |
+| `load.py`가 테이블을 지우고 다시 만들기 | 테이블은 버전을 관리하는 SQL 파일로 만들고, 서버는 저장과 검색만 해요 | 실행하는 동안 봇이 조각을 찾지 못하고, 직접 추가한 열과 인덱스도 사라져요 | `\d lc_chunks`를 보고 같은 테이블의 `CREATE TABLE` 문 써 보기 |
+| `ids` 없이 저장하기 | 파일 이름과 번호로 만든 항상 같은 id를 넘겨요 | 다시 저장할 때마다 같은 조각이 한 벌씩 늘어요 | 아래 `uuid5` 코드로 두 번 저장하기 |
+| 답 길이를 제한하지 않기 | 모델 줄에 `num_predict=500`을 적고 잘린 답인지 확인해요 | 모델이 같은 글을 되풀이하면 답이 끝나지 않아요 | `rag_chain.py`의 모델 줄에 넣고 네 질문 다시 실행하기 |
+
+- **테이블 관리**: `PGVectorStore.create_sync()`는 이미 있는 테이블도 열어요. 열 이름이 다르면 `id_column`, `content_column`, `embedding_column`으로 알려 줘요. 그래서 테이블은 SQL로 관리하고 검색만 LangChain에 맡겨도 돼요.
+- **같은 id**: id가 같으면 새 행을 만들지 않고 글과 벡터를 바꿔요. id 열이 `uuid`라서 `str(uuid.uuid5(uuid.NAMESPACE_URL, "refund.md#1"))`처럼 만들어요. 다만 `add_documents()`는 조각을 하나씩 따로 저장하고, 원본에서 없어진 조각은 지우지 않아요. 여러 조각을 한 번에 바꾸고 지우는 방법은 [RAG 9강](../233-rag-index-sync)에서 다뤘어요.
+- **버전**: 이 패키지는 아직 0.0.x예요. [공식 README](https://github.com/langchain-ai/langchain-postgres/blob/main/README.md)는 0.0.14부터 예전 `PGVector` 클래스 대신 `PGVectorStore`로 옮기라고 안내해요. 버전을 고정하고, 올릴 때는 검색 평가를 다시 해요.
+
+### 장단점 (25쪽)
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| SQL로 직접 만들기 | 실행되는 쿼리가 보이고, 글자 검색이나 `JOIN`을 마음대로 섞어요 | 저장소를 추가하거나 바꿀 때마다 임베딩과 SQL 코드를 다시 써요 |
+| LangChain으로 만들기 | 저장과 검색 코드가 짧고, 다른 저장소도 같은 함수로 써요 | 점수의 뜻과 거르기 방식은 저장소마다 달라요. 오류 메시지만으로 원인을 찾기 어려울 때도 있어요 |
+
+### 선택 기준 (25쪽)
+
+- 문서를 저장하고 뜻으로 찾기만 하거나, 여러 저장소를 시험해 보고 고르는 중이면 LangChain을 써요.
+- RAG 6강처럼 `word_similarity`로 찾은 결과를 섞거나, 재고 테이블과 `JOIN`해서 거르거나, `EXPLAIN`으로 쿼리를 고쳐야 하면 SQL을 직접 써요. `PGVectorStore`에도 글자 검색을 섞는 [hybrid search](https://docs.langchain.com/oss/python/integrations/vectorstores/pgvectorstore)가 있지만, PostgreSQL 전문 검색을 쓰고 언어 기본값이 영어라 한국어 문서로 먼저 시험해 봐야 해요.
+- 직접 만든 코드가 이미 잘 작동하고 저장소를 바꿀 계획도 없으면 옮기지 않아도 돼요.
 
 ## 실습
 
-이 강의는 `llm-cafe`에 이어 하지 않고 프로젝트를 새로 만들어요. RAG 과목에서 `llm-cafe`에 넣은 `pgvector`는 0.5.1인데, `langchain-postgres` 0.0.19는 0.4보다 낮은 판만 받아요. `llm-cafe`에서 설치하면 `No solution found when resolving dependencies` 오류로 멈춰요. `llm-cafe` 안에서 `uv init`을 해도 두 프로젝트가 묶여서 같은 오류가 나니, 홈 폴더로 나온 뒤 만들어요.
+이번에는 `llm-shop`에서 이어 하지 않고 새 프로젝트를 만들어요. `llm-shop`에 설치한 `pgvector` 패키지는 0.5.1인데, `langchain-postgres` 0.0.19는 0.4보다 낮은 버전만 받아요. 같은 프로젝트에 설치하면 `No solution found when resolving dependencies`로 멈춰요. `llm-shop` 안에서 새 프로젝트를 만들어도 둘이 묶여 같은 오류가 나니 홈 폴더에서 시작해요.
 
 ```bash
 cd ~
@@ -75,36 +152,21 @@ cd langchain-rag
 uv add "langchain==1.7.0" "langchain-ollama==1.2.0" "langchain-postgres==0.0.19" "psycopg[binary]"
 ```
 
-파일은 RAG 과목과 같은 모양으로 둬요. 이 강의 폴더의 [src](./src)와 [data](./data)를 받아 풀면 `src`와 `data` 폴더가 나와요. 두 폴더를 통째로 `langchain-rag` 안에 나란히 넣어요. `data/manual`과 `src/chunks.py`는 RAG 5강과 같아요.
+[src](./src)와 [data](./data)를 받아 압축을 풀고, 두 폴더를 `langchain-rag` 안에 나란히 둬요. 매뉴얼과 `chunks.py`는 RAG 5강과 같아요.
 
 ```
 langchain-rag/
-├── data/
-│   └── manual/        매뉴얼 여섯 개
-└── src/
-    ├── chunks.py      매뉴얼을 조각으로 나눠요
-    ├── store.py       연결, 표 만들기, 저장소 열기
-    ├── load.py        조각 넣기 (실습 1)
-    ├── search.py      찾기 (실습 3)
-    ├── rag_chain.py   리트리버로 답하기 (실습 4)
-    ├── check.py       답과 출처 검사 (실습 5)
-    └── rag_safe.py    지시 줄과 검사를 더한 답하기 (실습 5)
+├── data/manual/    매뉴얼 여섯 개
+└── src/            chunks.py, store.py, load.py, search.py, rag_chain.py, check.py, rag_safe.py
 ```
 
-명령은 `src` 안으로 들어가지 않고 `langchain-rag` 폴더에서 `uv run src/파일.py`로 쳐요. `chunks.py`가 `src`의 한 칸 위에서 `data/manual`을 찾아서, 파이썬 파일만 꺼내 놓으면 매뉴얼을 못 찾아요.
+명령은 `langchain-rag` 폴더에서 `uv run src/파일.py`로 실행해요.
 
-### 1. 표 만들고 넣기
+### 1. 테이블을 만들고 저장하기 (5~7쪽)
 
-[src/store.py](./src/store.py)는 연결, 표 만들기, 저장소 열기를 모아 둔 파일이에요.
+[store.py](./src/store.py)에는 연결 주소와 테이블 설정이 있어요.
 
 ```python
-CONN = "postgresql+psycopg://postgres:cafe1234@localhost:5432/postgres"
-TABLE = "lc_chunks"
-
-engine = PGEngine.from_connection_string(url=CONN)
-embeddings = OllamaEmbeddings(model="qwen3-embedding:0.6b")
-
-
 def make_table() -> None:
     engine.drop_table(TABLE)
     engine.init_vectorstore_table(
@@ -112,26 +174,18 @@ def make_table() -> None:
         vector_size=1024,
         metadata_columns=[Column("source", "TEXT"), Column("no", "INTEGER")],
     )
-
-
-def open_store() -> PGVectorStore:
-    return PGVectorStore.create_sync(
-        engine=engine, table_name=TABLE, embedding_service=embeddings, metadata_columns=["source", "no"]
-    )
 ```
 
-- 연결 주소 앞의 `postgresql+psycopg`는 "psycopg 3으로 연결한다"는 뜻이에요. 주소, 비밀번호, 포트는 RAG 4강과 같아요.
-- RAG 4강의 `chunks` 표는 건드리지 않게 새 이름 `lc_chunks`를 써요.
-- `metadata_columns`에 적은 꼬리표는 따로 칸이 돼요. SQL에서 6강처럼 `WHERE source = …`로 바로 쓸 수 있어요. 적지 않은 꼬리표는 `langchain_metadata`라는 JSON 칸에 모여요.
+연결 주소 맨 앞의 `postgresql+psycopg`는 psycopg 3으로 연결한다는 뜻이에요. 테이블 이름은 `lc_chunks`로 정해서 RAG 4강의 `chunks`를 그대로 둬요. `open_store()`는 이 테이블을 여는 함수이고, 여기에도 `metadata_columns=["source", "no"]`를 적어요.
 
-[src/load.py](./src/load.py)는 조각을 `Document`로 바꿔 넣어요.
+[load.py](./src/load.py)는 조각을 `Document`로 바꿔 저장해요.
 
 ```python
 docs = [
     Document(page_content=c["content"], metadata={"source": c["source"], "no": c["no"]})
     for c in all_chunks()
 ]
-ids = store.add_documents(docs)  # 임베딩 만들기와 INSERT를 한 번에 해요.
+ids = store.add_documents(docs)
 ```
 
 ```bash
@@ -140,14 +194,10 @@ uv run src/load.py
 
 ```
 넣은 조각: 18
-첫 조각: {'source': 'allergy.md', 'no': 1} 라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀
+첫 조각: {'source': 'allergy.md', 'no': 1} 스프링노트와 바인더에는 니켈이 들어가요. 니켈 대신 플
 ```
 
-RAG 4강에서 임베딩을 받고 `INSERT`를 반복하던 부분이 `add_documents()` 한 줄이 됐어요.
-
-### 2. 만든 표 열어 보기
-
-부품이 무엇을 만들었는지 `psql`로 확인해요.
+### 2. 만들어진 테이블 확인하기 (8~10쪽)
 
 ```bash
 docker exec -it vdb psql -U postgres -c '\d lc_chunks'
@@ -167,57 +217,44 @@ Indexes:
     "lc_chunks_pkey" PRIMARY KEY, btree (langchain_id)
 ```
 
-- 칸 구성은 RAG 4강과 거의 같아요. `id` 대신 `langchain_id`(uuid), 꼬리표 칸 밖의 꼬리표를 담는 `langchain_metadata`가 더 있어요.
-- 인덱스는 기본 키 하나뿐이에요. RAG 4강에서 직접 만든 HNSW 인덱스는 없어요. 조각 18개는 인덱스 없이도 빠르지만, 조각이 수만 개가 되면 아래처럼 만들어요. `HNSWIndex`는 `langchain_postgres`가 아니라 그 안의 `v2.indexes`에서 가져와요.
+`id` 대신 `uuid` 형식의 `langchain_id`가 생겼고, 인덱스는 기본 키 하나뿐이에요. 조각이 많아져 HNSW 인덱스가 필요하면 `store.apply_vector_index(HNSWIndex())`로 만들어요. `HNSWIndex`는 `from langchain_postgres.v2.indexes import HNSWIndex`로 가져와요.
 
-```python
-from langchain_postgres.v2.indexes import HNSWIndex
+### 3. 검색하기 (11~15쪽)
 
-store.apply_vector_index(HNSWIndex())
-```
-
-### 3. 찾기
-
-[src/search.py](./src/search.py)는 RAG 4강의 세 질문을 그대로 물어요.
-
-```python
-for doc, distance in store.similarity_search_with_score(question, k=3):
-    print(f"  {distance:.3f}  {doc.metadata['source']} {doc.metadata['no']}번  {doc.page_content[:30]}")
-```
+[search.py](./src/search.py)는 RAG 4강의 세 질문을 검색하고, 마지막에는 `filter={"source": "allergy.md"}`를 넣어 알레르기 안내에서만 찾아요.
 
 ```bash
 uv run src/search.py
 ```
 
 ```
-질문: 와이파이 비밀번호는 어디서 봐요?
-  0.510  seats.md 1번  2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 
-  0.798  seats.md 3번  반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.
-  0.833  hours.md 2번  마지막 주문은 문 닫기 30분 전까지 받아요.
+질문: 송장 번호는 어디서 봐요?
+  0.669  shipping.md 1번  상품 금액이 30,000원 이상이면 배송비가 무료예요.
+  0.715  hours.md 2번  주문한 상품은 문 닫기 30분 전까지 찾을 수 있어요.
+  0.786  groups.md 1번  같은 상품을 10개 넘게 주문하려면 하루 전까지 채팅으
 
 질문: 생일인 달에 할인이 있나요?
-  0.366  points.md 3번  생일이 있는 달에는 케이크 한 조각을 20% 할인해 드
+  0.348  points.md 3번  생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 
   0.574  hours.md 3번  매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일
-  0.679  refund.md 2번  이미 드신 음료는 환불하지 않아요. 결제를 잘못한 경우
+  0.724  shipping.md 2번  평일 오후 2시 전에 결제한 주문은 그날 출고해요. 주
 
-질문: 애기 데리고 가도 되나요?
-  0.673  seats.md 3번  반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.
-  0.688  refund.md 3번  케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 
-  0.692  points.md 1번  음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를
+질문: 울릉도까지 배달되나요?
+  0.625  shipping.md 3번  편의점 택배는 상품 금액과 상관없이 배송비가 2,000
+  0.678  shipping.md 1번  상품 금액이 30,000원 이상이면 배송비가 무료예요.
+  0.700  shipping.md 2번  평일 오후 2시 전에 결제한 주문은 그날 출고해요. 주
 
 == 알레르기 안내에서만 ==
-  {'source': 'allergy.md', 'no': 2} 치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 
-  {'source': 'allergy.md', 'no': 3} 레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어
+  {'source': 'allergy.md', 'no': 2} 스탬프와 지우개에는 천연고무와 향료가 들어가요. 엽서에
+  {'source': 'allergy.md', 'no': 1} 스프링노트와 바인더에는 니켈이 들어가요. 니켈 대신 플
 ```
 
-- 거리 숫자가 RAG 4강과 같아요(와이파이 0.510, 생일 0.366). 같은 임베딩 모델과 같은 `<=>` 코사인 거리를 쓰니까요. 부품은 SQL을 대신 써 줄 뿐 찾는 방법은 바꾸지 않아요.
-- "애기" 질문은 4강처럼 1등은 맞지만 세 거리가 거의 붙어 있어요. 2등과 3등은 상관없는 조각이에요. 부품을 바꿔도 찾기의 약점은 그대로라서, RAG 6강의 섞기와 다시 고르기가 여전히 필요해요.
-- `filter={"source": "allergy.md"}`는 6강의 `WHERE source = 'allergy.md'`와 같은 일이에요.
-- `Document`에 넣지 않은 꼬리표로 거르면 오류 없이 빈 목록이 와요. `load.py`는 `title`을 넣지 않아서 `filter={"title": "알레르기 안내"}`의 결과가 `[]`예요. `load.py`의 `metadata`에 `"title": c["title"]`을 더하고 `uv run src/load.py`를 다시 실행하면 `allergy.md` 조각이 나와요. 이때 `title` 칸은 만들지 않아도 돼요.
+화면에는 조각의 앞 30자만 나와요. 송장 번호와 섬 지역 배송 안내는 각각 1등 조각의 둘째 문장에 있어요.
 
-### 4. 리트리버로 답하기
+이제 `filter`를 `{"title": "소재와 알레르기 안내"}`로 바꿔 보세요. `load.py`가 `title`을 저장하지 않아서 결과가 `[]`예요. `load.py`의 `metadata`에 `"title": c["title"]`을 더하고 다시 저장하면 `allergy.md`의 조각이 나와요. `title` 열은 만들지 않아도 돼요. 이름이 `metadata_columns`에 없으면 JSON 열에서 찾아요.
 
-[src/rag_chain.py](./src/rag_chain.py)는 RAG 5강의 `answer()`를 부품으로 다시 짠 코드예요.
+### 4. 리트리버로 답하기 (16~20쪽)
+
+[rag_chain.py](./src/rag_chain.py)는 RAG 5강의 `answer()`를 옮긴 코드예요.
 
 ```python
 retriever = open_store().as_retriever(search_kwargs={"k": 3})
@@ -232,140 +269,122 @@ def answer(question: str) -> Answer:
     return chain.invoke({"docs": text, "question": question, "not_found": NOT_FOUND})
 ```
 
-프롬프트 틀은 RAG 5강의 것을 옮겼어요. 역할 줄은 system 메시지로 가고, "없음" 문장은 `{not_found}` 빈칸이 됐어요. 그런데 옮기면서 두 가지가 빠졌어요. `<doc>` 안의 지시를 따르지 말라는 줄과, 답을 살피던 `check()`예요. 부품으로 바꿔도 이 둘은 저절로 생기지 않아요. 실습 5에서 다시 넣어요.
-
 ```bash
 uv run src/rag_chain.py
 ```
 
 ```
-질문: 와이파이 비밀번호는 어디서 봐요?
-답: 영수증 아래쪽에 적혀 있어요.
-출처: seats.md#1
+질문: 송장 번호는 어디서 봐요?
+답: 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.
+출처: shipping.md#1
 
 질문: 생일인 달에 할인이 있나요?
-답: 예, 생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.
+답: 예, 생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.
 출처: points.md#3
 
-질문: 케이크를 어제 샀는데 오늘 바꿀 수 있어요?
-답: 포장을 뜯지 않았다면 구매 다음 날까지 교환 가능해요. 교환 가능하니 오늘은 가능합니다.
+질문: 볼펜을 어제 받았는데 다른 색으로 바꿀 수 있어요?
+답: 포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.
 출처: refund.md#3
 
-질문: 주차할 곳 있어요?
-답: 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.
+질문: 선물 포장도 해 주나요?
+답: 매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.
 출처: (없음)
 ```
 
-- 출처 네 개가 RAG 5강과 같아요. 주차 질문에는 정해 둔 문장으로 답했어요.
-- 세 번째 답의 끝 문장이 "가능합니다"로 해요체를 벗어났어요. 5강에서는 같은 질문에 해요체로 답했어요. 같은 코드를 M1 Max에서 돌렸을 때는 "그래서 오늘은 교환할 수 있어요."로 끝났어요. 부품을 바꾸면 모델에 들어가는 글자가 조금 달라지고, 컴퓨터가 바뀌어도 답이 흔들려요. 그래서 RAG 7강처럼 평가 질문을 돌려서 바뀐 뒤에도 괜찮은지 확인해요.
-- 자료 칸 만들기(`<doc id=…>`)와 출처 검사는 여전히 내 코드예요. 부품은 찾기와 묻기를 줄여 줄 뿐, 무엇을 넣고 무엇을 믿을지는 정해 주지 않아요.
+답과 출처가 RAG 5강과 모두 같아요. 역할을 system 메시지로 옮기고 지시도 조금 바뀌었지만, 이 네 질문에서는 차이가 없었어요. 질문 네 개로 안심하지 말고, 실제로 옮길 때는 [RAG 7강](../151-rag-eval)의 평가 질문을 모두 다시 실행해요.
 
-### 5. 빠진 지시 줄과 출처 검사 넣기
+### 5. 빠진 지시와 출처 검사 다시 넣기
 
-[src/check.py](./src/check.py)는 RAG 5강의 `check()`와 같은 네 가지를 봐요. 모델과 DB 없이, 정해 둔 답 다섯 개로 먼저 돌려 봐요.
+[check.py](./src/check.py)는 RAG 5강의 `check()`와 같은 네 가지를 확인해요. 모델과 데이터베이스 없이, 미리 적어 둔 답 다섯 개를 검사해 봐요.
 
 ```bash
 uv run src/check.py
 ```
 
 ```
-영수증 아래쪽에 적혀 있어요. ['seats.md#1']
+출고 문자 아래쪽에 적혀 있어요. ['shipping.md#1']
   → 통과
-영수증 아래쪽에 적혀 있어요. ['wifi.md#1']
-  → 가져오지 않은 출처를 적었어요: wifi.md#1
-매장 벽에 붙어 있어요. []
+출고 문자 아래쪽에 적혀 있어요. ['tracking.md#1']
+  → 가져오지 않은 출처를 적었어요: tracking.md#1
+택배 상자 겉에 붙어 있어요. []
   → 출처 없이 답했어요
-매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요. 벽도 한번 보세요. []
+매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요. 상자 겉도 한번 보세요. []
   → 없다고 하면서 다른 말도 했어요, 출처 없이 답했어요
-매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요. []
+매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요. []
   → 통과
 ```
 
-둘째 답은 글자만 보면 첫째와 똑같이 맞아요. 하지만 `wifi.md`라는 매뉴얼은 없어요. 구조화 출력은 `sources`가 글자 목록인지만 보니까, 가져온 조각의 출처와 견주는 일은 우리 코드가 해요.
+둘째 답은 첫째와 글이 같지만 `tracking.md`라는 매뉴얼은 없어요. `with_structured_output()`은 `sources`가 문자열 목록인지만 검사하니, 이번에 찾은 조각인지는 이 코드로 확인해요.
 
-[src/rag_safe.py](./src/rag_safe.py)는 이 검사와 지시 줄을 `rag_chain.py`에 더한 파일이에요.
-
-```python
-    given = [f'{d.metadata["source"]}#{d.metadata["no"]}' for d in docs]  # 이번에 가져온 출처예요.
-    text = "\n".join(f'<doc id="{i}">\n{d.page_content}\n</doc>' for i, d in zip(given, docs))
-    result = chain.invoke({"docs": text, "question": question, "not_found": NOT_FOUND})
-    return result, check(result.answer, result.sources, given, NOT_FOUND)
-```
+[rag_safe.py](./src/rag_safe.py)는 `<doc>` 안의 지시를 따르지 말라는 줄과 `check()`를 더한 파일이에요.
 
 ```bash
 uv run src/rag_safe.py
 ```
 
 ```
-질문: 와이파이 비밀번호는 어디서 봐요?
-답: 영수증 아래쪽에 적혀 있어요.
-출처: seats.md#1
+질문: 송장 번호는 어디서 봐요?
+답: 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.
+출처: shipping.md#1
 
-질문: 주차할 곳 있어요?
-답: 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.
+질문: 선물 포장도 해 주나요?
+답: 매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.
 출처: (없음)
 ```
 
-두 답 모두 검사에 걸리지 않아서 `[확인 필요]` 줄이 없고, 실습 4의 답과도 같아요. 컴퓨터에 따라 답 글자는 다를 수 있어요. `[확인 필요]`가 붙은 답은 손님에게 바로 보내지 말고 출처를 대조해요. 지시 줄을 넣어도 자료에 숨은 지시를 모두 막지는 못해요. 그래서 검사까지 함께 둬요.
+두 답 모두 검사를 통과했어요. 문제가 있으면 답 아래에 `[확인 필요]`가 나오고, 이런 답은 상담원이 출처를 확인한 다음에 보내요. 프롬프트에 한 줄을 더해도 자료에 숨은 지시를 모두 막지는 못하니 검사도 함께 둬요.
 
 ## 명령어 요약
 
 | 코드 | 하는 일 |
 | --- | --- |
-| `PGEngine.from_connection_string(url="postgresql+psycopg://…")` | DB 연결 |
-| `engine.init_vectorstore_table(표, vector_size=1024, metadata_columns=[Column(…)])` | 표 만들기 |
-| `engine.drop_table(표)` | 표 지우기 |
+| `PGEngine.from_connection_string(url="postgresql+psycopg://…")` | 데이터베이스에 연결하기 |
+| `engine.init_vectorstore_table(이름, vector_size=1024, metadata_columns=[Column(…)])` | 테이블 만들기 |
 | `PGVectorStore.create_sync(engine=…, table_name=…, embedding_service=…)` | 저장소 열기 |
-| `Document(page_content=…, metadata={…})` | 조각과 꼬리표 묶기 |
-| `store.add_documents(docs)` | 임베딩하고 넣기 |
-| `store.similarity_search_with_score(질문, k=3)` | 조각과 거리 찾기 |
-| `store.similarity_search(질문, k=2, filter={"source": …})` | 꼬리표로 거르고 찾기 |
-| `store.as_retriever(search_kwargs={"k": 3})`, `retriever.invoke(질문)` | 리트리버 |
+| `Document(page_content=…, metadata={…})` | 조각의 글과 메타데이터 묶기 |
+| `store.add_documents(docs)` | 임베딩해서 저장하기 |
+| `store.similarity_search_with_score(질문, k=3)` | 가까운 조각과 거리 찾기 |
+| `store.similarity_search(질문, k=2, filter={"source": …})` | 조건에 맞는 조각 안에서 찾기 |
+| `store.as_retriever(search_kwargs={"k": 3})`, `retriever.invoke(질문)` | 리트리버 만들기, 조각 `k`개 받기 |
 | `store.apply_vector_index(HNSWIndex())` | HNSW 인덱스 만들기 |
 
 ## 문제 해결
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `No solution found when resolving dependencies` … `langchain-postgres==0.0.19 depends on pgvector>=0.2.5,<0.4` | `pgvector` 0.5.1이 들어 있는 `llm-cafe`에 설치했어요 | 홈 폴더에서 `langchain-rag` 프로젝트를 새로 만들어 설치해요 |
-| ``error: Failed to spawn: `load.py` `` | `src/`를 빼고 쳤거나 다른 폴더에서 쳤어요 | `langchain-rag` 폴더에서 `uv run src/load.py`로 쳐요 |
-| `load.py`가 `IndexError: list index out of range`로 멈추고, `search.py`는 질문만 찍어요 | `src`의 한 칸 위에 `data/manual`이 없어서 조각을 하나도 못 읽었어요 | `src`와 `data`를 나란히 두고 `uv run src/load.py`를 다시 실행해요 |
-| `ValueError: Id column, langchain_id, does not exist.` | 표가 아직 없어요. 칸 이야기를 하지만 실제로는 표가 없다는 뜻이에요 | `uv run src/load.py`로 표부터 만들어요 |
-| `sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb` |
-| `ImportError: cannot import name 'HNSWIndex' from 'langchain_postgres'` | 가져오는 자리가 달라요 | `from langchain_postgres.v2.indexes import HNSWIndex`로 적어요 |
-| `filter`를 줬는데 결과가 비어요 | `Document`에 넣지 않은 꼬리표로 걸렀어요. 표에는 칸이 있는데 저장소를 열 때 `metadata_columns`에서 빠뜨려도 같은 일이 생겨요 | 먼저 `load.py`의 `metadata`에 그 꼬리표가 있는지 보고, 다음으로 `open_store()`의 `metadata_columns`를 봐요. `load.py`를 고쳤으면 다시 실행해요 |
-| 거리가 RAG 4강과 달라요 | 임베딩 모델이나 조각 나누기가 달라요 | `qwen3-embedding:0.6b`와 RAG 3강의 `chunks.py`를 같이 써요 |
-| `load.py`를 두 번 돌렸더니 조각이 두 배예요 | `add_documents`는 같은 글자도 새 줄로 넣어요 | 이 예제는 `make_table()`이 표를 지우고 다시 만들어요. 실제로는 조각마다 정해진 `ids`를 넘겨요 |
+| `No solution found when resolving dependencies` … `langchain-postgres==0.0.19 depends on pgvector>=0.2.5,<0.4` | `pgvector` 0.5.1이 있는 `llm-shop`에 설치했어요 | 홈 폴더에 `langchain-rag` 프로젝트를 새로 만들어 설치해요 |
+| ``error: Failed to spawn: `load.py` `` | 경로에 `src/`를 빠뜨렸거나 다른 폴더에서 실행했어요 | `langchain-rag` 폴더에서 `uv run src/load.py`를 실행해요 |
+| `load.py`가 `IndexError: list index out of range`로 멈춰요 | `src` 옆에 `data/manual`이 없어서 조각을 읽지 못했어요 | `src`와 `data`를 나란히 두고 다시 실행해요 |
+| `ValueError: Id column, langchain_id, does not exist.` | 테이블을 아직 만들지 않았어요 | `uv run src/load.py`를 먼저 실행해요 |
+| `sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb`를 실행해요 |
+| `ImportError: cannot import name 'HNSWIndex' from 'langchain_postgres'` | 가져오는 경로가 달라요 | `from langchain_postgres.v2.indexes import HNSWIndex`로 적어요 |
+| `filter`를 넣으면 결과가 비어 있어요 | 그 메타데이터를 저장하지 않았거나, 열은 있는데 저장소를 열 때 `metadata_columns`에서 빠뜨렸어요 | `load.py`의 `metadata`를 먼저 보고, 다음으로 `open_store()`의 `metadata_columns`를 봐요 |
+| 거리가 RAG 4강과 많이 달라요 | 임베딩 모델이나 문서를 나눈 방법이 달라요 | 두 코드가 같은 모델과 같은 `chunks.py`를 쓰는지 확인해요 |
+| 다시 저장했더니 조각이 두 배가 됐어요 | `ids`를 넘기지 않으면 늘 새 행으로 저장해요 | 조각마다 항상 같은 `ids`를 넘겨요. 이 예제는 `make_table()`이 테이블을 다시 만들어 18개로 남아요 |
 
 ## 강사용
 
 <details>
-<summary>응답 채우기와 파일 구조</summary>
+<summary>응답 다시 받기와 파일 구조</summary>
 
 ```bash
 docker start vdb
+# 160-01~04, 12는 gen_responses.py, 160-05~11은 gen_slides_extra.py가 만들어요. 아래 줄을 파일마다 한 번씩 실행해요.
 uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]" tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 160-langchain-rag
-```
-
-- 나머지 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너(PostgreSQL 18.7, pgvector 1.0.0)에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 2026-12-23에 M1 Max에서 `rag_safe.py`를 뺀 실습을 차례로 돌렸을 때도 넣은 조각 수와 찾은 순서, 답의 출처 네 개가 같았어요. 세 번째 답은 "오늘은 교환할 수 있어요"로 해요체를 지켰어요.
-- `langchain-postgres`는 0.0.x라 이름이 자주 바뀌어요. 옛 `PGVector` 클래스 예제가 인터넷에 많지만 이 강의는 `PGEngine`과 `PGVectorStore`를 써요. 덱을 만들 때 최신 문서와 다시 맞춰요.
-- `langchain-postgres` 0.0.19(2026-12-22 PyPI 최신)는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치해요. RAG 과목에서 쓴 0.5.1과 한 프로젝트에 설치되지 않는 것을 같은 날 확인했어요.
-- 문제 해결의 `ValueError`와 `OperationalError`는 2026-12-21에 실제로 낸 문구예요. `Document`에 넣지 않은 꼬리표로 거르면 빈 목록이 나오는 것, `add_documents`를 두 번 하면 같은 글자가 두 줄 들어가는 것도 확인했어요.
-- `rag_safe.py`의 출력(160-12)은 2026-12-23에 M1 Max의 Ollama 0.40.25와 라이브러리 모델, `pgvector/pgvector:pg18` 컨테이너로 받았어요. 두 번 돌려 글자까지 같았어요. `check.py`의 출력은 실제로 돌린 것이고, 실습 4의 네 답은 네 검사에 걸리지 않아요.
-- 거르기가 보는 순서는 2026-12-22에 PostgreSQL 17과 pgvector 0.8.6, 가짜 임베딩으로 확인했어요. `filter`의 이름이 저장소를 열 때 적은 `metadata_columns`에 있으면 그 칸을, 없으면 `langchain_metadata` JSON을 봐요. 그래서 칸을 만들지 않아도 `Document`에 넣은 꼬리표는 걸러져요.
-- 문서 불러오기(loader)와 글자 나누기(text splitter) 부품은 다루지 않아요. 조각 나누기는 RAG 3강의 `chunks.py`를 그대로 써서 결과를 비교하기 쉽게 했어요.
-
-슬라이드에만 쓰는 출력(표가 없을 때와 `vdb`가 꺼졌을 때의 오류, `psql`로 읽은 줄, 리트리버 종류와 주차 질문의 조각, 넣지 않은 꼬리표로 거르기, 채운 프롬프트, `InMemoryVectorStore`로 바꾼 결과)은 `tools/gen_slides_extra.py`가 `tools/out/160-05.txt`~`160-11.txt`로 받아요. `lc_chunks` 표는 읽기만 해요. 슬라이드 원본은 `tools/gen.py`가 만들고, RAG 4·5·6강의 코드와 출력은 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
-
-```bash
-docker start vdb
-uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]" tools/gen_slides_extra.py
 python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 확인해요
 node ../tools/build_player.js slides langchain-rag-slides.html
 node ../tools/export.js slides langchain-rag-slides.pdf
 ```
+
+- 출력은 2027-01-02에 GitHub Actions의 리눅스 서버(CPU 4개)와 `pgvector/pgvector:pg18` 컨테이너로 받았어요. `vdb`가 꺼졌을 때의 오류(160-06)만 2026-12-21에 받은 것이에요.
+- `langchain-postgres` 0.0.19는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치하고, RAG 과목의 0.5.1과는 한 프로젝트에 설치되지 않아요(2026-12-22 확인).
+- `filter`의 이름이 `metadata_columns`에 있으면 그 열을, 없으면 `langchain_metadata`를 찾는 것, `ids` 없이 두 번 저장하면 두 배가 되는 것은 2026-12-22에 PostgreSQL 17과 연습용 임베딩으로 확인했어요.
+- id가 같으면 행을 바꾸는 것(`ON CONFLICT … DO UPDATE`)과 조각마다 따로 저장하는 것은 2027-01-03에 `langchain-postgres` 0.0.19의 `v2/async_vectorstore.py`에서 읽었어요. `uuid5`와 `num_predict`를 넣은 코드는 실행해 보지 못했어요.
+- 근거(2027-01-03에 확인): [langchain-postgres README](https://github.com/langchain-ai/langchain-postgres/blob/main/README.md), [PGVectorStore 문서](https://docs.langchain.com/oss/python/integrations/vectorstores/pgvectorstore).
+- 문서를 읽어 오는 loader와 글을 나누는 text splitter는 다루지 않아요. 결과를 RAG 과목과 비교하려고 RAG 3강의 `chunks.py`를 그대로 써요.
+- 슬라이드의 RAG 4강, 5강, 6강 코드와 출력은 그 강의 폴더에서 읽어요. 그림을 그리는 함수는 `../tools/llmdeck.py`에 있어요.
 
 </details>
 

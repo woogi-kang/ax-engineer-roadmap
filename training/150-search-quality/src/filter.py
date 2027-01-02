@@ -3,7 +3,7 @@ from pgvector.psycopg import register_vector
 
 from hybrid import DSN, vector_search
 
-question = "케이크 괜찮을까요?"
+question = "필기구 괜찮을까요?"
 
 with psycopg.connect(DSN) as conn:
     register_vector(conn)

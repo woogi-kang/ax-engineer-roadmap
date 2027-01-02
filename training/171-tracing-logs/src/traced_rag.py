@@ -75,7 +75,7 @@ def parse(text: str) -> Answer:
 if __name__ == "__main__":
     with psycopg.connect(DSN) as conn:
         register_vector(conn)
-        for question in ["와이파이 비밀번호는 어디서 봐요?", "주차할 곳 있어요?"]:
+        for question in ["송장 번호는 어디서 봐요?", "선물 포장도 해 주나요?"]:
             print(f"== {question}")
             print(json.dumps(answer(conn, question), ensure_ascii=False))
             print()

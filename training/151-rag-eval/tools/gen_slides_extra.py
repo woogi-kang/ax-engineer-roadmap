@@ -37,11 +37,11 @@ def capture(fn):
     return buf.getvalue()
 
 
-# 151-04: 손님 말투와 매뉴얼 말투로 물었을 때 정답 조각까지의 거리와 1등
+# 151-04: 고객 말투와 매뉴얼 말투로 물었을 때 정답 조각까지의 거리와 1등
 PAIRS = [
-    ("seats.md#1", "와이파이 비번 어디 있어요?", "와이파이 비밀번호는 어디에 적혀 있어요?"),
-    ("points.md#1", "도장 몇 개 모으면 공짜예요?", "도장 열 개를 모으면 아메리카노가 무료인가요?"),
-    ("points.md#3", "생일 혜택 있어요?", "생일이 있는 달에 케이크 할인이 있나요?"),
+    ("shipping.md#1", "택배 조회 번호 어디 있어요?", "송장 번호는 어디에 적혀 있어요?"),
+    ("points.md#1", "포인트 얼마부터 쓸 수 있어요?", "적립금이 얼마 넘게 모이면 다음 주문에서 쓸 수 있나요?"),
+    ("points.md#3", "생일 혜택 있어요?", "생일이 있는 달에 할인 쿠폰이 있나요?"),
 ]
 
 with psycopg.connect(DSN) as conn:
@@ -50,7 +50,7 @@ with psycopg.connect(DSN) as conn:
     def phrasing():
         for gold, customer, manual in PAIRS:
             source, no = gold.split("#")
-            for label, question in (("손님 말투", customer), ("매뉴얼 말투", manual)):
+            for label, question in (("고객 말투", customer), ("매뉴얼 말투", manual)):
                 q = Vector(ollama.embed(model=EMBED_MODEL, input=question).embeddings[0])
                 dist = conn.execute("SELECT embedding <=> %s FROM chunks WHERE source = %s AND no = %s",
                                     (q, source, int(no))).fetchone()[0]

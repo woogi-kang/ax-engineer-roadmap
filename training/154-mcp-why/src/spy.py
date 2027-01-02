@@ -16,7 +16,7 @@ async def main() -> None:
     server = StdioServerParameters(command="sh", args=["-c", SPY])
     async with Client(server) as client:
         await client.list_tools()
-        await client.call_tool("get_price", {"menu": "라떼"})
+        await client.call_tool("get_price", {"product": "스프링노트"})
     for line in open("wire.log", encoding="utf-8"):
         print(line.rstrip())
 

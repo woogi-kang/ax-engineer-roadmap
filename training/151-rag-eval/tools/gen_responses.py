@@ -20,7 +20,7 @@ OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
 OLD = "- 답에 쓴 자료의 id를 sources에 모두 적어요.\n"
-NEW = "- 답에 쓴 자료의 id를 sources에 모두 적어요. answer에는 손님에게 할 말만 쓰고 id는 적지 않아요.\n"
+NEW = "- 답에 쓴 자료의 id를 sources에 모두 적어요. answer에는 고객에게 할 말만 쓰고 id는 적지 않아요.\n"
 
 
 def save(case_id: str, text: str) -> None:

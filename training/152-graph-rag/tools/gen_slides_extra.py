@@ -5,7 +5,7 @@ README 1번의 neo4j 컨테이너(graph)를 켜고, gen_responses.py로 그래�
     python3 tools/gen_slides_extra.py
 
 결과는 tools/out/152-08.txt ~ 152-13.txt에 저장돼요. 모델은 부르지 않아요.
-그래프에 들어 있는 메뉴와 재료는 읽기만 해요. CREATE와 MERGE 비교(152-09)는 연습용 라벨 Practice로 만들고,
+그래프에 들어 있는 상품과 소재는 읽기만 해요. CREATE와 MERGE 비교(152-09)는 연습용 라벨 Practice로 만들고,
 끝나면 Practice 노드만 지워요.
 """
 
@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "out"
-SHELL = ["docker", "exec", "-i", "graph", "cypher-shell", "-u", "neo4j", "-p", "cafe12345"]
+SHELL = ["docker", "exec", "-i", "graph", "cypher-shell", "-u", "neo4j", "-p", "shop12345"]
 
 
 def save(case_id, text):
@@ -27,25 +27,25 @@ def run(args, stdin=""):
 
 
 # 152-08: 그래프에 든 사실 모두와 출처
-save("152-08", run(SHELL, """MATCH (m:Menu)-[r]->(i:Ingredient)
-RETURN m.name AS menu, type(r) AS rel, i.name AS ingredient, r.source AS source
-ORDER BY source, rel, menu, ingredient;"""))
+save("152-08", run(SHELL, """MATCH (m:Product)-[r]->(i:Material)
+RETURN m.name AS product, type(r) AS rel, i.name AS material, r.source AS source
+ORDER BY source, rel, product, material;"""))
 
 # 152-09: CREATE를 두 번 하면 점이 둘, MERGE를 두 번 하면 점이 하나
 run(SHELL, "MATCH (n:Practice) DETACH DELETE n;")
 lines = []
 for verb in ("CREATE", "MERGE"):
-    stmt = f"{verb} (:Practice {{name: '우유'}});\n{verb} (:Practice {{name: '우유'}});\nMATCH (n:Practice {{name: '우유'}}) RETURN count(n) AS nodes;"
+    stmt = f"{verb} (:Practice {{name: '니켈'}});\n{verb} (:Practice {{name: '니켈'}});\nMATCH (n:Practice {{name: '니켈'}}) RETURN count(n) AS nodes;"
     lines.append(f"== {verb} 두 번 ==")
     lines.append(run(SHELL, stmt))
     run(SHELL, "MATCH (n:Practice) DETACH DELETE n;")
 save("152-09", "\n".join(lines))
 
-# 152-10: 치즈 케이크에서 나가는 선
-save("152-10", run(SHELL, "MATCH (:Menu {name: '치즈 케이크'})-[r]->(i:Ingredient)\nRETURN type(r) AS rel, i.name AS ingredient;"))
+# 152-10: 스탬프에서 나가는 선
+save("152-10", run(SHELL, "MATCH (:Product {name: '스탬프'})-[r]->(i:Material)\nRETURN type(r) AS rel, i.name AS material;"))
 
 # 152-11: 관계 이름을 소문자로 쓰면 (줄이 없어서 verbose 형식으로 0 rows를 보여요)
-save("152-11", run(SHELL + ["--format", "verbose"], "MATCH (m:Menu)-[:contains]->(i:Ingredient)\nRETURN m.name AS menu;"))
+save("152-11", run(SHELL + ["--format", "verbose"], "MATCH (m:Product)-[:contains]->(i:Material)\nRETURN m.name AS product;"))
 
 # 152-12: 7474번 주소에 물으면 돌아오는 정보
 save("152-12", run(["curl", "-s", "http://localhost:7474"]))

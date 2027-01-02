@@ -1,6 +1,6 @@
-temperature 0 · 1번째: 바닐리아
-temperature 0 · 2번째: 바닐리아
-temperature 0 · 3번째: 바닐리아
-temperature 1.2 · 1번째: 자몽시원
-temperature 1.2 · 2번째: 바나나 브라운지
-temperature 1.2 · 3번째: 라벤더 민트
+temperature 0 · 1번째: 스마일버킷
+temperature 0 · 2번째: 스마일버킷
+temperature 0 · 3번째: 스마일버킷
+temperature 1.2 · 1번째: 시선을 사로잡는 그림자
+temperature 1.2 · 2번째: 사랑의 풍선
+temperature 1.2 · 3번째: 즐거운 토요일

@@ -35,11 +35,11 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "결과만 보고 알 수 없는 것",
       "start": "blind"
     },
     "p2": {
-      "description": "실행 기록",
+      "description": "실행 기록 모으기",
       "start": "tracer"
     },
     "p3": {
@@ -47,11 +47,11 @@
       "start": "env"
     },
     "p4": {
-      "description": "평가",
+      "description": "데이터셋으로 채점하기",
       "start": "dataset"
     },
     "p5": {
-      "description": "LangSmith로 평가",
+      "description": "LangSmith로 평가하기",
       "start": "ls_eval"
     },
     "p6": {
@@ -59,7 +59,7 @@
       "start": "pii_where"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "고치고 다시 재기",
       "start": "again"
     },
     "intro": {

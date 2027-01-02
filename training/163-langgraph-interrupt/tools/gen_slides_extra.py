@@ -31,7 +31,7 @@ from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.checkpoint.postgres import PostgresSaver  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
-DB = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DB = "postgresql://postgres:shop1234@localhost:5432/postgres"
 
 
 def need(case_id: str) -> bool:
@@ -74,7 +74,7 @@ def main() -> None:
     if need("163-07") or need("163-08"):
         graph = build(InMemorySaver())
         config = {"configurable": {"thread_id": "review-1"}}
-        result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)
+        result = graph.invoke({"review": "주문하고 일주일을 기다렸어요."}, config)
         save("163-07", repr(result["__interrupt__"]))
         saved = graph.get_state(config)
         save("163-08", f"values: {saved.values}\nnext: {saved.next}")
@@ -94,7 +94,7 @@ def main() -> None:
     # 163-11: DB에 닿지 않을 때 (5433번에는 아무 서버도 없어요)
     if need("163-11"):
         try:
-            with PostgresSaver.from_conn_string("postgresql://postgres:cafe1234@localhost:5433/postgres") as saver:
+            with PostgresSaver.from_conn_string("postgresql://postgres:shop1234@localhost:5433/postgres") as saver:
                 saver.setup()
         except Exception as error:  # noqa: BLE001
             save("163-11", last_lines(error))

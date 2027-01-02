@@ -1,6 +1,6 @@
 # LangChain과 LangGraph 7강 · LangSmith로 추적하고 평가하기
 
-> 에이전트와 그래프는 안에서 모델을 몇 번 부르고, 어느 노드에서 시간이 걸리고, 토큰을 얼마나 썼는지 겉으로 보이지 않아요. LangSmith는 이 실행 기록(trace)을 모아 보여 주고, 질문 모음(데이터셋)으로 평가를 돌려 주는 서비스예요. LangSmith를 쓰려면 계정과 API 키가 있어야 해서, 이 강의는 같은 일을 먼저 내 컴퓨터에서 해요. 실행 기록을 나무 모양으로 찍어 보고, 5강 리뷰 그래프를 평가 함수로 채점하고, 실행 기록에서 전화번호를 가려요. 계정이 있으면 같은 코드에 환경 변수만 더해 LangSmith 화면으로 보내요.
+> 그래프가 어느 단계에서 무엇을 읽고 답했는지, 시간과 토큰을 얼마나 썼는지 기록해요. 정답을 붙인 리뷰 여덟 개로 채점하고, 기록에 남은 전화번호를 가려요. 모두 내 컴퓨터에서 먼저 해 보고, 같은 코드로 LangSmith에 보내는 방법도 배워요. LangSmith 계정은 없어도 돼요.
 
 <!-- curriculum:top -->
 
@@ -10,62 +10,141 @@
 
 <!-- /curriculum:top -->
 
-> 모델 응답 칸은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M), `langchain` 1.7.0, `langchain-ollama` 1.2.0, `langgraph` 1.3.5, `langsmith` 0.18.0으로 실제로 받은 결과예요. 같은 모델이라도 버전과 컴퓨터에 따라 답 글자는 조금씩 달라요. LangSmith 계정이 있어야 나오는 화면과 결과는 싣지 않고, 어떤 모양인지만 설명해요.
+> 모델의 답은 Ollama 0.40.25와 Qwen3 4B Instruct 2507(Q4_K_M)로 받은 결과예요. 걸린 시간과 답은 컴퓨터에 따라 달라요. LangSmith 계정이 있어야 나오는 화면과 결과는 싣지 않았어요.
 
 ## 학습 목표
 
-- 실행 기록(trace)과 그 안의 실행(run)이 나무 모양으로 이어진다는 것을 보고, 시간과 토큰이 어디서 쓰였는지 읽어요.
-- LangChain 콜백으로 실행 기록을 내 컴퓨터에 모아요.
-- 데이터셋(입력과 기대하는 답)과 평가 함수로 그래프를 채점하고, 틀린 예를 찾아요.
-- 같은 데이터셋과 평가 함수를 LangSmith `evaluate()`에 그대로 넘기는 방법을 말해요.
-- 실행 기록에 개인정보가 남는 것을 확인하고, 보내기 전에 가려요.
+- LangChain의 콜백으로 실행 기록을 모으고, 단계마다 걸린 시간과 토큰을 읽어요.
+- 실행 기록에서 느린 단계와 모델이 읽은 프롬프트를 찾아요.
+- 정답을 붙인 데이터셋과 평가 함수로 그래프를 채점하고, 프롬프트를 고친 뒤 점수를 비교해요.
+- 같은 데이터셋과 평가 함수를 LangSmith의 `evaluate()`에 넘기는 코드를 읽어요.
+- 실행 기록에 남은 전화번호를 찾고, 회사 밖으로 보내기 전에 가려요.
 
 ## 시작하기 전에
 
-| 할 일 | 강의 |
-| --- | :---: |
-| `.env`에 비밀 값을 두고 `.gitignore`로 Git에서 빼기 | 터미널과 Git 5강 |
-| 평가 질문 모음, 규칙 검사와 점수 | RAG 7강 |
+| 알아야 할 것 | 배운 강의 |
+| --- | --- |
+| 리뷰 답글 그래프(`review_graph.py`) | [5강](../162-langgraph-state) |
+| `.env`에 비밀 값을 두고 `.gitignore`에 적기 | 터미널과 Git 5강 |
+| 평가 질문 모음과 점수 | [RAG 7강](../151-rag-eval) |
 | 클래스와 상속 | 파이썬 15강 |
-| 리뷰 답글 그래프(`review_graph.py`), `stream` | 5강 |
+
+6강까지 쓴 `langchain-agent` 폴더에서 계속해요. 이 강의 폴더의 [src](./src)에 있는 파이썬 파일 열 개를 그 폴더에 복사해요. `review_graph.py`는 5강과 같은 파일이라 덮어써도 돼요. 더 설치할 것은 없어요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 1 · 들어가기 | 3~5 | 결과만 보이는 그래프, LangSmith가 하는 일과 오늘 내 컴퓨터에서 할 일, 콜백 그림 |
-| 2 · 실행 기록 | 6~10 | `BaseTracer`와 `_persist_run`, `callbacks`로 넘기기와 `show()`, 좋은 리뷰와 나쁜 리뷰의 실행 나무, 모델 호출 실행 하나의 칸 |
+| 1 · 결과만 보고 알 수 없는 것 | 3~5 | 신고받은 답글, LangSmith가 하는 일, 콜백과 기록기 |
+| 2 · 실행 기록 모으기 | 6~10 | `LocalTracer`, `callbacks`로 넘기기, 좋은 리뷰와 나쁜 리뷰의 기록, 모델 호출 하나에 남는 정보 |
 | 3 · LangSmith로 보내기 | 11 | 환경 변수 네 개와 `uv run --env-file .env` |
-| 4 · 평가 | 12~15 | 데이터셋 모양, 평가 함수 둘, 내 컴퓨터에서 채점, 틀린 예 두 개 |
-| 5 · LangSmith로 평가 | 16~17 | `create_dataset`, `client.evaluate`, 실험을 쌓아 비교하기 |
-| 6 · 개인정보 가리기 | 18~20 | 기록에 전화번호가 남는 세 군데, `create_anonymizer`, 정규식이 못 가리는 모양 |
-| 7 · 실제 상황 | 21~22 | 섞임 예시 한 줄을 더하고 다시 채점, 회사 밖으로 보낼 것 정하기 |
-| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 4 · 데이터셋으로 채점하기 | 12~15 | 리뷰와 정답, 평가 함수 두 개, 내 컴퓨터에서 채점, 틀린 리뷰 세 개 |
+| 5 · LangSmith로 평가하기 | 16~17 | `create_dataset`, `client.evaluate`, 실험 비교 |
+| 6 · 개인정보 가리기 | 18~20 | 기록에 전화번호가 남는 곳, `create_anonymizer`, 정규식이 찾지 못하는 번호 |
+| 7 · 고치고 다시 재기 | 21~22 | 섞임 예시를 넣고 다시 채점, 회사 밖으로 보낼 기록 정하기 |
+| 정리 | 23~25 | 막힐 때 보는 표, 상황별 정리, 한 장 요약 |
 
 ## 핵심 개념
 
-- **실행 기록(trace)과 실행(run)**: `graph.invoke()` 한 번이 실행 기록 하나예요. 그 안에서 노드, 체인, 모델 호출, 파서가 각각 실행 하나가 되고, 부른 쪽 아래에 매달려 나무가 돼요. 실행마다 입력, 출력, 걸린 시간, 토큰 수가 남아요.
-- **콜백(callback)**: LangChain 부품이 시작하고 끝날 때마다 불리는 함수 모음이에요. `{"callbacks": [기록기]}`로 넘기면 안쪽 부품까지 모두 기록기를 거쳐요. LangSmith도 이 콜백으로 기록을 모아요.
-- **데이터셋과 평가 함수**: 데이터셋은 `inputs`(넣을 값)와 `outputs`(기대하는 답) 쌍의 목록이에요. 평가 함수는 실제 출력과 기대하는 답을 받아 맞으면 `True`를 돌려줘요. RAG 7강의 평가 질문 모음과 규칙 검사를 정해진 모양으로 바꾼 거예요.
+### 약속한 문자가 오지 않는다는 신고가 들어온 상황 (3쪽)
 
-| 내 컴퓨터 (이 강의) | LangSmith |
+배송이 늦었다는 리뷰를 쓴 고객이 "우리 문구" 고객센터에 연락했어요. 답글에는 문자로 안내한다고 적혀 있는데 며칠째 오지 않는다고 했어요. 답글을 찾아보니 5강의 그래프가 "출고 후 24시간 내에 바로 문자로 안내드릴게요"라고 썼어요. 쇼핑몰에서 정한 적 없는 약속이에요. 일주일을 기다렸다는 불만 리뷰를 섞임으로 분류한 것도 이상했어요.
+
+그래프를 다시 실행해도 리뷰와 분류, 답글만 나와요. 분류가 틀려서 답글도 이상해진 것인지, 답글을 쓰는 프롬프트가 잘못된 것인지는 알 수 없어요.
+
+### 배우는 내용 (4~5쪽)
+
+LangSmith는 그래프가 실행한 단계마다 입력, 출력, 시간, 토큰을 모아서 보여 주고, 정답을 붙인 데이터로 채점해 주는 서비스예요. 계정이 필요하기 때문에, 이 강의에서는 기록기와 채점 코드를 직접 만들어 내 컴퓨터에서 먼저 실행해요.
+
+```mermaid
+flowchart TB
+    G["graph.invoke()"] -->|"시작과 끝을 알림"| T["기록기"]:::hot
+    T --> L["내 컴퓨터<br/>LocalTracer"]
+    T --> S["LangSmith<br/>LangChainTracer"]:::off
+```
+
+기록기는 콜백을 받는 객체예요. 콜백은 노드나 모델 호출이 시작하고 끝날 때마다 LangChain이 호출하는 함수예요. 그래프 코드는 고치지 않고 기록기만 넘기면 돼요.
+
+### 필요한 이유 (8~9, 21쪽)
+
+리뷰 두 개를 처리한 기록이에요. 결과만 보면 둘 다 답글 하나인데, 안에서 한 일은 달라요.
+
+| 리뷰 | 모델 호출 | 전체 시간 | 가장 오래 걸린 단계 |
+| --- | ---: | ---: | --- |
+| 상담원이 친절해요! | 1번 | 5,089ms | 분류(5,083ms) |
+| 주문하고 일주일을 기다렸어요. | 2번 | 9,166ms | 답글 쓰기(7,025ms) |
+
+두 번째 리뷰를 빨리 처리하려면 분류보다 답글을 쓰는 단계를 먼저 줄여야 해요. 프롬프트를 고칠 때는 점수도 필요해요. 분류 프롬프트에 예시 한 줄을 넣고 같은 리뷰 여덟 개로 다시 쟀더니, 맞힌 분류가 6개에서 8개로 늘었어요. 점수를 재지 않았다면 고친 프롬프트가 나아졌는지 짐작만 했을 거예요.
+
+### 실행 기록 읽기 (6~10쪽)
+
+`graph.invoke()`를 한 번 호출하면 실행 기록(trace)이 하나 생겨요. 그 안에는 노드, 모델 호출, 파서처럼 단계마다 실행(run)이 하나씩 들어 있어요. 안쪽 실행은 바깥 실행에 이어져 있어서, 출력하면 들여 쓴 트리 모양으로 보여요.
+
+| 확인할 것 | 실행 기록에서 볼 곳 |
 | --- | --- |
-| `LocalTracer`로 모아 찍기 | 환경 변수만 켜면 화면에 나무로 보여요 |
-| `local_eval.py`의 `for` 반복 | `client.evaluate(target, data=…, evaluators=[…])` |
-| 결과를 터미널에서 읽기 | 실험마다 점수가 쌓이고, 두 실험을 나란히 비교해요 |
-| `create_anonymizer`로 가린 뒤 파일에 저장 | `Client(anonymizer=…)`로 가린 뒤 보내요 |
+| 느린 단계 | 같은 깊이의 실행 가운데 시간이 가장 긴 것 |
+| 모델을 호출한 횟수 | 종류가 `llm`인 실행의 수 |
+| 모델이 읽은 프롬프트 | 그 실행의 `inputs` |
+| 비용 | 입력과 출력 토큰의 수 |
 
-### 더 깊이 보기
+신고받은 답글은 `apologize` 안에 있는 모델 호출의 `inputs`부터 읽어요. 프롬프트에 "고칠 점 하나를 약속하는 답글을 써 주세요"라고 적혀 있고, 쇼핑몰이 지킬 수 있는 약속이 무엇인지는 적혀 있지 않아요. 분류가 맞았더라도 모델이 약속을 지어낼 수 있는 프롬프트예요.
 
-[AX 서비스 운영](https://axroadmap.com/ax/operations/) 글에서는 추적 기록에서 오류와 비용을 비교하고, 자동화를 멈추거나 되돌릴 기준을 정해요.
+시간은 한 번만 재고 판단하지 않아요. 같은 리뷰를 두 번 보냈더니 모델 호출에 처음에는 5,083ms, 나중에는 2,082ms가 걸렸어요. 모델을 준비하거나 다른 요청이 끝나기를 기다린 시간도 기록에 들어가기 때문이에요.
+
+### 데이터셋으로 채점하기 (12~17쪽)
+
+데이터셋은 그래프에 넣을 값(`inputs`)과 정답(`outputs`)을 묶은 목록이에요. 평가 함수는 그래프의 출력과 정답을 받아서 맞으면 `True`를 반환해요. 이 강의에서는 분류가 맞는지 확인하는 `label_match`와, 답글이 해요체인지 확인하는 `polite_reply`를 써요.
+
+평가 함수는 적어 둔 것만 확인해요. "가격을 조금 더 공정하게 조정해 드리겠습니다"라는 답글은 말투에서 틀렸지만, 같은 약속을 해요체로 썼다면 통과했을 거예요.
+
+같은 데이터셋과 평가 함수를 LangSmith의 `client.evaluate()`에 넘기면, 채점한 결과가 실험이라는 이름으로 하나씩 쌓여요. 고치기 전과 후의 실험을 나란히 놓고 리뷰마다 점수를 비교해요.
+
+### 전화번호를 가리고 보내기 (18~20, 22쪽)
+
+실행 기록에는 고객이 쓴 글과 모델의 답이 그대로 남아요. 전화번호를 적은 예약 문의 하나를 기록했더니 번호가 세 번 나왔어요. 고객의 글에 한 번, 모델의 답에 두 번이에요.
+
+| 보내는 방법 | 고객의 글 | 시간, 모델 이름, 토큰 |
+| --- | --- | --- |
+| 환경 변수만 켜기 | 전화번호까지 그대로 보내요 | 보내요 |
+| `Client(anonymizer=…)`로 기록기 만들기 | 정규식에 맞는 번호만 가려서 보내요 | 보내요 |
+| `LANGSMITH_HIDE_INPUTS`, `LANGSMITH_HIDE_OUTPUTS` 켜기 | 입력과 출력을 모두 빼요 | 보내요 |
+| `LocalTracer`만 쓰기 | 내 컴퓨터에만 저장해요 | 보내지 않아요 |
+
+### 실무에서 쓰는 방식
+
+| 연습 코드 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
+| --- | --- | --- | --- |
+| 전화번호만 가리기 | 이메일, 주소, 이름까지 가릴 항목 정하기 | 가리지 않은 개인정보가 회사 밖에 저장돼요 | `pii_trace.py`의 번호를 `010 1234 5678`로 바꾸고 저장된 파일을 열어 보세요 |
+| 기록을 모두 보내기 | 요청 가운데 일부의 기록만 보내기 | 요청이 늘어난 만큼 보내고 저장할 기록도 늘어요 | 계정이 있으면 `LANGSMITH_TRACING_SAMPLING_RATE=0.5`로 정하고 기록 수를 세어 보세요 |
+| 직접 만든 리뷰 여덟 개로 채점하기 | 신고받은 실제 리뷰에서 개인정보를 지우고 데이터셋에 추가하기 | 점수는 만점인데 실제 리뷰는 계속 틀려요 | 모델이 틀리는 리뷰를 하나 찾아 `dataset.py`에 추가해 보세요 |
+| 생각날 때 채점하기 | 프롬프트를 고친 PR마다 자동으로 채점하기 | 채점을 잊으면 나빠진 프롬프트가 배포돼요 | `local_eval.py`에서 점수가 기준보다 낮으면 `sys.exit(1)`로 끝내 보세요 |
+
+기록의 일부만 보내는 비율은 [`LANGSMITH_TRACING_SAMPLING_RATE`에 0부터 1 사이로 적어요](https://docs.langchain.com/langsmith/sample-traces). 0.1이면 열 건 가운데 한 건쯤 남기 때문에, 신고받은 요청의 기록이 없을 수도 있어요. 평소에는 일부만 남기고, 문제를 찾는 동안에는 비율을 올려요.
+
+`create_anonymizer`는 기본으로 [열 단계 안쪽까지만 확인해요](https://docs.langchain.com/langsmith/mask-inputs-outputs). 그보다 깊이 들어 있는 글은 가리지 않으니, 상태에 목록이나 딕셔너리가 여러 겹이면 가린 결과를 직접 열어 확인해요. 자동 채점은 [LLM 운영 3강](../172-eval-ci)에서, 개인정보를 모델에도 보내지 않는 방법은 [LLM 운영 4강](../173-guardrails)에서 배워요.
+
+### 장단점
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| 직접 만든 `LocalTracer` | 계정이 필요 없고, 기록이 내 컴퓨터에만 남아요 | 검색, 비교, 공유 기능을 직접 만들어야 해요 |
+| LangSmith | 환경 변수만 추가하면 되고, 기록과 채점 결과를 팀이 함께 봐요 | 고객의 글이 회사 밖에 저장되고, 사용량에 따라 요금이 들 수 있어요 |
+| OpenTelemetry([LLM 운영 2강](../171-tracing-logs)) | 모델 호출과 함께 DB, 웹 서버의 시간도 재요 | 무엇을 기록할지 코드에 직접 적고, 기록을 볼 화면도 따로 준비해요 |
+
+### 선택 기준
+
+- 개발하면서 한두 번 확인할 때는 `LocalTracer`처럼 터미널에 출력해도 충분해요.
+- LangChain과 LangGraph로 만든 서비스를 여러 사람이 고치고, 기록을 회사 밖에 저장해도 되면 LangSmith를 검토해요.
+- 고객의 글을 회사 밖으로 보낼 수 없으면 내 컴퓨터나 회사 서버에만 기록을 저장해요.
+- 모델보다 DB나 다른 서버가 느린 것 같으면 OpenTelemetry로 요청 전체를 재요.
+
+운영하면서 오류와 비용을 비교하고 되돌릴 기준을 정하는 방법은 [AX 서비스 운영](https://axroadmap.com/ax/operations/) 글에서 다뤄요.
 
 ## 실습
 
-6강까지 쓰던 `langchain-agent` 폴더에서 이어 해요. 이 강의 폴더의 [src](./src)에 든 파이썬 파일 열 개를 그 폴더에 바로 넣고, 명령도 모두 거기서 쳐요. `review_graph.py`는 5강과 같아서 덮어써도 돼요. 더 설치할 것은 없어요.
+### 1. 실행 기록 모으기 (6~10쪽)
 
-### 1. 실행 기록 모으기
-
-[src/tracing.py](./src/tracing.py)의 `LocalTracer`는 LangChain의 `BaseTracer`를 상속해서, 맨 바깥 실행이 끝날 때마다 기록을 목록에 모아요.
+[src/tracing.py](./src/tracing.py)의 `LocalTracer`는 LangChain의 `BaseTracer`를 상속해요. `graph.invoke()`가 끝날 때마다 `_persist_run`이 호출되고, 기록을 `traces` 목록에 추가해요.
 
 ```python
 class LocalTracer(BaseTracer):
@@ -80,205 +159,137 @@ class LocalTracer(BaseTracer):
         self.traces.append(run)
 ```
 
-`show()`는 실행을 들여쓰기로 찍고, 모델 호출(`llm`)에는 입력과 출력 토큰 수를 붙여요. [src/trace_graph.py](./src/trace_graph.py)는 5강 그래프에 리뷰 두 개를 넣어요.
-
-```python
-tracer = LocalTracer()
-for review in ["직원분이 친절해요!", "주문하고 20분을 기다렸어요."]:
-    graph.invoke({"review": review}, {"callbacks": [tracer]})
-```
+[src/trace_graph.py](./src/trace_graph.py)는 리뷰 두 개를 `graph.invoke({"review": review}, {"callbacks": [tracer]})`로 실행하고, 모은 기록을 출력해요.
 
 ```bash
 uv run trace_graph.py
 ```
 
 ```
-== 실행 기록 1: 직원분이 친절해요!
-LangGraph [chain] 1607ms
-  classify [chain] 1605ms
-    RunnableSequence [chain] 1604ms
-      ChatOllama [llm] 1602ms 토큰 63+14
+== 실행 기록 1: 상담원이 친절해요!
+LangGraph [chain] 5089ms
+  classify [chain] 5087ms
+    RunnableSequence [chain] 5086ms
+      ChatOllama [llm] 5083ms 토큰 63+13
       PydanticOutputParser [parser] 0ms
     route [chain] 0ms
   thank [chain] 0ms
 
-== 실행 기록 2: 주문하고 20분을 기다렸어요.
-LangGraph [chain] 5201ms
-  classify [chain] 1590ms
-    RunnableSequence [chain] 1589ms
-      ChatOllama [llm] 1588ms 토큰 66+14
+== 실행 기록 2: 주문하고 일주일을 기다렸어요.
+LangGraph [chain] 9166ms
+  classify [chain] 2139ms
+    RunnableSequence [chain] 2139ms
+      ChatOllama [llm] 2138ms 토큰 66+14
       PydanticOutputParser [parser] 0ms
     route [chain] 0ms
-  apologize [chain] 3611ms
-    ChatOllama [llm] 3610ms 토큰 129+32
+  apologize [chain] 7025ms
+    ChatOllama [llm] 7025ms 토큰 126+41
 ```
 
-- 맨 위 `LangGraph`가 실행 기록 하나이고, 그 아래 노드(`classify`, `thank`, `apologize`)와 조건부 엣지의 고르는 함수(`route`)가 매달려 있어요.
-- `classify` 안을 보면 2강의 `with_structured_output`이 모델 호출(`ChatOllama`)과 파서(`PydanticOutputParser`) 두 단계로 되어 있어요.
-- 좋은 리뷰는 모델 호출이 한 번, 나쁜 리뷰는 두 번이에요. 시간 대부분이 모델 호출에서 쓰였고, 답글 쓰기가 출력 토큰이 많아 더 오래 걸렸어요. 느린 곳을 찾을 때 이 나무부터 봐요.
+들여 쓴 줄은 위 줄 안에서 실행됐다는 뜻이에요. 대괄호 안은 종류이고, `토큰 126+41`은 입력 126개와 출력 41개예요. `route`는 다음 노드를 고르는 함수예요. 좋은 리뷰는 `thank`에서 정해 둔 인사말을 쓰기 때문에 모델을 한 번만 호출했어요.
 
-### 2. LangSmith로 보내기
+### 2. LangSmith로 보내기 (11쪽)
 
-계정이 있으면 [LangSmith](https://smith.langchain.com)에서 API 키를 만들고, 코드는 그대로 둔 채 환경 변수 넷을 켜요. 가입과 요금 조건은 가입할 때 공식 페이지에서 확인해요. 계정이 없으면 이 절은 읽고 넘어가요.
-
-키는 `.env` 파일에 두고 Git에 올리지 않아요. `uv init`이 만든 `.gitignore`에는 `.env`가 없으니, 키를 적기 전에 먼저 더해요.
+계정이 없으면 읽고 넘어가도 돼요. 키를 적기 전에 `.env`가 Git에 올라가지 않게 막아요.
 
 ```bash
 echo ".env" >> .gitignore
 ```
 
-그다음 `langchain-agent` 폴더에 `.env` 파일을 만들어 네 줄을 적어요. `git status`를 쳤을 때 목록에 `.env`가 없어야 해요.
+[LangSmith](https://smith.langchain.com)에서 API 키를 만들고, `langchain-agent` 폴더의 `.env`에 적어요. `git status`의 목록에 `.env`가 없는지 확인해요.
 
 ```bash
 LANGSMITH_TRACING=true
 LANGSMITH_API_KEY=발급받은_키
-LANGSMITH_PROJECT=cafe-review
+LANGSMITH_PROJECT=shop-review
 LANGSMITH_ENDPOINT=https://api.smith.langchain.com
 ```
 
-```bash
-uv run --env-file .env trace_graph.py
-```
+`uv run --env-file .env trace_graph.py`를 실행하면 `shop-review` 프로젝트에 실습 1과 같은 기록 두 개가 생겨요. 유럽이나 아시아 지역에 만든 계정은 [`LANGSMITH_ENDPOINT`의 주소가 달라요](https://docs.langchain.com/langsmith/observability-quickstart).
 
-`cafe-review` 프로젝트로 1절과 같은 나무가 두 개 가요. 화면에서 실행을 누르면 모델에 들어간 프롬프트 글자와 답, 토큰 수, 걸린 시간이 보여요.
+공식 문서에는 `LANGSMITH_AGENT_ID`와 `LANGSMITH_AGENT_ENVIRONMENT`로 보내는 방법도 있어요. 이 둘을 `LANGSMITH_PROJECT`와 함께 켜면 보낼 곳이 둘이 되어 [기록을 보내지 않아요](https://docs.langchain.com/langsmith/log-traces-to-agent).
 
-- 미국이 아닌 지역에 만든 계정은 `LANGSMITH_ENDPOINT`가 달라요. 유럽은 `https://eu.api.smith.langchain.com`이에요.
-- [공식 문서의 빠른 시작](https://docs.langchain.com/langsmith/observability-quickstart)은 화면에서 에이전트를 먼저 만들고 `LANGSMITH_AGENT_ID`와 `LANGSMITH_AGENT_ENVIRONMENT`를 켜라고 안내해요(2026-12-23 확인). 이 둘은 `LANGSMITH_PROJECT`와 같이 켜지 않아요. 같이 켜면 보낼 곳이 둘이 되어 기록이 하나도 안 가고, 1절의 나무도 안 찍혀요.
-
-키 없이 `LANGSMITH_TRACING=true`만 켜면 나무는 그대로 찍히지만, 기록을 보내지 못했다는 메시지가 뒤에 붙어요.
+키 없이 `LANGSMITH_TRACING=true`만 켜도 그래프는 끝까지 실행돼요. 기록을 보내지 못했다는 메시지만 나와요. 주소와 뒷부분은 `…`로 줄였어요.
 
 ```
 Failed to multipart ingest runs: langsmith.utils.LangSmithAuthError: Authentication failed for …/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: …/runs/multipart', …
 ```
 
-프로그램이 고장 난 것은 아니에요. 키를 넣거나, 보내지 않을 거면 `LANGSMITH_TRACING`을 `false`로 바꿔요. 실제 LangSmith 주소로 보내도 이 메시지가 나왔어요(2026-12-23). 주소는 `…`로 줄였고, 그 뒤에는 거절된 기록의 번호가 길게 이어져요. 맨 앞에는 `LangSmithMissingAPIKeyWarning: API key must be provided when using hosted LangSmith API`라는 경고도 나와요.
+### 3. 리뷰 여덟 개로 채점하기 (12~15쪽)
 
-### 3. 데이터셋과 평가 함수로 채점하기
-
-[src/dataset.py](./src/dataset.py)는 리뷰 여덟 개와 기대하는 분류예요. LangSmith 데이터셋과 같은 모양이에요.
-
-```python
-DATASET = [
-    {"inputs": {"review": "직원분이 친절해요!"}, "outputs": {"label": "좋음"}},
-    ...
-    {"inputs": {"review": "뷰는 예쁜데 커피가 너무 써요."}, "outputs": {"label": "섞임"}},
-]
-```
-
-[src/evaluators.py](./src/evaluators.py)의 평가 함수 둘은 인자 이름으로 값을 받아요. LangSmith가 이름을 보고 실제 출력(`outputs`)과 기대하는 답(`reference_outputs`)을 넣어 줘요.
+[src/dataset.py](./src/dataset.py)에는 리뷰 여덟 개와 사람이 정한 분류가 있어요. [src/evaluators.py](./src/evaluators.py)의 평가 함수는 인자 이름으로 값을 받아요. LangSmith가 그 이름을 보고 값을 넣기 때문에 바꾸면 안 돼요.
 
 ```python
 def label_match(outputs: dict, reference_outputs: dict) -> bool:
     """분류가 기대한 답과 같은지 봐요."""
     return outputs["label"] == reference_outputs["label"]
-
-
-def polite_reply(outputs: dict) -> bool:
-    """답글이 해요체인지 봐요. "~습니다", "~니다"로 끝나는 문장이 있으면 실패예요."""
 ```
 
-[src/local_eval.py](./src/local_eval.py)는 데이터셋을 하나씩 그래프에 넣고 두 함수로 채점해요.
+[src/local_eval.py](./src/local_eval.py)는 리뷰마다 그래프를 실행하고 평가 함수 두 개로 채점해요.
 
 ```bash
 uv run local_eval.py
 ```
 
 ```
-O O  직원분이 친절해요!  → 좋음
-O O  주문하고 20분을 기다렸어요.  → 나쁨
-O O  라떼는 고소한데 자리가 너무 좁아요.  → 섞임
-O O  케이크가 맛있어서 또 왔어요.  → 좋음
-O O  빨대가 없어서 불편했지만 커피 맛은 최고예요.  → 섞임
-O O  가격이 좀 비싸네요.  → 나쁨
-O X  음악 소리가 너무 커서 대화가 힘들었어요.  → 나쁨
-      답글: 음악 소리가 너무 커서 죄송해요.   지금부터 음악 볼륨을 조절해서 대화가 힘들지 않게 하겠습니다.
-X O  뷰는 예쁜데 커피가 너무 써요.  → 나쁨
+O O  상담원이 친절해요!  → 좋음
+X O  주문하고 일주일을 기다렸어요.  → 섞임
+O O  스프링노트는 튼튼한데 배송이 너무 느려요.  → 섞임
+O O  스탬프가 귀여워서 또 샀어요.  → 좋음
+O O  설명서가 없어서 불편했지만 바인더 품질은 최고예요.  → 섞임
+O X  가격이 좀 비싸네요.  → 나쁨
+      답글: 가격이 비싸다는 점에 대해 진심으로 사과해요. 가격을 조금 더 공정하게 조정해 드리겠습니다.
+O O  포장 테이프가 너무 많아서 뜯기가 힘들었어요.  → 나쁨
+X O  색은 예쁜데 잉크가 너무 번져요.  → 나쁨
 
-label_match: 7/8
+label_match: 6/8
 polite_reply: 7/8
 ```
 
-- 앞의 O·X가 분류, 뒤의 O·X가 말투예요. 말투가 틀린 예는 답글을 같이 찍어서 무엇이 틀렸는지 바로 보여요.
-- "뷰는 예쁜데 커피가 너무 써요"는 칭찬과 불만이 같이 있는데 나쁨으로 분류했어요. 아래에서 프롬프트를 고쳐 다시 재요.
-- 음악 리뷰의 답글은 끝 문장이 "하겠습니다"였어요. 5강에서 눈으로 본 말투 문제가 이제 숫자(7/8)로 남아요. 프롬프트를 고친 뒤 이 숫자가 내려가지 않는지 매번 확인해요. LLM 운영 3강에서 이 채점을 GitHub Actions로 자동으로 돌려요.
+앞의 O와 X는 분류, 뒤의 O와 X는 말투예요. 일주일을 기다렸다는 리뷰와 잉크가 번진다는 리뷰는 나쁨과 섞임을 서로 바꿔 분류했어요.
 
-틀린 분류를 고쳐 봐요. `review_graph.py`의 `classify`에서 첫 줄 끝의 `\n\n`을 `\n` 하나로 줄이고, 그 아래에 섞임 예시 한 줄을 더해요.
+### 4. 프롬프트를 고치고 다시 채점하기 (21쪽)
+
+`review_graph.py`의 `classify`에서 첫 줄 끝의 `\n\n`을 `\n`으로 줄이고, 그 아래에 섞임 예시를 추가해요.
 
 ```python
-        "카페 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n"
-        "예: 빵은 맛있는데 직원이 불친절해요. → 섞임\n\n"
+        "쇼핑몰 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n"
+        "예: 배송은 빠른데 상담원이 불친절해요. → 섞임\n\n"
 ```
 
-`uv run local_eval.py`로 다시 재요. 아래는 분류만 다시 채점한 결과예요. 내 화면에는 말투 점수도 같이 나와요.
+`uv run local_eval.py`를 다시 실행해요. 아래는 분류만 채점한 결과이고, 내 터미널에는 말투 점수도 함께 나와요.
 
 ```
-O  직원분이 친절해요!  → 좋음
-O  주문하고 20분을 기다렸어요.  → 나쁨
-O  라떼는 고소한데 자리가 너무 좁아요.  → 섞임
-O  케이크가 맛있어서 또 왔어요.  → 좋음
-O  빨대가 없어서 불편했지만 커피 맛은 최고예요.  → 섞임
+O  상담원이 친절해요!  → 좋음
+O  주문하고 일주일을 기다렸어요.  → 나쁨
+O  스프링노트는 튼튼한데 배송이 너무 느려요.  → 섞임
+O  스탬프가 귀여워서 또 샀어요.  → 좋음
+O  설명서가 없어서 불편했지만 바인더 품질은 최고예요.  → 섞임
 O  가격이 좀 비싸네요.  → 나쁨
-O  음악 소리가 너무 커서 대화가 힘들었어요.  → 나쁨
-O  뷰는 예쁜데 커피가 너무 써요.  → 섞임
+O  포장 테이프가 너무 많아서 뜯기가 힘들었어요.  → 나쁨
+O  색은 예쁜데 잉크가 너무 번져요.  → 섞임
 
 label_match: 8/8
 ```
 
-커피 리뷰가 섞임으로 바뀌었고, 맞던 일곱 개도 그대로예요. 커피 리뷰를 그대로 예시에 넣으면 시험 답을 알려 주는 셈이라 다른 문장을 썼어요. 여덟 개를 모두 맞혔다고 늘 맞히는 것은 아니니, 틀리는 리뷰를 만날 때마다 `dataset.py`에 더해요.
+틀렸던 두 리뷰를 맞혔고, 나머지 여섯 개도 그대로 맞았어요. 데이터셋에 있는 리뷰를 예시로 쓰면 정답을 미리 알려 주게 되니 다른 문장을 썼어요. 여덟 개를 모두 맞혀도 처음 보는 리뷰는 틀릴 수 있어요.
 
-### 4. LangSmith로 평가하기
+### 5. LangSmith로 평가하는 코드 읽기 (16~17쪽)
 
-[src/ls_eval.py](./src/ls_eval.py)는 3절의 데이터셋과 평가 함수를 그대로 LangSmith에 넘겨요. 계정이 있을 때만 실행해요.
+[src/ls_eval.py](./src/ls_eval.py)는 실습 3의 데이터셋과 평가 함수를 LangSmith에 넘겨요. 계정이 있으면 `uv run --env-file .env ls_eval.py`로 실행해요.
 
 ```python
-client = Client()
-NAME = "카페 리뷰 분류"
-
-if not client.has_dataset(dataset_name=NAME):
-    client.create_dataset(NAME)
-    client.create_examples(dataset_name=NAME, examples=DATASET)
-
-
-def target(inputs: dict) -> dict:
-    return graph.invoke(inputs)
-
-
 results = client.evaluate(target, data=NAME, evaluators=[label_match, polite_reply], experiment_prefix="review-graph")
 ```
 
-```bash
-uv run --env-file .env ls_eval.py
-```
+그래프는 내 컴퓨터에서 실행되고, 리뷰마다 점수와 실행 기록이 LangSmith에 저장돼요. 프롬프트를 고치고 한 번 더 실행하면 실험이 하나 더 생겨서, 두 결과를 리뷰마다 비교해요.
 
-출력과 화면은 계정이 있어야 볼 수 있어서 여기에 싣지 않았어요. 터미널에는 실험 이름과 결과를 보는 주소가 먼저 나오고, `print(results)`가 `<ExperimentResults 실험이름>` 한 줄을 찍어요. 실험 이름은 `review-graph-` 뒤에 아무 글자나 붙은 모양이에요. 결과는 이렇게 쌓여요.
+### 6. 전화번호 가리기 (18~20, 22쪽)
 
-```mermaid
-flowchart LR
-    D["데이터셋<br/>카페 리뷰 분류"] --> E1["실험 1<br/>지금 프롬프트"]
-    D --> E2["실험 2<br/>예시를 더한 프롬프트"]
-    E1 --> R["예 여덟 개마다"]
-    E2 --> R
-    R --> I["넣은 리뷰와 기대하는 답"]
-    R --> O["그래프의 출력"]
-    R --> S["label_match, polite_reply 점수"]
-    R --> T["실행 기록"]
-```
-
-LangSmith 화면의 데이터셋 페이지에 실험이 하나 생기고, 예마다 두 점수와 실행 기록이 붙어요. 프롬프트를 고쳐 한 번 더 돌리면 두 실험을 나란히 놓고 어느 예가 좋아지고 나빠졌는지 비교할 수 있어요.
-
-### 5. 실행 기록에서 개인정보 가리기
-
-실행 기록에는 모델에 들어간 글자와 답이 그대로 남아요. LangSmith로 보내면 그 글자가 회사 밖 서비스에 저장돼요. 2절처럼 환경 변수를 켜면 저절로 붙는 기록기는 아무것도 가리지 않아요. 먼저 내 파일을 가려 보고, 그다음 LangSmith로 나가는 글자를 가려요.
-
-[src/pii_trace.py](./src/pii_trace.py)는 전화번호가 든 예약 문의를 두 번 기록해요. 한 번은 그대로, 한 번은 가리기 함수를 거쳐요.
+[src/pii_trace.py](./src/pii_trace.py)는 전화번호가 있는 예약 문의를 두 번 기록해요. 한 번은 그대로, 한 번은 `create_anonymizer`로 가려서 파일에 저장해요.
 
 ```python
 hide_phone = create_anonymizer([{"pattern": r"010-\d{4}-\d{4}", "replace": "<전화번호>"}])
-
-for name, anonymizer in [("plain", None), ("hidden", hide_phone)]:
-    tracer = LocalTracer(anonymizer=anonymizer)
-    model.invoke([...], {"callbacks": [tracer]})
-    save(tracer, Path(f"traces_{name}.jsonl"))
 ```
 
 ```bash
@@ -290,28 +301,15 @@ uv run pii_trace.py
 == traces_hidden.jsonl: 전화번호 0번, <전화번호> 3번
 ```
 
-가리지 않은 기록에는 전화번호가 세 번 있어요. 질문에 한 번, 모델이 답에서 번호를 되풀이해서 답 글자와 메시지 안에 두 번이에요. 가린 기록의 입력 부분은 이렇게 저장됐어요.
-
-```
-{
-  "prompts": [
-    "System: 당신은 '우리 카페'의 예약 도우미예요. 해요체로 한 문장만 답해요.\nHuman: 내일 오후 2시에 케이크 하나 예약하고 싶어요. <전화번호>로 연락 주세요."
-  ]
-}
-```
-
-`create_anonymizer`는 LangSmith 패키지에 들어 있는 함수예요. 딕셔너리 안쪽 글자까지 찾아 바꿔 줘서, 직접 만든 기록기에도 그대로 썼어요. 다만 `LocalTracer`의 가리기는 내 파일에만 걸려요. LangSmith로 보낼 때는 [src/pii_langsmith.py](./src/pii_langsmith.py)처럼 가리기 함수를 넣은 클라이언트로 기록기를 만들어 콜백으로 넘겨요.
+이 함수를 `LocalTracer`에 넣으면 내 컴퓨터의 파일만 가려져요. 환경 변수로 추가되는 LangSmith 기록기는 번호를 그대로 보내요. LangSmith로 보낼 때는 [src/pii_langsmith.py](./src/pii_langsmith.py)처럼 가리기 함수를 `Client`에 넣고, 그 `Client`로 기록기를 만들어요.
 
 ```python
-def ask_hidden() -> str:
     client = Client(anonymizer=hide_phone)
     tracer = LangChainTracer(client=client)
     reply = model.invoke(MESSAGES, {"callbacks": [tracer]})
-    client.flush()  # 뒤에서 보내던 기록을 마저 보낼 때까지 기다려요.
-    return reply.content
 ```
 
-정말 가려지는지는 계정이 없어도 볼 수 있어요. [src/pii_check.py](./src/pii_check.py)는 내 컴퓨터가 LangSmith인 척 기록을 받아서 번호를 세요. 주소가 내 컴퓨터라 아무것도 밖으로 나가지 않아요.
+[src/pii_check.py](./src/pii_check.py)는 LangSmith 대신 내 컴퓨터로 기록을 보내서 번호를 세어요. 계정이 없어도 실행되고, 회사 밖으로 나가는 것은 없어요.
 
 ```bash
 uv run pii_check.py
@@ -322,69 +320,48 @@ uv run pii_check.py
 가리는 클라이언트가 보낸 것: 전화번호 0번, <전화번호> 3번
 ```
 
-- 첫 줄은 환경 변수를 켠 채 `LocalTracer(anonymizer=hide_phone)`만 넘긴 결과예요. 내 파일은 가렸어도 손님 번호가 세 번 나갔어요.
-- 둘째 줄은 `ask_hidden()`의 결과예요. 환경 변수가 켜져 있어도 기록이 두 번 가지 않아요. 계정이 있으면 `uv run --env-file .env pii_langsmith.py`로 실제로 보내요.
-- 입력이나 출력을 통째로 보내지 않으려면 환경 변수 `LANGSMITH_HIDE_INPUTS=true`, `LANGSMITH_HIDE_OUTPUTS=true`를 켜요. 그래도 시간, 모델 이름, 토큰 수 같은 정보는 나가요.
-- 정규식은 정해 둔 모양만 찾아요. "공일공 일이삼사…"처럼 쓰거나 이름, 주소는 이 함수로 못 가려요. 개인정보를 처음부터 모델에 넣지 않는 방법은 LLM 운영 4강에서 다뤄요.
-
 ## 명령어 요약
 
 | 코드 | 하는 일 |
 | --- | --- |
 | `graph.invoke(입력, {"callbacks": [기록기]})` | 실행 기록 모으기 |
-| `class 기록기(BaseTracer)`, `_persist_run(self, run)` | 직접 만드는 기록기 |
-| `run.name`, `run.run_type`, `run.child_runs`, `run.inputs`, `run.outputs` | 실행 하나의 정보 |
-| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | LangSmith로 보내는 환경 변수 |
-| `def 평가(outputs, reference_outputs) -> bool` | 평가 함수 모양 |
-| `client.create_dataset(이름)`, `client.create_examples(dataset_name=…, examples=…)` | LangSmith 데이터셋 만들기 |
-| `client.evaluate(target, data=이름, evaluators=[…])` | LangSmith로 평가 |
-| `create_anonymizer([{"pattern": 정규식, "replace": 바꿀 글자}])` | 가리기 함수 만들기 |
-| `Client(anonymizer=…)`, `LANGSMITH_HIDE_INPUTS=true` | 보내기 전에 가리기, 입력 숨기기 |
+| `class 기록기(BaseTracer)`와 `_persist_run(self, run)` | 기록기 직접 만들기 |
+| `run.name`, `run.run_type`, `run.inputs`, `run.outputs`, `run.child_runs` | 실행 하나의 이름, 종류, 입력, 출력, 안쪽 실행 |
+| `uv run --env-file .env 파일.py` | `.env`의 환경 변수를 읽어 실행하기 |
+| `client.create_examples(dataset_name=…, examples=…)` | LangSmith 데이터셋에 예제 올리기 |
+| `client.evaluate(target, data=이름, evaluators=[…])` | LangSmith로 평가하기 |
+| `create_anonymizer([{"pattern": 정규식, "replace": 바꿀 글}])` | 개인정보를 가리는 함수 만들기 |
+| `LANGSMITH_HIDE_INPUTS=true`, `LANGSMITH_HIDE_OUTPUTS=true` | 입력과 출력을 빼고 보내기 |
 
 ## 문제 해결
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `Failed to multipart ingest runs: Connection error caused failure to POST https://api.smith.langchain.com/runs/multipart in LangSmith API.` | 회사 방화벽이나 프록시가 LangSmith 주소를 막았어요 | 네트워크 담당자에게 주소를 열어 달라고 하거나, 그 동안은 내 컴퓨터 기록기로 봐요 |
-| `langsmith.utils.LangSmithAuthError: Authentication failed for …` | `LANGSMITH_API_KEY`가 없거나 틀렸어요. 프로그램은 끝까지 돌고 기록만 못 보내요 | `.env`의 키를 확인해요. 보내지 않을 거면 `LANGSMITH_TRACING=false`로 바꿔요 |
-| 화면에 기록이 안 생겨요 | `LANGSMITH_TRACING`이 꺼져 있거나 `.env`를 읽지 않았어요 | `uv run --env-file .env …`로 실행해요 |
-| 기록은 생기는데 엉뚱한 프로젝트에 쌓여요 | `LANGSMITH_PROJECT`가 없어 기본 프로젝트로 갔어요 | 프로젝트 이름을 정해 둬요 |
-| 평가 함수가 `KeyError`로 실패해요 | 그래프 출력에 평가 함수가 찾는 키가 없어요 | `target()`이 돌려주는 딕셔너리 키를 확인해요 |
-| 내 파일은 가렸는데 LangSmith에는 번호가 보여요 | 환경 변수로 저절로 붙은 기록기는 가리지 않아요 | `pii_langsmith.py`처럼 `Client(anonymizer=…)`로 만든 기록기를 콜백으로 넘겨요(5절) |
-| 전화번호가 가려지지 않아요 | 정규식과 글자 모양이 달라요(`010 1234 5678`) | 가릴 모양을 더하고, 가린 결과 파일을 직접 열어 확인해요 |
+| `Failed to multipart ingest runs: Connection error caused failure to POST …` | 회사 방화벽이 LangSmith 주소를 막았어요 | 네트워크 담당자에게 요청하고, 그동안은 `LocalTracer`를 써요 |
+| `LangSmithAuthError: Authentication failed for …` | `LANGSMITH_API_KEY`가 없거나 틀렸어요 | `.env`의 키를 확인하고, 보내지 않으려면 `LANGSMITH_TRACING=false`로 바꿔요 |
+| LangSmith 화면에 기록이 없어요 | `.env`를 읽지 않았거나 보낼 곳을 두 군데 적었어요 | `--env-file .env`로 실행하고, `LANGSMITH_AGENT_ID`가 있으면 지워요 |
+| 다른 프로젝트에 기록이 쌓여요 | `LANGSMITH_PROJECT`가 없어서 기본 프로젝트로 갔어요 | `.env`에 프로젝트 이름을 적어요 |
+| 평가 함수에서 `KeyError: 'reply'`가 나요 | 그래프 출력에 평가 함수가 찾는 키가 없어요 | `target()`이 반환하는 딕셔너리의 키를 확인해요 |
+| 내 파일은 가렸는데 LangSmith에는 번호가 보여요 | 환경 변수로 추가된 기록기가 보냈어요 | `pii_langsmith.py`처럼 `Client(anonymizer=…)`로 기록기를 만들어요 |
 
 ## 강사용
 
 <details>
-<summary>응답 채우기와 파일 구조</summary>
+<summary>다시 만드는 법, 버전, 근거</summary>
 
 ```bash
 uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_responses.py
-python3 ../tools/fill_llm_responses.py 164-langsmith
-```
-
-- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 평가 점수는 돌릴 때마다 조금씩 달라질 수 있어요. 같은 날 앞선 실행에서는 다섯 개짜리 데이터셋이 모두 통과해서, 틀리는 예가 나오도록 리뷰 세 개를 더했어요.
-- 2026-12-23에는 6강의 끝 폴더에서 1절부터 5절까지 차례로 돌려 봤어요(Python 3.14, `langchain` 1.7.0, `langgraph` 1.3.5와 1.3.6, `langsmith` 0.18.2). 답을 고정한 가짜 모델과 내 컴퓨터에 띄운 가짜 LangSmith 주소를 썼어요. `tools/out/164-05.txt`(키가 없을 때의 메시지)와 `pii_check.py`의 출력은 이때 받은 결과예요. 가짜 모델은 `164-09.txt`에 있는 실제 답을 그대로 돌려줘요.
-- 같은 날 M1 Max에서 진짜 모델로 1, 3, 5절을 돌렸을 때도 두 점수는 7/8이었고, 예시를 더한 뒤 분류는 8/8, 전화번호를 센 결과도 같았어요. 다만 말투가 틀린 답글은 음악 리뷰가 아니라 "라떼는 고소한데 자리가 너무 좁아요."의 답글이었어요.
-- 실제 LangSmith에는 계정이 없어서 기록을 남겨 보지 않았어요. 키 없이 `LANGSMITH_TRACING=true`만 켰을 때 401로 거절되는 것까지 봤어요(2026-12-23). 문제 해결 첫 줄의 메시지는 LangSmith 주소로 나가는 연결이 막힌 컴퓨터에서 받았어요. 계정이 생기면 `ls_eval.py`의 출력과 화면 캡처 세 장(나무, 실험 결과, 두 실험 비교)을 README와 덱에 더해요. 터미널에 나오는 글자는 `langsmith` 0.18.2의 코드에서 확인했어요.
-- 화면 이름, 요금, 무료 한도는 자주 바뀌어서 README에 적지 않았어요. 덱을 만들 때 공식 문서와 맞춰요.
-- LLM이 채점하는 평가 함수(LLM-as-judge)는 RAG 7강에서 했으니 여기서는 규칙 검사 두 개만 써요. 프롬프트 관리(Prompt Hub), 사용자 피드백, 온라인 평가는 다루지 않아요.
-- `LocalTracer`는 수업용으로 줄인 코드예요. 실제로는 LangSmith를 쓰거나, LLM 운영 2강의 추적과 로그로 이어 가요.
-
-슬라이드와 3절에 쓰는 출력(모델 호출 실행 하나의 칸, 섞임 예시를 더한 뒤의 분류 채점, 전화번호가 남은 칸, 평가 함수의 `KeyError`)은 `tools/gen_slides_extra.py`가 `tools/out/164-07.txt`~`164-10.txt`로 받아요. 이미 받은 칸은 건너뛰어요. LangSmith 계정은 쓰지 않아요. 덱의 3·5파트는 코드와 흐름 그림만 보여 줘요. 첫 장은 5강의 실제 출력(5강 폴더의 `tools/out/162-01.txt`)을 다시 써요. 슬라이드 원본은 `tools/gen.py`가 만들어요.
-
-```bash
 uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
-python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
-node ../tools/build_player.js slides langsmith-slides.html
-node ../tools/export.js slides langsmith-slides.pdf
 python3 tools/gen_practice.py
+python3 tools/gen.py slides && python3 ../tools/blindcheck.py slides
+node ../tools/build_player.js slides langsmith-slides.html
 ```
 
-- 실습 칸(`practice.json`)은 `tools/gen_practice.py`가 만들어요. 표준 라이브러리만 쓰고, 처음 코드와 틀린 답, 맞는 답을 모두 돌려 봐요.
-
-- 164-07의 걸린 시간 405672ms는 같은 Ollama에 다른 요청이 몰려 차례를 기다린 시간까지 들어간 실제 값이에요. 덱은 실행 기록의 시간에 기다린 시간도 들어간다는 예로 써요.
+- 모델의 답과 시간, 점수, `pii_check.py`의 결과는 2027년 1월 2일에 GitHub Actions의 리눅스 서버(CPU 4개, Python 3.13)에서 `langchain` 1.7.0, `langchain-ollama` 1.2.0으로 받았어요. 결과는 `tools/out`에 있어요. `gen_slides_extra.py`는 이미 있는 파일을 건너뛰어요.
+- 계정이 없어서 LangSmith에 기록을 저장해 보지 못했어요. 키 없이 켰을 때 401로 거절당하는 것까지 확인했어요. `164-05.txt`는 2026년 12월 23일에 받은 메시지이고, 2027년 1월 2일에도 같은 `LangSmithAuthError`가 나왔어요. 방화벽 메시지는 LangSmith로 나가는 연결이 막힌 컴퓨터에서 받았어요.
+- 계정이 생기면 `ls_eval.py`의 출력과 화면(실행 기록, 실험 결과, 두 실험 비교)을 README와 덱에 추가해요. LLM에게 채점을 맡기는 방법, 프롬프트 관리(Prompt Hub), 온라인 평가는 다루지 않아요.
+- 첫 장의 출력은 5강의 `162-langgraph-state/tools/out/162-01.txt`예요.
+- 근거(2027년 1월 3일 확인): LangSmith의 [가리기](https://docs.langchain.com/langsmith/mask-inputs-outputs), [일부만 보내기](https://docs.langchain.com/langsmith/sample-traces), [에이전트로 보내기](https://docs.langchain.com/langsmith/log-traces-to-agent), [빠른 시작](https://docs.langchain.com/langsmith/observability-quickstart).
 
 </details>
 

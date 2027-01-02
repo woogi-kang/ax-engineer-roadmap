@@ -5,8 +5,8 @@
       "questions": [
         {
           "id": "a1",
-          "q": "LLM API 과목 코드를 옮기다가 아래 줄에서 `AttributeError: 'AIMessage' object has no attribute 'message'`가 났어요. 어떻게 고칠까요?",
-          "code": "reply = model.invoke(\"라떼를 소개해 주세요.\")\nprint(reply.message.content)",
+          "q": "`ollama`로 쓴 코드를 LangChain으로 옮기다가 아래 둘째 줄에서 `AttributeError: 'AIMessage' object has no attribute 'message'`가 났어요. 어떻게 고칠까요?",
+          "code": "reply = model.invoke(\"스프링노트를 소개해 주세요.\")\nprint(reply.message.content)",
           "choices": [
             "`print(reply.content)`",
             "`print(reply[\"content\"])`",
@@ -15,33 +15,33 @@
           "answer": 0,
           "notes": [
             "",
-            "`AIMessage`는 dict가 아니라 객체예요. `TypeError: 'AIMessage' object is not subscriptable`이 나요.",
-            "그런 칸은 없어요. 돌려받은 것 자체가 메시지라서 한 겹 더 들어갈 필요가 없어요."
+            "`AIMessage`는 딕셔너리가 아니라 객체예요. `TypeError: 'AIMessage' object is not subscriptable`이 나요.",
+            "`response`라는 속성은 없어요. `invoke`가 반환한 객체가 바로 메시지예요."
           ],
-          "explain": "`invoke`가 돌려준 `AIMessage`가 곧 메시지예요. LLM API 과목의 `response.message.content`에서 가운데 `message`가 빠졌다고 보면 돼요.",
+          "explain": "`invoke`는 `AIMessage`를 바로 반환해요. `ollama`에서 쓰던 `response.message.content`의 `message` 단계가 없어서 `reply.content`로 읽어요.",
           "page": 5
         },
         {
           "id": "a2",
-          "q": "손님이 이어서 `그건 얼마예요?`라고 물었는데 모델이 무엇을 말하는지 몰라요. `messages`에 무엇을 빠뜨렸을까요?",
-          "code": "messages = [SystemMessage(rule), HumanMessage(\"라떼를 소개해 주세요.\")]\nreply = model.invoke(messages)\nmessages = [SystemMessage(rule), HumanMessage(\"그건 얼마예요?\")]\nprint(model.invoke(messages).content)",
+          "q": "고객이 이어서 `그건 얼마예요?`라고 물었는데 모델이 어떤 상품인지 몰라요. 두 번째 `messages`에 무엇을 넣어야 할까요?",
+          "code": "messages = [SystemMessage(rule), HumanMessage(\"스프링노트를 소개해 주세요.\")]\nreply = model.invoke(messages)\nmessages = [SystemMessage(rule), HumanMessage(\"그건 얼마예요?\")]\nprint(model.invoke(messages).content)",
           "choices": [
-            "`SystemMessage`를 두 번째에도 한 번 더 붙이는 것",
-            "`model`을 새로 만들어 두 번째 질문에 쓰는 것",
-            "첫 질문과 `reply`를 남기고 새 질문을 붙이는 것"
+            "같은 `SystemMessage` 하나를 더 넣어요",
+            "새로 만든 `model` 객체를 함께 넣어요",
+            "첫 질문과 `reply`를 새 질문 앞에 넣어요"
           ],
           "answer": 2,
           "notes": [
-            "규칙은 두 번째에도 들어 있어요. 빠진 것은 앞에서 나눈 말이에요.",
-            "모델 객체는 대화를 기억하지 않아요. 새로 만들어도 넘긴 메시지만 읽어요.",
+            "답변 규칙은 이미 들어 있어요. 빠진 것은 앞에서 주고받은 말이에요.",
+            "모델 객체는 대화를 저장하지 않아요. 새로 만들어도 넘긴 메시지만 읽어요.",
             ""
           ],
-          "explain": "모델은 이번에 넘긴 메시지만 읽어요. 첫 `HumanMessage`와 `reply`를 리스트에 남겨 두고 새 질문을 뒤에 붙여요.",
+          "explain": "모델은 이번에 받은 메시지만 읽어요. 첫 `HumanMessage`와 `reply`를 목록에 남기고 새 질문을 그 뒤에 붙여요.",
           "page": 6
         },
         {
           "id": "a3",
-          "q": "나중에 회사 모델로 바꿔도 비용 계산 코드를 안 고치려고 해요. 답의 토큰 수를 어디서 읽을까요?",
+          "q": "나중에 다른 회사 모델로 바꿔도 비용 계산 코드를 고치지 않으려고 해요. 답의 토큰 수를 어디에서 읽을까요?",
           "choices": [
             "`reply.response_metadata[\"eval_count\"]`",
             "`reply.usage_metadata[\"output_tokens\"]`",
@@ -49,11 +49,11 @@
           ],
           "answer": 1,
           "notes": [
-            "Ollama에서만 쓰는 칸 이름이에요. 회사를 바꾸면 `KeyError`가 나요.",
+            "Ollama가 쓰는 이름이에요. 회사를 바꾸면 이 키가 없어 `KeyError`가 나요.",
             "",
-            "글자 수예요. 한 토큰이 글자 하나와 꼭 맞지 않아서 요금과 달라져요."
+            "글자 수를 세는 코드예요. 토큰 수와 달라서 요금도 다르게 나와요."
           ],
-          "explain": "`usage_metadata`의 `input_tokens`, `output_tokens`, `total_tokens`는 회사가 달라도 이름이 같아요.",
+          "explain": "`usage_metadata`의 `input_tokens`, `output_tokens`, `total_tokens`는 어느 회사 모델이든 이름이 같아요.",
           "page": 7
         }
       ]
@@ -63,25 +63,25 @@
       "questions": [
         {
           "id": "b1",
-          "q": "조각을 화면에 다 보여 준 뒤 답을 파일에 저장하려고 해요. `chunk`를 저장했더니 빈 글자였어요. 왜 그럴까요?",
+          "q": "조각을 화면에 모두 출력한 다음 답을 파일에 저장하려고 해요. 아래처럼 저장했더니 파일이 비어 있었어요. 이유가 무엇일까요?",
           "code": "for chunk in model.stream(question):\n    print(chunk.content, end=\"\", flush=True)\nsave(chunk.content)",
           "choices": [
-            "`stream`으로 받은 답은 저장할 수 없어서",
-            "`print`가 조각의 글자를 꺼내 가서",
-            "반복이 끝난 `chunk`에는 마지막 조각만 있어서"
+            "`stream`으로 받은 답은 파일에 저장할 수 없어요",
+            "`print`가 조각에 있던 글을 지웠어요",
+            "반복이 끝난 `chunk`에는 마지막 조각만 있어요"
           ],
           "answer": 2,
           "notes": [
-            "조각도 `content`가 있는 메시지예요. 모으기만 하면 저장할 수 있어요.",
-            "`print`는 글자를 읽기만 해요. 조각의 내용은 그대로예요.",
+            "조각에도 `content`가 있어요. 모두 더하면 저장할 수 있어요.",
+            "`print`는 값을 읽어서 출력하기만 해요. 조각의 내용은 그대로예요.",
             ""
           ],
-          "explain": "마지막 조각은 토큰 수를 담은 빈 조각이에요. 받을 때마다 `total = total + chunk`로 더해 두고 `total.content`를 저장해요.",
+          "explain": "마지막 조각은 토큰 수가 든 빈 조각이에요. 받을 때마다 `total = total + chunk`로 더하고 `total.content`를 저장해요.",
           "page": 9
         },
         {
           "id": "b2",
-          "q": "`print(chunk.content, end=\"\")`로 받았더니 몇 초 동안 아무것도 안 보이다가 답이 한꺼번에 나왔어요. 무엇을 고칠까요?",
+          "q": "`print(chunk.content, end=\"\")`로 받았더니 몇 초 동안 화면이 비어 있다가 답이 한꺼번에 나왔어요. 무엇을 고칠까요?",
           "choices": [
             "`stream`을 `invoke`로 바꿔요",
             "`print`에 `flush=True`를 넣어요",
@@ -89,56 +89,56 @@
           ],
           "answer": 1,
           "notes": [
-            "`invoke`는 답이 다 만들어질 때까지 기다려요. 한꺼번에 나오는 것이 그대로예요.",
+            "`invoke`는 답을 모두 만든 다음에 반환해요. 한꺼번에 나오는 것은 그대로예요.",
             "",
-            "답을 얼마나 다양하게 쓸지 정하는 값이에요. 화면에 나오는 때와는 상관없어요."
+            "답을 고르는 방식을 정하는 값이에요. 화면에 나오는 시점은 바뀌지 않아요."
           ],
-          "explain": "조각은 제때 왔지만 파이썬이 화면에 내보내지 않고 모아 둔 거예요. `flush=True`를 넣으면 받을 때마다 내보내요.",
+          "explain": "조각은 제때 왔는데 파이썬이 출력을 모아 둔 거예요. `flush=True`를 넣으면 받은 조각을 바로 화면에 보내요.",
           "page": 8
         }
       ]
     },
     {
-      "part": "프롬프트 틀",
+      "part": "프롬프트 템플릿",
       "questions": [
         {
           "id": "c1",
-          "q": "틀에 `{menu}`를 두 번 적었어요. `prompt.invoke`에 넘길 dict로 맞는 것은 무엇일까요?",
-          "code": "prompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"{tone}로 답해요.\"),\n    (\"human\", \"{menu}를 소개해 주세요. {menu}만 써요.\"),\n])",
+          "q": "템플릿에 `{product}`를 두 번 적었어요. `prompt.invoke`에 어떤 딕셔너리를 넘겨야 할까요?",
+          "code": "prompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"{tone}로 답해요.\"),\n    (\"human\", \"{product}를 소개해 주세요. {product}만 써요.\"),\n])",
           "choices": [
-            "`{\"tone\": \"해요체\", \"menu\": \"라떼\"}`",
-            "`{\"tone\": \"해요체\", \"menu\": [\"라떼\", \"라떼\"]}`",
-            "`{\"system\": \"해요체\", \"human\": \"라떼\"}`"
+            "`{\"tone\": \"해요체\", \"product\": \"스프링노트\"}`",
+            "`{\"tone\": \"해요체\", \"product\": [\"스프링노트\", \"스프링노트\"]}`",
+            "`{\"system\": \"해요체\", \"human\": \"스프링노트\"}`"
           ],
           "answer": 0,
           "notes": [
             "",
-            "같은 이름은 한 값으로 두 자리를 모두 채워요. 리스트를 주면 글에 `['라떼', '라떼']`가 그대로 들어가요.",
-            "`system`과 `human`은 누가 한 말인지예요. 채울 자리의 이름은 중괄호 안에 있어요."
+            "이름이 같은 변수에는 값 하나가 두 곳에 모두 들어가요. 목록을 넘기면 글에 `['스프링노트', '스프링노트']`가 그대로 나와요.",
+            "`system`과 `human`은 메시지의 역할이에요. 채울 변수의 이름은 중괄호 안에 있어요."
           ],
-          "explain": "키는 중괄호 안의 이름이에요. 한 이름을 여러 번 써도 값은 한 번만 넘겨요.",
+          "explain": "중괄호 안의 이름을 딕셔너리의 키로 써요. 같은 이름을 여러 번 적어도 값은 한 번만 넘겨요.",
           "page": 10
         },
         {
           "id": "c2",
-          "q": "`chain = prompt | model`로 만들었어요. `chain.invoke({\"review\": \"친절해요!\"})`가 돌려주는 것은 무엇일까요?",
+          "q": "`chain = prompt | model`로 이었어요. `chain.invoke({\"review\": \"친절해요!\"})`는 무엇을 반환할까요?",
           "choices": [
             "`review`를 채운 메시지 두 개",
-            "분류 글자가 든 문자열",
+            "분류 결과가 적힌 문자열",
             "모델의 답인 `AIMessage`"
           ],
           "answer": 2,
           "notes": [
-            "틀만 `invoke`했을 때 나오는 값이에요. 여기서는 그것이 바로 모델로 넘어가요.",
-            "글자는 `.content`로 꺼내야 해요. 돌려받은 것은 메시지 객체예요.",
+            "`prompt.invoke`만 호출했을 때의 결과예요. 여기서는 이 메시지가 모델로 넘어가요.",
+            "문자열은 `.content`로 꺼내요. 반환된 것은 메시지 객체예요.",
             ""
           ],
-          "explain": "틀을 채운 결과가 모델로 들어가고, 맨 뒤 부품인 모델의 결과가 나와요. 그래서 `model.invoke`와 똑같이 `AIMessage`예요.",
+          "explain": "템플릿을 채운 메시지가 모델로 넘어가고, 마지막에 있는 모델의 결과가 반환돼요. `model.invoke`처럼 `AIMessage`를 받아요.",
           "page": 12
         },
         {
           "id": "c3",
-          "q": "`chain.batch`에 리뷰 세 개를 넘겼는데 셋째 리뷰의 답이 가장 먼저 만들어졌어요. `replies[0]`은 어느 리뷰의 답일까요?",
+          "q": "`chain.batch`에 리뷰 세 개를 넘겼는데 셋째 리뷰의 답이 가장 먼저 만들어졌어요. `replies[0]`에는 어느 리뷰의 답이 들어 있을까요?",
           "choices": [
             "첫째 리뷰",
             "셋째 리뷰",
@@ -147,10 +147,10 @@
           "answer": 0,
           "notes": [
             "",
-            "먼저 끝난 순서로 담지 않아요. 넘긴 자리에 맞춰 담아요.",
-            "동시에 처리해도 결과의 자리는 정해져 있어요."
+            "먼저 끝난 순서로 담지 않아요. 리뷰를 넘긴 순서에 맞춰 담아요.",
+            "동시에 처리해도 결과의 순서는 입력한 순서로 정해져 있어요."
           ],
-          "explain": "`batch`의 결과는 넘긴 순서와 같아요. 그래서 `enumerate`로 리뷰와 답을 짝지을 수 있어요.",
+          "explain": "`batch`는 입력한 순서대로 결과를 반환해요. 그래서 같은 번호로 리뷰와 답을 짝지을 수 있어요.",
           "page": 13
         }
       ]
@@ -160,7 +160,7 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`order = reader.invoke(\"라떼 두 잔이요.\")`에서 잔 수를 꺼내려고 해요. `reader`는 `model.with_structured_output(Order)`예요.",
+          "q": "`reader`는 `model.with_structured_output(Order)`예요. `order = reader.invoke(\"스프링노트 두 개요.\")`에서 수량을 어떻게 꺼낼까요?",
           "choices": [
             "`json.loads(order.content)[\"items\"][0][\"qty\"]`",
             "`order.items[0].qty`",
@@ -168,33 +168,33 @@
           ],
           "answer": 1,
           "notes": [
-            "글자를 받아 직접 바꾸던 때의 코드예요. `Order`에는 `content` 칸이 없어요.",
+            "JSON 문자열을 받아 직접 바꿀 때 쓰는 코드예요. `Order`에는 `content`가 없어요.",
             "",
-            "dict가 아니라 pydantic 객체예요. 대괄호로 꺼내면 `TypeError`가 나요."
+            "`Order`는 딕셔너리가 아니라 Pydantic 객체예요. 대괄호로 꺼내면 `TypeError`가 나요."
           ],
-          "explain": "이미 검사를 마친 `Order` 객체라서 클래스에 적은 이름 그대로 점으로 꺼내요.",
+          "explain": "이미 검사를 마친 `Order` 객체가 왔어요. 클래스에 적은 이름을 점으로 이어 꺼내요.",
           "page": 14
         },
         {
           "id": "d2",
-          "q": "손님은 라떼 서른 잔을 말했는데 `qty=3`인 `Order`가 오류 없이 왔어요. `qty`는 1~20이에요. 무엇을 알 수 있을까요?",
+          "q": "고객이 스프링노트 서른 개를 주문했는데 `qty=1`인 항목 26개가 오류 없이 왔어요. `qty`는 1~20만 받아요. 이 결과에서 무엇을 알 수 있을까요?",
           "choices": [
-            "범위를 1~50으로 넓히면 서른으로 읽어요",
-            "다시 묻는 `except` 줄이 빠져 있어요",
-            "검사는 모양만 보니 내용은 따로 확인해요"
+            "`qty`를 1~10으로 좁히면 30개로 읽어요",
+            "`except`를 더 적으면 이 주문이 걸러져요",
+            "검사를 통과해도 수량은 따로 확인해야 해요"
           ],
           "answer": 2,
           "notes": [
-            "범위를 넓히면 30이 통과할 수는 있어요. 하지만 잘못 읽은 3을 막아 주지는 못해요.",
-            "오류가 나지 않았으니 `except`가 있어도 지나가요.",
+            "항목마다 수량은 이미 1이에요. 범위를 좁혀도 항목이 26개인 것은 막지 못해요.",
+            "예외가 나지 않았으니 `except`를 몇 개 적어도 실행되지 않아요.",
             ""
           ],
-          "explain": "`3`은 1~20 안이라서 검사를 통과해요. 큰 주문은 손님에게 한 번 더 확인하는 길을 남겨요.",
+          "explain": "스키마는 항목마다 수량이 1~20인지만 검사해요. 모두 더한 수가 고객의 말과 같은지는 확인하지 않으니, 큰 주문은 고객에게 확인받아요.",
           "page": 16
         },
         {
           "id": "d3",
-          "q": "OpenAI 모델로 만든 코드를 Ollama로 옮겼어요. 전에는 다시 묻던 자리에서 프로그램이 멈춰요. 무엇을 볼까요?",
+          "q": "OpenAI 모델로 만든 코드를 Ollama 모델로 옮겼어요. 전에는 형식이 틀리면 다시 질문했는데 이제는 프로그램이 멈춰요. 무엇을 고칠까요?",
           "code": "try:\n    order = reader.invoke(question)\nexcept ValidationError as error:\n    question = ask_again(question, error)",
           "choices": [
             "`except`에 `OutputParserException`도 넣어요",
@@ -204,10 +204,10 @@
           "answer": 0,
           "notes": [
             "",
-            "`KeyError`는 틀의 빈칸 이름이 틀렸을 때 나는 오류예요. 답이 형식에 안 맞을 때와는 달라요.",
-            "오류는 줄지만 0잔이나 300잔 주문도 그대로 들어와요."
+            "`KeyError`는 템플릿의 변수 이름이 틀렸을 때 나요. 답의 형식이 틀렸을 때는 나지 않아요.",
+            "예외는 줄겠지만 0개나 300개짜리 주문도 그대로 통과해요."
           ],
-          "explain": "답이 형식에 안 맞을 때 Ollama에서는 `OutputParserException`이 나요. 두 이름을 함께 적으면 회사를 바꿔도 다시 물어요.",
+          "explain": "답이 스키마에 맞지 않으면 Ollama 모델에서는 `OutputParserException`이 나요. 두 예외를 함께 적으면 모델을 바꿔도 다시 질문해요.",
           "page": 16
         }
       ]
@@ -217,24 +217,24 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`missing variables {'review'}.  Expected: ['review'] Received: ['text']`가 나왔어요. 틀은 다른 코드도 함께 쓰고 있어요. 어디를 고칠까요?",
+          "q": "`missing variables {'review'}.  Expected: ['review'] Received: ['text']`가 나왔어요. 이 템플릿은 다른 프로그램도 함께 써요. 어디를 고칠까요?",
           "choices": [
-            "틀의 `{review}`를 `{text}`로 바꿔요",
-            "넘기는 dict의 키를 `\"review\"`로 바꿔요",
-            "`review`와 `text`를 틀에 모두 적어요"
+            "템플릿의 `{review}`를 `{text}`로 바꿔요",
+            "넘기는 딕셔너리의 키를 `\"review\"`로 바꿔요",
+            "템플릿에 `{review}`와 `{text}`를 모두 적어요"
           ],
           "answer": 1,
           "notes": [
-            "이 코드는 돌아가지만 `review`로 채우던 다른 코드가 같은 오류로 멈춰요.",
+            "이 프로그램은 실행되지만 `review`로 값을 넘기던 다른 프로그램이 같은 오류로 멈춰요.",
             "",
-            "빈칸이 둘이 되면 채울 값도 둘이에요. 이번에는 `review`가 없다고 또 멈춰요."
+            "변수가 둘이면 값도 둘을 넘겨야 해요. 이번에도 `review`가 없어서 멈춰요."
           ],
-          "explain": "`Expected`는 틀의 빈칸, `Received`는 우리가 넘긴 키예요. 여럿이 쓰는 틀은 두고 넘기는 쪽을 맞춰요.",
+          "explain": "`Expected`는 템플릿의 변수 이름, `Received`는 넘긴 키예요. 함께 쓰는 템플릿은 그대로 두고 값을 넘기는 쪽을 고쳐요.",
           "page": 18
         },
         {
           "id": "e2",
-          "q": "틀에 넣을 예시 줄이에요. 모델에게 `{\"qty\": 2}`라는 글자가 그대로 보이게 하려면 어떻게 적을까요?",
+          "q": "프롬프트 템플릿에 JSON 예시를 넣으려고 해요. 모델이 `{\"qty\": 2}`를 그대로 읽게 하려면 어떻게 적을까요?",
           "choices": [
             "`예: {\"qty\": 2}`",
             "`예: \\{\"qty\": 2\\}`",
@@ -242,28 +242,28 @@
           ],
           "answer": 2,
           "notes": [
-            "`\"qty\"`를 빈칸 이름으로 읽어서 `missing variables` 오류가 나요.",
-            "틀에서는 역슬래시가 중괄호의 뜻을 바꾸지 않아요. 여전히 빈칸으로 읽어요.",
+            "`\"qty\"`를 변수 이름으로 읽어서 `missing variables` 오류가 나요.",
+            "템플릿에서는 역슬래시를 붙여도 중괄호를 변수 표시로 읽어요.",
             ""
           ],
-          "explain": "두 번 겹친 중괄호는 채울 때 하나로 줄어요. 모델이 받는 글에는 `{\"qty\": 2}`가 보여요.",
+          "explain": "두 번 겹쳐 적은 중괄호는 값을 채울 때 하나로 바뀌어요. 모델이 받는 글에는 `{\"qty\": 2}`가 나와요.",
           "page": 19
         },
         {
           "id": "e3",
-          "q": "`langchain-openai`를 넣고 `init_chat_model(\"openai:…\")`으로 바꿨어요. 모델 줄에 `temperature=0, seed=7`이 그대로 있어요. 실제로 부르기 전에 무엇을 확인할까요?",
+          "q": "`langchain-openai`를 설치하고 `init_chat_model(\"openai:…\")`으로 바꿨어요. 모델 줄에는 `temperature=0, seed=7`이 남아 있어요. 호출하기 전에 무엇을 확인할까요?",
           "choices": [
-            "그 회사가 이 설정들을 받는지",
-            "`langchain-ollama`를 지웠는지",
-            "`HumanMessage`를 그 회사 것으로 바꿨는지"
+            "바꾼 모델이 이 설정을 받는지",
+            "`langchain-ollama`를 삭제했는지",
+            "`HumanMessage`도 OpenAI용으로 바꿨는지"
           ],
           "answer": 0,
           "notes": [
             "",
-            "두 패키지가 함께 있어도 돼요. 콜론 앞 이름을 보고 하나만 써요.",
-            "메시지 객체는 회사와 상관없이 같은 것을 써요."
+            "두 패키지를 함께 설치해도 돼요. 콜론 앞의 이름을 보고 필요한 것을 써요.",
+            "메시지 객체는 어느 회사 모델이든 같은 것을 써요."
           ],
-          "explain": "회사와 모델마다 받는 설정이 달라요. 안 받는 `seed`나 `temperature`가 남아 있으면 부르는 순간 오류가 나요. API 키도 있어야 해요.",
+          "explain": "회사와 모델마다 받는 설정이 달라요. 받지 않는 `seed`나 `temperature`가 남아 있으면 호출할 때 오류가 나요. API 키도 준비해야 해요.",
           "page": 20
         }
       ]
@@ -273,36 +273,36 @@
       "questions": [
         {
           "id": "f1",
-          "q": "`pick_model.py`를 새 터미널에서 돌렸더니 `KeyError: 'LLM_MODEL'`이 나왔어요. 어제는 됐어요. 까닭이 무엇일까요?",
+          "q": "어제는 잘 되던 `pick_model.py`를 새 터미널에서 실행했더니 `KeyError: 'LLM_MODEL'`이 나왔어요. 이유가 무엇일까요?",
           "choices": [
-            "모델 파일이 컴퓨터에서 지워졌어요",
-            "새 터미널에는 그 값을 넣지 않았어요",
-            "`LLM_MODEL`이라는 모델은 없어요"
+            "받아 둔 모델 파일이 지워졌어요",
+            "새 터미널에는 값을 넣지 않았어요",
+            "`LLM_MODEL`이라는 모델이 없어졌어요"
           ],
           "answer": 1,
           "notes": [
-            "그러면 모델을 부를 때 404가 나요. 이 오류는 모델 이름을 읽기도 전에 났어요.",
+            "모델 파일이 없으면 모델을 호출할 때 404 오류가 나요. 이 오류는 환경 변수를 읽다가 났어요.",
             "",
-            "모델 이름이 아니라 환경 변수의 이름이에요. 값은 `ollama:…`처럼 따로 넣어요."
+            "`LLM_MODEL`은 환경 변수의 이름이에요. 모델 이름은 `ollama:…`처럼 값으로 넣어요."
           ],
-          "explain": "환경 변수는 넣은 터미널에서만 살아 있어요. 새로 열었다면 실행할 때 다시 넣어요.",
+          "explain": "터미널에서 넣은 환경 변수는 그 터미널에서만 쓸 수 있어요. 새 터미널을 열었으면 값을 다시 넣어요.",
           "page": 21
         },
         {
           "id": "f2",
-          "q": "동료가 만든 틀을 불러와 쓰려고 해요. 틀이 길어서 어떤 값을 채워야 하는지 한눈에 안 보여요. 먼저 무엇을 할까요?",
+          "q": "동료가 만든 템플릿을 import해서 쓰려고 해요. 글이 길어서 어떤 변수를 채워야 하는지 찾기 어려워요. 먼저 무엇을 할까요?",
           "choices": [
-            "`prompt.input_variables`를 찍어요",
-            "빈 dict를 넘겨 모델까지 한 번 불러 봐요",
-            "틀의 글을 통째로 우리 코드에 복사해 와요"
+            "`prompt.input_variables`를 출력해요",
+            "빈 딕셔너리를 넘겨 모델을 호출해 봐요",
+            "템플릿의 글을 우리 코드에 복사해요"
           ],
           "answer": 0,
           "notes": [
             "",
-            "모델까지 가지 않고 `KeyError`로 멈춰요. 이름은 알 수 있지만 오류를 내서 알아낼 까닭이 없어요.",
-            "동료가 틀을 고쳐도 우리 것은 옛 글로 남아요. 한 파일에 두고 불러 써요."
+            "`KeyError`로 멈추고 메시지에 이름이 나와요. 오류를 일부러 내지 않고도 이름을 볼 수 있어요.",
+            "동료가 템플릿을 고쳐도 복사한 글은 그대로예요. 파일 하나를 import해서 함께 써요."
           ],
-          "explain": "`input_variables`는 틀에 있는 빈칸 이름의 목록이에요. 여기에 맞춰 dict의 키를 적어요.",
+          "explain": "`input_variables`에는 템플릿의 변수 이름이 목록으로 들어 있어요. 이 이름을 딕셔너리의 키로 써요.",
           "page": 22
         }
       ]

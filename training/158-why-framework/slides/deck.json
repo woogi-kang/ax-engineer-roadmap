@@ -40,19 +40,19 @@
       "start": "raw"
     },
     "p2": {
-      "description": "같은 일, 두 코드",
+      "description": "두 코드 비교하기",
       "start": "run_agent"
     },
     "p3": {
-      "description": "대신해 주는 것",
+      "description": "create_agent가 하는 일",
       "start": "schema"
     },
     "p4": {
-      "description": "가려지는 것",
+      "description": "코드에 보이지 않는 것",
       "start": "calls"
     },
     "p5": {
-      "description": "세 도구의 지도",
+      "description": "세 이름이 맡는 일",
       "start": "map"
     },
     "p6": {
@@ -60,7 +60,7 @@
       "start": "old"
     },
     "p7": {
-      "description": "언제 무엇을",
+      "description": "선택과 버전 고정",
       "start": "when"
     },
     "intro": {

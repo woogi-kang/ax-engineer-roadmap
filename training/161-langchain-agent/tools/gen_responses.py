@@ -4,7 +4,7 @@
 
     uv run --with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0 tools/gen_responses.py
 
-결과는 tools/out/161-NN.txt에만 저장해요. 카페 서버가 쓴 src/orders.json은 끝나면 지워요.
+결과는 tools/out/161-NN.txt에만 저장해요. 쇼핑몰 서버가 쓴 src/orders.json은 끝나면 지워요.
 """
 
 import os

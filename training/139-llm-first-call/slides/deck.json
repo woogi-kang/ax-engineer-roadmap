@@ -5,7 +5,7 @@
     "at": "2026-12-21T06:00:00Z"
   },
   "lists": "js",
-  "title": "파이썬에서 모델 부르기",
+  "title": "파이썬에서 모델 호출하기",
   "order": [
     "cover",
     "toc",
@@ -38,27 +38,27 @@
       "start": "goal"
     },
     "p2": {
-      "description": "준비",
+      "description": "패키지와 서버 준비",
       "start": "install"
     },
     "p3": {
-      "description": "messages",
+      "description": "messages에 질문 담기",
       "start": "messages"
     },
     "p4": {
-      "description": "응답 꺼내기",
+      "description": "응답에서 값 꺼내기",
       "start": "whole"
     },
     "p5": {
-      "description": "options",
+      "description": "options 정하기",
       "start": "temps"
     },
     "p6": {
-      "description": "함수와 오류",
+      "description": "함수와 오류 처리",
       "start": "askfn"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "curl_py"
     },
     "intro": {

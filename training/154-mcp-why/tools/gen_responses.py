@@ -29,7 +29,7 @@ save("154-01", run([sys.executable, "client.py"]))
 save("154-02", run([sys.executable, "spy.py"]))
 (SRC / "wire.log").unlink(missing_ok=True)
 
-no_caps = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}\n'
+no_caps = '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"product":"스프링노트"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}\n'
 save("154-03", run([sys.executable, "server.py"], no_caps))
 old_style = '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}\n'
 save("154-04", run([sys.executable, "server.py"], old_style))

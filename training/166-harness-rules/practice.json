@@ -48,12 +48,12 @@
    "page": 14,
    "title": "어느 규칙 파일을 읽을지 따라 해 보기",
    "part": "4 · 규칙 파일 이름",
-   "diff": "마지막 폴더에서 `@AGENTS.md`가 글자 그대로 남아요. `load_rules`를 고쳐서 그 자리에 `AGENTS.md`의 내용이 들어가게 해 보세요. 셋째 폴더는 지금처럼 해요체 규칙만 나와야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+   "diff": "마지막 폴더에서 `@AGENTS.md`가 글자 그대로 남아요. `load_rules`를 고쳐서 그 자리에 `AGENTS.md`의 내용이 들어쇼핑몰 해 보세요. 셋째 폴더는 지금처럼 해요체 규칙만 나와야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
   },
   {
    "id": "r166d",
    "chain": "r166d",
-   "code": "# 세 숫자를 바꿔 봐요. 도구를 2개로 줄이면 열 번째 요청까지 버틸까요?\ntools = 22        # 켠 도구 수\nrule_lines = 300  # 규칙 3줄 뒤에 붙인 줄 수\nresult = 1200     # 도구 결과 하나의 토큰 수\n\nWINDOW = 32768\n# 수업에서 잰 값으로 어림해요: 도구 22개에 9,948토큰, 메뉴 설명 300줄에 10,997토큰\nbase = 1949 + tools * 9948 // 22 + rule_lines * 10997 // 300\n\nfor n in range(1, 11):\n    size = base + (n - 1) * result\n    bar = \"■\" * (size * 30 // WINDOW)\n    if size > WINDOW:\n        print(f\"{n:>2}번째 요청 {size:>6,}  창이 넘쳐요\")\n        break\n    print(f\"{n:>2}번째 요청 {size:>6,}  {bar}\")",
+   "code": "# 세 숫자를 바꿔 봐요. 도구를 2개로 줄이면 열 번째 요청까지 버틸까요?\ntools = 22        # 켠 도구 수\nrule_lines = 300  # 규칙 3줄 뒤에 붙인 줄 수\nresult = 1200     # 도구 결과 하나의 토큰 수\n\nWINDOW = 32768\n# 수업에서 잰 값으로 어림해요: 도구 22개에 9,948토큰, 상품 설명 300줄에 10,997토큰\nbase = 1949 + tools * 9948 // 22 + rule_lines * 10997 // 300\n\nfor n in range(1, 11):\n    size = base + (n - 1) * result\n    bar = \"■\" * (size * 30 // WINDOW)\n    if size > WINDOW:\n        print(f\"{n:>2}번째 요청 {size:>6,}  창이 넘쳐요\")\n        break\n    print(f\"{n:>2}번째 요청 {size:>6,}  {bar}\")",
    "expect": [
     " 1번째 요청 22,894  ■■■■■■■■■■■■■■■■■■■■",
     " 2번째 요청 24,094  ■■■■■■■■■■■■■■■■■■■■■■",

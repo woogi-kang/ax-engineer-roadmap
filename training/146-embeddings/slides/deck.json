@@ -42,11 +42,11 @@
       "start": "show"
     },
     "p3": {
-      "description": "가깝다는 뜻",
+      "description": "가까운 정도 계산하기",
       "start": "arrows2d"
     },
     "p4": {
-      "description": "문장 찾기",
+      "description": "가까운 문장 찾기",
       "start": "sim_code"
     },
     "p5": {
@@ -54,11 +54,11 @@
       "start": "vs_table"
     },
     "p6": {
-      "description": "함정과 오류",
+      "description": "점수와 오류",
       "start": "trap"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "회사에서 쓰기",
       "start": "x_cases"
     },
     "intro": {

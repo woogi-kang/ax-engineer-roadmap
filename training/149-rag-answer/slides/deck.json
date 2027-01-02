@@ -37,11 +37,11 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "조각에서 답까지",
       "start": "search_only"
     },
     "p2": {
-      "description": "자료 칸 만들기",
+      "description": "조각에 이름 붙이기",
       "start": "wrap"
     },
     "p3": {
@@ -49,19 +49,19 @@
       "start": "schema"
     },
     "p4": {
-      "description": "없을 때의 답",
+      "description": "매뉴얼에 없는 질문",
       "start": "nf_const"
     },
     "p5": {
-      "description": "코드로 다시 보기",
+      "description": "코드로 검사하기",
       "start": "check_code"
     },
     "p6": {
-      "description": "비교와 오류",
+      "description": "거리와 오류",
       "start": "dist"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "서비스에 붙이기",
       "start": "x_link"
     },
     "intro": {

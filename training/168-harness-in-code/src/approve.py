@@ -8,14 +8,14 @@ from show import show
 APPROVED = {"Bash": ["uv run main.py"]}
 
 
-async def ask_owner(tool_name: str, tool_input: dict, context) -> PermissionResultAllow | PermissionResultDeny:
-    """미리 허락하지 않은 도구를 쓰려 할 때마다 불려요. LangChain과 LangGraph 4강의 사람 승인과 같은 자리예요."""
+async def ask_admin(tool_name: str, tool_input: dict, context) -> PermissionResultAllow | PermissionResultDeny:
+    """미리 허락하지 않은 도구를 쓰려 할 때마다 SDK가 불러요. LangChain과 LangGraph 4강의 사람 승인과 같은 일을 해요."""
     command = tool_input.get("command", "")
     if command in APPROVED.get(tool_name, []):
         print(f"  (승인: {tool_name} {command})")
         return PermissionResultAllow()
     print(f"  (거절: {tool_name} {command})")
-    return PermissionResultDeny(message="사장님이 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.")
+    return PermissionResultDeny(message="관리자가 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.")
 
 
 options = ClaudeAgentOptions(
@@ -24,7 +24,7 @@ options = ClaudeAgentOptions(
     cwd="../project",
     setting_sources=["project"],  # CLAUDE.md의 "uv run으로 실행" 규칙도 읽어요
     tools=["Bash"],
-    can_use_tool=ask_owner,
+    can_use_tool=ask_admin,
 )
 
 

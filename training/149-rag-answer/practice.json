@@ -1,106 +1,106 @@
 {
  "v": 1,
  "kind": "python",
- "source": "tools/out의 실제 답과 거리(149, 150), 출력은 Pyodide로 돌린 값",
+ "source": "tools/out의 실제 답과 거리(149, 150), 출력은 파이썬으로 실행한 값",
  "cells": [
   {
    "id": "wrap",
    "chain": "wrap",
    "page": 5,
-   "title": "조각마다 이름표 붙이기",
-   "part": "자료 칸 만들기",
-   "code": "# search()가 와이파이 질문에 준 조각 3개예요. 글은 짧게 줄였어요\nrows = [\n    (\"seats.md\", 1, \"와이파이 비밀번호는 영수증 아래쪽에 적혀 있어요.\", 0.510),\n    (\"seats.md\", 3, \"반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.\", 0.798),\n    (\"hours.md\", 2, \"마지막 주문은 문 닫기 30분 전까지 받아요.\", 0.833),\n]\n\ndocs = \"\"\nfor source, no, content, distance in rows:\n    docs += f'<doc>\\n{content}\\n</doc>\\n'\n\nprint(docs)",
+   "title": "조각마다 이름 붙이기",
+   "part": "조각에 이름 붙이기",
+   "code": "# search()가 송장 번호 질문에서 찾은 조각 3개예요. 글은 짧게 줄였어요\nrows = [\n    (\"shipping.md\", 1, \"송장 번호는 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.\", 0.664),\n    (\"hours.md\", 2, \"주문한 상품은 문 닫기 30분 전까지 찾을 수 있어요.\", 0.718),\n    (\"groups.md\", 1, \"같은 상품을 10개 넘게 주문하려면 하루 전까지 채팅으로 알려 주세요.\", 0.787),\n]\n\ndocs = \"\"\nfor source, no, content, distance in rows:\n    docs += f'<doc>\\n{content}\\n</doc>\\n'\n\nprint(docs)",
    "expect": [
-    "<doc id=\"seats.md#1\">",
-    "와이파이 비밀번호는 영수증 아래쪽에 적혀 있어요.",
-    "</doc>",
-    "<doc id=\"seats.md#3\">",
-    "반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.",
+    "<doc id=\"shipping.md#1\">",
+    "송장 번호는 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.",
     "</doc>",
     "<doc id=\"hours.md#2\">",
-    "마지막 주문은 문 닫기 30분 전까지 받아요.",
+    "주문한 상품은 문 닫기 30분 전까지 찾을 수 있어요.",
+    "</doc>",
+    "<doc id=\"groups.md#1\">",
+    "같은 상품을 10개 넘게 주문하려면 하루 전까지 채팅으로 알려 주세요.",
     "</doc>",
     ""
    ],
-   "diff": "처음 코드는 <doc>에 이름표가 없어서 수업 출력과 달라요. <doc id=\"파일#번호\">가 되게 고쳐 봐요."
+   "diff": "처음 코드의 <doc>에는 이름이 없어요. <doc id=\"파일#번호\">가 나오게 고쳐 봐요."
   },
   {
    "id": "open-pre",
    "chain": "open",
-   "code": "CHUNKS = {\n    \"seats.md#1\": \"2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 우리카페, 비밀번호는 영수증 아래쪽에 적혀 있어요.\",\n    \"seats.md#3\": \"반려동물은 1층 테라스 자리에서만 함께하실 수 있어요. 유모차는 1층 어디든 들어올 수 있어요.\",\n    \"hours.md#2\": \"마지막 주문은 문 닫기 30분 전까지 받아요.\",\n    \"points.md#3\": \"생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.\",\n    \"refund.md#3\": \"케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요.\",\n}\n",
+   "code": "CHUNKS = {\n    \"shipping.md#1\": \"상품 금액이 30,000원 이상이면 배송비가 무료예요. 송장 번호는 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.\",\n    \"hours.md#2\": \"주문한 상품은 문 닫기 30분 전까지 찾을 수 있어요.\",\n    \"groups.md#1\": \"같은 상품을 10개 넘게 주문하려면 하루 전까지 채팅으로 알려 주세요. 재고를 확인하고 원하는 날짜에 맞춰 보내 드려요.\",\n    \"points.md#3\": \"생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.\",\n    \"refund.md#3\": \"필기구는 포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.\",\n}\n",
    "hidden": true
   },
   {
    "id": "open",
    "chain": "open",
    "page": 12,
-   "title": "출처 이름으로 매뉴얼 문단 열기",
+   "title": "출처로 매뉴얼 문단 찾기",
    "part": "답과 출처 받기",
-   "code": "import json\n\n# 모델이 보낸 글이에요. CHUNKS는 \"파일#번호\"로 찾는 매뉴얼 문단이에요\nraws = [\n    '{\"answer\": \"영수증 아래쪽에 적혀 있어요.\", \"sources\": [\"seats.md#1\"]}',\n    '{\"answer\": \"예, 생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.\", \"sources\": [\"points.md#3\"]}',\n    '{\"answer\": \"포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요. 따라서 오늘은 교환 가능해요.\", \"sources\": [\"refund.md#3\"]}',\n]\n\nfor raw in raws:\n    result = json.loads(raw)\n    print(\"답:\", result[\"answer\"])\n    for source in result[\"sources\"]:\n        # 여기서 이름 대신 매뉴얼 문단을 찍어요\n        print(\"원문:\", source)\n    print()",
+   "code": "import json\n\n# 모델이 보낸 JSON이에요. CHUNKS에는 매뉴얼 문단이 \"파일#번호\"를 키로 들어 있어요\nraws = [\n    '{\"answer\": \"출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.\", \"sources\": [\"shipping.md#1\"]}',\n    '{\"answer\": \"예, 생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.\", \"sources\": [\"points.md#3\"]}',\n    '{\"answer\": \"포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.\", \"sources\": [\"refund.md#3\"]}',\n]\n\nfor raw in raws:\n    result = json.loads(raw)\n    print(\"답:\", result[\"answer\"])\n    for source in result[\"sources\"]:\n        # 이름 대신 매뉴얼 문단을 출력해요\n        print(\"원문:\", source)\n    print()",
    "expect": [
-    "답: 영수증 아래쪽에 적혀 있어요.",
-    "원문: 2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 우리카페, 비밀번호는 영수증 아래쪽에 적혀 있어요.",
+    "답: 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.",
+    "원문: 상품 금액이 30,000원 이상이면 배송비가 무료예요. 송장 번호는 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.",
     "",
-    "답: 예, 생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.",
-    "원문: 생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.",
+    "답: 예, 생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.",
+    "원문: 생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.",
     "",
-    "답: 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요. 따라서 오늘은 교환 가능해요.",
-    "원문: 케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요.",
+    "답: 포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.",
+    "원문: 필기구는 포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.",
     ""
    ],
-   "diff": "처음 코드는 출처 이름만 찍어요. CHUNKS에서 그 이름의 문단을 꺼내 답과 나란히 놓아 봐요."
+   "diff": "처음 코드는 출처의 이름만 출력해요. CHUNKS에서 그 이름의 문단을 꺼내 답과 비교해 봐요."
   },
   {
    "id": "nf-pre",
    "chain": "nf",
-   "code": "NOT_FOUND = \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\"\n\n\nclass Answer:\n    def __init__(self, answer, sources):\n        self.answer = answer\n        self.sources = sources\n\n",
+   "code": "NOT_FOUND = \"매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.\"\n\n\nclass Answer:\n    def __init__(self, answer, sources):\n        self.answer = answer\n        self.sources = sources\n\n",
    "hidden": true
   },
   {
    "id": "nf",
    "chain": "nf",
    "page": 15,
-   "title": "'없음'만 직원에게 잇기",
-   "part": "없을 때의 답",
-   "code": "# 세 답 모두 수업에서 받은 실제 답이에요\nreplies = [\n    \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\",\n    \"주차 관련 정보가 제공되지 않았어요.\",\n    \"아니요, 토요일 저녁에는 2층 전체 빌리기 불가능해요. 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\",\n]\n\nfor reply in replies:\n    if \"없는\" in reply:\n        print(\"직원 연결 버튼 |\", reply[:20])\n    else:\n        print(\"check()로 확인 |\", reply[:20])",
+   "title": "정해 둔 문장일 때만 상담원 연결하기",
+   "part": "매뉴얼에 없는 질문",
+   "code": "# 앞의 두 답은 모델에게 받은 답이고, 셋째는 시험하려고 지은 답이에요\nreplies = [\n    \"매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.\",\n    \"죄송합니다, 선물 포장에 대한 정보가 자료에 없어요.\",\n    \"선물 포장은 안 해요. 매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.\",\n]\n\nfor reply in replies:\n    if \"없\" in reply:\n        print(\"상담원 연결 버튼 |\", reply[:20])\n    else:\n        print(\"check()로 확인 |\", reply[:20])",
    "expect": [
-    "직원 연결 버튼 | 매뉴얼에 없는 내용이에요. 직원에게 ",
-    "check()로 확인 | 주차 관련 정보가 제공되지 않았어요.",
-    "check()로 확인 | 아니요, 토요일 저녁에는 2층 전체 "
+    "상담원 연결 버튼 | 매뉴얼에 없는 내용이에요. 고객센터에",
+    "check()로 확인 | 죄송합니다, 선물 포장에 대한 정보가",
+    "check()로 확인 | 선물 포장은 안 해요. 매뉴얼에 없는"
    ],
-   "diff": "처음 코드는 셋째 답까지 직원 연결로 보내요. 정해 둔 문장과 글자가 똑같을 때만 보내게 조건을 고쳐 봐요. 문장은 NOT_FOUND에 들어 있어요."
+   "diff": "처음 코드는 세 답을 모두 상담원에게 연결해요. 정해 둔 문장과 글자까지 같을 때만 연결하도록 조건을 고쳐 봐요. 정해 둔 문장은 NOT_FOUND에 들어 있어요."
   },
   {
    "id": "rule4-pre",
    "chain": "rule4",
-   "code": "NOT_FOUND = \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\"\n\n\nclass Answer:\n    def __init__(self, answer, sources):\n        self.answer = answer\n        self.sources = sources\n\n\nRESULTS = [\n    (\"와이파이 비밀번호는 어디서 봐요?\", Answer(\"영수증 아래쪽에 적혀 있어요.\", [\"seats.md#1\"]), [\"seats.md#1\", \"seats.md#3\", \"hours.md#2\"]),\n    (\"생일인 달에 할인이 있나요?\", Answer(\"예, 생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.\", [\"points.md#3\"]), [\"points.md#3\"]),\n    (\"케이크를 어제 샀는데 오늘 바꿀 수 있어요?\", Answer(\"포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요. 따라서 오늘은 교환 가능해요.\", [\"refund.md#3\"]), [\"refund.md#3\"]),\n    (\"주차할 곳 있어요?\", Answer(NOT_FOUND, []), [\"seats.md#3\", \"points.md#1\", \"seats.md#1\"]),\n    (\"강아지 데리고 2층 가도 돼요?\", Answer(\"아니요, 반려동물은 1층 테라스 자리에서만 함께하실 수 있어요.\", [\"seats.md#3\"]), [\"seats.md#3\"]),\n    (\"토요일 저녁에 2층 전체 빌릴 수 있어요?\", Answer(\"아니요, 토요일 저녁에는 2층 전체 빌리기 불가능해요. 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\", []), [\"groups.md#2\"]),\n    (\"귀리 우유로 바꾸면 돈 더 내요?\", Answer(\"네, 귀리 음료로 바꾸면 500원 더 들어요. sources: ['allergy.md#1']\", [\"allergy.md#1\"]), [\"allergy.md#1\"]),\n]\n",
+   "code": "NOT_FOUND = \"매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.\"\n\n\nclass Answer:\n    def __init__(self, answer, sources):\n        self.answer = answer\n        self.sources = sources\n\n\nRESULTS = [\n    (\"송장 번호는 어디서 봐요?\", Answer(\"출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.\", [\"shipping.md#1\"]), [\"shipping.md#1\", \"hours.md#2\", \"groups.md#1\"]),\n    (\"생일인 달에 할인이 있나요?\", Answer(\"예, 생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.\", [\"points.md#3\"]), [\"points.md#3\"]),\n    (\"볼펜을 어제 받았는데 다른 색으로 바꿀 수 있어요?\", Answer(\"포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.\", [\"refund.md#3\"]), [\"refund.md#3\"]),\n    (\"선물 포장도 해 주나요?\", Answer(NOT_FOUND, []), [\"refund.md#3\", \"shipping.md#3\", \"shipping.md#1\"]),\n    (\"이름 새긴 바인더도 반품돼요?\", Answer(\"이름을 새긴 상품은 반품할 수 없어요. sources: [refund.md#1]\", [\"refund.md#1\"]), [\"refund.md#1\"]),\n    (\"토요일에 로고 새기는 단체 제작 신청할 수 있어요?\", Answer(\"아니요, 토요일에 로고 새기는 단체 제작 신청은 안 돼요. 평일 오후 6시 전에만 신청이 가능해요. (sources: groups.md#2)\", [\"groups.md#2\"]), [\"groups.md#2\"]),\n    (\"플라스틱 링으로 바꾸면 돈 더 내요?\", Answer(\"네, 플라스틱 링으로 바꾸면 500원 더 내요. sources: ['allergy.md#1']\", [\"allergy.md#1\"]), [\"allergy.md#1\"]),\n]\n",
    "hidden": true
   },
   {
    "id": "rule4",
    "chain": "rule4",
    "page": 16,
-   "title": "check()에 넷째 규칙 넣기",
-   "part": "코드로 다시 보기",
-   "code": "# NOT_FOUND, Answer와 수업에서 받은 답 일곱 개(RESULTS)는 미리 넣어 두었어요\ndef check(result, given):\n    problems = []\n    for source in result.sources:\n        if source not in given:\n            problems.append(f\"가져오지 않은 출처를 적었어요: {source}\")\n    if NOT_FOUND in result.answer and result.answer != NOT_FOUND:\n        problems.append(\"없다고 하면서 다른 말도 했어요\")\n    if result.answer != NOT_FOUND and not result.sources:\n        problems.append(\"출처 없이 답했어요\")\n    # 넷째 규칙: 답 글자에 sources가 들어 있으면 \"답 글자에 sources가 섞였어요\"를 더해요\n\n    return problems\n\n\nfor question, result, given in RESULTS:\n    problems = check(result, given)\n    print(\"통과\" if not problems else \"확인 필요\", \"|\", question)\n    for problem in problems:\n        print(\"   \", problem)",
+   "title": "check()에 넷째 규칙 추가하기",
+   "part": "코드로 검사하기",
+   "code": "# NOT_FOUND, Answer, 수업에서 받은 답 일곱 개(RESULTS)는 미리 넣어 두었어요\ndef check(result, given):\n    problems = []\n    for source in result.sources:\n        if source not in given:\n            problems.append(f\"가져오지 않은 출처를 적었어요: {source}\")\n    if NOT_FOUND in result.answer and result.answer != NOT_FOUND:\n        problems.append(\"없다고 하면서 다른 말도 했어요\")\n    if result.answer != NOT_FOUND and not result.sources:\n        problems.append(\"출처 없이 답했어요\")\n    # 넷째 규칙: 답에 \"sources\"가 있으면 \"답 글자에 sources가 섞였어요\"를 추가해요\n\n    return problems\n\n\nfor question, result, given in RESULTS:\n    problems = check(result, given)\n    print(\"통과\" if not problems else \"확인 필요\", \"|\", question)\n    for problem in problems:\n        print(\"   \", problem)",
    "expect": [
-    "통과 | 와이파이 비밀번호는 어디서 봐요?",
+    "통과 | 송장 번호는 어디서 봐요?",
     "통과 | 생일인 달에 할인이 있나요?",
-    "통과 | 케이크를 어제 샀는데 오늘 바꿀 수 있어요?",
-    "통과 | 주차할 곳 있어요?",
-    "통과 | 강아지 데리고 2층 가도 돼요?",
-    "확인 필요 | 토요일 저녁에 2층 전체 빌릴 수 있어요?",
-    "    없다고 하면서 다른 말도 했어요",
-    "    출처 없이 답했어요",
-    "확인 필요 | 귀리 우유로 바꾸면 돈 더 내요?",
+    "통과 | 볼펜을 어제 받았는데 다른 색으로 바꿀 수 있어요?",
+    "통과 | 선물 포장도 해 주나요?",
+    "확인 필요 | 이름 새긴 바인더도 반품돼요?",
+    "    답 글자에 sources가 섞였어요",
+    "확인 필요 | 토요일에 로고 새기는 단체 제작 신청할 수 있어요?",
+    "    답 글자에 sources가 섞였어요",
+    "확인 필요 | 플라스틱 링으로 바꾸면 돈 더 내요?",
     "    답 글자에 sources가 섞였어요"
    ],
-   "diff": "처음 코드는 규칙이 셋이라 귀리 우유 답이 통과해요. 넷째 규칙을 넣어 이 답도 걸리게 해 봐요."
+   "diff": "처음 코드에는 규칙이 세 개뿐이라 뒤의 세 답도 통과해요. 넷째 규칙을 추가해서 세 답이 걸리게 해 봐요."
   },
   {
    "id": "fake-pre",
    "chain": "fake",
-   "code": "NOT_FOUND = \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\"\n\n\nclass Answer:\n    def __init__(self, answer, sources):\n        self.answer = answer\n        self.sources = sources\n\n\ndef check(result, given):\n    problems = []\n    for source in result.sources:\n        if source not in given:\n            problems.append(f\"가져오지 않은 출처를 적었어요: {source}\")\n    if NOT_FOUND in result.answer and result.answer != NOT_FOUND:\n        problems.append(\"없다고 하면서 다른 말도 했어요\")\n    if result.answer != NOT_FOUND and not result.sources:\n        problems.append(\"출처 없이 답했어요\")\n    if \"sources\" in result.answer:\n        problems.append(\"답 글자에 sources가 섞였어요\")\n    return problems\n",
+   "code": "NOT_FOUND = \"매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.\"\n\n\nclass Answer:\n    def __init__(self, answer, sources):\n        self.answer = answer\n        self.sources = sources\n\n\ndef check(result, given):\n    problems = []\n    for source in result.sources:\n        if source not in given:\n            problems.append(f\"가져오지 않은 출처를 적었어요: {source}\")\n    if NOT_FOUND in result.answer and result.answer != NOT_FOUND:\n        problems.append(\"없다고 하면서 다른 말도 했어요\")\n    if result.answer != NOT_FOUND and not result.sources:\n        problems.append(\"출처 없이 답했어요\")\n    if \"sources\" in result.answer:\n        problems.append(\"답 글자에 sources가 섞였어요\")\n    return problems\n",
    "hidden": true
   },
   {
@@ -108,23 +108,23 @@
    "chain": "fake",
    "page": 17,
    "title": "일부러 틀린 답으로 check() 시험하기",
-   "part": "코드로 다시 보기",
-   "code": "# NOT_FOUND, Answer, check()는 rag.py와 같은 것을 미리 넣어 두었어요\ngiven = [\"seats.md#1\", \"seats.md#3\", \"hours.md#2\"]\n\n# 시험하려고 일부러 잘못 지은 답이에요\nresult = Answer(\"영수증 아래쪽에 적혀 있어요.\", [\"seats.md#9\"])\n\nfor problem in check(result, given):\n    print(\"[확인 필요]\", problem)\n\n# result를 바꿔서 아무것도 안 찍히는 답과, 세 줄이 한꺼번에 찍히는 답을 만들어 봐요",
+   "part": "코드로 검사하기",
+   "code": "# NOT_FOUND, Answer, check()는 rag.py와 같은 것을 미리 넣어 두었어요\ngiven = [\"shipping.md#1\", \"hours.md#2\", \"groups.md#1\"]\n\n# 시험하려고 일부러 틀리게 지은 답이에요\nresult = Answer(\"출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.\", [\"shipping.md#9\"])\n\nfor problem in check(result, given):\n    print(\"[확인 필요]\", problem)\n\n# result를 바꿔서 아무것도 출력되지 않는 답과, 세 줄이 함께 출력되는 답을 만들어 봐요",
    "expect": [
-    "[확인 필요] 가져오지 않은 출처를 적었어요: seats.md#9"
+    "[확인 필요] 가져오지 않은 출처를 적었어요: shipping.md#9"
    ]
   },
   {
    "id": "dist",
    "chain": "dist",
    "page": 21,
-   "title": "거리로 자르면 답도 버려질까요",
-   "part": "비교와 오류",
-   "code": "# 거리는 수업에서 잰 값이에요. 답이 든 조각에 (답)을 붙였어요\nFOUND = {\n    \"와이파이 비밀번호는 어디서 봐요?\": [(\"seats.md#1 (답)\", 0.510), (\"seats.md#3\", 0.798), (\"hours.md#2\", 0.833)],\n    \"주차할 곳 있어요?\": [(\"seats.md#3\", 0.694), (\"points.md#1\", 0.734), (\"seats.md#1\", 0.744)],\n    \"10분\": [(\"groups.md#1\", 0.565), (\"refund.md#1 (답)\", 0.617)],\n}\nLIMIT = 0.6\n\nfor question, rows in FOUND.items():\n    kept = [name for name, distance in rows if distance < LIMIT]\n    print(question, \"→\", \", \".join(kept) or \"(남은 조각 없음)\")\n\n# LIMIT을 0.65, 0.7로 바꾸면 무엇이 더 남는지 봐요",
+   "title": "거리로 조각 거르기",
+   "part": "거리와 오류",
+   "code": "# 거리는 수업에서 잰 값이에요. 답이 든 조각에는 (답)을 붙였어요\nFOUND = {\n    \"송장 번호는 어디서 봐요?\": [(\"shipping.md#1 (답)\", 0.664), (\"hours.md#2\", 0.718), (\"groups.md#1\", 0.787)],\n    \"선물 포장도 해 주나요?\": [(\"refund.md#3\", 0.658), (\"shipping.md#3\", 0.663), (\"shipping.md#1\", 0.664)],\n    \"10일\": [(\"groups.md#1\", 0.524), (\"refund.md#1 (답)\", 0.643)],\n}\nLIMIT = 0.66\n\nfor question, rows in FOUND.items():\n    kept = [name for name, distance in rows if distance < LIMIT]\n    print(question, \"→\", \", \".join(kept) or \"(남은 조각 없음)\")\n\n# LIMIT을 0.6, 0.65, 0.67로 바꿔서 세 질문을 모두 맞게 처리하는 값이 있는지 찾아봐요",
    "expect": [
-    "와이파이 비밀번호는 어디서 봐요? → seats.md#1 (답)",
-    "주차할 곳 있어요? → (남은 조각 없음)",
-    "10분 → groups.md#1"
+    "송장 번호는 어디서 봐요? → (남은 조각 없음)",
+    "선물 포장도 해 주나요? → refund.md#3",
+    "10일 → groups.md#1, refund.md#1 (답)"
    ]
   }
  ]

@@ -12,7 +12,7 @@ class State(TypedDict):
 
 
 def notify_and_wait(state: State) -> dict:
-    print("  사장님께 알림 문자를 보냈어요.")
+    print("  관리자에게 알림 문자를 보냈어요.")
     decision = interrupt({"review": state["review"]})
     return {"approved": decision["action"] == "approve"}
 
@@ -25,7 +25,7 @@ config = {"configurable": {"thread_id": "t1"}}
 
 
 def show_line(frame, event, arg):
-    # 파이썬이 줄을 실행하기 직전에 불러 줘요. 위 노드 안의 줄만 찍어요.
+    # 파이썬이 한 줄을 실행하기 직전마다 불러요. 위 노드 안의 줄만 찍어요.
     if frame.f_code.co_name != "notify_and_wait":
         return None
     if event == "line":
@@ -44,5 +44,5 @@ def run(title: str, given) -> None:
     print()
 
 
-run("처음 실행", {"review": "주문하고 20분을 기다렸어요."})
+run("처음 실행", {"review": "주문하고 일주일을 기다렸어요."})
 run("이어 가기", Command(resume={"action": "approve"}))

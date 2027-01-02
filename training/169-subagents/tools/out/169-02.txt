@@ -1,9 +1,15 @@
 [시작] 쓸 수 있는 도구 2개
-[도구] Agent {"description": "Verify if prices in main.py match those in menu.md", "prompt": "Check if the prices in main.py and menu.md are consistent. Compare the price entries in both files and report any discrepancies.", "subagent_type": "price-checker"}
-  (서브) [도구] Read {"file_path": "~/cafe-app/main.py"}
-  (서브) [도구] Read {"file_path": "~/cafe-app/menu.md"}
-  (서브) [결과] 1	# 메뉴판 (가게에 붙은 가격) / 2	 / 3	| 메뉴 | 가격 | / 4	| --- | ---: | / 5	| 아메리카노 | 4,000원 | / 6	| 라떼 | 5,000원 | / 7	| 레몬 에이드 | 5,
-  (서브) [결과] 1	PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
+[도구] Agent {"description": "Verify price consistency between main.py and products.md", "prompt": "Check if the prices in main.py's PRICES dictionary match the prices in products.md. Only read the files and compare the values; do not modify or write any code.", "subagent_type": "price-checker"}
+  (서브) [도구] Read {"file_path": "~/shop-app/main.py"}
+  (서브) [도구] Read {"file_path": "~/shop-app/products.md"}
+  (서브) [결과] 1	# 상품 목록 (쇼핑몰 화면의 가격) / 2	 / 3	| 상품 | 가격 | / 4	| --- | ---: | / 5	| 형광펜 | 4,000원 | / 6	| 스프링노트 | 5,000원 | / 7	| 볼펜 | 5,
+  (서브) [결과] 1	PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 / 6	
 [결과] <tools-used-before-summary>Read</tools-used-before-summary> /    / [Subagent hand-back] The text below is the final repo
-[답] 라떼의 가격이 다릅니다. main.py에서 4,500원이고 menu.md에서 5,000원입니다.
-[기록] 주고받기 2번, 입력 합계 8,442토큰
+[답] 가격이 일치하지 않습니다.
+
+- 형광펜: 4,000원 (일치)
+- 스프링노트: 5,000원 (주문 시 4,500원 → 불일치)
+- 볼펜: 5,000원 (일치)
+
+스프링노트의 가격이 불일치합니다.
+[기록] 주고받기 2번, 입력 합계 8,419토큰

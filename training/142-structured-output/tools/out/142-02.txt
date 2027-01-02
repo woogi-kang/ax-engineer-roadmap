@@ -2,13 +2,13 @@
   "$defs": {
     "Item": {
       "properties": {
-        "menu": {
+        "product": {
           "enum": [
-            "아메리카노",
-            "라떼",
-            "레몬 에이드"
+            "형광펜",
+            "스프링노트",
+            "볼펜"
           ],
-          "title": "Menu",
+          "title": "Product",
           "type": "string"
         },
         "qty": {
@@ -24,7 +24,7 @@
         }
       },
       "required": [
-        "menu",
+        "product",
         "qty"
       ],
       "title": "Item",

@@ -49,7 +49,7 @@ save("148-07", sh([sys.executable, "explain.py"]))
 bad = (
     "import psycopg\n"
     "from pgvector.psycopg import register_vector\n"
-    "with psycopg.connect('postgresql://postgres:cafe1234@localhost:5432/postgres') as conn:\n"
+    "with psycopg.connect('postgresql://postgres:shop1234@localhost:5432/postgres') as conn:\n"
     "    register_vector(conn)\n"
     "    conn.execute('SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT 1', ([0.1] * 1024,))\n"
 )

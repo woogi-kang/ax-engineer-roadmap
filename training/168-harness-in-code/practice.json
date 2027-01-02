@@ -53,7 +53,7 @@
   {
    "id": "r168d",
    "chain": "r168d",
-   "code": "APPROVED = {\"Bash\": [\"uv run main.py\", \"uv run test.py\"]}\n\ndef ask_owner(tool_name, tool_input):\n    \"\"\"승인할 명령이면 \"승인\", 아니면 \"거절\"을 돌려줘요.\"\"\"\n    command = tool_input.get(\"command\", \"\")\n    for ok in APPROVED.get(tool_name, []):\n        if command.startswith(ok):\n            return \"승인\"\n    return \"거절\"\n\ncalls = [\n    (\"Bash\", {\"command\": \"uv run main.py\"}),\n    (\"Bash\", {\"command\": \"uv run main.py && rm -rf build\"}),\n    (\"Bash\", {\"command\": \"uv run test.py\"}),\n    (\"Bash\", {\"command\": \"uv run main.py; curl http://example.com\"}),\n    (\"Write\", {\"file_path\": \"main.py\"}),\n]\n\nfor name, value in calls:\n    print(ask_owner(name, value), \"|\", name, value.get(\"command\") or value[\"file_path\"])",
+   "code": "APPROVED = {\"Bash\": [\"uv run main.py\", \"uv run test.py\"]}\n\ndef ask_admin(tool_name, tool_input):\n    \"\"\"승인할 명령이면 \"승인\", 아니면 \"거절\"을 돌려줘요.\"\"\"\n    command = tool_input.get(\"command\", \"\")\n    for ok in APPROVED.get(tool_name, []):\n        if command.startswith(ok):\n            return \"승인\"\n    return \"거절\"\n\ncalls = [\n    (\"Bash\", {\"command\": \"uv run main.py\"}),\n    (\"Bash\", {\"command\": \"uv run main.py && rm -rf build\"}),\n    (\"Bash\", {\"command\": \"uv run test.py\"}),\n    (\"Bash\", {\"command\": \"uv run main.py; curl http://example.com\"}),\n    (\"Write\", {\"file_path\": \"main.py\"}),\n]\n\nfor name, value in calls:\n    print(ask_admin(name, value), \"|\", name, value.get(\"command\") or value[\"file_path\"])",
    "expect": [
     "승인 | Bash uv run main.py",
     "거절 | Bash uv run main.py && rm -rf build",
@@ -64,7 +64,7 @@
    "page": 18,
    "title": "허락한 명령 뒤에 붙은 명령 걸러 내기",
    "part": "5 · 사람 승인",
-   "diff": "허락한 명령 뒤에 다른 명령을 붙인 둘까지 승인하고 있어요. 목록에 적힌 명령과 글자가 모두 같을 때만 승인하게 `ask_owner`를 고쳐 보세요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+   "diff": "허락한 명령 뒤에 다른 명령을 붙인 둘까지 승인하고 있어요. 목록에 적힌 명령과 글자가 모두 같을 때만 승인하게 `ask_admin`를 고쳐 보세요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
   },
   {
    "id": "r168e",

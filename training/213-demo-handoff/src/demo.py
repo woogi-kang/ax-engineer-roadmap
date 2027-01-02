@@ -5,7 +5,7 @@ from pathlib import Path
 
 from decide import decide
 from extract import read_order
-from replies import bakery_line, draft
+from replies import maker_line, draft
 
 TODAY = date(2026, 3, 10)
 INBOX = Path("data/inbox.txt")
@@ -15,7 +15,7 @@ CHOICES = {"1": "그대로", "2": "고쳐서", "3": "직접 씀"}
 def main():
     print("이 시연은 아무 데도 보내지 않아요. 답장은 복사해서 직접 보내요.\n")
     texts = INBOX.read_text(encoding="utf-8").splitlines()
-    log, bakery = [], []
+    log, maker = [], []
     for number, text in enumerate(texts, start=1):
         order = read_order(text)
         if order is None:
@@ -36,19 +36,19 @@ def main():
         seconds = time.perf_counter() - start
         log.append([number, kind, CHOICES[choice], round(seconds)])
         if kind == "접수" and choice == "1":
-            bakery.append(bakery_line(order))
+            maker.append(maker_line(order))
         print()
 
     with open("demo_log.csv", "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["number", "kind", "choice", "seconds"])
         writer.writerows(log)
-    Path("bakery.txt").write_text("\n".join(bakery) + "\n", encoding="utf-8")
+    Path("maker.txt").write_text("\n".join(maker) + "\n", encoding="utf-8")
 
     drafts = [row for row in log if row[1] != "사람"]
     used = [row for row in drafts if row[2] == "그대로"]
     print(f"초안 {len(drafts)}개 가운데 그대로 쓴 것 {len(used)}개, 사람에게 넘긴 글 {len(log) - len(drafts)}개")
-    print("제빵 담당에게 줄 목록은 bakery.txt에 있어요.")
+    print("제작 담당에게 줄 목록은 maker.txt에 있어요.")
 
 
 if __name__ == "__main__":

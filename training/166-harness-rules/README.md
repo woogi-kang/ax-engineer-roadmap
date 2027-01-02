@@ -101,15 +101,15 @@ claude -p "질문" --model qwen3-4b-32k --tools Read,Bash --output-format stream
 
 ### 1. 규칙 없이, 규칙 넣고
 
-이 강의 폴더에서 [project](./project) 폴더를 `~/cafe-app`으로 복사하고, 결과를 줄여 줄 `show_run.py`와 3절에서 쓸 `add_menu.py`도 그 안에 넣어요.
+이 강의 폴더에서 [project](./project) 폴더를 `~/shop-app`으로 복사하고, 결과를 줄여 줄 `show_run.py`와 3절에서 쓸 `add_product.py`도 그 안에 넣어요.
 
 ```bash
-cp -r project ~/cafe-app
-cp src/show_run.py src/add_menu.py ~/cafe-app/
-cd ~/cafe-app
+cp -r project ~/shop-app
+cp src/show_run.py src/add_product.py ~/shop-app/
+cd ~/shop-app
 ```
 
-[project/main.py](./project/main.py)는 라떼 두 잔과 아메리카노 한 잔의 합계를 찍어요. 규칙 파일 없이 부탁해요.
+[project/main.py](./project/main.py)는 스프링노트 두 개와 형광펜 한 개의 합계를 찍어요. 규칙 파일 없이 부탁해요.
 
 ```bash
 claude -p "현재 폴더의 main.py를 실행하고, 출력된 합계를 알려 주세요." --model qwen3-4b-32k \
@@ -136,7 +136,7 @@ cp CLAUDE.md.example CLAUDE.md
 ```
 
 ```markdown
-# 카페 주문 계산기
+# 쇼핑몰 주문 계산기
 
 - 파이썬 파일은 `uv run 파일이름`으로 실행해요. `python`으로 실행하지 않아요.
 - 답은 해요체로 짧게 써요.
@@ -145,8 +145,8 @@ cp CLAUDE.md.example CLAUDE.md
 
 ```
 [시작] 쓸 수 있는 도구 2개
-[도구] Read {"file_path": "~/cafe-app/main.py"}
-[결과] 1	PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
+[도구] Read {"file_path": "~/shop-app/main.py"}
+[결과] 1	PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
 [도구] Bash {"command": "uv run main.py", "timeout": 30000}
 [결과] 13000
 [답] The sum of the order is 13,000원.
@@ -265,10 +265,10 @@ claude -p "안녕하세요. 한 문장으로 인사해 주세요." --model qwen3
 [기록] 주고받기 1번, 입력 합계 11,897토큰
 ```
 
-셋째는 [src/add_menu.py](./src/add_menu.py)로 `CLAUDE.md` 뒤에 메뉴 설명 300줄을 붙이고, 첫째 명령을 그대로 다시 실행해요.
+셋째는 [src/add_product.py](./src/add_product.py)로 `CLAUDE.md` 뒤에 상품 설명 300줄을 붙이고, 첫째 명령을 그대로 다시 실행해요.
 
 ```bash
-uv run add_menu.py
+uv run add_product.py
 ```
 
 ```
@@ -299,7 +299,7 @@ uv run add_menu.py
 | 커밋 전에 `uv run pytest`가 통과해야 해요 | 테스트를 잘 해요 | 기계가 확인할 수 있는 규칙이 좋아요 |
 | 50줄 안팎, 자주 틀리는 것 위주 | 팀 문서 전체 붙여 넣기 | 매번 대화 창을 차지해요 |
 
-메뉴 설명처럼 가끔만 필요한 긴 자료는 규칙 파일에 붙이지 말고 따로 두고, "메뉴 설명은 `docs/menu.md`를 읽어요"처럼 길만 적어요. 필요할 때만 꺼내 읽는 방법은 3강의 스킬이에요.
+상품 설명처럼 가끔만 필요한 긴 자료는 규칙 파일에 붙이지 말고 따로 두고, "상품 설명은 `docs/product.md`를 읽어요"처럼 길만 적어요. 필요할 때만 꺼내 읽는 방법은 3강의 스킬이에요.
 
 ## 명령어 요약
 
@@ -360,7 +360,7 @@ node ../tools/build_player.js slides harness-rules-slides.html
 node ../tools/export.js slides harness-rules-slides.pdf
 ```
 
-- 17쪽의 칸별 숫자(도구 설명 +9,948, 규칙 300줄 +10,997)는 실행끼리의 차이로 어림한 값이고, 18·19쪽의 띠는 흐름을 보여 주는 그림이에요(18쪽의 11,584는 세 요청의 입력을 더한 실제 기록). 3쪽 말풍선과 21·22쪽의 `docs/menu.md`, 폴더 구조는 설명용 예시예요.
+- 17쪽의 칸별 숫자(도구 설명 +9,948, 규칙 300줄 +10,997)는 실행끼리의 차이로 어림한 값이고, 18·19쪽의 띠는 흐름을 보여 주는 그림이에요(18쪽의 11,584는 세 요청의 입력을 더한 실제 기록). 3쪽 말풍선과 21·22쪽의 `docs/product.md`, 폴더 구조는 설명용 예시예요.
 
 </details>
 

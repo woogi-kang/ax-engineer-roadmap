@@ -1,3 +1,3 @@
-Order items=[Item(menu='라떼', qty=2, option='얼음 적게'), Item(menu='레몬 에이드', qty=1, option='')]
-- 라떼 2 얼음 적게
-- 레몬 에이드 1
+Order items=[Item(product='스프링노트', qty=2, option='줄 없는'), Item(product='볼펜', qty=1, option='')]
+- 스프링노트 2 줄 없는
+- 볼펜 1

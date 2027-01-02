@@ -35,7 +35,7 @@ FILES = '''def q4_gb(billions):
 
 for name, billions in [("4b", 4), ("30b-a3b", %s)]:
     print(f"{name}: {q4_gb(billions):.1f}GB")'''
-ASK = "우리 카페는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요."
+ASK = "우리 문구는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요."
 CELLS = [
     {"id": "one", "page": 5, "part": P2, "title": "조각 하나가 쓰는 바이트를 곱해요", "code": "one_token = 36 * 8 * 128 * 2 * 2\nprint(f\"조각 하나: {one_token:,}바이트\")\nprint(f\"4,096칸: {one_token * 4096 / 1_000_000_000:.1f}GB\")"},
     {"id": "eight", "page": 7, "part": P2, "title": "8,192칸을 셈하도록 고쳐요", "code": FUNC + 'tokens = 4096\nprint(f"{tokens}칸: {context_gb(tokens) + WEIGHTS_GB:.1f}GB")',

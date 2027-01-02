@@ -1,2 +1,2 @@
->>> store.similarity_search("케이크 괜찮을까요?", k=2, filter={"title": "알레르기 안내"})
+>>> store.similarity_search("스탬프 괜찮을까요?", k=2, filter={"title": "소재와 알레르기 안내"})
 []

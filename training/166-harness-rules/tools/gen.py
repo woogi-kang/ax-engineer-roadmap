@@ -170,14 +170,14 @@ for k, (needle, txt, col) in enumerate((("[시작]", "쓸 수 있는 도구 개�
     i = c.find(needle)
     o.append(c.band(1 + k, i, i, col))
     o.append(c.tag(1 + k, i, txt, col, size=24) if c.end(i) + 400 < 1800 else "")
-o.append(caption(200 + c.h + 30, "이 강의 폴더에서 cp -r project ~/cafe-app, cp src/show_run.py src/add_menu.py ~/cafe-app/ 를 치고 시작해요.", 5, size=26))
-d.save("show_run", o, "claude -p는 한 번 묻고 끝나는 모드예요. 결과를 비교하기 쉬워서 오늘 예제는 모두 이렇게 실행해요. --output-format stream-json --verbose를 붙이면 에이전트가 한 일이 JSON 줄로 하나씩 나와요. 그대로는 너무 길어서 show_run.py로 다섯 가지만 골라 찍어요. 시작할 때 쓸 수 있는 도구 개수, 에이전트가 부른 도구와 인자, 도구 결과, 마지막 답, 그리고 주고받은 횟수와 입력 토큰 합계예요. 합계는 모델을 부를 때마다 보낸 토큰을 모두 더한 값이라, 여러 번 불렀다면 대화 창이 그만큼 찬 것이 아니에요. 주고받기는 도구 결과를 받은 횟수에 1을 더한 값이에요. 요청마다 얼마를 보냈는지는 명령에 --include-partial-messages를 더하면 [요청] 줄로 나와요. 화면에서는 이 줄과, JSON이 아닌 줄을 건너뛰는 try 부분을 뺐어요. 실습 폴더에는 project 폴더와 show_run.py, 5파트에서 쓸 add_menu.py를 함께 복사해요.")
+o.append(caption(200 + c.h + 30, "이 강의 폴더에서 cp -r project ~/shop-app, cp src/show_run.py src/add_product.py ~/shop-app/ 를 치고 시작해요.", 5, size=26))
+d.save("show_run", o, "claude -p는 한 번 묻고 끝나는 모드예요. 결과를 비교하기 쉬워서 오늘 예제는 모두 이렇게 실행해요. --output-format stream-json --verbose를 붙이면 에이전트가 한 일이 JSON 줄로 하나씩 나와요. 그대로는 너무 길어서 show_run.py로 다섯 가지만 골라 찍어요. 시작할 때 쓸 수 있는 도구 개수, 에이전트가 부른 도구와 인자, 도구 결과, 마지막 답, 그리고 주고받은 횟수와 입력 토큰 합계예요. 합계는 모델을 부를 때마다 보낸 토큰을 모두 더한 값이라, 여러 번 불렀다면 대화 창이 그만큼 찬 것이 아니에요. 주고받기는 도구 결과를 받은 횟수에 1을 더한 값이에요. 요청마다 얼마를 보냈는지는 명령에 --include-partial-messages를 더하면 [요청] 줄로 나와요. 화면에서는 이 줄과, JSON이 아닌 줄을 건너뛰는 try 부분을 뺐어요. 실습 폴더에는 project 폴더와 show_run.py, 5파트에서 쓸 add_product.py를 함께 복사해요.")
 
 # =====================================================================================================================
 # part 3: 규칙 없이, 규칙 넣고
 # =====================================================================================================================
 o = d.page("norule_run", "3. 규칙 없이, 규칙 넣고", "규칙이 없으면 python3로 실행하고 13000이라고 답해요")
-t = Term(96, 200, 1728, RUN_CMD + out_rows(O("166-01"), "ai"), fs=28, title="터미널 · ~/cafe-app, 규칙 파일 없음", sid="norule_run")
+t = Term(96, 200, 1728, RUN_CMD + out_rows(O("166-01"), "ai"), fs=28, title="터미널 · ~/shop-app, 규칙 파일 없음", sid="norule_run")
 o.append(t.html())
 o.append(t.mark(1, t.find('"Bash(uv run *)"'), '"Bash(uv run *)" "Bash(python *)" "Bash(python3 *)"', LIM))
 i_py = t.find("python3 main.py")
@@ -187,7 +187,7 @@ i_ans = t.find("[답]")
 o.append(t.mark(3, i_ans, "**13000**", AG))
 o.append(t.tag(3, i_ans, "쉼표 없이", AG))
 o.append(caption(200 + t.h + 40, "--allowedTools로 uv run과 python을 둘 다 열어 두고, 에이전트가 무엇을 고르는지 봤어요.", 4))
-d.save("norule_run", o, "project 폴더와 show_run.py를 복사해 둔 ~/cafe-app에서, 규칙 파일 없이 main.py를 실행해서 합계를 알려 달라고 했어요. --tools Read,Bash는 쓸 수 있는 도구를 둘로 줄이는 옵션이고, --allowedTools는 묻지 않고 실행해도 되는 명령이에요. uv run과 python을 둘 다 열어 둬서 에이전트가 고를 수 있어요. 별표를 붙이면 어떤 파이썬 코드든 묻지 않고 돌아요. 오늘은 연습 폴더라서 넓게 열었고, 내 프로젝트에서는 3강처럼 명령 하나까지 좁혀요. 에이전트는 ls로 파일을 확인하고 python3 main.py를 골랐어요. 답은 쉼표 없는 13000이고 '~입니다'로 끝났어요. 모델을 세 번 불렀고, 세 번 보낸 입력 토큰을 모두 더하면 10,987개예요." + RUNN, part=("p3", "규칙 없이, 규칙 넣고"))
+d.save("norule_run", o, "project 폴더와 show_run.py를 복사해 둔 ~/shop-app에서, 규칙 파일 없이 main.py를 실행해서 합계를 알려 달라고 했어요. --tools Read,Bash는 쓸 수 있는 도구를 둘로 줄이는 옵션이고, --allowedTools는 묻지 않고 실행해도 되는 명령이에요. uv run과 python을 둘 다 열어 둬서 에이전트가 고를 수 있어요. 별표를 붙이면 어떤 파이썬 코드든 묻지 않고 돌아요. 오늘은 연습 폴더라서 넓게 열었고, 내 프로젝트에서는 3강처럼 명령 하나까지 좁혀요. 에이전트는 ls로 파일을 확인하고 python3 main.py를 골랐어요. 답은 쉼표 없는 13000이고 '~입니다'로 끝났어요. 모델을 세 번 불렀고, 세 번 보낸 입력 토큰을 모두 더하면 10,987개예요." + RUNN, part=("p3", "규칙 없이, 규칙 넣고"))
 
 o = d.page("rulefile", "3. 규칙 없이, 규칙 넣고", "규칙 세 줄을 CLAUDE.md로 복사해요")
 c = Code(96, 200, 1728, "cp CLAUDE.md.example CLAUDE.md", title="터미널에서", lang="sh", fs=30, sid="rulefile")
@@ -202,7 +202,7 @@ o.append(caption(200 + c.h + 40 + c2.h + 50, "같은 부탁을 그대로 다시 
 d.save("rulefile", o, "project 폴더에 있는 CLAUDE.md.example을 CLAUDE.md로 복사해요. 규칙은 세 줄이에요. 첫째는 파이썬 파일을 uv run으로 실행하고 python으로 실행하지 않는다, 둘째는 답을 해요체로 짧게 쓴다, 셋째는 금액에 쉼표와 원을 붙인다예요. 셋째 줄에는 13,000원이라는 예를 같이 적었어요. 예가 있으면 모델이 덜 흔들려요. 이제 부탁은 한 글자도 바꾸지 않고 같은 명령을 다시 실행해요. 바뀐 건 이 파일 하나예요.")
 
 o = d.page("rule_run", "3. 규칙 없이, 규칙 넣고", "규칙 세 줄 가운데 두 줄을 지켰고, 말투는 놓쳤어요")
-t = Term(96, 200, 1728, RUN_CMD + wrap_words(out_rows(O("166-02"), "ai"), 28, 1728), fs=28, title="터미널 · ~/cafe-app, CLAUDE.md 있음", sid="rule_run")
+t = Term(96, 200, 1728, RUN_CMD + wrap_words(out_rows(O("166-02"), "ai"), 28, 1728), fs=28, title="터미널 · ~/shop-app, CLAUDE.md 있음", sid="rule_run")
 o.append(t.html())
 i_uv = t.find('"uv run main.py"')
 o.append(t.mark(1, i_uv, "uv run main.py", RES))
@@ -286,7 +286,7 @@ def rec(k):
 
 CT = ([("dim", "# 1) 도구 0개, 규칙 3줄"), ("cmd", "rm AGENTS.md && cp CLAUDE.md.example CLAUDE.md"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-06")
       + [("dim", ""), ("dim", "# 2) 기본 도구 모두, 규칙 3줄"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k')] + rec("166-07")
-      + [("dim", ""), ("dim", "# 3) 도구 0개, 규칙 3줄 + 메뉴 설명 300줄"), ("cmd", "uv run add_menu.py"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-08"))
+      + [("dim", ""), ("dim", "# 3) 도구 0개, 규칙 3줄 + 상품 설명 300줄"), ("cmd", "uv run add_product.py"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-08"))
 o = d.page("ctx_runs", "5. 대화 창", "같은 인사에 보낸 토큰이 여섯 배 넘게 차이 나요")
 t = Term(96, 200, 1728, CT, fs=24, title="터미널 · 셋 다 같은 인사, 같은 답 (--output-format 줄은 뺐어요)", sid="ctx_runs")
 o.append(t.html())
@@ -295,7 +295,7 @@ for k, (needle, w, col) in enumerate((("1,949", "1,949토큰", GRAY), ("11,897",
     o.append(t.mark(1 + k, i, w, col))
 o.append(t.mark(2, t.find("22개"), "22개", TOOL))
 o.append(caption(200 + t.h + 36, "답은 셋 다 같은 한 줄 인사였어요. 달라진 건 보낸 것뿐이에요.", 4))
-d.save("ctx_runs", o, "같은 인사말을 세 가지 설정으로 보내고 기록 줄의 입력 합계를 비교했어요. 셋 다 모델을 한 번만 불러서 합계가 곧 요청 하나의 크기예요. 셋 다 1파트의 세 줄 규칙이 있는 폴더예요. 도구 없이 보내면 1,949토큰이에요. --tools를 빼서 기본 도구 22개를 모두 켜면 11,897토큰이에요. 도구 없이 보내되 add_menu.py로 CLAUDE.md 뒤에 메뉴 설명 300줄을 붙이면 12,946토큰이에요. 다 봤으면 cp CLAUDE.md.example CLAUDE.md로 세 줄만 남겨요. 답은 셋 다 같은 한 줄 인사여서 화면에서는 답 줄을 뺐어요. 명령 뒤의 --output-format 부분도 줄였어요. 기본 도구를 모두 켠 실행은 이 컴퓨터에서 몇 분이 걸렸어요." + RUNN, part=("p5", "대화 창"))
+d.save("ctx_runs", o, "같은 인사말을 세 가지 설정으로 보내고 기록 줄의 입력 합계를 비교했어요. 셋 다 모델을 한 번만 불러서 합계가 곧 요청 하나의 크기예요. 셋 다 1파트의 세 줄 규칙이 있는 폴더예요. 도구 없이 보내면 1,949토큰이에요. --tools를 빼서 기본 도구 22개를 모두 켜면 11,897토큰이에요. 도구 없이 보내되 add_product.py로 CLAUDE.md 뒤에 상품 설명 300줄을 붙이면 12,946토큰이에요. 다 봤으면 cp CLAUDE.md.example CLAUDE.md로 세 줄만 남겨요. 답은 셋 다 같은 한 줄 인사여서 화면에서는 답 줄을 뺐어요. 명령 뒤의 --output-format 부분도 줄였어요. 기본 도구를 모두 켠 실행은 이 컴퓨터에서 몇 분이 걸렸어요." + RUNN, part=("p5", "대화 창"))
 
 o = d.page("ctx_stack", "5. 대화 창", "도구 설명 22개보다 300줄 규칙 파일이 더 커요")
 SCL = 1400 / 13000
@@ -310,7 +310,7 @@ for k, (lab, parts_, tot) in enumerate(rows3):
     o.append(p(f"position:absolute;left:{96 + w_ + 20:.0f}px;top:{y + 64}px;font-family:{MONO};font-size:32px;font-weight:700;color:{INK}", tot, COUNT(1 + k)))
 o.append(tag(640, 260, "회색은 시스템 프롬프트, 규칙 3줄, 질문", GRAY, 1, 26, lead=False))
 o.append(caption(830, "규칙 파일은 매 요청에 다시 들어가요. 길수록 돈(클라우드)이나 시간(로컬)이 들고, 코드가 들어갈 자리가 줄어요.", 4))
-d.save("ctx_stack", o, "앞 장의 세 숫자를 막대로 옮겼어요. 회색은 셋에 공통으로 든 시스템 프롬프트, 규칙 세 줄, 질문이에요. 둘째 막대의 보라색은 도구 22개의 설명이에요. 두 실행의 차이로 어림하면 9,948토큰이에요. 셋째 막대의 파란색은 메뉴 설명 300줄이에요. 10,997토큰으로 도구 22개보다 더 커요. 규칙 파일은 질문할 때마다 다시 들어가요. 클라우드 모델이라면 매번 돈, 로컬 모델이라면 매번 시간이 들고, 정작 읽어야 할 코드가 들어갈 자리도 줄어요. 칸별 숫자는 실행끼리의 차이로 어림한 값이에요." + RUNN)
+d.save("ctx_stack", o, "앞 장의 세 숫자를 막대로 옮겼어요. 회색은 셋에 공통으로 든 시스템 프롬프트, 규칙 세 줄, 질문이에요. 둘째 막대의 보라색은 도구 22개의 설명이에요. 두 실행의 차이로 어림하면 9,948토큰이에요. 셋째 막대의 파란색은 상품 설명 300줄이에요. 10,997토큰으로 도구 22개보다 더 커요. 규칙 파일은 질문할 때마다 다시 들어가요. 클라우드 모델이라면 매번 돈, 로컬 모델이라면 매번 시간이 들고, 정작 읽어야 할 코드가 들어갈 자리도 줄어요. 칸별 숫자는 실행끼리의 차이로 어림한 값이에요." + RUNN)
 
 o = d.page("ctx_every", "5. 대화 창", "모델을 부를 때마다 규칙과 도구 설명을 다시 보내요")
 conv = [("1번째 요청", 120, "부탁"), ("2번째 요청", 360, "부탁 + main.py 읽은 결과"), ("3번째 요청", 520, "부탁 + 읽은 결과 + 실행 결과 13000")]
@@ -361,24 +361,24 @@ o.append(caption(220 + table_h(rows_, 120) + 50, "\"잘\", \"보기 좋게\"는 
 d.save("good_rules", o, "첫째, 명령은 그대로 적어요. '실행은 알아서 잘 해요'로는 무엇을 칠지 알 수 없어요. 둘째, 예를 들어요. 보기 좋게 쓰라는 말보다 13,000원이라는 예가 분명해요. 대신 예시는 실제 답과 다른 값으로 적어요. 같으면 모델이 베꼈는지 알 수 없어요. 셋째, 기계가 확인할 수 있게 써요. pytest가 통과해야 한다는 규칙은 지켰는지 바로 확인돼요. 넷째, 짧게 써요. 50줄 안팎에서 자주 틀리는 것 위주로 적어요.", part=("p6", "좋은 규칙"))
 
 o = d.page("pointer", "6. 좋은 규칙", "가끔 필요한 긴 자료는 따로 두고 길만 적어요")
-c = Code(96, 200, 1728, RULES.rstrip() + "\n- 메뉴 설명은 `docs/menu.md`를 읽어요.", title="CLAUDE.md", lang="md", fs=36, sid="pointer")
+c = Code(96, 200, 1728, RULES.rstrip() + "\n- 상품 설명은 `docs/product.md`를 읽어요.", title="CLAUDE.md", lang="md", fs=36, sid="pointer")
 o.append(c.html())
-i = c.find("docs/menu.md")
+i = c.find("docs/product.md")
 o.append(c.band(1, i, i, RULE))
 o.append(c.tag(1, i, "300줄 대신 한 줄", RULE))
 my = 200 + c.h + 60
-o.append(nbox(96, my, 420, 150, "docs/menu.md", GRAY, "메뉴 설명 300줄", order=2, fs=30))
+o.append(nbox(96, my, 420, 150, "docs/product.md", GRAY, "상품 설명 300줄", order=2, fs=30))
 o.append(arrow(524, my + 75, 772, my + 75, TOOL, 2, 5, 16, dash=True))
 o.append(label(648, my + 40, "필요할 때만 Read", TOOL, 2, size=22, mono=False))
-o.append(nbox(780, my, 420, 150, "에이전트", AG, "메뉴를 물을 때", order=2, fs=30, mono=False))
+o.append(nbox(780, my, 420, 150, "에이전트", AG, "상품을 물을 때", order=2, fs=30, mono=False))
 o.append(tag(1232, my + 75, "3강의 스킬이 이 생각을 더 밀고 가요", AG, 3, 28))
-d.save("pointer", o, "그럼 메뉴 설명 300줄 같은 자료는 어디에 둘까요. 규칙 파일에 붙이지 말고 docs/menu.md처럼 따로 두고, 규칙 파일에는 '메뉴 설명은 docs/menu.md를 읽어요' 한 줄만 적어요. 그러면 평소에는 한 줄만 창에 들어가고, 메뉴를 물을 때만 에이전트가 Read 도구로 그 파일을 열어요. 마지막 줄은 오늘 실행에 쓴 규칙 파일이 아니라 이렇게 쓰면 된다는 예시예요. 3강의 스킬은 이 생각을 더 밀고 가요. 이름과 한 줄 설명만 창에 두고, 필요할 때 절차 전체를 꺼내 써요.")
+d.save("pointer", o, "그럼 상품 설명 300줄 같은 자료는 어디에 둘까요. 규칙 파일에 붙이지 말고 docs/product.md처럼 따로 두고, 규칙 파일에는 '상품 설명은 docs/product.md를 읽어요' 한 줄만 적어요. 그러면 평소에는 한 줄만 창에 들어가고, 상품을 물을 때만 에이전트가 Read 도구로 그 파일을 열어요. 마지막 줄은 오늘 실행에 쓴 규칙 파일이 아니라 이렇게 쓰면 된다는 예시예요. 3강의 스킬은 이 생각을 더 밀고 가요. 이름과 한 줄 설명만 창에 두고, 필요할 때 절차 전체를 꺼내 써요.")
 
 # =====================================================================================================================
 # part 7: 실제 상황
 # =====================================================================================================================
 o = d.page("team", "7. 실제 상황", "팀 레포에는 AGENTS.md 하나로 공통 규칙을 둬요")
-tree = "team-repo/\n├── AGENTS.md      # 공통 규칙\n├── CLAUDE.md      # @AGENTS.md + Claude Code만의 몇 줄\n├── docs/\n│   └── menu.md    # 가끔 읽는 긴 자료\n└── main.py"
+tree = "team-repo/\n├── AGENTS.md      # 공통 규칙\n├── CLAUDE.md      # @AGENTS.md + Claude Code만의 몇 줄\n├── docs/\n│   └── product.md    # 가끔 읽는 긴 자료\n└── main.py"
 c = Code(96, 200, 1340, tree, title="폴더 구조", lang="txt", fs=38, sid="team")
 o.append(c.html())
 o.append(c.band(1, 1, 1, RULE))
@@ -387,7 +387,7 @@ o.append(c.band(3, 4, 4, GRAY))
 for k, (who, i, cc) in enumerate((("Codex CLI, 다른 도구", 1, TOOL), ("Claude Code", 2, AG))):
     o.append(chip(1470, c.y(i) - 25, who, cc, rise(1 + k), fs=24, mono=False))
 o.append(caption(200 + c.h + 60, "규칙을 고칠 때는 AGENTS.md 한 곳만 고쳐요.", 4))
-d.save("team", o, "팀 레포에 적용하면 이런 모양이에요. 공통 규칙은 AGENTS.md에 적어요. Codex CLI처럼 AGENTS.md를 읽는 도구는 그대로 읽어요. CLAUDE.md에는 @AGENTS.md 한 줄과 Claude Code에만 필요한 몇 줄을 둬요. 메뉴 설명처럼 가끔 읽는 긴 자료는 docs 폴더에 두고 규칙 파일에는 길만 적어요. 이렇게 두면 규칙을 고칠 때 AGENTS.md 한 곳만 고치면 되고, 어떤 도구를 쓰든 같은 규칙을 읽어요. 이 폴더 구조는 설명을 위한 예시예요.", part=("p7", "실제 상황"))
+d.save("team", o, "팀 레포에 적용하면 이런 모양이에요. 공통 규칙은 AGENTS.md에 적어요. Codex CLI처럼 AGENTS.md를 읽는 도구는 그대로 읽어요. CLAUDE.md에는 @AGENTS.md 한 줄과 Claude Code에만 필요한 몇 줄을 둬요. 상품 설명처럼 가끔 읽는 긴 자료는 docs 폴더에 두고 규칙 파일에는 길만 적어요. 이렇게 두면 규칙을 고칠 때 AGENTS.md 한 곳만 고치면 되고, 어떤 도구를 쓰든 같은 규칙을 읽어요. 이 폴더 구조는 설명을 위한 예시예요.", part=("p7", "실제 상황"))
 
 W = O("166-09").split("\n")
 o = d.page("this_repo", "7. 실제 상황", "이 수업 레포의 규칙 파일도 같은 방식으로 읽혀요")

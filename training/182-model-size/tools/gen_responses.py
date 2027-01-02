@@ -64,7 +64,7 @@ def load(model, ctx):
 
 if "quant" in sys.argv:
     c.sh("182-05", "ollama ls", keep=["NAME", "Qwen3-0.6B"])
-    ask = "'우리 카페는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요.'"
+    ask = "'수령 창구는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요.'"
     for k, m in (("182-06", Q4), ("182-07", Q8), ("182-08", M)):
         think = " --think=false" if m != M else ""
         c.sh(k, f"ollama run {m}{think} --verbose {ask}")
@@ -74,9 +74,9 @@ elif "talk8192" in sys.argv:  # 대화 화면에서 8192로 바꿔 한 번 묻�
     talk(f"ollama run {M}", ["/set parameter num_ctx 8192", "안녕", "/bye"])
     c.sh("182-09", "ollama ps")
 elif "long" in sys.argv:
-    minutes = ["회의록", "1번 안건: 겨울 메뉴 이름을 눈꽃라떼로 정했다."]
-    minutes += [f"{i}번 안건: {i}번 창고의 컵 재고를 세었고 {i * 3}개가 남아 다음 주에 다시 세기로 했다." for i in range(2, 220)]
-    minutes += ["", "질문: 1번 안건에서 정한 메뉴 이름은 무엇인가요? 한 문장으로 답해 주세요."]
+    minutes = ["회의록", "1번 안건: 겨울 상품 이름을 눈꽃노트로 정했다."]
+    minutes += [f"{i}번 안건: {i}번 창고의 연필 재고를 세었고 {i * 3}개가 남아 다음 주에 다시 세기로 했다." for i in range(2, 220)]
+    minutes += ["", "질문: 1번 안건에서 정한 상품 이름은 무엇인가요? 한 문장으로 답해 주세요."]
     text = "\n".join(minutes)
 
     def ask(path, ctx, **body):

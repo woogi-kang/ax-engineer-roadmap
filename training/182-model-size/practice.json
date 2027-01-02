@@ -101,9 +101,9 @@
    "part": "5. 크기 고르기",
    "steps": [
     {
-     "cmd": "ollama run qwen3:4b-instruct-2507-q4_K_M --verbose \"우리 카페는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요.\"",
+     "cmd": "ollama run qwen3:4b-instruct-2507-q4_K_M --verbose \"우리 문구는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요.\"",
      "out": [
-      "아니요, 월요일은 카페가 쉬므로 가도 안 됩니다.",
+      "아니요, 월요일은 쇼핑몰이 쉬므로 가도 안 됩니다.",
       "total duration:       2.428561417s",
       "load duration:        1.106254417s",
       "prompt eval count:    62 token(s)",
