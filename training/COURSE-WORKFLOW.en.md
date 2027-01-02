@@ -197,7 +197,9 @@ Check the following, then stop the dev server. Fix discrepancies at the source a
 
 ### Korean review
 
-Review every Korean text that goes on the site with the [humanizer-kr](https://github.com/hjongc/humanizer-kr) skill, pinned to commit `5e2dcf88d209214495077918f1c36a54f15542b3`. Use only its Clean up task, keep meaning, numbers, conditions, names, code and commands unchanged, and list the reviewed files and edits in the PR. The commands are in the [Korean guide](COURSE-WORKFLOW.md#한국어-검토).
+Review every Korean text that goes on the site with the [humanizer-kr](https://github.com/hjongc/humanizer-kr) skill, pinned to commit `5e2dcf88d209214495077918f1c36a54f15542b3`. Use only its Clean up task, keep meaning, numbers, conditions, names, code and commands unchanged, and finish the review before building the slide images. Someone who did not write the text (or a new session) reads every sentence. Dense bullet notes in a lesson become headings and paragraphs.
+
+Leave a record in `training/korean-reviews/` for each lesson or group of texts: the files read from start to finish, who wrote and who read them, how many sentences were read and changed, at least three before/after sentences, and anything skipped. On pull requests to `dev`, CI checks that every text with more than 200 added Korean characters has a record added or updated in the same pull request, and that the “after” sentences appear in the text. CI cannot judge how natural a sentence sounds, so whoever approves the merge reads the samples. The record format and commands are in the [Korean guide](COURSE-WORKFLOW.md#한국어-검토).
 
 ## 5. Upload the reviewed PDF to R2
 

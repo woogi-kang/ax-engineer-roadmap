@@ -150,15 +150,15 @@ Learn the responsibilities of an AX Engineer and how role scope differs between 
 - [ ] I can take one posting and say whether it leans toward discovery, implementation, operations, or support.
 
 <!-- hiring-monthly:start -->
-**Monthly hiring snapshot (November 2026)**: 156 Korean AX, AI Agent, and FDE postings that opened between 2026-10-28 and 2026-11-27, collected from JobKorea. As of 2026-11-27, 156 were open and 0 closed.
+**Monthly hiring snapshot (December 2026)**: 181 Korean AX, AI Agent, and FDE postings that opened between 2026-11-28 and 2026-12-27, collected from JobKorea. As of 2026-12-27, 181 were open and 0 closed.
 
 | Type | Postings | Open |
 |---|---|---|
-| AX | 82 | 82 |
-| AI Agent | 54 | 54 |
-| FDE | 20 | 20 |
+| AX | 73 | 73 |
+| AI Agent | 66 | 66 |
+| FDE | 42 | 42 |
 
-Reposts and project postings are mixed in, so these are not unique vacancies; counts reflect the 2026-11-27 snapshot and individual deadlines close afterward. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](en/research/hiring-signals.md). [Full November 2026 list](en/research/hiring-monthly/2026-11.md) · [Collection criteria](en/research/hiring-monthly/README.md) · Archive: [October 2026](en/research/hiring-monthly/2026-10.md)
+Reposts and project postings are mixed in, so these are not unique vacancies; counts reflect the 2026-12-27 snapshot and individual deadlines close afterward. The list is updated monthly. For per-posting responsibilities and requirements, see [AX roles explained through job postings](en/research/hiring-signals.md). [Full December 2026 list](en/research/hiring-monthly/2026-12.md) · [Collection criteria](en/research/hiring-monthly/README.md) · Archive: [November 2026](en/research/hiring-monthly/2026-11.md) · [October 2026](en/research/hiring-monthly/2026-10.md)
 <!-- hiring-monthly:end -->
 
 The [supplemental hiring records](research/hiring-additions.json) cover 85 postings checked from 2026-11-27 through 2026-12-14. Some are overseas or lack an application start date, so the monthly counts stay separate.

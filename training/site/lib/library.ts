@@ -391,7 +391,7 @@ function build() {
   const failMeta = { checked: fj.checked_at, patterns: sectionOf(fmd, /^반복되는 실패 원인/)?.body.split("\n\n").slice(2).join("\n\n") ?? "" };
 
   /* 채용 현황 */
-  type Posting = { id: string; company: string; title_original: string; role_type: string; deadline: string | null; status: string; employment: string; location: string; experience: string; tags: string[]; url: string | null };
+  type Posting = { id: string; platform?: string; platform_id: string; company: string; title_original: string; role_type: string; deadline: string | null; status: string; employment: string; location: string; experience: string; tags: string[]; url: string | null };
   type Month = { month: string; window: { from: string; to: string }; checked_at: string; queries: string[]; platforms: { name: string; status: string; note: Ko }[]; postings: Posting[]; held: unknown[]; excluded: { reason: string }[] };
   const hdir = path.join(RM, "research/hiring-monthly");
   const months: Month[] = fs.existsSync(hdir)
@@ -407,7 +407,8 @@ function build() {
   const ROLE_KO: Record<string, string> = { ax: "AX", "ai-agent": "AI Agent", fde: "FDE" };
   const PLATFORM_KO: Record<string, string> = { jobkorea: "잡코리아", saramin: "사람인", wanted: "원티드", linkedin: "링크드인" };
   const TAG_KO: Record<string, string> = { "project-or-freelance": "프로젝트·프리랜서", "company-undisclosed": "기업명 비공개", "training-matching": "교육기관 매칭" };
-  const { annotations, supplement } = readAdditions();
+  const monthlyKeys = new Set(months.flatMap((m) => m.postings.map((p) => `${p.platform ?? "jobkorea"}:${p.platform_id}`)));
+  const { annotations, supplement } = readAdditions(monthlyKeys);
   const hiring = months.map((m) => ({
     month: m.month,
     from: m.window.from,
