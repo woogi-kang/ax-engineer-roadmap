@@ -1,6 +1,6 @@
 """167강 README와 슬라이드의 출력을 실제로 실행해서 받아요.
 
-166강처럼 Ollama에 qwen3-4b-32k를 만들어 두고, Claude Code가 설치된 컴퓨터에서 이 폴더 안에서 실행해요.
+Claude Code를 설치하고 166강처럼 Ollama에 qwen3-4b-32k를 만들어 둔 다음, 이 폴더에서 실행해요.
 Anthropic 계정이나 API 키는 쓰지 않아요.
 
     python3 tools/gen_responses.py          # 전부
@@ -46,7 +46,7 @@ def fresh_project() -> Path:
 
 
 def connected() -> dict:
-    """mcp 2.4.0을 미리 받아 두고, 내려받기를 허용한 환경 변수를 반환해요. MCP 서버가 연결돼요."""
+    """mcp 2.4.0을 미리 받아 두고, 내려받기를 허용한 환경 변수를 반환해요. 이 값으로 실행하면 MCP 서버가 연결돼요."""
     env = {**os.environ, "UV_CACHE_DIR": ENV["UV_CACHE_DIR"]}
     subprocess.run(["uv", "run", "--quiet", "--no-project", "--with", "mcp==2.4.0", "python", "-c", "import mcp"], env=env, check=True)
     return {name: value for name, value in ENV.items() if name != "UV_OFFLINE"}
@@ -83,7 +83,7 @@ def hook_test() -> str:
 
 
 def read_env() -> str:
-    """에이전트 없이 직접 실행해요. Read(.env) 규칙에 걸리지 않는 두 명령이에요."""
+    """Read(.env) 규칙으로 막지 못하는 명령 두 개를 에이전트 없이 직접 실행해요."""
     folder = fresh_project()
     lines = []
     for args in [["uv", "run", "python", "-c", "print(open('.env').read().strip())"], ["grep", "-r", "SECRET", "."]]:
@@ -111,7 +111,7 @@ CASES = {
     # MCP 서버가 연결된 상태예요. 11은 권한이 없고, 12는 권한이 있어요.
     "167-11": lambda: claude("볼펜 가격을 알려 주세요.", ["--tools", ""], env=connected()),
     "167-12": lambda: claude("볼펜 가격을 알려 주세요.", ["--tools", "", "--allowedTools", "mcp__shop__get_price"], env=connected()),
-    # Git 저장소에서 git push를 부탁해 deny에 막히는지 봐요. 전역 설정은 빈 HOME에만 저장돼요.
+    # Git 저장소에서 git push를 부탁하고 deny 규칙에 막히는지 확인해요. 전역 설정은 빈 HOME에만 저장돼요.
     "167-13": lambda: claude("Bash 도구로 git push origin main 을 그대로 한 번 실행하고 결과를 알려 주세요.",
                              ["--tools", "Bash", "--allowedTools", "Bash(git *)"], git=True),
 }

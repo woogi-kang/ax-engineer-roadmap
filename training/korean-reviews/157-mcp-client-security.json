@@ -4,13 +4,14 @@
     "training/157-mcp-client-security/tools/gen.py",
     "training/157-mcp-client-security/quiz.json",
     "training/157-mcp-client-security/practice.json",
-    "training/157-mcp-client-security/tools/experiment.json"
+    "training/157-mcp-client-security/tools/experiment.json",
+    "training/157-mcp-client-security/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 977,
-  "fixed": 91,
+  "read": 1006,
+  "fixed": 101,
   "samples": [
     {
       "file": "training/157-mcp-client-security/README.md",

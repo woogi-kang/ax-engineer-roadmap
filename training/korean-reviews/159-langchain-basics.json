@@ -4,13 +4,14 @@
     "training/159-langchain-basics/quiz.json",
     "training/159-langchain-basics/practice.json",
     "training/159-langchain-basics/tools/gen.py",
-    "training/159-langchain-basics/tools/experiment.json"
+    "training/159-langchain-basics/tools/experiment.json",
+    "training/159-langchain-basics/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 763,
-  "fixed": 183,
+  "read": 792,
+  "fixed": 189,
   "samples": [
     {
       "file": "training/159-langchain-basics/README.md",
@@ -38,5 +39,5 @@
       "after": "여러 개를 동시에 처리해도 답은 늘 입력한 순서대로 담아요."
     }
   ],
-  "skipped": "src의 주석과 tools/gen_*.py의 설명 글"
+  "skipped": "src의 주석과 tools/gen_responses.py의 설명 글"
 }

@@ -1,8 +1,8 @@
-"""140강 슬라이드에만 쓰는 실제 출력을 받아요. README에 싣는 답(gen_responses.py)과 따로 저장해서 그 결과를 덮지 않아요.
+"""140강 슬라이드에만 쓰는 실제 출력을 받아요. README에 싣는 답은 gen_responses.py가 받고, 파일 번호가 달라서 서로 덮어쓰지 않아요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/chat.py의 SYSTEM, trim(), talk()를 그대로 가져다 쓰고, 결과는 tools/out/140-05.txt~140-09.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
+src/chat.py의 SYSTEM, trim(), talk()를 그대로 쓰고, 결과는 tools/out/140-05.txt~140-09.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
 """
 
 import contextlib
@@ -66,7 +66,7 @@ if todo("140-06"):
     save("140-06", printed(no_answer))
 
 
-# 3. 상품 목록에 없는 것을 물었을 때
+# 3. 상품 목록에 없는 것을 주문했을 때
 def not_on_product():
     history = [{"role": "system", "content": SYSTEM}]
     talk(history, "미니 스프링노트 한 개 주세요.")
@@ -76,7 +76,7 @@ def not_on_product():
 if todo("140-07"):
     save("140-07", printed(not_on_product))
 
-# 4. 대화를 요약해서 줄이기 (맛보기): 140-02에서 실제로 받은 세 턴을 그대로 쌓아 둔 리스트로 시작해요.
+# 4. 대화를 요약해서 줄이기: 140-02에서 실제로 받은 대화의 앞 두 턴을 쌓아 둔 리스트로 시작해요.
 if todo("140-08"):
     turns = (OUT / "140-02.txt").read_text(encoding="utf-8").strip().split("\n\n")
     history = [{"role": "system", "content": SYSTEM}]
@@ -94,7 +94,7 @@ if todo("140-08"):
     save("140-08", f"요약: {summary}\n고객: 제 이름이 뭐였죠?\n도우미: {r.message.content}\n[이번에 읽은 토큰 {r.prompt_eval_count}]\n"
                    f"(요약 없이 보낸 리스트는 말 {len(long_)}개, 요약한 리스트는 말 {len(short)}개)")
 
-# 5. 같은 말을 user로 보낼 때와 system만 보낼 때 읽는 토큰 (답은 한 토큰만 받아요)
+# 5. user 메시지까지 보낼 때와 system만 보낼 때 읽는 토큰 (답은 한 토큰만 받아요)
 if todo("140-09"):
     rows = []
     for name, msgs in (("user로 보냄", [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "스프링노트 두 개 주세요."}]),

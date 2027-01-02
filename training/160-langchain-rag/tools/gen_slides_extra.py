@@ -1,4 +1,4 @@
-"""160강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
+"""160강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력은 gen_responses.py가 받아요.
 
 load.py로 lc_chunks 테이블을 만들어 둔 뒤 이 폴더에서 실행해요. 테이블은 읽기만 하고 바꾸지 않아요.
 
@@ -24,7 +24,7 @@ def save(case_id, text):
 
 
 def last_line(code):
-    """The last line of the traceback that names the error (SQLAlchemy adds a '(Background on this error …)' line after it)."""
+    """오류 이름이 나오는 마지막 줄부터 반환해요. SQLAlchemy가 그 뒤에 붙이는 '(Background on this error …)' 줄은 빼요."""
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=SRC, timeout=120, stdin=subprocess.DEVNULL)
     lines = [l for l in (done.stdout + done.stderr).strip().splitlines() if not l.startswith("(Background on this error")]
     start = max(i for i, l in enumerate(lines) if re.match(r"^[\w.]+(Error|Exception)\b", l))
@@ -36,16 +36,16 @@ def psql(sql):
     return (done.stdout + done.stderr).rstrip()
 
 
-# 05 테이블을 만들기 전에 저장소를 열 때 (없는 테이블 이름으로 열어 봐요)
+# 05 테이블을 만들지 않고 저장소를 열 때 (없는 테이블 이름으로 열어요)
 save("160-05", last_line("from store import PGVectorStore, engine, embeddings\n"
                          "PGVectorStore.create_sync(engine=engine, table_name='lc_not_made', embedding_service=embeddings)"))
 
-# 06 vdb가 꺼진 것과 같은 상황 (아무도 없는 포트)
+# 06 vdb가 꺼져 있을 때 (아무 프로그램도 쓰지 않는 포트로 연결해요)
 save("160-06", last_line("from langchain_postgres import PGEngine\n"
                          "engine = PGEngine.from_connection_string(url='postgresql+psycopg://postgres:shop1234@localhost:5999/postgres')\n"
                          "engine.init_vectorstore_table(table_name='lc_chunks', vector_size=1024)"))
 
-# 07 넣은 줄을 psql로 읽어 보기
+# 07 저장한 행을 psql로 조회하기
 save("160-07", psql("SELECT source, no, left(content, 16) AS content, langchain_metadata FROM lc_chunks ORDER BY source, no LIMIT 4"))
 
 from store import open_store  # noqa: E402
@@ -53,7 +53,7 @@ from store import open_store  # noqa: E402
 store = open_store()
 retriever = store.as_retriever(search_kwargs={"k": 3})
 
-# 08 리트리버의 종류와, 매뉴얼에 없는 질문에도 조각 세 개를 반환하는 모습
+# 08 리트리버의 타입과, 매뉴얼에 없는 질문으로 찾은 조각 (그래도 세 개가 나와요)
 docs = retriever.invoke("선물 포장도 해 주나요?")
 lines = [f">>> type(retriever).__name__\n'{type(retriever).__name__}'", '>>> retriever.invoke("선물 포장도 해 주나요?")']
 lines += [f"Document {d.metadata['source']}#{d.metadata['no']}  {d.page_content[:24]}" for d in docs]
@@ -72,7 +72,7 @@ text = "\n".join(f'<doc id="{d.metadata["source"]}#{d.metadata["no"]}">\n{d.page
 filled = rag_chain.prompt.invoke({"docs": text, "question": question, "not_found": rag_chain.NOT_FOUND})
 save("160-10", filled.to_messages()[1].content)
 
-# 11 저장소만 InMemoryVectorStore로 바꿔서 같은 질문 (임베딩 모델만 호출해요)
+# 11 저장소만 InMemoryVectorStore로 바꿔 같은 질문으로 찾기 (임베딩 모델만 호출해요)
 from langchain_core.documents import Document  # noqa: E402
 from langchain_core.vectorstores import InMemoryVectorStore  # noqa: E402
 

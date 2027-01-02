@@ -1,7 +1,7 @@
 {
   "page": 9,
   "name": "rm을 허용해 두면 rm -rf build가 실행될까?",
-  "why": "--allowedTools는 묻지 않고 실행하게 해 줄 뿐이에요. 그전에 PreToolUse 훅이 2로 끝나면 Claude Code는 명령을 실행하지 않아요.",
+  "why": "--allowedTools에 적은 명령은 사람에게 묻지 않고 실행해요. 그래도 실행 직전에 PreToolUse 훅이 종료 코드 2로 끝나면 Claude Code는 그 명령을 실행하지 않아요.",
   "labels": [
     "단계",
     "결과"

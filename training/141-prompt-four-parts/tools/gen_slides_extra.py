@@ -1,8 +1,8 @@
-"""141강 슬라이드에만 쓰는 실제 출력을 받아요. README에 싣는 답(gen_responses.py)과 따로 저장해서 그 결과를 덮지 않아요.
+"""141강 슬라이드에만 쓰는 실제 출력을 받아요. README에 싣는 답은 gen_responses.py가 받고, 파일 번호가 달라서 서로 덮어쓰지 않아요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/reviews.py의 REVIEWS, prompt_v1(), classify()를 그대로 가져다 쓰고, 결과는 tools/out/141-03.txt~141-06.txt에 저장해요.
+src/reviews.py의 REVIEWS, prompt_v1(), classify()를 그대로 쓰고, 결과는 tools/out/141-03.txt~141-06.txt에 저장해요.
 """
 
 import sys
@@ -31,7 +31,7 @@ for review in REVIEWS:
     rows.append(f"리뷰: {review}\n{classify(prompt_no_format(review))}\n")
 save("141-03", "\n".join(rows))
 
-# 2. 네 부분으로 나눠 쓴 상품 소개 글
+# 2. 네 부분으로 나눠 쓴 상품 소개 프롬프트
 PRODUCT = """[역할]
 당신은 온라인 문구 쇼핑몰의 상품 소개 글을 쓰는 담당이에요.
 
@@ -49,7 +49,7 @@ PRODUCT = """[역할]
 해요체 한 문장, 30자 안으로. 다른 말은 쓰지 마세요."""
 save("141-04", classify(PRODUCT))
 
-# 3. 네 부분으로 나눠 부탁한 공지 다듬기
+# 3. 네 부분으로 나눠 쓴 공지 다듬기 프롬프트
 NOTICE = """[역할]
 당신은 쇼핑몰 관리자의 공지 문장을 다듬는 담당이에요.
 
@@ -65,7 +65,7 @@ NOTICE = """[역할]
 해요체 두 문장. 다른 말은 쓰지 마세요."""
 save("141-05", classify(NOTICE))
 
-# 4. 역할과 지시는 system 규칙으로, 자료와 출력 형식은 user 말로
+# 4. 역할과 지시는 system 메시지로, 자료와 출력 형식은 user 메시지로 보내기
 SYSTEM = prompt_v1("").split("\n\n[자료]")[0]
 
 

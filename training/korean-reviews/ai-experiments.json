@@ -1,0 +1,46 @@
+{
+  "files": [
+    "training/site/content/experiments.json",
+    "training/site/content/experiments/138-llm-how-it-works.json",
+    "training/site/content/experiments/140-llm-conversation.json",
+    "training/site/content/experiments/153-tool-calling.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 눌러 보기 검토",
+  "read": 1369,
+  "fixed": 45,
+  "samples": [
+    {
+      "file": "training/site/content/experiments.json",
+      "before": "--allowedTools는 묻지 않고 실행하게 해 줄 뿐이에요. 그전에 PreToolUse 훅이 2로 끝나면 Claude Code는 명령을 실행하지 않아요.",
+      "after": "--allowedTools에 적은 명령은 사람에게 묻지 않고 실행해요. 그래도 실행 직전에 PreToolUse 훅이 종료 코드 2로 끝나면 Claude Code는 그 명령을 실행하지 않아요."
+    },
+    {
+      "file": "training/site/content/experiments.json",
+      "before": "생일 질문에서 상관없는 휴무 문장이 받은 점수는 울릉도 질문의 정답(0.356)과 비교해서 어떨까요?",
+      "after": "생일 할인을 묻는 질문에 정기 휴무 문장은 정답이 아니에요. 이 문장의 점수는 울릉도 질문의 정답 점수(0.356)보다 높을까요, 낮을까요?"
+    },
+    {
+      "file": "training/site/content/experiments.json",
+      "before": "파일이 몇 줄뿐이면 줄어든 내용보다 Agent 도구의 설명과 보고에 붙는 안내 글이 더 길어요.",
+      "after": "일을 맡기면 메인은 파일을 읽지 않아도 되지만, Agent 도구의 설명과 보고에 붙는 안내 글을 읽어야 해요."
+    },
+    {
+      "file": "training/site/content/experiments.json",
+      "before": "속아서 바뀐 좋음은 답 검사도 통과하니, 사람이 확인하고 모델의 권한도 줄여요.",
+      "after": "숨긴 지시 때문에 좋음으로 바뀐 답도 형식은 맞아서 검사를 통과해요."
+    },
+    {
+      "file": "training/site/content/experiments.json",
+      "before": "29는 접수, 31은 사람이 맞아서 잘못이 드러나지 않아요.",
+      "after": "29는 '접수', 31은 '사람'으로 둘 다 맞게 나와서 잘못이 드러나지 않아요."
+    },
+    {
+      "file": "training/site/content/experiments.json",
+      "before": "이번에도 답은 첫 번째 조각에 있었는데, 0이 아니라 1이 적혀 왔어요.",
+      "after": "이번에도 답은 첫 번째 조각에 들어 있었는데, doc0이 아니라 doc1이라고 적었어요."
+    }
+  ],
+  "skipped": "AI 강의 48편이 아닌 항목"
+}

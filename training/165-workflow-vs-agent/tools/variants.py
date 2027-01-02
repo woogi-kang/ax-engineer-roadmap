@@ -3,8 +3,8 @@
     uv run --with ollama --with pydantic tools/variants.py
 
 165-05: 종류의 뜻을 적지 않은 분류 프롬프트와 지금 프롬프트(12쪽, 실습 2)
-165-06: 고칠 점에 걸린 문장을 적었을 때와 쓰는 프롬프트에 예시를 넣었을 때(실습 4)
-165-07: 사과나 고칠 점이 빠진 답글과 둘 다 있는 답글을 모델이 어떻게 평가하는지(18쪽 노트)
+165-06: 고칠 점에 검사에 걸린 문장까지 적었을 때와, 답글을 쓰는 프롬프트에 예시를 넣었을 때(실습 4)
+165-07: 사과나 고칠 점이 빠진 답글과 둘 다 있는 답글을 모델이 평가한 결과(18쪽 노트)
 """
 
 import contextlib
@@ -22,7 +22,7 @@ from llm import ask  # noqa: E402
 
 
 def load(name: str, start: str, end: str) -> dict:
-    """src 파일에서 start부터 end 앞까지만 실행해 이름을 가져와요."""
+    """src 파일을 start부터 end 앞까지만 실행하고, 거기서 만든 변수와 함수를 반환해요."""
     code = (SRC / name).read_text(encoding="utf-8")
     space = {"__name__": name}
     exec(code[code.index(start):code.index(end)], space)

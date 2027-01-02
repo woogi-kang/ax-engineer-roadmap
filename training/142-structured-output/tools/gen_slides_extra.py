@@ -1,8 +1,8 @@
-"""142강 슬라이드에만 쓰는 실제 출력을 받아요. README의 출력(gen_responses.py)과 따로 둬서 그 결과를 덮지 않아요.
+"""142강 슬라이드에만 쓰는 실제 출력을 받아요. README의 출력은 gen_responses.py가 받고, 파일 번호가 달라서 서로 덮어쓰지 않아요.
 
     uv run --with ollama --with pydantic tools/gen_slides_extra.py
 
-src/order.py의 Item, Order와 같은 설정(temperature 0, seed 7)으로 묻고, 결과는 tools/out/142-06.txt~142-13.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
+src/order.py의 Order와, 거기서 쓰는 설정(temperature 0, seed 7)으로 주문을 읽어요. 결과는 tools/out/142-06.txt~142-13.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
 """
 
 import sys
@@ -52,7 +52,7 @@ if todo("142-07"):
         err = f"{error}\n---\nerror_count: {error.error_count()}"
     save("142-07", f"{raw}\n---\n{err}")
 
-# 3. 검사가 잡는 오류 두 가지: 손으로 쓴 틀린 JSON (모델 호출 없음)
+# 3. 검사에서 걸리는 오류 두 가지: 직접 적은 틀린 JSON (모델 호출 없음)
 try:
     Order.model_validate_json('{"items": [{"product": "미니 스프링노트", "qty": 0}]}')
 except ValidationError as error:
@@ -67,7 +67,7 @@ for case_id, raw in (("142-12", '{"items": [{"product": "스프링노트", "qty"
         save(case_id, f"{raw}\n---\n{error}")
 
 
-# 4. 상품 목록에 없는 것을 뜻하는 값 "없음"을 더하면
+# 4. 목록에 없는 상품을 적을 값으로 "없음"을 추가하면
 class Item2(BaseModel):
     product: Literal["형광펜", "스프링노트", "볼펜", "없음"]
     qty: int = Field(ge=1, le=20)
@@ -96,7 +96,7 @@ if todo("142-10"):
                     format=Contact.model_json_schema(), options=OPT)
     save("142-10", f"{text}\n---\n{Contact.model_validate_json(r.message.content)!r}")
 
-# 6. "없음" 자리에 더해 system 규칙에도 한 줄을 적으면
+# 6. "없음" 값을 추가하고 system 메시지에도 규칙 한 줄을 적으면
 if todo("142-11"):
     rule = SYSTEM + " 상품 목록에 없는 것을 주문하면 product를 없음으로 적어요."
     r = ollama.chat(model=MODEL, messages=[{"role": "system", "content": rule}, {"role": "user", "content": "미니 스프링노트 세 개요"}],

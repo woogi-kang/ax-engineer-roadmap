@@ -35,7 +35,7 @@
   "ask": "elicitation_callback을 넘기지 않은 Client로 cancel_order를 호출하면 주문은 어떻게 될까요?",
   "answer": "오류가 나고 취소되지 않아요",
   "wrong": "사람에게 묻지 않고 취소돼요",
-  "hint": "cancel_order의 answer 인자에는 사람의 대답이 들어가야 해요. 물을 수 없을 때 서버가 어느 쪽을 고르면 안전할까요?",
+  "hint": "cancel_order의 answer 인자에는 사람의 대답이 들어가야 해요. 물을 수 없을 때는 취소하는 것과 그대로 두는 것 가운데 어느 쪽이 안전할까요?",
   "try": "없는 주문 A9를 cancel_order로 취소하려고 하면 사람에게 물어볼까요?",
   "check": "묻지 않아요. 질문을 만드는 ask_cancel()이 주문이 있는지 먼저 확인하고, 없으면 \"A9 주문이 없어요.\"라는 오류로 끝내요."
 }

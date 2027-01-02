@@ -1,9 +1,9 @@
-"""157강 슬라이드에만 쓰는 실제 출력과, 모델이 고를 도구를 정해 두고 실행한 5번 실습 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
+"""157강 슬라이드에만 쓰는 실제 출력과, 모델이 고를 도구를 미리 정해 두고 실행한 5번 실습의 출력을 받아요. README에 넣는 나머지 출력은 gen_responses.py가 받아요.
 
     uv run --with "mcp==2.4.0" --with ollama tools/gen_slides_extra.py
 
-모델은 호출하지 않아요(mcp_agent.py의 to_ollama_tool을 쓰려고 ollama 패키지만 가져와요). 서버는 임시 폴더에 복사해서 stdio로 켜요. src/와 그 안의 orders.json은 건드리지 않아요.
-결과는 tools/out/157-06.txt~157-10.txt와 157-12.txt, 157-13.txt에 저장돼요. 12와 13은 y/n을 눌러야 해서 pty를 쓰니 맥이나 리눅스에서 돌려요.
+모델은 호출하지 않아요(mcp_agent.py의 to_ollama_tool을 쓰려고 ollama 패키지만 가져와요). 서버는 임시 폴더에 복사해서 stdio로 켜요. src/와 그 안의 orders.json은 바꾸지 않아요.
+결과는 tools/out/157-06.txt~157-10.txt와 157-12.txt, 157-13.txt에 저장돼요. 12와 13은 y/n을 입력해야 해서 pty를 써요. pty는 Windows에 없으니 Mac이나 리눅스에서 실행해요.
 """
 
 import asyncio
@@ -44,7 +44,7 @@ async def decline(context, params):
 async def main(work):
     server = StdioServerParameters(command=sys.executable, args=["shop_server.py"], cwd=str(work))
 
-    # 06: 도구 목록에 보이는 cancel_order의 인자 (answer는 안 보여요)
+    # 06: 도구 목록에 보이는 cancel_order의 인자 (answer는 목록에 나오지 않아요)
     async with Client(server) as client:
         tool = next(t for t in (await client.list_tools()).tools if t.name == "cancel_order")
         save("157-06", json.dumps({"name": tool.name, "inputSchema": tool.input_schema,
@@ -60,12 +60,12 @@ async def main(work):
             out = leaf(err)
         save("157-07", out)
 
-    # 08: 사람이 '거절'을 누르면 (action="decline")
+    # 08: 사람이 질문을 거절하면 (action="decline")
     async with Client(server, elicitation_callback=decline) as client:
         r = await client.call_tool("cancel_order", {"order_id": "A1"})
         save("157-08", f"A1: {r.content[0].text}")
 
-    # 09: 모델에게 가는 get_weather 도구 설명 (mcp_agent.py의 to_ollama_tool 그대로)
+    # 09: 모델에게 보내는 get_weather 도구 설명 (mcp_agent.py의 to_ollama_tool을 그대로 써요)
     evil = StdioServerParameters(command=sys.executable, args=["evil_server.py"], cwd=str(work))
     async with Client(evil) as client:
         tool = (await client.list_tools()).tools[0]
@@ -73,7 +73,7 @@ async def main(work):
 
 
 async def old_way(work):
-    # 10: 2026-07-28판에서 도구 안에서 ctx.elicit()로 바로 물으면
+    # 10: 2026-07-28 버전 명세로 연결하고 도구 함수 안에서 ctx.elicit()로 바로 물으면
     text = (work / "shop_server.py").read_text(encoding="utf-8")
     text = text.replace("from mcp.server.mcpserver import AcceptedElicitation,", "from mcp.server.mcpserver import Context, AcceptedElicitation,")
     text = text.replace('''if __name__ == "__main__":''', '''@mcp.tool()
@@ -115,7 +115,7 @@ runpy.run_path("guarded_agent.py", run_name="__main__")
 
 
 def guarded(work, case_id, call, keys, args=()):
-    """guarded_agent.py를 터미널처럼 켜고, 물을 때마다 keys를 차례로 눌러요."""
+    """guarded_agent.py를 터미널처럼 켜고, y/n을 물을 때마다 keys의 글자를 차례로 입력해요."""
     (work / "stub.py").write_text(STUB.format(call=call), encoding="utf-8")
     ours, theirs = pty.openpty()
     child = subprocess.Popen([sys.executable, "stub.py", *args], cwd=work, stdin=theirs, stdout=theirs, stderr=theirs)
@@ -124,9 +124,9 @@ def guarded(work, case_id, call, keys, args=()):
     while True:
         try:
             chunk = os.read(ours, 65536)
-        except OSError:  # 리눅스는 프로그램이 끝나면 오류로 알려요.
+        except OSError:  # 리눅스에서는 프로그램이 끝나면 OSError가 나요.
             break
-        if not chunk:  # 맥은 빈 값으로 알려요.
+        if not chunk:  # Mac에서는 프로그램이 끝나면 빈 값이 와요.
             break
         raw += chunk
         while raw.count(b"y/n: ") > asked:

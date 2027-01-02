@@ -4,13 +4,14 @@
     "training/147-chunking/tools/gen.py",
     "training/147-chunking/practice.json",
     "training/147-chunking/quiz.json",
-    "training/147-chunking/tools/experiment.json"
+    "training/147-chunking/tools/experiment.json",
+    "training/147-chunking/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 728,
-  "fixed": 189,
+  "read": 754,
+  "fixed": 198,
   "samples": [
     {
       "file": "training/147-chunking/README.md",
@@ -38,5 +39,5 @@
       "after": "행이 몇 개인지 알아도 4,500이 가격인지 재고인지는 알 수 없어요."
     }
   ],
-  "skipped": "tools/gen_slides_extra.py와 gen_responses.py의 주석"
+  "skipped": "tools/gen_responses.py의 주석"
 }

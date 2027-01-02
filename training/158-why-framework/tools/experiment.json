@@ -21,7 +21,7 @@
         "첫 번째",
         "human"
       ],
-      "답 대신 get_hours와 get_price를 고른 결과가 와요."
+      "답 대신 get_hours와 get_price를 실행해 달라는 요청이 와요."
     ],
     [
       "도구를 실행해요",

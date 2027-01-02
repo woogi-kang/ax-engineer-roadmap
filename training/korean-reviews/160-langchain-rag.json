@@ -4,13 +4,14 @@
     "training/160-langchain-rag/quiz.json",
     "training/160-langchain-rag/practice.json",
     "training/160-langchain-rag/tools/gen.py",
-    "training/160-langchain-rag/tools/experiment.json"
+    "training/160-langchain-rag/tools/experiment.json",
+    "training/160-langchain-rag/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 756,
-  "fixed": 149,
+  "read": 779,
+  "fixed": 156,
   "samples": [
     {
       "file": "training/160-langchain-rag/README.md",
@@ -38,5 +39,5 @@
       "after": "지어낸 출처도 문자열이라 형식 검사는 통과해요."
     }
   ],
-  "skipped": "src의 주석과 tools/gen_*.py의 설명 글"
+  "skipped": "src의 주석과 tools/gen_responses.py의 설명 글"
 }

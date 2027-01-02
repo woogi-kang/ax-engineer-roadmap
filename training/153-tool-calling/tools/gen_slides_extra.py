@@ -2,7 +2,7 @@
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/ 코드는 바꾸지 않고 가져다 써요. 결과는 tools/out/153-04.txt~153-12.txt에 저장돼요. 번호를 주면 그 출력만 다시 받아요(Ollama가 붐빌 때).
+src/의 코드를 그대로 써요. 결과는 tools/out/153-04.txt~153-12.txt에 저장돼요. 번호를 적으면 그 출력만 다시 받아요.
 
     uv run --with ollama tools/gen_slides_extra.py 153-12
 """
@@ -38,7 +38,7 @@ def last_error():
     return traceback.format_exc().strip().splitlines()[-1]
 
 
-# 04: 도구 없이 물으면 가격을 지어내요.
+# 04: 도구 없이 물으면 모델이 가격을 지어내요.
 if want("153-04"):
     r = ollama.chat(model=MODEL, messages=[{"role": "user", "content": "우리 문구 스프링노트 한 개 얼마예요? 한 문장으로 답해 주세요."}], options=OPT)
     save("153-04", r.message.content.strip())
@@ -49,13 +49,13 @@ if want("153-05"):
     save("153-05", json.dumps(convert_function_to_tool(get_hours).model_dump(exclude_none=True), ensure_ascii=False, indent=2))
 
 
-# 06: one_step의 응답 메시지를 통째로
+# 06: one_step에서 받은 응답 메시지 전체
 if want("153-06"):
     r = ollama.chat(model=MODEL, messages=[{"role": "user", "content": "스프링노트 얼마예요?"}], tools=list(TOOLS.values()), options=OPT)
     save("153-06", json.dumps(r.message.model_dump(exclude_none=True), ensure_ascii=False, indent=2))
 
 
-# 07: 루프가 끝난 뒤 대화 리스트 (agent_loop.run과 같은 코드, messages도 함께 반환하려고 여기 다시 적어요)
+# 07: 반복이 끝난 뒤의 messages (agent_loop.run과 같은 코드인데, messages도 함께 반환하려고 다시 적었어요)
 def loop(question, tools_table, max_steps=5, check=True, sent=None):
     messages = [{"role": "user", "content": question}]
     log = []
@@ -87,13 +87,13 @@ if want("153-07"):
     save("153-07", "\n".join(lines))
 
 
-# 08: max_steps=1이면 도구 결과를 받고 다시 묻지 못한 채 멈춰요.
+# 08: max_steps=1이면 도구 결과를 모델에게 다시 보내지 못하고 멈춰요.
 if want("153-08"):
     answer, _, log = loop("스프링노트 두 개면 얼마예요?", TOOLS, max_steps=1)
     save("153-08", "\n".join(log + ["답: " + answer]))
 
 
-# 09: 모델에게는 두 도구를 알려 줬는데 내 표(TOOLS)에는 get_price만 있을 때
+# 09: 모델에게는 도구 두 개를 알려 줬는데 도구 딕셔너리에는 get_price만 있을 때
 if want("153-09"):
     only_price = {"get_price": get_price}
     q = "토요일엔 수령 창구 몇 시까지 해요?"
@@ -106,7 +106,7 @@ if want("153-09"):
     save("153-09", "\n".join(out))
 
 
-# 10: 인자 이름이 다르게 오면 (모델 호출 없음, 모델이 {"name": "스프링노트"}로 보냈다고 치고 파이썬에서 실행)
+# 10: 인자 이름이 다르게 오면 (모델을 호출하지 않고, 모델이 {"name": "스프링노트"}를 보냈다고 가정하고 실행해요)
 if want("153-10"):
     out = []
     try:

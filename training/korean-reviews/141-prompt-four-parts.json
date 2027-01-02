@@ -5,13 +5,14 @@
     "training/141-prompt-four-parts/tools/practice.py",
     "training/141-prompt-four-parts/practice.json",
     "training/141-prompt-four-parts/quiz.json",
-    "training/141-prompt-four-parts/tools/experiment.json"
+    "training/141-prompt-four-parts/tools/experiment.json",
+    "training/141-prompt-four-parts/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 669,
-  "fixed": 131,
+  "read": 704,
+  "fixed": 136,
   "samples": [
     {
       "file": "training/141-prompt-four-parts/README.md",

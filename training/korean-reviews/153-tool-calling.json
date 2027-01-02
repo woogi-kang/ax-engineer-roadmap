@@ -5,13 +5,14 @@
     "training/153-tool-calling/quiz.json",
     "training/153-tool-calling/tools/gen.py",
     "training/153-tool-calling/tools/experiment.json",
-    "training/site/content/experiments/153-tool-calling.json"
+    "training/site/content/experiments/153-tool-calling.json",
+    "training/153-tool-calling/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 820,
-  "fixed": 227,
+  "read": 867,
+  "fixed": 235,
   "samples": [
     {
       "file": "training/153-tool-calling/README.md",

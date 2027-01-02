@@ -1,16 +1,16 @@
-"""147강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣는 출력(gen_responses.py)과 따로예요.
+"""147강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣는 출력은 gen_responses.py가 받아요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
     147-02  uv run src/chunks.py (모델을 호출하지 않아요)
-    147-03  파일 하나에 벡터 하나: 송장 번호 질문과 여섯 파일 통째로, shipping.md의 문단 셋 (점수)
+    147-03  파일 하나를 벡터 하나로 바꾸기: 송장 번호 질문과 여섯 파일의 점수, shipping.md 문단 세 개의 점수
     147-04  조각 크기 20, 60, 120, 300자 (겹침 없이)와 문단: 조각 수와 송장 번호 질문의 1등 조각
-    147-05  꼬리표 쓰기: 각인 상품 반품 질문의 위에서 세 조각을 꼬리표와 함께, 니켈 질문은 allergy.md만 남기고 찾기
-    147-06  compare.py의 두 1등 조각을 각각 붙여 대화 모델에게 묻기
-    147-07  줄 끝이 \\r\\n인 파일을 split_paragraphs()로 자르기. read_text()가 줄 끝을 \\n으로 바꿔 읽어서 3개로
-            나뉘었어요(README 문제 해결 표의 증상이 재현되지 않음). 슬라이드에는 쓰지 않아요.
+    147-05  꼬리표 쓰기: 각인 상품 반품 질문은 1~3등 조각을 꼬리표와 함께 출력하고, 니켈 질문은 allergy.md 조각에서만 찾기
+    147-06  compare.py에서 1등이 된 두 조각을 하나씩 붙여 대화 모델에게 묻기
+    147-07  줄 끝이 \\r\\n인 파일을 split_paragraphs()로 자르기. read_text()가 줄 끝을 \\n으로 바꿔 읽어서
+            똑같이 3개로 나뉘었어요. 슬라이드에는 쓰지 않아요.
 
-있는 파일은 덮지 않아요. 다시 받으려면 그 파일을 지우고 돌려요.
+이미 있는 파일은 덮어쓰지 않아요. 다시 받으려면 그 파일을 지우고 실행해요.
 """
 
 import ast
@@ -28,7 +28,7 @@ OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(SRC))
 from chunks import MANUAL, split_fixed, split_paragraphs  # noqa: E402
 
-# compare.py는 불러오면 바로 실행되니, cosine과 두 이름만 꺼내 써요.
+# compare.py는 import하면 바로 실행돼서, cosine()과 변수 두 개만 꺼내 써요.
 ns = {"math": math}
 for node in ast.parse((SRC / "compare.py").read_text(encoding="utf-8")).body:
     if isinstance(node, ast.FunctionDef) and node.name == "cosine" or isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("EMBED_MODEL", "QUESTION"):
@@ -39,7 +39,7 @@ cosine, EMBED_MODEL, QUESTION = ns["cosine"], ns["EMBED_MODEL"], ns["QUESTION"]
 def save(case_id: str, text: str) -> None:
     path = OUT / f"{case_id}.txt"
     if path.exists():
-        print("있어서 건너뜀", case_id)
+        print("이미 있어서 건너뛰어요:", case_id)
         return
     path.write_text(text.rstrip() + "\n", encoding="utf-8")
     print("저장", case_id)
@@ -109,7 +109,7 @@ if not (OUT / "147-05.txt").exists():
         out.append(f"  {sc:.3f}  [{c['source']} · {c['no']}] {c['content'][:22]}…")
     save("147-05", "\n".join(out))
 
-# 147-06  compare.py가 찾은 1등 조각 두 개를 각각 붙여 대화 모델에게 묻기 (temperature 0, seed 7)
+# 147-06  compare.py에서 1등이 된 두 조각을 하나씩 붙여 대화 모델에게 묻기 (temperature 0, seed 7)
 if not (OUT / "147-06.txt").exists():
     CHAT = "qwen3:4b-instruct-2507-q4_K_M"
     fixed_top = split_fixed((MANUAL / "shipping.md").read_text(encoding="utf-8"), 60, 0)[0]

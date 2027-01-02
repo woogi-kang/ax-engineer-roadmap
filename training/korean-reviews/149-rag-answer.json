@@ -4,13 +4,14 @@
     "training/149-rag-answer/tools/gen.py",
     "training/149-rag-answer/practice.json",
     "training/149-rag-answer/quiz.json",
-    "training/149-rag-answer/tools/experiment.json"
+    "training/149-rag-answer/tools/experiment.json",
+    "training/149-rag-answer/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 836,
-  "fixed": 170,
+  "read": 862,
+  "fixed": 176,
   "samples": [
     {
       "file": "training/149-rag-answer/README.md",

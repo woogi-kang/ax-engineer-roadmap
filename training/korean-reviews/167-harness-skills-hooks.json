@@ -4,13 +4,14 @@
     "training/167-harness-skills-hooks/tools/gen.py",
     "training/167-harness-skills-hooks/practice.json",
     "training/167-harness-skills-hooks/quiz.json",
-    "training/167-harness-skills-hooks/tools/experiment.json"
+    "training/167-harness-skills-hooks/tools/experiment.json",
+    "training/167-harness-skills-hooks/tools/gen_responses.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 835,
-  "fixed": 186,
+  "read": 864,
+  "fixed": 190,
   "samples": [
     {
       "file": "training/167-harness-skills-hooks/README.md",

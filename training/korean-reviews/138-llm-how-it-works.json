@@ -5,13 +5,14 @@
     "training/138-llm-how-it-works/tools/practice.py",
     "training/138-llm-how-it-works/practice.json",
     "training/138-llm-how-it-works/quiz.json",
-    "training/site/content/experiments/138-llm-how-it-works.json"
+    "training/site/content/experiments/138-llm-how-it-works.json",
+    "training/138-llm-how-it-works/tools/gen_responses.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 928,
-  "fixed": 133,
+  "read": 943,
+  "fixed": 137,
   "samples": [
     {
       "file": "training/138-llm-how-it-works/README.md",

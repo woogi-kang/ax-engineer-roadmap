@@ -4,13 +4,14 @@
     "training/165-workflow-vs-agent/quiz.json",
     "training/165-workflow-vs-agent/practice.json",
     "training/165-workflow-vs-agent/tools/gen.py",
-    "training/165-workflow-vs-agent/tools/practice.py"
+    "training/165-workflow-vs-agent/tools/practice.py",
+    "training/165-workflow-vs-agent/tools/variants.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 952,
-  "fixed": 192,
+  "read": 989,
+  "fixed": 195,
   "samples": [
     {
       "file": "training/165-workflow-vs-agent/README.md",

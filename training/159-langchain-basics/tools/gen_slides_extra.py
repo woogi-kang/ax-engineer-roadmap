@@ -1,8 +1,8 @@
-"""159강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
+"""159강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력은 gen_responses.py가 받아요.
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
 
-결과는 tools/out/159-05.txt~159-14.txt에 저장돼요. 모델을 호출하는 것은 08, 09, 10 세 번이에요.
+결과는 tools/out/159-05.txt~159-14.txt에 저장돼요. 모델은 08, 09, 10에서 한 번씩만 호출해요.
 """
 
 import subprocess
@@ -62,12 +62,12 @@ save("159-07", f"KeyError: {first}\n---\n" + good.invoke({"review": "상담원�
 
 model = init_chat_model(MODEL, temperature=0, seed=7)
 
-# 08 chat_basics.py와 같은 질문의 response_metadata 항목 이름
+# 08 chat_basics.py와 같은 질문을 보내고 받은 response_metadata의 항목
 reply = model.invoke([SystemMessage("당신은 '우리 문구'의 주문 도우미예요. 해요체로 한 문장만 답해요."), HumanMessage("스프링노트를 소개해 주세요.")])
 meta = reply.response_metadata
 save("159-08", "\n".join(f"{k}: {meta[k]}" for k in meta if k != "message"))
 
-# 09 stream.py와 같은 질문의 조각을 더해 보기
+# 09 stream.py와 같은 질문을 보내고 받은 조각 더하기
 chunks = list(model.stream("형광펜, 스프링노트, 볼펜을 쉼표로 이어 한 줄로 적어 주세요."))
 total = chunks[0]
 for c in chunks[1:]:
@@ -83,13 +83,13 @@ try:
 except (OutputParserException, ValidationError) as err:
     save("159-10", "\n".join(str(err).splitlines()[:3]))
 
-# 11 회사 패키지를 안 넣고 다른 회사 모델을 만들 때
+# 11 langchain-openai를 설치하지 않고 OpenAI 모델을 만들 때
 save("159-11", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('openai:gpt-6.1-terra')"))
 
 # 12 prompt | model의 종류
 save("159-12", f">>> type(prompt | model).__name__\n'{type(prompt | model).__name__}'")
 
-# 13 모델 이름을 환경 변수로 받는 코드를 두 값으로 실행해요 (모델은 호출하지 않아요)
+# 13 모델 이름을 환경 변수로 받는 코드를 값만 바꿔 두 번 실행하기 (모델은 호출하지 않아요)
 CONFIG = '''import os
 from langchain.chat_models import init_chat_model
 

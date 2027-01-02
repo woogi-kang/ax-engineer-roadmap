@@ -6,13 +6,14 @@
     "training/140-llm-conversation/practice.json",
     "training/140-llm-conversation/quiz.json",
     "training/140-llm-conversation/tools/experiment.json",
-    "training/site/content/experiments/140-llm-conversation.json"
+    "training/site/content/experiments/140-llm-conversation.json",
+    "training/140-llm-conversation/tools/gen_slides_extra.py"
   ],
   "date": "2027-01-03",
   "writer": "AI 강의 다시 쓰기 2단계",
   "reader": "AI 강의 다듬기 3단계",
-  "read": 633,
-  "fixed": 162,
+  "read": 664,
+  "fixed": 167,
   "samples": [
     {
       "file": "training/140-llm-conversation/README.md",

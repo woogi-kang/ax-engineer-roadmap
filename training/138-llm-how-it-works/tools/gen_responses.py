@@ -1,10 +1,10 @@
 """138강 README에 넣을 출력을 실제로 실행해서 받아요.
 
-Ollama 서버가 켜져 있고 qwen3:4b-instruct-2507-q4_K_M를 받아 둔 컴퓨터에서, 이 강의 폴더를 현재 위치로 두고 실행해요.
+Ollama 서버를 켜고 qwen3:4b-instruct-2507-q4_K_M를 받아 둔 다음, 이 강의 폴더에서 실행해요.
 
     uv run --with ollama tools/gen_responses.py
 
-결과는 tools/out/138-NN.txt에 저장돼요. 모델 호출과 이 폴더에 쓰는 일 말고는 하지 않아요.
+결과는 tools/out/138-NN.txt에 저장돼요. 모델을 호출하고 결과를 저장하는 일만 해요.
 """
 
 import json
@@ -29,8 +29,8 @@ ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|[\u2800-\u28ff]")
 
 
 def sh(cmd: str, env: dict | None = None) -> str:
-    """터미널에서 친 것처럼 실행하고 화면에 나온 글자(표준 출력과 오류)를 반환해요.
-    ollama run이 기다리는 동안 그리는 회전 표시와 화면 제어 문자는 지워요."""
+    """명령을 터미널에서처럼 실행하고, 화면에 나온 글자(표준 출력과 오류)를 반환해요.
+    ollama run이 답을 기다리는 동안 보여 주는 회전 표시와 화면 제어 문자는 지워요."""
     run_env = dict(os.environ, **(env or {}))
     done = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=run_env)
     text = ANSI.sub("", done.stdout + done.stderr)
@@ -72,7 +72,7 @@ save("138-07", "\n".join(lines))
 
 save("138-08", sh(f'ollama run {MODEL} "합정동 우리 문구 수령 창구 운영 시간이 몇 시부터 몇 시까지예요? 한 문장으로 답해 주세요."'))
 save("138-12", sh(f'ollama run {MODEL} "합정동 우리 문구 수령 창구 운영 시간이 몇 시부터 몇 시까지예요? 모르면 지어내지 말고 모른다고 답해 주세요."'))
-# 서버가 꺼진 상황은 아무도 듣지 않는 주소로 흉내 내요.
+# 서버가 꺼졌을 때의 오류는 아무 프로그램도 쓰지 않는 주소로 요청해서 받아요.
 save("138-09", sh(f'ollama run {MODEL} "안녕"', env={"OLLAMA_HOST": "127.0.0.1:59999"}).splitlines()[-1])
 save("138-10", sh('ollama run qwen9:4b "안녕"').splitlines()[-1])
 
