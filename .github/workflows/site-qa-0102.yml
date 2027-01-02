@@ -1,0 +1,43 @@
+name: QA 점검 (합치기 전에 지우는 파일)
+on: {push: {branches: [tmp/site-qa-check]}}
+permissions: {contents: read}
+jobs:
+  qa:
+    name: qa-${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, matrix: {part: [click]}}
+    env: {NEXT_TELEMETRY_DISABLED: "1", PART: "${{ matrix.part }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version-file: .python-version}
+      - uses: actions/setup-node@v4
+        with: {node-version-file: training/site/.node-version, cache: npm, cache-dependency-path: training/site/package-lock.json}
+      - working-directory: training/site
+        run: |
+          mkdir -p /tmp/o
+          npm ci --no-fund --no-audit
+          node scripts/copy-assets.mjs > /tmp/copy.txt 2>&1 || (tail -30 /tmp/copy.txt; exit 1)
+          node scripts/copy-engines.mjs > /tmp/eng.txt 2>&1 || (tail -30 /tmp/eng.txt; exit 1)
+          if [ "$PART" = check ]; then
+            npx tsc --noEmit > /tmp/o/tsc.txt 2>&1 &
+            sed 's/      same++;$/      same++; if (cell.diff) console.log("SAME+DIFF", d, cell.id, cell.diff.slice(0, 120));/' scripts/practice-check.mjs > scripts/pc2.mjs
+            node scripts/pc2.mjs > /tmp/o/practice.txt 2>&1 &
+            wait; tail -30 /tmp/o/tsc.txt; tail -30 /tmp/o/practice.txt; exit 0
+          fi
+          if [ "$PART" = full ]; then npm run build > /tmp/o/full.txt 2>&1; echo "끝 $?" >> /tmp/o/full.txt; tail -40 /tmp/o/full.txt; exit 0; fi
+          npm install --no-save --package-lock=false --no-fund --no-audit playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium > /tmp/pw.txt 2>&1 || (tail -20 /tmp/pw.txt; exit 1)
+          npx next build > /tmp/build.txt 2>&1 || (tail -60 /tmp/build.txt; exit 1)
+          (cd out && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          cp ../../.qa/*.cjs scripts/
+          case "$PART" in
+            all-*) timeout 1200 node scripts/all.cjs ${PART#all-} ;;
+            click) timeout 1200 node scripts/qa-interact.cjs > /tmp/o/click.txt 2>&1 || tail -5 /tmp/o/click.txt ;;
+            *) timeout 1200 node scripts/$PART.cjs practice,jobs > /tmp/o/$PART.txt 2>&1 || tail -30 /tmp/o/$PART.txt ;;
+          esac || true
+      - if: always()
+        name: out
+        run: cd /tmp/o && tar czf /tmp/o.tgz . && echo "@@BEGIN" && base64 -w 2000 /tmp/o.tgz && echo "@@END"
