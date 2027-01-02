@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_PASSWORD: shop1234
       POSTGRES_DB: sale
-    # 0.05초 넘게 걸린 SQL을 기록해요
+    # 0.05초(50ms) 넘게 걸린 SQL을 로그에 남겨요
     command: postgres -c log_min_duration_statement=50
     ports: ["127.0.0.1:5433:5432"]
     volumes: ["./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro"]

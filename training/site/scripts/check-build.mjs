@@ -113,7 +113,7 @@ for (const p of cur.projects) {
   const lost = ids.filter((id) => html.split(`id="${id}"`).length !== 2);
   if (lost.length) throw new Error(`/lectures/projects/${p.dir}/에 한 번씩 있어야 하는 자리: ${lost.join(", ")}`);
 }
-// 문제 해결 사례는 목록에서 열리고, 여섯 단계가 모두 있고, 관련 강의에서 찾아갈 수 있어야 해요.
+// 문제 해결 사례마다 목록과 관련 강의에 링크가 있고, 여섯 단계가 모두 있는지 확인해요.
 for (const c of cases) {
   const html = content(`lectures/cases/${c.dir}`);
   if (!content("lectures/cases").includes(`href="/lectures/cases/${c.dir}/"`)) throw new Error(`/lectures/cases/ 목록에 ${c.dir}가 없어요`);

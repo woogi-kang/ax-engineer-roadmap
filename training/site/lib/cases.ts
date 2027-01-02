@@ -1,5 +1,5 @@
 // 문제 해결 사례(training/cases/<dir>/README.md). 목록은 cases/cases.json에 있어요.
-// 업무 사례(/library/cases/)와 달라서, 고장 난 앱을 직접 켜서 고치는 글이에요.
+// 앱을 직접 실행해 문제를 고치는 글이라 업무 사례(/library/cases/)와 따로 관리해요.
 import fs from "node:fs";
 import path from "node:path";
 import { load, ROOT } from "./content";
@@ -14,7 +14,7 @@ export type ProblemCase = {
   /** 혼자 할 때 걸리는 시간. 예: "2~3" */
   hours: string;
   stack: string[];
-  /** 먼저 보면 좋은 강의 폴더. 이 강의의 "이어서 볼 것"에도 사례가 나와요 */
+  /** 함께 보면 좋은 강의 폴더. 이 강의들의 "이어서 볼 것"에도 사례가 나와요 */
   lectures: string[];
   keywords: string[];
   slides: string;

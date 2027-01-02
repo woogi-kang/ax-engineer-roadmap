@@ -185,7 +185,7 @@ for (const p of cur.projects ?? []) {
   }
 }
 
-// 문제 해결 사례는 고장 난 앱과 고친 코드를 zip으로, 그림과 슬라이드는 그대로 옮겨요.
+// 문제 해결 사례의 시작 코드와 고친 코드는 zip으로 묶고, 그림과 슬라이드는 그대로 복사해요.
 for (const { dir, slides } of JSON.parse(fs.readFileSync(path.join(ROOT, "cases/cases.json"), "utf8"))) {
   const to = path.join(PUB, "decks/cases", dir);
   fs.mkdirSync(to, { recursive: true });
@@ -195,7 +195,7 @@ for (const { dir, slides } of JSON.parse(fs.readFileSync(path.join(ROOT, "cases/
   }
   copyTree(path.join(ROOT, "cases", dir, "img"), path.join(to, "img"), (name) => name.startsWith("."));
   copy(path.join(ROOT, "cases", dir, slides), path.join(to, slides));
-  // 사례 슬라이드는 PDF를 따로 올리지 않으니 플레이어의 PDF 받기 버튼을 숨겨요.
+  // 사례 슬라이드에는 PDF가 없어서 플레이어의 PDF 받기 버튼을 숨겨요.
   const deckFile = path.join(to, slides);
   fs.writeFileSync(deckFile, fs.readFileSync(deckFile, "utf8").replace("</title>", "</title><style>#pl-pdf{display:none!important}</style>"));
 }

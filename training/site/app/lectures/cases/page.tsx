@@ -9,8 +9,8 @@ import "../projects/projects.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/lectures/cases/",
-  title: "문제 해결 사례 · 고장 난 앱을 켜서 원인 찾고 고치기",
-  description: "트래픽이 몰릴 때 느려지는 쇼핑몰처럼 실무에서 만나는 문제를 내 컴퓨터에서 재현해요. 증상을 재고, 원인을 찾아 고치고, 다시 만든다면 어떤 구조로 할지 정해요.",
+  title: "문제 해결 사례 · 실무 성능 문제를 재현하고 고치기",
+  description: "트래픽이 몰려 쇼핑몰이 느려지는 것처럼 실무에서 생기는 문제를 내 컴퓨터에서 재현해요. 증상을 측정해 원인을 찾고, 코드를 고친 뒤 구조를 다시 설계해 봐요.",
   keywords: ["문제 해결 사례", "트래픽 처리", "성능 개선", "장애 원인 분석", "백엔드 특강"],
 });
 
@@ -21,7 +21,7 @@ export default function CasesPage() {
       <PageHead
         crumb={[["개발 기초", "/lectures/"], ["문제 해결 사례"]]}
         title="문제 해결 사례"
-        lede="고장 난 앱을 내 컴퓨터에서 켜고, 원인을 찾아 고친 다음, 다시 만든다면 어떤 구조로 할지 정해요."
+        lede="실무에서 생기는 성능 문제와 장애를 내 컴퓨터에서 재현해요. 원인을 찾아 고친 뒤에는 처음부터 다시 만든다면 어떤 구조로 설계할지 정해요."
       />
       <ul className="rows" id="proj-list">
         {problemCases().map((c) => (

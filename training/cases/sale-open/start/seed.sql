@@ -1,4 +1,4 @@
--- 상품 3,000개와 주문 1,000,000건을 만들어요. 컨테이너를 처음 켤 때 한 번 실행돼요.
+-- 상품 3,000개와 주문 1,000,000건을 만들어요. 데이터베이스 컨테이너를 처음 켤 때 한 번만 실행돼요.
 CREATE TABLE products (
   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name text NOT NULL,

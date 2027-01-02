@@ -1,8 +1,9 @@
-"""판매 시작 시각에 고객이 한꺼번에 몰리는 상황을 만들고, 응답 시간을 재요. 코드는 읽지 않아도 돼요.
+"""판매를 시작하는 순간 고객이 몰리는 상황을 만들고 응답 시간을 재는 스크립트예요. 코드를 이해하지 않아도 실습할 수 있어요.
 
-사용법: uv run load.py 200        고객 200명이 5초 뒤에 열리는 판매를 기다려요
-        uv run load.py 200 20     판매를 20초 뒤에 열어요. 브라우저로 함께 볼 때 써요
-내 컴퓨터에서 실행한 서버에만 쓰세요.
+uv run load.py 200        5초 뒤에 판매를 시작하고, 고객 200명이 요청해요
+uv run load.py 200 15     15초 뒤에 판매를 시작해요. 브라우저 화면도 함께 볼 때 써요
+
+내 컴퓨터에서 실행한 서버에만 사용하세요.
 """
 
 import asyncio
@@ -26,7 +27,7 @@ async def get(client, name, path):
         try:
             answer = await client.get(path)
         except (httpx2.ReadError, httpx2.RemoteProtocolError):
-            # 쉬는 동안 서버가 끊은 연결이에요. 브라우저처럼 새 연결로 한 번 더 보내요
+            # 오래 쓰지 않은 연결은 서버가 먼저 끊기도 해요. 브라우저처럼 새 연결로 한 번 더 요청해요
             answer = await client.get(path)
         ok = answer.status_code == 200
     except httpx2.HTTPError:
@@ -58,8 +59,8 @@ async def expire_list(open_at):
 
 def show(title, name):
     took = sorted(times[name])
-    middle, slow = took[len(took) // 2], took[len(took) * 95 // 100]
-    print(f"{title}  {len(took):4}번  가운데 {middle:5.0f}ms  느린 5% {slow:5.0f}ms부터")
+    median, p95 = took[len(took) // 2], took[len(took) * 95 // 100]
+    print(f"{title}  {len(took):4}번  중앙값 {median:5.0f}ms  p95 {p95:5.0f}ms")
 
 
 async def main():
@@ -69,10 +70,10 @@ async def main():
         try:
             await client.get("/popular")
         except httpx2.ConnectError:
-            sys.exit("서버가 꺼져 있어요. 다른 터미널에서 uv run fastapi run main.py 를 먼저 실행하세요")
+            sys.exit("서버에 연결하지 못했어요. 다른 터미널에서 uv run fastapi run main.py 를 먼저 실행하세요")
         open_at = time.time() + wait
         save("open_at", open_at, 600)
-        print(f"고객 {people}명이 {wait:.0f}초 뒤에 열리는 판매를 기다려요")
+        print(f"고객 {people}명, {wait:.0f}초 뒤 판매 시작")
         await asyncio.gather(expire_list(open_at), *[customer(client) for _ in range(people)])
     show("인기 목록", "/popular")
     show("상품 상세", "/products")

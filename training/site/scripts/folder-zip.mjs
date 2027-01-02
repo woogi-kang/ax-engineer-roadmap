@@ -100,7 +100,7 @@ export function zip(entries) {
   return Buffer.concat([...body, central, end]);
 }
 
-/** 문제 해결 사례(cases/<이름>)의 start와 solution. 받은 폴더가 바로 쓸 수 있게 파일만 담아요. */
+/** 문제 해결 사례(cases/<이름>)의 start와 solution. 압축을 풀면 바로 실행할 수 있게 파일만 담아요. */
 export function caseZip(root, rel) {
   return zip(filesOf(root, rel).map(({ name, exec }) => ({ name, exec, data: fs.readFileSync(path.join(root, rel, name)) })));
 }

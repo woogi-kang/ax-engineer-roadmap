@@ -12,14 +12,14 @@
   .wait { color: #999; }
 </style>
 <h1>우리 문구 할인 판매</h1>
-<p id="clock">판매 시각을 기다리고 있어요</p>
+<p id="clock">아직 판매 전이에요</p>
 <section>
   <h2>할인 상품</h2>
-  <div id="product" class="wait">판매가 열리고 0.2초 뒤에 상품 화면을 열어요</div>
+  <div id="product" class="wait">판매를 시작하면 상품을 불러와요</div>
   <p id="productTime" class="time"></p>
 </section>
 <section>
-  <h2>지금 인기 상품</h2>
+  <h2>인기 상품</h2>
   <ol id="popular"></ol>
   <p id="popularTime" class="time"></p>
 </section>
@@ -29,7 +29,7 @@
   let opened = 0;
 
   async function read(path, timeBox) {
-    $(timeBox).textContent = "응답을 기다리고 있어요";
+    $(timeBox).textContent = "응답을 기다리는 중이에요";
     const start = performance.now();
     const data = await (await fetch(path)).json();
     $(timeBox).textContent = `${Math.round(performance.now() - start)}ms 걸렸어요`;
@@ -46,7 +46,7 @@
   }
 
   async function showProduct() {
-    $("product").textContent = "불러오고 있어요";
+    $("product").textContent = "불러오는 중이에요";
     const product = await read("/products/812", "productTime");
     $("product").textContent = `${product.name} ${product.price.toLocaleString()}원`;
     $("product").className = "";

@@ -125,7 +125,7 @@ export default function CurriculumList({ areas, extras, projects, cases }: Props
           <h2>과목이 끝나면</h2>
           <ul className="rows">
             <li><Link className="row" href="/lectures/projects/"><Flag className="lead" aria-hidden /><span className="tx"><b>미니 프로젝트 {projects}개</b><span>배운 것을 한 번에 써 봐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
-            <li><Link className="row" href="/lectures/cases/"><Wrench className="lead" aria-hidden /><span className="tx"><b>문제 해결 사례 {cases}편</b><span>고장 난 앱을 켜서 원인을 찾고 고쳐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
+            <li><Link className="row" href="/lectures/cases/"><Wrench className="lead" aria-hidden /><span className="tx"><b>문제 해결 사례 {cases}편</b><span>실무에서 생기는 성능 문제를 재현하고 고쳐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
             <li><a className="row" href="#extras"><Plug className="lead" aria-hidden /><span className="tx"><b>번외 강의 {extras.length}개</b><span>개발 환경 준비, React 원리처럼 곁들여 보는 강의예요</span></span><ChevronRight className="go" aria-hidden /></a></li>
           </ul>
         </section>

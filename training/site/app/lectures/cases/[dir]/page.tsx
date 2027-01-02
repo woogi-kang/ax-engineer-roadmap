@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMeta({
     path: `/lectures/cases/${c.dir}/`,
     title: `${c.title} · 문제 해결 사례`,
-    description: `${c.summary}. ${c.stack.join(", ")}로 만든 앱을 내 컴퓨터에서 켜서 재 봐요.`,
+    description: `${c.summary}. ${c.stack.join(", ")}로 만든 앱을 내 컴퓨터에서 실행하며 측정해요.`,
     type: "article",
     section: "문제 해결 사례",
     keywords: [...c.keywords, ...c.stack],
@@ -36,7 +36,7 @@ export default async function CasePage({ params }: Params) {
   const c = find((await params).dir);
   const rel = `cases/${c.dir}`;
   const md = fs.readFileSync(path.join(ROOT, rel, "README.md"), "utf8").replace(/^# .+\n+/, "");
-  // 맨 위 인용(>)은 제목 아래 설명으로 써요
+  // 맨 위 인용문(>)은 제목 아래 소개 글로 보여 줘요
   const at = md.indexOf("\n## ");
   const map = (href: string) => mapRepoLink(rel, href);
   const lede = await renderMarkdown(md.slice(0, at).replace(/^>\s?/gm, "").trim(), map);
@@ -69,18 +69,18 @@ export default async function CasePage({ params }: Params) {
             <Html className="lede" html={lede} />
           </div>
         </header>
-        <aside className="proj-card" aria-label="받을 파일과 순서">
-          <a className="btn pri" href={`${files}/start.zip`} download={zipName(`${files}/start.zip`)}>고장 난 앱 받기</a>
+        <aside className="proj-card" aria-label="파일 내려받기와 목차">
+          <a className="btn pri" href={`${files}/start.zip`} download={zipName(`${files}/start.zip`)}>시작 코드 받기</a>
           <dl>
             <div><dt>난이도</dt><dd className="lv" data-lv={c.level}>{c.level}</dd></div>
             <div><dt>혼자 할 때</dt><dd>{c.hours}시간</dd></div>
-            <div><dt>쓰는 것</dt><dd>{c.stack.join(", ")}</dd></div>
+            <div><dt>사용 기술</dt><dd>{c.stack.join(", ")}</dd></div>
           </dl>
           <nav className="case-steps" aria-label="여섯 단계">
             {steps.map((s) => <a key={s.id} href={`#${s.id}`}><b>{s.no}</b>{s.name}</a>)}
           </nav>
           <a className="proj-all" href={`${files}/solution.zip`} download={zipName(`${files}/solution.zip`)}>고친 코드 받기</a>
-          <a className="proj-all" href={`${files}/${c.slides}`} target="_blank" rel="noopener">특강용 슬라이드 열기</a>
+          <a className="proj-all" href={`${files}/${c.slides}`} target="_blank" rel="noopener">특강 슬라이드 보기</a>
         </aside>
         <div className="proj-main">
           <Html html={html} />
