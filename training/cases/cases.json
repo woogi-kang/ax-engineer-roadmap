@@ -1,0 +1,29 @@
+[
+  {
+    "dir": "sale-open",
+    "title": "판매 시작 10시에 상품 화면까지 느려져요",
+    "summary": "판매가 열릴 때 고객 200명이 몰리면 상품 화면이 왜 느려지는지 재현하고 고쳐요",
+    "area": "백엔드",
+    "level": "응용",
+    "hours": "2~3",
+    "stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "lectures": [
+      "207-fastapi-redis",
+      "209-fastapi-deploy-ready",
+      "214-fastapi-slow-query",
+      "225-fastapi-load-test"
+    ],
+    "keywords": [
+      "캐시 스탬피드",
+      "캐시 쇄도",
+      "트래픽",
+      "오픈런",
+      "p95"
+    ],
+    "slides": "sale-open-slides.html"
+  }
+]

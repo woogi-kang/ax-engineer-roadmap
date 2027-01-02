@@ -1,0 +1,11 @@
+[project]
+name = "sale-open"
+version = "0.1.0"
+description = "판매 시작 10시에 상품 화면까지 느려지는 쇼핑몰"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard]>=0.168.3",
+    "httpx2>=2.18.1",
+    "psycopg[binary,pool]>=3.3.10",
+    "redis>=8.2.1",
+]
