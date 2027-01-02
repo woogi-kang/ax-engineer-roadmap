@@ -11,7 +11,7 @@ const THEME = "dark-plus";
 /** dark-plus가 고른 색을 사이트 코드 칸 색(app/tokens.css의 --syn-*)으로 바꿔요. 실습 편집기와 같은 색이에요. shiki는 소문자 색으로 찾아요. */
 const COLORS: Record<string, string> = {
   "#6a9955": "#9aa8be", "#c586c0": "#cdaeff", "#569cd6": "#cdaeff", "#ce9178": "#a5e0ae", "#d7ba7d": "#a5e0ae", "#d16969": "#a5e0ae",
-  "#b5cea8": "#f7bd7f", "#4fc1ff": "#f7bd7f", "#dcdcaa": "#9cc1ff", "#4ec9b0": "#8fd3e8", "#9cdcfe": "#e6ecf5", "#d4d4d4": "#e6ecf5", "#808080": "#9aa8be",
+  "#b5cea8": "#f7bd7f", "#4fc1ff": "#f7bd7f", "#dcdcaa": "#9cc1ff", "#4ec9b0": "#8fd3e8", "#9cdcfe": "#e6ecf5", "#d4d4d4": "#e6ecf5", "#808080": "#9aa8be", "#f44747": "#ff9b8f", "#646695": "#cdaeff",
 };
 /** 터미널 기록의 프롬프트 색(VS Code 터미널의 초록 계열) */
 const PROMPT = "#6fdcaa";

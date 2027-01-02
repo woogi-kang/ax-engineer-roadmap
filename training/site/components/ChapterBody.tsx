@@ -109,16 +109,16 @@ type Props = {
   project?: { dir: string; title: string; logo: LogoKey };
   /** 이 id의 제목 바로 뒤에 넣을 그림 */
   inset?: { after: string; node: React.ReactNode };
-  /** 전체 화면 직접 해 보기 위에 놓을 강의 띠 */
+  /** 전체 화면 실습 위에 놓을 강의 띠 */
   bar?: React.ReactNode;
   /** 글 끝의 이전 강의, 다음 강의 */
   pager?: React.ReactNode;
 };
 
-/** 과목 전체를 브라우저에서 바로 돌려 볼 수 있는 과목(파이썬). 실습 탭 대신 전체 화면 "직접 해 보기"를 열어요. */
+/** 과목 전체를 브라우저에서 바로 돌려 볼 수 있는 과목(파이썬). "실습" 탭을 누르면 전체 화면이 열려요. */
 const FULL_PRACTICE_STAGE = 2;
 
-/** 탭은 네 개예요. 강의 → 슬라이드 → 직접 해 보기(파이썬) 또는 실습(파일, 따라 하기, 바로 쳐 보기) → 확인 문제.
+/** 탭은 네 개예요. 강의 → 슬라이드 → 실습(파일, 따라 하기, 바로 쳐 보기. 파이썬은 전체 화면) → 확인 문제.
  *  한 줄씩 해 보기, 막힐 때, 명령어 요약은 강의 글 안에 있어요. */
 export default async function ChapterBody({ chapter, related, project, inset, bar, pager }: Props) {
   const { no, slides: file, title } = chapter;
@@ -143,7 +143,7 @@ export default async function ChapterBody({ chapter, related, project, inset, ba
   const tabs: ChapterTab[] = [
     { id: "lesson", label: "강의", hash: "lesson", matchHashes: ["lesson", "overview"] },
     { id: "slides", label: "슬라이드", hash: "player", count: slides.length, unit: "쪽", matchHashes: ["player"] },
-    ...(full ? [{ id: "practice", label: "직접 해 보기", hash: "practice", practice: true, matchHashes: [] }]
+    ...(full ? [{ id: "practice", label: "실습", hash: "practice", practice: true, matchHashes: [] }]
       : hands ? [{ id: "steps", label: "실습", hash: "실습", matchHashes: ["실습", "materials", ...(screen ? [] : ["practice"])] }] : []),
     ...(quiz ? [{ id: "quiz", label: "확인 문제", hash: "quiz", matchHashes: ["quiz"] }] : []),
   ];

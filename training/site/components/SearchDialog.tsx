@@ -1,9 +1,11 @@
 "use client";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { inertBehind } from "@/lib/inert-behind";
 import { BookA, Briefcase, ChartColumn, CodeXml, FolderOpen, Hand, House, Newspaper, Search, Workflow, type LucideIcon } from "lucide-react";
 
-type Item = { t: string; s: string; h: string; k?: string };
+/** a는 제목, b는 요약에 나온 도구의 다른 이름(lib/search-alias.ts). 거기에 적힌 것처럼 찾아요 */
+type Item = { t: string; s: string; h: string; k?: string; a?: string; b?: string };
 
 /** 주소로 묶음과 아이콘을 정해요. 위에서부터 먼저 맞는 것을 써요. */
 const GROUPS: [string, string, LucideIcon][] = [
@@ -33,6 +35,7 @@ function Hit({ text, words }: { text: string; words: string[] }) {
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ");
+const titleOf = (x: Item) => norm(x.a ? `${x.t} ${x.a}` : x.t);
 
 /** 찾기 창. data-search가 붙은 버튼, / 키, Ctrl(⌘)+K로 열어요. 목록은 처음 열 때 /search.json에서 받아요. */
 export default function SearchDialog() {
@@ -43,6 +46,7 @@ export default function SearchDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const unlock = useRef(() => {});
   const router = useRouter();
 
   const show = useCallback((initialQuery = "") => {
@@ -90,9 +94,11 @@ export default function SearchDialog() {
     if (!open || !box) return;
     const overflow = document.body.style.overflow;
     box.showModal();
+    unlock.current = inertBehind(box);
     input.current?.focus();
     document.body.style.overflow = "hidden";
     return () => {
+      unlock.current();
       box.close();
       document.body.style.overflow = overflow;
     };
@@ -104,14 +110,14 @@ export default function SearchDialog() {
     if (!words.length) return items.filter((x) => ["/start/", "/roadmap/", "/lectures/", "/ax/", "/tips/", "/cases/", "/glossary/"].includes(x.h));
     const scored: [number, Item][] = [];
     for (const x of items) {
-      const t = norm(x.t);
-      const all = t + " " + norm(x.k ?? "") + " " + norm(x.s);
+      const t = titleOf(x);
+      const all = t + " " + norm(`${x.k ?? ""} ${x.s} ${x.b ?? ""}`);
       if (!words.every((w) => all.includes(w))) continue;
       scored.push([words.every((w) => t.includes(w)) ? (t.startsWith(words[0]) ? 0 : 1) : 2, x]);
     }
     const top = scored.sort((a, b) => a[0] - b[0]).slice(0, 40).map((x) => x[1]);
     // 제목에 있는 것은 같은 묶음끼리 모으고, 글 안에만 있는 것은 맨 끝에 한데 둬요
-    const inTitle = top.filter((x) => words.every((w) => norm(x.t).includes(w)));
+    const inTitle = top.filter((x) => words.every((w) => titleOf(x).includes(w)));
     const order = [...new Set(inTitle.map((x) => groupOf(x.h)[0]))];
     return [...order.flatMap((g) => inTitle.filter((x) => groupOf(x.h)[0] === g)), ...top.filter((x) => !inTitle.includes(x))];
   }, [items, words]);
@@ -122,10 +128,11 @@ export default function SearchDialog() {
 
   if (!open) return null;
   const dismiss = () => {
+    unlock.current(); // 먼저 풀어야 열기 전에 있던 단추로 초점이 돌아가요
     dialog.current?.close();
     setOpen(false);
     if (document.activeElement === document.body)
-      document.querySelector<HTMLButtonElement>("[data-search]")?.focus({ preventScroll: true });
+      [...document.querySelectorAll<HTMLElement>("[data-search]")].find((x) => x.offsetParent || x.getClientRects().length)?.focus({ preventScroll: true });
   };
   const go = (h: string) => {
     setOpen(false);
@@ -172,7 +179,7 @@ export default function SearchDialog() {
           {items && !hits.length && <p className="dlg-empty">찾는 내용이 없어요. 다른 말로 찾아 보세요.</p>}
           {hits.map((x, j) => {
             const [group, Icon] = groupOf(x.h);
-            const headOf = (y: Item) => (!words.length ? "자주 찾는 곳" : words.every((w) => norm(y.t).includes(w)) ? groupOf(y.h)[0] : "글 안에 나와요");
+            const headOf = (y: Item) => (!words.length ? "자주 찾는 곳" : words.every((w) => titleOf(y).includes(w)) ? groupOf(y.h)[0] : "글 안에 나와요");
             const head = j === 0 || headOf(hits[j - 1]) !== headOf(x) ? headOf(x) : "";
             return (
               <Fragment key={x.h + j}>

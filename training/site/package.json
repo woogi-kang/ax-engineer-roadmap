@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "scripts": {
-    "prebuild": "node scripts/fetch-history.mjs && python3 ../tools/build_readme.py --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs && node scripts/check-markdown.mjs && node scripts/check-blog.mjs && node --experimental-strip-types --test scripts/pdf-route.test.mjs scripts/seo.test.mjs scripts/fetch-history.test.mjs scripts/course-pdfs.test.mjs scripts/folder-zip.test.mjs scripts/react-scene.test.mjs scripts/ai-call.test.mjs scripts/blog.test.mjs scripts/sim-*.test.mjs && node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
+    "prebuild": "node scripts/fetch-history.mjs && python3 ../tools/build_readme.py --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs && node scripts/check-markdown.mjs && node scripts/check-blog.mjs && node --experimental-strip-types --test scripts/pdf-route.test.mjs scripts/seo.test.mjs scripts/fetch-history.test.mjs scripts/course-pdfs.test.mjs scripts/folder-zip.test.mjs scripts/deck-turn.test.mjs scripts/hiring-view.test.mjs scripts/search-alias.test.mjs scripts/react-scene.test.mjs scripts/ai-call.test.mjs scripts/blog.test.mjs scripts/sim-*.test.mjs && node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
     "build": "next build",
     "postbuild": "node scripts/check-build.mjs && node scripts/check-frames.mjs && node scripts/check-quiz.mjs && node scripts/practice-check.mjs && node scripts/check-ax.mjs && node scripts/check-seo.mjs",
     "predev": "node scripts/copy-assets.mjs && node scripts/copy-engines.mjs",
@@ -34,13 +34,13 @@
     "@codemirror/language": "6.13.1",
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.3",
-    "@electric-sql/pglite": "0.6.0",
+    "@electric-sql/pglite": "0.6.4",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource-variable/noto-sans-kr": "5.3.2",
     "@lezer/highlight": "1.2.5",
     "github-slugger": "2.0.0",
     "hast-util-to-string": "3.0.1",
-    "lucide-react": "1.91.0",
+    "lucide-react": "1.96.0",
     "mermaid": "^12.4.1",
     "next": "16.5.1",
     "parse5": "8.1.1",
@@ -62,10 +62,10 @@
   },
   "devDependencies": {
     "@types/hast": "3.0.5",
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "esbuild": "^0.28.2",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

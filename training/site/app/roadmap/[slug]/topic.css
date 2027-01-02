@@ -45,7 +45,7 @@
 
 /* 알아야 할 것에 붙는 강의 이름 */
 .tp-know { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); }
-.row .tp-know a { color: var(--ac); }
+.row .tp-know a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ac); }
 .tp-know a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .tp-more { margin-top: 0; border-bottom: 0; }

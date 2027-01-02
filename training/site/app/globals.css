@@ -146,6 +146,7 @@ a.chip:hover { border-color: var(--ac); }
 .fchips button:hover { background: var(--line); color: var(--ink); }
 .fchips button svg { width: 16px; height: 16px; }
 .fchips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: var(--fw-semibold); }
+.fchips button[aria-pressed="true"] .muted { color: inherit; }
 
 /* 버튼 줄 */
 .acts { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }

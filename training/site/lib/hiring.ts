@@ -77,12 +77,13 @@ export type Job = Annotation & {
   responsibilities?: string;
 };
 
-export function readAdditions() {
+export function readAdditions(monthlyKeys: Set<string> = new Set()) {
   const { postings, annotations, held, excluded } = readRmJson<{
     postings: Addition[]; annotations: Record<string, Annotation>; held: unknown[]; excluded: unknown[];
   }>("research/hiring-additions.json");
 
-  const added = postings.map((p): Job => ({
+  // 나중에 만든 월간 목록에 같은 공고 번호가 있으면 월간 쪽으로 한 번만 보여 줘요.
+  const added = postings.filter((p) => !monthlyKeys.has(p.id)).map((p): Job => ({
     id: p.id, company: p.company, organization_id: p.organization_id,
     title: p.title_original ?? `${p.family ? p.family + " · " : ""}직무명 미확인`,
     family: p.family, role: p.role_type, relevance: p.relevance,

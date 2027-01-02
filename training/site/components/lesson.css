@@ -22,7 +22,7 @@
 .lesson .cb-h .copy { color: var(--ide-mute); }
 .lesson .cb-h .copy:hover { color: var(--syn-fg); background: var(--ide-line); }
 .lesson .cb-h .copy.done { color: var(--ide-prompt); }
-.lesson .cb pre { margin: 0; border-radius: 0; padding: 16px 20px 18px; font-family: var(--font-mono); font-size: var(--fs-body); line-height: 1.65; background: var(--ide-bg); color: var(--syn-fg); scrollbar-color: var(--ide-line) transparent; }
+.lesson .cb pre { overflow-x: auto; margin: 0; border-radius: 0; padding: 16px 20px 18px; font-family: var(--font-mono); font-size: var(--fs-body); line-height: 1.65; background: var(--ide-bg); color: var(--syn-fg); scrollbar-color: var(--ide-line) transparent; }
 .lesson .cb pre code { display: block; font-size: inherit; }
 .lesson .cb pre::selection, .lesson .cb pre *::selection { background: var(--ide-sel); }
 /* 여러 줄 코드 칸: VS Code처럼 줄 번호(복사에는 안 들어가요) */
