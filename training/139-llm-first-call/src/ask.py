@@ -4,7 +4,7 @@ MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
 
 def ask(question: str, temperature: float = 0.7) -> str:
-    """질문 하나를 보내고 답 글자만 돌려줘요. 토큰 수와 걸린 시간은 화면에 찍어요."""
+    """질문 하나를 보내고 답을 반환해요. 토큰 수와 걸린 시간은 화면에 출력해요."""
     try:
         response = ollama.chat(
             model=MODEL,
@@ -22,8 +22,8 @@ def ask(question: str, temperature: float = 0.7) -> str:
 
 
 if __name__ == "__main__":
-    menus = ["아메리카노", "바닐라 라떼", "레몬 에이드"]
-    for menu in menus:
-        print(menu)
-        print(ask(f"{menu}를 메뉴판에 쓸 한 줄 소개로 써 주세요. 20자 안으로요.", temperature=0))
+    products = ["형광펜", "바인더", "볼펜"]
+    for product in products:
+        print(product)
+        print(ask(f"상품 목록에 쓸 {product} 한 줄 소개를 써 주세요. 20자 안으로요.", temperature=0))
         print()

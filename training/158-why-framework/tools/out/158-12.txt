@@ -1,9 +1,9 @@
 Traceback (most recent call last):
   File "<string>", line 2, in <module>
   File "langchain_core/language_models/chat_models.py", line 581, in invoke
-  File "langchain_core/language_models/chat_models.py", line 2099, in generate_prompt
-  File "langchain_core/language_models/chat_models.py", line 1839, in generate
-  File "langchain_core/language_models/chat_models.py", line 2256, in _generate_with_cache
+  File "langchain_core/language_models/chat_models.py", line 2103, in generate_prompt
+  File "langchain_core/language_models/chat_models.py", line 1843, in generate
+  File "langchain_core/language_models/chat_models.py", line 2260, in _generate_with_cache
   File "langchain_ollama/chat_models.py", line 1211, in _generate
   File "langchain_ollama/chat_models.py", line 1146, in _chat_stream_with_aggregation
   File "langchain_ollama/chat_models.py", line 1235, in _iterate_over_stream

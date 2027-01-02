@@ -12,7 +12,7 @@ class LocalTracer(BaseTracer):
         self.traces = []
         self.anonymizer = anonymizer
 
-    def _persist_run(self, run) -> None:  # 맨 바깥 실행 하나가 끝날 때마다 불려요.
+    def _persist_run(self, run) -> None:  # 맨 바깥 실행 하나가 끝날 때마다 호출돼요.
         self.traces.append(run)
 
 

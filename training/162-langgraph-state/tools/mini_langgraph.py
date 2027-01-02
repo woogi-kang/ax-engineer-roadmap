@@ -1,7 +1,7 @@
-"""브라우저 실습 칸에서 쓰는 작은 LangGraph 흉내예요. Pyodide에는 langgraph가 없어요.
+"""브라우저 실습에서 쓰는 작은 LangGraph 흉내예요. Pyodide에는 langgraph가 없어요.
 
 5강과 6강에 나온 부분만 langgraph 1.3.5와 같은 순서, 같은 오류 문구로 움직여요.
-gen_practice.py가 이 파일을 practice.json의 숨은 칸에 넣고, 같은 칸을 진짜 langgraph로도 돌려 견줘요.
+gen_practice.py가 이 파일을 practice.json의 숨은 셀에 넣고, 같은 셀을 진짜 langgraph로도 실행해 비교해요.
 """
 
 import sys
@@ -51,7 +51,7 @@ _answers = []  # 지금 도는 노드가 받을 resume 값
 
 
 def interrupt(value):
-    """받을 값이 있으면 돌려주고, 없으면 노드를 여기서 멈춰요."""
+    """받을 값이 있으면 반환하고, 없으면 노드를 여기서 멈춰요."""
     if _answers:
         return _answers.pop(0)
     raise _Stop(Interrupt(value))

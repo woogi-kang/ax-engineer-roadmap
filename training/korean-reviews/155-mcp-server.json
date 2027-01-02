@@ -1,0 +1,41 @@
+{
+  "files": [
+    "training/155-mcp-server/README.md",
+    "training/155-mcp-server/tools/gen.py",
+    "training/155-mcp-server/practice.json",
+    "training/155-mcp-server/quiz.json",
+    "training/155-mcp-server/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 667,
+  "fixed": 170,
+  "samples": [
+    {
+      "file": "training/155-mcp-server/README.md",
+      "before": "그러면 도구 목록에 결과의 모양인 `outputSchema`가 생기고, 같은 결과가 두 가지 형식으로 가요.",
+      "after": "그러면 도구 목록의 `outputSchema`에 주문 번호, 상품, 개수, 합계가 어떤 타입인지 적혀요. 주문 결과는 한 번에 두 가지 형식으로 보내요."
+    },
+    {
+      "file": "training/155-mcp-server/README.md",
+      "before": "코드의 내부 사정이 밖으로 나가지 않게 하려는 동작이에요.",
+      "after": "오류 글에 섞인 서버 내부의 정보가 밖으로 나가지 않게 하려는 거예요."
+    },
+    {
+      "file": "training/155-mcp-server/README.md",
+      "before": "그냥 등록하면 이 폴더에서 나만 쓰고, `--scope project`를 붙이면 `.mcp.json` 파일이 생겨 Git으로 팀원과 함께 써요.",
+      "after": "범위를 적지 않으면 이 폴더에서 나만 쓰는 서버로 등록돼요. 팀원과 함께 쓰려면 `--scope project`를 붙여 `.mcp.json` 파일을 만들고 Git에 올려요."
+    },
+    {
+      "file": "training/155-mcp-server/tools/gen.py",
+      "before": "그래서 오늘 배우는 값 제한과 오류 알리기가 place_order에서 가장 중요해요.",
+      "after": "오늘 배우는 값 제한이 가장 필요한 도구예요."
+    },
+    {
+      "file": "training/155-mcp-server/quiz.json",
+      "before": "모델이 도구를 고르는지 보려면 모델이 있는 호스트가 필요해요.",
+      "after": "모델이 어떤 도구를 고르는지는 모델을 연결한 호스트에서만 볼 수 있어요."
+    }
+  ]
+}

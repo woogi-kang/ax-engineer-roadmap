@@ -17,14 +17,14 @@ def get_order(order_id: str) -> str:
 
 
 model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
-question = "O-12 주문 상태 알려 주세요. 영수증은 minji@example.com으로 보내 주세요."
+question = "O-12 주문 상태 알려 주세요. 주문 내역은 minji@example.com으로 보내 주세요."
 
 
 def run(title: str, email_guard: PIIMiddleware) -> None:
     agent = create_agent(
         model=model,
         tools=[get_order],
-        system_prompt="카페 주문 도우미예요. 도구로 확인한 내용만 짧게 답해요.",
+        system_prompt="쇼핑몰 주문 도우미예요. 도구로 확인한 내용만 짧게 답해요.",
         middleware=[
             email_guard,
             PIIMiddleware("phone", detector=PHONE_PATTERN, strategy="mask", apply_to_tool_results=True),

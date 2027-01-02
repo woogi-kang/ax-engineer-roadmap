@@ -6,7 +6,7 @@
       "function": {
         "name": "get_price",
         "arguments": {
-          "menu": "라떼"
+          "product": "스프링노트"
         }
       }
     }

@@ -3,7 +3,7 @@ from pgvector.psycopg import register_vector
 
 from hybrid import DSN, keyword_search, rerank, rrf, vector_search
 
-questions = ["10분", "견과류 알레르기 있어요", "애기 데리고 가도 되나요?"]
+questions = ["10일", "송진 알레르기 있어요", "울릉도까지 배달되나요?"]
 
 with psycopg.connect(DSN) as conn:
     register_vector(conn)

@@ -1,0 +1,41 @@
+{
+  "files": [
+    "training/171-tracing-logs/README.md",
+    "training/171-tracing-logs/tools/gen.py",
+    "training/171-tracing-logs/practice.json",
+    "training/171-tracing-logs/quiz.json",
+    "training/171-tracing-logs/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 688,
+  "fixed": 105,
+  "samples": [
+    {
+      "file": "training/171-tracing-logs/README.md",
+      "before": "단계 하나하나를 **구간**(span)이라고 하고, 구간에는 이름과 시작, 끝 시각, 토큰 수 같은 값, 성공했는지가 들어가요.",
+      "after": "구간마다 이름, 시작한 시각과 끝난 시각, 성공했는지를 남기고, 토큰 수 같은 값도 덧붙일 수 있어요."
+    },
+    {
+      "file": "training/171-tracing-logs/README.md",
+      "before": "끝난 구간을 어디로 보낼지는 exporter라는 클래스가 정해요.",
+      "after": "끝난 구간을 받아서 다른 곳으로 보내는 객체를 exporter라고 해요."
+    },
+    {
+      "file": "training/171-tracing-logs/README.md",
+      "before": "전체 10,546ms의 99%가 모델 호출이에요. 검색을 아무리 고쳐도 2ms보다 많이 줄일 수 없어요.",
+      "after": "전체 10,546ms의 99%가 모델을 호출한 시간이라서, 검색은 아무리 고쳐도 2ms밖에 줄지 않아요."
+    },
+    {
+      "file": "training/171-tracing-logs/tools/gen.py",
+      "before": "문제가 생긴 요청인데 찾을 기록이 없는 거죠.",
+      "after": "정작 문제가 생긴 요청은 기록이 없어서 찾지 못하게 돼요."
+    },
+    {
+      "file": "training/171-tracing-logs/quiz.json",
+      "before": "한 요청의 시간이에요. 따로 살펴볼 값이지만 대부분의 고객이 기다린 시간은 아니에요.",
+      "after": "40초를 기다린 고객은 한 명뿐이에요. 왜 느렸는지는 그 요청의 추적에서 따로 찾아요."
+    }
+  ]
+}

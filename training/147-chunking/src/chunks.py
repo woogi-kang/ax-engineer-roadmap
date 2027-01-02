@@ -25,7 +25,7 @@ def split_paragraphs(path: Path) -> list[dict]:
 
 
 if __name__ == "__main__":
-    text = (MANUAL / "seats.md").read_text(encoding="utf-8")
+    text = (MANUAL / "shipping.md").read_text(encoding="utf-8")
 
     print("== 글자 수로 60자씩, 겹침 없이 ==")
     for piece in split_fixed(text, 60, 0):

@@ -14,14 +14,14 @@ def check(answer: str, sources: list[str], given: list[str], not_found: str) -> 
 
 
 if __name__ == "__main__":
-    # 모델과 DB 없이, 정해 둔 답으로 검사만 해 봐요.
-    given = ["seats.md#1", "seats.md#3", "hours.md#2"]
-    not_found = "매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요."
+    # 모델과 DB 없이, 미리 적어 둔 답으로 검사만 해 봐요.
+    given = ["shipping.md#1", "shipping.md#3", "hours.md#2"]
+    not_found = "매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요."
     for answer, sources in [
-        ("영수증 아래쪽에 적혀 있어요.", ["seats.md#1"]),
-        ("영수증 아래쪽에 적혀 있어요.", ["wifi.md#1"]),
-        ("매장 벽에 붙어 있어요.", []),
-        (not_found + " 벽도 한번 보세요.", []),
+        ("출고 문자 아래쪽에 적혀 있어요.", ["shipping.md#1"]),
+        ("출고 문자 아래쪽에 적혀 있어요.", ["tracking.md#1"]),
+        ("택배 상자 겉에 붙어 있어요.", []),
+        (not_found + " 상자 겉도 한번 보세요.", []),
         (not_found, []),
     ]:
         print(answer, sources)

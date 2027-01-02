@@ -40,11 +40,11 @@
       "start": "twice"
     },
     "p2": {
-      "description": "내 컴퓨터에서 묻기",
+      "description": "터미널에서 질문하기",
       "start": "install"
     },
     "p3": {
-      "description": "토큰",
+      "description": "토큰 세기",
       "start": "verbose"
     },
     "p4": {
@@ -52,7 +52,7 @@
       "start": "loop"
     },
     "p5": {
-      "description": "컨텍스트 창과 환각",
+      "description": "컨텍스트 창과 지어낸 답",
       "start": "context"
     },
     "p6": {
@@ -60,7 +60,7 @@
       "start": "compare"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "x_copy"
     },
     "intro": {

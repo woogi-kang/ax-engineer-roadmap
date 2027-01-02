@@ -1,6 +1,6 @@
 import psycopg
 
-DSN = "postgresql://postgres:cafe1234@localhost:5432/manual_bot"
+DSN = "postgresql://postgres:shop1234@localhost:5432/manual_bot"
 COMMON = 5    # 조각 이만큼 이상에 들어 있는 낱말은 흔한 낱말로 봐요
 CUT = 0.3     # word_similarity()가 이보다 큰 조각만 가져와요
 

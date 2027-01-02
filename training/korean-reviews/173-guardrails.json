@@ -1,0 +1,43 @@
+{
+  "files": [
+    "training/173-guardrails/README.md",
+    "training/173-guardrails/tools/gen.py",
+    "training/173-guardrails/tools/gen_slides_extra.py",
+    "training/173-guardrails/quiz.json",
+    "training/173-guardrails/practice.json",
+    "training/173-guardrails/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 815,
+  "fixed": 104,
+  "samples": [
+    {
+      "file": "training/173-guardrails/README.md",
+      "before": "연락처가 필요한 일은 원래 글을 받은 서버의 코드가 하고, 모델을 거치지 않는 예약 데이터베이스에 저장해요.",
+      "after": "예약하거나 고객에게 연락할 때 쓸 번호는 원래 글을 받은 서버에서 예약 데이터베이스에 바로 저장하고, 모델에는 보내지 않아요."
+    },
+    {
+      "file": "training/173-guardrails/README.md",
+      "before": "그래서 고객 번호, 권한, 금액처럼 중요한 값은 모델이 넘긴 값을 쓰지 않고, 서버가 로그인 정보에서 정해요.",
+      "after": "그래서 고객 번호, 권한, 금액처럼 중요한 값은 모델이 넘긴 것을 쓰지 않고, 서버가 로그인 정보나 데이터베이스에서 읽어요."
+    },
+    {
+      "file": "training/173-guardrails/README.md",
+      "before": "| 고객 자신의 주문을 잘못 고른 것 |",
+      "after": "| 모델이 같은 고객의 다른 주문을 고르는 실수 |"
+    },
+    {
+      "file": "training/173-guardrails/tools/gen.py",
+      "before": "모델이 하려는 일은 그대로예요. 도구가 반환한 값이 달라졌어요.",
+      "after": "모델은 똑같이 O-99를 조회했고, 도구가 반환한 값만 달라졌어요."
+    },
+    {
+      "file": "training/173-guardrails/quiz.json",
+      "before": "패턴은 흔한 시도를 줄이는 데 써요.",
+      "after": "패턴은 흔한 공격을 줄이는 데 써요."
+    }
+  ],
+  "skipped": "slides/와 배포용 HTML은 tools/gen.py에서 만들어져 원본만 읽음"
+}

@@ -33,7 +33,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "고친 프롬프트 비교하기",
       "start": "doubt"
     },
     "p2": {
@@ -45,19 +45,19 @@
       "start": "run_code"
     },
     "p4": {
-      "description": "고치고 다시 재기",
+      "description": "프롬프트 고치고 다시 재기",
       "start": "prompt_b"
     },
     "p5": {
-      "description": "프롬프트 인젝션",
+      "description": "리뷰에 숨긴 지시",
       "start": "inj_what"
     },
     "p6": {
-      "description": "비교와 한계",
+      "description": "평가와 방어의 한계",
       "start": "small_set"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "x_reply"
     },
     "intro": {

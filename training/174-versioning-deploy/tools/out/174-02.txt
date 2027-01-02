@@ -1,5 +1,5 @@
-설정: qwen3:4b-instruct-2507-q4_K_M a80c4f17acd5
-설치: qwen3:4b-instruct-2507-q4_K_M 7d17a4cf14ec
-멈춤: 이름은 같은데 모델 파일이 달라요. 평가를 다시 돌린 뒤 MODEL_ID를 바꿔요.
+설정: qwen3:4b-instruct-2507-q4_K_M 0edcdef34593
+설치: qwen3:4b-instruct-2507-q4_K_M 0edcdef34593
+확인: 평가했던 그 모델 파일이에요.
 $ echo $?
-1
+0

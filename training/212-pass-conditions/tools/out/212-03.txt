@@ -14,5 +14,8 @@ E         + 사람
 
 test_decide.py:19: AssertionError
 =========================== short test summary info ============================
-FAILED test_decide.py::test_limit[30-\uc811\uc218] - AssertionError: assert '...
-1 failed, 7 passed in 0.15s
+FAILED test_decide.py::test_limit[30-\uc811\uc218] - AssertionError: assert '사람' == '접수'
+  
+  - 접수
+  + 사람
+1 failed, 7 passed in 0.22s

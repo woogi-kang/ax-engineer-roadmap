@@ -6,7 +6,7 @@ from evaluators import label_match, polite_reply
 from review_graph import graph
 
 client = Client()
-NAME = "카페 리뷰 분류"
+NAME = "쇼핑몰 리뷰 분류"
 
 if not client.has_dataset(dataset_name=NAME):
     client.create_dataset(NAME)

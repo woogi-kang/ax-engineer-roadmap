@@ -1,18 +1,5 @@
-{
-  "items": [
-    {
-      "menu": "라떼",
-      "qty": 2,
-      "option": "얼음 적게"
-    },
-    {
-      "menu": "레몬 에이드",
-      "qty": 1,
-      "option": ""
-    }
-  ]
-}
+{ "items": [ { "product": "스프링노트", "qty": 2, "option": "줄 없음" }, { "product": "볼펜", "qty": 1 } ] }
 ---
-Order(items=[Item(menu='라떼', qty=2, option='얼음 적게'), Item(menu='레몬 에이드', qty=1, option='')])
+Order(items=[Item(product='스프링노트', qty=2, option='줄 없음'), Item(product='볼펜', qty=1, option='')])
 ---
-라떼 2
+스프링노트 2

@@ -36,7 +36,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "워크플로와 에이전트",
       "start": "agent_loop"
     },
     "p2": {
@@ -48,7 +48,7 @@
       "start": "route_code"
     },
     "p4": {
-      "description": "동시에 돌리기",
+      "description": "동시에 보내기",
       "start": "par_code"
     },
     "p5": {
@@ -56,11 +56,11 @@
       "start": "ef_code"
     },
     "p6": {
-      "description": "무엇을 고를까",
+      "description": "선택 기준",
       "start": "choose"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "x_jobs"
     },
     "intro": {

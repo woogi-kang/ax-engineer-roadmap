@@ -1,4 +1,4 @@
-{"items": [{"menu": "라떼", "qty": 30}]}
+{"items": [{"product": "스프링노트", "qty": 30}]}
 ---
 1 validation error for Order
 items.0.qty

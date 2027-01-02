@@ -1,0 +1,43 @@
+{
+  "files": [
+    "training/162-langgraph-state/README.md",
+    "training/162-langgraph-state/quiz.json",
+    "training/162-langgraph-state/practice.json",
+    "training/162-langgraph-state/tools/gen.py",
+    "training/162-langgraph-state/tools/gen_practice.py",
+    "training/162-langgraph-state/tools/gen_slides_extra.py",
+    "training/162-langgraph-state/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 787,
+  "fixed": 110,
+  "samples": [
+    {
+      "file": "training/162-langgraph-state/README.md",
+      "before": "상담원은 이 순서를 알고 있지만, 4강의 에이전트는 그렇지 않아요.",
+      "after": "상담원은 늘 이 순서대로 처리하지만, 4강의 에이전트에 맡기면 순서가 지켜진다는 보장이 없어요."
+    },
+    {
+      "file": "training/162-langgraph-state/README.md",
+      "before": "하지만 `label`로 불만 리뷰의 수를 집계하면 숫자가 실제와 달라져요.",
+      "after": "하지만 나중에 `label`로 나쁨 리뷰가 몇 건인지 세면 실제보다 적게 나와요."
+    },
+    {
+      "file": "training/162-langgraph-state/README.md",
+      "before": "그래프는 실행이 끝나면 상태를 버려요.",
+      "after": "그래프의 상태는 실행이 끝나면 사라져요."
+    },
+    {
+      "file": "training/162-langgraph-state/tools/gen.py",
+      "before": "그래프는 상태라는 딕셔너리를 노드에서 노드로 전달해요.",
+      "after": "그래프를 실행하면 상태라는 딕셔너리가 노드에서 노드로 전달돼요."
+    },
+    {
+      "file": "training/162-langgraph-state/quiz.json",
+      "before": "찾은 내용을 보고 다음에 검색할 것을 모델이 정하는 조사",
+      "after": "앞에서 찾은 내용에 따라 다음 검색어가 달라지는 자료 조사"
+    }
+  ]
+}

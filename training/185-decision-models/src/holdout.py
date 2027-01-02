@@ -1,4 +1,4 @@
-"""기준을 고른 문의와 안 고른 문의에서 점수가 얼마나 다른지 봐요. 모델은 부르지 않아요"""
+"""기준을 고를 때 쓴 문의와 쓰지 않은 문의의 점수를 비교해요. 모델은 실행하지 않아요"""
 import json
 import random
 
@@ -6,13 +6,13 @@ CUTS = [0.0, 0.6, 0.8, 0.9, 0.95]
 
 
 def score(rows, cut):
-    """기준 이상인 문의 수와 그중 맞힌 수"""
+    """확률이 기준 이상인 문의 수와 그중 맞힌 수를 세요"""
     kept = [row for row in rows if row["p"] >= cut]
     return len(kept), sum(row["model"] == row["answer"] for row in kept)
 
 
 def pick(rows, goal=0.9):
-    """맡긴 문의의 90% 이상을 맞히는 가장 낮은 기준"""
+    """모델에 맡긴 문의의 90% 이상을 맞히는 가장 낮은 기준을 찾아요"""
     for cut in CUTS:
         kept, right = score(rows, cut)
         if kept and right / kept >= goal:

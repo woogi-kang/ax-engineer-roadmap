@@ -1,4 +1,4 @@
-"""181강의 터미널 출력을 실제로 받아요. 결과는 tools/out/181-NN.txt에 담겨요. 실행: python3 tools/gen_responses.py"""
+"""181강의 터미널 출력을 실제로 받아요. 결과는 tools/out/181-NN.txt에 저장돼요. 실행: python3 tools/gen_responses.py"""
 import sys
 from pathlib import Path
 

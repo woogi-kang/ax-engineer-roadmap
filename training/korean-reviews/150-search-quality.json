@@ -1,0 +1,41 @@
+{
+  "files": [
+    "training/150-search-quality/README.md",
+    "training/150-search-quality/tools/gen.py",
+    "training/150-search-quality/practice.json",
+    "training/150-search-quality/quiz.json",
+    "training/150-search-quality/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 842,
+  "fixed": 126,
+  "samples": [
+    {
+      "file": "training/150-search-quality/README.md",
+      "before": "이름이 잘못 새겨진 상품을 다시 만들어 주는 기한을 확인하려고 상담원이 봇에 \"10일\"이라고만 입력했어요.",
+      "after": "이름이 잘못 새겨진 상품을 다시 만들어 주는 기한이 10일이 맞는지 확인하려고, 상담원이 봇에 \"10일\"이라고만 입력했어요."
+    },
+    {
+      "file": "training/150-search-quality/README.md",
+      "before": "글자 검색은 뜻을 몰라요.",
+      "after": "글자 검색으로는 뜻이 같은 말을 찾지 못해요."
+    },
+    {
+      "file": "training/150-search-quality/README.md",
+      "before": "RRF(Reciprocal Rank Fusion)는 값을 쓰지 않고 순위만 써요.",
+      "after": "RRF(Reciprocal Rank Fusion)로 섞을 때는 거리와 점수를 버리고 순위만 써요."
+    },
+    {
+      "file": "training/150-search-quality/tools/gen.py",
+      "before": "방향을 맞춰서 더하더라도 폭이 넓은 글자 점수가 결과를 거의 정해 버려요.",
+      "after": "방향을 맞춰서 더하더라도 차이가 큰 글자 점수에 따라 순서가 거의 정해져요."
+    },
+    {
+      "file": "training/150-search-quality/quiz.json",
+      "before": "상관없는 조각을 읽고 답을 지어내는 일을 막아요.",
+      "after": "상관없는 조각을 넘기지 않으니, 그 조각을 보고 답을 지어낼 일도 없어요."
+    }
+  ]
+}

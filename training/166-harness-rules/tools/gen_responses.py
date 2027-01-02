@@ -1,6 +1,6 @@
-"""166강 README의 출력 칸을 실제로 실행해서 만들어요.
+"""166강 README와 슬라이드의 출력을 실제로 실행해서 받아요.
 
-Ollama에 32K 대화 창 모델 qwen3-4b-32k를 만들어 두고(README 0절), Claude Code가 설치된 컴퓨터에서
+Ollama에 컨텍스트 창이 32K인 모델 qwen3-4b-32k를 만들어 두고(README 0절), Claude Code가 설치된 컴퓨터에서
 이 폴더 안에서 실행해요. Anthropic 계정이나 API 키는 쓰지 않아요.
 
     python3 tools/gen_responses.py
@@ -53,7 +53,7 @@ def claude(folder: Path, question: str, options: list[str]) -> str:
     done = subprocess.run(args, cwd=folder, env=ENV, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=1500)
     shown = subprocess.run([sys.executable, str(LESSON / "src" / "show_run.py")], input=done.stdout,
                            capture_output=True, text=True)
-    return shown.stdout.replace(str(folder), "~/cafe-app")  # 임시 폴더 경로를 읽기 쉬운 이름으로 바꿔요.
+    return shown.stdout.replace(str(folder), "~/shop-app")  # 임시 폴더 경로를 읽기 쉬운 이름으로 바꿔요.
 
 
 def save(case_id: str, text: str) -> None:
@@ -61,8 +61,8 @@ def save(case_id: str, text: str) -> None:
     print("저장", case_id, flush=True)
 
 
-big_rules = RULES + "\n## 메뉴 설명\n\n" + "\n".join(
-    f"- 메뉴 {n}번: 계절 한정 음료예요. 우유와 시럽 양을 손님이 고를 수 있어요." for n in range(1, 301)
+big_rules = RULES + "\n## 상품 설명\n\n" + "\n".join(
+    f"- 상품 {n}번: 계절 한정 노트예요. 표지와 속지 색을 고객이 고를 수 있어요." for n in range(1, 301)
 )
 
 CASES = {
@@ -76,7 +76,7 @@ CASES = {
     "166-08": lambda: claude(project("hello-big", {"CLAUDE.md": big_rules}), HELLO, ["--tools", ""]),
 }
 
-# python3 tools/gen_responses.py 166-02 처럼 번호를 주면 그 칸만 다시 받아요.
+# python3 tools/gen_responses.py 166-02 처럼 번호를 주면 하나만 다시 받아요.
 for case_id in sys.argv[1:] or CASES:
     save(case_id, CASES[case_id]())
 shutil.rmtree(WORK)

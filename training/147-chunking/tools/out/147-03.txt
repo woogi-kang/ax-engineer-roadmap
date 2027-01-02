@@ -1,12 +1,12 @@
-질문: 와이파이 비밀번호는 어디서 봐요?
+질문: 송장 번호는 어디서 봐요?
 == 파일 하나에 벡터 하나 ==
-  0.338  seats.md
-  0.179  points.md
-  0.177  hours.md
-  0.094  groups.md
-  0.074  refund.md
-  0.073  allergy.md
-== seats.md를 문단 셋으로 ==
-  0.490  seats.md 1: 2층 창가 자리에는 콘센트가 있어요. 와이파…
-  0.166  seats.md 2: 노트북 작업은 평일 오후 2시부터 5시까지 …
-  0.202  seats.md 3: 반려동물은 1층 테라스 자리에서만 함께하실 …
+  0.248  hours.md
+  0.226  shipping.md
+  0.222  groups.md
+  0.193  points.md
+  0.169  refund.md
+  0.144  allergy.md
+== shipping.md를 문단 셋으로 ==
+  0.336  shipping.md 1: 상품 금액이 30,000원 이상이면 배송비가…
+  0.147  shipping.md 2: 평일 오후 2시 전에 결제한 주문은 그날 출…
+  0.122  shipping.md 3: 편의점 택배는 상품 금액과 상관없이 배송비가…

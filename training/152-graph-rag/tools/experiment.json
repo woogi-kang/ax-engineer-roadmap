@@ -1,17 +1,41 @@
 {
   "page": 10,
-  "name": "같은 점을 CREATE로 두 번 만들면 몇 개가 될까?",
-  "why": "CREATE는 칠 때마다 새 점을 만들어요. MERGE는 같은 라벨과 속성의 점이 있으면 그 점을 써요.",
-  "labels": ["명령", "우유 점 수"],
-  "frames": [
-    ["CREATE 한 번", ["CREATE (:Practice {name: '우유'})", "1"], "점이 하나 생겨요."],
-    ["CREATE 두 번", ["CREATE (:Practice {name: '우유'})", "2"], "같은 이름이어도 새 점이 하나 더 생겨요."],
-    ["MERGE 두 번", ["MERGE (:Practice {name: '우유'})", "1"], "두 번째 MERGE는 있는 점을 찾아서 새로 만들지 않아요."]
+  "name": "같은 노드를 CREATE로 두 번 만들면 몇 개가 될까요?",
+  "why": "CREATE는 실행할 때마다 새 노드를 만들어요. MERGE는 라벨과 속성이 같은 노드가 있으면 그 노드를 쓰고, 없을 때만 만들어요.",
+  "labels": [
+    "명령",
+    "니켈 노드 수"
   ],
-  "ask": "CREATE (:Practice {name: '우유'});를 두 번 치고 이름이 우유인 Practice 점을 세면 몇 개일까요?",
+  "frames": [
+    [
+      "CREATE 한 번",
+      [
+        "CREATE (:Practice {name: '니켈'})",
+        "1"
+      ],
+      "노드가 하나 생겨요."
+    ],
+    [
+      "CREATE 두 번",
+      [
+        "CREATE (:Practice {name: '니켈'})",
+        "2"
+      ],
+      "이름이 같아도 새 노드가 하나 더 생겨요."
+    ],
+    [
+      "MERGE 두 번",
+      [
+        "MERGE (:Practice {name: '니켈'})",
+        "1"
+      ],
+      "두 번째 MERGE는 이미 있는 노드를 찾아서 새로 만들지 않아요."
+    ]
+  ],
+  "ask": "빈 그래프에서 CREATE (:Practice {name: '니켈'});를 두 번 실행했어요. 이름이 니켈인 Practice 노드는 몇 개일까요?",
   "answer": "2개",
   "wrong": "1개",
-  "hint": "CREATE가 이미 있는 점을 찾아보는지 떠올려 보세요.",
-  "try": "MATCH (n:Practice) DETACH DELETE n; 으로 앞의 점을 지우고, 같은 문장을 CREATE 대신 MERGE로 두 번 치면 몇 개일까요?",
-  "check": "1개예요. MERGE는 같은 라벨과 속성의 점이 있으면 새로 만들지 않아서, 사실을 넣을 때 우유 점이 하나로 남아요. 앞의 점을 지우지 않았다면 이미 있던 두 점이 그대로라 2개예요."
+  "hint": "CREATE가 같은 노드가 있는지 먼저 확인하는지 생각해 보세요.",
+  "try": "MATCH (n:Practice) DETACH DELETE n;으로 모두 지우고, 같은 문장을 MERGE로 바꿔 두 번 실행하면 몇 개일까요?",
+  "check": "1개예요. 문서에서 뽑은 사실을 MERGE로 저장하면 니켈이 여러 상품에서 나와도 노드가 하나예요. 앞의 노드를 지우지 않고 MERGE를 실행했다면, 이미 있던 두 노드를 그대로 써서 2개예요."
 }

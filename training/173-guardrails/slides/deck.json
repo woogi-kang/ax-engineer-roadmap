@@ -32,7 +32,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "다른 고객의 주문을 보여 준 챗봇",
       "start": "hook"
     },
     "p2": {
@@ -40,15 +40,15 @@
       "start": "guard_code"
     },
     "p3": {
-      "description": "패턴 거르기",
+      "description": "패턴으로 거르기",
       "start": "inj_code"
     },
     "p4": {
-      "description": "도구 권한",
+      "description": "도구에서 권한 확인하기",
       "start": "orders"
     },
     "p5": {
-      "description": "PIIMiddleware",
+      "description": "PIIMiddleware로 가리기",
       "start": "pii_code"
     },
     "intro": {

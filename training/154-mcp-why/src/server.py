@@ -1,16 +1,16 @@
 from mcp.server.mcpserver import MCPServer
 
-mcp = MCPServer("cafe")
+mcp = MCPServer("shop")
 
-PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000}
+PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000}
 
 
 @mcp.tool()
-def get_price(menu: str) -> str:
-    """메뉴 이름을 받아 가격을 알려 줘요."""
-    if menu not in PRICES:
-        return f"'{menu}'은(는) 메뉴에 없어요."
-    return f"{menu}은(는) {PRICES[menu]}원이에요."
+def get_price(product: str) -> str:
+    """상품 이름을 받아 가격을 알려 줘요."""
+    if product not in PRICES:
+        return f"'{product}'은(는) 상품 목록에 없어요."
+    return f"{product}은(는) {PRICES[product]}원이에요."
 
 
 if __name__ == "__main__":

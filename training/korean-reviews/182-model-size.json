@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/182-model-size/README.md",
+    "training/182-model-size/tools/gen.py",
+    "training/182-model-size/tools/practice.py",
+    "training/182-model-size/quiz.json",
+    "training/182-model-size/practice.json",
+    "training/182-model-size/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 957,
+  "fixed": 350,
+  "samples": [
+    {
+      "file": "training/182-model-size/README.md",
+      "before": "요약을 부탁했다면 첫 안건이 빠진 채 자연스러운 글이 나와서 알아채기 어려웠을 거예요.",
+      "after": "이름을 묻지 않고 요약을 맡겼다면, 1번 안건이 빠진 요약을 그대로 팀에 보냈을 수도 있어요."
+    },
+    {
+      "file": "training/182-model-size/README.md",
+      "before": "모델은 여러 층을 차례로 거치면서 계산하고, 층마다 토큰의 계산 결과를 키와 값이라는 두 종류의 숫자로 저장해요.",
+      "after": "모델은 비슷한 계산을 여러 단계로 이어서 하고, 이 단계 하나를 층이라고 해요. 층마다 나온 결과는 키(key)와 값(value)이라는 두 종류의 숫자로 저장해요."
+    },
+    {
+      "file": "training/182-model-size/README.md",
+      "before": "메모리는 앞의 30으로 계산해서 약 19.5GB이고, 라이브러리에 적힌 크기는 19GB예요.",
+      "after": "그래서 메모리를 계산할 때는 앞의 30에 0.65를 곱해요. 계산하면 약 19.5GB이고, Ollama 라이브러리에 적힌 파일 크기도 19GB예요."
+    },
+    {
+      "file": "training/182-model-size/tools/gen.py",
+      "before": "메모리는 30B로 계산하고, 속도는 그보다 작은 모델에 가깝다고 생각해요.",
+      "after": "그래서 메모리는 30B 모델처럼 많이 쓰고, 답은 같은 크기의 다른 모델보다 빨리 나와요."
+    },
+    {
+      "file": "training/182-model-size/quiz.json",
+      "before": "설치와는 관계없어요. 설정이 아직 적용되지 않았어요.",
+      "after": "설치에는 문제가 없어요. 바꾼 설정이 아직 적용되지 않았을 뿐이에요."
+    }
+  ]
+}

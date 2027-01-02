@@ -53,11 +53,11 @@
       "start": "cmp_code"
     },
     "p6": {
-      "description": "크기 정하기와 함정",
+      "description": "조각 크기 정하기",
       "start": "size_table"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "문서마다 다른 단위",
       "start": "x_units"
     },
     "intro": {

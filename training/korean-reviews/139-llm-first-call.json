@@ -1,0 +1,46 @@
+{
+  "files": [
+    "training/139-llm-first-call/README.md",
+    "training/139-llm-first-call/tools/gen.py",
+    "training/139-llm-first-call/tools/practice.py",
+    "training/139-llm-first-call/practice.json",
+    "training/139-llm-first-call/quiz.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 788,
+  "fixed": 109,
+  "samples": [
+    {
+      "file": "training/139-llm-first-call/README.md",
+      "before": "이번에 만드는 `ask.py`는 명령 한 번에 상품 세 개의 소개를 받아 오고, 질문마다 쓴 토큰과 걸린 시간을 출력해요.",
+      "after": "`ask.py`를 만들어 한 번 실행하면 상품 세 개의 소개가 차례로 나오고, 질문마다 토큰을 몇 개 썼고 몇 초가 걸렸는지도 함께 나와요."
+    },
+    {
+      "file": "training/139-llm-first-call/README.md",
+      "before": "`messages`는 말 하나를 딕셔너리 하나로 적은 리스트예요.",
+      "after": "`messages`에는 주고받은 말을 순서대로 담은 리스트를 넘겨요."
+    },
+    {
+      "file": "training/139-llm-first-call/README.md",
+      "before": "앞의 두 오류는 `ask()`가 안내 문장을 반환하게 했어요. 첫 상품에서 오류가 나도 나머지 상품까지 모두 물어봐요.",
+      "after": "앞의 두 오류가 나면 `ask()`는 안내 문장을 반환해요. 그래서 첫 상품에서 오류가 나도 프로그램이 멈추지 않고 나머지 상품까지 물어봐요."
+    },
+    {
+      "file": "training/139-llm-first-call/tools/gen.py",
+      "before": "토큰 수와 시간은 response에서 바로 꺼내고, 답만 message를 한 번 더 거쳐요.",
+      "after": "토큰 수와 시간은 response에서 바로 꺼내지만, 답을 꺼낼 때는 message를 먼저 적어요."
+    },
+    {
+      "file": "training/139-llm-first-call/tools/gen.py",
+      "before": "JSON의 model, messages, options가 파이썬에서는 함수의 인자가 됐고 값은 똑같아요.",
+      "after": "JSON에 적던 model, messages, options를 파이썬에서는 함수의 인자로 넘기고, 값은 똑같아요."
+    },
+    {
+      "file": "training/139-llm-first-call/quiz.json",
+      "before": "서버가 404로 응답하면 패키지가 오류를 내요.",
+      "after": "없는 모델이면 서버가 404로 응답하고, 이때 패키지에서 오류가 나요."
+    }
+  ]
+}

@@ -40,15 +40,15 @@
       "start": "hook"
     },
     "p2": {
-      "description": "사람에게 되묻기",
+      "description": "실행 전에 사람에게 묻기",
       "start": "ask_code"
     },
     "p3": {
-      "description": "모델과 MCP 잇기",
+      "description": "모델에 MCP 도구 연결하기",
       "start": "to_ollama"
     },
     "p4": {
-      "description": "숨은 지시",
+      "description": "도구 설명에 숨긴 지시",
       "start": "evil_code"
     },
     "p5": {
@@ -60,7 +60,7 @@
       "start": "oauth"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "회사에서 관리하기",
       "start": "x_list"
     },
     "intro": {

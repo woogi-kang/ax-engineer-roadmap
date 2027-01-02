@@ -42,15 +42,15 @@
       "start": "rag_before"
     },
     "p2": {
-      "description": "넣기",
+      "description": "저장하기",
       "start": "store_py"
     },
     "p3": {
-      "description": "표 열어 보기",
+      "description": "저장된 테이블 확인하기",
       "start": "d_table"
     },
     "p4": {
-      "description": "찾기",
+      "description": "검색하기",
       "start": "search"
     },
     "p5": {

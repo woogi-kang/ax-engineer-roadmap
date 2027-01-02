@@ -1,19 +1,19 @@
 from neo4j import GraphDatabase
 
 URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "cafe12345")
+AUTH = ("neo4j", "shop12345")
 
 QUERIES = {
-    "우유가 들어가거나 섞일 수 있는 메뉴": """
-        MATCH (m:Menu)-[r:CONTAINS|MAY_CONTAIN]->(:Ingredient {name: '우유'})
-        RETURN m.name AS menu, type(r) AS relation, r.source AS source
-        ORDER BY relation, menu""",
-    "우유 대신 바꿀 수 있는 메뉴": """
-        MATCH (alt:Ingredient)<-[s:CAN_SWAP]-(m:Menu)-[:CONTAINS]->(:Ingredient {name: '우유'})
-        RETURN m.name AS menu, alt.name AS swap, s.source AS source""",
-    "밀과 달걀이 모두 들어간 메뉴": """
-        MATCH (:Ingredient {name: '밀'})<-[:CONTAINS]-(m:Menu)-[:CONTAINS]->(:Ingredient {name: '달걀'})
-        RETURN m.name AS menu""",
+    "니켈이 들어가거나 묻을 수 있는 상품": """
+        MATCH (m:Product)-[r:CONTAINS|MAY_CONTAIN]->(:Material {name: '니켈'})
+        RETURN m.name AS product, type(r) AS relation, r.source AS source
+        ORDER BY relation, product""",
+    "니켈 대신 바꿀 수 있는 상품": """
+        MATCH (alt:Material)<-[s:CAN_SWAP]-(m:Product)-[:CONTAINS]->(:Material {name: '니켈'})
+        RETURN m.name AS product, alt.name AS swap, s.source AS source""",
+    "천연고무와 향료가 모두 들어간 상품": """
+        MATCH (:Material {name: '천연고무'})<-[:CONTAINS]-(m:Product)-[:CONTAINS]->(:Material {name: '향료'})
+        RETURN m.name AS product""",
 }
 
 with GraphDatabase.driver(URI, auth=AUTH) as driver:

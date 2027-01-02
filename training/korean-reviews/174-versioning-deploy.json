@@ -1,0 +1,41 @@
+{
+  "files": [
+    "training/174-versioning-deploy/README.md",
+    "training/174-versioning-deploy/tools/gen.py",
+    "training/174-versioning-deploy/practice.json",
+    "training/174-versioning-deploy/quiz.json",
+    "training/174-versioning-deploy/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 739,
+  "fixed": 113,
+  "samples": [
+    {
+      "file": "training/174-versioning-deploy/README.md",
+      "before": "새 프롬프트에 문제가 있을 때 두 방법을 비교하면 차이가 커요.",
+      "after": "새 프롬프트에 문제가 있으면, 어떻게 배포했는지에 따라 문제를 겪는 고객의 수와 되돌리는 방법이 달라져요."
+    },
+    {
+      "file": "training/174-versioning-deploy/README.md",
+      "before": "이 세 가지만 처리하면 코드의 실수는 대비책으로 넘어가지 않고 그대로 오류가 나요.",
+      "after": "`except`에는 이 세 가지만 적어요. 그래야 코드를 잘못 써서 난 오류가 모델 장애처럼 넘어가지 않아요."
+    },
+    {
+      "file": "training/174-versioning-deploy/README.md",
+      "before": "| 50 | 6명, 5개 맞힘 | 4명, 4개 맞힘 | C-003 |",
+      "after": "| 50 | 6명 가운데 5명의 리뷰를 맞힘 | 4명의 리뷰를 모두 맞힘 | C-003 |"
+    },
+    {
+      "file": "training/174-versioning-deploy/tools/gen.py",
+      "before": "이 과목에서 만든 것을 요청이 지나가는 순서로 놓았어요.",
+      "after": "이 과목에서 만든 것을 요청이 지나가는 순서대로 이어 봤어요."
+    },
+    {
+      "file": "training/174-versioning-deploy/quiz.json",
+      "before": "첫 번째 모델의 문제는 그대로예요. 답의 품질이나 비용이 달라진 것도 놓쳐요.",
+      "after": "모델을 추가해도 첫 번째 모델은 계속 실패해요. 그사이 답의 품질이나 비용이 달라진 것도 모르고 지나가요."
+    }
+  ]
+}

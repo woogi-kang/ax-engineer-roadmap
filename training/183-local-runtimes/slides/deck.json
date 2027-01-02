@@ -40,11 +40,11 @@
       "start": "dontknow"
     },
     "p2": {
-      "description": "가게용 이름 만들기",
+      "description": "쇼핑몰용 모델 만들기",
       "start": "modelfile"
     },
     "p3": {
-      "description": "주소로 묻기",
+      "description": "API로 질문하기",
       "start": "askjson"
     },
     "p4": {
@@ -52,11 +52,11 @@
       "start": "tools"
     },
     "p5": {
-      "description": "오류와 함정",
+      "description": "오류와 틀린 답",
       "start": "stale"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "j_change"
     },
     "intro": {

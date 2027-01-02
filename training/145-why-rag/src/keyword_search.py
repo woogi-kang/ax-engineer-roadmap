@@ -1,6 +1,6 @@
 from common import load_manual
 
-QUESTIONS = ["생일인 달에 할인이 있나요?", "아기랑 가려는데 유모차 끌고 들어가도 돼요?", "애기 데리고 가도 되나요?"]
+QUESTIONS = ["생일인 달에 할인이 있나요?", "섬 지역인데 배송비가 더 붙어요?", "울릉도까지 배달되나요?"]
 
 manual = load_manual()
 

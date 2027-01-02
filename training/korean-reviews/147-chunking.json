@@ -1,0 +1,43 @@
+{
+  "files": [
+    "training/147-chunking/README.md",
+    "training/147-chunking/tools/gen.py",
+    "training/147-chunking/practice.json",
+    "training/147-chunking/quiz.json",
+    "training/147-chunking/tools/experiment.json",
+    "training/147-chunking/tools/gen_slides_extra.py"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 754,
+  "fixed": 198,
+  "samples": [
+    {
+      "file": "training/147-chunking/README.md",
+      "before": "검색해서 모델에게 보낼 수 있는 크기로 문서를 나눈 글 하나를 조각 또는 청크(chunk)라고 해요.",
+      "after": "문서는 검색해서 모델에게 보내기 좋은 크기로 미리 나눠 둬요. 이렇게 나눈 글 하나를 조각 또는 청크(chunk)라고 해요."
+    },
+    {
+      "file": "training/147-chunking/README.md",
+      "before": "자르는 자리가 문장의 끝인지 보지 않아서,",
+      "after": "문장이 어디서 끝나는지는 보지 않고 글자 수만 세기 때문에,"
+    },
+    {
+      "file": "training/147-chunking/README.md",
+      "before": "파일마다 벡터를 만들었을 때의 1등, 안내 세 가지가 섞인 벡터",
+      "after": "파일 하나를 벡터 하나로 만들면 답이 없는 파일이 1등으로 나오는 이유"
+    },
+    {
+      "file": "training/147-chunking/tools/gen.py",
+      "before": "지시를 잘 따른 답이지만 고객은 원하는 정보를 얻지 못했어요.",
+      "after": "지시대로 답했지만 고객은 원하는 정보를 얻지 못했어요."
+    },
+    {
+      "file": "training/147-chunking/quiz.json",
+      "before": "행이 몇 개인지 알아도 4,500이 가격인지 무게인지는 알 수 없어요.",
+      "after": "행이 몇 개인지 알아도 4,500이 가격인지 재고인지는 알 수 없어요."
+    }
+  ],
+  "skipped": "tools/gen_responses.py의 주석"
+}

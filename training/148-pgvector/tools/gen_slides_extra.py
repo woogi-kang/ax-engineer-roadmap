@@ -1,10 +1,10 @@
-"""148강 슬라이드에만 쓰는 출력을 실제로 받아요. README 출력 칸(gen_responses.py)과 따로예요.
-store.py가 만든 chunks 표를 읽기만 해요. 표를 만들거나 고치지 않아요.
+"""148강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣는 출력(gen_responses.py)과 따로예요.
+store.py가 만든 chunks 테이블을 읽기만 해요. 테이블을 만들거나 고치지 않아요.
 
     uv run --with ollama --with "psycopg[binary]" --with pgvector tools/gen_slides_extra.py
 
     148-10  psql의 \\d chunks와 앞 네 줄 (content는 앞 18글자, embedding은 vector_dims로)
-    148-11  와이파이 질문의 거리(<=>)와 1 - 거리 (2강·3강의 코사인 유사도와 맞춰 보기)
+    148-11  송장 번호 질문의 거리(<=>)와 1 - 거리 (2강·3강의 코사인 유사도와 맞춰 보기)
     148-12  enable_seqscan을 그대로 둔 EXPLAIN (줄이 18개일 때 PostgreSQL이 고르는 방법)
     148-13  docker ps로 본 vdb 컨테이너 (이름, 이미지, 포트)
 
@@ -22,7 +22,7 @@ from pgvector.psycopg import register_vector
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
-DSN = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DSN = "postgresql://postgres:shop1234@localhost:5432/postgres"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 
 
@@ -44,7 +44,7 @@ if not (OUT / "148-10.txt").exists():
     save("148-10", psql("\\d chunks\nSELECT id, source, no, left(content, 18) AS content, vector_dims(embedding) AS dims FROM chunks ORDER BY id LIMIT 4;"))
 
 if not (OUT / "148-11.txt").exists() or not (OUT / "148-12.txt").exists():
-    question = "와이파이 비밀번호는 어디서 봐요?"
+    question = "송장 번호는 어디서 봐요?"
     q = Vector(ollama.embed(model=EMBED_MODEL, input=question).embeddings[0])
     with psycopg.connect(DSN) as conn:
         register_vector(conn)

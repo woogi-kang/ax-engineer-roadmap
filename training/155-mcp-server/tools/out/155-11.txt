@@ -1,14 +1,14 @@
-Added stdio MCP server cafe with command: uv run cafe_server.py to project config
-File modified: ~/cafe-mcp/.mcp.json
+Added stdio MCP server shop with command: uv run shop_server.py to project config
+File modified: ~/shop-mcp/.mcp.json
 
 {
   "mcpServers": {
-    "cafe": {
+    "shop": {
       "type": "stdio",
       "command": "uv",
       "args": [
         "run",
-        "cafe_server.py"
+        "shop_server.py"
       ],
       "env": {}
     }
@@ -17,4 +17,4 @@ File modified: ~/cafe-mcp/.mcp.json
 
 Checking MCP server health…
 
-cafe: uv run cafe_server.py - ⏸ Pending approval (run `claude` here and approve when asked)
+shop: uv run shop_server.py - ⏸ Pending approval (run `claude` here and approve when asked)

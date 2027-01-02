@@ -40,11 +40,11 @@
       "start": "hook"
     },
     "p2": {
-      "description": "그냥 묻기",
+      "description": "질문만 보내기",
       "start": "ask_code"
     },
     "p3": {
-      "description": "통째로 붙이기",
+      "description": "모두 넣기",
       "start": "manual"
     },
     "p4": {
@@ -52,7 +52,7 @@
       "start": "kw_code"
     },
     "p5": {
-      "description": "RAG 큰 그림",
+      "description": "RAG의 구조",
       "start": "rag_big"
     },
     "p6": {
@@ -60,7 +60,7 @@
       "start": "compare"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "회사에서 쓰기",
       "start": "x_cases"
     },
     "intro": {

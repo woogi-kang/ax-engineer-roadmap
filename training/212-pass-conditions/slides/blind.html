@@ -1,6 +1,6 @@
 <section id="blind" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 테스트로 옮기기</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">주문 글 36개에 없던 두 경우라 점수에 안 보였어요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">주문 글 36개에는 이 두 경우가 한 건도 없었어요</h2>
 <p style="position:absolute;left:102px;top:746px;width:120px;word-break:keep-all;text-align:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">1</p>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:133px;top:662px;width:58px;height:58px;box-sizing:border-box;border-radius:29.0px;background:#B26A00;display:flex;flex-direction:column;align-items:center;justify-content:center"></div>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:133px;top:594px;width:58px;height:58px;box-sizing:border-box;border-radius:29.0px;background:#B26A00;display:flex;flex-direction:column;align-items:center;justify-content:center"></div>
@@ -49,9 +49,9 @@
 <div data-build-in="fade order 3" style="position:absolute;left:1429px;top:644px;width:391px;height:158px;box-sizing:border-box;border:4px solid #5A3BB8;border-radius:16px"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1429px;top:516px;width:390.76923076923083px;word-break:keep-all;text-align:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:700;line-height:1.4;color:#5A3BB8">30개가 넘은 세 건은</p>
 <p data-build-in="fade order 3" style="position:absolute;left:1429px;top:560px;width:390.76923076923083px;word-break:keep-all;text-align:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#5A3BB8">모두 시각이 있어요</p>
-<p style="position:absolute;left:96px;top:206px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:700;line-height:1.4;color:#B26A00">동그라미 하나가 손님 글 하나</p>
+<p style="position:absolute;left:96px;top:206px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:700;line-height:1.4;color:#B26A00">동그라미 하나가 고객 글 하나</p>
 <p style="position:absolute;left:96px;top:252px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:400;line-height:1.4;color:#4A5262">개수가 없는 글과 변경, 취소, 불만 8개는 뺐어요</p>
 <p style="position:absolute;left:96px;top:798px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:400;line-height:1.4;color:#4A5262">주문 개수를 합친 값</p>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:876px;width:1728px;font-size:34px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">점수는 받은 글에서만 재요. 조건은 규칙에서 시작해 일부러 경계를 찔러요.</p>
-<aside>2강에서 이 방법은 연습 글 24개 중 23개, 새 글 12개 중 11개를 맞혔어요. 왜 두 잘못이 안 보였는지 글 36개를 주문 개수로 줄 세워 봤어요. 딱 30개짜리 글이 하나도 없어요. 30개가 넘는 글은 40개, 45개, 60개 세 건인데 셋 다 시각이 적혀 있었어요. 틀릴 기회가 없어서 점수가 그대로 높게 나왔어요. 점수는 모델까지 이은 전체가 받은 글에서 얼마나 맞는지를 재요. 통과 조건은 매니저의 규칙에서 시작해 답이 바뀌는 자리를 일부러 넣어 봐요. 개수는 messages.py의 글을 사람이 읽고 더한 값이에요.</aside>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:876px;width:1728px;font-size:34px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">점수는 준비한 글에서만 재요. 통과 조건은 규칙에서 시작해 경계를 일부러 넣어 봐요.</p>
+<aside>2강에서 이 방법은 연습 글 24개 가운데 23개, 새 글 12개 가운데 9개를 맞혔어요. 틀린 네 개에도 오늘 찾은 두 잘못은 없었어요. 이유를 알아보려고 글 36개를 주문 개수로 나눠 봤어요. 딱 30개짜리 글은 하나도 없어요. 30개가 넘는 글은 40개, 45개, 60개 세 건인데, 셋 다 시각이 적혀 있었어요. 점수는 준비한 글에서 얼마나 맞는지를 재니, 준비하지 않은 경우는 알려 주지 않아요. 통과 조건은 담당자의 규칙에서 시작해 판정이 바뀌는 값을 일부러 넣어 봐요. 개수는 messages.py의 글을 사람이 읽고 더한 값이에요.</aside>
 </section>

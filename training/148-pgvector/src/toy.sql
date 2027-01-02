@@ -1,4 +1,4 @@
--- 3차원 연습 벡터로 pgvector를 먼저 손에 익혀요.
+-- 숫자 세 개짜리 벡터로 pgvector를 먼저 연습해요.
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE toy (
@@ -8,9 +8,9 @@ CREATE TABLE toy (
 );
 
 INSERT INTO toy (name, v) VALUES
-    ('라떼',     '[0.9, 0.1, 0.0]'),
-    ('카페라떼', '[0.85, 0.15, 0.05]'),
-    ('주차',     '[0.0, 0.2, 0.9]');
+    ('노트',       '[0.9, 0.1, 0.0]'),
+    ('스프링노트', '[0.85, 0.15, 0.05]'),
+    ('휴무',       '[0.0, 0.2, 0.9]');
 
 SELECT name, v <=> '[0.88, 0.12, 0.02]' AS distance
 FROM toy

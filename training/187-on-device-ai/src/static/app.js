@@ -10,7 +10,7 @@ const SHAPE = {
   required: ["label"],
 };
 
-// 확인할 때와 모델을 부를 때 같은 조건을 넘겨요
+// 확인할 때와 모델을 쓸 때 같은 옵션을 넘겨요
 const OPTIONS = {
   expectedInputs: [{ type: "text", languages: ["ko"] }],
   expectedOutputs: [{ type: "text", languages: ["ko"] }],

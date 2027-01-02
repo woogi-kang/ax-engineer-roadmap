@@ -1,9 +1,9 @@
-"""tools/out의 실제 결과를 결과 파일(data/runs)로 옮기고, src/runs.py를 돌린 출력을 받아요. 모델은 부르지 않아요.
+"""tools/out의 실제 결과를 결과 파일(data/runs)로 옮기고, src/runs.py를 돌린 출력을 받아요. 모델은 호출하지 않아요.
 
-    python3 tools/gen_runs.py
+    uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic tools/gen_runs.py
 
 151-02(고치기 전)와 151-03(고친 뒤)을 data/runs/before.json, after.json으로 옮겨요. eval_answer.py가 남기는 모양과 같아요.
-runs.py의 출력은 tools/out/151-06.txt에 저장해요.
+runs.py의 출력은 tools/out/151-06.txt에 저장해요. runs.py가 rag.py를 가져와서 패키지는 필요하지만 모델과 데이터베이스는 쓰지 않아요.
 """
 
 import json

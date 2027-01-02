@@ -1,4 +1,4 @@
-"""163강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""163강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
 RAG 4강의 vdb 컨테이너를 켜고 이 폴더에서 실행해요.
 
@@ -6,7 +6,7 @@ RAG 4강의 vdb 컨테이너를 켜고 이 폴더에서 실행해요.
 
 결과는 tools/out/163-07.txt~163-13.txt에 저장돼요. 기존 163-01~06과 review-42 기록은 건드리지 않아요.
 
-- 163-07 멈춘 결과의 __interrupt__를 그대로 찍기 (모델 1번)
+- 163-07 멈춘 결과의 __interrupt__를 그대로 출력하기 (모델 1번)
 - 163-08 같은 대화의 get_state()로 본 저장된 값과 다음 노드
 - 163-09 새 프로그램에서 메모리 체크포인터로 같은 thread_id를 찾기 (비어 있어요)
 - 163-10 멈춘 적 없는 thread_id로 이어 가기 (모델 없이 KeyError)
@@ -14,7 +14,7 @@ RAG 4강의 vdb 컨테이너를 켜고 이 폴더에서 실행해요.
 - 163-12 실제 상황: 환불 요청 세 건을 멈춰 두는 프로그램 (모델 없이)
 - 163-13 실제 상황: 다른 프로그램이 대기 중인 환불을 찾아 하나만 승인 (모델 없이)
 
-환불 예제는 refund-1~3 thread_id만 쓰고, 시작할 때와 끝날 때 그 기록만 지워요. 표 구조와 review-42 기록은 그대로예요.
+환불 예제는 refund-1~3 thread_id만 쓰고, 시작할 때와 끝날 때 그 기록만 지워요. 테이블 구조와 review-42 기록은 그대로예요.
 """
 
 import subprocess
@@ -31,7 +31,7 @@ from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.checkpoint.postgres import PostgresSaver  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
-DB = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DB = "postgresql://postgres:shop1234@localhost:5432/postgres"
 
 
 def need(case_id: str) -> bool:
@@ -74,7 +74,7 @@ def main() -> None:
     if need("163-07") or need("163-08"):
         graph = build(InMemorySaver())
         config = {"configurable": {"thread_id": "review-1"}}
-        result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)
+        result = graph.invoke({"review": "주문하고 일주일을 기다렸어요."}, config)
         save("163-07", repr(result["__interrupt__"]))
         saved = graph.get_state(config)
         save("163-08", f"values: {saved.values}\nnext: {saved.next}")
@@ -94,7 +94,7 @@ def main() -> None:
     # 163-11: DB에 닿지 않을 때 (5433번에는 아무 서버도 없어요)
     if need("163-11"):
         try:
-            with PostgresSaver.from_conn_string("postgresql://postgres:cafe1234@localhost:5433/postgres") as saver:
+            with PostgresSaver.from_conn_string("postgresql://postgres:shop1234@localhost:5433/postgres") as saver:
                 saver.setup()
         except Exception as error:  # noqa: BLE001
             save("163-11", last_lines(error))
@@ -104,7 +104,7 @@ def main() -> None:
         clear_refunds()
         save("163-12", program("refund_start.py"))
         save("163-13", program("refund_inbox.py"))
-        clear_refunds()  # 163-06의 표 출력(gen_responses.py)이 늘 review-42 한 줄로 나오게 지워 둬요.
+        clear_refunds()  # 163-06의 테이블 출력(gen_responses.py)이 늘 review-42 한 줄로 나오게 지워 둬요.
 
 
 if __name__ == "__main__":

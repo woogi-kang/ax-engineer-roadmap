@@ -2,7 +2,7 @@
   "type": "function",
   "function": {
     "name": "get_hours",
-    "description": "요일 종류를 받아 영업시간을 알려 줘요.",
+    "description": "요일 종류를 받아 수령 창구 운영 시간을 알려 줘요.",
     "parameters": {
       "type": "object",
       "required": [

@@ -1,11 +1,11 @@
-A cup of latte typically costs between $2 and $5, depending on the location and establishment.
+One spiral notebook typically costs around $3 to $10, depending on the brand, size, and number of pages.
 
-  total duration:       2.437250096s
-load duration:        657.48µs
-prompt eval count:    22 token(s)
+   total duration:       1.865158292s
+load duration:        733.459µs
+prompt eval count:    20 token(s)
 prompt eval cached:   3 token(s)
-prompt eval duration: 262.579999ms
-prompt eval rate:     72.36 tokens/s
-eval count:           22 token(s)
-eval duration:        2.168079s
-eval rate:            10.15 tokens/s
+prompt eval duration: 367.577ms
+prompt eval rate:     46.25 tokens/s
+eval count:           26 token(s)
+eval duration:        1.491891s
+eval rate:            17.43 tokens/s

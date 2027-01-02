@@ -1,8 +1,8 @@
-"""145강 슬라이드에만 쓰는 출력을 실제로 받아요. README 응답 칸(gen_responses.py)과 따로예요.
+"""145강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣을 결과(gen_responses.py)와 따로예요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-    145-03  영업시간 질문: 그냥 묻기와 매뉴얼 통째로 붙이기 (src/common.py의 ask())
+    145-03  운영 시간 질문: 그냥 묻기와 매뉴얼 통째로 붙이기 (src/common.py의 ask())
     145-04  낱말 검색 1등 파일(points.md) 하나만 붙여 묻기
     145-05  매뉴얼 여섯 파일을 열 벌 이어 붙여 묻기 (컨텍스트 창 4096을 넘길 때)
     145-06  낱말 검색 파일을 keyword.py로 지었을 때의 ImportError (/tmp/rag에서 실행, uv run src/keyword.py와 같은 출력)
@@ -41,7 +41,7 @@ everything = "\n\n".join(manual.values())
 
 
 def stuffed(text: str, q: str) -> str:
-    return f"""아래 매뉴얼만 보고 손님 질문에 답해 주세요. 매뉴얼에 없으면 모른다고 답해요.
+    return f"""아래 매뉴얼만 보고 고객 질문에 답해 주세요. 매뉴얼에 없으면 모른다고 답해요.
 
 <manual>
 {text}
@@ -52,7 +52,7 @@ def stuffed(text: str, q: str) -> str:
 
 HQ = "평일에는 몇 시부터 몇 시까지 문을 열어요?"
 if not (OUT / "145-03.txt").exists():
-    a1, t1 = ask(f"우리 카페 손님 질문에 답해 주세요.\n질문: {HQ}")
+    a1, t1 = ask(f"우리 문구 고객 질문에 답해 주세요.\n질문: {HQ}")
     a2, t2 = ask(stuffed(everything, HQ))
     save("145-03", "# 그냥 묻기\n" + block(HQ, a1, t1) + "\n# 통째로 붙이기\n" + block(HQ, a2, t2))
 
@@ -72,7 +72,7 @@ if not (OUT / "145-05.txt").exists():
     except ollama.ResponseError as err:
         save("145-05", head + f"ollama._types.ResponseError: {err.error} (status code: {err.status_code})")
 
-# 145-06  파일 이름을 keyword.py로 지었을 때 (모델을 부르지 않아요). /tmp/rag에 src와 data를 복사해 실행해요.
+# 145-06  파일 이름을 keyword.py로 지었을 때 (모델을 호출하지 않아요). /tmp/rag에 src와 data를 복사해 실행해요.
 if not (OUT / "145-06.txt").exists():
     import shutil
     import subprocess

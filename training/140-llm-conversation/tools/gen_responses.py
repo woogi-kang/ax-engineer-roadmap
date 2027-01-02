@@ -1,4 +1,4 @@
-"""140강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""140강 README에 싣는 모델의 답을 실제로 실행해서 받아요.
 
     uv run --with ollama tools/gen_responses.py
 
@@ -43,5 +43,7 @@ try:
                                'history = [{"role": "system", "content": SYSTEM}]',
                                'history = [{"role": "system", "content": ""}]'))
     save("140-04", run_variant(work, "chat.py", "KEEP = 6", "KEEP = 2"))
+    # 140-02와 같은 코드를 한 번 더 실행해요. temperature 0이어도 답이 달라지는지 봐요.
+    save("140-10", run_variant(work, "chat.py"))
 finally:
     shutil.rmtree(work)
