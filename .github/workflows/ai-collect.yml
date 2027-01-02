@@ -1,0 +1,12 @@
+name: AI 결과 모으기
+on: {push: {branches: [sample/ai-collect]}}
+permissions: {contents: write, actions: read}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: {path: out, run-id: "53323942487", github-token: "${{ github.token }}"}
+      - run: |
+          git init -q -b sample/ai-out . && git add -f out && git -c user.name=bot -c user.email=noreply@anthropic.com commit -qm "out 53323942487 $(date +%s)"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/sample/ai-out
