@@ -2,7 +2,7 @@ import random
 
 
 def chance(more, less, tries=100_000):
-    """실력이 같은 두 모델이 우연히 more 대 less 이상으로 벌어질 비율"""
+    """정확도가 같은 두 모델이 우연히 more 대 less 이상으로 벌어지는 비율"""
     rng = random.Random(7)
     total, hits = more + less, 0
     for _ in range(tries):

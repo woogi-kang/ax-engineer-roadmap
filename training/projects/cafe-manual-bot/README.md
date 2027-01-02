@@ -64,7 +64,7 @@ X 유약만 따로 살 수 있어요? | 네, 유약은 한 병에 8,000원이에
   `No such container`가 나오면 RAG 4강과 같은 명령으로 새로 만들어요. `docker logs --tail 3 vdb`에 `ready to accept connections`가 보일 때 다음으로 가요. `port is already allocated`가 나오면 5432번을 쓰는 다른 컨테이너(`my-pg` 등)를 `docker stop my-pg`로 끄고, `docker rm vdb` 뒤에 다시 쳐요.
 
   ```bash
-  docker run -d --name vdb -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v vdb-data:/var/lib/postgresql pgvector/pgvector:pg18
+  docker run -d --name vdb -e POSTGRES_PASSWORD=shop1234 -p 5432:5432 -v vdb-data:/var/lib/postgresql pgvector/pgvector:pg18
   ```
 
 - 데이터베이스: 이 프로젝트만 쓰는 `manual_bot`을 만들어요. RAG 강의에서 만든 `chunks` 표와 이름이 같아서, 따로 두지 않으면 `store.py`가 강의에서 저장한 표를 지워요. `CREATE DATABASE`가 찍히면 돼요.
@@ -389,7 +389,7 @@ RAG 1강의 `[w for w in words if w in text]`가 조각에 든 낱말 리스트�
 
 `function word_similarity(unknown, text) does not exist`가 나오면 1번을 빠뜨렸거나 `store.py`를 다시 돌리지 않은 거예요.
 
-질문을 통째로 넣으면 "얼마예요"처럼 매뉴얼에 없는 글자까지 함께 재서 점수가 낮아져요. RAG 6강에서 잘 찾던 질문은 "스콘", "2만 원"처럼 짧았어요. 그래서 낱말로 나눠 재요. 나눴는데도 택배비 질문이 `(없음)`이면 `pick_words()`가 조각에 없는 낱말까지 버렸는지 봐요.
+질문을 통째로 넣으면 "얼마예요"처럼 매뉴얼에 없는 글자까지 함께 재서 점수가 낮아져요. RAG 6강에서 잘 찾던 질문은 "지우개", "2만 원"처럼 짧았어요. 그래서 낱말로 나눠 재요. 나눴는데도 택배비 질문이 `(없음)`이면 `pick_words()`가 조각에 없는 낱말까지 버렸는지 봐요.
 
 낱말마다 찾은 결과를 `result_lists`에 `append`로 모으면 리스트 안에 리스트가 들어 있는 모양이 돼요. `rrf(*result_lists)`처럼 별표를 붙이면 안에 든 리스트를 하나씩 풀어서 넘겨요.
 

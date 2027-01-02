@@ -34,31 +34,31 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "JSON을 읽지 못한 코드",
       "start": "plain"
     },
     "p2": {
-      "description": "모양 정하기",
+      "description": "주문 형식 정하기",
       "start": "model_cls"
     },
     "p3": {
-      "description": "Ollama에 넘기기",
+      "description": "Ollama에 형식 넘기기",
       "start": "schema"
     },
     "p4": {
-      "description": "검사하기",
+      "description": "받은 답 검사하기",
       "start": "validate"
     },
     "p5": {
-      "description": "다시 묻기",
+      "description": "실패하면 다시 묻기",
       "start": "retry_code"
     },
     "p6": {
-      "description": "비교와 함정",
+      "description": "검사를 통과한 틀린 답",
       "start": "vs141"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "x_total"
     },
     "intro": {

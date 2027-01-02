@@ -50,15 +50,15 @@
       "start": "tool_error"
     },
     "p5": {
-      "description": "Inspector로 불러 보기",
+      "description": "Inspector로 시험하기",
       "start": "inspector_cli"
     },
     "p6": {
-      "description": "Claude Code에 붙이기",
+      "description": "Claude Code에 등록하기",
       "start": "mcp_add"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "x_path"
     },
     "intro": {

@@ -2,7 +2,7 @@ import psycopg
 
 from chunks import SPLIT, all_chunks
 
-DSN = "postgresql://postgres:cafe1234@localhost:5432/manual_bot"
+DSN = "postgresql://postgres:shop1234@localhost:5432/manual_bot"
 
 chunks = all_chunks(SPLIT)
 print("조각 수:", len(chunks))

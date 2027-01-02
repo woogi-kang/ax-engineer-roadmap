@@ -3,7 +3,7 @@ from langgraph.types import Command
 
 from reply_graph import build
 
-DB = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DB = "postgresql://postgres:shop1234@localhost:5432/postgres"
 config = {"configurable": {"thread_id": "review-42"}}
 
 with PostgresSaver.from_conn_string(DB) as saver:

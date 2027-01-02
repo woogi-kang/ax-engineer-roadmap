@@ -1,12 +1,12 @@
-"""171강 슬라이드에만 쓰는 출력을 실제로 받아요(README 응답 칸과 따로).
+"""171강 슬라이드에만 쓰는 출력을 실제로 받아요(README의 출력과 따로).
 
 이 폴더에서 실행해요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-171-03: try/except 없이 받지 않은 모델(qwen3:14b)을 부르고 그 뒤에 기록을 남기는 짧은 파일(NO_TRY)을 빈 임시 폴더에서
+171-03: try/except 없이 받지 않은 모델(qwen3:14b)을 호출하고 그 뒤에 기록을 남기는 짧은 파일(NO_TRY)을 빈 임시 폴더에서
 돌려요. 프로그램이 오류로 멈춰서 기록 파일이 생기지 않는 것을 보여 줘요. 트레이스백은 끝 두 줄만 남겨요.
-결과는 tools/out/171-03.txt에만 저장해요. README 응답 칸(171-01, 02)은 건드리지 않아요.
+결과는 tools/out/171-03.txt에만 저장해요. README의 출력(171-01, 02)은 건드리지 않아요.
 """
 
 import shutil
@@ -21,7 +21,7 @@ NO_TRY = '''import json
 
 import ollama
 
-record = {"request_id": "75cc7de0", "model": "qwen3:14b"}
+record = {"request_id": "54639cf9", "model": "qwen3:14b"}
 response = ollama.chat(model="qwen3:14b", messages=[{"role": "user", "content": "생일인 달에 할인이 있나요?"}])
 record["status"] = "ok"
 

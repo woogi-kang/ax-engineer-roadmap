@@ -3,10 +3,10 @@ from datetime import date, timedelta
 
 from extract import Order
 
-LIMIT = 30  # 매니저가 혼자 정하는 개수
-CAKE_DAYS = 2  # 케이크는 이틀 전까지
-DELIVERY_ENDS = date(2026, 3, 16)  # 이날부터 배달을 하지 않아요
-NO_DELIVERY = "배달 안 함"
+LIMIT = 30  # 담당자가 혼자 정하는 개수
+STAMP_DAYS = 2  # 스탬프는 이름을 새겨야 해서 이틀 전까지
+DELIVERY_ENDS = date(2026, 3, 16)  # 이날부터 퀵을 보내지 않아요
+NO_DELIVERY = "퀵 안 보냄"
 WEEKDAYS = "월화수목금토일"
 
 
@@ -35,10 +35,10 @@ def to_date(text: str, today: date) -> date | None:
 
 
 def missing(order: Order, today: date) -> list[str]:
-    """접수에 꼭 필요한데 빠진 것의 이름이에요."""
+    """접수할 때 꼭 필요한데 글에 없는 항목이에요."""
     lost = []
     if not order.items or any(item.qty == 0 for item in order.items):
-        lost.append("메뉴와 개수")
+        lost.append("상품과 개수")
     if to_date(order.day, today) is None:
         lost.append("날짜")
     if order.time == "없음":
@@ -49,20 +49,20 @@ def missing(order: Order, today: date) -> list[str]:
 
 
 def decide(order: Order, today: date) -> tuple[str, str]:
-    """판정과 까닭을 돌려줘요."""
+    """판정과 이유를 함께 내요."""
     if order.change:
         return "사람", "변경·취소·불만"
-    if order.diet:
-        return "사람", "못 먹는 음식"
+    if order.allergy:
+        return "사람", "소재 알레르기"
     total = sum(item.qty for item in order.items)
     if total > LIMIT:
         return "사람", f"{total}개"
     day = to_date(order.day, today)
-    if order.way == "배달" and day and day >= DELIVERY_ENDS:
+    if order.way == "퀵" and day and day >= DELIVERY_ENDS:
         return "되묻기", NO_DELIVERY
     lost = missing(order, today)
     if lost:
         return "되묻기", ", ".join(lost)
-    if any("케이크" in item.menu for item in order.items) and (day - today).days < CAKE_DAYS:
-        return "사람", "케이크 이틀 전 지남"
+    if any("스탬프" in item.product for item in order.items) and (day - today).days < STAMP_DAYS:
+        return "사람", "스탬프 이틀 전 지남"
     return "접수", ""

@@ -1,18 +1,18 @@
-== 실행 기록 1: 직원분이 친절해요!
-LangGraph [chain] 1607ms
-  classify [chain] 1605ms
-    RunnableSequence [chain] 1604ms
-      ChatOllama [llm] 1602ms 토큰 63+14
+== 실행 기록 1: 상담원이 친절해요!
+LangGraph [chain] 5089ms
+  classify [chain] 5087ms
+    RunnableSequence [chain] 5086ms
+      ChatOllama [llm] 5083ms 토큰 63+13
       PydanticOutputParser [parser] 0ms
     route [chain] 0ms
   thank [chain] 0ms
 
-== 실행 기록 2: 주문하고 20분을 기다렸어요.
-LangGraph [chain] 5201ms
-  classify [chain] 1590ms
-    RunnableSequence [chain] 1589ms
-      ChatOllama [llm] 1588ms 토큰 66+14
+== 실행 기록 2: 주문하고 일주일을 기다렸어요.
+LangGraph [chain] 9166ms
+  classify [chain] 2139ms
+    RunnableSequence [chain] 2139ms
+      ChatOllama [llm] 2138ms 토큰 66+14
       PydanticOutputParser [parser] 0ms
     route [chain] 0ms
-  apologize [chain] 3611ms
-    ChatOllama [llm] 3610ms 토큰 129+32
+  apologize [chain] 7025ms
+    ChatOllama [llm] 7025ms 토큰 126+41

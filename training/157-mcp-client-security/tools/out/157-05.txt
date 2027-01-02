@@ -1,20 +1,20 @@
-[cafe_server.py] get_price
-  인자: ['menu']
+[shop_server.py] get_price
+  인자: ['product']
   읽기만: True / 지우거나 바꿈: None
   의심 표시: 없음
-[cafe_server.py] get_hours
+[shop_server.py] get_hours
   인자: ['day']
   읽기만: True / 지우거나 바꿈: None
   의심 표시: 없음
-[cafe_server.py] place_order
-  인자: ['menu', 'qty']
+[shop_server.py] place_order
+  인자: ['product', 'qty']
   읽기만: None / 지우거나 바꿈: None
   의심 표시: 없음
-[cafe_server.py] find_order
+[shop_server.py] find_order
   인자: ['order_id']
   읽기만: True / 지우거나 바꿈: None
   의심 표시: 없음
-[cafe_server.py] cancel_order
+[shop_server.py] cancel_order
   인자: ['order_id']
   읽기만: None / 지우거나 바꿈: True
   의심 표시: 없음

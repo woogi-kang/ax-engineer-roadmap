@@ -42,15 +42,15 @@
       "start": "pieces"
     },
     "p4": {
-      "description": "카드와 라이선스",
+      "description": "모델 카드와 라이선스",
       "start": "card"
     },
     "p5": {
-      "description": "오류와 함정",
+      "description": "오류와 틀린 답",
       "start": "e_tag"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "j_shop"
     },
     "p3": {

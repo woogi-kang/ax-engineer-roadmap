@@ -33,7 +33,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "점수가 갈린 세 모델",
       "start": "gap"
     },
     "p2": {
@@ -49,11 +49,11 @@
       "start": "tab"
     },
     "p5": {
-      "description": "불공평한 비교",
+      "description": "잘못된 비교",
       "start": "think"
     },
     "p6": {
-      "description": "고르고 적기",
+      "description": "고르고 기록하기",
       "start": "card"
     },
     "intro": {

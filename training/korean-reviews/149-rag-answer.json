@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/149-rag-answer/README.md",
+    "training/149-rag-answer/tools/gen.py",
+    "training/149-rag-answer/practice.json",
+    "training/149-rag-answer/quiz.json",
+    "training/149-rag-answer/tools/experiment.json",
+    "training/149-rag-answer/tools/gen_slides_extra.py"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 862,
+  "fixed": 176,
+  "samples": [
+    {
+      "file": "training/149-rag-answer/README.md",
+      "before": "봇이 근거를 알려 주지 않아서 환불, 배송, 대량 주문까지 파일 여섯 개의 문단 18개를 훑어야 했어요.",
+      "after": "어느 문단을 보고 답했는지 적혀 있지 않아서, 파일 여섯 개에 나뉜 문단 18개를 차례로 읽어야 했어요."
+    },
+    {
+      "file": "training/149-rag-answer/README.md",
+      "before": "이렇게 짧은 문단 하나로 확인을 끝내려고 출처를 받아요.",
+      "after": "출처에 적힌 문단을 열어 답과 나란히 놓으면 빠진 조건이 있는지 바로 보여요."
+    },
+    {
+      "file": "training/149-rag-answer/README.md",
+      "before": "모델에게 한 번 더 요청하고, 또 걸리면 상담원에게 넘겨요",
+      "after": "걸린 이유를 프롬프트에 덧붙여 다시 요청하고, 또 걸리면 상담원에게 넘겨요"
+    },
+    {
+      "file": "training/149-rag-answer/tools/gen.py",
+      "before": "그래서 check()는 sources라는 글자가 있는지만 확인하고 알려요.",
+      "after": "그래서 check()에서는 지우지 않고, sources라는 글자가 있는지만 확인해서 알려요."
+    },
+    {
+      "file": "training/149-rag-answer/quiz.json",
+      "before": "출처를 받는 이유는 이렇게 문단을 열어 답과 비교하기 위해서예요.",
+      "after": "출처에 적힌 문단을 열어 기한과 조건까지 답과 비교해요."
+    }
+  ]
+}

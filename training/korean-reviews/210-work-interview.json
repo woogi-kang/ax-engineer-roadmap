@@ -1,0 +1,47 @@
+{
+  "files": [
+    "training/210-work-interview/README.md",
+    "training/210-work-interview/quiz.json",
+    "training/210-work-interview/practice.json",
+    "training/210-work-interview/tools/gen.py",
+    "training/210-work-interview/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 1052,
+  "fixed": 122,
+  "samples": [
+    {
+      "file": "training/210-work-interview/README.md",
+      "before": "챗봇부터 만들었다면 10분을 줄이고, 고객이 기다리는 185분은 거의 그대로 두었을 거예요.",
+      "after": "챗봇부터 만들었다면 첫 답장까지의 10분은 줄어도 확정까지의 185분은 거의 그대로였을 거예요."
+    },
+    {
+      "file": "training/210-work-interview/README.md",
+      "before": "두 열을 나눠 봐야 답장이 늦는지, 확정이 늦는지 구별할 수 있어요.",
+      "after": "따로 있어서, 답장이 늦는지 확정이 늦는지 나눠 볼 수 있어요."
+    },
+    {
+      "file": "training/210-work-interview/README.md",
+      "before": "새 방법을 쓰고 몇 %p 줄었다면 원래 생기는 차이보다 큰지 먼저 확인해요.",
+      "after": "그러니 새 방법을 쓴 뒤 44%가 40%로 줄었다고 해도 효과가 있었다고 말하기는 일러요."
+    },
+    {
+      "file": "training/210-work-interview/README.md",
+      "before": "불편한 사람이 따로 있어서 담당자는 먼저 말하지 않았어요.",
+      "after": "담당자가 겪는 불편이 아니라서 묻기 전에는 말하지 않았어요."
+    },
+    {
+      "file": "training/210-work-interview/tools/gen.py",
+      "before": "고객과 제작 담당에게서 두 번 되돌아오는 주문",
+      "after": "주문 한 건에서 다시 묻는 일이 생기는 두 곳"
+    },
+    {
+      "file": "training/210-work-interview/quiz.json",
+      "before": "실제로 있었던 한 건을 따라가면 다시 건 전화나 다른 사람에게 물어본 일도 함께 나와요.",
+      "after": "실제로 있었던 한 건을 처음부터 듣다 보면 다시 건 전화나 다른 사람에게 물어본 일도 함께 나오기 쉬워요."
+    }
+  ],
+  "skipped": "코드 주석과 출력, 배포용 슬라이드 HTML"
+}

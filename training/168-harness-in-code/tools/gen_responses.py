@@ -1,12 +1,12 @@
-"""168강 README의 출력 칸을 실제로 실행해서 만들어요.
+"""168강 README의 출력을 실제로 실행해서 만들어요.
 
 166강처럼 Ollama에 qwen3-4b-32k를 만들어 두고 실행해요. Anthropic 계정이나 API 키는 쓰지 않아요.
 
     uv run --with claude-agent-sdk==0.2.200 tools/gen_responses.py          # 전부
-    uv run --with claude-agent-sdk==0.2.200 tools/gen_responses.py 168-04   # 한 칸만 다시
+    uv run --with claude-agent-sdk==0.2.200 tools/gen_responses.py 168-04   # 하나만 다시
 
-예제는 레포 밖 임시 폴더로 복사해서 돌려요. 레포 안에서 돌리면 Claude Code가 위 폴더의
-training/CLAUDE.md(수업 규칙)까지 읽어 대화 창이 넘쳐요. 결과는 tools/out/168-NN.txt에만 저장해요.
+예제는 저장소 밖 임시 폴더로 복사해서 실행해요. 저장소 안에서 실행하면 Claude Code가 위쪽 폴더의
+training/CLAUDE.md(수업 규칙)까지 읽어서 결과가 달라져요. 결과는 tools/out/168-NN.txt에만 저장해요.
 """
 
 import shutil

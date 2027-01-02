@@ -44,11 +44,11 @@
       "start": "run"
     },
     "p3": {
-      "description": "3차원으로 연습",
+      "description": "3차원 벡터로 연습하기",
       "start": "toy_sql"
     },
     "p4": {
-      "description": "파이썬에서 저장",
+      "description": "파이썬에서 저장하기",
       "start": "pkg"
     },
     "p5": {
@@ -56,11 +56,11 @@
       "start": "search_code"
     },
     "p6": {
-      "description": "인덱스",
+      "description": "HNSW 인덱스",
       "start": "idx_why"
     },
     "p7": {
-      "description": "오류와 실제 상황",
+      "description": "오류와 실무에서 확인할 것",
       "start": "e_list"
     },
     "intro": {

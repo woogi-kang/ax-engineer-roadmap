@@ -33,7 +33,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "서브에이전트가 필요한 상황",
       "start": "fill"
     },
     "p2": {
@@ -41,7 +41,7 @@
       "start": "agent_md"
     },
     "p3": {
-      "description": "혼자와 맡기기",
+      "description": "직접 하기와 맡기기",
       "start": "solo"
     },
     "p4": {
@@ -49,11 +49,11 @@
       "start": "fix"
     },
     "p5": {
-      "description": "코드로 정하기",
+      "description": "코드로 정의하기",
       "start": "agent_def"
     },
     "p6": {
-      "description": "나눌까 말까",
+      "description": "에이전트 나누기",
       "start": "shapes"
     },
     "intro": {

@@ -47,7 +47,7 @@
       "start": "stream"
     },
     "p4": {
-      "description": "프롬프트 틀",
+      "description": "프롬프트 템플릿",
       "start": "template"
     },
     "p5": {

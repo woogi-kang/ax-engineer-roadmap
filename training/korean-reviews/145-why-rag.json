@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/145-why-rag/README.md",
+    "training/145-why-rag/quiz.json",
+    "training/145-why-rag/practice.json",
+    "training/145-why-rag/tools/gen.py",
+    "training/145-why-rag/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 841,
+  "fixed": 159,
+  "samples": [
+    {
+      "file": "training/145-why-rag/README.md",
+      "before": "낱말이 겹친다고 항상 맞는 파일인 것도 아니에요.",
+      "after": "낱말이 겹쳐도 엉뚱한 파일이 나올 때가 있어요."
+    },
+    {
+      "file": "training/145-why-rag/README.md",
+      "before": "파일 하나만 넣었을 때는 읽은 양이 5분의 1로 줄고도 규정대로 답했어요.",
+      "after": "`points.md` 하나만 넣었을 때는 토큰이 5분의 1쯤으로 줄었는데도 쿠폰과 조건을 빠짐없이 답했어요."
+    },
+    {
+      "file": "training/145-why-rag/README.md",
+      "before": "찾은 자료가 있다는 것만으로 답해도 된다고 판단하지는 않아요.",
+      "after": "파일을 찾았더라도 그 안에 답이 없을 수 있어요."
+    },
+    {
+      "file": "training/145-why-rag/tools/gen.py",
+      "before": "울릉도 질문처럼 아무것도 못 찾았는데 모델에게 그냥 물으면 배송비를 지어낸 것 같은 답이 나와요.",
+      "after": "울릉도 질문처럼 아무것도 못 찾았는데 모델에게 그냥 물으면, 2파트의 배송비 할인처럼 지어낸 답이 나올 수 있어요."
+    },
+    {
+      "file": "training/145-why-rag/quiz.json",
+      "before": "넘친 부분만 자르고 답한 것이 아니에요.",
+      "after": "넘친 부분을 잘라 내고 읽지는 않아요."
+    }
+  ],
+  "skipped": ""
+}

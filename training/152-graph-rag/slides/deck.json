@@ -41,7 +41,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "빠짐없이 찾아야 하는 질문",
       "start": "all_q"
     },
     "p2": {
@@ -49,7 +49,7 @@
       "start": "run"
     },
     "p3": {
-      "description": "Cypher 맛보기",
+      "description": "Cypher로 만들고 찾기",
       "start": "pattern"
     },
     "p4": {
@@ -57,19 +57,19 @@
       "start": "fact_code"
     },
     "p5": {
-      "description": "그래프에 넣고 묻기",
+      "description": "그래프에 저장하고 찾기",
       "start": "load_code"
     },
     "p6": {
-      "description": "벡터 RAG와 비교",
+      "description": "벡터 RAG와 비교하기",
       "start": "pick"
     },
     "p7": {
-      "description": "막히는 곳",
+      "description": "자주 만나는 문제",
       "start": "e_auth"
     },
     "p8": {
-      "description": "실제 상황",
+      "description": "실무에서 쓰기",
       "start": "x_uses"
     },
     "intro": {

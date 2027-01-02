@@ -1,4 +1,4 @@
-"""깨진 답이 왔을 때 구간에 무엇이 남는지 봐요. 모델은 부르지 않아요."""
+"""깨진 답이 왔을 때 구간에 무엇이 남는지 봐요. 모델은 호출하지 않아요."""
 
 from rag import Answer
 from telemetry import exporter, tracer

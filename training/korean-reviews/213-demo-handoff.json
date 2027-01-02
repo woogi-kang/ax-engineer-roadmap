@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/213-demo-handoff/README.md",
+    "training/213-demo-handoff/quiz.json",
+    "training/213-demo-handoff/practice.json",
+    "training/213-demo-handoff/tools/gen.py",
+    "training/213-demo-handoff/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 983,
+  "fixed": 49,
+  "samples": [
+    {
+      "file": "training/213-demo-handoff/README.md",
+      "before": "이 도우미로 줄이려던 일이에요. 담당자가 초안을 읽고 보내는 단계를 남겨 둬야 하는 이유이기도 해요.",
+      "after": "도우미로 줄이려던 일이 다시 생기는 셈이에요. 그래서 담당자가 초안을 읽고 보내는 단계를 남겨 둬요."
+    },
+    {
+      "file": "training/213-demo-handoff/README.md",
+      "before": "세 가지 모두 테스트가 알려 주지 않은 문제예요.",
+      "after": "세 가지 모두 테스트를 통과한 뒤에 화면을 보고서야 알았어요."
+    },
+    {
+      "file": "training/213-demo-handoff/README.md",
+      "before": "이 위치여야 퀵을 보내지 않는다는 말을 먼저 해요.",
+      "after": "날짜를 확인하는 `if`가 빠진 것을 찾는 줄보다 위에 있어야 퀵을 보내지 않는다는 답장이 먼저 나와요."
+    },
+    {
+      "file": "training/213-demo-handoff/tools/gen.py",
+      "before": "도우미를 만들지 않기로 해도, 문제가 줄었으면 제안은 성공이에요.",
+      "after": "앞의 4주와 같은 방법으로 세어야 줄었는지 비교할 수 있어요."
+    },
+    {
+      "file": "training/213-demo-handoff/quiz.json",
+      "before": "풀려던 문제가 안내문으로 거의 풀렸어요.",
+      "after": "줄이려던 문제가 안내문만으로 거의 사라졌어요."
+    }
+  ],
+  "skipped": "코드 주석과 출력, 배포용 슬라이드 HTML"
+}

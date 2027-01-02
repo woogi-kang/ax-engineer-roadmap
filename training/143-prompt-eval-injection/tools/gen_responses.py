@@ -1,4 +1,4 @@
-"""143강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""143강 README에 넣는 출력을 실제로 실행해서 만들어요.
 
     uv run --with ollama --with pydantic tools/gen_responses.py
 
@@ -41,7 +41,7 @@ from evaluate import Verdict  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
 try:
-    Verdict.model_validate_json('{"label": "긍정", "reason": "맛"}')
+    Verdict.model_validate_json('{"label": "긍정", "reason": "종이"}')
 except ValidationError as error:
     first = str(error).splitlines()
     save("143-04", "`" + " ".join(first[:3]).strip() + "`")

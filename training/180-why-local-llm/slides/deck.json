@@ -38,23 +38,23 @@
       "start": "offline"
     },
     "p2": {
-      "description": "설치하고 묻기",
+      "description": "설치하고 질문하기",
       "start": "install"
     },
     "p3": {
-      "description": "인터넷 없이 묻기",
+      "description": "인터넷 없이 질문하기",
       "start": "try_off"
     },
     "p4": {
-      "description": "자리 고르기",
+      "description": "실행할 곳 정하기",
       "start": "ask5"
     },
     "p5": {
-      "description": "오류와 함정",
+      "description": "오류와 틀린 답",
       "start": "trap"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "업무에 적용하기",
       "start": "j_memo"
     },
     "intro": {

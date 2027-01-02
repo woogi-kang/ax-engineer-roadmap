@@ -1,0 +1,41 @@
+{
+  "files": [
+    "training/156-mcp-resources-http/README.md",
+    "training/156-mcp-resources-http/tools/gen.py",
+    "training/156-mcp-resources-http/practice.json",
+    "training/156-mcp-resources-http/quiz.json",
+    "training/156-mcp-resources-http/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 702,
+  "fixed": 167,
+  "samples": [
+    {
+      "file": "training/156-mcp-resources-http/README.md",
+      "before": "본문에 있는 메서드와 이름을 헤더에도 적는 이유는, 서버 앞에서 요청을 나눠 보내는 리버스 프록시가 본문을 열지 않고도 어떤 요청인지 알 수 있게 하려는 거예요.",
+      "after": "본문에 적은 메서드와 이름은 `mcp-method`와 `mcp-name` 헤더에도 한 번 더 적어요. 그러면 서버 앞에서 요청을 나눠 보내는 리버스 프록시가 본문을 열지 않고도 어떤 요청인지 알 수 있어요."
+    },
+    {
+      "file": "training/156-mcp-resources-http/README.md",
+      "before": "세 가지의 차이는 언제 쓸지를 누가 정하는지에 있어요.",
+      "after": "도구, 리소스, 프롬프트는 언제 쓸지 정하는 쪽이 달라요."
+    },
+    {
+      "file": "training/156-mcp-resources-http/README.md",
+      "before": "없는 주문을 읽으면 도구와 다르게 실패해요.",
+      "after": "없는 주문을 찾았을 때 받는 것도 도구와 달라요."
+    },
+    {
+      "file": "training/156-mcp-resources-http/tools/gen.py",
+      "before": "상담원이 앱에서 A1 주문 화면을 열면, 앱은 지금 보는 주문이 A1이라는 것을 알아요.",
+      "after": "상담원이 앱에서 A1 주문 화면을 열면, 앱이 서버에서 orders://A1을 읽어 모델에게 보낼 메시지에 붙여요."
+    },
+    {
+      "file": "training/156-mcp-resources-http/quiz.json",
+      "before": "서버는 지난 요청을 기억하지 않아요.",
+      "after": "서버에는 지난 요청의 정보가 남지 않아요."
+    }
+  ]
+}

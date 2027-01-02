@@ -1,8 +1,8 @@
-"""141강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬서 그 결과를 덮지 않아요.
+"""141강 슬라이드에만 쓰는 실제 출력을 받아요. README에 싣는 답은 gen_responses.py가 받고, 파일 번호가 달라서 서로 덮어쓰지 않아요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/reviews.py의 REVIEWS, prompt_v1(), classify()를 그대로 불러 쓰고, 결과는 tools/out/141-03.txt~141-06.txt에 저장해요.
+src/reviews.py의 REVIEWS, prompt_v1(), classify()를 그대로 쓰고, 결과는 tools/out/141-03.txt~141-06.txt에 저장해요.
 """
 
 import sys
@@ -21,7 +21,7 @@ def save(case_id: str, text: str) -> None:
     print("저장", case_id)
 
 
-# 1. 1번 프롬프트에서 [출력 형식] 칸만 뺀 것
+# 1. 1번 프롬프트에서 [출력 형식]만 뺀 것
 def prompt_no_format(review: str) -> str:
     return prompt_v1(review).split("\n\n[출력 형식]")[0]
 
@@ -31,41 +31,41 @@ for review in REVIEWS:
     rows.append(f"리뷰: {review}\n{classify(prompt_no_format(review))}\n")
 save("141-03", "\n".join(rows))
 
-# 2. 네 칸으로 쓴 메뉴 소개 문구
-MENU = """[역할]
-당신은 동네 카페의 메뉴판 문구를 쓰는 담당이에요.
+# 2. 네 부분으로 나눠 쓴 상품 소개 프롬프트
+PRODUCT = """[역할]
+당신은 온라인 문구 쇼핑몰의 상품 소개 글을 쓰는 담당이에요.
 
 [지시]
-아래 메뉴를 처음 보는 손님에게 소개하는 문구를 써요. 재료에 없는 맛은 지어내지 말아요.
+아래 상품을 처음 보는 고객에게 소개하는 글을 써요. 재료에 없는 내용은 지어내지 말아요.
 
 [자료]
-<menu>
-이름: 흑임자 라떼
-재료: 우유, 에스프레소, 볶은 흑임자, 꿀
+<product>
+이름: 한지 스프링노트
+재료: 한지 표지, 재생 종이 속지, 플라스틱 링, 무명 책갈피 끈
 가격: 5,500원
-</menu>
+</product>
 
 [출력 형식]
 해요체 한 문장, 30자 안으로. 다른 말은 쓰지 마세요."""
-save("141-04", classify(MENU))
+save("141-04", classify(PRODUCT))
 
-# 3. 네 칸으로 다듬은 공지
+# 3. 네 부분으로 나눠 쓴 공지 다듬기 프롬프트
 NOTICE = """[역할]
-당신은 카페 사장님의 공지 문장을 다듬는 담당이에요.
+당신은 쇼핑몰 관리자의 공지 문장을 다듬는 담당이에요.
 
 [지시]
-아래 메모를 손님에게 붙일 공지로 바꿔요. 날짜와 시간은 메모 그대로 둬요.
+아래 메모를 고객에게 보여 줄 공지로 바꿔요. 날짜와 시간은 메모 그대로 둬요.
 
 [자료]
 <memo>
-12/24 기계 점검 오후 2~4시 커피 안됨 에이드랑 차는 됨
+12/24 서버 점검 오후 2~4시 결제 안됨 상품 보기랑 장바구니는 됨
 </memo>
 
 [출력 형식]
 해요체 두 문장. 다른 말은 쓰지 마세요."""
 save("141-05", classify(NOTICE))
 
-# 4. 역할과 지시는 system 규칙으로, 자료와 출력 형식은 user 말로
+# 4. 역할과 지시는 system 메시지로, 자료와 출력 형식은 user 메시지로 보내기
 SYSTEM = prompt_v1("").split("\n\n[자료]")[0]
 
 

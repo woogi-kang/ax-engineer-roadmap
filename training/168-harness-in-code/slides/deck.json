@@ -35,19 +35,19 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "터미널에서 프로그램으로",
       "start": "why_code"
     },
     "p2": {
-      "description": "띄우기",
+      "description": "에이전트 실행하기",
       "start": "setup"
     },
     "p3": {
-      "description": "내 도구",
+      "description": "내 함수를 도구로",
       "start": "tool_code"
     },
     "p4": {
-      "description": "코드 훅",
+      "description": "함수 훅",
       "start": "hook_fn"
     },
     "p5": {
@@ -55,7 +55,7 @@
       "start": "approve_code"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "서비스에 넣기",
       "start": "bot"
     },
     "intro": {

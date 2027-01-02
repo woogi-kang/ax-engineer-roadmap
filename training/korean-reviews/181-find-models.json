@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/181-find-models/README.md",
+    "training/181-find-models/tools/gen.py",
+    "training/181-find-models/tools/practice.py",
+    "training/181-find-models/practice.json",
+    "training/181-find-models/quiz.json",
+    "training/181-find-models/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 806,
+  "fixed": 235,
+  "samples": [
+    {
+      "file": "training/181-find-models/README.md",
+      "before": "EXAONE 4.5는 동의 절차 없이 받을 수 있지만 상업적으로 쓸 수 없어요",
+      "after": "EXAONE 4.5는 누구나 바로 받을 수 있지만, 모르고 쇼핑몰 업무에 쓰면 라이선스를 어기게 돼요"
+    },
+    {
+      "file": "training/181-find-models/README.md",
+      "before": "연 매출 1,000만 달러를 기준으로 상업적 이용을 제한해요",
+      "after": "연 매출이 1,000만 달러 이상인 회사는 상업적으로 쓸 수 없어요"
+    },
+    {
+      "file": "training/181-find-models/README.md",
+      "before": "`--think=false`는 답하기 전에 쓰는 추론 과정을 끄는 옵션이에요.",
+      "after": "답하기 전에 쓰는 추론 과정은 `--think=false`로 꺼요."
+    },
+    {
+      "file": "training/181-find-models/tools/gen.py",
+      "before": "카드는 모델을 올린 사람이 쓴 글이라서, 성능에 관한 설명은 직접 시험해 보고 판단해요.",
+      "after": "카드는 모델을 올린 사람이 쓴 글이니, 성능이 좋다는 설명은 그대로 믿지 말고 직접 시험해 보세요."
+    },
+    {
+      "file": "training/181-find-models/quiz.json",
+      "before": "파일이 공개되어 있어도 쓸 수 있는 범위는 라이선스에서 정해요.",
+      "after": "누구나 받을 수 있는 파일이라도 어디까지 써도 되는지는 라이선스를 읽어 봐야 알 수 있어요."
+    }
+  ]
+}

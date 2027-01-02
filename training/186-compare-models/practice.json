@@ -1,19 +1,19 @@
 {
  "v": 1,
  "kind": "python",
- "source": "src/result-*.json의 실제 답(Ollama 0.40.25, 2026-12-23). 실습 칸은 모델을 부르지 않아요",
+ "source": "src/result-*.json에 저장한 실제 답(Ollama 0.40.25, 2026-12-23). 여기서는 모델을 실행하지 않아요",
  "cells": [
   {
    "id": "t1",
    "chain": "t",
    "page": 10,
-   "title": "불러오는 시간을 빼고 재요",
+   "title": "첫 호출을 빼고 중앙값 구하기",
    "part": "3 · 같은 조건으로 재기",
-   "code": "from statistics import mean, median\n\ntimes = [2.3, 0.31, 0.33, 0.32, 0.34]  # 첫 값은 모델을 불러온 호출이에요\nprint(f\"문의 하나 {mean(times):.2f}초\")",
+   "code": "from statistics import mean, median\n\ntimes = [2.3, 0.31, 0.33, 0.32, 0.34]  # 첫 값에는 모델을 메모리에 올린 시간이 들어 있어요\nprint(f\"문의 하나 {mean(times):.2f}초\")",
    "expect": [
     "문의 하나 0.33초"
    ],
-   "diff": "고쳐 보는 칸이에요. 연습용으로 만든 시간 다섯 개예요. 첫 값을 빼고(`times[1:]`) 가운뎃값(`median`)을 구하세요."
+   "diff": "연습용으로 만든 시간 다섯 개예요. 지금은 첫 값까지 넣어 평균을 내고 있어요. 첫 값을 빼고(`times[1:]`) 중앙값(`median`)을 구하도록 고쳐 보세요."
   },
   {
    "id": "d0",
@@ -28,7 +28,7 @@
    "id": "d1",
    "chain": "d",
    "page": 12,
-   "title": "쉬운 문의와 헷갈리는 문의를 나눠 세요",
+   "title": "쉬운 문의와 헷갈리는 문의 나눠 세기",
    "part": "4 · 결과 읽기",
    "code": "for name, picked in models.items():\n    ok = [p == a for p, a in zip(picked, answers)]\n    print(name, \"쉬운 문의\", sum(ok[:20]), \"헷갈리는 문의\", sum(ok[:20]))",
    "expect": [
@@ -36,13 +36,13 @@
     "2b 쉬운 문의 19 헷갈리는 문의 10",
     "0.8b 쉬운 문의 15 헷갈리는 문의 7"
    ],
-   "diff": "고쳐 보는 칸이에요. 앞의 20개가 쉬운 문의, 뒤의 20개가 헷갈리는 문의예요. 두 번째 수가 뒤의 20개를 세게 고치세요."
+   "diff": "앞의 20개가 쉬운 문의, 뒤의 20개가 헷갈리는 문의예요. 지금은 두 숫자가 모두 앞의 20개를 세요. 두 번째 숫자가 뒤의 20개를 세도록 고쳐 보세요."
   },
   {
    "id": "d2",
    "chain": "d",
    "page": 14,
-   "title": "한 번도 안 고른 분류를 찾아요",
+   "title": "한 번도 고르지 않은 분류 찾기",
    "part": "4 · 결과 읽기",
    "code": "for name, picked in models.items():\n    print(name, picked.count(\"배송\"))",
    "expect": [
@@ -50,45 +50,45 @@
     "2b 6",
     "0.8b 0"
    ],
-   "diff": "고쳐 보는 칸이에요. 모델마다 `배송`이라고 답한 수예요. 분류 이름을 바꿔 가며 어떤 모델이 0번 고른 분류를 찾으세요."
+   "diff": "모델마다 `배송`이라고 답한 횟수가 나와요. 분류 이름을 바꿔 가며, 한 모델이 0번 고른 분류를 찾아보세요."
   },
   {
    "id": "d3",
    "chain": "d",
    "page": 15,
-   "title": "한쪽만 맞힌 문의를 세요",
+   "title": "한쪽만 맞힌 문의 세기",
    "part": "4 · 결과 읽기",
    "code": "first, second = models[\"4b\"], models[\"2b\"]\nonly_first = only_second = 0\nfor x, y, a in zip(first, second, answers):\n    if x == y:\n        only_first += x == a\n        only_second += y == a\nprint(\"4b만\", only_first, \"2b만\", only_second)",
    "expect": [
     "4b만 6 2b만 2"
    ],
-   "diff": "고쳐 보는 칸이에요. 두 모델이 같은 답을 한 문의를 세고 있어요. 답이 갈린 문의만 세게 비교 기호를 고치세요."
+   "diff": "지금은 두 모델의 답이 같은 문의를 세고 있어요. 답이 다른 문의만 세도록 비교 연산자를 고쳐 보세요."
   },
   {
    "id": "d4",
    "chain": "d",
    "page": 15,
-   "title": "4b와 0.8b의 차이도 우연일까요",
+   "title": "4b와 0.8b의 점수 차이 확인하기",
    "part": "4 · 결과 읽기",
    "code": "def chance(more, less, tries=20_000):\n    rng = random.Random(7)\n    total, hits = more + less, 0\n    for _ in range(tries):\n        a = sum(rng.random() < 0.5 for _ in range(total))\n        hits += max(a, total - a) >= more\n    return hits / tries\n\n\nshare = chance(6, 2)\nprint(\"우연으로 보기 어려워요\" if share < 0.05 else \"우연일 수 있어요\")",
    "expect": [
     "우연으로 보기 어려워요"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 4b와 2b의 6 대 2예요. 4b와 0.8b의 12 대 1로 바꿔 보세요. 0.05는 우연으로 볼지 가르는 데 흔히 쓰는 기준이에요."
+   "diff": "지금은 4b와 2b를 비교한 6 대 2가 들어 있어요. 4b와 0.8b를 비교한 12 대 1로 바꿔 보세요. 0.05는 우연인지 판단할 때 자주 쓰는 기준이에요."
   },
   {
    "id": "n1",
    "chain": "n",
    "page": 17,
-   "title": "불러오기 시간을 범위로 적어요",
-   "part": "5 · 불공평한 비교",
+   "title": "불러오는 시간을 범위로 적기",
+   "part": "5 · 잘못된 비교",
    "code": "runs = {\"4b\": [1.2, 2.3, 1.8], \"2b\": [1.0, 3.3, 0.9], \"0.8b\": [4.5, 1.5, 0.6]}\nfor name, load in runs.items():\n    print(name, f\"{load[0]}초\")",
    "expect": [
     "4b 1.2~2.3초",
     "2b 0.9~3.3초",
     "0.8b 0.6~4.5초"
    ],
-   "diff": "고쳐 보는 칸이에요. 첫 번째로 잰 값만 적었어요. `min`과 `max`로 `1.2~2.3초`처럼 범위를 적으세요."
+   "diff": "지금은 첫 번째로 잰 값만 나와요. `min`과 `max`를 써서 `1.2~2.3초`처럼 범위가 나오게 고쳐 보세요."
   }
  ]
 }

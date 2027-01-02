@@ -22,19 +22,19 @@ classifier = model.with_structured_output(Label)
 
 def classify(state: ReviewState) -> dict:
     result = classifier.invoke(
-        "카페 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n\n"
+        "쇼핑몰 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n\n"
         f"<review>\n{state['review']}\n</review>"
     )
     return {"label": result.label}
 
 
 def thank(state: ReviewState) -> dict:
-    return {"reply": "좋은 리뷰 감사해요! 다음에도 맛있는 커피로 보답할게요."}
+    return {"reply": "좋은 리뷰 감사해요! 다음에도 예쁜 문구로 보답할게요."}
 
 
 def apologize(state: ReviewState) -> dict:
     reply = model.invoke([
-        {"role": "system", "content": "당신은 '우리 카페' 사장님이에요. 답글은 해요체로, 두 문장만 써요. 예: 오래 기다리게 해서 죄송해요. 주문이 몰릴 때는 진동벨로 바로 알려 드릴게요."},
+        {"role": "system", "content": "당신은 '우리 문구' 관리자예요. 답글은 해요체로, 두 문장만 써요. 예: 오래 기다리게 해서 죄송해요. 출고가 늦어질 때는 문자로 바로 알려 드릴게요."},
         {"role": "user", "content": f"이 리뷰에 사과하고 고칠 점 하나를 약속하는 답글을 써 주세요.\n\n<review>\n{state['review']}\n</review>"},
     ])
     return {"reply": reply.content}
@@ -57,7 +57,7 @@ builder.add_edge("apologize", END)
 graph = builder.compile()
 
 if __name__ == "__main__":
-    for review in ["직원분이 친절해요!", "주문하고 20분을 기다렸어요.", "라떼는 고소한데 자리가 너무 좁아요."]:
+    for review in ["상담원이 친절해요!", "주문하고 일주일을 기다렸어요.", "스프링노트는 튼튼한데 배송이 너무 느려요."]:
         result = graph.invoke({"review": review})
         print("리뷰:", result["review"])
         print("분류:", result["label"])

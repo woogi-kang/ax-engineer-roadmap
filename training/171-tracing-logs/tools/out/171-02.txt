@@ -1,4 +1,4 @@
 요청 3개, 실패 1개 (33%)
-가장 느린 요청 4,143ms, 가운데 3,676ms
-출력 토큰 합계 63
-실패 75cc7de0 (trace ec1e64547ac0): ResponseError: model 'qwen3:14b' not found (status code: 404)
+가장 느린 요청 10,546ms, 가운데 5,700ms
+출력 토큰 합계 58
+실패 54639cf9 (trace ed18c8e1d395): ResponseError: model 'qwen3:14b' not found (status code: 404)

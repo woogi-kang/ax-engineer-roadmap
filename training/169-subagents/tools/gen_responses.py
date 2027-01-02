@@ -42,13 +42,13 @@ ENV = {
 def workdir() -> Path:
     work = Path(tempfile.mkdtemp(prefix="sub-"))
     shutil.copytree(LESSON / "src", work / "src", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(LESSON / "project", work / "cafe-app")
+    shutil.copytree(LESSON / "project", work / "shop-app")
     return work
 
 
 def claude(question: str, options: list[str], show_file: str | None = None) -> str:
     work = workdir()
-    folder = work / "cafe-app"
+    folder = work / "shop-app"
     args = ["claude", "-p", question, "--model", LOCAL, "--output-format", "stream-json", "--verbose", *options]
     done = subprocess.run(args, cwd=folder, env=ENV, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=1500)
     text = subprocess.run([sys.executable, str(work / "src" / "show_run.py")], input=done.stdout,
@@ -56,7 +56,7 @@ def claude(question: str, options: list[str], show_file: str | None = None) -> s
     if show_file:
         text += f"$ cat {show_file}\n" + (folder / show_file).read_text(encoding="utf-8")
     shutil.rmtree(work)
-    return text.replace(str(folder), "~/cafe-app")
+    return text.replace(str(folder), "~/shop-app")
 
 
 def sdk(script: str) -> str:
@@ -64,7 +64,7 @@ def sdk(script: str) -> str:
     done = subprocess.run([sys.executable, script], cwd=work / "src", env=ENV, capture_output=True, text=True, timeout=1500)
     lines = [line for line in (done.stdout + done.stderr).splitlines() if "unrecognized_model" not in line]
     shutil.rmtree(work)
-    return "\n".join(lines).replace(str(work / "cafe-app"), "~/cafe-app")
+    return "\n".join(lines).replace(str(work / "shop-app"), "~/shop-app")
 
 
 def save(case_id: str, text: str) -> None:
@@ -73,11 +73,11 @@ def save(case_id: str, text: str) -> None:
 
 
 CASES = {
-    "169-01": lambda: claude("main.py와 menu.md의 가격이 같은지 확인하고, 결과를 알려 주세요.", ["--tools", "Read"]),
-    "169-02": lambda: claude("price-checker 에이전트에게 main.py와 menu.md의 가격이 같은지 확인하게 하고, 결과를 알려 주세요.",
+    "169-01": lambda: claude("main.py와 products.md의 가격이 같은지 확인하고, 결과를 알려 주세요.", ["--tools", "Read"]),
+    "169-02": lambda: claude("price-checker 에이전트에게 main.py와 products.md의 가격이 같은지 확인하게 하고, 결과를 알려 주세요.",
                              ["--tools", "Agent,Read"]),
-    "169-03": lambda: claude("price-checker 에이전트에게 menu.md의 라떼 가격을 4,500원으로 고치게 해 주세요.",
-                             ["--tools", "Agent,Read,Edit", "--allowedTools", "Edit"], show_file="menu.md"),
+    "169-03": lambda: claude("price-checker 에이전트에게 products.md의 스프링노트 가격을 4,500원으로 고치게 해 주세요.",
+                             ["--tools", "Agent,Read,Edit", "--allowedTools", "Edit"], show_file="products.md"),
     "169-04": lambda: sdk("sdk_agents.py"),
 }
 

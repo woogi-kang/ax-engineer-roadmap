@@ -38,7 +38,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "순서가 정해진 일",
       "start": "agent_loop"
     },
     "p2": {

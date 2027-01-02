@@ -17,7 +17,7 @@ OUT.mkdir(exist_ok=True)
 
 
 def work(*folders):
-    """A copy of src-like folders (flat) and data/, the way ~/cafe-orders looks."""
+    """A copy of src-like folders (flat) and data/, the way ~/bulk-orders looks."""
     box = Path(tempfile.mkdtemp())
     for name in folders:
         for f in (LESSON / name).iterdir():
@@ -25,14 +25,14 @@ def work(*folders):
                 shutil.copy(f, box / f.name)
     if (LESSON / "data").exists():
         shutil.copytree(LESSON / "data", box / "data")
-    (box / "pyproject.toml").write_text('[project]\nname = "cafe-orders"\nversion = "0.1.0"\n', encoding="utf-8")  # what uv init --bare leaves
+    (box / "pyproject.toml").write_text('[project]\nname = "bulk-orders"\nversion = "0.1.0"\n', encoding="utf-8")  # what uv init --bare leaves
     return box
 
 
 def run(case_id, box, *args, stdin=""):
     done = subprocess.run([sys.executable, *args], cwd=box, input=stdin, capture_output=True, text=True)
     text = done.stdout + done.stderr
-    (OUT / f"{case_id}.txt").write_text(text.replace(str(box), "~/cafe-orders").rstrip() + "\n", encoding="utf-8")
+    (OUT / f"{case_id}.txt").write_text(text.replace(str(box), "~/bulk-orders").rstrip() + "\n", encoding="utf-8")
     print("==", case_id, "exit", done.returncode, flush=True)
     return text
 

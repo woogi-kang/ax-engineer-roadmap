@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/158-why-framework/README.md",
+    "training/158-why-framework/tools/gen.py",
+    "training/158-why-framework/quiz.json",
+    "training/158-why-framework/practice.json",
+    "training/158-why-framework/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 846,
+  "fixed": 56,
+  "samples": [
+    {
+      "file": "training/158-why-framework/README.md",
+      "before": "상담 챗봇은 상품 가격과 수령 창구의 운영 시간만 답했어요. 도구 호출과 MCP 1강에서 만든 25줄짜리 반복문으로 충분했어요. 그런데",
+      "after": "상담 챗봇이 상품 가격과 수령 창구의 운영 시간만 답할 때는 도구 호출과 MCP 1강에서 만든 25줄짜리 반복문으로 충분했어요. 그런데"
+    },
+    {
+      "file": "training/158-why-framework/README.md",
+      "before": "대화는 딕셔너리 대신 메시지 객체로 저장돼요. 앞 과목에서 딕셔너리에 적던 `role`과 이름이 조금 달라요.",
+      "after": "이 대화에는 메시지마다 딕셔너리 대신 객체가 들어 있고, 누가 보낸 메시지인지는 객체의 `type`에 적혀 있어요. 앞 과목에서 쓰던 `role`과 이름이 조금 달라요."
+    },
+    {
+      "file": "training/158-why-framework/README.md",
+      "before": "이 강의의 출력도 12월 21일과 1월 2일에 같은 명령으로 설치하고 받았어요. 버전을 적은 두 패키지는 그대로였지만 `langchain-core`는 1.9.5에서 1.9.8로, `langgraph`는 1.3.5에서 1.3.6으로 바뀌었어요. `uv.lock`에는 이런 패키지의 버전까지 적혀 있어요.",
+      "after": "앞의 설치 명령을 2026년 12월 21일과 2027년 1월 2일에 한 번씩 실행해 봤어요. 버전을 적은 두 패키지는 같았지만 `langchain-core`는 1.9.5 대신 1.9.8이, `langgraph`는 1.3.5 대신 1.3.6이 설치됐어요. `uv.lock`에는 이렇게 함께 설치된 패키지의 버전까지 적혀 있어요."
+    },
+    {
+      "file": "training/158-why-framework/tools/gen.py",
+      "before": "이때 버전을 올리거나 다시 설치해도 해결되지 않아요. 예제가 1.0 이전의 코드인지부터 확인하세요.",
+      "after": "이름이 아예 빠진 것이라서 버전을 올리거나 다시 설치해도 똑같은 오류가 나요. 예제가 1.0 이전의 코드인지부터 확인하세요."
+    },
+    {
+      "file": "training/158-why-framework/quiz.json",
+      "before": "그 줄들은 오류가 지나온 위치예요. 원인은 아래쪽에 적혀 있으니 패키지 안의 코드는 열어 보지 않아도 돼요.",
+      "after": "`langchain_core` 줄에는 오류가 거쳐 온 파일 위치만 있어요. 원인은 아래쪽에 적혀 있으니 패키지 안의 코드는 열어 보지 않아도 돼요."
+    }
+  ],
+  "skipped": "코드와 실행 결과, 완성 HTML과 PDF"
+}

@@ -1,1 +1,8 @@
-월요일은 쉬어요. 가도 안 됩니다.
+월요일은 쉬어요. 가실 수 없어요.
+Downloading cpython-3.13.18-linux-x86_64-gnu (download) (30.2MiB)
+ Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+Downloading pydantic-core (2.2MiB)
+Downloading openai (2.7MiB)
+ Downloaded pydantic-core
+ Downloaded openai
+Installed 14 packages in 21ms

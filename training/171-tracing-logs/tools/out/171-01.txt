@@ -1,22 +1,22 @@
-== 와이파이 비밀번호는 어디서 봐요?
-rag.answer 4,143ms  request.id=a83d2069
-  embed 35ms  
-  db.search 5ms  rows=3
-  llm.generate 4,103ms  tokens.input=305, tokens.output=33
+== 송장 번호는 어디서 봐요?
+rag.answer 10,546ms  request.id=90ce5399
+  embed 94ms  
+  db.search 2ms  rows=3
+  llm.generate 10,449ms  tokens.input=319, tokens.output=28
   validate 0ms  problems=0
-{"request_id": "a83d2069", "question_chars": 18, "model": "qwen3:4b-instruct-2507-q4_K_M", "status": "ok", "sources": ["seats.md#1"], "problems": [], "tokens_in": 305, "tokens_out": 33, "latency_ms": 4143, "trace_id": "10c3d7fdafa9"}
+{"request_id": "90ce5399", "question_chars": 14, "model": "qwen3:4b-instruct-2507-q4_K_M", "status": "ok", "sources": ["shipping.md#1"], "problems": [], "tokens_in": 319, "tokens_out": 28, "latency_ms": 10546, "trace_id": "ee28939ecb39"}
 
-== 주차할 곳 있어요?
-rag.answer 3,676ms  request.id=0e067b43
-  embed 179ms  
+== 선물 포장도 해 주나요?
+rag.answer 5,700ms  request.id=a7c2fd01
+  embed 126ms  
   db.search 1ms  rows=3
-  llm.generate 3,496ms  tokens.input=320, tokens.output=30
+  llm.generate 5,573ms  tokens.input=341, tokens.output=30
   validate 0ms  problems=0
-{"request_id": "0e067b43", "question_chars": 10, "model": "qwen3:4b-instruct-2507-q4_K_M", "status": "ok", "sources": [], "problems": [], "tokens_in": 320, "tokens_out": 30, "latency_ms": 3676, "trace_id": "3a55216b682f"}
+{"request_id": "a7c2fd01", "question_chars": 13, "model": "qwen3:4b-instruct-2507-q4_K_M", "status": "ok", "sources": [], "problems": [], "tokens_in": 341, "tokens_out": 30, "latency_ms": 5700, "trace_id": "ec8f1eba7f38"}
 
 == 받지 않은 모델로 보낸 요청
-rag.answer 174ms  request.id=75cc7de0  [오류] ResponseError
-  embed 168ms  
+rag.answer 107ms  request.id=54639cf9  [오류] ResponseError
+  embed 101ms  
   db.search 1ms  rows=3
   llm.generate 4ms    [오류] ResponseError: model 'qwen3:14b' not found (status code: 404)
-{"request_id": "75cc7de0", "question_chars": 15, "model": "qwen3:14b", "status": "error", "error": "ResponseError: model 'qwen3:14b' not found (status code: 404)", "latency_ms": 174, "trace_id": "ec1e64547ac0"}
+{"request_id": "54639cf9", "question_chars": 15, "model": "qwen3:14b", "status": "error", "error": "ResponseError: model 'qwen3:14b' not found (status code: 404)", "latency_ms": 107, "trace_id": "ed18c8e1d395"}

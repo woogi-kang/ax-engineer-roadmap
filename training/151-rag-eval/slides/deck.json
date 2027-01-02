@@ -38,7 +38,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "숫자로 보는 봇",
       "start": "few"
     },
     "p2": {
@@ -46,15 +46,15 @@
       "start": "set_code"
     },
     "p3": {
-      "description": "찾기 재기",
+      "description": "검색 재기",
       "start": "search_code"
     },
     "p4": {
-      "description": "답하기 재기",
+      "description": "답 재기",
       "start": "ans_code"
     },
     "p5": {
-      "description": "심판 다시 보기",
+      "description": "심판의 판정 확인하기",
       "start": "judge_four"
     },
     "p6": {
@@ -62,7 +62,7 @@
       "start": "fix"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "실무에서 쓰기",
       "start": "x_grow"
     },
     "intro": {

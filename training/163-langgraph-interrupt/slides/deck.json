@@ -37,23 +37,23 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "게시 전에 확인하기",
       "start": "tone"
     },
     "p2": {
-      "description": "멈추기",
+      "description": "노드에서 멈추기",
       "start": "build"
     },
     "p3": {
-      "description": "이어 가기",
+      "description": "이어서 실행하기",
       "start": "resume"
     },
     "p4": {
-      "description": "DB에 저장",
+      "description": "상태를 DB에 저장하기",
       "start": "forget"
     },
     "p5": {
-      "description": "다시 실행 함정",
+      "description": "다시 실행되는 노드",
       "start": "pit_code"
     },
     "p6": {
@@ -61,7 +61,7 @@
       "start": "hitl"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "환불 승인함",
       "start": "refund_code"
     },
     "intro": {

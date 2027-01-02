@@ -5,7 +5,7 @@ import ollama
 
 from config import BACKUP_MODEL
 
-QUESTION = [{"role": "user", "content": "비 오는 날 카페 손님에게 할 인사말을 한 문장으로 써 줘요."}]
+QUESTION = [{"role": "user", "content": "비 오는 날 쇼핑몰 고객에게 보낼 인사말을 한 문장으로 써 줘요."}]
 LAST_REPLY = "지금 답이 늦어지고 있어요. 잠시 뒤 다시 물어봐 주세요."
 
 

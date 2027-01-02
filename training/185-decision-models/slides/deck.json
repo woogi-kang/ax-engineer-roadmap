@@ -43,7 +43,7 @@
       "start": "only"
     },
     "p2": {
-      "description": "터미널에서 묻기",
+      "description": "터미널에서 질문하기",
       "start": "pull"
     },
     "p3": {
@@ -51,15 +51,15 @@
       "start": "labels"
     },
     "p4": {
-      "description": "확률로 넘기기",
+      "description": "애매한 문의 넘기기",
       "start": "cuts"
     },
     "p5": {
-      "description": "그림에 묻기",
+      "description": "사진으로 질문하기",
       "start": "photo_code"
     },
     "p6": {
-      "description": "비교와 함정",
+      "description": "비교와 틀린 답",
       "start": "vs"
     },
     "intro": {

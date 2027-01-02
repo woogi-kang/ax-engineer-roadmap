@@ -1,7 +1,7 @@
-"""180강의 터미널 출력을 실제로 받아요. 결과는 tools/out/180-NN.txt에 담겨요.
+"""180강의 터미널 출력을 실제로 받아요. 결과는 tools/out/180-NN.txt에 저장돼요.
 
     python3 tools/gen_responses.py            # 서버가 켜져 있을 때
-    python3 tools/gen_responses.py offline    # 바깥 인터넷을 막은 서버에 물을 때(아래 강사용 절의 방법)
+    python3 tools/gen_responses.py offline    # 외부 연결을 막은 서버에 질문할 때(README의 강사용 절)
 """
 import sys
 from pathlib import Path

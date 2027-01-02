@@ -1,25 +1,25 @@
 {
-    "id": "chatcmpl-7YKHY5US23KS43AIJWZJ6H5WY6",
+    "id": "chatcmpl-LH65YFG7527WN7G4NTEVKX6YA3",
     "object": "chat.completion",
-    "created": 1798002393,
-    "model": "cafe-guide",
+    "created": 1798902054,
+    "model": "shop-guide",
     "system_fingerprint": "fp_ollama",
     "choices": [
         {
             "index": 0,
             "message": {
                 "role": "assistant",
-                "content": "월요일은 쉬어요. 가도 안 됩니다."
+                "content": "월요일은 쉬어요. 가실 수 없어요."
             },
             "finish_reason": "stop"
         }
     ],
     "usage": {
-        "prompt_tokens": 95,
+        "prompt_tokens": 100,
         "prompt_tokens_details": {
-            "cached_tokens": 94
+            "cached_tokens": 99
         },
         "completion_tokens": 15,
-        "total_tokens": 110
+        "total_tokens": 115
     }
 }

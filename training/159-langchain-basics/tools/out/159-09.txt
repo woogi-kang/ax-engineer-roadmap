@@ -1,4 +1,4 @@
-조각 수: 16
+조각 수: 13
 첫 조각: AIMessageChunk
-더한 글자: 아메리카노, 라떼, 레몬 에이드
-더한 토큰: {'input_tokens': 41, 'output_tokens': 18, 'total_tokens': 59}
+더한 글자: 형광펜, 스프링노트, 볼펜
+더한 토큰: {'input_tokens': 38, 'output_tokens': 15, 'total_tokens': 53}

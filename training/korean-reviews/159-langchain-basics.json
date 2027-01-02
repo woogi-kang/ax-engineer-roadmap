@@ -1,0 +1,43 @@
+{
+  "files": [
+    "training/159-langchain-basics/README.md",
+    "training/159-langchain-basics/quiz.json",
+    "training/159-langchain-basics/practice.json",
+    "training/159-langchain-basics/tools/gen.py",
+    "training/159-langchain-basics/tools/experiment.json",
+    "training/159-langchain-basics/tools/gen_slides_extra.py"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 792,
+  "fixed": 189,
+  "samples": [
+    {
+      "file": "training/159-langchain-basics/README.md",
+      "before": "왼쪽은 Ollama를 쓸 때만 맞는 코드예요. 오른쪽은 모델을 만드는 줄만 바꿔 다른 제공사에서도 써요.",
+      "after": "`ollama` 패키지로 쓴 코드는 Ollama에서만 실행돼요. LangChain으로 쓰면 제공사를 바꿀 때 모델을 만드는 줄을 고치고 나머지는 그대로 써요."
+    },
+    {
+      "file": "training/159-langchain-basics/README.md",
+      "before": "검사를 통과했다고 고객의 말과 같은 것은 아니에요.",
+      "after": "검사를 통과한 주문도 고객의 말과 다를 수 있어요."
+    },
+    {
+      "file": "training/159-langchain-basics/README.md",
+      "before": "| 객체만 받기 | `include_raw=True`로 원래 응답도 받아 `done_reason`이 `length`인지 확인해요 | 길이 제한에 잘린 JSON이 자동으로 닫혀 항목이 빠진 주문이 통과해요 |",
+      "after": "| `Order` 객체만 받기 | 원래 응답도 함께 받아 답이 잘렸는지 확인해요 | 상품이 빠진 주문이 오류 없이 통과하기도 해요 |"
+    },
+    {
+      "file": "training/159-langchain-basics/tools/gen.py",
+      "before": "값이 프롬프트와 모델을 거쳐 세 가지 답으로 나와요",
+      "after": "프롬프트에 값을 넣고 세 가지 방법으로 답을 받아요"
+    },
+    {
+      "file": "training/159-langchain-basics/quiz.json",
+      "before": "동시에 처리해도 결과의 순서는 입력한 순서로 정해져 있어요.",
+      "after": "여러 개를 동시에 처리해도 답은 늘 입력한 순서대로 담아요."
+    }
+  ],
+  "skipped": "src의 주석과 tools/gen_responses.py의 설명 글"
+}

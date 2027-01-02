@@ -8,7 +8,7 @@ def name(row) -> str:
     return f"{row[1]}#{row[2]}" if row else "(없음)"
 
 
-questions = ["스콘", "2만 원", "테라스", "10분", "라스트 오더", "영수증 없어도 환불"]
+questions = ["지우개", "2만 원", "편의점", "10일", "막판 수령", "채팅으로 반품 신청"]
 
 with psycopg.connect(DSN) as conn:
     register_vector(conn)

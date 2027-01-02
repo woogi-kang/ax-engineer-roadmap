@@ -1,4 +1,4 @@
-"""141강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""141강 README에 싣는 모델의 답을 실제로 실행해서 받아요.
 
     uv run --with ollama tools/gen_responses.py
 

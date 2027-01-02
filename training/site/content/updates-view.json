@@ -4,8 +4,8 @@
     "2026-12-23-local-llm": {
       "title": "내 컴퓨터에서 AI 모델을 돌리는 강의 8개", "kind": ["lesson", "lab"], "logo": "ollama", "picture": "laptop",
       "rows": [
-        { "title": "로컬 LLM 시작하기", "sub": "4강 · 모델을 받아 와이파이를 끄고 물어봐요", "href": "/chapters/180-why-local-llm/", "logo": "huggingface" },
-        { "title": "로컬 모델 골라 쓰기", "sub": "4강 · 우리 가게 일에 맞는 모델을 재서 골라요", "href": "/chapters/184-model-types/", "icon": "table-2" },
+        { "title": "로컬 LLM 시작하기", "sub": "4강 · 모델을 받아 인터넷 없이 질문해요", "href": "/chapters/180-why-local-llm/", "logo": "huggingface" },
+        { "title": "로컬 모델 골라 쓰기", "sub": "4강 · 우리 업무에 맞는 모델을 비교해서 골라요", "href": "/chapters/184-model-types/", "icon": "table-2" },
         { "title": "인터넷 없이 도는 문의함", "sub": "미니 프로젝트 · 꽃집 문의를 나눠요", "href": "/lectures/projects/offline-inbox/", "logo": "ollama" }
       ],
       "start": { "text": "파이썬에서 함수를 배웠다면 바로 시작할 수 있어요.", "label": "1강부터 보기", "href": "/chapters/180-why-local-llm/" }
@@ -13,9 +13,9 @@
     "2026-12-23-new-courses": {
       "title": "강의 177편, 보기마다 붙은 해설", "kind": ["lesson", "lab"], "icon": "list-checks",
       "rows": [
-        { "title": "LLM API와 프롬프팅", "sub": "6강 · 모델에게 묻고 정해진 모양으로 답을 받아요", "href": "/chapters/138-llm-how-it-works/", "logo": "python" },
+        { "title": "LLM API와 프롬프팅", "sub": "6강 · 모델을 호출하고 정해진 형식으로 답을 받아요", "href": "/chapters/138-llm-how-it-works/", "logo": "python" },
         { "title": "RAG", "sub": "8강 · 문서를 찾아 근거와 함께 답해요", "href": "/chapters/145-why-rag/", "icon": "file-search" },
-        { "title": "도구 호출과 MCP", "sub": "5강 · 모델이 함수를 부르게 해요", "href": "/chapters/153-tool-calling/", "logo": "mcp" },
+        { "title": "도구 호출과 MCP", "sub": "5강 · 모델이 요청한 함수를 실행해요", "href": "/chapters/153-tool-calling/", "logo": "mcp" },
         { "title": "LangChain과 LangGraph", "sub": "7강 · 흐름을 그래프로 엮어요", "href": "/chapters/158-why-framework/", "logo": "langchain" },
         { "title": "AI 에이전트와 하네스", "sub": "5강 · 에이전트에게 일을 맡기는 틀을 만들어요", "href": "/chapters/165-workflow-vs-agent/", "logo": "claude" },
         { "title": "LLM 운영", "sub": "5강 · 비용을 재고 바뀐 답을 찾아내요", "href": "/chapters/170-llm-cost/", "icon": "activity" }

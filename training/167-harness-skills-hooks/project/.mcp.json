@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "cafe": {
+    "shop": {
       "command": "uv",
-      "args": ["run", "--quiet", "--with", "mcp==2.4.0", "cafe_server.py"]
+      "args": ["run", "--quiet", "--with", "mcp==2.4.0", "shop_server.py"]
     }
   }
 }

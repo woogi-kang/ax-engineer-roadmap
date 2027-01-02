@@ -36,31 +36,31 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "앱마다 만든 연결 코드",
       "start": "nxm"
     },
     "p2": {
-      "description": "세 역할",
+      "description": "호스트, 클라이언트, 서버",
       "start": "roles"
     },
     "p3": {
-      "description": "서버가 주는 세 가지",
+      "description": "서버가 제공하는 세 가지",
       "start": "three"
     },
     "p4": {
-      "description": "열 줄짜리 서버",
+      "description": "가격 서버 만들기",
       "start": "server_code"
     },
     "p5": {
-      "description": "오가는 말 보기",
+      "description": "주고받은 메시지 읽기",
       "start": "spy"
     },
     "p6": {
-      "description": "2026-07-28판",
+      "description": "요청마다 보내는 정보",
       "start": "no_caps"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "실무에서 쓰기",
       "start": "x_servers"
     },
     "intro": {

@@ -1,4 +1,4 @@
-"""163강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""163강 README에 넣을 출력을 실제로 실행해서 받아요.
 
 RAG 4강의 vdb 컨테이너를 켜고 이 폴더에서 실행해요.
 
@@ -36,7 +36,7 @@ def psql(*commands: str) -> str:
     return run(args)
 
 
-# 앞서 돌린 기록이 있으면 숫자가 달라지니 review-42 기록을 먼저 지워요. 표가 없을 때의 오류는 무시해요.
+# 앞서 돌린 기록이 있으면 숫자가 달라지니 review-42 기록을 먼저 지워요. 테이블이 없을 때의 오류는 무시해요.
 for table in ["checkpoint_writes", "checkpoint_blobs", "checkpoints"]:
     psql(f"DELETE FROM {table} WHERE thread_id = 'review-42';")
 

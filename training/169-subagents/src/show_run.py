@@ -6,7 +6,7 @@
 import json
 import sys
 
-requests = []  # 모델을 부를 때마다 보낸 입력 토큰. --include-partial-messages를 붙이면 채워져요.
+requests = []  # 모델을 호출할 때마다 보낸 입력 토큰. --include-partial-messages를 붙이면 채워져요.
 
 
 def input_tokens(usage: dict) -> int:
@@ -45,4 +45,4 @@ for line in sys.stdin:
         print("[답]", event["result"].strip())
         print(f"[기록] 주고받기 {event['num_turns']}번, 입력 합계 {input_tokens(event['usage']):,}토큰")
         if requests:
-            print(f"[요청] 모델 호출 {len(requests)}번, 부를 때마다 입력 {' / '.join(f'{n:,}' for n in requests)}토큰")
+            print(f"[요청] 모델 호출 {len(requests)}번, 호출할 때마다 입력 {' / '.join(f'{n:,}' for n in requests)}토큰")

@@ -37,11 +37,11 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "숫자로 물었을 때",
       "start": "scone"
     },
     "p2": {
-      "description": "거르기",
+      "description": "범위 좁히기",
       "start": "filter_code"
     },
     "p3": {
@@ -49,19 +49,19 @@
       "start": "trgm_scone"
     },
     "p4": {
-      "description": "섞기",
+      "description": "순위로 섞기",
       "start": "compare"
     },
     "p5": {
-      "description": "다시 고르기",
+      "description": "모델로 다시 고르기",
       "start": "rerank_code"
     },
     "p6": {
-      "description": "비교와 오류",
+      "description": "빈 결과와 오류",
       "start": "all_zero"
     },
     "p7": {
-      "description": "실제 상황",
+      "description": "질문에 맞게 쓰기",
       "start": "x_which"
     },
     "intro": {

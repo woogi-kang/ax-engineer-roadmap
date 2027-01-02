@@ -39,7 +39,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "기기 안에서 답하는 모델",
       "start": "two"
     },
     "p2": {
@@ -55,11 +55,11 @@
       "start": "ways"
     },
     "p5": {
-      "description": "오류와 함정",
+      "description": "오류와 주의할 점",
       "start": "t_ko"
     },
     "p6": {
-      "description": "실제 상황",
+      "description": "대비책 정하기",
       "start": "j_cs"
     },
     "intro": {

@@ -1,10 +1,10 @@
-아니요, 월요일은 카페가 쉬므로 가도 안 됩니다.
+아니요, 월요일에는 수령 창구가 쉬므로 가도 안 됩니다.
 
-             total duration:       2.428561417s
-load duration:        1.106254417s
+total duration:       11.339163023s
+load duration:        6.31798635s
 prompt eval count:    62 token(s)
-prompt eval duration: 269.91ms
-prompt eval rate:     229.71 tokens/s
-eval count:           23 token(s)
-eval duration:        1.050104s
-eval rate:            21.90 tokens/s
+prompt eval duration: 1.117715s
+prompt eval rate:     55.47 tokens/s
+eval count:           25 token(s)
+eval duration:        3.900546s
+eval rate:            6.41 tokens/s

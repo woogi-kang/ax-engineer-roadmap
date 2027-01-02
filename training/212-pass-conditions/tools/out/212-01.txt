@@ -1,8 +1,8 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
-rootdir: ~/cafe-orders
+rootdir: ~/bulk-orders
 configfile: pyproject.toml
-plugins: anyio-4.16.0
+plugins: anyio-4.17.0
 collected 8 items
 
 test_decide.py .F.F....                                                  [100%]
@@ -32,6 +32,12 @@ E         + 되묻기
 
 test_decide.py:24: AssertionError
 =========================== short test summary info ============================
-FAILED test_decide.py::test_limit[30-\uc811\uc218] - AssertionError: assert '...
-FAILED test_decide.py::test_big_order_goes_first - AssertionError: assert '되...
-========================= 2 failed, 6 passed in 0.17s ==========================
+FAILED test_decide.py::test_limit[30-\uc811\uc218] - AssertionError: assert '사람' == '접수'
+  
+  - 접수
+  + 사람
+FAILED test_decide.py::test_big_order_goes_first - AssertionError: assert '되묻기' == '사람'
+  
+  - 사람
+  + 되묻기
+========================= 2 failed, 6 passed in 0.34s ==========================
