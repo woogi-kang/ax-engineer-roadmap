@@ -226,7 +226,7 @@ for k, (h, s, new) in enumerate(CASE):
 for k in range(1, 6):
     o.append(label(96 + k * 293 - 15, 776, "그다음에는요?", ASK, 1, size=26, mono=False))
 o.append(arrow(96, 822, 1820, 822, ASK, 1, 5, 18, wipe=True))
-o.append(T(96, 866, 1728, "보라색 세 단계는 넓게 물었을 때 나오지 않았어요.", 34, MAN, order=2))
+o.append(T(96, 866, 1728, "보라색 세 단계는 넓은 답에 없었어요. 30개와 글씨 이야기는 다음 장의 질문으로 들었어요.", 34, MAN, order=2))
 d.save("one_case", o, "평소에 하는 일 대신 어제 처리한 주문 한 건을 처음부터 이야기해 달라고 했어요. 위의 세 마디는 넓게 물었을 때 나온 답이고, 아래 여섯 단계는 대화 전체에서 나온 답을 순서대로 놓은 거예요. 보라색 세 단계는 넓은 답에 없었어요. 어제 한 건에서는 시각이 빠져 다시 물었다는 말이 나왔고, 그다음에는요, 하고 이어서 묻자 저녁에 민호 님에게 사진을 보낸다고 답했어요. 이 주문은 24개라서 관리자께 여쭤보는 일은 없었어요. 30개가 넘을 때 여쭤보는 일과 민호 님이 글씨를 못 읽어 또 묻는 일은 다음 장의 여섯 가지를 물어서 알게 됐어요.")
 
 SIX = [["시작 신호", "단체 주문은 어디로 들어와요?"], ["담당자", "답장은 누가 써요? 쉬는 날에는요?"], ["입력", "주문을 받으면 무엇을 어디에 적어요?"],
@@ -477,7 +477,7 @@ def src_color(line):
     """A card line with its source or check in the last parentheses colored."""
     m = re.match(r"(- |\d\. |> )?(.*?)( \([^()]*\))?$", line)
     pre, body, tail = m.groups()
-    col = {"기록": REC, "담당자 말": MAN}.get((tail or "").strip(" ()"), SUB)
+    col = {"기록": REC, "담당자 말": MAN}.get((tail or "").strip(" ()").split(",")[0], SUB)
     dot_ = "" if not pre or pre == "> " else (pre if pre[0].isdigit() else "· ")
     return e(dot_) + e(body) + (f' <span style="color:{col};font-weight:700">{e(tail.strip())}</span>' if tail else "")
 

@@ -206,7 +206,8 @@ d.save("raw", o, "그래프가 멈추면 invoke의 결과에 __interrupt__라는
 
 o = d.page("next", "2. 노드에서 멈추기", "get_state()로 저장된 상태와 다음 노드를 확인해요")
 rows = [("py", "saved = graph.get_state(config)"), ("py", 'print("values:", saved.values)'), ("py", 'print("next:", saved.next)')] + out_rows(O("163-08"), "ai")
-t = Term(96, 200, 1728, rows, fs=33, title="파이썬 · 앞 장에서 이어서", sid="next")
+rows = [(k, x) for k, t_ in rows for x in re.split(r"(?<=\\n)", t_)]  # wrap after the printed "\n" mark, not inside it
+t = Term(96, 200, 1728, rows, fs=32, title="파이썬 · 앞 장에서 이어서", sid="next")
 o.append(t.html())
 o.append(t.mark(1, t.find("values:", 1), "'reply'", A))
 o.append(t.mark(2, t.find("next: ("), "('review_by_admin',)", SET))
