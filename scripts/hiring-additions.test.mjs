@@ -9,9 +9,12 @@ const additionsDoc = read("hiring-additions.json");
 const additionsSchema = read("hiring-additions.schema.json");
 const { as_of, postings, held, excluded, annotations } = additionsDoc;
 const additions = [...postings, ...held, ...excluded];
-const monthly = fs.readdirSync(new URL("hiring-monthly/", research))
+const monthlyLists = fs.readdirSync(new URL("hiring-monthly/", research))
   .filter((file) => /^\d{4}-\d{2}\.json$/.test(file))
-  .flatMap((file) => read(`hiring-monthly/${file}`).postings);
+  .map((file) => read(`hiring-monthly/${file}`));
+const monthly = monthlyLists.flatMap((list) => list.postings);
+// 추가 수집분은 as_of 시점의 월간 목록과 겹치지 않게 만들었다. 그 뒤에 만든 월간 목록은 같은 공고를 다시 담을 수 있고, 사이트는 월간 쪽으로 한 번만 보여 준다.
+const monthlyAtImport = monthlyLists.filter((list) => list.checked_at <= additionsDoc.as_of).flatMap((list) => list.postings);
 const signals = read("hiring-signals.json").postings;
 const key = (p) => `${p.platform}:${p.platform_id}`;
 const followUps = Object.values(annotations).map((a) => a.follow_up).filter(Boolean);
@@ -30,8 +33,8 @@ test("each monthly and signal overlap has one matching alias", () => {
 });
 
 test("new, held and excluded IDs and primary links are unique across registries", () => {
-  const ids = new Set([...monthly.flatMap((p) => [p.id, key(p)]), ...signals.flatMap((p) => [p.id, p.canonical_job_id])]);
-  const urls = new Set([...monthly.map((p) => p.url ?? p.original_url), ...signals.flatMap((p) => p.sources.map((s) => s.url))]);
+  const ids = new Set([...monthlyAtImport.flatMap((p) => [p.id, key(p)]), ...signals.flatMap((p) => [p.id, p.canonical_job_id])]);
+  const urls = new Set([...monthlyAtImport.map((p) => p.url ?? p.original_url), ...signals.flatMap((p) => p.sources.map((s) => s.url))]);
   for (const p of [...additions, ...followUps]) {
     assert.match(p.id, /^\S+:\S+$/);
     assert.ok(!ids.has(p.id), p.id);
