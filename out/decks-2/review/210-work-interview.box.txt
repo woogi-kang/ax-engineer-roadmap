@@ -1,0 +1,8 @@
+== base_out.html
+  STRADDLE "첫 답장까지 가운데 값 10분" over the edge of ""
+  STRADDLE "다시 물은 주문 46건 / 105건 (44%)" over the edge of ""
+  STRADDLE "다시 물은 주문 185분" over the edge of ""
+  STRADDLE "30개가 넘는 주문 10건" over the edge of ""
+== talk1.html
+  STRADDLE "담당자: 네, 합쳐서 30개가 넘으면 관리자께 여쭤보고" over the edge of ""
+5 problems in 25 slides

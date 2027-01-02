@@ -1,0 +1,90 @@
+== big.html: ok
+== build.html: 
+  tight-b p "reply_graph.py" in div "PYreply_graph.p gap 7
+== cheatsheet.html: 
+  tight-l p "interrupt(값)" in div "interrupt(값)이 줄 gap 0
+  tight-l p "__interrupt__" in div "__interrupt__멈춘 gap 0
+  tight-l p "get_state(config)" in div "get_state(confi gap 0
+  tight-l p "Command(resume=값)" in div "Command(resume= gap 0
+  tight-l p "PostgresSaver" in div "PostgresSaverfr gap 0
+  tight-l p "thread_id" in div "thread_id멈출 때와  gap 0
+  tight-l p "멈춘 노드" in div "멈춘 노드첫 줄부터 다시 실 gap 0
+  tight-l p "끝난 노드" in div "끝난 노드저장됐으면 다시 실 gap 0
+  tight-l p "InMemorySaver" in div "InMemorySaver프로 gap 0
+  tight-l p "next == ()" in div "next == ()기다리는  gap 0
+  tight-l p "환불과 결제" in div "환불과 결제멱등 키를 함께  gap 0
+  tight-l p "끝난 기록" in div "끝난 기록보관 기간을 정해  gap 0
+== cover.html: 
+  overflow-self #cov-h1 "사람이 고를 때까지멈추고 이어 가요" ink r-212 b13
+== db_tables.html: 
+  cross p "review-42 |     5" × div ""
+== e_db.html: 
+  tight-b p "고치기" in div "SH고치기" gap 7
+  cross p "Is the server running on tha" × div ""
+== e_thread.html: 
+  tight-b p "저장된 적 없는 thread_id" in div "PY저장된 적 없는 thre gap 7
+  cross p "During task with name 'draft" × div ""
+== forget.html: 
+  tight-b p "forget.py" in div "PYforget.py" gap 7
+== hitl.html: 
+  tight-l p "멈추는 곳" in div "멈추는 곳에이전트가 도구를  gap 0
+  tight-l p "관리자에게 보여 줄 값" in div "관리자에게 보여 줄 값act gap 0
+  tight-l p "관리자가 보내는 값" in div "관리자가 보내는 값{"dec gap 0
+  tight-l p "추가할 코드" in div "추가할 코드미들웨어 목록에  gap 0
+== interrupt.html: 
+  tight-b p "reply_graph.py" in div "PYreply_graph.p gap 7
+== next.html: 
+  tight-l p "draft" in div "draft끝났어요values gap 0
+  tight-l p "review_by_admin" in div "review_by_admin gap 0
+  tight-l p "post" in div "post실행하기 전이에요승인 gap 0
+  cross p "values: {'review': '주문하고 일주일" × div ""
+  cross p "next: ('review_by_admin',)" × div ""
+== pg_resume.html: 
+  tight-b p "pg_resume.py" in div "PYpg_resume.py" gap 7
+  cross p "DB에서 꺼낸 상태: 주문하고 일주일을 기다렸어요." × div ""
+  cross p "승인 뒤 다음 노드: ()" × div ""
+== pg_start.html: 
+  tight-b p "pg_start.py" in div "PYpg_start.py" gap 7
+== pit_code.html: 
+  tight-b p "pitfall.py" in div "PYpitfall.py" gap 7
+== pit_fix.html: 
+  tight-b p "pitfall.py" in div "PYpitfall.py" gap 7
+  tight-l p "문자, 메일 보내기" in div "문자, 메일 보내기멈추기 전 gap 0
+  tight-l p "결제, 환불" in div "결제, 환불승인 다음 노드, gap 0
+  tight-l p "모델로 초안 쓰기" in div "모델로 초안 쓰기멈추기 전  gap 0
+== pit_run.html: ok
+== raw.html: 
+  cross p "[Interrupt(value={'review': " × div ""
+== recap.html: 
+  tight-l p "노드에서 멈출 때" in div "노드에서 멈출 때interr gap 0
+  tight-l p "관리자에게 보여 줄 때" in div "관리자에게 보여 줄 때__i gap 0
+  tight-l p "기다리는 요청인지 확인할 때" in div "기다리는 요청인지 확인할 때 gap 0
+  tight-l p "결정을 보낼 때" in div "결정을 보낼 때Command gap 0
+  tight-l p "서버를 다시 시작해도 남길 때" in div "서버를 다시 시작해도 남길  gap 0
+  tight-l p "두 번 하면 안 될 때" in div "두 번 하면 안 될 때노드  gap 0
+== refund_code.html: 
+  tight-b p "refund_start.py · refund_inb" in div "PYrefund_start. gap 7
+== refund_run.html: ok
+== resume.html: 
+  tight-b p "run_memory.py" in div "PYrun_memory.py gap 7
+  tight-l p "{"action": "approve"}" in div "{"action": "app gap 0
+  tight-l p "{"action": "edit", "reply": " in div "{"action": "edi gap 0
+  tight-l p "{"action": "reject"}" in div "{"action": "rej gap 0
+== run12.html: 
+  cross p "결정: approve → 승인" × div ""
+  cross p "멈춤: 배송 지연에 대해 진심으로 죄송해요. 다음엔" × div ""
+  cross p "결정: edit → 승인" × div ""
+== run3.html: 
+  tight-b p "posted.json" in div "{ }posted.json" gap 7
+  cross p "멈춤: 상자 찌그러졌다는 점 정말 죄송해요. 재발 " × div ""
+  cross p "결정: reject → 게시 안 함" × div ""
+== toc.html: 
+  overflow-self h2 "오늘의 순서" ink r0 b8
+== tone.html: ok
+== trouble.html: 
+  tight-l p "이어서 실행했는데 KeyError: 'review'" in div "이어서 실행했는데 KeyEr gap 0
+  tight-l p "psycopg.OperationalError: … " in div "psycopg.Operati gap 0
+  tight-l p "문자나 환불이 두 번 돼요" in div "문자나 환불이 두 번 돼요노 gap 0
+  tight-l p "다시 실행하면 get_state가 비어 있어요" in div "다시 실행하면 get_sta gap 0
+  tight-l p "기다리던 리뷰가 사라졌어요" in div "기다리던 리뷰가 사라졌어요같 gap 0
+== where.html: ok

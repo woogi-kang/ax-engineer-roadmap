@@ -1,0 +1,74 @@
+== ask_wide.html: ok
+== base_code.html: 
+  tight-b p "baseline.py" in div "PYbaseline.py" gap 7
+== base_out.html: 
+  cross p "첫 답장까지 가운데 값 10분" × div ""
+  cross p "다시 물은 주문 46건 / 105건 (44%)" × div ""
+  cross p "다시 물은 주문 185분" × div ""
+  cross p "30개가 넘는 주문 10건" × div ""
+== big.html: ok
+== card.html: ok
+== card_code.html: 
+  tight-b p "manager.py" in div "PYmanager.py" gap 7
+== cheatsheet.html: 
+  tight-l p "시작 신호" in div "시작 신호어디로 들어와요?" gap 0
+  tight-l p "담당자" in div "담당자누가 해요? 쉬는 날에 gap 0
+  tight-l p "입력" in div "입력무엇을 어디에 적어요?" gap 0
+  tight-l p "판단" in div "판단혼자 정하지 못하는 때는 gap 0
+  tight-l p "예외" in div "예외최근에 거절한 것은요?  gap 0
+  tight-l p "인계" in div "인계누가 받아요? 받은 분이 gap 0
+  tight-l p "그다음에는요?" in div "그다음에는요?어제 한 건을  gap 0
+  tight-l p "uv run manager.py" in div "uv run manager. gap 0
+  tight-l p "uv run baseline.py" in div "uv run baseline gap 0
+  tight-l p "df[df["열"] >= 1]" in div "df[df["열"] >= 1 gap 0
+  tight-l p ".median()" in div ".median()가운데 값" gap 0
+  tight-l p "f"{0.438:.0%}"" in div "f"{0.438:.0%}"비 gap 0
+  tight-l p "(담당자 말), (기록)" in div "(담당자 말), (기록)확인 gap 0
+  tight-l p "문제 문장" in div "문제 문장어떤 때, 무엇 때 gap 0
+== claim.html: 
+  edge div "" 0,0,1920,1080
+  edge div "1114111월화수목금토일" 0,0,1920,1080
+== columns.html: 
+  tight-l p "1" in div "102-09 09:43형광펜 gap 0
+  tight-l p "2" in div "202-09 11:44지우개 gap 0
+  tight-l p "3" in div "302-09 15:59스프링 gap 0
+  tight-l p "4" in div "402-10 09:20바인더 gap 0
+  tight-l p "5" in div "502-10 10:18형광펜 gap 0
+  tight-l p "6" in div "602-10 14:49스프링 gap 0
+== cover.html: 
+  overflow-self #cov-h1 "담당자에게묻고 일 적기" ink r-455 b13
+  overflow-self p "44%" ink r0 b8
+  text-overlap p "4주 기록" × p "44%"
+== flow.html: ok
+== mine.html: ok
+== one_case.html: ok
+== real.html: ok
+== request.html: ok
+== restate.html: ok
+== six.html: 
+  tight-l p "1" in div "1시작 신호단체 주문은 어디 gap 0
+  tight-l p "2" in div "2담당자답장은 누가 써요?  gap 0
+  tight-l p "3" in div "3입력주문을 받으면 무엇을  gap 0
+  tight-l p "4" in div "4판단혼자 정하지 못하고 여 gap 0
+  tight-l p "5" in div "5예외최근에 거절한 주문이  gap 0
+  tight-l p "6" in div "6인계적은 내용은 누가 받아 gap 0
+== split.html: 
+  tight-b p "work_card.md" in div "MDwork_card.md" gap 7
+== talk1.html: 
+  cross p "담당자: 네, 합쳐서 30개가 넘으면 관리자께 여쭤" × div ""
+== talk2.html: ok
+== three.html: ok
+== toc.html: 
+  overflow-self h2 "오늘의 순서" ink r0 b8
+== trouble.html: 
+  tight-l p "ConnectionError" in div "ConnectionError gap 0
+  tight-l p "model '…' not found" in div "model '…' not f gap 0
+  tight-l p "Failed to spawn: baseline.py" in div "Failed to spawn gap 0
+  tight-l p ""그건 잘 모르겠어요"만 나와요" in div ""그건 잘 모르겠어요"만 나 gap 0
+  tight-l p ""어떤 게 궁금하세요?"만 나와요" in div ""어떤 게 궁금하세요?"만  gap 0
+  tight-l p "앞에서 한 답과 다른 말을 해요" in div "앞에서 한 답과 다른 말을  gap 0
+== unknown.html: 
+  tight-l p "“가끔 있어요”" in div "“가끔 있어요”날짜나 시각이 gap 0
+  tight-l p "“한 달에 한두 번”" in div "“한 달에 한두 번”30개가 gap 0
+  tight-l p "“그건 잘 모르겠어요”" in div "“그건 잘 모르겠어요”답장  gap 0
+== wait.html: ok

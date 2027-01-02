@@ -1,0 +1,114 @@
+== all_q.html: ok
+== ask_both.html: 
+  tight-b p "graph_ask.py · 세 번째 질문" in div "TXTgraph_ask.py gap 7
+== ask_milk.html: 
+  tight-b p "graph_ask.py · 첫 번째 질문" in div "TXTgraph_ask.py gap 7
+  cross p "{'product': '바인더', 'relation" × div ""
+  cross p "{'product': '스프링노트', 'relati" × div ""
+  cross p "{'product': '볼펜', 'relation'" × div ""
+  cross p "{'product': '형광펜', 'relation" × div ""
+== cheatsheet.html: 
+  tight-l p "(:Product {name: '스프링노트'})" in div "(:Product {name gap 0
+  tight-l p "-[:CONTAINS]->" in div "-[:CONTAINS]->방 gap 0
+  tight-l p "A|B" in div "A|B두 관계 중 하나" gap 0
+  tight-l p "MERGE" in div "MERGE없을 때만 만들기" gap 0
+  tight-l p "OPTIONAL MATCH" in div "OPTIONAL MATCH없 gap 0
+  tight-l p "->{1,10}" in div "->{1,10}1~10단계  gap 0
+  tight-l p "DETACH DELETE" in div "DETACH DELETE노드 gap 0
+  tight-l p "Fact" in div "Factproduct, re gap 0
+  tight-l p "Literal" in div "Literal관계는 세 가지 gap 0
+  tight-l p "원문과 비교" in div "원문과 비교뽑은 사실은 사람 gap 0
+  tight-l p "r.source" in div "r.source관계마다 출처 gap 0
+  tight-l p "$product" in div "$product값은 따로 넘 gap 0
+  tight-l p "관계 없음" in div "관계 없음적혀 있지 않다는  gap 0
+  tight-l p "답 끝의 안내" in div "답 끝의 안내코드로 붙이기" gap 0
+== cover.html: 
+  overflow-self #cov-h1 "그래프 RAG" ink r-455 b13
+== e_auth.html: 
+  tight-b p "비밀번호를 일부러 틀리게 적은 코드" in div "PY비밀번호를 일부러 틀리게 gap 7
+  tight-b p "고치기" in div "PY고치기" gap 7
+== e_case.html: 
+  cross p "0 rows" × div ""
+== extract_check.html: ok
+== extract_run.html: 
+  cross p "== allergy.md#1 ==" × div ""
+  cross p "== allergy.md#2 ==" × div ""
+  cross p "== allergy.md#3 ==" × div ""
+== fact_code.html: 
+  tight-b p "extract.py" in div "PYextract.py" gap 7
+== facts_code.html: 
+  tight-b p "graph_rag.py · graph_facts()" in div "TXTgraph_rag.py gap 7
+  cross p "← 없어도 상품은 남겨요" × div ""
+  cross p "바인더 -[바꿀 수 있음]-> 니켈 (allergy" × div ""
+  cross p "스프링노트 -[바꿀 수 있음]-> 니켈 (aller" × div ""
+== graph_view.html: ok
+== hops.html: 
+  tight-b p "hops.cypher" in div "TXThops.cypher" gap 7
+  tight-l p "니켈이 든 상품을 모두" in div "니켈이 든 상품을 모두WHE gap 0
+  tight-l p "천연고무와 향료가 둘 다" in div "천연고무와 향료가 둘 다GR gap 0
+  tight-l p "부품의 부품까지 니켈이 든 상품" in div "부품의 부품까지 니켈이 든  gap 0
+== load_code.html: 
+  tight-b p "load.py" in div "PYload.py" gap 7
+== loose.html: 
+  tight-b p "graph_answer()의 지시에서 뺀 줄" in div "TXTgraph_answer gap 7
+  cross p "볼펜, 형광펜은 "묻을 수 있음"으로 표기되어 있어" × div ""
+  cross p "이 제품들은 니켈이 포함되어 있는지 명확히 알 수 " × div ""
+  cross p "니켈 알레르기가 있으시다면, 바인더와 스프링노트는 " × div ""
+== many.html: 
+  cross p "조각 3개를 넘기면: 3/6개 (스프링노트, 바인더" × div ""
+  cross p "조각 5개를 넘기면: 5/6개 (스프링노트, 바인더" × div ""
+  cross p "사실에서 꺼내면: 6/6개 (스프링노트, 바인더, " × div ""
+== merge.html: 
+  tight-b p "CREATE 두 번" in div "TXTCREATE 두 번" gap 7
+  tight-b p "모두 지우고 MERGE 두 번" in div "TXT모두 지우고 MERGE gap 7
+== no_edge.html: 
+  cross p ""CONTAINS", "천연고무"" × div ""
+  cross p ""CONTAINS", "향료"" × div ""
+== pattern.html: ok
+== pick.html: 
+  tight-b p "graph_rag.py" in div "PYgraph_rag.py" gap 7
+  tight-l p "송진 알레르기가 있어요" in div "송진 알레르기가 있어요송진엽 gap 0
+  tight-l p "양모 알레르기가 있어요" in div "양모 알레르기가 있어요천연고 gap 0
+== plan.html: ok
+== ports.html: 
+  cross p ""bolt_direct": "bolt://local" × div ""
+  cross p ""neo4j_version": "2026.11.0"" × div ""
+  cross p ""neo4j_edition": "community"" × div ""
+== recap.html: 
+  tight-l p "Neo4j를 켤 때" in div "Neo4j를 켤 때neo4j gap 0
+  tight-l p "사실을 저장할 때" in div "사실을 저장할 때MERGEM gap 0
+  tight-l p "조건에 맞는 것을 찾을 때" in div "조건에 맞는 것을 찾을 때M gap 0
+  tight-l p "맞는 것이 없어도 남길 때" in div "맞는 것이 없어도 남길 때O gap 0
+  tight-l p "파이썬에서 질의할 때" in div "파이썬에서 질의할 때exec gap 0
+  tight-l p "연습한 것을 지울 때" in div "연습한 것을 지울 때DETA gap 0
+== run.html: 
+  tight-b p "터미널에 입력할 명령" in div "SH터미널에 입력할 명령" gap 7
+  cross p "graph     neo4j:2026.11   0." × div ""
+== side.html: ok
+== table_graph.html: 
+  tight-l p "스프링노트" in div "스프링노트CONTAINS니켈 gap 0
+  tight-l p "바인더" in div "바인더CONTAINS니켈" gap 0
+  tight-l p "스프링노트" in div "스프링노트CAN_SWAP플라 gap 0
+  tight-l p "바인더" in div "바인더CAN_SWAP플라스틱 gap 0
+== toc.html: 
+  overflow-self h2 "오늘의 순서" ink r0 b8
+== toy.html: 
+  tight-b p "toy.cypher" in div "TXTtoy.cypher" gap 7
+  cross p "← 노드 둘, 관계 하나" × div ""
+  cross p "← 노드와 관계를 모두 지워요" × div ""
+== trouble.html: 
+  tight-l p "neo4j.exceptions.AuthError: " in div "neo4j.exception gap 0
+  tight-l p "docker logs graph에 Invalid v" in div "docker logs gra gap 0
+  tight-l p "같은 상품이 두 개씩 나와요" in div "같은 상품이 두 개씩 나와요 gap 0
+  tight-l p "MATCH 결과가 0줄이에요" in div "MATCH 결과가 0줄이에요 gap 0
+  tight-l p ""바꿀 수 있음"의 소재가 니켈이에요" in div ""바꿀 수 있음"의 소재가  gap 0
+== x_uses.html: 
+  tight-l p "사내 조직" in div "사내 조직(:Person)- gap 0
+  tight-l p "제조" in div "제조(:Part)-[:SUP gap 0
+  tight-l p "사내 규정" in div "사내 규정(:Rule)-[: gap 0
+  tight-l p "우리 문구" in div "우리 문구(:Product) gap 0
+== x_when.html: 
+  tight-l p "잘 답하는 질문" in div "잘 답하는 질문다른 말로 물 gap 0
+  tight-l p "미리 할 일" in div "미리 할 일조각으로 나누고  gap 0
+  tight-l p "틀리는 이유" in div "틀리는 이유필요한 조각이 3 gap 0
+  tight-l p "문서가 바뀌면" in div "문서가 바뀌면바뀐 조각만 다 gap 0
