@@ -1,0 +1,95 @@
++ echo '== 제약'
+== 제약
++ printf '%s\n' 'MATCH (n) DETACH DELETE n;' 'CREATE CONSTRAINT product_name IF NOT EXISTS FOR (m:Product) REQUIRE m.name IS UNIQUE;' 'CREATE CONSTRAINT material_name IF NOT EXISTS FOR (i:Material) REQUIRE i.name IS UNIQUE;' 'SHOW CONSTRAINTS YIELD name, type;'
++ C
++ docker exec -i graph cypher-shell -u neo4j -p shop12345 --format plain
+name, type
+"material_name", "NODE_PROPERTY_UNIQUENESS"
+"product_name", "NODE_PROPERTY_UNIQUENESS"
++ echo '== load'
+== load
++ cd src
++ P load.py
+넣은 사실: 11 / 상품 수: 7
++ echo 'load exit 0'
+load exit 0
++ echo '== 고치는 질의'
+== 고치는 질의
++ cat
++ C
++ docker exec -i graph cypher-shell -u neo4j -p shop12345 --format plain
++ echo '== graph_ask'
+== graph_ask
++ cd src
++ P graph_ask.py
+== 니켈이 들어가거나 묻을 수 있는 상품 ==
+  {'product': '바인더', 'relation': 'CONTAINS', 'source': 'allergy.md#1'}
+  {'product': '스프링노트', 'relation': 'CONTAINS', 'source': 'allergy.md#1'}
+  {'product': '볼펜', 'relation': 'MAY_CONTAIN', 'source': 'allergy.md#3'}
+  {'product': '형광펜', 'relation': 'MAY_CONTAIN', 'source': 'allergy.md#3'}
+
+== 니켈 대신 바꿀 수 있는 상품 ==
+  {'product': '스프링노트', 'swap': '플라스틱 링', 'source': 'allergy.md#1'}
+  {'product': '바인더', 'swap': '플라스틱 링', 'source': 'allergy.md#1'}
+
+== 천연고무와 향료가 모두 들어간 상품 ==
+  {'product': '스탬프'}
+  {'product': '지우개'}
+
++ echo '== graph_rag'
+== graph_rag
++ cd src
++ P graph_rag.py
+질문: 니켈 알레르기가 있어요. 조심해야 할 상품을 모두 알려 주세요.
+
+== 벡터 RAG (5강) ==
+볼펜과 형광펜에는 니켈이 없고, 스프링노트와 바인더에는 니켈이 들어 있어요. 니켈이 들어간 상품은 스프링노트와 바인더예요. sources: ['allergy.md#1', 'allergy.md#3']
+출처: allergy.md#1, allergy.md#3
+
+고른 소재: 니켈
+== 그래프에서 꺼낸 사실 ==
+  바인더 -[들어감]-> 니켈 (allergy.md#1)
+  바인더 -[바꿀 수 있음]-> 플라스틱 링 (allergy.md#1)
+  볼펜 -[묻을 수 있음]-> 니켈 (allergy.md#3)
+  스프링노트 -[들어감]-> 니켈 (allergy.md#1)
+  스프링노트 -[바꿀 수 있음]-> 플라스틱 링 (allergy.md#1)
+  형광펜 -[묻을 수 있음]-> 니켈 (allergy.md#3)
+
+== 그래프 RAG ==
+니켈 알레르기가 있는 경우 바인더, 스프링노트, 볼펜, 형광펜에 들어감 있습니다. 플라스틱 링으로 바꿀 수 있는 상품은 바인더와 스프링노트입니다.
+매뉴얼에 적힌 상품만 알려 드려요. 다른 상품은 고객센터에 확인해 주세요.
+
+질문: 송진 알레르기가 있어요. 조심해야 할 상품을 모두 알려 주세요.
+
+== 벡터 RAG (5강) ==
+볼펜과 형광펜에는 주요 알레르기 소재가 들어가지 않아요. 다만 같은 작업대에서 니켈을 다뤄서 아주 적은 양이 묻을 수 있어요. sources: ['allergy.md#3']
+출처: allergy.md#3
+
+고른 소재: 송진
+== 그래프에서 꺼낸 사실 ==
+  엽서 -[들어감]-> 송진 (allergy.md#2)
+
+== 그래프 RAG ==
+송진 알레르기가 있어요. 들어감이 있는 상품은 엽서입니다. 엽서를 사용할 경우 송진 알레르기 상품으로 간주됩니다. 송진 알레르기 상품은 엽서에 포함됩니다.
+매뉴얼에 적힌 상품만 알려 드려요. 다른 상품은 고객센터에 확인해 주세요.
+
+질문: 양모 알레르기가 있어요. 조심해야 할 상품을 모두 알려 주세요.
+
+== 벡터 RAG (5강) ==
+매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.
+출처: 
+
+고른 소재: 천연고무
+매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.
+
++ echo '== hops {1,2}'
+== hops {1,2}
++ sed 's/{1,10}/{1,2}/' src/hops.cypher
++ C
++ docker exec -i graph cypher-shell -u neo4j -p shop12345 --format plain
+product
+"바인더"
+"스프링노트"
+product
+"바인더"
+"스프링노트"

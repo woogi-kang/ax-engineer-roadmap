@@ -1,0 +1,1 @@
+{"query_api":"http://localhost:7474/db/{databaseName}/query/v{queryApiMajorVersion}","bolt_routing":"neo4j://localhost:7687","query":"http://localhost:7474/db/{databaseName}/query/v2","transaction":"http://localhost:7474/db/{databaseName}/tx","bolt_direct":"bolt://localhost:7687","neo4j_version":"2026.11.0","neo4j_edition":"community","query_api_versions":["2.1"]}

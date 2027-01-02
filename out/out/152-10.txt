@@ -1,0 +1,3 @@
+rel, material
+"CONTAINS", "천연고무"
+"CONTAINS", "향료"

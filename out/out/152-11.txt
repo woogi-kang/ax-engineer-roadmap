@@ -1,0 +1,7 @@
++---------+
+| product |
++---------+
++---------+
+
+0 rows
+ready to start consuming query after 49 ms, results consumed after another 0 ms

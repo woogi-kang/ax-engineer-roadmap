@@ -1,0 +1,161 @@
++ cd training
++ T=/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training
+++ ls -d 152-graph-rag
++ d=152-graph-rag
++ n=152
++ Q4=qwen3:4b-instruct-2507-q4_K_M
+++ '[' 152 = 182 ']'
+++ echo 0.40.25
++ docker run -d --name ollama --network host -v ollama:/root/.ollama -v /home/runner:/home/runner -v /tmp:/tmp ollama/ollama:0.40.25
+Unable to find image 'ollama/ollama:0.40.25' locally
+0.40.25: Pulling from ollama/ollama
+cd51278f9cc3: Pulling fs layer
+af72ab9ede75: Pulling fs layer
+ffd9e77a7fd8: Pulling fs layer
+ffd9e77a7fd8: Download complete
+af72ab9ede75: Download complete
+af72ab9ede75: Pull complete
+ffd9e77a7fd8: Pull complete
+cd51278f9cc3: Download complete
+cd51278f9cc3: Pull complete
+Digest: sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+Status: Downloaded newer image for ollama/ollama:0.40.25
+9ecc5f8415e152778780f69c0d0ed803fdd5b279cf6854548d1d1ab3653cad05
++ printf '#!/bin/sh\nw=$PWD; exec docker exec -i ${OLLAMA_HOST:+-e OLLAMA_HOST=$OLLAMA_HOST} -w "$w" ollama ollama "$@"\n'
++ sudo tee /usr/local/bin/ollama
++ sudo chmod +x /usr/local/bin/ollama
+++ seq 30
++ for i in $(seq 30)
++ curl -sf localhost:11434/api/version
++ sleep 1
++ for i in $(seq 30)
++ curl -sf localhost:11434/api/version
+{"version":"0.40.25"}+ break
++ '[' 152 = 185 ']'
++ pull qwen3:4b-instruct-2507-q4_K_M
++ for m in "$@"
++ ollama pull qwen3:4b-instruct-2507-q4_K_M
++ tail -1
+success [K[?25h[?2026l
++ case $n in
++ pull qwen3-embedding:0.6b
++ for m in "$@"
++ ollama pull qwen3-embedding:0.6b
++ tail -1
+success [K[?25h[?2026l
++ '[' 152 = 182 ']'
++ '[' 152 = 181 ']'
++ '[' 152 = 184 ']'
++ '[' 152 = 185 ']'
++ PV='uv run --no-project --python 3.13'
++ case $n in
++ docker run -d --name vdb -e POSTGRES_PASSWORD=shop1234 -p 5432:5432 pgvector/pgvector:pg18
+Unable to find image 'pgvector/pgvector:pg18' locally
+pg18: Pulling from pgvector/pgvector
+c6388ef232cd: Pulling fs layer
+40748add9f4f: Pulling fs layer
+8e4857f35fce: Pulling fs layer
+0f12a37b90bb: Pulling fs layer
+c1436cf65049: Pulling fs layer
+a1361b767ece: Pulling fs layer
+84a852dae169: Pulling fs layer
+7fe3468bf416: Pulling fs layer
+0afa8bd0fe3a: Pulling fs layer
+edf2405c6afe: Pulling fs layer
+1c59edd7eb40: Pulling fs layer
+61061a425fb0: Pulling fs layer
+7cb67b3b537a: Pulling fs layer
+1f9264605174: Pulling fs layer
+0afa8bd0fe3a: Download complete
+61061a425fb0: Download complete
+c6388ef232cd: Download complete
+c1436cf65049: Download complete
+84a852dae169: Download complete
+7fe3468bf416: Download complete
+7cb67b3b537a: Download complete
+7f8494336c69: Download complete
+8e4857f35fce: Download complete
+1c59edd7eb40: Download complete
+1f9264605174: Download complete
+0f12a37b90bb: Download complete
+a1361b767ece: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+edf2405c6afe: Download complete
+8e4857f35fce: Pull complete
+0f12a37b90bb: Pull complete
+c1436cf65049: Pull complete
+0afa8bd0fe3a: Pull complete
+84a852dae169: Pull complete
+7fe3468bf416: Pull complete
+a1361b767ece: Pull complete
+edf2405c6afe: Pull complete
+61061a425fb0: Pull complete
+7cb67b3b537a: Pull complete
+1c59edd7eb40: Pull complete
+1f9264605174: Pull complete
+c6388ef232cd: Pull complete
+Digest: sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+Status: Downloaded newer image for pgvector/pgvector:pg18
+5451f58882b59a24ae166a28804b92b4a71149047e3d9217de36668e83fe3394
++ sleep 8
++ docker exec vdb psql -U postgres -c 'CREATE EXTENSION IF NOT EXISTS vector; ' -c 'CREATE EXTENSION IF NOT EXISTS pg_trgm;'
+CREATE EXTENSION
+CREATE EXTENSION
++ case $n in
+++ ls -d 148-pgvector
++ s=148-pgvector
++ cd 148-pgvector/src
++ uv run --no-project --python 3.13 --with ollama --with 'psycopg[binary]' --with pgvector python store.py
+Downloading cpython-3.13.18-linux-x86_64-gnu (download) (30.2MiB)
+ Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+Downloading pydantic-core (2.2MiB)
+Downloading psycopg-binary (3.7MiB)
+ Downloaded pydantic-core
+ Downloaded psycopg-binary
+Installed 15 packages in 4ms
+조각 수: 18 / 벡터 길이: 1024
+저장한 줄: 18
++ '[' 152 = 152 ']'
++ docker run -d --name graph -e NEO4J_AUTH=neo4j/shop12345 -p 7474:7474 -p 7687:7687 neo4j:2026.11
+Unable to find image 'neo4j:2026.11' locally
+2026.11: Pulling from library/neo4j
+3b1f800cb9fc: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+3b7a6a760fb7: Pulling fs layer
+be52af8579f9: Pulling fs layer
+4f4fb700ef54: Already exists
+bd83e1736dd4: Download complete
+be52af8579f9: Download complete
+8cf6a1d208ee: Download complete
+95e67d9a68c4: Download complete
+3b1f800cb9fc: Download complete
+95e67d9a68c4: Pull complete
+3b7a6a760fb7: Download complete
+be52af8579f9: Pull complete
+3b1f800cb9fc: Pull complete
+4f4fb700ef54: Pull complete
+3b7a6a760fb7: Pull complete
+Digest: sha256:cc4a557fe6ca37e102b27f2955cacc761d5eb7429d1c7d44da85f3cf28f80fea
+Status: Downloaded newer image for neo4j:2026.11
+bed0bf777a204d9ddffc8e790d637ac42d7f534a497c2f7a97daf20b5cf2572b
++ sleep 30
++ case $n in
++ case $n in
++ '[' 152 = 184 ']'
++ '[' 152 = 185 ']'
++ cd 152-graph-rag
++ mkdir -p tools/out/new
++ '[' -f /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/.ai-only ']'
+++ awk '-F\t' -v n=152 '$1==n&&$2~/gen_(responses|outputs)/{print $3}' /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/.ai-deps
++ o='--with ollama --with "psycopg[binary]" --with pgvector --with pydantic --with neo4j'
++ PV='uv run --no-project --python 3.13'
++ OPT='--with ollama --with "psycopg[binary]" --with pgvector --with pydantic --with neo4j'
++ timeout 40m bash -x /home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/.ai-extra/152.sh
++ N=/home/runner/work/ax-engineer-roadmap/ax-engineer-roadmap/training/152-graph-rag/tools/out/new
++ P tools/gen_responses.py
++ git status --short .
++ head
+?? tools/out/new/
++ exit 0

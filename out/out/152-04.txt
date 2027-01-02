@@ -1,0 +1,13 @@
+== 니켈이 들어가거나 묻을 수 있는 상품 ==
+  {'product': '바인더', 'relation': 'CONTAINS', 'source': 'allergy.md#1'}
+  {'product': '스프링노트', 'relation': 'CONTAINS', 'source': 'allergy.md#1'}
+  {'product': '볼펜', 'relation': 'MAY_CONTAIN', 'source': 'allergy.md#3'}
+  {'product': '형광펜', 'relation': 'MAY_CONTAIN', 'source': 'allergy.md#3'}
+
+== 니켈 대신 바꿀 수 있는 상품 ==
+  {'product': '스프링노트', 'swap': '니켈', 'source': 'allergy.md#1'}
+  {'product': '바인더', 'swap': '니켈', 'source': 'allergy.md#1'}
+
+== 천연고무와 향료가 모두 들어간 상품 ==
+  {'product': '스탬프'}
+  {'product': '지우개'}
