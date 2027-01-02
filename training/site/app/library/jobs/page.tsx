@@ -8,6 +8,7 @@ import { Fold } from "@/components/LibShow";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import { hiringInsights } from "@/lib/hiring-insights";
+import { todayKst } from "@/lib/hiring-view";
 import Findings from "./Findings";
 import Jobs from "./Jobs";
 import "../library.css";
@@ -53,6 +54,7 @@ export default async function JobsPage() {
           months={months}
           supplement={supplement}
           additionsSource={ghBlob("research/hiring-additions.json")}
+          builtOn={todayKst()}
           roles={ROLE_KO}
           tags={TAG_KO}
         >

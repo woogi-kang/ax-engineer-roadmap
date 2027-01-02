@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, ChevronRight, Search } from "lucide-react";
 import type { Job } from "@/lib/hiring";
+import { lastDay, OTHER_REGIONS, placeText, regionOf, REGIONS, statusOn, todayKst } from "@/lib/hiring-view";
 import type { library } from "@/lib/library";
 import type { projects } from "@/lib/ax";
 import styles from "./jobs.module.css";
@@ -19,7 +20,9 @@ type Month = ReturnType<typeof library>["hiring"][number] & { source: string };
 type Supplement = ReturnType<typeof library>["supplement"];
 type Labels = { roles: Record<string, string>; tags: Record<string, string> };
 
-const place = (p: Job) => (p.location.startsWith("Seoul,") ? "서울" : p.location.split(/[ (·;]/)[0].replace(/(특별시|(?<=서울)시|광역시|특별자치시|특별자치도)$/, "").replace(/^경기도$/, "경기"));
+/** 화면에 보이는 공고. found는 확인한 날의 모집 상태이고, status는 오늘 날짜로 다시 정한 상태예요. */
+type Shown = Job & { found: string };
+const place = (p: Job) => regionOf(p.location);
 
 /** 공고마다 다르게 적힌 경력 조건을 최소 연차로 묶어요. 신입을 받는 공고가 먼저예요. */
 const EXP = ["신입 가능", "경력 무관", "최소 1~3년", "최소 4~7년", "최소 8년 이상", "연차 안 적힘", "미확인"];
@@ -46,11 +49,13 @@ const titleText = (p: Job) => {
   const m = /^\[([^\]]+)\]\s*(.+)$/.exec(p.title);
   return m && p.company.includes(m[1]) ? m[2] : p.title;
 };
-function dueText(p: Job) {
+/** 마감 칸. 해가 바뀐 뒤에도 헷갈리지 않게 연도까지 적어요. */
+function dueText(p: Shown) {
+  const day = dateKo(lastDay(p.deadline) ?? undefined);
+  if (p.status === "closed") return day && p.found !== "closed" ? `${day} 마감` : "마감";
   if (p.status !== "open" && p.status !== "application") return statuses[p.status] ?? "";
-  if (p.deadline === "rolling") return "상시";
-  const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.deadline);
-  return d ? `${+d[2]}월 ${+d[3]}일` : p.deadline ? "원문 확인" : "안 적힘";
+  if (day) return day;
+  return p.deadline === "rolling" ? "상시" : p.deadline ? "원문 확인" : "안 적힘";
 }
 
 type Bar = { key: string; label: string; n: number };
@@ -78,7 +83,7 @@ function Bars({ title, bars, picked, onPick }: { title: string; bars: Bar[]; pic
 }
 
 /** 공고의 자세한 내용. "자세한 내용 함께 보기"를 켜면 줄 아래에 나와요. */
-function Detail({ job, roles, tags }: { job: Job } & Labels) {
+function Detail({ job, roles, tags }: { job: Shown } & Labels) {
   const extra = job.follow_up;
   const sources = extra?.cross_sources ?? job.crossSources ?? [];
   const lines: [string, React.ReactNode][] = [
@@ -87,7 +92,7 @@ function Detail({ job, roles, tags }: { job: Job } & Labels) {
     ["공고 태그", job.requiredSkills?.join(", ")],
     ["있으면 좋은 기술", job.preferredSkills?.join(", ")],
     ["하는 일", job.responsibilities],
-    ["모집", [statuses[job.status], job.deadline && `마감 ${job.deadline === "rolling" ? "상시 채용" : job.deadline.replace(/ *; */g, " · ")}`, job.published && `게시 ${job.published}`, `${job.checked} 확인`].filter(Boolean).join(" · ")],
+    ["모집", [job.status === job.found ? statuses[job.status] : `마감일 지남(확인한 날에는 ${statuses[job.found]})`, job.deadline && `마감 ${job.deadline === "rolling" ? "상시 채용" : job.deadline.replace(/ *; */g, " · ")}`, job.published && `게시 ${job.published}`, `${job.checked} 확인`].filter(Boolean).join(" · ")],
     ["확인한 내용", job.evidence],
     ["메모", job.note?.replace(/ *; */g, " · ")],
     ["다시 확인", extra && `${extra.checked_at} ${extra.evidence ?? ""} · 마감 조건 ${extra.deadline ?? "없음"} · ${extra.id}`],
@@ -120,9 +125,9 @@ function Detail({ job, roles, tags }: { job: Job } & Labels) {
   );
 }
 
-function Listing({ job, roles, tags, full }: { job: Job; full: boolean } & Labels) {
+function Listing({ job, roles, tags, full }: { job: Shown; full: boolean } & Labels) {
   const due = dueText(job);
-  const where = job.location === "미확인" ? "" : job.location.split(" ").slice(0, 2).join(" ");
+  const where = placeText(job.location);
   const body = (
     <>
       <span className="tx">
@@ -167,11 +172,14 @@ type Props = Labels & {
   months: Month[];
   supplement: Supplement;
   additionsSource: string;
+  /** 사이트를 만든 날. 화면이 열리면 접속한 날짜로 바꿔요 */
+  builtOn: string;
   children: React.ReactNode;
 };
 
-export default function Jobs({ months, supplement, additionsSource, roles: monthlyRoles, tags, children }: Props) {
+export default function Jobs({ months, supplement, additionsSource, builtOn, roles: monthlyRoles, tags, children }: Props) {
   const latest = months[0]?.month ?? "all";
+  const [today, setToday] = useState(builtOn);
   const [view, setView] = useState(latest);
   const [role, setRole] = useState("");
   const [status, setStatus] = useState("");
@@ -184,6 +192,8 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
   const [limit, setLimit] = useState(FIRST);
   const initialized = useRef(false);
   const { added, examples } = supplement;
+  // 확인한 날 모집 중이던 공고도 마감일이 지나면 마감으로 바꿔요
+  const dated = useMemo(() => (job: Job): Shown => ({ ...job, found: job.status, status: statusOn(job, today) }), [today]);
   const all = useMemo(() => {
     const historical = months
       .flatMap((m) => m.postings)
@@ -198,8 +208,8 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
           note: `${job.checked} 월간 조사에서 확인한 마감일은 ${job.deadline}이었어요.`,
         };
       });
-    return [...added, ...historical, ...examples].sort((a, b) => b.checked.localeCompare(a.checked));
-  }, [added, months, examples]);
+    return [...added, ...historical, ...examples].map(dated).sort((a, b) => b.checked.localeCompare(a.checked));
+  }, [added, months, examples, dated]);
   const extraMonths = useMemo(() => {
     const known = new Set(months.map((m) => m.month));
     const keys = [...new Set(all.map((j) => j.checked.slice(0, 7)).filter((k) => /^\d{4}-\d{2}$/.test(k) && !known.has(k)))].sort((a, b) =>
@@ -220,9 +230,18 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
     ],
     [all.length, extraMonths, months],
   );
+  // 날짜가 바뀌어도 그대로인 값이라, 주소를 읽는 효과가 다시 돌지 않아요
+  const viewKeys = views.filter((v) => v.count > 0).map((v) => v.key).join();
   const month = months.find((m) => m.month === view);
   const extraMonth = extraMonths.find((m) => m.key === view);
-  const jobs = month ? month.postings : extraMonth ? extraMonth.postings : all;
+  const jobs = useMemo(() => {
+    if (!month) return extraMonth ? extraMonth.postings : all;
+    // 나중에 다시 확인한 공고는 그때의 마감일과 상태를 써요
+    return month.postings.map((job) => dated(job.follow_up ? { ...job, deadline: job.follow_up.deadline ?? "", status: job.follow_up.status } : job));
+  }, [month, extraMonth, all, dated]);
+  const closed = jobs.filter((p) => p.status === "closed").length;
+  // 처음에는 마감된 공고를 빼고 보여 줘요. all이면 모두, 상태를 고르면 그 상태만이에요
+  const inStatus = (p: Shown) => (status === "all" ? true : status ? p.status === status : p.status !== "closed");
   const roles: Record<string, string> = { ...monthlyRoles, "ai-agent": "AI 에이전트", ...(month ? {} : { other: "기타" }) };
   const exercise = role === "ax" || role === "ai-agent" || role === "fde" ? practice[role] : undefined;
   const statusCounts = Object.entries(statuses)
@@ -237,16 +256,18 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
     const count = jobs.filter((p) => p.tags.includes(key)).length;
     return count ? [`${name} ${count}건`] : [];
   });
-  // 지역은 고른 달에서 많은 순서예요
-  const regions = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const p of jobs) if (p.location !== "미확인" && place(p)) m.set(place(p), (m.get(place(p)) ?? 0) + 1);
-    return [...m].sort((a, b) => b[1] - a[1]).map(([name]) => name);
-  }, [jobs]);
-  const inRegion = (p: Job) => !region || (region === "rest" ? !regions.slice(0, TOP).includes(place(p)) : place(p) === region);
+  const live = jobs.filter(inStatus);
+  // 지역은 지금 보는 공고에서 많은 순서이고, 해외, 원격, 기타는 맨 뒤예요. 숫자가 같으면 시·도 순서를 따라요.
+  // 고른 지역은 공고가 모두 마감돼도 선택 칸에 남겨 둬요.
+  const count = (name: string) => live.filter((p) => place(p) === name).length;
+  const known = REGIONS.filter((name) => count(name) > 0);
+  const regions = [...known.filter((x) => !OTHER_REGIONS.includes(x)).sort((a, b) => count(b) - count(a)), ...known.filter((x) => OTHER_REGIONS.includes(x))];
+  if (REGIONS.includes(region) && !regions.includes(region)) regions.push(region);
+  const top = regions.slice(0, TOP);
+  const inRegion = (p: Job) => !region || (region === "rest" ? !top.includes(place(p)) : place(p) === region);
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const results = jobs.filter((p) => {
-    if (!inRegion(p) || (role && p.role !== role) || (status && p.status !== status) || (skill && !p.requiredSkills?.includes(skill)) || (exp && expOf(p) !== exp)) return false;
+  const fits = (p: Shown) => {
+    if (!inRegion(p) || (role && p.role !== role) || (skill && !p.requiredSkills?.includes(skill)) || (exp && expOf(p) !== exp)) return false;
     const text = [
       p.id,
       p.company,
@@ -269,19 +290,22 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
       .join(" ")
       .toLowerCase();
     return words.every((word) => text.includes(word));
-  });
+  };
+  const results = live.filter(fits);
+  /** 고른 조건에는 맞지만 마감돼서 뺀 공고 */
+  const hiddenClosed = status ? 0 : jobs.filter((p) => p.status === "closed" && fits(p)).length;
   const shown = results.slice(0, limit);
 
   // 그림마다 자기 조건만 빼고 나머지 고른 조건으로 다시 세요.
   const pool = (own: "role" | "exp" | "skill" | "region") =>
-    jobs.filter((p) => (own === "role" || !role || p.role === role) && (own === "exp" || !exp || expOf(p) === exp) && (own === "skill" || !skill || p.requiredSkills?.includes(skill)) && (own === "region" || inRegion(p)));
+    live.filter((p) => (own === "role" || !role || p.role === role) && (own === "exp" || !exp || expOf(p) === exp) && (own === "skill" || !skill || p.requiredSkills?.includes(skill)) && (own === "region" || inRegion(p)));
   const roleBars = Object.entries(roles)
     .map(([key, label]) => ({ key, label, n: pool("role").filter((p) => p.role === key).length }))
     .filter((b) => b.n);
   const byRegion = pool("region");
   const regionBars = [
-    ...regions.slice(0, TOP).map((name) => ({ key: name, label: name, n: byRegion.filter((p) => place(p) === name).length })),
-    { key: "rest", label: "나머지", n: byRegion.filter((p) => !regions.slice(0, TOP).includes(place(p))).length },
+    ...top.map((name) => ({ key: name, label: name, n: byRegion.filter((p) => place(p) === name).length })),
+    { key: "rest", label: "나머지", n: byRegion.filter((p) => !top.includes(place(p))).length },
   ].filter((b) => b.n);
   const byExp = pool("exp");
   const expBars = EXP.map((label) => ({ key: label, n: byExp.filter((p) => expOf(p) === label).length })).filter((b) => b.n);
@@ -290,28 +314,31 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
   for (const p of pool("skill")) for (const x of new Set(p.requiredSkills ?? [])) skillCount.set(x, (skillCount.get(x) ?? 0) + 1);
   const skills = [...skillCount].sort((a, b) => b[1] - a[1]).slice(0, 12);
   if (skill && !skills.some(([x]) => x === skill)) skills.push([skill, skillCount.get(skill) ?? 0]);
-  const dirty = !!(role || region || status || skill || exp || query.trim());
+  const dirty = !!(role || region || (status && status !== "all") || skill || exp || query.trim());
   const extra = all.length - views.slice(0, -1).reduce((sum, v) => sum + v.count, 0);
+
+  useEffect(() => setToday(todayKst()), []);
 
   useEffect(() => {
     initialized.current = false;
     const sp = new URLSearchParams(window.location.search);
     const v = sp.get("view") ?? "";
-    const validView = views.some((item) => item.key === v && item.count > 0) ? v : latest;
+    const validView = viewKeys.split(",").includes(v) ? v : latest;
     const r = sp.get("role") ?? "";
     const isMonthly = months.some((m) => m.month === validView);
     const validRole = r === "ax" || r === "ai-agent" || r === "fde" || (!isMonthly && r === "other") ? r : "";
     const s = sp.get("status") ?? "";
-    const validStatus = s in statuses ? s : "";
+    const validStatus = s === "all" || s in statuses ? s : "";
     setView(validView);
     setRole(validRole);
     setStatus(validStatus);
     setSkill(sp.get("skill") ?? "");
     setExp(EXP.includes(sp.get("exp") ?? "") ? sp.get("exp")! : "");
-    setRegion(sp.get("region") ?? "");
+    const reg = sp.get("region") ?? "";
+    setRegion(reg === "rest" || REGIONS.includes(reg) ? reg : "");
     setQuery(sp.get("q") ?? "");
-    if (["status", "skill", "exp", "q"].some((x) => sp.get(x))) setDeep(true);
-  }, [views, months, latest]);
+    if ((validStatus && validStatus !== "all") || ["skill", "exp", "q"].some((x) => sp.get(x))) setDeep(true);
+  }, [viewKeys, months, latest]);
 
   useEffect(() => {
     if (!initialized.current) {
@@ -392,6 +419,11 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
             조건 지우기
           </button>
         )}
+        {closed > 0 && (!status || status === "all") && (
+          <button type="button" className={`lf-x ${styles.past}`} onClick={() => setStatus(status ? "" : "all")}>
+            {status ? `마감 ${closed}건 빼고 보기` : `마감 ${closed}건도 보기`}
+          </button>
+        )}
       </div>
       <div className={styles.bars}>
         <Bars title="직무" bars={roleBars} picked={role} onPick={(x) => setRole(x)} />
@@ -450,8 +482,9 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
               ))}
             </select>
           )}
-          <select className="sel" aria-label="확인한 날의 모집 상태" value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">모든 모집 상태</option>
+          <select className="sel" aria-label="모집 상태" value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">마감된 공고 빼기</option>
+            <option value="all">모든 모집 상태</option>
             {statusCounts.map(({ key, name, count }) => (
               <option key={key} value={key}>
                 {name} {count}건
@@ -499,15 +532,15 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
         )}
         {!results.length && (
           <div className={styles.empty}>
-            <p>조건에 맞는 공고가 없어요.</p>
-            <button type="button" className="btn" onClick={clearFilters}>
-              조건 지우기
+            <p>{hiddenClosed > 0 ? "조건에 맞는 공고가 모두 마감됐어요." : "조건에 맞는 공고가 없어요."}</p>
+            <button type="button" className="btn" onClick={hiddenClosed > 0 ? () => setStatus("all") : clearFilters}>
+              {hiddenClosed > 0 ? `마감된 공고 ${hiddenClosed}건 보기` : "조건 지우기"}
             </button>
           </div>
         )}
         <p className={`lb-hint ${styles.foot}`}>
           막대를 누르면 그 공고만 보여요.{" "}
-          {month ? `${sources}에서 ${dateKo(month.checked)}에 모았어요.` : `${dateKo(jobs.at(-1)?.checked)}부터 ${dateKo(jobs[0]?.checked)}까지 확인했어요.`} 지금도 뽑는지는 원문에서 확인해요.
+          {month ? `${sources}에서 ${dateKo(month.checked)}에 모았어요.` : `${dateKo(jobs.at(-1)?.checked)}부터 ${dateKo(jobs[0]?.checked)}까지 확인했어요.`} 마감일이 지난 공고는 오늘 날짜를 기준으로 뺐어요. 지금도 뽑는지는 원문에서 확인해요.
         </p>
       </section>
 
@@ -566,6 +599,7 @@ export default function Jobs({ months, supplement, additionsSource, roles: month
             </p>
           </>
         )}
+        <p>아래 표는 오늘 날짜를 기준으로 셌어요. 마감일이 지난 공고는 확인한 날에 모집 중이었어도 마감으로 봤어요.</p>
         <p>재게시와 프로젝트 공고가 섞여 있어요. 이 건수만으로 채용 시장의 규모나 증감을 판단하기는 어려워요.</p>
         {tagSummary.length > 0 && <p>{tagSummary.join(" · ")}</p>}
         <div className="tw">

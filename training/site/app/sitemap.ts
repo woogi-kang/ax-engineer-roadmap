@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { advanced, lessons, projects } from "@/lib/ax";
+import { problemCases } from "@/lib/cases";
 import { postHref, posts } from "@/lib/blog";
 import { load, news } from "@/lib/content";
 import { changedOn, changedSince, latest } from "@/lib/lastmod";
@@ -34,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const chapters = content.chapters.map((c) => [`/chapters/${c.dir}/`, readme(c.dir, c.added)] as const);
   const extras = content.extras.map((e) => [`/extras/${e.dir}/`, readme(`extras/${e.dir}`)] as const);
   const minis = content.projects.map((p) => [`/lectures/projects/${p.dir}/`, readme(`projects/${p.dir}`)] as const);
+  const problems = problemCases().map((c) => [`/lectures/cases/${c.dir}/`, readme(`cases/${c.dir}`)] as const);
   // 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿
   const cases = rm.cases.map((c) => {
     const meta = readRmJson<{ verified_at?: string }>(`case-studies/${c.id}/case.json`);
@@ -47,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const dates = (rows: ReadonlyArray<readonly [string, string | null | undefined]>) => rows.map(([, d]) => d);
   const dateOf = new Map<string, string | null | undefined>(chapters);
-  const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...cases, ...pub, ...fails, ...templates, ...updates, ...blog];
+  const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...problems, ...cases, ...pub, ...fails, ...templates, ...updates, ...blog];
 
   add("/", news()[0]?.date);
   list("/roadmap/", dates(topics));
@@ -68,6 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add("/updates/", news()[0]?.date);
   list("/blog/", dates(blog));
   list("/lectures/projects/", dates(minis));
+  list("/lectures/cases/", dates(problems));
   add("/ax/lab/");
   add("/ax/workbench/");
   add("/legal/");
