@@ -1,4 +1,5 @@
 import { lessons, projects, advanced } from "./ax";
+import { problemCases } from "./cases";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { postHref, posts } from "./blog";
 import { load } from "./content";
@@ -54,6 +55,8 @@ export function searchItems(): SearchItem[] {
     ...extras.map((e) => ({ t: e.title, s: "번외 강의", h: `/extras/${e.dir}/`, k: plain(e.summary) })),
     { t: "미니 프로젝트", s: "개발 기초", h: "/lectures/projects/", k: "복습 과제 실습 프로젝트" },
     ...miniProjects.map((p) => ({ t: p.title, s: `미니 프로젝트 · ${p.stageTitle}`, h: `/lectures/projects/${p.dir}/`, k: plain(`${p.goal} 복습 과제`) })),
+    { t: "문제 해결 사례", s: "개발 기초", h: "/lectures/cases/", k: "트래픽 성능 장애 설계 특강" },
+    ...problemCases().map((c) => ({ t: c.title, s: `문제 해결 사례 · ${c.area}`, h: `/lectures/cases/${c.dir}/`, k: `${c.summary} ${c.stack.join(" ")} ${c.keywords.join(" ")}` })),
     ...r.cases.map((c) => ({ t: c.t, s: `${LIB_NAME.cases} · ${c.area}`, h: `/library/cases/${c.id}/`, k: `${c.industry} ${c.scope} ${body(c.path)}` })),
     ...r.publicCases.map((c) => ({ t: `${c.org}: ${c.w}`, s: LIB_NAME.public, h: `/library/public/${c.id}/`, k: c.ind })),
     ...r.failures.map((c) => ({ t: `${c.org}: ${c.change}`, s: LIB_NAME.failures, h: `/library/failures/${c.id}/`, k: c.domain })),

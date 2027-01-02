@@ -9,6 +9,7 @@ const OUT = path.join(SITE, "out");
 const cur = JSON.parse(fs.readFileSync(path.join(SITE, "..", "curriculum.json"), "utf8"));
 const published = JSON.parse(fs.readFileSync(path.join(SITE, "..", "course-source.json"), "utf8")).published;
 const pdfs = JSON.parse(fs.readFileSync(path.join(SITE, "..", "pdf-manifest.json"), "utf8"));
+const cases = JSON.parse(fs.readFileSync(path.join(SITE, "..", "cases/cases.json"), "utf8"));
 const posts = readPosts(path.join(SITE, ".."));
 const names = new Set(cur.chapters.map(c => c.dir));
 const intros = JSON.parse(fs.readFileSync(path.join(SITE, "content/course-intro.json"), "utf8"));
@@ -37,6 +38,8 @@ const need = [
   ...cur.extras.map((e) => `decks/extras/${e.dir}/${e.slides}`),
   ...cur.updates.map((u) => `updates/${u.dir}/index.html`),
   ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
+  "lectures/cases/index.html",
+  ...cases.flatMap((c) => [`lectures/cases/${c.dir}/index.html`, `decks/cases/${c.dir}/start.zip`, `decks/cases/${c.dir}/solution.zip`, `decks/cases/${c.dir}/${c.slides}`]),
   ...courses.map((d) => `${d}/index.html`),
   "ax-engineer/index.html",
   "blog/index.html",
@@ -109,6 +112,16 @@ for (const p of cur.projects) {
   const ids = ["steps", "prep", "done", "check", "more", "answer", "review", ...Array.from({ length: steps }, (_, i) => `step-${i + 1}`)];
   const lost = ids.filter((id) => html.split(`id="${id}"`).length !== 2);
   if (lost.length) throw new Error(`/lectures/projects/${p.dir}/에 한 번씩 있어야 하는 자리: ${lost.join(", ")}`);
+}
+// 문제 해결 사례마다 목록과 관련 강의에 링크가 있고, 여섯 단계가 모두 있는지 확인해요.
+for (const c of cases) {
+  const html = content(`lectures/cases/${c.dir}`);
+  if (!content("lectures/cases").includes(`href="/lectures/cases/${c.dir}/"`)) throw new Error(`/lectures/cases/ 목록에 ${c.dir}가 없어요`);
+  const steps = ["1-상황", "2-증상", "3-추측", "4-원인", "5-고치기", "6-다시-만든다면"];
+  const lost = steps.filter((id) => html.split(`id="${id}"`).length !== 2 || !html.includes(`href="#${id}"`));
+  if (lost.length) throw new Error(`/lectures/cases/${c.dir}/에 없는 단계: ${lost.join(", ")}`);
+  const away = c.lectures.filter((d) => !content(`chapters/${d}`).includes(`href="/lectures/cases/${c.dir}/"`));
+  if (away.length) throw new Error(`${c.dir} 사례로 가는 링크가 없는 강의: ${away.join(", ")}`);
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {

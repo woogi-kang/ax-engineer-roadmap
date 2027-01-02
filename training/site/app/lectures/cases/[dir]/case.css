@@ -1,0 +1,17 @@
+/* 문제 해결 사례 상세(/lectures/cases/이름/). 배치와 옆 칸은 미니 프로젝트(project.css)와 같아요 */
+.problem .proj-main > .prose { max-width: none; }
+.problem .proj-main > .prose > h2:first-child { margin-top: 0; }
+.problem .prose img { display: block; width: 100%; max-width: 560px; border: 1px solid var(--line); background: var(--logo-bg); }
+.problem .prose :is(td, th) { word-break: keep-all; overflow-wrap: break-word; }
+.case-steps { display: grid; padding: 10px 0; border-block: 1px solid var(--line); }
+.case-steps a { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; font-weight: var(--fw-semibold); }
+.case-steps a:hover { color: var(--ac); }
+.case-steps b { width: 16px; color: var(--mute); font-weight: var(--fw-bold); text-align: center; }
+.case-lectures { margin-top: var(--sp-10); }
+.problem .proj-card dt { white-space: nowrap; }
+.problem .proj-card dd { text-align: right; }
+/* 글이 길어서 넓은 화면에서는 옆 칸이 따라와요. 옆 칸이 글 위로 올라가는 좁은 화면에서는 그대로 둬요 */
+@media (min-width: 1001px) { .problem .proj-card { position: sticky; top: 88px; } }
+/* 잰 결과와 기록은 칸을 맞춰 읽으니, 좁은 화면에서도 줄을 바꾸지 않고 옆으로 밀어 봐요 */
+.problem .prose pre, .problem .prose pre code { white-space: pre; overflow-wrap: normal; }
+.problem .prose pre { overflow-x: auto; }

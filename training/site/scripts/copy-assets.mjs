@@ -5,7 +5,7 @@ import path from "node:path";
 import { siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
 import { readPosts } from "../lib/blog-files.mjs";
 import { lessonThumbs } from "./lesson-thumbs.mjs";
-import { folderZip, linkedFolders, zip, zipPath } from "./folder-zip.mjs";
+import { caseZip, folderZip, linkedFolders, zip, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -183,6 +183,21 @@ for (const p of cur.projects ?? []) {
     // 예시 답안의 images/ 같은 하위 폴더도 그대로 옮겨야 HTML의 그림 주소가 맞아요.
     copyTree(path.join(ROOT, "projects", p.dir, kind), path.join(PUB, "projects", p.dir, kind), (name) => name.startsWith(".") || name === "__pycache__");
   }
+}
+
+// 문제 해결 사례의 시작 코드와 고친 코드는 zip으로 묶고, 그림과 슬라이드는 그대로 복사해요.
+for (const { dir, slides } of JSON.parse(fs.readFileSync(path.join(ROOT, "cases/cases.json"), "utf8"))) {
+  const to = path.join(PUB, "decks/cases", dir);
+  fs.mkdirSync(to, { recursive: true });
+  for (const kind of ["start", "solution"]) {
+    fs.writeFileSync(path.join(to, `${kind}.zip`), caseZip(ROOT, `cases/${dir}/${kind}`));
+    files++;
+  }
+  copyTree(path.join(ROOT, "cases", dir, "img"), path.join(to, "img"), (name) => name.startsWith("."));
+  copy(path.join(ROOT, "cases", dir, slides), path.join(to, slides));
+  // 사례 슬라이드에는 PDF가 없어서 플레이어의 PDF 받기 버튼을 숨겨요.
+  const deckFile = path.join(to, slides);
+  fs.writeFileSync(deckFile, fs.readFileSync(deckFile, "utf8").replace("</title>", "</title><style>#pl-pdf{display:none!important}</style>"));
 }
 
 console.log(`copy-assets: ${files}개 파일을 public/으로 복사했어요`);

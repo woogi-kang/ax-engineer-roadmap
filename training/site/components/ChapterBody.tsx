@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Download } from "lucide-react";
 import { projects } from "@/lib/ax";
+import { casesFor } from "@/lib/cases";
 import { chapterInfo } from "@/lib/chapter";
 import { plainInline } from "@/lib/inline";
 import { deckUrl, pdfUrl, slidesOf, type ChapterRef } from "@/lib/content";
@@ -158,6 +159,7 @@ export default async function ChapterBody({ chapter, related, project, inset, ba
     ...(dir === "extras/agent-harness" ? [<Row key="harness" href="/tips/#harness" kind="실전 심화" title="네 편을 차례로 보기" mark={<Ic n="hand" />} />] : []),
     ...applied.map((p) => <Row key={p.slug} href={`/ax/projects/${p.slug}/`} kind="AX 실무 과제" title={p.title} mark={<Ic n="briefcase" />} />),
     ...(project ? [<Row key={project.dir} href={`/lectures/projects/${project.dir}/`} kind="미니 프로젝트" title={project.title} mark={<Logo k={project.logo} size={28} />} />] : []),
+    ...casesFor(dir).map((c) => <Row key={c.dir} href={`/lectures/cases/${c.dir}/`} kind="문제 해결 사례" title={c.title} mark={<Ic n="search" />} />),
     ...topics.map((t) => <Row key={t.slug} href={`/roadmap/${t.slug}/`} kind={`로드맵 ${t.stage}단계`} title={t.t.replace(/^P\d · /, "")} mark={<Ic n={STAGE_IC[t.stage]} />} />),
   ];
   const next = rows.length > 0 && (
