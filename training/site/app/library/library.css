@@ -61,7 +61,7 @@
 .lf-deep select.sel { border-color: var(--line); }
 .lf-deep select.sel, .lf-deep .search-in { max-width: 100%; }
 .lf-note { display: flex; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-6); font-size: var(--fs-ui); line-height: 1.5; color: var(--mute); }
-.lf-x { padding: 0; border: 0; background: none; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ac); cursor: pointer; }
+.lf-x { min-height: 28px; padding: 0; border: 0; background: none; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ac); cursor: pointer; }
 .lf-x:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lf-count { display: flex; gap: var(--sp-3); margin-top: var(--sp-3); font-size: var(--fs-ui); line-height: 1.5; color: var(--mute); }
 
@@ -160,7 +160,7 @@
 .lb-units li i { width: 14px; height: 14px; border-radius: var(--r-xs); }
 @media (max-width: 860px) {
   .lb-units > div { gap: 4px; }
-  .lb-units > div i { flex: none; width: 17px; height: 34px; }
+  .lb-units > div i { flex: 0 1 17px; min-width: 0; height: 34px; }
   .lb-units ul { display: block; }
   .lb-units li { width: auto; }
 }
@@ -168,7 +168,7 @@
 /* 터미널 */
 .lb-cmd { overflow: hidden; margin: 0 0 20px; border-radius: var(--r-l); background: var(--ide-bg); }
 .lb-cmd > div { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: var(--ide-head); font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ide-mute); }
-.lb-cp { padding: 0; border: 0; background: none; font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ide-mute); cursor: pointer; }
+.lb-cp { min-width: 40px; margin: -6px -8px; padding: 6px 8px; border: 0; background: none; font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ide-mute); cursor: pointer; }
 .lb-cp:hover { color: var(--syn-fg); }
 .lb-cp svg { display: none; }
 .lb-cmd pre { margin: 0; padding: var(--sp-4) 18px; overflow-x: auto; }
@@ -309,7 +309,7 @@
 .lb-goal i { display: block; height: 100%; background: var(--warn); }
 .lb-goal u { position: absolute; top: -8px; width: 3px; height: 28px; background: var(--ink); }
 .lb-goal span { position: absolute; bottom: 24px; transform: translateX(-100%); font-size: var(--fs-sm); white-space: nowrap; }
-.lb-goal .now { top: 20px; bottom: auto; color: var(--warn); font-weight: var(--fw-semibold); }
+.lb-goal .now { top: 20px; bottom: auto; background: var(--bg); color: var(--warn); font-weight: var(--fw-semibold); }
 .lb-goal p { margin-top: 34px; font-size: var(--fs-sm); color: var(--mute); }
 
 /* 템플릿 목록: 복사 단추는 줄 링크 위에 따로 얹어요 */

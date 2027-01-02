@@ -1,5 +1,6 @@
 /* 채용 현황(/library/jobs/): 달 고르기 → 건수와 막대 → 공고 줄 → 모은 방법. 막대, 줄, 접는 줄은 library.css와 globals.css 모양을 써요. */
 .head { margin-bottom: var(--sp-3); font-size: var(--fs-h2); line-height: 1.5; }
+.past { margin-left: auto; }
 .total { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
 .total h3 { font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: 1.5; white-space: nowrap; }
 .bars { display: flex; gap: 72px; --bar-w: 92px; }
@@ -17,7 +18,7 @@
 .c1 { width: 110px; }
 .c2 { width: 120px; }
 .c3 { width: 90px; }
-.c4 { width: 120px; text-align: right; }
+.c4 { width: 152px; text-align: right; }
 .c5 { flex: none; width: 18px; }
 .list :is(.c1, .c2, .c3, .c4) { font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); }
 .list .c4 { white-space: nowrap; color: var(--mute); }

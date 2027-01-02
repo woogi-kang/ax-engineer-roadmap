@@ -1,0 +1,18 @@
+name: sale-open
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: shop1234
+      POSTGRES_DB: sale
+    # 0.05초(50ms) 넘게 걸린 SQL을 로그에 남겨요
+    command: postgres -c log_min_duration_statement=50
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro"]
+    healthcheck:
+      test: pg_isready -U postgres -d sale -h 127.0.0.1
+      interval: 2s
+      retries: 60
+  redis:
+    image: redis:8
+    ports: ["127.0.0.1:6380:6379"]
