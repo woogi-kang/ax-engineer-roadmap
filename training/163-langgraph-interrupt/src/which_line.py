@@ -25,7 +25,7 @@ config = {"configurable": {"thread_id": "t1"}}
 
 
 def show_line(frame, event, arg):
-    # 파이썬이 한 줄을 실행하기 직전마다 불러요. 위 노드 안의 줄만 찍어요.
+    # 파이썬이 한 줄을 실행하기 직전마다 호출해요. 위 노드 안의 줄만 출력해요.
     if frame.f_code.co_name != "notify_and_wait":
         return None
     if event == "line":

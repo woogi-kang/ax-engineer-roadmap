@@ -20,5 +20,5 @@
 <div data-build-in="wipe order 3" data-delay="300" style="position:absolute;left:1371px;top:594px;width:429px;height:34px;border-radius:8px;background:#0F7C86"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1240px;top:700px;width:584px;font-size:22px;line-height:1.45;color:#6A7180">같은 기록을 막대로 그렸어요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:816px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">전체 9.2초 가운데 7.0초를 답글을 쓰는 모델 호출에 썼어요.</p>
-<aside>나쁜 리뷰를 처리할 때는 모델을 두 번 호출했어요. 분류할 때 한 번, 사과 답글을 쓸 때 한 번이에요. 전체 9.2초 가운데 7.0초가 답글을 쓰는 데 걸렸어요. 토큰을 보면 답글은 입력이 126개, 출력이 41개예요. 분류의 출력 14개보다 많아요. 모델은 출력 토큰을 차례로 하나씩 만들기 때문에 답이 길수록 오래 걸려요. 이 그래프를 빠르게 하려면 분류보다 답글 쓰기를 먼저 줄여야 해요.</aside>
+<aside>나쁜 리뷰를 처리할 때는 모델을 두 번 호출했어요. 분류할 때 한 번, 사과 답글을 쓸 때 한 번이에요. 전체 9.2초 가운데 7.0초가 답글을 쓰는 데 걸렸어요. 출력 토큰을 보면 분류는 14개인데 답글은 41개예요. 모델은 출력 토큰을 차례로 하나씩 만들기 때문에 답이 길수록 오래 걸려요. 이 그래프를 빠르게 하려면 분류보다 답글 쓰기를 먼저 줄여야 해요.</aside>
 </section>

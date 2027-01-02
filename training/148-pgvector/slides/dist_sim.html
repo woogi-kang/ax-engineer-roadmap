@@ -9,5 +9,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:738px;top:577px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#B8BEC9">← 거리가 멀수록 유사도는 낮아요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:723px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:64px;font-weight:700;color:#1D2330;white-space:nowrap"><span style="color:#5A3BB8">거리</span> = 1 - <span style="color:#2459C9">코사인 유사도</span></p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:853px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">유사도는 클수록, 거리는 작을수록 가까워요. 그래서 거리는 작은 값부터 정렬해요.</p>
-<aside>거리와 유사도가 어떤 관계인지 같은 질문으로 확인해요. SQL에서 1에서 거리를 뺀 값을 함께 출력했더니 shipping.md 1번의 유사도가 0.331이에요. 3강에서 파이썬으로 계산한 0.336과 조금 다른데, 두 강의의 출력을 서로 다른 컴퓨터에서 받았기 때문이에요. 계산하는 방법은 같아요. 유사도는 클수록 가까우니 2강에서는 reverse=True로 큰 값부터 정렬했고, 거리는 작을수록 가까우니 ORDER BY를 그대로 써요.</aside>
+<aside>거리와 유사도가 어떤 관계인지 같은 질문으로 확인해요. SQL에서 1에서 거리를 뺀 값을 함께 출력했더니 shipping.md 1번의 유사도가 0.331이에요. 3강에서 파이썬으로 계산한 0.336과는 조금 달라요. 계산하는 방법은 같지만, 임베딩한 컴퓨터가 다르면 끝자리가 조금 달라져요. 유사도는 클수록 가까우니 2강에서는 reverse=True로 큰 값부터 정렬했고, 거리는 작을수록 가까우니 ORDER BY를 그대로 써요.</aside>
 </section>

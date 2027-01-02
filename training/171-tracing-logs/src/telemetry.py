@@ -4,7 +4,7 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, Sp
 
 
 class MemoryExporter(SpanExporter):
-    """끝난 구간(span)을 목록에 모아요. 아래 show_trace()가 이 목록을 읽어서 찍어요."""
+    """끝난 구간(span)을 목록에 모아요. 아래 show_trace()가 이 목록을 읽어서 출력해요."""
 
     def __init__(self) -> None:
         self.spans = []
@@ -22,7 +22,7 @@ tracer = trace.get_tracer("shop-rag")
 
 
 def show_trace(trace_id: int) -> None:
-    """한 요청의 구간들을 시작한 순서대로, 부모 아래 들여 써서 찍어요."""
+    """한 요청의 구간들을 시작한 순서대로, 부모 아래에 들여 써서 출력해요."""
     spans = sorted([s for s in exporter.spans if s.context.trace_id == trace_id], key=lambda s: s.start_time)
     depth = {}
     for span in spans:

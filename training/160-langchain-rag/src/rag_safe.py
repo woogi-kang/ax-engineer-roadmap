@@ -3,7 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from check import check
 from rag_chain import NOT_FOUND, Answer, model, retriever
 
-# rag_chain.py의 틀에 RAG 5강의 마지막 지시 줄을 더했어요.
+# rag_chain.py의 템플릿에 RAG 5강의 마지막 지시 줄을 더했어요.
 prompt = ChatPromptTemplate.from_messages([
     ("system", "당신은 '우리 문구'의 안내 도우미예요."),
     ("human", """[지시]

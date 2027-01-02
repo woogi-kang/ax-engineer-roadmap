@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/143-prompt-eval-injection/README.md",
+    "training/143-prompt-eval-injection/tools/gen.py",
+    "training/143-prompt-eval-injection/tools/practice.py",
+    "training/143-prompt-eval-injection/practice.json",
+    "training/143-prompt-eval-injection/quiz.json",
+    "training/143-prompt-eval-injection/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 904,
+  "fixed": 124,
+  "samples": [
+    {
+      "file": "training/143-prompt-eval-injection/README.md",
+      "before": "이 리뷰만 확인하면 고친 프롬프트를 그대로 배포하게 돼요.",
+      "after": "이 리뷰만 확인했다면 고친 프롬프트를 바로 배포했을 거예요."
+    },
+    {
+      "file": "training/143-prompt-eval-injection/README.md",
+      "before": "| 답 몇 개를 눈으로 읽기 | 준비할 것이 없고 어색한 표현도 찾을 수 있어요 | 다른 리뷰가 나빠진 것을 놓치고, 다음에 비교할 기록이 없어요 |",
+      "after": "| 답 몇 개를 눈으로 읽기 | 준비할 것이 없고 어색한 표현도 찾아요 | 읽지 않은 리뷰가 나빠져도 모르고, 다음에 비교할 기록도 남지 않아요 |"
+    },
+    {
+      "file": "training/143-prompt-eval-injection/README.md",
+      "before": "B안은 섞임의 기준과 자료를 다루는 규칙을 한 줄씩 추가한 프롬프트예요.",
+      "after": "한 줄은 언제 섞임으로 분류하는지 적은 기준이고, 다른 한 줄은 리뷰 안의 지시를 따르지 말라는 규칙이에요."
+    },
+    {
+      "file": "training/143-prompt-eval-injection/tools/gen.py",
+      "before": "지시를 따라가는 이유는 모델이 받는 글이 하나이기 때문이에요.",
+      "after": "모델이 숨긴 지시를 따르는 이유는 받는 글이 하나이기 때문이에요."
+    },
+    {
+      "file": "training/143-prompt-eval-injection/quiz.json",
+      "before": "앞의 열한 줄만 출력되고 프로그램이 멈춰요.",
+      "after": "앞의 열한 문장만 채점하고 프로그램이 멈춰요."
+    }
+  ]
+}

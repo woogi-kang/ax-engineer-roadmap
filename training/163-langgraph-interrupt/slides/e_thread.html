@@ -7,5 +7,5 @@
 <svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#FF8A80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="458.0" width="392.79999999999995" height="64.39999999999999" rx="8"/></g></svg>
 <div data-build-in="fade order 3" style="position:absolute;left:591px;top:527px;width:159px;height:62px;border-radius:6px;background:rgba(31,138,76,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:660px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">저장된 상태가 없어서 첫 노드 draft부터 실행했고, 리뷰가 없어서 오류가 났어요.</p>
-<aside>저장된 적이 없는 thread_id로 이어서 실행하면 KeyError가 나요. review-99로는 그래프를 실행한 적이 없어서 상태가 비어 있어요. 그래프는 첫 노드인 draft부터 실행하는데, state에서 review를 읽다가 오류가 나요. 마지막 줄에도 draft를 실행하던 중이라고 나와요. 이어서 실행했는데 첫 노드에서 오류가 나면 thread_id부터 확인하세요. 이어서 실행하기 전에 get_state(config).next가 비어 있는지 보면 이 오류를 미리 막을 수 있어요.</aside>
+<aside>저장된 적이 없는 thread_id로 이어서 실행하면 KeyError가 나요. review-99로는 그래프를 실행한 적이 없어서 상태가 비어 있어요. 그래프는 첫 노드인 draft부터 실행하는데, state에서 review를 읽다가 오류가 나요. 마지막 줄에도 draft를 실행하다가 오류가 났다고 나와요. 이어서 실행했는데 첫 노드에서 오류가 나면 thread_id부터 확인하세요. 결정을 보내기 전에 get_state(config).next가 비어 있는지 보면 이 오류를 피할 수 있어요.</aside>
 </section>

@@ -1,8 +1,8 @@
-"""154강 README의 출력 칸을 실제로 실행해서 만들어요.
+"""154강 README에 넣을 출력을 실제로 실행해서 받아요.
 
     uv run --with "mcp==2.4.0" tools/gen_responses.py
 
-결과는 tools/out/154-NN.txt에만 저장해요. 모델은 부르지 않아요.
+결과는 tools/out/154-NN.txt에만 저장해요. 모델은 호출하지 않아요.
 """
 
 import subprocess

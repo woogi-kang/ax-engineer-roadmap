@@ -34,7 +34,7 @@ print(" ".join(pieces))
 '''
 JOIN_FIX = JOIN.replace('" ".join', '"".join')
 cell("k1", "k", 11, P3, "토큰을 이어 붙여 원래 문장 만들기", JOIN, fix=JOIN_FIX, wrong=[JOIN.replace('" ".join', '",".join'), JOIN.replace("print(\" \".join(pieces))", "print(pieces)")],
-     hint="띄어쓰기는 ' 한'처럼 토큰에 이미 들어 있어요. 둘째 줄이 모델의 답 \"스프링노트 한 개는 보통 5,000~10,000원 정도에요.\"와 같아지게 고치세요.")
+     hint="띄어쓰기는 ' 한'처럼 토큰 안에 이미 들어 있어요. 둘째 줄이 모델의 답 \"스프링노트 한 개는 보통 5,000~10,000원 정도에요.\"와 같아지게 고치세요.")
 
 # ---- 다음 토큰 고르기
 said, table = "", {}
@@ -43,7 +43,7 @@ for t, c in steps:
     said += t
 keep = [k for k in table if k.startswith("스프링노트 한 개는") and len(k) <= len("스프링노트 한 개는 보통 5,000")]
 RECORD = "# 모델이 실제로 계산한 후보와 확률이에요. 지금까지 쓴 글을 넣으면 다음 후보를 반환해요.\nRECORD = {\n" + "".join(f"    {k!r}: {table[k]!r},\n" for k in keep) + "}\n\n\ndef model(answer):\n    return RECORD[answer]\n\n\ndef top(cands):\n    return max(cands, key=lambda c: c[1])[0]\n"
-cell("m0", "m", 12, P4, "기록해 둔 후보와 확률", RECORD, hidden=True)
+cell("m0", "m", 12, P4, "모델이 계산한 후보와 확률 기록", RECORD, hidden=True)
 
 LOOP = '''
 answer = "스프링노트 한 개는"
@@ -107,7 +107,7 @@ for i in range(1, 4):
 '''
 cell("m4", "m4", 15, P4, "세 번 모두 같은 이름이 나오게 하기", SEED, fix=SEED_FIX,
      wrong=[SEED.replace("seed(7)", "seed(8)"), SEED_FIX.replace("random.seed(7)", "random.seed(i)")],
-     hint="요청마다 같은 seed를 보내는 상황을 만들어요. random.seed(7)을 반복문 안으로 옮겨서 세 줄에 같은 이름이 나오게 하세요.")
+     hint="지금은 seed를 처음에 한 번만 정했어요. 요청마다 같은 seed를 보낸 것처럼, random.seed(7)을 반복문 안으로 옮겨서 세 줄에 같은 이름이 나오게 하세요.")
 
 # ---- 컨텍스트 창
 WINDOW = '''

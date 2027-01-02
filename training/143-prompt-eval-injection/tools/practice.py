@@ -128,7 +128,7 @@ for reply in replies:
      "세 번째 답글이 통과해요. 주소 끝의 .example도 찾게 조건을 추가해 보세요. 실제 주소는 .com이나 .kr처럼 끝이 여러 가지라서, 통과한 답글도 사람이 읽어요."),
     ("l1", "l", 20, 5, "점수가 달라진 날의 설정 비교하기",
      '''before = {"프롬프트": "B안", "모델": "qwen3:4b-instruct-2507", "temperature": 0, "seed": 7, "맞힌 개수": 17}
-# 아래는 비교하는 방법을 보려고 만든 기록이에요
+# 아래는 비교하는 방법을 보려고 지어낸 기록이에요
 after = {"프롬프트": "B안", "모델": "qwen3:4b-instruct-2507", "temperature": 0.7, "seed": 7, "맞힌 개수": 14}
 
 for key in before:
@@ -162,6 +162,6 @@ for cid, chain, page, part, title, code, fix, diff in CELLS:
     if diff:
         cell["diff"] = diff
     out.append(cell)
-data = {"v": 1, "kind": "python", "source": "두 프롬프트로 미리 받아 둔 답 40개와 답글 두 개로 만들었어요. 모델은 호출하지 않아요.", "packages": ["pydantic"], "cells": out}
+data = {"v": 1, "kind": "python", "source": "두 프롬프트로 미리 받아 둔 답 40개와 답글 두 개를 써요. 모델은 호출하지 않아요.", "packages": ["pydantic"], "cells": out}
 (HERE.parent / "practice.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(out), "cells")

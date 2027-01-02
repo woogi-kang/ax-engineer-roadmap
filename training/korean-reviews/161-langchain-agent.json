@@ -1,0 +1,41 @@
+{
+  "files": [
+    "training/161-langchain-agent/README.md",
+    "training/161-langchain-agent/quiz.json",
+    "training/161-langchain-agent/practice.json",
+    "training/161-langchain-agent/tools/gen.py",
+    "training/161-langchain-agent/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 735,
+  "fixed": 117,
+  "samples": [
+    {
+      "file": "training/161-langchain-agent/README.md",
+      "before": "도구 한도만 정하면 모델이 도구 없이 반복해서 호출되는 경우를 막지 못해요.",
+      "after": "`continue`에서는 한도를 넘은 뒤에도 모델이 도구를 계속 고를 수 있어요."
+    },
+    {
+      "file": "training/161-langchain-agent/README.md",
+      "before": "4,500과 5,000을 더한 것은 도구가 아니라 모델이에요.",
+      "after": "두 가격은 도구가 조회했지만 더하기는 모델이 했어요."
+    },
+    {
+      "file": "training/161-langchain-agent/README.md",
+      "before": "멈춘 결과에는 `__interrupt__`가 들어 있고, 그 안에 실행하려던 도구의 이름과 인자가 있어요.",
+      "after": "에이전트가 멈추면 결과에 `__interrupt__`가 생겨요."
+    },
+    {
+      "file": "training/161-langchain-agent/tools/gen.py",
+      "before": "list_tools는 서버의 도구 목록을 LangChain 도구로 바꿔서 줘요.",
+      "after": "list_tools를 실행하면 서버의 도구가 LangChain 도구로 바뀌어 목록으로 나와요."
+    },
+    {
+      "file": "training/161-langchain-agent/tools/gen.py",
+      "before": "고객은 가격 두 개를 받았지만, 알 필요 없는 내부 사정도 함께 읽게 돼요.",
+      "after": "가격 두 개는 답했지만, 고객이 알 필요 없는 말도 들어갔어요."
+    }
+  ]
+}

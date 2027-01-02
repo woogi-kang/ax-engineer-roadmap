@@ -1,7 +1,7 @@
 {
   "page": 17,
   "name": "도구를 두 번만 쓰게 하고 상품 세 개의 가격을 물으면 몇 개를 알려 줄까?",
-  "why": "continue는 한도 안의 호출을 실행하고 한도를 넘은 호출만 막아요. end는 한도를 넘으면 함께 고른 호출도 실행하지 않아요.",
+  "why": "continue로 정하면 한도를 넘은 호출만 막고 나머지는 실행해요. end로 정하면 한도를 넘었을 때 함께 고른 호출도 실행하지 않아요.",
   "labels": [
     "exit_behavior",
     "실행한 get_price"
@@ -43,7 +43,7 @@
   "ask": "ToolCallLimitMiddleware(run_limit=2, exit_behavior=\"continue\")를 넣고 상품 세 개의 가격을 한꺼번에 물으면 고객은 가격을 몇 개 받을까요?",
   "answer": "2개",
   "wrong": "0개",
-  "hint": "continue가 한도 안의 호출도 막는지 생각해 보세요.",
+  "hint": "continue로 정했을 때 한도 안의 호출도 막히는지 생각해 보세요.",
   "try": "같은 질문을 exit_behavior=\"end\"로 실행하면 고객은 가격을 몇 개 받을까요?",
   "check": "0개예요. 세 번째 호출이 한도를 넘으면 함께 고른 두 호출도 실행하지 않고, 미들웨어의 안내로 끝나요."
 }

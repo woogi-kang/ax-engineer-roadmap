@@ -1,4 +1,4 @@
-"""client.py와 server.py 사이를 오가는 줄을 그대로 찍어 보는 연습용 파일이에요."""
+"""client.py와 server.py 사이를 오가는 줄을 그대로 출력하는 연습용 파일이에요."""
 
 import asyncio
 import shlex

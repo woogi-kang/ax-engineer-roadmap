@@ -2,7 +2,7 @@
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/ 코드는 바꾸지 않고 불러다 써요. 결과는 tools/out/153-04.txt~153-12.txt에 저장돼요. 번호를 주면 그 출력만 다시 받아요(Ollama가 붐빌 때).
+src/ 코드는 바꾸지 않고 가져다 써요. 결과는 tools/out/153-04.txt~153-12.txt에 저장돼요. 번호를 주면 그 출력만 다시 받아요(Ollama가 붐빌 때).
 
     uv run --with ollama tools/gen_slides_extra.py 153-12
 """
@@ -72,7 +72,7 @@ def loop(question, tools_table, max_steps=5, check=True, sent=None):
                 result = tools_table[name](**args)
             log.append(f"  [{step}단계] {name}({args}) → {result}")
             messages.append({"role": "tool", "tool_name": name, "content": result})
-    return "도구를 너무 많이 불러서 멈췄어요.", messages, log
+    return "도구를 너무 많이 호출해서 멈췄어요.", messages, log
 
 
 if want("153-07"):
@@ -127,7 +127,7 @@ if want("153-11"):
     schema = json.dumps(convert_function_to_tool(price).model_dump(exclude_none=True), ensure_ascii=False)
     r = ollama.chat(model=MODEL, messages=[{"role": "user", "content": "우리 문구 스프링노트 한 개 얼마예요?"}], tools=[price], options=OPT)
     calls = [f"{c.function.name}({c.function.arguments})" for c in (r.message.tool_calls or [])]
-    save("153-11", "\n".join([schema, "부르고 싶은 도구: " + (", ".join(calls) or "없음"), "답 글자: " + repr(r.message.content)]))
+    save("153-11", "\n".join([schema, "호출하려는 도구: " + (", ".join(calls) or "없음"), "답 글자: " + repr(r.message.content)]))
 
 
 # 12: 합계를 계산하는 도구 추가하기

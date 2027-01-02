@@ -33,7 +33,7 @@ async def ask(client: Client, question: str, max_steps: int = 5, approve=None) -
             text = result.content[0].text if result.content else ""
             print(f"  [{step}단계] {call.function.name}({call.function.arguments}) → {text}")
             messages.append({"role": "tool", "tool_name": call.function.name, "content": text})
-    return "도구를 너무 많이 불러서 멈췄어요."
+    return "도구를 너무 많이 호출해서 멈췄어요."
 
 
 async def ask_person(context, params) -> ElicitResult:

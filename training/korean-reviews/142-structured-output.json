@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/142-structured-output/README.md",
+    "training/142-structured-output/tools/gen.py",
+    "training/142-structured-output/tools/practice.py",
+    "training/142-structured-output/practice.json",
+    "training/142-structured-output/quiz.json",
+    "training/142-structured-output/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 899,
+  "fixed": 119,
+  "samples": [
+    {
+      "file": "training/142-structured-output/README.md",
+      "before": "인사말을 잘라 내도 계산은 할 수 없어요.",
+      "after": "인사말을 잘라 내도 합계는 계산하지 못해요."
+    },
+    {
+      "file": "training/142-structured-output/README.md",
+      "before": "받지 않는 값이 오면 Pydantic이 `ValidationError`를 내고 틀린 위치를 `items.0.product`처럼 알려 줘요.",
+      "after": "정한 형식과 다른 값이 오면 `ValidationError`가 나고, 메시지에 틀린 위치가 `items.0.product`처럼 나와요."
+    },
+    {
+      "file": "training/142-structured-output/README.md",
+      "before": "`format=`을 넘긴 프로그램도 세 고객 가운데 두 고객의 주문을 틀렸어요. 두 번 모두 오류는 없었어요.",
+      "after": "`format=`을 넘기면 오류 없이 끝나지만, 세 고객 가운데 두 고객의 주문이 틀렸어요."
+    },
+    {
+      "file": "training/142-structured-output/tools/gen.py",
+      "before": "주문 한 건은 형식 정하기, 넘기기, 검사하기, 계산하기 순서로 지나가요.",
+      "after": "주문 한 건을 형식 정하기, 넘기기, 검사하기, 계산하기 순서로 처리해요."
+    },
+    {
+      "file": "training/142-structured-output/tools/gen.py",
+      "before": "프로그램이 상품과 수량을 꺼내려면 글자를 하나씩 찾아야 해요.",
+      "after": "프로그램에서 상품과 수량을 꺼내려면 줄마다 글자를 찾아 잘라야 해요."
+    }
+  ]
+}

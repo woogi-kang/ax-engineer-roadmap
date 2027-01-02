@@ -2,7 +2,7 @@
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/reviews.py의 REVIEWS, prompt_v1(), classify()를 그대로 불러 쓰고, 결과는 tools/out/141-03.txt~141-06.txt에 저장해요.
+src/reviews.py의 REVIEWS, prompt_v1(), classify()를 그대로 가져다 쓰고, 결과는 tools/out/141-03.txt~141-06.txt에 저장해요.
 """
 
 import sys

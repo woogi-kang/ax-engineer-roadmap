@@ -2,7 +2,7 @@
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 크기 고르기</p>
 <h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">30B-A3B의 메모리는 30B, 계산량은 3B예요</h2>
 <p style="position:absolute;left:96px;top:215px;padding:6px 16px;border-radius:10px;background:#FFFFFF;border:3px solid #1D2330;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:48px;font-weight:700;color:#1D2330;white-space:nowrap">qwen3:30b-a3b</p>
-<p style="position:absolute;left:560px;top:222px;width:1264px;font-size:32px;line-height:1.45;font-weight:400;color:#4A5262;text-align:left;word-break:keep-all">30b는 전체 파라미터, a3b는 토큰 하나를 만들 때 계산하는 파라미터예요</p>
+<p style="position:absolute;left:560px;top:222px;width:1264px;font-size:32px;line-height:1.45;font-weight:400;color:#4A5262;text-align:left;word-break:keep-all">30b는 파라미터 전체, a3b는 토큰 하나를 만들 때 쓰는 파라미터예요</p>
 <p style="position:absolute;left:96px;top:350px;width:88px;height:88px;border-radius:12px;background:#0F7C86"></p>
 <p style="position:absolute;left:200px;top:350px;width:88px;height:88px;border-radius:12px;background:#0F7C86"></p>
 <p style="position:absolute;left:304px;top:350px;width:88px;height:88px;border-radius:12px;background:#0F7C86"></p>
@@ -40,7 +40,7 @@
 <p style="position:absolute;left:1200px;top:430px;width:624px;font-size:32px;line-height:1.45;font-weight:400;color:#1D2330;text-align:left;word-break:keep-all">계산하면 19.5GB, 라이브러리에는 19GB</p>
 <p data-build-in="fade order 1" style="position:absolute;left:1200px;top:530px;width:624px;font-size:36px;line-height:1.45;font-weight:700;color:#B26A00;text-align:left;word-break:keep-all">약 30억 개만 골라 계산해요</p>
 <p data-build-in="fade order 1" style="position:absolute;left:1200px;top:600px;width:624px;font-size:32px;line-height:1.45;font-weight:400;color:#1D2330;text-align:left;word-break:keep-all">같은 크기의 모델보다 답이 빨라요</p>
-<p data-build-in="rise order 2" style="position:absolute;left:96px;top:730px;width:1728px;font-size:36px;line-height:1.45;font-weight:700;color:#A33131;word-break:keep-all">A3B만 보고 3B 모델이라고 생각하면 메모리가 모자라요.</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:730px;width:1728px;font-size:36px;line-height:1.45;font-weight:700;color:#A33131;word-break:keep-all">뒤의 3만 보고 3B 모델이라고 생각하면 메모리가 모자라요.</p>
 <p data-build-in="rise order 2" style="position:absolute;left:96px;top:806px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#6A7180;word-break:keep-all">이런 모델을 MoE(전문가 혼합)라고 해요. 그림의 사각형 하나는 약 10억 개예요.</p>
-<aside>이름에 A와 숫자가 하나 더 붙은 모델이 있어요. 30b-a3b라면 파라미터는 모두 300억 개인데, 토큰 하나를 만들 때는 그중 30억 개쯤만 골라서 계산해요. 이런 모델을 MoE, 우리말로 전문가 혼합 모델이라고 해요. 어느 부분을 고를지는 토큰마다 달라요. 그래서 300억 개가 모두 메모리에 올라가 있어야 해요. 메모리는 30B로 계산하고, 속도는 그보다 작은 모델에 가깝다고 생각해요. a3b만 보고 3B 모델로 생각해서 받는 일이 흔하니 조심해요. 그림에서 주황색 사각형의 위치는 예로 골랐어요. 이 모델은 수업에서 실행하지 않았어요.</aside>
+<aside>이름에 A와 숫자가 하나 더 붙은 모델이 있어요. 30b-a3b라면 파라미터는 모두 300억 개인데, 토큰 하나를 만들 때는 그중 30억 개쯤만 골라서 계산해요. 이런 모델을 MoE, 우리말로 전문가 혼합 모델이라고 해요. 어느 30억 개를 고를지는 토큰마다 달라서, 300억 개가 모두 메모리에 올라가 있어야 해요. 그래서 메모리는 30B 모델처럼 많이 쓰고, 답은 같은 크기의 다른 모델보다 빨리 나와요. 이름 끝의 3만 보고 3B 모델로 생각해서 받지 않도록 조심해요. 그림에서 주황색 사각형의 위치는 예로 골랐고, 이 모델을 수업에서 실행해 보지는 않았어요.</aside>
 </section>

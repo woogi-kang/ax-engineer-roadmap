@@ -10,14 +10,14 @@ P1, P2, P3, P5 = "1. 들어가기", "2. 쇼핑몰용 모델 만들기", "3. API�
 CREATE = "ollama create shop-guide -f Modelfile"
 TUE = "ollama run shop-guide '화요일에 가도 되나요?'"
 ASK = "curl -s http://localhost:11434/v1/chat/completions -H 'Content-Type: application/json' -d @ask.json"
-SAME = "실제로는 실행할 때마다 답이 조금 달라요. 여기서는 수업에서 받은 답을 보여 줘요."
+SAME = "내 컴퓨터에서 실행하면 답이 조금 다르게 나와요. 여기에는 수업에서 받은 답이 나와요."
 CELLS = [
     ("a1", 3, P1, "운영 시간을 모르는 모델에 질문하기", [(f"ollama run {M} '월요일에 가도 되나요?'", "183-01")], SAME),
-    ("b1", 7, P2, "모델을 만들고 목록에서 확인하기", [(CREATE, "183-02"), ("ollama ls", "183-05")], "create의 출력은 마지막 세 줄만, 목록은 이 강의에서 쓰는 두 모델만 옮겼어요."),
+    ("b1", 7, P2, "모델을 만들고 목록에서 확인하기", [(CREATE, "183-02"), ("ollama ls", "183-05")], "create의 출력은 마지막 세 줄만, ls의 목록은 이 강의에서 쓰는 두 모델만 옮겼어요. 두 모델은 2.5GB 파일 하나를 함께 써요."),
     ("b2", 8, P2, "만든 모델에 두 가지 질문하기", [("ollama run shop-guide '월요일에 가도 되나요?'", "183-03"), ("ollama run shop-guide '주차할 수 있나요?'", "183-12")], SAME),
     ("b3", 9, P2, "저장된 설정과 안내 보기", [("ollama show shop-guide", "183-04")], None),
-    ("c1", 11, P3, "ask.json을 API로 보내기", [(ASK + " | uv run python -m json.tool --no-ensure-ascii", "183-06")], "id와 created는 요청할 때마다 달라요."),
-    ("d1", 17, P5, "모델을 다시 만들기 전과 후의 답 비교하기", [(TUE, "183-14"), (CREATE, "183-02x"), (TUE, "183-15")], "Modelfile의 쉬는 날을 화요일로 고치고 저장한 상태예요. create의 출력은 마지막 줄만 옮겼어요."),
+    ("c1", 11, P3, "ask.json을 API로 보내기", [(ASK + " | uv run python -m json.tool --no-ensure-ascii", "183-06")], "답은 content에 있어요. id와 created는 요청할 때마다 다르게 나와요."),
+    ("d1", 17, P5, "모델을 다시 만들기 전과 후의 답 비교하기", [(TUE, "183-14"), (CREATE, "183-02x"), (TUE, "183-15")], "Modelfile의 쉬는 날을 화요일로 고치고 저장한 뒤에 시작해요. create의 출력은 마지막 줄만 옮겼어요."),
     ("d2", 18, P5, "서버가 꺼진 1234번 포트로 요청하기", [("curl -sS http://localhost:1234/v1/models", "183-08")], None),
 ]
 

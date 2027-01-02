@@ -144,7 +144,7 @@ print("남은 전화번호:", json.dumps(sent, ensure_ascii=False).count("010-12
 
 CELLS = [
     {"id": "tokens", "page": 9, "part": "2 · 실행 기록 모으기", "title": "안쪽 모델 호출의 토큰까지 더하기", "code": TOKENS,
-     "goal": "맨 위의 토큰만 읽어서 0이 나와요. children 안의 토큰도 모두 더하세요. 좋은 리뷰는 76, 나쁜 리뷰는 247이 나와야 해요.",
+     "goal": "맨 위의 토큰만 읽어서 합계가 0으로 나와요. children 안에 있는 토큰까지 모두 더하세요. 좋은 리뷰는 76, 나쁜 리뷰는 247이 나와야 해요.",
      "answer": [('    return run["tokens"]\n', '    return run["tokens"] + sum(total_tokens(child) for child in run["children"])\n')],
      "wrong": {"바로 아래만 더함": [('    return run["tokens"]\n', '    return run["tokens"] + sum(child["tokens"] for child in run["children"])\n')]}},
     {"id": "env", "page": 11, "part": "3 · LangSmith로 보내기", "title": "기록을 보내지 못하는 설정 찾기", "code": ENV,
@@ -154,7 +154,7 @@ CELLS = [
                "맨 뒤에 넣음": [("    return f\"{env.get('LANGSMITH_PROJECT', 'default')} 프로젝트로 보내요\"\n",
                             "    if \"LANGSMITH_AGENT_ID\" in env and \"LANGSMITH_PROJECT\" in env:\n        return \"보낼 곳이 둘이라 보내지 않아요\"\n    return f\"{env.get('LANGSMITH_PROJECT', 'default')} 프로젝트로 보내요\"\n")]}},
     {"id": "two", "page": 13, "part": "4 · 데이터셋으로 채점하기", "title": "답글이 두 문장인지 확인하는 평가 함수", "code": TWO,
-     "goal": "지금은 어떤 답글이든 True예요. 답글을 문장으로 나눠 세고, 네 개 모두 정답과 같아지게 고치세요. 문장은 마침표나 느낌표로 끝나요.",
+     "goal": "지금은 어떤 답글이든 True예요. 답글의 문장 수를 세어 답글 네 개의 결과가 모두 정답과 같아지게 고치세요. 문장은 마침표나 느낌표로 끝나요.",
      "answer": [("    return True\n", '    parts = outputs["reply"].replace("!", ".").split(".")\n    return len([part for part in parts if part.strip()]) == 2\n')],
      "wrong": {"빈 문장도 셈": [("    return True\n", '    return len(outputs["reply"].replace("!", ".").split(".")) == 2\n')],
                "마침표만 셈": [("    return True\n", '    return outputs["reply"].count(".") == 2\n')]}},
@@ -163,12 +163,12 @@ CELLS = [
      "answer": [("worse = []\n", "worse = [review for review in before if before[review] and not after[review]]\n")],
      "wrong": {"달라진 예를 모두 모음": [("worse = []\n", "worse = [review for review in before if before[review] != after[review]]\n")]}},
     {"id": "phone", "page": 20, "part": "6 · 개인정보 가리기", "title": "띄어 쓰거나 붙여 쓴 전화번호도 가리기", "code": PHONE,
-     "goal": "첫 줄의 번호만 가려졌어요. 숫자 사이에 하이픈이나 빈칸이 있을 때와 아무것도 없을 때 모두 찾게 PHONE을 고치세요. 주문 번호는 가리면 안 돼요.",
+     "goal": "첫 줄의 번호만 가려졌어요. 숫자 사이에 하이픈이 있든, 빈칸이 있든, 붙여 썼든 모두 찾게 PHONE을 고치세요. 주문 번호는 가리면 안 돼요.",
      "answer": [('r"010-\\d{4}-\\d{4}"', 'r"010[- ]?\\d{4}[- ]?\\d{4}"')],
      "wrong": {"아무 숫자나 찾음": [('r"010-\\d{4}-\\d{4}"', 'r"\\d{3,4}[- ]?\\d{4}[- ]?\\d{4}"')],
                "빈칸만 더함": [('r"010-\\d{4}-\\d{4}"', 'r"010[- ]\\d{4}[- ]\\d{4}"')]}},
     {"id": "slim", "page": 22, "part": "7 · 고치고 다시 재기", "title": "안쪽 기록에 남은 전화번호 지우기", "code": SLIM,
-     "goal": "맨 위에서는 입력과 출력을 뺐는데 전화번호가 아직 두 번 남아 있어요. children 안의 기록도 같은 함수로 처리하세요. ChatOllama의 이름과 시간은 남아 있어야 해요.",
+     "goal": "맨 위 기록에서 입력과 출력을 뺐는데도 전화번호가 두 번 남아 있어요. children 안의 기록에서도 빠지게 같은 함수로 처리하세요. ChatOllama의 이름과 시간은 남아 있어야 해요.",
      "answer": [("    return small\n", '    small["children"] = [slim(child) for child in run["children"]]\n    return small\n')],
      "wrong": {"children을 통째로 뺌": [('("inputs", "outputs")', '("inputs", "outputs", "children")')]}},
 ]

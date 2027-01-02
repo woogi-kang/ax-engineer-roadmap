@@ -2,7 +2,7 @@
 
     uv run --with ollama tools/gen_slides_extra.py
 
-src/chat.py의 SYSTEM, trim(), talk()를 그대로 불러 쓰고, 결과는 tools/out/140-05.txt~140-09.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
+src/chat.py의 SYSTEM, trim(), talk()를 그대로 가져다 쓰고, 결과는 tools/out/140-05.txt~140-09.txt에 저장해요. 이미 있는 파일은 건너뛰어요. 다시 받으려면 그 파일을 지우고 실행해요.
 """
 
 import contextlib

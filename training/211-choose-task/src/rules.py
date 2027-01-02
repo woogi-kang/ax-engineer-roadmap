@@ -2,7 +2,7 @@ import re
 
 
 def by_rule(text: str) -> str:
-    """낱말과 숫자만 보고 나눠요. 모델은 부르지 않아요."""
+    """낱말과 숫자만 보고 나눠요. 모델은 호출하지 않아요."""
     if re.search("알레르기|못 만지|취소|환불|바꿔|변경|망가졌|책임자", text):
         return "사람"
     counts = [int(n) for n in re.findall(r"(\d+) ?(?:개|권)", text)]

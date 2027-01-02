@@ -7,5 +7,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:556px;top:636px;width:348px;height:25px;border-radius:6px;background:rgba(31,138,76,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:355px;top:766px;width:298px;height:25px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 5" style="position:absolute;left:594px;top:929px;width:525px;height:25px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
-<aside>approval.py는 쇼핑몰 서버의 도구 네 개 중에서 place_order만 승인을 받게 해요. interrupt_on에 적지 않은 도구는 묻지 않고 실행해요. 에이전트가 멈추면 결과에 __interrupt__가 들어 있어요. 관리자가 정하면 Command의 resume에 결정을 담아 다시 실행해요. 멈춘 상태는 checkpointer에 저장되고, 어느 대화인지는 thread_id로 찾아요. 그래서 멈출 때와 이어 갈 때 같은 config를 넘겨야 해요. 결정은 멈춘 도구와 같은 개수를 같은 순서로 보내요. 모델이 주문 두 개를 골랐는데 결정을 하나만 보내면 ValueError가 나고, 두 주문 모두 실행되지 않아요.</aside>
+<aside>approval.py는 쇼핑몰 서버의 도구 네 개 중에서 place_order만 승인을 받게 해요. interrupt_on에 적지 않은 도구는 묻지 않고 실행해요. 에이전트가 멈추면 결과에 __interrupt__가 들어 있어요. 관리자가 승인이나 거절을 고르면 Command의 resume에 그 결정을 담아 다시 실행해요. 멈춘 상태는 checkpointer에 저장되고, 어느 대화인지는 thread_id로 찾아요. 그래서 멈출 때와 이어 갈 때 같은 config를 넘겨야 해요. 결정은 멈춘 도구와 같은 개수를 같은 순서로 보내요. 모델이 주문 두 개를 골랐는데 결정을 하나만 보내면 ValueError가 나고, 두 주문 모두 실행되지 않아요.</aside>
 </section>

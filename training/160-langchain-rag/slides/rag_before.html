@@ -9,5 +9,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:104px;top:774px;width:1712px;height:136px;border-radius:6px;background:rgba(63,88,115,0.18);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:578px;top:767px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#A9C1DA">← 조각마다 INSERT</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:955px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">색칠한 세 부분을 LangChain으로 옮기고, 거리와 답이 그대로인지 비교해요.</p>
-<aside>RAG 4강에서 매뉴얼 조각을 pgvector에 저장한 코드예요. 위에서는 조각 18개를 임베딩 모델에 보내 벡터를 받아요. 가운데에서는 vector(1024) 열이 있는 chunks 테이블을 만들어요. 아래의 for 문은 조각마다 INSERT를 한 번씩 실행해요. 문서 묶음을 추가할 때마다 이 코드를 복사해서 고쳐야 했어요. 오늘은 이 세 부분을 LangChain으로 옮겨요. 매뉴얼과 임베딩 모델, 데이터베이스가 같으니 결과도 같아야 해요.</aside>
+<aside>RAG 4강에서 매뉴얼 조각을 pgvector에 저장한 코드예요. 위에서는 조각 18개를 임베딩 모델에 보내 벡터를 받아요. 가운데에서는 vector(1024) 열이 있는 chunks 테이블을 만들고, 아래의 for 문에서 조각마다 INSERT를 한 번씩 실행해요. 문서 묶음을 추가할 때마다 이 코드를 복사해서 고쳐야 했어요. 오늘은 이 세 부분을 LangChain으로 옮겨요. 매뉴얼과 임베딩 모델, 데이터베이스가 같으니 결과도 같아야 해요.</aside>
 </section>

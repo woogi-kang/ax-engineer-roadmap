@@ -1,0 +1,48 @@
+{
+  "files": [
+    "training/186-compare-models/README.md",
+    "training/186-compare-models/quiz.json",
+    "training/186-compare-models/practice.json",
+    "training/186-compare-models/src/choice.md",
+    "training/186-compare-models/tools/gen.py",
+    "training/186-compare-models/tools/practice.py",
+    "training/186-compare-models/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 759,
+  "fixed": 118,
+  "samples": [
+    {
+      "file": "training/186-compare-models/README.md",
+      "before": "버전이 높고 더 작은 모델도 있어서 바꾸지 않을 이유가 없어 보였어요.",
+      "after": "버전이 더 높은 데다 크기가 작은 모델도 있어서 좋은 제안처럼 보였어요."
+    },
+    {
+      "file": "training/186-compare-models/README.md",
+      "before": "`diff.py`는 답이 갈린 문의를 보여 주고, `coin.py`는 그 차이가 우연히 나올 비율을 계산해요.",
+      "after": "`diff.py`로 답이 갈린 문의를 읽고 `coin.py`로 그 차이가 우연히 나올 비율을 계산해요."
+    },
+    {
+      "file": "training/186-compare-models/README.md",
+      "before": "이 과목에서는 그 글을 생각 글이라고 불러요.",
+      "after": "반면 `qwen3` 4b는 추론 과정을 적지 않는 모델이에요."
+    },
+    {
+      "file": "training/186-compare-models/README.md",
+      "before": "문의를 고치는 용도와 채점하는 용도로 나누고, 고친 프롬프트는 모든 후보에 똑같이 넣어요.",
+      "after": "고칠 때 볼 문의와 채점할 문의를 미리 나누고, 고친 프롬프트는 모든 후보에 똑같이 넣어요."
+    },
+    {
+      "file": "training/186-compare-models/quiz.json",
+      "before": "맞힌 수가 같아도 여러 분류를 조금씩 틀리는 것과 한 분류를 모두 틀리는 것은 다른 문제예요.",
+      "after": "맞힌 수 22개만 보면 한 분류를 통째로 틀린 것을 알 수 없어요."
+    },
+    {
+      "file": "training/186-compare-models/tools/gen.py",
+      "before": "33개와 29개는 얼마나 다른 걸까요.",
+      "after": "이 차이가 우연인지 계산해 볼게요."
+    }
+  ]
+}

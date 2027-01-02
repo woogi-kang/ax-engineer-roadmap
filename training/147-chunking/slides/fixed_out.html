@@ -13,5 +13,5 @@
 <p data-build-in="rise order 4" style="position:absolute;left:624px;top:654px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;color:#2459C9;white-space:pre">문자 아래쪽에 적혀 있어요. …</p>
 <p data-build-in="fade order 4" style="position:absolute;left:446px;top:774px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#A33131">1번 조각 끝 | 2번 조각 시작</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:864px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">1번 조각만 찾으면 송장 번호가 어디에 적혀 있는지 알 수 없어요.</p>
-<aside>shipping.md를 겹침 없이 60자씩 자른 결과예요. repr로 출력해서 줄바꿈이 \n으로 보여요. 첫 조각은 '송장 번호는 출고할 때 보내 드리는'에서 끝나고, '문자 아래쪽에 적혀 있어요'는 둘째 조각으로 넘어갔어요. 둘째와 셋째 조각 사이에서는 월요일이라는 단어가, 셋째와 넷째 사이에서는 2,000원이라는 숫자가 잘렸어요. 검색은 조각마다 점수를 매기니까, 첫 조각만 찾으면 송장 번호가 문자 아래쪽에 있다는 내용은 모델에게 가지 않아요. 이 파일은 모델을 쓰지 않아서 누가 실행해도 결과가 같아요.</aside>
+<aside>shipping.md를 겹침 없이 60자씩 자른 결과예요. repr로 출력해서 줄바꿈이 \n으로 보여요. 첫 조각은 '송장 번호는 출고할 때 보내 드리는'에서 끝나고, '문자 아래쪽에 적혀 있어요'는 둘째 조각으로 넘어갔어요. 둘째와 셋째 조각 사이에서는 월요일이라는 단어가, 셋째와 넷째 사이에서는 2,000원이라는 숫자가 잘렸어요. 검색은 조각마다 점수를 매기니까, 첫 조각만 찾으면 송장 번호가 문자 아래쪽에 있다는 내용은 모델에게 전달되지 않아요. chunks.py에서는 모델을 쓰지 않아서, 직접 실행해도 화면과 똑같이 나와요.</aside>
 </section>

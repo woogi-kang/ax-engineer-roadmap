@@ -8,5 +8,5 @@
 <div data-build-in="fade order 4" style="position:absolute;left:116px;top:966px;width:44px;height:39px;border-radius:6px;background:rgba(36,89,201,0.38);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:170px;top:966px;width:116px;height:39px;border-radius:6px;background:rgba(162,59,114,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 4" style="position:absolute;left:1036px;top:965px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#A23B72">← 길이 제한에 걸려 잘린 답이에요 (끝까지 쓰면 stop)</p>
-<aside>options의 num_predict는 답으로 쓸 토큰 수를 제한해요. main.py를 복사해 short.py를 만들고 options 줄을 넣었어요. 10으로 정하자 스프링노트는 개인의 지식에서 문장이 끊겼어요. eval_count는 10이고 done_reason은 length예요. 길이 제한에 걸려 멈췄다는 뜻이에요. 앞에서 제한 없이 받은 답은 stop이었어요. 답이 끝없이 길어지는 것을 막으려고 쓰는 설정인데, 너무 작게 정하면 이렇게 잘린 답을 받아요. 오류가 나지 않으니 코드에서 done_reason을 확인해야 해요. length가 나오면 값을 늘리거나, 질문에 더 짧게 써 달라고 적어요.</aside>
+<aside>options의 num_predict는 답으로 쓸 토큰 수를 제한해요. main.py를 복사해 short.py를 만들고 options 줄을 넣었어요. 10으로 정하자 스프링노트는 개인의 지식에서 문장이 끊겼어요. eval_count는 10이고 done_reason은 length예요. 길이 제한에 걸려 멈췄다는 뜻이에요. 앞에서 제한 없이 받은 답은 stop이었어요. 답이 지나치게 길어지는 것을 막으려고 쓰는 설정인데, 너무 작게 정하면 이렇게 잘린 답이 와요. 오류는 나지 않으니 코드에서 done_reason을 확인해야 해요. length가 나오면 값을 늘리거나, 질문에 더 짧게 써 달라고 적어요.</aside>
 </section>

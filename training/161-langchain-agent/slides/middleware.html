@@ -12,5 +12,5 @@
 <svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#A23B72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M690,336 L690,392"/><path d="M682,376 L690,392 L698,376"/></g></svg>
 <svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#A23B72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M855,676 L855,608"/><path d="M863,624 L855,608 L847,624"/></g></svg>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:850px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">도구와 프롬프트는 그대로 두고 create_agent의 middleware=[…] 목록에만 추가해요.</p>
-<aside>미들웨어는 에이전트가 모델을 호출하고 도구를 실행하는 사이에 끼워 넣는 코드예요. 모델을 호출하기 전에는 지금까지 몇 번 호출했는지 세고, 한도를 넘었으면 막아요. 모델이 답한 뒤에는 어떤 도구를 골랐는지 보고, 실행하기 전에 막거나 멈춰요. 오늘 쓰는 미들웨어 세 개가 이 두 단계에 들어가요. create_agent의 middleware 목록에 추가하면 되고, 도구나 프롬프트는 고치지 않아요.</aside>
+<aside>미들웨어는 에이전트가 모델을 호출하고 도구를 실행하는 사이에 끼워 넣는 코드예요. 모델을 호출하기 전에는 지금까지 몇 번 호출했는지 세고, 한도에 닿았으면 더 호출하지 않아요. 모델이 답한 뒤에는 어떤 도구를 골랐는지 보고, 도구를 실행하기 전에 막거나 승인을 기다려요. 오늘 쓰는 미들웨어 세 개가 이 두 단계에 들어가요. create_agent의 middleware 목록에 추가하면 되고, 도구나 프롬프트는 고치지 않아요.</aside>
 </section>

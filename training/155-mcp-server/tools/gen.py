@@ -111,7 +111,7 @@ for k, (n_, ro) in enumerate((("get_price", True), ("get_hours", True), ("place_
     art.append(p(f"position:absolute;left:1440px;top:{y + 12}px;font-size:26px;font-weight:700;color:{'#7EE787' if ro else '#F29AC6'};white-space:nowrap",
                  "읽기" if ro else "쓰기", fade(2) + DELAY(k * 90)))
 d.cover(["MCP 서버", "만들기"], ["여러 AI 앱이 함께 쓸", "쇼핑몰 주문 서버"], art,
-        "2강에서는 가격만 알려 주는 짧은 서버를 만들었어요. 오늘은 주문까지 받는 서버로 늘려요. 오른쪽이 오늘 만들 도구 네 개예요. 세 개는 조회만 하고, place_order는 주문을 저장해요. 여러 앱이 이 서버를 쓰게 되면 어떤 모델이 어떤 값을 보낼지 알 수 없으니, 틀린 값을 서버에서 거절하고 이유를 알려 주는 방법을 배워요. 다 만든 서버는 MCP Inspector로 시험하고 Claude Code에 등록해요. 오늘도 모델은 실행하지 않아요.")
+        "2강에서는 가격만 알려 주는 짧은 서버를 만들었어요. 오늘은 주문까지 받는 서버로 늘려요. 오른쪽이 오늘 만들 도구 네 개예요. 세 개는 조회만 하고, place_order는 주문을 저장해요. 여러 앱이 함께 쓰면 어떤 모델이 어떤 값을 보낼지 알 수 없어요. 그래서 틀린 값은 서버에서 거절하고, 모델이 고쳐서 다시 보낼 수 있게 이유를 적어 보내요. 다 만든 서버는 MCP Inspector로 시험하고 Claude Code에 등록해요. 오늘도 모델은 실행하지 않아요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -127,8 +127,8 @@ for k, (sig, kind, res_) in enumerate(rows4):
     o.append(arrow(840, y + 32, 960, y + 32, col, 2, 4, 14, wipe=True))
     o.append(p(f"position:absolute;left:980px;top:{y + 11}px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(res_), fade(2)))
 o.append(outline(3, 80, 214 + 2 * 150, 1744, 100, SET, 4, 14))
-o.append(caption(860, "place_order가 잘못 호출되면 실제 주문이 생겨서, 받을 값을 더 엄격하게 정해요.", 3))
-d.save("from_ten", o, "상담 챗봇에만 있던 주문 기능을 개발팀의 Claude Code와 물류팀의 앱에서도 쓰기로 했다고 해 볼게요. 그래서 MCP 서버로 옮겨요. get_price와 get_hours는 1강부터 쓴 가격과 운영 시간 도구예요. 운영 시간은 주문한 상품을 찾아가는 수령 창구의 시간이에요. place_order는 상품과 개수를 받아 주문을 저장하고, find_order는 주문 번호로 저장한 주문을 찾아요. 조회는 잘못 호출돼도 바뀌는 것이 없지만, place_order는 실제 주문을 만들어요. 그래서 오늘 배우는 값 제한과 오류 알리기가 place_order에서 가장 중요해요.", part=("p1", "들어가기"))
+o.append(caption(860, "place_order는 잘못 호출해도 실제 주문이 생기니, 받을 값을 더 엄격하게 정해요.", 3))
+d.save("from_ten", o, "상담 챗봇에만 있던 주문 기능을 개발팀의 Claude Code와 물류팀의 앱에서도 쓰기로 했다고 해 볼게요. 그래서 MCP 서버로 옮겨요. get_price와 get_hours는 1강에서도 만든 도구예요. 운영 시간은 주문한 상품을 찾아가는 수령 창구의 시간이에요. place_order는 상품과 개수를 받아 주문을 저장하고, find_order는 주문 번호로 저장한 주문을 찾아요. 조회는 잘못 호출해도 데이터가 바뀌지 않지만, place_order를 잘못 호출하면 실제 주문이 생겨요. 오늘 배우는 값 제한이 가장 필요한 도구예요.", part=("p1", "들어가기"))
 
 o = d.page("run_client", "1. 들어가기", "시험 클라이언트로 서버 전체 확인하기")
 rows = [("cmd", "uv run test_client.py")] + out_rows(O("155-01"))
@@ -142,8 +142,8 @@ o.append(t.mark(2, t.find('"maximum"'), '"maximum": 20, "minimum": 1', DESC))
 o.append(t.mark(3, t.find('"title": "Order"'), '"title": "Order"', RES))
 o.append(t.mark(4, t.find("주문:"), "'total': 9000", RES))
 o.append(t.mark(5, t.find("없는 주문"), "True", ERR))
-o.append(caption(196 + t.h + 40, "목록, 인자의 범위, 주문, 오류를 한 번에 확인했어요. 다음 파트부터 하나씩 봐요.", 5))
-d.save("run_client", o, "완성한 서버를 먼저 실행해 봐요. src/test_client.py는 2강에서 쓴 Client로 서버를 켜고 결과를 차례로 출력해요. 클릭할 때마다 한 곳씩 표시할게요. 먼저 읽기 도구 세 개에는 읽기 전용이라는 힌트가 붙어 있어요. place_order의 인자에는 고를 수 있는 상품 목록과 개수의 범위가 있고, 결과의 모양에는 Order라는 이름이 있어요. 스프링노트 두 개를 주문하니 합계 9000원이 나왔고, 없는 주문 A9를 찾으니 오류라는 뜻의 True가 나왔어요. 맨 아래 줄은 서버가 표준 오류에 남긴 기록이에요. 이 강의의 출력은 mcp 2.4.0과 MCP Inspector 2.20.0으로 실행한 결과예요.")
+o.append(caption(196 + t.h + 40, "도구 목록, 인자의 범위, 주문 결과, 오류가 한 번에 나와요.", 5))
+d.save("run_client", o, "완성한 서버를 먼저 실행해 봐요. src/test_client.py는 2강에서 쓴 Client로 서버를 켜고 결과를 차례로 출력해요. 클릭할 때마다 한 곳씩 표시할게요. 읽기 도구 세 개에는 읽기 전용이라는 힌트가 붙어 있어요. place_order의 인자에는 고를 수 있는 상품 목록과 개수의 범위가 있고, 결과의 모양에는 Order라는 이름이 있어요. 스프링노트 두 개를 주문해서 합계 9000원을 받았고, 없는 주문 A9를 찾았을 때는 오류라는 뜻의 True가 나왔어요. 맨 아래 줄은 서버가 표준 오류에 남긴 기록이에요. 하나씩 다음 파트부터 봐요. 이 강의의 출력은 mcp 2.4.0과 MCP Inspector 2.20.0으로 실행한 결과예요.")
 
 # =====================================================================================================================
 # part 2: 읽기 도구
@@ -157,9 +157,9 @@ o.append(c.mark(2, 4, "raise ToolError", ERR))
 o.append(c.tag(2, 4, "1강은 안내 문장을 return했어요", ERR))
 o.append(c.mark(3, 9, 'Literal["평일", "주말"]', DESC))
 o.append(c.tag(3, 9, "두 값만 받아요", DESC))
-o.append(caption(196 + c.h + 40, "함수의 몸통은 1강과 거의 같고, 데코레이터의 힌트와 인자의 타입이 달라졌어요.", 4))
+o.append(caption(196 + c.h + 40, "함수 안의 코드는 1강과 거의 같고, 힌트와 인자의 타입이 달라졌어요.", 4))
 o.append(why("모델이 '토요일'처럼 정하지 않은 값을 보내면 함수를 실행하기 전에 거절해요", 4))
-d.save("read_code", o, "src/shop_server.py에 있는 읽기 도구 두 개예요. 데코레이터의 annotations에 read_only_hint를 넣으면, 데이터를 바꾸지 않는 도구라고 호스트에 알려요. 호스트는 Claude Code처럼 사람이 쓰는 앱이에요. 1강의 get_price는 없는 상품이 오면 안내 문장을 return했어요. 그러면 받는 쪽은 성공한 결과와 구분하지 못해요. 여기서는 ToolError를 내서 실패라고 알려요. get_hours는 인자의 타입을 str 대신 Literal로 적었어요. LLM API와 프롬프팅 5강에서 Pydantic과 함께 쓴 Literal이에요. 평일과 주말 말고는 받지 않아요.", part=("p2", "읽기 도구"))
+d.save("read_code", o, "src/shop_server.py에 있는 읽기 도구 두 개예요. 데코레이터의 annotations에 read_only_hint를 넣으면, 데이터를 바꾸지 않는 도구라고 호스트에 알려요. 호스트는 Claude Code처럼 사람이 쓰는 앱이에요. 1강의 get_price는 없는 상품이 오면 안내 문장을 return해서, 받는 쪽에서 성공한 결과와 구분할 수 없었어요. 여기서는 ToolError를 내서 실패한 결과로 보내요. get_hours는 인자의 타입을 str 대신 Literal로 적었어요. LLM API와 프롬프팅 5강에서 Pydantic과 함께 쓴 Literal이에요. 그래서 평일과 주말 말고 다른 값은 받지 않아요.", part=("p2", "읽기 도구"))
 
 gh = TOOLS6["get_hours"]["inputSchema"]
 o = d.page("literal", "2. 읽기 도구", "Literal에 적은 값은 enum이 되고, 다른 값은 거절돼요")
@@ -173,8 +173,8 @@ o.append(t2.mark(2, t2.find("day=토요일"), "day=토요일", Q))
 i = t2.find("Input should be")
 o.append(t2.box(3, i, "Input should be '평일' or '주말'", ERR))
 o.append(t2.mark(4, t2.find("rejected arguments"), "rejected arguments: ['day']", GRAY))
-o.append(caption(196 + max(t1.h, t2.h) + 40, "1강에서는 설명에만 적어서, 다른 값이 와도 함수가 실행됐어요.", 4))
-d.save("literal", o, "왼쪽은 모델이 받는 get_hours의 인자 설명이에요. Literal에 적은 두 값이 enum에 들어 있어요. enum은 고를 수 있는 값의 목록이에요. 모델은 이 목록을 보고 값을 골라요. 그래도 다른 값이 올 수 있으니 오른쪽처럼 토요일을 보내 봤어요. 명령에 쓴 MCP Inspector는 5파트에서 배워요. 서버는 함수를 실행하지 않고, 평일이나 주말이어야 한다는 오류를 보냈어요. 1강에서는 도구 설명에 평일 또는 주말이라고 적기만 해서 막을 방법이 없었어요. 왼쪽 JSON은 도구 목록에서 이 부분만 옮기고 줄을 다시 나눴어요.")
+o.append(caption(196 + max(t1.h, t2.h) + 40, "1강에서는 설명에만 적어 둬서, 다른 값이 와도 함수가 실행됐어요.", 4))
+d.save("literal", o, "왼쪽은 모델이 받는 get_hours의 인자 설명이에요. Literal에 적은 두 값이 고를 수 있는 값의 목록인 enum에 들어 있고, 모델은 이 목록을 보고 값을 골라요. 그래도 다른 값이 올 수 있으니 오른쪽처럼 토요일을 보내 봤어요. 명령에 쓴 MCP Inspector는 5파트에서 배워요. 서버는 함수를 실행하지 않고, 평일이나 주말이어야 한다는 오류를 보냈어요. 1강처럼 도구 설명에만 적었다면 토요일이 와도 함수가 실행돼요. 왼쪽 JSON은 도구 목록에서 이 도구의 것만 옮기고 줄을 다시 나눴어요. 뒤에 나오는 스키마도 같은 방법으로 옮겼어요.")
 
 o = d.page("read_only", "2. 읽기 도구", "readOnlyHint는 데이터를 바꾸지 않는 도구라는 표시예요")
 rows = [("cmd", "npx -y @modelcontextprotocol/inspector --cli uv run shop_server.py --method tools/list |"), ("cmd2", "  grep -E '\"name\"|readOnlyHint'")] + out_rows(O("155-12"), "json")
@@ -184,8 +184,8 @@ for k, nm in enumerate(("get_price", "get_hours", "find_order")):
     o.append(t.mark(1, t.find(f'"{nm}"'), f'"{nm}"', RES))
 o.append(t.mark(2, t.find('"place_order"'), '"place_order"', SET))
 o.append(t.tag(2, t.find('"place_order"'), "아래에 readOnlyHint 줄이 없어요", SET))
-o.append(caption(200 + t.h + 50, "힌트는 서버를 만든 사람이 적은 말이라, 믿을 수 있는 서버에서만 믿어요.", 3))
-d.save("read_only", o, "도구 목록에서 이름과 힌트 줄만 grep으로 골랐어요. 파이썬의 read_only_hint가 JSON에서는 readOnlyHint로 적혀요. 읽기 도구 세 개에는 true가 있고, place_order 아래에는 힌트 줄이 없어요. 호스트는 이 차이를 보고 조회는 바로 실행하고 주문은 사람에게 확인받게 할 수 있어요. 실제로 어떻게 할지는 호스트마다 달라요. 그리고 힌트는 서버를 만든 사람이 적은 말이에요. 데이터를 지우는 도구에 true를 붙여도 막는 장치가 없어요. 그래서 MCP 명세도 믿을 수 있는 서버가 아니면 힌트를 믿지 말라고 해요. 남이 만든 서버를 살펴보는 방법은 5강에서 배워요.")
+o.append(caption(200 + t.h + 50, "힌트는 서버를 만든 사람이 직접 적는 값이라, 실제 동작과 다를 수 있어요.", 3))
+d.save("read_only", o, "도구 목록에서 이름과 힌트 줄만 grep으로 골랐어요. 파이썬의 read_only_hint가 JSON에서는 readOnlyHint로 적혀요. 읽기 도구 세 개에는 true가 있고, place_order 아래에는 힌트 줄이 없어요. 이 힌트가 있으면 호스트에서 조회는 바로 실행하고 주문은 사람에게 확인받게 할 수 있어요. 실제로 어떻게 할지는 호스트마다 달라요. 힌트는 서버를 만든 사람이 직접 적는 값이라, 데이터를 지우는 도구에 true라고 적어도 막을 방법이 없어요. 그래서 MCP 명세에는 믿을 수 있는 서버가 아니면 힌트를 믿지 말라고 적혀 있어요. 남이 만든 서버를 살펴보는 방법은 5강에서 배워요.")
 
 # =====================================================================================================================
 # part 3: 쓰기 도구
@@ -202,8 +202,8 @@ o.append(c.mark(3, c.find("total=PRICES"), "total=PRICES[product] * qty", RES))
 o.append(c.tag(3, c.find("total=PRICES"), "합계 계산", RES))
 o.append(c.mark(4, c.find("save_orders(orders)"), "save_orders(orders)", SET))
 o.append(c.tag(4, c.find("save_orders(orders)"), "파일에 저장", SET))
-o.append(caption(196 + c.h + 40, "모델은 상품과 개수만 정하고, 번호와 합계와 저장은 서버 코드가 맡아요.", 5))
-d.save("order_code", o, "주문을 저장하는 쓰기 도구예요. 위쪽의 Order는 결과의 모양을 정한 Pydantic 모델이고, 주문 번호, 상품, 개수, 합계가 들어 있어요. place_order의 product는 상품 세 개만 받는 Product이고, qty는 1 이상 20 이하인 정수예요. 이 범위가 스키마에 어떻게 적히는지는 다음 장에서 봐요. 함수 안에서는 저장된 주문 수에 1을 더해 번호를 만들고, 가격에 개수를 곱해 합계를 계산한 다음 파일에 저장해요. 1강에서도 모델이 합계를 틀리지 않게 계산을 도구로 옮겼어요. 같은 이유로 여기서도 서버가 계산해요.", part=("p3", "쓰기 도구"))
+o.append(caption(196 + c.h + 40, "모델은 상품과 개수만 정하고, 주문 번호와 합계는 서버 코드에서 만들어요.", 5))
+d.save("order_code", o, "주문을 저장하는 쓰기 도구예요. 위쪽의 Order는 결과의 모양을 정한 Pydantic 모델이고, 주문 번호, 상품, 개수, 합계가 들어 있어요. place_order의 product는 상품 세 개만 받는 Product이고, qty는 1 이상 20 이하인 정수예요. 이 범위가 스키마에 어떻게 적히는지는 다음 장에서 봐요. 함수 안에서는 저장된 주문 수에 1을 더해 번호를 만들고, 가격에 개수를 곱해 합계를 계산한 다음 파일에 저장해요. 모델에게 합계를 맡기면 틀릴 수 있어서, 1강에서처럼 계산은 코드에서 해요.", part=("p3", "쓰기 도구"))
 
 po = TOOLS6["place_order"]
 o = d.page("field_schema", "3. 쓰기 도구", "Field에 적은 범위는 스키마의 minimum과 maximum이 돼요")
@@ -220,7 +220,7 @@ o.append(t.mark(3, t.find('"maximum"'), '"maximum": 20', SET))
 o.append(c.mark(4, 1, 'description="개수"', DESC))
 o.append(t.mark(4, t.find('"description"'), '"개수"', DESC))
 o.append(caption(196 + c.h + 30 + t.h + 40, "ge는 greater or equal(이상), le는 less or equal(이하)이에요.", 4))
-d.save("field_schema", o, "위의 파이썬 코드가 아래 JSON이 돼요. 클릭할 때마다 서로 맞는 곳을 표시할게요. Product에 적은 상품 세 개는 enum이 되고, ge=1과 le=20은 minimum 1과 maximum 20이 돼요. description에 적은 개수는 인자의 설명이 돼요. 1강에서는 이 설명을 docstring의 Args에 적었어요. MCP 서버에서는 Field의 description에 적어요. 모델은 이 JSON을 읽고 1개에서 20개 사이로 보내요. 그래도 0개가 오면 어떻게 되는지는 4파트에서 봐요. 아래 JSON은 도구 목록에서 이 부분만 옮기고 줄을 다시 나눴어요.")
+d.save("field_schema", o, "위의 파이썬 코드가 아래 JSON으로 바뀌어요. 클릭할 때마다 짝이 되는 곳을 표시할게요. Product에 적은 상품 세 개는 enum이 되고, ge=1과 le=20은 minimum 1과 maximum 20이 돼요. description에 적은 개수는 인자의 설명이 돼요. 1강에서는 이 설명을 docstring의 Args에 적었는데, MCP 서버에서는 Field의 description에 적어요. 모델은 이 JSON을 읽고 1개에서 20개 사이로 정해요. 그래도 0개가 오면 어떻게 되는지는 4파트에서 봐요.")
 
 o = d.page("output_schema", "3. 쓰기 도구", "Order를 반환하면 결과가 글과 JSON으로 함께 가요")
 t1 = Term(96, 196, 700, out_rows("\n".join(pj(po["outputSchema"], width=44)), "json"), fs=21, lh=1.7, title="place_order의 outputSchema", sid="output_schema")
@@ -233,8 +233,8 @@ o.append(t2.mark(2, t2.find('"text": '), '"text"', A))
 o.append(t2.tag(2, t2.find('"content"'), "사람과 모델이 읽는 글", A, size=22))
 o.append(t2.rows_band(3, t2.find('"structuredContent"'), t2.find('"structuredContent"') + 5, RES, 0.25))
 o.append(t2.tag(3, t2.find('"structuredContent"'), "프로그램이 읽는 JSON", RES, size=22))
-o.append(caption(196 + max(t1.h, t2.h) + 40, "글만 반환하던 2강의 도구에는 result 하나뿐이었어요. 이제 네 항목으로 나뉘어요.", 4))
-d.save("output_schema", o, "왼쪽의 outputSchema는 결과의 모양을 적은 JSON이에요. Order의 네 항목이 그대로 들어 있어요. 오른쪽은 Inspector로 볼펜 세 개를 주문한 결과예요. 시험 클라이언트가 A1을 저장해 둬서 이번 번호는 A2예요. 같은 주문이 두 번 들어 있어요. content의 text는 사람과 모델이 읽을 글이고, structuredContent는 프로그램이 읽을 JSON이에요. 물류팀 앱이라면 글에서 숫자를 찾지 않고 total에서 15000을 바로 꺼내면 돼요. 왼쪽 JSON은 도구 목록에서 이 부분만 옮기고 줄을 다시 나눴어요.")
+o.append(caption(196 + max(t1.h, t2.h) + 40, "글만 반환하던 2강의 도구에는 result 하나뿐이었고, 지금은 네 항목으로 나뉘어요.", 4))
+d.save("output_schema", o, "왼쪽의 outputSchema에는 Order의 네 항목과 타입이 적혀 있어요. 오른쪽은 Inspector로 볼펜 세 개를 주문한 결과예요. 앞에서 시험 클라이언트가 A1을 저장해 둬서 이번 번호는 A2예요. 결과를 보면 같은 주문이 두 번 들어 있어요. content의 text는 사람과 모델이 읽을 글이고, structuredContent는 프로그램이 읽을 JSON이에요. 물류팀 앱이라면 글에서 숫자를 찾지 않고 total에서 15000을 바로 꺼내면 돼요.")
 
 o7 = O("155-07").split("\n\n")
 o = d.page("orders_json", "3. 쓰기 도구", "서버를 새로 켜도 주문 번호는 이어져요")
@@ -249,7 +249,7 @@ o.append(t2.mark(3, t2.find('"A1": {'), '"A1"', SET))
 o.append(t2.mark(3, t2.find('"A2": {'), '"A2"', SET))
 o.append(tag(96, 196 + t1.h + 60, "번호는 저장된 주문 수 + 1", SET, 3, w=1000, lead=False))
 o.append(caption(196 + t2.h + 40, "주문은 서버 파일 옆의 orders.json에 남아 있어서, 다음 주문은 A3이 돼요.", 4))
-d.save("orders_json", o, "스프링노트 두 개와 형광펜 한 개를 차례로 주문했어요. Inspector는 요청을 보낼 때마다 서버를 켜고 끄는데도 번호가 A1에서 A2로 이어졌어요. 주문을 서버 파일 옆의 orders.json에 저장하기 때문이에요. 오른쪽이 두 번 주문한 뒤의 파일이에요. 주문 번호를 키로 쓰고, 그 안에 Order의 네 항목이 들어 있어요. 새 번호는 파일에 있는 주문 수에 1을 더해서 만들어요. 이 출력은 주문이 없는 폴더에서 받아서 A1부터 시작해요. 여러분의 폴더에 주문이 남아 있으면 그다음 번호가 나와요. 왼쪽에는 결과 가운데 structuredContent만 한 줄씩 옮겼어요.")
+d.save("orders_json", o, "스프링노트 두 개와 형광펜 한 개를 차례로 주문했어요. Inspector는 요청을 보낼 때마다 서버를 켜고 끄는데도 번호가 A1에서 A2로 이어졌어요. 주문을 서버 파일 옆의 orders.json에 저장하기 때문이에요. 오른쪽이 두 번 주문한 뒤의 파일이에요. 주문 번호를 키로 쓰고, 그 안에 Order의 네 항목이 들어 있어요. 새 번호는 파일에 있는 주문 수에 1을 더해서 만들어요. 그래서 주문이 없는 폴더에서는 A1부터 시작하고, 여러분의 폴더에 주문이 남아 있으면 그다음 번호가 나와요.")
 
 o = d.page("find_order", "3. 쓰기 도구", "find_order로 저장한 주문 찾기")
 c = Code(96, 196, 780, L(60, 66), title="shop_server.py", fs=20, lh=1.8, sid="find_order")
@@ -262,7 +262,7 @@ o.append(t.html())
 o.append(t.rows_band(3, t.find('"structuredContent"'), t.find('"structuredContent"') + 5, RES, 0.25))
 o.append(c.mark(4, 0, "read_only_hint=True", SET))
 o.append(tag(96, 196 + c.h + 50, "파일을 읽기만 해서 힌트를 붙였어요", SET, 4, w=780, lead=False))
-d.save("find_order", o, "find_order는 주문 번호를 받아 orders.json에서 주문을 찾아요. place_order와 똑같이 Order를 반환해서 결과의 모양도 같아요. 앞 장에서 저장한 A1을 찾으니 스프링노트 두 개, 9000원이 나왔어요. 번호가 없으면 ToolError를 내요. 그 결과는 4파트에서 봐요. place_order와 같은 파일을 쓰지만 읽기만 하고 바꾸지 않으니 read_only_hint를 붙였어요.")
+d.save("find_order", o, "find_order는 주문 번호를 받아 orders.json에서 주문을 찾아요. place_order처럼 Order를 반환해서 결과의 모양도 같아요. 앞 장에서 저장한 A1을 찾았더니 스프링노트 두 개, 9000원이 나왔어요. 없는 번호를 넣으면 ToolError를 내는데, 그 결과는 4파트에서 봐요. 같은 파일을 쓰지만 읽기만 하는 도구라서 read_only_hint를 붙였어요.")
 
 # =====================================================================================================================
 # part 4: 실패 알리기
@@ -275,8 +275,8 @@ o.append(t.mark(1, t.find("상품 목록에 없어요."), "상품 목록에 없�
 o.append(t.mark(2, t.find('"isError"'), '"isError": true', ERR))
 o.append(t.mark(3, t.find("Tool 'get_price' failed"), "Tool 'get_price' failed", GRAY))
 o.append(t.mark(4, t.find('{"error"'), '"tool_is_error"', GRAY))
-o.append(caption(196 + t.h + 40, "모델에게 가는 것은 위의 결과예요. 끝의 두 줄은 서버 기록과 Inspector의 안내예요.", 4))
-d.save("tool_error", o, "상품 목록에 없는 미니 스프링노트의 가격을 물어봤어요. 도구에서 ToolError를 냈지만 서버는 멈추지 않고, isError가 true인 결과를 보냈어요. content에는 ToolError에 적은 문장이 들어 있어요. 호스트가 이 결과를 모델에게 넘기면, 모델은 글을 읽고 다른 상품을 찾거나 고객에게 되물을 수 있어요. ToolError 대신 ValueError를 내면 isError는 똑같이 true지만 이유가 빠져요. 예상하지 못한 오류의 내용은 SDK가 밖으로 보내지 않기 때문이에요. 끝의 두 줄은 결과가 아니에요. 하나는 서버가 표준 오류에 남긴 기록이고, 하나는 Inspector가 도구에서 오류가 났다고 덧붙인 줄이에요.", part=("p4", "실패 알리기"))
+o.append(caption(196 + t.h + 40, "끝의 두 줄은 서버 기록과 Inspector의 안내라서 모델에게 가지 않아요.", 4))
+d.save("tool_error", o, "상품 목록에 없는 미니 스프링노트의 가격을 물어봤어요. 도구에서 ToolError를 냈지만 서버는 멈추지 않고, isError가 true인 결과를 보냈어요. content에는 ToolError에 적은 문장이 들어 있어요. 모델은 이 글을 읽고 다른 상품을 찾거나 고객에게 되물을 수 있어요. ToolError 대신 ValueError를 내도 isError는 true지만, SDK가 예상하지 못한 오류의 내용을 가려서 이유가 빠져요. 끝의 두 줄 가운데 첫 줄은 서버의 기록이고, 둘째 줄은 Inspector가 도구에서 오류가 났다고 덧붙인 글이에요.", part=("p4", "실패 알리기"))
 
 o = d.page("qty0", "4. 실패 알리기", "0개 주문은 함수를 실행하기 전에 거절돼요")
 rows = [("cmd", INS), ("cmd2", "  --method tools/call --tool-name place_order --tool-arg product=스프링노트 --tool-arg qty=0")] + unwrap_n(out_rows(O("155-03"), "json"))
@@ -286,8 +286,8 @@ o.append(t.mark(1, 1, "qty=0", Q))
 i = t.find("Input should be")
 o.append(t.box(2, i, "Input should be greater than or equal to 1", ERR))
 o.append(t.mark(3, t.find("rejected arguments"), "rejected arguments: ['qty']", GRAY))
-o.append(caption(196 + t.h + 40, "place_order가 실행되지 않아서, 0개짜리 주문은 orders.json에 저장되지 않아요.", 4))
-d.save("qty0", o, "이번에는 스프링노트를 0개 주문했어요. Field에 1 이상이라고 적었으니, 서버는 place_order를 실행하기 전에 인자를 검사하고 1보다 크거나 같아야 한다는 오류를 보냈어요. 오류의 글은 LLM API와 프롬프팅 5강에서 본 Pydantic의 메시지예요. 함수가 실행되지 않았으니 0원짜리 주문이 파일에 남지도 않아요. 함수 안에서 if로 검사해도 되지만, 타입에 적어 두면 모델이 읽는 스키마에도 범위가 나와서 처음부터 맞는 값을 보낼 수 있어요.")
+o.append(caption(196 + t.h + 40, "place_order가 실행되지 않아서 orders.json에도 저장되지 않아요.", 4))
+d.save("qty0", o, "이번에는 스프링노트를 0개 주문했어요. Field에 1 이상이라고 적었으니, 서버는 place_order를 실행하기 전에 인자를 검사하고 1보다 크거나 같아야 한다는 오류를 보냈어요. LLM API와 프롬프팅 5강에서 본 Pydantic의 오류 메시지예요. 함수가 실행되지 않았으니 0원짜리 주문이 파일에 남지도 않아요. 함수 안에서 if로 검사해도 되지만, 타입에 적으면 모델이 읽는 스키마에도 범위가 들어가요. 그러면 모델이 처음부터 맞는 값을 보낼 가능성이 커져요.")
 
 e153 = read_out(os.path.join(HERE, "..", "..", "153-tool-calling", "tools"), "153-09").split("\n\n")[1].split("\n")[1]
 o = d.page("no_order", "4. 실패 알리기", "프로그램이 멈춘 KeyError, 결과로 돌아온 ToolError")
@@ -300,7 +300,7 @@ o.append(f'<div{rise(2)}>' + t2.html() + '</div>')
 o.append(t2.mark(3, 0, "True", ERR))
 o.append(t2.mark(3, 0, "A9 주문이 없어요.", ERR))
 o.append(caption(210 + t1.h + 56 + t2.h + 50, "위에서는 프로그램이 멈췄고, 아래에서는 클라이언트와 서버가 모두 계속 실행됐어요.", 4))
-d.save("no_order", o, "실패했을 때의 차이를 비교해요. 위쪽은 1강에서 없는 도구 이름을 확인하지 않고 찾다가 난 KeyError예요. 이 오류로 프로그램이 멈췄어요. 아래쪽은 오늘 만든 서버에서 없는 주문 A9를 찾은 결과예요. 클라이언트는 is_error가 True라는 것과 이유를 받고 끝까지 실행됐고, 서버도 꺼지지 않았어요. 모델이 연결되어 있었다면 이 글을 읽고 고객에게 주문 번호를 다시 물을 수 있어요. 아래쪽 둘째 줄은 서버가 표준 오류에 남긴 기록이에요.")
+d.save("no_order", o, "위쪽은 1강에서 없는 도구 이름을 확인하지 않고 찾다가 난 KeyError예요. 이 오류로 프로그램이 멈췄어요. 아래쪽은 오늘 만든 서버에서 없는 주문 A9를 찾은 결과예요. 클라이언트는 is_error가 True라는 것과 이유를 받고 끝까지 실행됐고, 서버도 꺼지지 않았어요. 모델을 연결했다면 이 글을 읽고 고객에게 주문 번호를 다시 물을 수 있어요.")
 
 # =====================================================================================================================
 # part 5: Inspector로 시험하기
@@ -317,7 +317,7 @@ o.append(c.band(3, 2, 3, CALL, 0.30))
 o.append(side(c, 3, 2, "보낼 요청과 인자", CALL, w=460, size=26))
 o.append(caption(210 + c.h + 50, "--cli를 빼면 브라우저에 화면이 열려서 버튼으로 시험해요.", 4))
 o.append(why("클라이언트 코드를 짜기 전에 서버만 따로 확인할 수 있어요", 4))
-d.save("inspector_cli", o, "MCP Inspector는 MCP 서버를 시험하는 공식 도구예요. 첫째 줄은 npx로 Inspector를 받아서 터미널에서 실행하라는 뜻이에요. -y를 붙이면 처음 받을 때 설치할지 묻지 않아요. 둘째 줄은 Inspector가 우리 서버를 켤 때 쓸 명령이에요. 나머지가 보낼 요청이에요. --method에는 tools/call을, --tool-name에는 도구 이름을 적고, --tool-arg에는 인자를 이름=값으로 하나씩 적어요. 값에 띄어쓰기가 있으면 따옴표로 묶어요. 줄 끝의 역슬래시는 명령이 다음 줄로 이어진다는 표시라서, 그 뒤에 빈칸이 있으면 오류가 나요.", part=("p5", "Inspector로 시험하기"))
+d.save("inspector_cli", o, "MCP Inspector는 MCP 서버를 시험하는 공식 도구예요. 첫째 줄에서는 npx로 Inspector를 받아 터미널에서 실행해요. -y를 붙이면 처음 받을 때 설치할지 묻지 않아요. 둘째 줄에는 우리 서버를 켜는 명령을 적고, 나머지 두 줄에는 보낼 요청을 적어요. --method에는 tools/call을, --tool-name에는 도구 이름을 적고, --tool-arg에는 인자를 이름=값으로 하나씩 적어요. 값에 띄어쓰기가 있으면 따옴표로 묶어요. 줄 끝의 역슬래시는 명령이 다음 줄로 이어진다는 표시라서, 그 뒤에 빈칸이 있으면 오류가 나요.", part=("p5", "Inspector로 시험하기"))
 
 rr = [["test_client.py (2강의 Client)", "여러 단계를 같은 순서로 되풀이할 때", "시험 코드를 직접 짜야 해요"],
       ["Inspector --cli", "요청 하나와 오류 글을 빨리 확인할 때", "호출할 때마다 서버를 새로 켜요"],
@@ -327,7 +327,7 @@ o = d.page("vs_client", "5. Inspector로 시험하기", "확인하려는 내용�
 o.append(table(96, 210, 1728, [("도구", 580), ("알맞은 때", 640), ("불편한 점", 508)], rr, fs=30, rowh=120,
                colors={(1, 0): RPC, (2, 0): RPC}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rr, 120) + 50, "서버를 고치면 Inspector로 먼저 확인하고, 그다음에 모델을 연결해 봐요.", 2))
-d.save("vs_client", o, "서버를 시험하는 방법 네 가지예요. test_client.py 같은 시험 코드는 주문하고 찾는 순서를 매번 똑같이 되풀이할 때 좋아요. Inspector의 터미널 모드는 코드를 짜지 않고 요청 하나를 보낼 때 편해요. --cli를 빼면 브라우저에서 도구 목록을 보며 시험할 수 있어요. 이 강의에는 터미널 결과만 실었어요. 마지막으로 Claude Code에 등록하면 모델이 질문을 읽고 도구를 맞게 고르는지 볼 수 있어요. 모델이 들어가면 결과가 매번 달라져서, 잘못됐을 때 서버 문제인지 모델 문제인지 알기 어려워요. 그래서 서버만 먼저 확인해요.")
+d.save("vs_client", o, "서버를 시험하는 방법 네 가지예요. test_client.py 같은 시험 코드는 주문하고 찾는 순서를 매번 똑같이 되풀이할 때 좋아요. Inspector의 터미널 모드는 코드를 짜지 않고 요청 하나를 보낼 때 편해요. --cli를 빼면 브라우저에서 도구 목록을 보며 시험할 수 있어요. 모델이 질문을 읽고 도구를 맞게 고르는지는 Claude Code 같은 호스트에 등록해야 볼 수 있어요. 다만 모델을 연결하면 결과가 매번 달라져서, 잘못됐을 때 서버 문제인지 모델 문제인지 알기 어려워요. 그래서 서버만 먼저 확인해요.")
 
 # =====================================================================================================================
 # part 6: Claude Code에 등록하기
@@ -342,7 +342,7 @@ o.append(t.tag(1, 0, "-- 뒤에 서버를 실행하는 명령", SET, size=28))
 o.append(t.mark(2, 1, "local config", SET))
 o.append(t.mark(3, t.find("Connected"), "✔ Connected", RES))
 o.append(caption(200 + t.h + 50, "Claude Code는 도구를 실행하기 전에 도구 이름과 인자를 보여 주고 허용할지 물어요.", 4))
-d.save("mcp_add", o, "이제 Claude Code에서 이 서버를 써요. 프로젝트 폴더에서 claude mcp add 뒤에 서버 이름을 적고, 빼기 기호 두 개 뒤에 서버를 실행하는 명령을 적어요. 범위를 적지 않으면 local이 돼요. 이 폴더에서 나만 쓰는 등록이고, 홈 폴더의 .claude.json에 저장돼요. claude mcp list를 실행하면 서버를 켜 보고 연결되는지 알려 줘요. 출력에는 python shop_server.py라고 나오지만, 위 명령대로 등록한 여러분의 화면에는 uv run이 보여요. 연결됐으면 claude를 켜고 스프링노트 두 개 주문해 줘라고 입력해 보세요. 다 쓴 다음에는 claude mcp remove shop으로 지워요. Claude Code 2.1.353에서 받은 출력이에요.", part=("p6", "Claude Code에 등록하기"))
+d.save("mcp_add", o, "이제 Claude Code에서 이 서버를 써요. 프로젝트 폴더에서 claude mcp add 뒤에 서버 이름을 적고, 빼기 기호 두 개 뒤에 서버를 실행하는 명령을 적어요. 범위를 적지 않으면 local로 등록돼서 이 폴더에서 나만 쓰고, 설정은 홈 폴더의 .claude.json에 저장돼요. claude mcp list를 실행하면 서버를 켜 보고 연결됐는지 보여 줘요. 화면에는 python shop_server.py라고 나왔지만, 위 명령대로 등록하면 uv run으로 시작해요. 연결됐으면 claude를 켜고 스프링노트 두 개 주문해 줘라고 입력해 보세요. 다 쓴 다음에는 claude mcp remove shop으로 지워요. Claude Code는 2.1.353을 썼어요.", part=("p6", "Claude Code에 등록하기"))
 
 o11 = O("155-11").split("\n\n")
 o = d.page("scope_project", "6. Claude Code에 등록하기", "--scope project로 팀과 함께 쓰기")
@@ -357,8 +357,8 @@ rows = [("cmd", "claude mcp list")] + out_rows(o11[2] + "\n\n" + o11[3] if len(o
 t2 = Term(696, 196 + t1.h + 24, 1128, rows, fs=fit_fs(rows, 1128, 22), title="터미널", sid="scope_project", lh=1.7)
 o.append(f'<div{rise(3)}>' + t2.html() + '</div>')
 o.append(t2.mark(4, t2.find("Pending"), "⏸ Pending approval", SET))
-o.append(caption(196 + t1.h + 24 + max(c.h, t2.h) + 36, "Git으로 받은 서버는 내용을 읽고 허용하기 전까지 켜지지 않아요.", 4))
-d.save("scope_project", o, "팀원과 같은 서버를 쓰려면 --scope project를 붙여 등록해요. 그러면 프로젝트 폴더에 .mcp.json이 생기고, 서버 이름과 실행할 명령이 적혀요. 이 파일을 Git에 올리면 팀원도 같은 설정을 받아요. 그런데 목록에는 Connected가 아니라 Pending approval이 나와요. 이 파일에는 내 컴퓨터에서 실행할 명령이 들어 있어서, claude를 켜고 직접 허용해야 서버가 켜져요. 다만 대화 화면 없이 claude -p로 실행하면 묻지 않고 켠다고 공식 문서에 적혀 있어요. 자동으로 실행하는 저장소라면 .mcp.json이 바뀔 때 더 꼼꼼히 검토해야 해요. 남이 만든 서버를 확인하는 순서는 5강에서 배워요.")
+o.append(caption(196 + t1.h + 24 + max(c.h, t2.h) + 36, "Git으로 받은 서버는 명령을 읽어 보고 허용해야 켜져요.", 4))
+d.save("scope_project", o, "팀원과 같은 서버를 쓰려면 --scope project를 붙여 등록해요. 그러면 프로젝트 폴더에 .mcp.json이 생기고, 서버 이름과 실행할 명령이 적혀요. 이 파일을 Git에 올리면 팀원도 같은 설정을 받아요. 그런데 목록에는 Connected가 아니라 Pending approval이 나와요. 이 파일에는 내 컴퓨터에서 실행할 명령이 들어 있어서, claude를 켜고 직접 허용해야 서버가 켜져요. 다만 대화 화면 없이 claude -p로 실행하면 묻지 않고 켠다고 공식 문서에 적혀 있어요. 자동화 작업에 쓰는 저장소라면 .mcp.json이 바뀔 때 더 꼼꼼히 검토해야 해요. 남이 만든 서버를 확인하는 순서는 5강에서 배워요.")
 
 # =====================================================================================================================
 # part 7: 업무에 적용하기
@@ -374,8 +374,8 @@ o.append(f'<div{rise(1)}>' + t.html() + '</div>')
 o.append(t.mark(2, t.find("app/shop_server.py", 1), "./app/shop_server.py", SRV))
 o.append(t.mark(3, t.find("./orders.json"), "./orders.json", ERR))
 o.append(t.tag(3, t.find("./orders.json"), "app 폴더가 아니라 실행한 폴더에", ERR))
-o.append(caption(196 + c.h + 30 + t.h + 40, "서버를 어느 폴더에서 실행할지는 호스트가 정해요. 경로는 서버 파일을 기준으로 적어요.", 4))
-d.save("x_path", o, "주문 파일이 엉뚱한 폴더에 생기는 경우예요. 경로를 Path('orders.json')처럼 상대 경로로 적으면, 파이썬은 서버 파일이 있는 폴더가 아니라 서버를 실행한 폴더에 파일을 만들어요. 서버를 app 폴더에 두고 바깥 폴더에서 실행해 봤더니 orders.json이 app 바깥에 생겼어요. 호스트가 다른 폴더에서 서버를 켜면 어제 저장한 주문이 사라진 것처럼 보여요. 지금 코드처럼 __file__로 서버 파일의 위치를 구해서 그 옆에 저장하면, 어디서 실행해도 같은 파일을 써요.", part=("p7", "업무에 적용하기"))
+o.append(caption(196 + c.h + 30 + t.h + 40, "어느 폴더에서 실행할지는 호스트마다 달라서, 경로는 서버 파일을 기준으로 적어요.", 4))
+d.save("x_path", o, "경로를 Path('orders.json')처럼 상대 경로로 적으면 서버를 실행한 폴더에 파일이 생겨요. 서버를 app 폴더에 두고 바깥 폴더에서 실행해 봤더니 orders.json이 app 바깥에 생겼어요. 호스트가 다음 날 다른 폴더에서 서버를 켜면 어제 저장한 주문이 사라진 것처럼 보여요. 지금 코드처럼 __file__로 서버 파일의 위치를 구해서 그 옆에 저장하면, 어디서 실행해도 같은 파일을 써요.", part=("p7", "업무에 적용하기"))
 
 rr = [["주문 찾기, 오늘 주문 목록", "읽기", "만들어요. read_only_hint를 붙여요"],
       ["상품 가격, 재고 조회", "읽기", "만들어요"],
@@ -385,8 +385,8 @@ rr = [["주문 찾기, 오늘 주문 목록", "읽기", "만들어요. read_only
 o = d.page("x_writes", "7. 업무에 적용하기", "도구로 만들 일과 사람이 직접 할 일 나누기")
 o.append(table(96, 210, 1728, [("하는 일", 620), ("종류", 240), ("MCP 서버에서", 868)], rr, fs=30, rowh=110,
                colors={(0, 1): RES, (1, 1): RES, (2, 1): SET, (3, 1): SET, (4, 1): ERR}, attrs=STAGGER(1, 90)))
-o.append(caption(210 + table_h(rr, 110) + 40, "모델은 서버가 제공한 도구만 호출해요. 위험한 일은 도구를 만들지 않아야 확실히 막혀요.", 2))
-d.save("x_writes", o, "회사의 주문 시스템을 MCP 서버로 만든다면 어떤 일을 도구로 만들지부터 정해요. 조회는 틀려도 데이터가 바뀌지 않으니 넉넉히 만들어요. 주문 넣기는 상품과 개수를 제한하고, 호스트에서 사람이 확인하게 해요. 취소는 서버가 실행하기 전에 한 번 더 묻게 만들어요. 5강에서 해 봐요. 상품 삭제나 가격 변경은 되돌리기 어려우니 도구를 만들지 않고 담당자가 관리 화면에서 해요. 회사에서 여러 앱이 이 서버를 쓰기 시작하면 도구 설명을 고칠 때도 조심해야 해요. 설명 한 줄만 바뀌어도 모델이 다른 도구를 고를 수 있어서, 도구 목록을 저장해 두고 바뀐 곳을 검토받아요. 실습 6번에서 해 봐요.")
+o.append(caption(210 + table_h(rr, 110) + 40, "도구로 만들지 않은 일은 모델이 호출할 수 없어요.", 2))
+d.save("x_writes", o, "회사의 주문 시스템을 MCP 서버로 만든다면 어떤 일을 도구로 만들지부터 정해요. 조회는 잘못 호출해도 데이터가 바뀌지 않으니 넉넉히 만들어요. 주문 넣기는 상품과 개수를 제한하고, 호스트에서 사람이 확인하게 해요. 취소는 5강에서 서버가 실행하기 전에 한 번 더 묻게 만들어요. 상품 삭제나 가격 변경은 되돌리기 어려우니 도구를 만들지 않고 담당자가 관리 화면에서 해요. 여러 앱이 이 서버를 쓰기 시작하면 도구 설명을 고칠 때도 조심해야 해요. 설명 한 줄만 바뀌어도 모델이 다른 도구를 고를 수 있으니, 실습 6번처럼 도구 목록을 저장해 두고 바뀐 곳을 검토받아요.")
 
 # =====================================================================================================================
 # wrap
@@ -397,7 +397,7 @@ d.trouble([["Input should be '평일' or '주말'", "Literal에 없는 값을 �
            ["claude mcp list에 Failed to connect", "등록한 명령으로 서버가 켜지지 않아요", "uv run shop_server.py를 먼저 실행해 봐요"],
            ["⏸ Pending approval", ".mcp.json의 서버를 아직 허용하지 않았어요", "명령을 읽고 claude에서 허용해요"],
            ["orders.json이 다른 폴더에 생겨요", "상대 경로로 저장했어요", "Path(__file__).resolve().parent를 써요"]],
-          "오늘 만난 메시지와 증상이에요. 위의 두 줄은 모델이나 사람이 틀린 값을 보냈을 때 나와요. isError가 true면 content에 적힌 이유부터 읽어요. Failed to connect는 이번 강의에서 직접 보지 않았지만, 등록한 명령으로 서버가 켜지지 않을 때 나와요. 그 명령을 터미널에서 직접 실행해 보면 원인을 찾기 쉬워요. 마지막 줄은 오류가 나지 않아서 늦게 발견돼요. 주문이 안 보이면 다른 폴더에 orders.json이 생겼는지 찾아보세요.",
+          "위의 두 줄은 모델이나 사람이 틀린 값을 보냈을 때 나와요. isError가 true면 content에 적힌 이유부터 읽어요. Failed to connect는 오늘 보지 않은 메시지인데, 등록한 명령으로 서버가 켜지지 않을 때 나와요. 그 명령을 터미널에서 직접 실행해 보면 원인을 찾기 쉬워요. 마지막 줄은 오류가 나지 않아서 늦게 발견돼요. 저장한 주문이 안 보이면 다른 폴더에 orders.json이 생겼는지 찾아보세요.",
           cols=(("메시지·증상", 680), ("원인", 520), ("해결", 528)), fs=22, rowh=100)
 d.recap([("데이터를 바꾸지 않는 도구", "read_only_hint", "@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))", SET),
          ("정해 둔 값만 받을 때", "Literal", 'day: Literal["평일", "주말"]', DESC),
@@ -406,12 +406,12 @@ d.recap([("데이터를 바꾸지 않는 도구", "read_only_hint", "@mcp.tool(a
          ("실패한 이유를 알릴 때", "ToolError", 'raise ToolError("A9 주문이 없어요.")', ERR),
          ("Claude Code에서 쓸 때", "claude mcp add", "claude mcp add shop -- uv run shop_server.py", RPC)],
         "4강에서는 같은 서버에 상품 목록과 답글 요청문을 추가하고, 팀이 주소로 접속하게 열어요.",
-        "오늘 쓴 코드를 언제 쓰는지 정리했어요. 읽기 도구에는 read_only_hint를 붙이고, 받을 값은 Literal과 Field로 제한해요. 결과를 Pydantic 모델로 반환하면 다른 프로그램이 JSON으로 읽을 수 있어요. 모델에게 알려 줄 실패 이유는 ToolError에 적어요. 지금 서버는 내 컴퓨터에서만 쓸 수 있어요. 다음 강의에서는 같은 서버를 HTTP로 열어 팀이 함께 쓰게 해요.")
+        "읽기 도구에는 read_only_hint를 붙이고, 받을 값은 Literal과 Field로 제한해요. 결과를 Pydantic 모델로 반환하면 다른 프로그램에서 JSON으로 읽고, 실패한 이유를 ToolError에 적으면 모델이 읽어요. 아직은 내 컴퓨터에서만 쓸 수 있는 서버예요. 다음 강의에서는 같은 서버를 HTTP로 열어 팀이 함께 쓰게 해요.")
 d.cheatsheet("쇼핑몰 MCP 서버의 코드와 명령",
              ("서버 코드", SRV, [("read_only_hint=True", "데이터를 바꾸지 않는다는 표시"), ("Literal[...]", "고를 수 있는 값 (enum)"), ("Field(ge=1, le=20)", "1 이상 20 이하"),
-                               ("-> Order", "결과를 글과 JSON으로 반환"), ("raise ToolError", "실패한 이유 알리기"), ("Path(__file__)", "서버 파일의 위치")]),
-             ("시험하고 등록하기", RPC, [("inspector --cli", "터미널에서 요청 하나 보내기"), ("--method tools/list", "도구 목록과 스키마 보기"), ("--tool-arg 이름=값", "인자를 하나씩 넣기"),
-                                   ("claude mcp add", "이 폴더에서 나만 쓰게 등록"), ("--scope project", ".mcp.json으로 팀과 함께 쓰기"), ("claude mcp remove", "등록 지우기")]),
+                               ("-> Order", "결과를 글과 JSON으로 보내기"), ("raise ToolError", "실패한 이유 알리기"), ("Path(__file__)", "서버 파일의 위치")]),
+             ("시험하고 등록하기", RPC, [("inspector --cli", "터미널에서 요청 하나 보내기"), ("--method tools/list", "도구 목록과 스키마 보기"), ("--tool-arg 이름=값", "인자 하나 넣기"),
+                                   ("claude mcp add", "이 폴더에서 나만 쓰게 등록하기"), ("--scope project", ".mcp.json으로 팀과 함께 쓰기"), ("claude mcp remove", "등록 지우기")]),
              "왼쪽은 서버 코드, 오른쪽은 서버를 시험하고 등록할 때 쓴 명령이에요. 서버를 고칠 때마다 Inspector로 도구 목록과 요청 하나를 확인한 다음 Claude Code에서 써 보세요. 4강에서도 이 서버를 그대로 이어서 써요.", kw=(330, 330))
 
 PARTS = [("Lightbulb", Q, "들어가기", "from_ten", "run_client"), ("Search", RES, "읽기 도구", "read_code", "read_only"), ("Database", SET, "쓰기 도구", "order_code", "find_order"),
@@ -419,4 +419,4 @@ PARTS = [("Lightbulb", Q, "들어가기", "from_ten", "run_client"), ("Search", 
          ("Link", A, "Claude Code에 등록하기", "mcp_add", "scope_project"), ("Star", SRV, "업무에 적용하기", "x_path", "x_writes")]
 WANT = ["cover", "toc", "from_ten", "run_client", "read_code", "literal", "read_only", "order_code", "field_schema", "output_schema", "orders_json", "find_order",
         "tool_error", "qty0", "no_order", "inspector_cli", "vs_client", "mcp_add", "scope_project", "x_path", "x_writes", "trouble", "recap", "cheatsheet"]
-d.finish(WANT, PARTS, "먼저 도구 네 개가 하는 일을 보고, 시험 클라이언트로 완성한 서버를 실행해요. 2파트에서는 읽기 도구에서 받을 값을 정하고, 3파트에서는 주문을 저장하는 도구를 만들어요. 4파트에서는 틀린 값을 보내서 오류가 어떻게 오는지 확인해요. 5파트와 6파트에서는 Inspector로 시험하고 Claude Code에 등록해요. 마지막으로 파일이 다른 폴더에 생기는 문제와, 회사 시스템에서 어떤 일을 도구로 만들지 살펴봐요.")
+d.finish(WANT, PARTS, "먼저 도구 네 개가 하는 일을 보고, 시험 클라이언트로 완성한 서버를 실행해요. 2파트에서는 읽기 도구에서 받을 값을 정하고, 3파트에서는 주문을 저장하는 도구를 만들어요. 4파트에서는 틀린 값을 보내고 어떤 오류를 받는지 확인해요. 5파트와 6파트에서는 Inspector로 시험하고 Claude Code에 등록해요. 마지막으로 파일이 다른 폴더에 생기는 문제를 고치고, 회사 시스템에서 어떤 일을 도구로 만들지 정해 봐요.")

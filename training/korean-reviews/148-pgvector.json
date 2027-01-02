@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/148-pgvector/README.md",
+    "training/148-pgvector/tools/gen.py",
+    "training/148-pgvector/practice.json",
+    "training/148-pgvector/quiz.json",
+    "training/148-pgvector/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 763,
+  "fixed": 211,
+  "samples": [
+    {
+      "file": "training/148-pgvector/README.md",
+      "before": "벡터를 저장하는 열과 거리를 계산하는 연산자는 pgvector라는 확장이 더해 줘요.",
+      "after": "PostgreSQL에서 pgvector라는 확장을 켜면 벡터를 저장하고 거리를 계산할 수 있어요."
+    },
+    {
+      "file": "training/148-pgvector/README.md",
+      "before": "HNSW 인덱스는 가까운 벡터끼리 미리 이어 둔 그래프예요.",
+      "after": "HNSW 인덱스를 만들면 가까운 벡터끼리 미리 선으로 이어 둬요."
+    },
+    {
+      "file": "training/148-pgvector/README.md",
+      "before": "`search.py`의 SQL보다 먼저 `SET enable_indexscan = off`를 실행해서 비교하기",
+      "after": "`explain.py`로 인덱스를 만든 뒤, `search.py`에 `SET enable_seqscan = off`를 넣었을 때와 뺐을 때의 결과 비교하기"
+    },
+    {
+      "file": "training/148-pgvector/tools/gen.py",
+      "before": "질문을 임베딩하는 코드와 SQL을 실행하는 코드를 한 프로그램에 두려고 써요",
+      "after": "임베딩하고 저장하고 찾는 일을 파이썬 프로그램 하나에서 하려고 설치해요"
+    },
+    {
+      "file": "training/148-pgvector/quiz.json",
+      "before": "PostgreSQL이 숫자를 대신 채우지 않아요.",
+      "after": "모자란 숫자를 PostgreSQL이 채워 넣지 않아요."
+    }
+  ],
+  "skipped": "tools/gen_slides_extra.py와 gen_responses.py의 주석"
+}

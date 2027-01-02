@@ -1,6 +1,6 @@
 <section id="round" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 양자화 Q4와 Q8</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">양자화는 숫자를 정해 둔 값으로 반올림해요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">양자화는 숫자를 반올림해 짧게 저장해요</h2>
 <p style="position:absolute;left:96px;top:280px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:60px;font-weight:700;color:#5A3BB8">Q8</p>
 <p style="position:absolute;left:300px;top:327px;width:1480px;height:6px;border-radius:3px;background:#5A3BB8"></p>
 <p style="position:absolute;left:298px;top:304px;width:4px;height:52px;background:#5A3BB8"></p>
@@ -55,5 +55,5 @@
 <p style="position:absolute;left:300px;top:658px;width:1480px;font-size:32px;line-height:1.45;font-weight:700;color:#0F7C86;text-align:left;word-break:keep-all">숫자 하나에 4비트, 나타낼 수 있는 값 16가지</p>
 <p data-build-in="rise order 2" style="position:absolute;left:96px;top:790px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">검은 점은 원래 값, 주황 점은 반올림한 값이에요. 간격이 넓을수록 차이가 커져요.</p>
 <p data-build-in="rise order 2" style="position:absolute;left:96px;top:858px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#6A7180;word-break:keep-all">세로줄의 개수는 그림에서 줄였어요. 이름 뒤의 K_M은 압축하는 방식의 종류예요.</p>
-<aside>컨텍스트는 길이를 정해서 줄이고, 가중치는 압축해서 줄여요. 이 압축이 2강에서 이름으로 본 양자화예요. 가중치는 소수점 아래가 긴 숫자 수십억 개라서 그대로 저장하면 파일이 커요. 그래서 정해 둔 값 가운데 가장 가까운 것으로 바꿔서 저장해요. Q8은 숫자 하나를 8비트로 적으니 256가지, Q4는 4비트로 적으니 16가지 값을 나타내요. 값의 간격이 넓으면 파일은 작아지지만 원래 값과의 차이가 커져요. 실제로는 숫자를 작은 묶음으로 나누고, 묶음마다 간격을 따로 정해요. 계산하는 식은 이 강의에서 다루지 않아요.</aside>
+<aside>컨텍스트는 길이를 줄여서, 가중치는 압축해서 메모리를 아껴요. 이 압축이 2강에서 이름으로 본 양자화예요. 가중치는 소수점 아래가 긴 숫자 수십억 개라서 그대로 저장하면 파일이 커요. 그래서 미리 정해 둔 값 가운데 가장 가까운 것으로 반올림해서 저장해요. Q8은 숫자 하나를 8비트로 적으니 256가지, Q4는 4비트로 적으니 16가지 값을 나타내요. 가짓수가 적으면 파일은 작아지지만, 값 사이의 간격이 넓어서 원래 값과 더 많이 달라져요. 실제로는 숫자를 작은 묶음으로 나누고 묶음마다 간격을 따로 정하는데, 계산하는 식은 이 강의에서 다루지 않아요.</aside>
 </section>

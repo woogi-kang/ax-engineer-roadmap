@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/187-on-device-ai/README.md",
+    "training/187-on-device-ai/quiz.json",
+    "training/187-on-device-ai/practice.json",
+    "training/187-on-device-ai/tools/gen.py",
+    "training/187-on-device-ai/tools/practice.py",
+    "training/187-on-device-ai/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 901,
+  "fixed": 87,
+  "samples": [
+    {
+      "file": "training/187-on-device-ai/README.md",
+      "before": "내장 모델은 운영체제나 브라우저가 업데이트될 때 함께 바뀌어요.",
+      "after": "내장 모델은 우리가 앱을 고치지 않아도 바뀌어요."
+    },
+    {
+      "file": "training/187-on-device-ai/README.md",
+      "before": "최신 휴대폰에서는 빠른데 오래된 휴대폰에서는 답이 늦어요",
+      "after": "오래된 휴대폰에서 답이 늦게 나오는 것을 출시한 뒤에야 알아요"
+    },
+    {
+      "file": "training/187-on-device-ai/README.md",
+      "before": "마지막 줄은 `static` 폴더의 파일을 보여 줘요.",
+      "after": "마지막 줄이 있어서 같은 서버에서 `static` 폴더의 페이지도 열려요."
+    },
+    {
+      "file": "training/187-on-device-ai/tools/gen.py",
+      "before": "옵션 없이 확인하면 한국어로 쓸 수 없다는 것을 알 수 없어요.",
+      "after": "옵션 없이 확인하면 한국어로도 쓸 수 있을 것처럼 보여요."
+    },
+    {
+      "file": "training/187-on-device-ai/tools/practice.py",
+      "before": "지금은 모델이 없는 none과 downloadable에서도 device가 나와요.",
+      "after": "지금은 모델이 아직 없는 none, downloadable, downloading에서도 device가 나와요."
+    }
+  ]
+}

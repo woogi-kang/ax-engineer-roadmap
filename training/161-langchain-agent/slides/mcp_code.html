@@ -9,5 +9,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:292px;top:600px;width:260px;height:25px;border-radius:6px;background:rgba(31,138,76,0.4);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1535px;top:593px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#7EE787">← 비동기로 실행해요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:741px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">도구 호출과 MCP 3강에서 만든 shop_server.py를 따로 실행해서 연결해요.</p>
-<aside>도구 호출과 MCP 3강에서 만든 쇼핑몰 서버를 써요. 주문 번호를 정하는 방법만 바꿨어요. MCPAdapter에 서버 파일의 Path를 넘기면 그 파일을 따로 실행하고 표준 입출력으로 연결해요. list_tools는 서버의 도구 목록을 LangChain 도구로 바꿔서 줘요. 도구를 실행할 때 서버에 다시 연결하기 때문에 async with가 끝난 뒤에도 쓸 수 있어요. MCP 도구는 비동기 함수라서 에이전트도 invoke 대신 ainvoke로 실행하고, 전체를 async 함수에 넣었어요.</aside>
+<aside>도구 호출과 MCP 3강에서 만든 쇼핑몰 서버를 써요. 주문 번호를 정하는 방법만 바꿨어요. MCPAdapter에 서버 파일의 Path를 넘기면 그 파일을 따로 실행하고 표준 입출력으로 연결해요. list_tools를 실행하면 서버의 도구가 LangChain 도구로 바뀌어 목록으로 나와요. 도구를 실행할 때마다 서버에 다시 연결하기 때문에 async with가 끝난 뒤에도 쓸 수 있어요. MCP 도구는 비동기 함수라서 에이전트도 invoke 대신 ainvoke로 실행하고, 전체를 async 함수에 넣었어요.</aside>
 </section>

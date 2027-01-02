@@ -5,7 +5,7 @@
     uv run --with ollama tools/gen_slides_extra.py
 
 170-04: 같은 짧은 질문을 (1) 규칙만, (2) 도구 설명 두 개를 붙여, (3) 도구 설명과 앞 대화 여섯 줄을 붙여 보내고
-입력 토큰 수(prompt_eval_count)를 찍어요. 답 길이는 보지 않으니 num_predict=1로 한 토큰만 받아요.
+입력 토큰 수(prompt_eval_count)를 출력해요. 답 길이는 보지 않으니 num_predict=1로 한 토큰만 받아요.
 결과는 tools/out/170-04.txt에만 저장해요. README의 출력(170-01~03)은 건드리지 않아요.
 """
 

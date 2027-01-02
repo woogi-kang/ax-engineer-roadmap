@@ -7,6 +7,6 @@
 <div data-build-in="fade order 2" style="position:absolute;left:108px;top:629px;width:1704px;height:140px;border-radius:6px;background:rgba(31,138,76,0.14);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 3" style="position:absolute;left:980px;top:630px;width:66px;height:30px;border-radius:6px;background:rgba(162,59,114,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1078px;top:626px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#F29AC6">← 행마다 숫자 1,024개</p>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:869px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">프로그램이 끝나도 벡터가 테이블에 남아 있어서 다시 임베딩하지 않아도 돼요.</p>
-<aside>store.py를 실행하면 조각 수 18과 벡터 길이 1024가 나오고, 테이블에서 다시 센 행 수도 18이에요. psql로 앞의 네 행을 확인했어요. content는 앞 18글자만 출력했고, embedding은 숫자가 너무 많아서 vector_dims로 개수만 확인했어요. 행마다 꼬리표, 글, 벡터가 함께 들어 있어요. 이제 프로그램을 다시 켜도 임베딩을 새로 하지 않아요. store.py는 테이블을 지우고 새로 만들기 때문에 여러 번 실행해도 18행이에요.</aside>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:869px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">프로그램이 끝나도 벡터가 테이블에 남아서, 다시 임베딩하지 않아도 돼요.</p>
+<aside>store.py를 실행하면 조각 수 18과 벡터 길이 1024가 나오고, 테이블에서 다시 센 행 수도 18이에요. psql로 앞의 네 행을 확인했어요. content는 앞 18글자만 출력했고, embedding은 숫자가 너무 많아서 vector_dims로 개수만 확인했어요. 행마다 꼬리표, 글, 벡터가 함께 들어 있어요. 이제 검색 프로그램을 다시 켜도 조각을 새로 임베딩하지 않아요. store.py에서는 테이블을 지우고 새로 만들기 때문에 여러 번 실행해도 18행이에요.</aside>
 </section>

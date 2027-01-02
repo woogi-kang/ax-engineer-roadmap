@@ -31,7 +31,7 @@
    "id": "b1",
    "chain": "b1",
    "page": 12,
-   "title": "쓸 수 없는 상태를 서버로 보내기",
+   "title": "모델이 준비되지 않았으면 서버로 보내기",
    "part": "3. 서버로 넘기기",
    "code": "function pickPlace(status) {\n  return status !== \"unavailable\" ? \"device\" : \"server\";\n}\n\nfor (const status of [\"none\", \"unavailable\", \"downloadable\", \"downloading\", \"available\"]) {\n  console.log(status, pickPlace(status));\n}",
    "expect": [
@@ -41,7 +41,7 @@
     "downloading server",
     "available device"
    ],
-   "diff": "지금은 모델이 없는 none과 downloadable에서도 device가 나와요. available일 때만 device가 나오도록 조건을 고쳐 보세요."
+   "diff": "지금은 모델이 아직 없는 none, downloadable, downloading에서도 device가 나와요. available일 때만 device가 나오도록 조건을 고쳐 보세요."
   },
   {
    "id": "b3",

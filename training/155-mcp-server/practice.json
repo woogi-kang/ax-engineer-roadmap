@@ -33,7 +33,7 @@
    "page": 7,
    "part": "2. 읽기 도구",
    "title": "사람에게 확인받을 도구 고르기",
-   "code": "# 서버가 보낸 도구 목록에서 이름과 힌트만 옮겼어요. delete_product는 연습하려고 추가한 도구예요.\ntools = [\n    {\"name\": \"get_price\", \"annotations\": {\"readOnlyHint\": True}},\n    {\"name\": \"place_order\"},\n    {\"name\": \"find_order\", \"annotations\": {\"readOnlyHint\": True}},\n    {\"name\": \"delete_product\", \"annotations\": {\"readOnlyHint\": False}},\n]\n\nfor tool in tools:\n    hint = tool.get(\"annotations\", {}).get(\"readOnlyHint\")\n    ask = hint == False  # 힌트가 없는 도구도 사람에게 묻게 고치세요\n    print(tool[\"name\"], \"→\", \"사람에게 확인\" if ask else \"바로 실행\")",
+   "code": "# 서버가 보낸 도구 목록에서 이름과 힌트만 옮겼어요. delete_product는 연습용으로 추가한 도구예요.\ntools = [\n    {\"name\": \"get_price\", \"annotations\": {\"readOnlyHint\": True}},\n    {\"name\": \"place_order\"},\n    {\"name\": \"find_order\", \"annotations\": {\"readOnlyHint\": True}},\n    {\"name\": \"delete_product\", \"annotations\": {\"readOnlyHint\": False}},\n]\n\nfor tool in tools:\n    hint = tool.get(\"annotations\", {}).get(\"readOnlyHint\")\n    ask = hint == False  # 힌트가 없는 도구도 사람에게 묻게 고치세요\n    print(tool[\"name\"], \"→\", \"사람에게 확인\" if ask else \"바로 실행\")",
    "diff": "처음 코드에서는 힌트가 없는 place_order가 바로 실행돼요. 힌트가 True인 도구만 바로 실행하게 조건을 바꿔요.",
    "expect": [
     "get_price → 바로 실행",
@@ -105,7 +105,7 @@
    "page": 19,
    "part": "6. Claude Code에 등록하기",
    "title": "허용하기 전에 .mcp.json 읽기",
-   "code": "# 팀원이 Git에 올린 .mcp.json이에요. notes 서버와 패키지 이름은 연습하려고 지어냈어요.\n# 허용하면 내 컴퓨터에서 어떤 명령이 실행되는지 서버마다 확인해 봐요.\ntext = '''\n{\"mcpServers\": {\n  \"shop\":  {\"type\": \"stdio\", \"command\": \"uv\", \"args\": [\"run\", \"shop_server.py\"]},\n  \"notes\": {\"type\": \"stdio\", \"command\": \"npx\", \"args\": [\"-y\", \"처음보는패키지@latest\"]}\n}}\n'''\nfor name, server in json.loads(text)[\"mcpServers\"].items():\n    print(name, \"→\", server[\"command\"], *server[\"args\"])\n# shop은 저장소에 있는 파일을 실행하고, notes는 그때마다 인터넷에서 최신 버전을 받아 실행해요.\n# 어느 서버를 먼저 확인해야 할까요?",
+   "code": "# 팀원이 Git에 올린 .mcp.json이에요. notes 서버와 패키지 이름은 연습용으로 지었어요.\n# 허용하면 내 컴퓨터에서 어떤 명령이 실행되는지 서버마다 확인해 봐요.\ntext = '''\n{\"mcpServers\": {\n  \"shop\":  {\"type\": \"stdio\", \"command\": \"uv\", \"args\": [\"run\", \"shop_server.py\"]},\n  \"notes\": {\"type\": \"stdio\", \"command\": \"npx\", \"args\": [\"-y\", \"처음보는패키지@latest\"]}\n}}\n'''\nfor name, server in json.loads(text)[\"mcpServers\"].items():\n    print(name, \"→\", server[\"command\"], *server[\"args\"])\n# shop은 저장소에 있는 파일을 실행하고, notes는 그때마다 인터넷에서 최신 버전을 받아 실행해요.\n# 어느 서버를 먼저 확인해야 할까요?",
    "expect": [
     "shop → uv run shop_server.py",
     "notes → npx -y 처음보는패키지@latest"

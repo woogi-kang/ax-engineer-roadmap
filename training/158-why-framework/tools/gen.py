@@ -73,7 +73,7 @@ art.append(arrow(1398, 430, 1512, 430, "#C4B2FF", 3, 4, 16))
 art.append(arrow(1512, 468, 1398, 468, "#5FD3D9", 3, 4, 16))
 art.append(arrow(1275, 504, 1275, 610, "#BFC6D4", 3, 4, 16, dash=True))
 d.cover(["왜 프레임워크를", "쓰나요"], ["직접 만든 반복문을", "create_agent로 바꿔서 비교해요"], art,
-        "지금까지는 모델을 호출하고 도구를 실행하는 코드를 직접 만들었어요. 오늘은 같은 일을 LangChain으로 바꿔 봐요. 오른쪽 그림은 create_agent가 만드는 에이전트의 순서예요. model에서 모델을 호출하고, 모델이 도구를 고르면 tools에서 실행한 다음 다시 model로 돌아가요. 직접 만든 반복문과 같은 순서예요. 코드가 얼마나 줄어드는지 보고, 줄어든 대신 확인하기 어려워진 내용도 찾아봐요.")
+        "지금까지는 모델을 호출하고 도구를 실행하는 코드를 직접 만들었어요. 오늘은 같은 일을 LangChain으로 바꿔 봐요. 오른쪽 그림은 create_agent가 만드는 에이전트의 순서예요. model에서 모델을 호출하고, 모델이 도구를 고르면 tools에서 실행한 다음 다시 model로 돌아가요. 직접 만든 반복문과 같은 순서예요. 코드가 얼마나 줄어드는지 보고, 줄어든 대신 코드만 봐서는 알 수 없게 된 내용도 찾아봐요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -122,7 +122,7 @@ for k, (txt, prt) in enumerate((("모델에게 보낸 메시지", "4파트"), ("
              + p(f"font-size:30px;font-weight:700;color:{SUB};white-space:nowrap", e(txt)) + p(f"font-size:22px;color:{GRAY}", prt) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:672px;font-size:26px;font-weight:700;color:{GRAY}", "코드에 보이지 않는 것", fade(3)))
 o.append(caption(890, "직접 만들어 본 순서를 알면, 답이 이상할 때 어느 단계를 확인할지 찾을 수 있어요.", 4))
-d.save("bigpic", o, "질문을 넣으면 create_agent가 답을 만들어요. 위에 있는 네 가지는 create_agent와 LangChain이 대신해요. 아래 세 가지는 우리 코드만 읽어서는 알 수 없는 내용이에요. 모델에게 어떤 메시지를 보냈는지, 몇 번 호출했는지, 언제 멈추는지가 보이지 않아요. 4파트에서 하나씩 출력해서 확인해요. 앞 과목에서 반복문을 직접 만들어 봤으니, 안에서 어떤 순서로 실행되는지 짐작하면서 따라올 수 있어요.")
+d.save("bigpic", o, "질문을 넣으면 create_agent가 답을 만들어요. 위에 있는 네 가지는 create_agent와 LangChain이 대신해요. 아래 세 가지는 우리 코드만 읽어서는 알 수 없는 내용이에요. 모델에게 어떤 메시지를 보냈는지, 몇 번 호출했는지, 언제 멈추는지가 보이지 않아요. 4파트에서 하나씩 출력해서 확인해요. 앞 과목에서 만든 반복문을 떠올리면서 보면 create_agent 안의 순서를 이해하기 쉬워요.")
 
 # =====================================================================================================================
 # part 2: 같은 일, 두 코드
@@ -154,7 +154,7 @@ o.append(spot(2, 96, 210 + 98 + 110, 1728, 110))
 o.append(spot(3, 96, 210 + 98 + 220, 1728, 110))
 o.append(spot_off(4))
 o.append(caption(ty + 50, "user는 human, assistant는 ai라는 이름으로 나와요.", 4))
-d.save("msg_types", o, "직접 만든 코드에서는 메시지를 딕셔너리로 썼고 role에 user나 tool을 적었어요. LangChain은 메시지 종류마다 객체가 따로 있어요. 앞 화면의 대괄호 안에 나온 human, ai, tool이 이 객체의 type이에요. user가 human으로 바뀐 점을 주의하세요. 모델이 고른 도구는 AIMessage의 tool_calls에 들어 있어요. system은 오늘 쓰지 않았어요. 4강에서 system_prompt로 모델의 규칙을 적을 때 써요.")
+d.save("msg_types", o, "직접 만든 코드에서는 메시지를 딕셔너리로 썼고 role에 user나 tool을 적었어요. LangChain은 메시지 종류마다 객체가 따로 있어요. 앞 화면의 대괄호 안에 나온 human, ai, tool이 이 객체의 type이에요. user가 human으로 바뀐 점을 주의하세요. 모델이 고른 도구는 AIMessage의 tool_calls에 들어 있어요. system은 오늘 쓰지 않고, 4강에서 system_prompt로 모델의 규칙을 적을 때 나와요.")
 
 o = d.page("init", "2. 두 코드 비교하기", "init_chat_model에 회사와 모델 이름을 함께 적어요")
 LINE_ = src("lc_agent.py", 6, 6)
@@ -293,7 +293,7 @@ o = d.page("limits", "4. 코드에 보이지 않는 것", "멈추는 기준이 �
 c1 = Code(96, 200, 1728, src("raw_loop.py", 10, 22), title="raw_loop.py", lang="py", fs=19, sid="limits")
 o.append(c1.html())
 o.append(c1.mark(1, 0, "max_steps: int = 5", SET))
-o.append(c1.mark(1, 12, '"도구를 너무 많이 불러서 멈췄어요."', SET))
+o.append(c1.mark(1, 12, '"도구를 너무 많이 호출해서 멈췄어요."', SET))
 o.append(c1.mark(2, 10, 'if name in TOOLS else f"{name}이라는 도구는 없어요."', ERR))
 c2 = Code(96, 200 + c1.h + 40, 1728, src("lc_agent.py", 7, 7), title="lc_agent.py", lang="py", fs=26, sid="limits")
 o.append(f'<div{rise(3)}>' + c2.html() + '</div>')
@@ -324,7 +324,7 @@ d.save("deep_error", o, "Ollama가 꺼져 있을 때 나오는 오류예요. 우
 # =====================================================================================================================
 # part 5: 세 도구의 지도
 # =====================================================================================================================
-o = d.page("map", "5. 세 이름이 맡는 일", "LangChain, LangGraph, LangSmith가 맡는 일")
+o = d.page("map", "5. 이름이 비슷한 세 가지", "LangChain, LangGraph, LangSmith가 하는 일")
 LC = ["모델", "메시지", "프롬프트", "검색기", "도구", "create_agent"]
 o.append(p(f"position:absolute;left:96px;top:220px;font-size:34px;font-weight:900;color:{MSG}", "LangChain", rise(1)))
 o.append(p(f"position:absolute;left:330px;top:228px;font-size:26px;font-weight:700;color:{GRAY}", "2~4강", fade(1)))
@@ -343,9 +343,9 @@ o.append(f'<div{rise(3)} style="position:absolute;left:1480px;top:220px;width:34
          + p(f"font-size:26px;line-height:1.45;color:{INK};text-align:center;word-break:keep-all", "실행 기록을 모아서 보고 답을 평가해요") + '</div>')
 o.append(arrow(1404, 505, 1470, 505, SLATE, 3, dash=True))
 o.append(caption(860, "create_agent는 LangChain에 있고, 실행은 LangGraph가 해요.", 4))
-d.save("map", o, "이름이 비슷해서 처음에 헷갈리기 쉬워요. LangChain에는 모델, 메시지, 프롬프트, 검색기, 도구와 create_agent가 있어요. 2강부터 4강까지 하나씩 써 봐요. LangGraph는 어떤 순서로 실행할지 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. 환불 승인을 기다리는 기능이 여기에 맞아요. create_agent도 안에서는 LangGraph로 실행돼요. 오른쪽의 LangSmith는 실행 기록을 모아서 보고 답을 평가하는 서비스예요. 7강에서 배우고, 계정 없이 할 수 있는 방법부터 해 봐요.", part=("p5", "세 이름이 맡는 일"))
+d.save("map", o, "이름이 비슷해서 처음에 헷갈리기 쉬워요. LangChain에는 모델, 메시지, 프롬프트, 검색기, 도구와 create_agent가 있어요. 2강부터 4강까지 하나씩 써 봐요. LangGraph는 어떤 순서로 실행할지 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. 환불 승인을 기다리는 기능은 LangGraph로 만들어요. create_agent도 안에서는 LangGraph로 실행돼요. 오른쪽의 LangSmith는 실행 기록을 모아서 보고 답을 평가하는 서비스예요. 7강에서 배우고, 계정 없이 할 수 있는 방법부터 해 봐요.", part=("p5", "이름이 비슷한 세 가지"))
 
-o = d.page("deps", "5. 세 이름이 맡는 일", "langchain과 함께 설치되는 패키지")
+o = d.page("deps", "5. 이름이 비슷한 세 가지", "langchain과 함께 설치되는 패키지")
 rows = [("dim", "# importlib.metadata.requires(\"langchain\")")] + out_rows(O("158-11"))
 t = Term(96, 210, 1728, rows, fs=46, lh=2.0, title="파이썬", sid="deps")
 o.append(t.html())
@@ -367,9 +367,9 @@ o.append(t.html())
 for k, w in enumerate(("langchain.chains", "AgentExecutor", "langchain.llms")):
     o.append(t.ring(1 + k, t.find(w, 1), "'" + w + "'", ERR))
 o.append(caption(210 + t.h + 50, "1.0은 2025년 10월에 나왔어요. 예제를 쓴 날짜부터 확인해요.", 4))
-d.save("old", o, "인터넷에 있는 LangChain 예제를 그대로 붙여 넣으면 첫 줄부터 이런 오류가 자주 나요. 2025년 10월에 나온 1.0에서 패키지를 크게 정리했기 때문이에요. langchain.chains와 langchain.llms는 없어졌고, AgentExecutor도 이 위치에서 가져올 수 없어요. 세 오류 모두 langchain 1.7.0에서 실제로 받은 메시지예요. 이때 버전을 올리거나 다시 설치해도 해결되지 않아요. 예제가 1.0 이전의 코드인지부터 확인하세요.", part=("p6", "1.0에서 바뀐 것"))
+d.save("old", o, "인터넷에 있는 LangChain 예제를 그대로 붙여 넣으면 첫 줄부터 이런 오류가 자주 나요. 2025년 10월에 나온 1.0에서 패키지를 크게 정리했기 때문이에요. langchain.chains와 langchain.llms는 없어졌고, AgentExecutor도 이 위치에서 가져올 수 없어요. 세 오류 모두 langchain 1.7.0에서 실제로 받은 메시지예요. 이름이 아예 빠진 것이라서 버전을 올리거나 다시 설치해도 똑같은 오류가 나요. 예제가 1.0 이전의 코드인지부터 확인하세요.", part=("p6", "1.0에서 바뀐 것"))
 
-o = d.page("moved", "6. 1.0에서 바뀐 것", "옛 이름을 대신하는 것")
+o = d.page("moved", "6. 1.0에서 바뀐 것", "옛 이름 대신 지금 쓰는 것")
 rows_ = [["RetrievalQA, LLMChain", "langchain-classic 패키지로 옮겨졌어요", "검색기와 프롬프트를 연결해요 (3강)"],
          ["AgentExecutor", "langchain-classic 패키지로 옮겨졌어요", "create_agent를 써요 (1강, 4강)"],
          ["langchain.llms.Ollama", "회사별 패키지로 나뉘었어요", 'langchain-ollama, init_chat_model("ollama:…")'],
@@ -409,7 +409,7 @@ rows_ = [["모델을 한 번 호출하고 끝나는 기능", "여러 회사의 �
          ["설치할 패키지를 줄여야 할 때", "팀에 LangChain으로 만든 코드가 이미 있을 때"]]
 o.append(table(96, 210, 1728, [("직접 만들기", 864), ("프레임워크 쓰기", 864)], rows_, fs=34, rowh=160, head_color=INK, attrs=STAGGER(1, 100)))
 o.append(caption(210 + table_h(rows_, 160) + 50, "한 서비스 안에서도 기능마다 다르게 골라도 돼요.", 2))
-d.save("when", o, "기능마다 어느 쪽이 나은지 정해 봐요. 리뷰를 한 줄로 요약하는 기능은 모델을 한 번 호출하면 끝나니 ollama.chat을 직접 쓰는 편이 간단해요. 모델에 보내는 메시지를 하나하나 정해야 하거나 패키지를 적게 써야 할 때도 직접 만들어요. 반대로 환불 승인을 하루 넘게 기다렸다가 이어서 처리하려면 상태를 저장해야 해요. 이런 기능은 LangGraph에 이미 있어요. 팀에 LangChain 코드가 있으면 같은 방식을 따르는 것도 좋은 이유예요.", part=("p7", "선택과 버전 고정"))
+d.save("when", o, "기능마다 어느 쪽이 나은지 정해 봐요. 리뷰를 한 줄로 요약하는 기능은 모델을 한 번 호출하면 끝나니 ollama.chat을 직접 쓰는 편이 간단해요. 모델에 보내는 메시지를 하나하나 정해야 하거나 패키지를 적게 써야 할 때도 직접 만들어요. 반대로 환불 승인을 하루 넘게 기다렸다가 이어서 처리하려면 상태를 저장해야 해요. 이런 기능은 LangGraph에 이미 있어요. 팀에 LangChain으로 만든 코드가 이미 있다면 같은 방식을 따르는 편이 관리하기 쉬워요.", part=("p7", "선택과 버전 고정"))
 
 o = d.page("pin", "7. 선택과 버전 고정", "버전을 적어 설치하고 uv.lock도 저장해요")
 c = Code(96, 200, 1728, 'uv add ollama "langchain==1.7.0" "langchain-ollama==1.2.0"', title="설치", lang="sh", fs=34, lh=1.7, sid="pin")
@@ -422,7 +422,7 @@ o.append(t.mark(2, t.find("langchain-core"), "1.9.8", NODE))
 o.append(t.mark(2, t.find("langgraph"), "1.3.6", NODE))
 o.append(t.tag(2, t.find("langgraph"), "적지 않아도 함께 설치돼요", NODE, size=32))
 o.append(caption(200 + c.h + 40 + t.h + 40, "uv.lock에는 함께 설치된 패키지의 버전도 적혀요. 저장소에 같이 넣어요.", 3))
-d.save("pin", o, "등호 두 개로 버전을 적으면 그 패키지는 나중에 설치해도 같은 버전이 와요. 우리는 langchain과 langchain-ollama만 적었어요. 함께 설치되는 langchain-core는 12월에는 1.9.5였는데 1월에는 1.9.8이 설치됐어요. 이런 패키지까지 똑같이 맞추려면 uv.lock을 저장소에 넣고, 서버에서는 uv sync --locked로 설치해요. 버전을 올릴 때는 한 패키지씩 올리고 평가 질문을 다시 실행해서 답이 달라졌는지 봐요.")
+d.save("pin", o, "등호 두 개로 버전을 적으면 그 패키지는 나중에 설치해도 같은 버전이 와요. 우리는 langchain과 langchain-ollama만 적었어요. 함께 설치되는 langchain-core는 2026년 12월 21일에는 1.9.5였는데, 2027년 1월 2일에는 같은 명령으로 1.9.8이 설치됐어요. 이런 패키지까지 똑같이 맞추려면 uv.lock을 저장소에 넣고, 서버에서는 uv sync --locked로 설치해요. 버전을 올릴 때는 한 패키지씩 올리고 평가 질문을 다시 실행해서 답이 달라졌는지 봐요.")
 
 # =====================================================================================================================
 # wrap
@@ -432,7 +432,7 @@ d.trouble([["ModuleNotFoundError: No module named 'langchain.chains'", "1.0 이�
            ["ImportError: Initializing ChatAnthropic requires the langchain-anthropic package", "그 회사의 패키지가 없어요", "uv add langchain-anthropic"],
            ["httpx.ConnectError: [Errno 111] Connection refused", "Ollama가 꺼져 있어요", "Ollama 앱을 켜거나 ollama serve 실행"],
            ["모델을 몇 번 호출했는지 모르겠어요", "반복문이 create_agent 안에 있어요", "stream_mode=\"updates\"나 콜백으로 출력해요"]],
-          "위의 네 줄은 실제 오류 메시지예요. 앞의 두 개는 옛 예제를 붙여 넣었을 때, 세 번째는 모델 회사를 바꿨을 때 나와요. 네 번째가 나오면 Ollama가 켜져 있는지 확인하세요. 맥에서는 111 대신 61이 나와요. 마지막 줄은 오류가 나지 않지만, 답이 느리거나 요금이 많이 나왔을 때 가장 먼저 확인할 내용이에요.", fs=25, rowh=120)
+          "위의 네 줄은 실제 오류 메시지예요. 앞의 두 개는 옛 예제를 붙여 넣었을 때, 세 번째는 모델 회사를 바꿨을 때 나와요. 네 번째가 나오면 Ollama가 켜져 있는지 확인하세요. 맥에서는 111 대신 61이 나와요. 마지막 줄은 오류가 나지 않지만, 답이 느리거나 요금이 많이 나왔을 때 호출 횟수부터 확인하세요.", fs=25, rowh=120)
 d.recap([("모델 만들기", "init_chat_model", 'init_chat_model("ollama:모델", temperature=0)', SLATE),
          ("도구를 쓰는 에이전트 만들기", "create_agent", "create_agent(model, tools=[함수, …])", NODE),
          ("질문하고 대화 받기", "invoke", 'agent.invoke({"messages": [...]})', MSG),
@@ -450,7 +450,7 @@ d.cheatsheet("LangChain 코드와 이름",
              "왼쪽은 오늘 쓴 코드이고 오른쪽은 처음 나온 이름이에요. langchain으로 시작하는 이름이 많으니 맡은 일과 함께 기억해 두세요. 실습할 때는 왼쪽 코드를 위에서부터 차례로 쓰면 돼요. 예제마다 설명이 다르면 오른쪽 맨 아래의 공식 문서를 확인하세요.", kw=(420, 330))
 
 PARTS = [("Lightbulb", Q, "들어가기", "raw", "bigpic"), ("Code", MSG, "두 코드 비교하기", "run_agent", "agent_call"), ("Tool", TOOL, "create_agent가 하는 일", "schema", "swap"),
-         ("Search", SET, "코드에 보이지 않는 것", "calls", "deep_error"), ("Link", NODE, "세 이름이 맡는 일", "map", "deps"), ("Warning", ERR, "1.0에서 바뀐 것", "old", "spot_old"),
+         ("Search", SET, "코드에 보이지 않는 것", "calls", "deep_error"), ("Link", NODE, "이름이 비슷한 세 가지", "map", "deps"), ("Warning", ERR, "1.0에서 바뀐 것", "old", "spot_old"),
          ("Star", A, "선택과 버전 고정", "when", "pin")]
 WANT = ["cover", "toc", "raw", "two_codes", "bigpic", "run_agent", "msg_types", "init", "agent_call", "schema", "loop_inside", "graph", "swap",
         "calls", "limits", "deep_error", "map", "deps", "old", "moved", "spot_old", "when", "pin", "trouble", "recap", "cheatsheet"]

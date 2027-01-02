@@ -17,7 +17,7 @@ LOG_FILE = "requests.jsonl"
 
 
 def answer(conn, question: str, model: str = MODEL) -> dict:
-    """RAG 5강의 answer()를 단계마다 구간으로 나눠 재요."""
+    """RAG 5강의 answer()를 단계마다 구간으로 나눠 시간을 재요."""
     request_id = uuid.uuid4().hex[:8]
     record = {"request_id": request_id, "question_chars": len(question), "model": model}  # 질문 글자는 남기지 않아요
     start = time.perf_counter()

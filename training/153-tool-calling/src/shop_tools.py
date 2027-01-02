@@ -22,5 +22,5 @@ def get_hours(day: str) -> str:
     return HOURS.get(day, "평일 또는 주말로 물어봐 주세요.")
 
 
-# 모델이 고른 이름으로 진짜 함수를 찾는 표예요.
+# 모델이 고른 도구 이름으로 실제 함수를 찾는 딕셔너리예요.
 TOOLS = {"get_price": get_price, "get_hours": get_hours}

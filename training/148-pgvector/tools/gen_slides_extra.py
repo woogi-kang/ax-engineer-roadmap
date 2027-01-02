@@ -1,5 +1,5 @@
-"""148강 슬라이드에만 쓰는 출력을 실제로 받아요. README 출력 칸(gen_responses.py)과 따로예요.
-store.py가 만든 chunks 표를 읽기만 해요. 표를 만들거나 고치지 않아요.
+"""148강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣는 출력(gen_responses.py)과 따로예요.
+store.py가 만든 chunks 테이블을 읽기만 해요. 테이블을 만들거나 고치지 않아요.
 
     uv run --with ollama --with "psycopg[binary]" --with pgvector tools/gen_slides_extra.py
 

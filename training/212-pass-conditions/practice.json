@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "python",
- "source": "파이썬 3.13으로 실행한 출력. 코드는 이 강의의 src/decide.py와 src/test_decide.py를 딕셔너리로 줄여 옮겼고, 주문과 한 주 기록은 실습용으로 지은 값이에요. 모델은 호출하지 않아요",
+ "source": "파이썬 3.13으로 실행한 출력. 코드는 이 강의의 src/decide.py와 src/test_decide.py를 딕셔너리만 쓰도록 줄였고, 주문과 한 주 기록은 실습용으로 지은 값이에요. 모델은 호출하지 않아요",
  "cells": [
   {
    "id": "r2a",
@@ -15,20 +15,20 @@
     "60개  사람  사람"
    ],
    "page": 6,
-   "title": "'30개가 넘으면'과 '30개부터'를 비교해요",
+   "title": "'30개가 넘으면'과 '30개부터' 비교하기",
    "part": "2. 조건 쓰기"
   },
   {
    "id": "r3a",
    "chain": "r3a",
-   "code": "def make(product=\"스프링노트\", qty=10, day=\"14일\", time=\"오후 2시\", way=\"방문 수령\"):\n    \"\"\"빠진 것이 없는 주문이에요. 시험할 값만 바꿔서 불러요.\"\"\"\n    return {\"product\": product, \"qty\": qty, \"day\": day, \"time\": time, \"way\": way}\n\nbase = make()\norders = [make(qty=31), make(day=\"없음\", time=\"없음\"), make(product=\"동아리 이름 스탬프\", qty=1, day=\"11일\")]\n\nfor order in orders:\n    changed = {name: value for name, value in order.items() if value != base[name]}\n    print(changed)",
+   "code": "def make(product=\"스프링노트\", qty=10, day=\"14일\", time=\"오후 2시\", way=\"방문 수령\"):\n    \"\"\"빠진 것이 없는 주문이에요. 확인할 값만 바꿔서 호출해요.\"\"\"\n    return {\"product\": product, \"qty\": qty, \"day\": day, \"time\": time, \"way\": way}\n\nbase = make()\norders = [make(qty=31), make(day=\"없음\", time=\"없음\"), make(product=\"동아리 이름 스탬프\", qty=1, day=\"11일\")]\n\nfor order in orders:\n    changed = {name: value for name, value in order.items() if value != base[name]}\n    print(changed)",
    "expect": [
     "{'qty': 31}",
     "{'day': '없음', 'time': '없음'}",
     "{'product': '동아리 이름 스탬프', 'qty': 1, 'day': '11일'}"
    ],
    "page": 10,
-   "title": "make()로 시험할 값만 바꾼 주문을 만들어요",
+   "title": "make()로 시험할 값만 바꾼 주문 만들기",
    "part": "3. 테스트로 옮기기"
   },
   {
@@ -39,7 +39,7 @@
     "0 failed, 5 passed"
    ],
    "page": 14,
-   "title": "순서와 부호를 고쳐 다섯 번 모두 통과시켜요",
+   "title": "순서와 부호를 고쳐 다섯 번 모두 통과시키기",
    "part": "3. 테스트로 옮기기",
    "diff": "직접 고치는 코드예요. 지금은 다섯 번 가운데 두 번 실패해요. `checks`는 그대로 두고 `decide()`의 순서와 부호를 고쳐 `0 failed, 5 passed`가 나오게 해 보세요."
   },
@@ -52,7 +52,7 @@
     "1 failed, 2 passed"
    ],
    "page": 16,
-   "title": "틀린 코드를 찾아내는 값을 추가해요",
+   "title": "틀린 코드를 찾아내는 값 추가하기",
    "part": "3. 테스트로 옮기기",
    "diff": "직접 고치는 코드예요. `decide()`가 틀렸는데도 지금은 `0 failed`가 나와요. `checks`에 주문 개수와 담당자가 정한 답을 하나 추가해 `1 failed`가 나오게 해 보세요. 29와 31 사이의 값을 넣으면 돼요."
   },
@@ -66,7 +66,7 @@
     "들어온 글로 나누면 50%"
    ],
    "page": 17,
-   "title": "나누는 수를 바꿔 초안을 쓴 비율을 계산해요",
+   "title": "무엇으로 나누는지 바꿔 초안을 쓴 비율 계산하기",
    "part": "4. 실행 계약",
    "diff": "직접 고치는 코드예요. 두 비율을 모두 들어온 글의 수로 나눠서 똑같이 50%가 나와요. 한 줄을 고쳐, 초안 전체로 나눈 값이 71%로 나오게 해 보세요."
   },
@@ -81,7 +81,7 @@
     "None 되묻기 날짜, 시각"
    ],
    "page": 21,
-   "title": "지난 날짜가 적힌 주문을 되묻게 고쳐요",
+   "title": "지난 날짜가 적힌 주문을 되묻게 고치기",
    "part": "5. 실제 상황",
    "diff": "직접 고치는 코드예요. 지금은 3월 5일도 접수해요. 한 줄을 고쳐 지난 날짜도 되묻게 하되, 오늘(3월 10일)은 접수로 남겨요. 되묻기가 맞는지는 관리자께 확인해야 하지만, 여기서는 그렇게 정했다고 가정해요."
   }

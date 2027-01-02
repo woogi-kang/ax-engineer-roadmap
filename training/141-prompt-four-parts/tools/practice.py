@@ -52,7 +52,7 @@ for name in PARTS:
 cell("r2a", 5, P2, "빠진 두 부분을 채워요", NAMES,
      fix=NAMES.replace('"""[지시]', '"""[역할]\n당신은 리뷰 정리 담당이에요.\n\n[지시]').replace('</review>"""', '</review>\n\n[출력 형식]\n분류: (좋음|나쁨|섞임)"""'),
      wrong=[NAMES.replace('"""[지시]', '"""[역할]\n당신은 리뷰 정리 담당이에요.\n\n[지시]')],
-     hint="네 줄이 모두 '있어요'가 되게 프롬프트를 채워 보세요. 코드는 이름만 확인하니, 안에 적을 내용은 5쪽과 6쪽을 보고 정해요.")
+     hint="네 줄이 모두 '있어요'가 되게 프롬프트를 채워 보세요. 코드에서는 이름이 있는지만 확인하니, 안에 적을 내용은 5쪽과 6쪽을 보고 정해요.")
 
 # ---- 자료와 구분 표시
 cell("r3a", 8, P3, "리뷰를 바꿔 가며 모델이 받을 글을 출력해요", PROMPT_V1 + f'\n\n\nprint(prompt_v1("{REVIEWS[0]}"))')
@@ -86,7 +86,7 @@ ADD = "        counts[label] += 1  # 이 줄 앞을 고쳐요"
 cell("r4b", 11, P4, "정하지 않은 값이 와도 멈추지 않게 해요", UNKNOWN,
      fix=UNKNOWN.replace(ADD, '        if label not in counts:\n            label = "확인 필요"\n        counts[label] += 1'),
      wrong=[UNKNOWN.replace(ADD, "        if label in counts:\n            counts[label] += 1")],
-     hint="모델이 '긍정'이라고 답해서 KeyError로 멈춰요. counts에 없는 값이면 '확인 필요'를 하나 올리게 고쳐 보세요.")
+     hint="모델이 '긍정'이라고 답해서 KeyError로 멈춰요. counts에 없는 값이 오면 '확인 필요'의 개수가 하나 늘게 고쳐 보세요.")
 
 # ---- 예시 넣기
 SPLIT = EXAMPLES + '''
@@ -157,6 +157,6 @@ for word in ["자연", "향기", "수제", "친환경"]:
 cell("r7a", 17, P7, "모델이 쓴 상품 소개를 자료에 맞게 고쳐요", CHECK,
      fix=CHECK.replace(ANSWER, "한지 표지에 재생 종이 속지를 넣었어요."),
      wrong=[CHECK.replace(ANSWER, "자연을 담은 한지 스프링노트예요."), CHECK.replace(ANSWER, "한지 표지에 재생 종이 속지를 넣었습니다.")],
-     hint="자료에 없는 말이 출력되지 않게 answer를 고쳐 써 보세요. 코드는 낱말 네 개만 확인하니, 다른 말은 product와 직접 비교해요.")
+     hint="자료에 없는 말이 나오지 않게 answer를 고쳐 써 보세요. 코드에서는 낱말 네 개만 확인하니, 다른 말은 product와 직접 비교해요.")
 
 build(HERE, "모델의 답은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 받은 실제 결과예요. 출력은 tools/practice.py의 코드를 CPython으로 실행해 얻었고, 모델은 호출하지 않아요.", C)

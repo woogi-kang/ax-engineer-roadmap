@@ -9,5 +9,5 @@
 <div data-build-in="fade order 4" style="position:absolute;left:195px;top:625px;width:193px;height:35px;border-radius:6px;background:rgba(163,49,49,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:1469px;top:582px;width:260px;height:35px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:809px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">2로 끝나면 실행하지 않고 표준 오류의 글을 모델에 보내요. 0은 통과, 다른 숫자는 훅이 고장 났다는 뜻이에요.</p>
-<aside>훅은 짧은 파이썬 프로그램이에요. Claude Code가 실행하려는 명령을 JSON으로 만들어 표준 입력에 넣어 줘요. 훅은 거기서 command를 꺼내 rm -rf가 있는지 확인해요. 있으면 막는 이유와 다음에 할 일을 표준 오류에 적고 2로 끝내요. 그러면 Claude Code가 명령을 실행하지 않고 그 글을 모델에 보내요. 다른 명령은 0으로 끝나서 통과해요. 주의할 점이 하나 있어요. 훅에 오타가 있으면 1로 끝나는데, 이때는 명령이 그대로 실행돼요. 다음 장에서 이때도 막는 설정을 추가해요.</aside>
+<aside>훅은 짧은 파이썬 프로그램이에요. Claude Code가 실행하려는 명령을 JSON으로 만들어 표준 입력에 넣어 줘요. 훅은 그 JSON에서 command를 꺼내 rm -rf가 있는지 확인해요. 있으면 막는 이유와 다음에 할 일을 표준 오류에 적고 2로 끝내요. 그러면 Claude Code가 명령을 실행하지 않고 그 글을 모델에 보내요. 다른 명령은 0으로 끝나서 통과해요. 그런데 훅에 오타가 있으면 1로 끝나고, 명령은 그대로 실행돼요. 훅이 고장 났을 때도 막는 설정은 다음 장에서 추가해요.</aside>
 </section>

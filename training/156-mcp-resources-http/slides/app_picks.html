@@ -12,5 +12,5 @@
 <svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#0F7C86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M960,448 L960,552"/><path d="M953,538 L960,552 L967,538"/></g></svg>
 <p data-build-in="fade order 4" style="position:absolute;left:232px;top:620px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#6A7180">모델이 요청하지 않은 자료예요 →</p>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:880px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">도구만 있다면 모델이 find_order를 호출해야 주문 내용을 알 수 있어요.</p>
-<aside>리소스가 쓰이는 순서를 그림으로 봐요. 상담원이 앱에서 A1 주문 화면을 열면, 앱은 지금 보는 주문이 A1이라는 것을 알아요. 그래서 서버에서 orders://A1을 읽어 모델에게 보낼 메시지에 붙여요. 모델은 이 주문 언제 와요라는 질문과 주문 내용을 함께 받아서, 어느 주문인지 되묻지 않아도 돼요. 도구만 있었다면 모델이 find_order를 호출해야 하고, 호출하지 않으면 주문 내용을 모른 채 답해요. 아래 메시지는 이해를 돕는 예시예요. 자료를 붙이는 모양은 호스트마다 달라요.</aside>
+<aside>상담원이 앱에서 A1 주문 화면을 열면, 앱이 서버에서 orders://A1을 읽어 모델에게 보낼 메시지에 붙여요. 모델은 이 주문 언제 와요라는 질문과 주문 내용을 함께 받아서, 어느 주문인지 되묻지 않아도 돼요. 도구만 있을 때는 모델이 find_order를 호출하지 않으면 주문 내용이 빠진 답을 받아요. 아래 메시지는 예시이고, 자료를 붙이는 모양은 호스트마다 달라요.</aside>
 </section>

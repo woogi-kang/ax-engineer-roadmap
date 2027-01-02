@@ -10,7 +10,7 @@ TODAY = date(2026, 3, 10)
 
 
 def make(product="스프링노트", qty=10, day="14일", time="오후 2시", way="방문 수령", change=False, allergy=False):
-    """빠진 것이 없는 주문이에요. 시험할 값만 바꿔서 불러요."""
+    """빠진 것이 없는 주문이에요. 확인할 값만 바꿔서 호출해요."""
     return Order(change=change, allergy=allergy, items=[Item(product=product, qty=qty)], day=day, time=time, way=way)
 
 

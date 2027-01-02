@@ -13,5 +13,5 @@
 <div data-build-in="lspot order 5" data-ly="801" data-lh="31" data-bg="#1F1F1F" data-bar="#0F7C86" style="position:absolute;left:96px;top:256px;width:1728px;height:687px"></div>
 <p data-build-in="fade order 5" style="position:absolute;left:1332px;top:798px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#F29AC6">← 리스트를 Vector로 바꾸기</p>
 <div data-build-in="lspot-off order 6" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>store.py의 뒷부분이에요. 앞에서 조각 18개를 한 번에 임베딩해서 vectors에 담아 뒀어요. with psycopg.connect 블록이 오류 없이 끝나면 바뀐 내용을 커밋하고 연결을 닫아요. 중간에 오류가 나면 모두 취소해요. register_vector는 이 연결에서 Vector 값을 주고받게 해요. 테이블에는 3강에서 붙인 꼬리표 세 개와 글, 그리고 vector(1024) 열을 만들어요. INSERT의 %s에는 뒤에 적은 값이 차례로 들어가요. 값을 f-string으로 SQL에 끼워 넣으면 글의 일부가 SQL 명령으로 실행될 수 있으니 항상 %s로 넘겨요. 벡터는 Vector로 바꿔서 넣어요.</aside>
+<aside>store.py의 뒷부분이에요. 앞에서 조각 18개를 한 번에 임베딩해서 vectors에 담아 뒀어요. with psycopg.connect 블록이 오류 없이 끝나면 바뀐 내용이 커밋되고 연결이 닫혀요. 중간에 오류가 나면 모두 취소돼요. register_vector를 실행해야 이 연결에서 Vector 값을 주고받을 수 있어요. 테이블에는 3강에서 붙인 꼬리표 세 개와 글, 그리고 vector(1024) 열을 만들어요. INSERT의 %s에는 뒤에 적은 값이 차례로 들어가요. 값을 f-string으로 SQL에 끼워 넣으면 글의 일부가 SQL 명령으로 실행될 수 있으니 항상 %s로 넘겨요. 벡터는 Vector로 바꿔서 넣어요.</aside>
 </section>

@@ -87,7 +87,7 @@ EDIT = head("관리자가 환불 금액을 바꿔서 승인할 수 있게 ask_ad
 config = {"configurable": {"thread_id": "refund-8"}}
 graph.invoke({"order": "스탬프 2개", "amount": 13000}, config)
 
-# 한 개는 그대로 쓰기로 했어요. 관리자가 한 개 값만 환불해요.
+# 고객이 한 개는 그대로 쓰기로 해서, 관리자가 한 개 값만 환불해요.
 result = graph.invoke(Command(resume={"action": "edit", "amount": 6500}), config)
 print("승인:", result["approved"])
 '''
@@ -193,12 +193,12 @@ CHECK = "    # 승인을 보내기 전에 여기서 확인해요.\n"
 
 CELLS = [
     {"id": "stop", "page": 7, "part": "2 · 노드에서 멈추기", "title": "주문 개수가 많으면 관리자에게 확인받기", "code": STOP,
-     "goal": "admin_check에서 interrupt()로 order와 count를 넘기세요. 반환된 결정의 action이 approve일 때만 approved를 True로 정해요. 아래 코드에서 관리자는 거절해요.",
+     "goal": "admin_check에서 interrupt()로 order와 count를 넘기세요. 반환된 결정의 action이 approve일 때만 approved를 True로 정해요. 이 예제의 관리자는 거절하니, 맞게 고치면 ‘승인: False’가 나와요.",
      "answer": [('    return {"approved": True}\n', '    decision = interrupt({"order": state["order"], "count": state["count"]})\n    return {"approved": decision["action"] == "approve"}\n')],
      "wrong": {"결정을 안 봄": [('    return {"approved": True}\n', '    interrupt({"order": state["order"], "count": state["count"]})\n    return {"approved": True}\n')],
                "개수를 안 보냄": [('    return {"approved": True}\n', '    decision = interrupt({"order": state["order"]})\n    return {"approved": decision["action"] == "approve"}\n')]}},
     {"id": "edit", "page": 11, "part": "3 · 이어서 실행하기", "title": "환불 금액을 바꿔서 승인하기", "code": EDIT,
-     "goal": "관리자가 금액을 바꿔 edit를 보냈는데 환불이 안 됐어요. action이 edit이면 금액을 결정에 적힌 값으로 바꾸고 승인하게 ask_admin을 고치세요.",
+     "goal": "관리자가 금액을 바꿔 edit를 보냈는데 환불이 안 됐어요. action이 edit이면 결정에 적힌 금액으로 바꿔서 승인하도록 ask_admin을 고치세요.",
      "answer": [(ASK, ASK + '    if decision["action"] == "edit":\n        return {"amount": decision["amount"], "approved": True}\n')],
      "wrong": {"금액만 바꿈": [(ASK, ASK + '    if decision["action"] == "edit":\n        return {"amount": decision["amount"]}\n')],
                "승인만 함": [(ASK, ASK + '    if decision["action"] == "edit":\n        return {"approved": True}\n')]}},
@@ -208,12 +208,12 @@ CELLS = [
                 ("def evening_program() -> None:\n    graph = build(InMemorySaver())", "def evening_program() -> None:\n    graph = build(DISK)")],
      "wrong": {"저녁만 고침": [("def evening_program() -> None:\n    graph = build(InMemorySaver())", "def evening_program() -> None:\n    graph = build(DISK)")]}},
     {"id": "stock", "page": 19, "part": "5 · 다시 실행되는 노드", "title": "재고가 두 번 빠지지 않게 노드 나누기", "code": STOCK,
-     "goal": "지우개 20개를 주문했는데 재고가 40개 줄었어요. 기다리는 동안과 승인한 뒤의 재고가 모두 30이 되게 노드를 나누세요.",
+     "goal": "지우개 20개를 주문했는데 재고가 40개 줄었어요. 관리자를 기다리는 동안에도, 승인한 뒤에도 재고가 30이 되게 노드를 나누세요.",
      "answer": SPLIT,
      "wrong": {"interrupt 뒤로 옮김": [('    stock["지우개"] -= state["count"]  # 다른 고객이 먼저 사지 않게 미리 빼 둬요.\n', ""),
                                   ('    decision = interrupt({"count": state["count"]})\n', '    decision = interrupt({"count": state["count"]})\n    stock["지우개"] -= state["count"]\n')]}},
     {"id": "guard", "page": 21, "part": "6 · 비교와 오류", "title": "두 번 누른 승인과 틀린 요청 번호 확인하기", "code": GUARD,
-     "goal": "이미 끝난 환불도 또 승인했다고 나오고, 없는 번호는 KeyError가 나요. 승인을 보내기 전에 get_state(config)로 기다리는 요청인지 확인하세요. 아니면 ‘번호: 기다리는 환불이 없어요’를 출력하고 함수를 끝내요.",
+     "goal": "이미 끝난 환불도 또 승인했다고 나오고, 없는 번호는 KeyError가 나요. 승인을 보내기 전에 get_state(config)로 기다리는 요청인지 확인하세요. 기다리는 요청이 아니면 ‘번호: 기다리는 환불이 없어요’를 출력하고 함수를 끝내요.",
      "answer": [(CHECK, '    if not graph.get_state(config).next:\n        print(f"{thread_id}: 기다리는 환불이 없어요")\n        return\n')],
      "wrong": {"저장된 값만 봄": [(CHECK, '    if not graph.get_state(config).values:\n        print(f"{thread_id}: 기다리는 환불이 없어요")\n        return\n')]}},
     {"id": "inbox", "page": 24, "part": "7 · 환불 승인함", "title": "대기 목록에서 사라진 환불 요청 찾기", "code": INBOX,

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "python",
- "source": "두 프롬프트로 미리 받아 둔 답 40개와 답글 두 개로 만들었어요. 모델은 호출하지 않아요.",
+ "source": "두 프롬프트로 미리 받아 둔 답 40개와 답글 두 개를 써요. 모델은 호출하지 않아요.",
  "packages": [
   "pydantic"
  ],
@@ -146,7 +146,7 @@
   {
    "id": "l1",
    "chain": "l",
-   "code": "before = {\"프롬프트\": \"B안\", \"모델\": \"qwen3:4b-instruct-2507\", \"temperature\": 0, \"seed\": 7, \"맞힌 개수\": 17}\n# 아래는 비교하는 방법을 보려고 만든 기록이에요\nafter = {\"프롬프트\": \"B안\", \"모델\": \"qwen3:4b-instruct-2507\", \"temperature\": 0.7, \"seed\": 7, \"맞힌 개수\": 14}\n\nfor key in before:\n    if before[key] != after[key]:\n        print(f\"{key}: {before[key]} → {after[key]}\")",
+   "code": "before = {\"프롬프트\": \"B안\", \"모델\": \"qwen3:4b-instruct-2507\", \"temperature\": 0, \"seed\": 7, \"맞힌 개수\": 17}\n# 아래는 비교하는 방법을 보려고 지어낸 기록이에요\nafter = {\"프롬프트\": \"B안\", \"모델\": \"qwen3:4b-instruct-2507\", \"temperature\": 0.7, \"seed\": 7, \"맞힌 개수\": 14}\n\nfor key in before:\n    if before[key] != after[key]:\n        print(f\"{key}: {before[key]} → {after[key]}\")",
    "expect": [
     "temperature: 0 → 0.7",
     "맞힌 개수: 17 → 14"

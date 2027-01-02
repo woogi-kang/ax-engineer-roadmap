@@ -7,6 +7,6 @@
 <div data-build-in="fade order 2" style="position:absolute;left:108px;top:556px;width:1704px;height:67px;border-radius:6px;background:rgba(31,138,76,0.3);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1028px;top:571px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#7EE787">← 3개가 틀리고 9개는 직원이 봐요</p>
 <p data-build-in="fade order 3" style="position:absolute;left:1028px;top:713px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#F29AC6">← 직원이 23개를 봐요</p>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:841px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">answers.json에 저장한 확률로 계산해서, 모델을 다시 실행하지 않고 기준을 바꿔 봐요.</p>
-<aside>문의 40개를 미리 분류해서 고른 답과 확률을 answers.json에 저장해 뒀어요. threshold.py는 기준을 바꿔 가며 개수만 세요. 기준이 0이면 40개를 모두 모델에 맡겨서 33개를 맞히고 7개를 틀려요. 0.8로 올리면 31개를 맡겨서 28개를 맞혀요. 틀린 답은 3개로 줄고, 9개는 직원이 봐야 해요. 0.95까지 올리면 틀린 답이 하나인데 직원이 볼 문의는 23개로 늘어요. 기준을 높여도 틀린 답이 모두 없어지지는 않아요. 문의 40개와 정답은 한 사람이 만든 작은 평가셋이에요.</aside>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:841px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">answers.json에 저장한 확률을 써서, 모델을 다시 실행하지 않고 기준만 바꿔 봐요.</p>
+<aside>문의 40개를 미리 분류해서 고른 답과 확률을 answers.json에 저장해 뒀어요. threshold.py에서는 기준을 바꿔 가며 개수만 계산해요. 기준이 0이면 40개를 모두 모델에 맡겨서 33개를 맞히고 7개를 틀려요. 0.8로 올리면 31개를 맡겨서 28개를 맞혀요. 틀린 답은 3개로 줄고, 9개는 직원이 봐야 해요. 0.95까지 올리면 틀린 답은 하나로 줄지만 직원이 볼 문의가 23개로 늘어요. 기준을 높여도 틀린 답이 모두 없어지지는 않아요. 문의 40개와 정답은 한 사람이 만든 작은 평가셋이에요.</aside>
 </section>

@@ -1,2 +1,4 @@
 16일 오전 10시 형광펜 12개요. {"change":false,"allergy":false,"items":[{"product":"형광펜","qty":12}],"day":"16일","time":"오전 10시","way":"방문 수령"}
 모레 이름 스탬프 한 개 오전에 찾을 수 있어요? {"change":false,"allergy":false,"items":[{"product":"이름 스탬프","qty":1}],"day":"모레","time":"오전","way":"방문 수령"}
+3월 17일 점심때 바인더 20개 필요해요. {"change":false,"allergy":false,"items":[{"product":"바인더","qty":20}],"day":"3월 17일","time":"점심때","way":"방문 수령"}
+송진 들어간 거 빼고 엽서 20개, 18일 3시에 찾을게요. {"change":false,"allergy":false,"items":[{"product":"엽서","qty":20}],"day":"18일","time":"3시","way":"방문 수령"}

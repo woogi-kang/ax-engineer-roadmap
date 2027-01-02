@@ -8,7 +8,7 @@ URL = "http://127.0.0.1:8000/mcp"
 
 async def main() -> None:
     async with Client(URL) as client:
-        print("맞춘 명세 판:", client.protocol_version)
+        print("맞춘 명세 버전:", client.protocol_version)
 
         print("== 리소스 ==")
         for resource in (await client.list_resources()).resources:

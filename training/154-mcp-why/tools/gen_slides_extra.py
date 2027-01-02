@@ -1,8 +1,8 @@
-"""154강 슬라이드에만 쓰는 실제 출력을 받아요. README 출력 칸(gen_responses.py)과 따로 둬요.
+"""154강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
     uv run --with "mcp==2.4.0" tools/gen_slides_extra.py
 
-모델은 부르지 않아요. src/ 코드는 바꾸지 않고, 고쳐 본 서버는 임시 폴더에 만들어요.
+모델은 호출하지 않아요. src/ 코드는 바꾸지 않고, 고쳐 본 서버는 임시 폴더에 만들어요.
 결과는 tools/out/154-05.txt~154-08.txt에 저장돼요.
 """
 

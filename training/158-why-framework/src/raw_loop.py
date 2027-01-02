@@ -19,7 +19,7 @@ def run(question: str, max_steps: int = 5) -> str:
             name = call.function.name
             result = TOOLS[name](**call.function.arguments) if name in TOOLS else f"{name}이라는 도구는 없어요."
             messages.append({"role": "tool", "tool_name": name, "content": result})
-    return "도구를 너무 많이 불러서 멈췄어요."
+    return "도구를 너무 많이 호출해서 멈췄어요."
 
 
 print(run("토요일엔 수령 창구 몇 시까지 해요? 볼펜 가격도 알려 주세요."))

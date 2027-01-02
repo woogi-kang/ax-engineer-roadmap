@@ -13,5 +13,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:142px;top:567px;width:74px;height:27px;border-radius:6px;background:rgba(15,124,134,0.38);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 3" style="position:absolute;left:142px;top:809px;width:74px;height:27px;border-radius:6px;background:rgba(63,88,115,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:887px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">위는 1에서 거리를 뺀 유사도라 클수록 가까워요. 아래는 거리라 작을수록 가까워요.</p>
-<aside>저장소만 InMemoryVectorStore로 바꿨어요. 데이터베이스 없이 메모리에 저장하는 저장소라 테스트할 때 편해요. 함수 이름이 같아서 나머지 코드는 그대로이고, 찾은 조각과 순서도 같아요. 그런데 1등의 숫자가 0.669에서 0.331로 바뀌었어요. 이 저장소는 1에서 거리를 뺀 코사인 유사도를 반환하기 때문이에요. 0.7보다 작은 조각만 쓴다는 코드가 있었다면 세 조각이 모두 통과해요. 오류가 나지 않으니, 저장소를 바꿀 때는 숫자가 클수록 가까운지 작을수록 가까운지부터 확인해요.</aside>
+<aside>저장소만 InMemoryVectorStore로 바꿨어요. 데이터베이스 없이 메모리에 저장하는 저장소라 테스트할 때 편해요. 함수 이름이 같아서 나머지 코드는 그대로이고, 찾은 조각과 순서도 같아요. 그런데 1등의 숫자가 0.669에서 0.331로 바뀌었어요. 이 저장소에서는 거리 대신, 1에서 거리를 뺀 코사인 유사도를 받기 때문이에요. 0.7보다 작은 조각만 쓴다는 코드가 있었다면 세 조각이 모두 통과해요. 오류가 나지 않으니, 저장소를 바꿀 때는 숫자가 클수록 가까운지 작을수록 가까운지부터 확인해요.</aside>
 </section>

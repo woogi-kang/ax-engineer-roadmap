@@ -99,7 +99,7 @@ for k, roles in enumerate((["system", "user"], ["system", "user", "assistant", "
     h, _ = pills(1120, 330 + k * 140, roles, order=1 + k, fs=44, gap=14, labels=[{"system": "S", "user": "U", "assistant": "A"}[r] for r in roles])
     art.append(h)
 d.cover(["대화", "이어 가기"], ["주고받은 메시지를 쌓아서", "요청마다 함께 보내요"], art,
-        "오늘은 모델과 대화를 이어 가요. 오른쪽 그림에서 한 줄이 모델에 한 번 보내는 리스트예요. S는 system 규칙, U는 고객의 메시지, A는 모델의 답이에요. 아래로 갈수록 줄이 길어지죠. 모델 서버는 앞의 요청을 보관하지 않아서, 우리 코드가 지금까지의 메시지를 매번 함께 보내야 해요. 이 리스트를 쌓고, 읽는 토큰을 재고, 너무 길어지면 자르는 코드까지 만들어요.")
+        "오늘은 앞에서 한 말을 이어받아 답하는 챗봇을 만들어요. 오른쪽 그림의 한 줄은 모델에 한 번에 보내는 리스트예요. S는 system 규칙, U는 고객의 메시지, A는 모델의 답이에요. 아래로 갈수록 줄이 길어지죠. 모델 서버는 앞의 요청을 보관하지 않으니, 지금까지의 메시지를 우리가 매번 함께 보내야 해요. 메시지를 쌓는 코드를 만들고 읽는 토큰을 잰 다음, 리스트가 너무 길어지면 오래된 메시지를 빼는 코드까지 만들어요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -111,9 +111,9 @@ o.append(t1.html())
 o.append(t1.mark(1, 1, "지민이", Q))
 o.append(t1.mark(2, t1.find("저는 Qwen"), "저는 Qwen(通義千問)입니다.", ERR))
 o.append(caption(200 + t1.h + 50, "\"저는 지민이에요\"라고 인사한 다음 \"제 이름이 뭐였죠?\"라고 물었어요.", 3))
-d.save("forget", o, "상품 화면에 붙일 주문 도우미를 시험하려고 메시지 두 개를 차례로 보냈어요. 안녕하세요, 저는 지민이에요라고 인사하니 모델도 지민이라고 반갑게 답해요. 이어서 제 이름이 뭐였죠?라고 물었더니 저는 Qwen입니다라고 해요. 두 번째 요청에는 지민이라는 글자가 없어서, 모델 자신의 이름을 묻는 질문으로 읽은 거예요. 채팅 앱에서는 앞의 말을 잘 이어받는데 왜 여기서는 안 될까요? 답에 섞인 중국어와 이모지도 모델이 쓴 그대로예요." + RUNN, part=("p1", "들어가기"))
+d.save("forget", o, "상품 화면에 붙일 주문 도우미를 시험하려고 메시지 두 개를 차례로 보냈어요. 안녕하세요, 저는 지민이에요라고 인사하니 모델도 지민이라고 부르며 반갑게 답해요. 그런데 바로 다음에 제 이름이 뭐였죠?라고 물었더니 저는 Qwen입니다라고 해요. 두 번째 요청에는 지민이라는 글자가 없어서 모델이 자기 이름을 답한 거예요. 채팅 앱은 앞의 말을 잘 이어받는데 우리 코드에서는 왜 안 되는지 다음 장에서 볼게요. 답에 섞인 중국어와 이모지도 모델이 쓴 거예요." + RUNN, part=("p1", "들어가기"))
 
-o = d.page("forget_code", "1. 들어가기", "once()는 호출할 때마다 새 리스트를 보내요")
+o = d.page("forget_code", "1. 들어가기", "호출할 때마다 새 리스트를 보내는 once()")
 c = Code(96, 200, 1100, FORGET, title="forget.py", fs=22, sid="forget_code", path="~/llm-shop")
 o.append(c.html())
 o.append(c.mark(1, c.find('messages=[{"role"'), '[{"role": "user", "content": text}]', Q))
@@ -123,8 +123,8 @@ for k, txt in enumerate(("안녕하세요, 저는 지민이에요.", "제 이름
     o.append(f'<div{rise(2 + k)} style="position:absolute;left:1236px;top:{y + 44}px;width:588px;box-sizing:border-box;padding:18px 24px;border-radius:14px;background:#FFFFFF;border:3px solid {Q}">'
              + p(f"font-family:{MONO};font-size:22px;font-weight:700;color:{Q}", "user") + p(f"margin-top:6px;font-size:28px;color:{INK};white-space:nowrap", e(txt)) + '</div>')
 o.append(tag(1236, 230 + 300 + 44 + 170, "이 요청에는 지민이라는 글자가 없어요", ERR, 3))
-o.append(caption(200 + c.h + 40, "서버는 요청을 하나씩 따로 처리해요. 앞 요청의 내용은 다음 요청에 남지 않아요.", 4))
-d.save("forget_code", o, "forget.py의 once 함수에 이유가 있어요. 호출할 때마다 messages에 user 메시지 하나만 담은 새 리스트를 만들어 보내요. 오른쪽이 서버가 받은 두 요청이에요. 두 번째 요청에는 제 이름이 뭐였죠? 한 줄뿐이죠. 지민이라는 글자는 첫 요청에만 있었고, 서버는 요청과 요청 사이에 아무것도 저장해 두지 않아요. 2강에서 만든 ask 함수도 똑같이 매번 새 리스트를 보냈어요. 질문 하나로 끝나는 일이라면 이 방식으로 충분해요.")
+o.append(caption(200 + c.h + 40, "서버는 요청을 하나씩 따로 처리해서, 앞 요청에서 한 말을 다음 요청에 쓰지 않아요.", 4))
+d.save("forget_code", o, "이유는 forget.py의 once 함수에 있어요. 호출할 때마다 messages에 user 메시지 하나만 담은 새 리스트를 만들어 보내요. 오른쪽이 서버가 받은 두 요청이에요. 두 번째 요청에는 제 이름이 뭐였죠? 한 줄뿐이죠. 지민이라는 글자는 첫 요청에만 있었고, 서버는 앞의 요청을 저장해 두지 않아요. 2강에서 만든 ask 함수도 똑같이 매번 새 리스트를 보냈어요. 질문 하나로 끝나는 일이라면 이렇게 보내도 충분해요.")
 
 o = d.page("big", "1. 들어가기", "지금까지의 메시지를 리스트에 쌓아 매번 다시 보내요")
 ROWS = [["system", "user 1"], ["system", "user 1", "assistant 1", "user 2"], ["system", "user 1", "assistant 1", "user 2", "assistant 2", "user 3"]]
@@ -136,13 +136,13 @@ for k, roles in enumerate(ROWS):
     o.append(arrow(right + 20, y + 30, right + 110, y + 30, GRAY, 1 + k, 4, 14))
     o.append(p(f"position:absolute;left:{right + 126:.0f}px;top:{y + 5}px;font-family:{MONO};font-size:34px;line-height:1.45;font-weight:700;color:{A};white-space:nowrap", e(f"assistant {k + 1}"), fade(1 + k)))
 o.append(caption(800, "턴마다 리스트가 두 개씩 길어져요. 모델이 쓴 답도 assistant로 넣어서 다시 보내요.", 4))
-d.save("big", o, "고객의 메시지 하나와 그 답을 묶어 한 턴이라고 할게요. 1턴에는 system 규칙과 고객의 첫 메시지를 보내요. 모델이 답하면 우리 코드가 그 답을 assistant로 리스트에 넣어요. 2턴에는 규칙, 질문 1, 답 1, 질문 2를 함께 보내고, 3턴에는 모두 여섯 개를 보내요. 모델은 매번 리스트를 처음부터 읽어요. 앞의 메시지가 리스트에 있으면 그 내용을 보고 답할 수 있는 거죠. 2파트에서 이 리스트를 쌓는 코드를 만들어요.")
+d.save("big", o, "고객의 메시지 하나와 그 답을 묶어 한 턴이라고 할게요. 1턴에는 system 규칙과 고객의 첫 메시지를 보내요. 모델이 답하면 우리 코드가 그 답을 assistant로 리스트에 넣어요. 2턴에는 규칙, 질문 1, 답 1, 질문 2를 함께 보내고, 3턴에는 모두 여섯 개를 보내요. 모델은 매번 리스트를 처음부터 읽어요. 그래서 앞의 메시지가 리스트에 있어야 그 내용을 보고 답할 수 있어요. 2파트에서 이 리스트를 쌓는 코드를 만들어요.")
 
 # =====================================================================================================================
 # part 2: 세 역할
 # =====================================================================================================================
 TALK = CHAT[CHAT.index("def talk"):CHAT.index('\n\n\nif __name__')]
-o = d.page("talk", "2. 세 역할", "talk()는 고객의 메시지와 모델의 답을 모두 쌓아요")
+o = d.page("talk", "2. 세 역할", "고객의 메시지와 모델의 답을 모두 쌓는 talk()")
 c = Code(96, 200, 1728, TALK, title="chat.py", fs=26, sid="talk", path="~/llm-shop")
 o.append(c.html())
 o.append(c.lsp(1, c.find('history.append({"role": "user"'), 1))
@@ -154,9 +154,9 @@ o.append(c.mark(4, c.find('"role": "assistant"'), '"assistant"', A))
 o.append(c.tag(4, c.find('"role": "assistant"'), "받은 답을 그대로 넣어요", A))
 o.append(p(f"position:absolute;left:96px;top:{c.top + c.h + 20}px;width:1728px;font-size:28px;color:{GRAY}", "전체 코드는 README 실습 2번에 있어요. trim은 4파트에서 만들어요. 지금은 messages=history로 실행해요."))
 o.append(why("모델의 답까지 넣어야 다음 질문이 무엇을 가리키는지 알 수 있어요", 4))
-d.save("talk", o, "chat.py의 talk 함수를 위에서부터 볼게요. 먼저 고객의 메시지를 role user로 history에 넣어요. 그다음 history를 ollama.chat에 보내요. 화면에는 trim이 있는데 4파트에서 만드니까 지금은 history를 그대로 보낸다고 생각하면 돼요. 답이 오면 role assistant로 history에 넣어요. history는 함수 밖에서 만든 리스트예요. 파이썬 프로그래밍 9강에서 본 것처럼 함수 안에서 append하면 밖의 리스트도 바뀌어요. 그래서 talk를 다시 호출할 때 앞의 메시지가 모두 들어 있어요.", part=("p2", "세 역할"))
+d.save("talk", o, "chat.py의 talk 함수를 위에서부터 볼게요. 먼저 고객의 메시지를 role user로 history에 넣어요. 그다음 history를 ollama.chat에 보내요. 화면에 보이는 trim은 4파트에서 만드는 함수라서, 지금은 history를 그대로 보낸다고 생각하면 돼요. 답이 오면 role assistant로 history에 넣어요. history는 함수 밖에서 만든 리스트예요. 파이썬 프로그래밍 9강에서 본 것처럼 함수 안에서 append하면 밖의 리스트도 바뀌어요. 그래서 talk를 다시 호출해도 앞의 메시지가 모두 남아 있어요.", part=("p2", "세 역할"))
 
-o = d.page("chat_run", "2. 세 역할", "세 번째 질문에는 지민이라는 이름으로 답해요")
+o = d.page("chat_run", "2. 세 역할", "앞의 메시지도 함께 보내니 이름을 맞게 답해요")
 rows = [("cmd", "uv run chat.py")]
 for cu, an, tk in T2:
     rows += [("you", "고객: " + cu)] + [("ai", l) for l in an] + [("dim", f"[이번에 읽은 토큰 {tk}]")]
@@ -167,7 +167,7 @@ o.append(t.box(2, t.find("지민이예요"), "지민", lt(A)))
 for k in range(3):
     o.append(t.mark(3, t.find("[이번에 읽은 토큰", k), str(T2[k][2]), TOK))
 o.append(caption(200 + t.h + 40, "첫 메시지가 세 번째 요청에도 들어 있어서 이름을 답했어요.", 4))
-d.save("chat_run", o, "talk를 세 번 호출했어요. 주황이 고객의 메시지, 청록으로 표시한 것이 모델의 답이에요. 첫 턴에 지민이라고 말했고, 세 번째 턴에 이름을 묻자 지민이예요라고 답해요. 첫 메시지가 세 번째 요청에도 들어 있었기 때문이에요. 파란 숫자는 턴마다 읽은 토큰이고 109, 186, 254로 늘어요. 3파트에서 다시 볼게요. 꼭 쓰실 거예요라는 어색한 말도 세 번 모두 나왔어요. 모델의 답도 쌓여서 다음 요청에 들어가니, 첫 답의 말투가 뒤의 답까지 이어지기 쉬워요.")
+d.save("chat_run", o, "talk를 세 번 호출했어요. 주황은 고객의 메시지, 청록은 모델의 답이에요. 첫 턴에 지민이라고 말했고, 세 번째 턴에 이름을 묻자 지민이예요라고 답해요. 첫 메시지가 세 번째 요청에도 들어 있었기 때문이에요. 파란 숫자는 턴마다 읽은 토큰이고 109, 186, 254로 늘어요. 3파트에서 다시 볼게요. 꼭 쓰실 거예요라는 어색한 말은 세 답에 모두 나왔어요. 모델의 답도 다음 요청에 들어가기 때문에 첫 답의 말투가 뒤의 답까지 이어지기 쉬워요.")
 
 o = d.page("chat_wrong", "2. 세 역할", "같은 코드를 다시 실행하니 합계가 달라졌어요")
 ans_ = lambda T: [e(T[1][1][0].removeprefix("도우미: ")), e(" ".join(l.removeprefix("도우미: ").strip() for l in T[2][1]))]  # noqa: E731
@@ -175,7 +175,7 @@ rows_ = [["첫 번째 실행"] + ans_(T2), ["두 번째 실행"] + ans_(T10)]
 assert "9,500원" in rows_[0][1] and "5,000원" in rows_[1][1]
 o.append(table(96, 220, 1728, [("chat.py", 300), (e(T2[1][0]), 714), (e(T2[2][0]), 714)], rows_, fs=34, rowh=200, colors={(0, 1): GR, (1, 1): ERR}, attrs=STAGGER(1, 120)))
 o.append(caption(220 + table_h(rows_, 200) + 50, "맞는 합계는 4,500원 + 5,000원 = 9,500원이에요. 금액은 코드로 계산해요.", 2))
-d.save("chat_wrong", o, "chat.py를 고치지 않고 한 번 더 실행했어요. 이름은 두 번 모두 지민이라고 답했어요. 그런데 합계가 달라졌죠. 첫 번째는 9,500원으로 맞았고, 두 번째는 5,000원이라고 했어요. 스프링노트와 볼펜의 가격은 system 규칙에 적혀 있었고 temperature와 seed도 같았어요. 메시지를 쌓으면 앞의 내용을 읽을 수는 있지만 계산까지 맞는다는 보장은 없어요. 한 번 맞았다고 믿지 말고, 금액은 코드로 계산해요. 5강에서 모델에게는 상품과 개수만 받고 합계를 코드로 구해요.")
+d.save("chat_wrong", o, "chat.py를 고치지 않고 한 번 더 실행했어요. 이름은 두 번 모두 지민이라고 답했어요. 그런데 합계가 달라졌죠. 첫 번째는 9,500원으로 맞았고, 두 번째는 5,000원이라고 했어요. 스프링노트와 볼펜의 가격은 system 규칙에 적혀 있었고 temperature와 seed도 같았어요. 메시지를 쌓으면 앞의 내용을 보고 답하지만, 계산은 틀릴 수 있어요. 한 번 맞았다고 믿지 말고 금액은 코드로 계산해요. 5강에서 모델에게는 상품과 개수만 받고 합계를 코드로 구해요.")
 
 SYSLINE = 'SYSTEM = "' + CHAT.split('SYSTEM = "')[1].split('"\n')[0] + '"'
 o = d.page("system", "2. 세 역할", "system 규칙이 없으면 무엇을 파는 곳인지 몰라요")
@@ -219,7 +219,7 @@ o = d.page("window", "3. 쌓을수록 늘어나는 토큰", "4096토큰이 넘�
 o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:290px;width:1728px;height:160px;border-radius:16px;display:flex;flex-direction:row;overflow:hidden">'
          + "".join(f'<div style="width:{w}px;flex:none;height:100%;background:{bg};display:flex;align-items:center;justify-content:center"><p style="font-size:28px;font-weight:700;color:#FFFFFF;white-space:nowrap">{e(s)}</p></div>'
                    for s, w, bg in (("system", 184, SYS), ("user 1", 150, Q), ("assistant 1", 220, A), ("user 2", 150, Q), ("assistant 2", 220, A), ("…", 224, GRAY),
-                                    ("user 40", 180, Q), ("assistant 40", 220, A), ("user 41", 180, Q))) + '</div>')
+                                    ("user 60", 180, Q), ("assistant 60", 220, A), ("user 61", 180, Q))) + '</div>')
 # the window keeps the system rule (x 96..280) and the newest messages (x 800..1824); the oldest three (520px) fell out
 # (Ollama v0.40.25 server/routes.go truncateNativeChatMessages, checked 2026-12-22)
 o.append(outline(1, 90, 280, 196, 180, SET, width=6, r=18))
@@ -230,13 +230,13 @@ o.append(f'<div{rise(2)} style="position:absolute;left:280px;top:490px;width:520
 o.append(tag(834, 565, "메시지를 빼도 오류나 안내가 없어요", ERR, 2, size=34))
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:710px;width:1728px;box-sizing:border-box;padding:36px 36px;border-radius:16px;background:#FFFFFF;border:3px solid {SET}">'
          + p(f"font-size:32px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "창이 넘치기 전에 무엇을 보낼지 직접 정해요. 4파트의 trim()은 규칙과 최근 메시지만 보내요.") + '</div>')
-d.save("window", o, "1강에서 ollama ps의 CONTEXT 열에 4096이 나왔어요. 모델이 한 번에 읽을 수 있는 토큰 수이고, 그래픽 메모리가 큰 컴퓨터에서는 더 크게 열려요. 턴마다 70토큰쯤 늘어나니 수십 번 주고받으면 이 창을 넘어요. 그때 Ollama는 system 규칙과 마지막 메시지를 남기고 오래된 메시지부터 빼요. 오류나 안내가 나오지 않아서 모르고 지나치기 쉬워요. 이름과 첫 주문은 맨 앞에 있으니 가장 먼저 빠지죠. 그래서 창이 넘치기 전에 무엇을 보낼지 우리 코드로 정해요. 빼는 순서는 Ollama 0.40.25의 소스 코드에서 2026년 12월 22일에 확인했어요. 띠의 개수와 41번째 메시지는 설명하려고 그린 예예요.")
+d.save("window", o, "1강에서 ollama ps의 CONTEXT 열에 4096이 나왔어요. 모델이 한 번에 읽을 수 있는 토큰 수이고, 그래픽 메모리가 큰 컴퓨터에서는 더 크게 열려요. 턴마다 70토큰쯤 늘어나니 예순 번 가까이 주고받으면 이 창을 넘어요. 그때 Ollama는 system 규칙과 마지막 메시지를 남기고 오래된 메시지부터 빼요. 이름과 첫 주문은 대화의 맨 앞에 있으니 가장 먼저 빠지죠. 오류나 안내도 나오지 않아서, 챗봇이 이름을 모른다고 답해야 알게 돼요. 그래서 창이 넘치기 전에 무엇을 보낼지 우리 코드로 정해요. 그림에서 빠진 메시지 세 개와 61번째 메시지는 설명하려고 만든 예예요.")
 
 # =====================================================================================================================
 # part 4: 잘라 내기
 # =====================================================================================================================
 TRIM = CHAT[CHAT.index("KEEP = 6"):CHAT.index("\n\n\ndef talk")]
-o = d.page("trim", "4. 잘라 내기", "trim()은 시스템 규칙과 최근 KEEP개만 남겨요")
+o = d.page("trim", "4. 잘라 내기", "시스템 규칙과 최근 KEEP개만 남기는 trim()")
 c = Code(96, 200, 1728, TRIM, title="chat.py", fs=32, sid="trim", path="~/llm-shop")
 o.append(c.html())
 li = c.find("return [history[0]]")
@@ -253,7 +253,7 @@ o.append(h2)
 o.append(p(f"position:absolute;left:96px;top:{gy + 98}px;font-size:28px;font-weight:700;color:{SET};white-space:nowrap", "trim(history) · 규칙 1개 + 최근 6개", fade(3)))
 x_u1 = 96 + tw("system", 34) + 32 + 10
 o.append(f'<div{fade(3)} style="position:absolute;left:{x_u1:.0f}px;top:{gy + 27}px;width:{tw("user 1", 34) + 32:.0f}px;height:6px;background:{ERR};box-shadow:0 0 0 2px #FFFFFF;transform:rotate(-8deg)"></div>')
-d.save("trim", o, "trim은 리스트 두 개를 이어 붙여요. history[0]은 맨 앞의 시스템 규칙이에요. history[1:]은 규칙 뒤의 메시지들이고, 여기에 [-KEEP:]을 붙이면 끝에서 KEEP개만 남아요. 파이썬 프로그래밍 2강에서 배운 슬라이싱이에요. 아래는 메시지가 여덟 개일 때예요. 규칙은 그대로 두고 나머지 일곱 개 가운데 최근 여섯 개를 남기니 user 1이 빠져요. 규칙을 따로 떼어 붙이기 때문에 KEEP을 줄여도 규칙은 남아요. history에는 대화가 모두 그대로 있고 보내는 리스트만 짧아져요.", part=("p4", "잘라 내기"))
+d.save("trim", o, "trim은 리스트 두 개를 이어 붙여요. history[0]은 맨 앞의 시스템 규칙이에요. history[1:]은 규칙 뒤의 메시지들이고, 여기에 [-KEEP:]을 붙이면 끝에서 KEEP개만 남아요. 파이썬 프로그래밍 2강에서 배운 슬라이싱이에요. 아래는 메시지가 여덟 개일 때예요. 규칙은 그대로 두고 나머지 일곱 개 가운데 최근 여섯 개를 남기니 user 1이 빠져요. 규칙을 따로 떼어 붙이기 때문에 KEEP을 줄여도 규칙은 남아요. history에는 대화가 모두 남아 있고, 모델에 보내는 리스트만 짧아져요.", part=("p4", "잘라 내기"))
 
 o = d.page("keep2", "4. 잘라 내기", "KEEP을 2로 줄이면 이름이 든 첫 메시지가 빠져요")
 rows = [("cmd", "uv run chat.py   # KEEP = 2")]
@@ -267,7 +267,7 @@ o.append(p(f"position:absolute;left:96px;top:{gy + 5}px;font-size:30px;line-heig
 h, _ = pills(380, gy, ["system", "assistant 2", "user 3"], fs=30, order=2)
 o.append(h)
 o.append(tag(960, gy + 27, "이름과 첫 주문이 든 user 1이 빠졌어요", ERR, 3, size=30))
-d.save("keep2", o, "KEEP을 6에서 2로 바꿔 실행했어요. 세 번째 질문에 제 이름은 모르겠어요라고 답하죠. 아래가 3턴에 보낸 리스트예요. 규칙 뒤로 직전 답과 이번 질문만 남아서, 지민이에요가 든 첫 메시지가 빠졌어요. 스프링노트 두 개를 주문한 메시지는 2턴부터 빠져 있었고, 그때 합계도 볼펜 하나 값인 5,000원으로 나왔어요. KEEP은 고객이 앞의 내용을 얼마나 다시 꺼내는지 보고 정해요.")
+d.save("keep2", o, "KEEP을 6에서 2로 바꿔 실행했어요. 세 번째 질문에 제 이름은 모르겠어요라고 답하죠. 아래가 3턴에 보낸 리스트예요. 규칙 뒤로 직전 답과 이번 질문만 남아서, 지민이에요가 든 첫 메시지가 빠졌어요. 스프링노트 두 개를 주문한 메시지는 2턴부터 빠져 있었고, 그때 합계도 볼펜 하나 값인 5,000원으로 나왔어요. KEEP을 정하기 전에 고객이 몇 턴 전의 말까지 다시 꺼내는지 세어 봐요.")
 
 o = d.page("keep_cmp", "4. 잘라 내기", "124토큰을 줄인 대신 이름을 답하지 못해요")
 SC2 = 4.4
@@ -278,12 +278,12 @@ for k in range(3):
     o.append(bar(520, y + 72, T4[k][2] * SC2, 56, SET, 2, label_="KEEP 2", value=str(T4[k][2]), fs=28))
 o.append(tag(520 + T4[2][2] * SC2 + 110, 230 + 2 * 190 + 100, "이름을 답하지 못해요", ERR, 3))
 o.append(caption(820, f"3턴에서 {T2[2][2] - T4[2][2]}토큰이 줄었어요. 빠진 메시지 안에 이름이 있었어요.", 3))
-d.save("keep_cmp", o, "KEEP이 6일 때와 2일 때 읽은 토큰이에요. 1턴에는 자를 메시지가 없어서 둘 다 109예요. 3턴에는 254와 130으로 124토큰이 차이 나요. 그만큼 덜 읽었지만 고객의 이름은 답하지 못했어요. 주문 상담처럼 몇 번 주고받고 끝나는 대화는 넉넉히 남기고, 길게 이어지는 상담은 오래된 메시지를 빼거나 요약해요. 이름이나 주문 번호처럼 계속 필요한 값은 대화에서 찾지 말고 데이터베이스에서 읽어 규칙 뒤에 붙이면 잘려 나가지 않아요.")
+d.save("keep_cmp", o, "KEEP이 6일 때와 2일 때 읽은 토큰이에요. 1턴에는 자를 메시지가 없어서 둘 다 109예요. 3턴에는 254와 130으로 124토큰이 차이 나요. 그만큼 덜 읽었지만 고객의 이름은 답하지 못했어요. 주문 상담처럼 몇 번 주고받고 끝나는 대화는 메시지를 넉넉히 남기고, 길게 이어지는 상담은 오래된 메시지를 빼거나 요약해요. 이름이나 주문 번호처럼 계속 필요한 값은 데이터베이스에서 읽어 규칙 뒤에 붙여요. 그러면 오래된 메시지를 빼도 값이 남아요.")
 
 # =====================================================================================================================
 # part 5: 비교와 오류  (filled below from 140-05, 140-06)
 # =====================================================================================================================
-o = d.page("app", "5. 비교와 오류", "채팅 앱도 화면 뒤에서 대화 리스트를 다시 보내요")
+o = d.page("app", "5. 비교와 오류", "채팅 앱도 요청마다 대화 리스트를 다시 보내요")
 o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:210px;width:1000px;height:640px;box-sizing:border-box;border-radius:20px;background:#FFFFFF;border:2px solid {LINE};padding:28px">'
          + p(f"font-size:22px;font-weight:700;color:{GRAY}", "채팅 앱 화면")
          + "".join(f'<div style="margin-top:18px;display:flex;flex-direction:row;justify-content:{"flex-end" if who == "u" else "flex-start"}">'
@@ -296,7 +296,7 @@ for k, r in enumerate(["system", "user 1", "assistant 1", "user 2", "assistant 2
     h, _ = pills(1280, 285 + k * 95, [r], fs=34, order=2)
     o.append(h)
 o.append(caption(890, "화면에는 말풍선만 보이지만, 요청에는 규칙과 앞의 메시지가 함께 들어가요.", 3))
-d.save("app", o, "매일 쓰는 채팅 앱과 비교해 볼게요. 왼쪽 화면만 보면 모델이 대화를 모두 기억하는 것 같아요. 하지만 앱도 대개 오늘 만든 talk처럼 지금까지의 메시지를 모아 요청마다 함께 보내요. 화면에 보이지 않는 system 규칙도 맨 앞에 들어가요. 회사에서는 이 리스트를 변수에 두지 않고 대화 번호를 붙여 데이터베이스에 저장해요. 그래야 서버를 다시 켜도 대화가 남아요. 개인정보가 함께 쌓이니 며칠 보관할지도 정해야 하고요. 말풍선은 2파트에서 받은 답을 한 줄씩 옮겼어요.", part=("p5", "비교와 오류"))
+d.save("app", o, "매일 쓰는 채팅 앱과 비교해 볼게요. 왼쪽 화면만 보면 모델에 대화가 모두 저장된 것 같아요. 하지만 앱도 대개 오늘 만든 talk처럼 지금까지의 메시지를 모아 요청마다 함께 보내요. 화면에 보이지 않는 system 규칙도 맨 앞에 들어가요. 회사에서는 이 리스트를 변수에 두지 않고 대화 번호를 붙여 데이터베이스에 저장해요. 그래야 서버를 다시 켜도 대화가 남아요. 개인정보가 함께 쌓이니 며칠 보관할지도 정해야 하고요. 말풍선은 2파트에서 받은 답을 한 줄씩 옮겼어요.", part=("p5", "비교와 오류"))
 
 X5 = O("140-05").split("\n")
 o = d.page("e_role", "5. 비교와 오류", "role을 잘못 적으면 오류 없이 그 메시지가 빠져요")
@@ -315,7 +315,7 @@ by = ty + t.h + 50
 for k, (lab, n, col) in enumerate((("user로 보냄", X9["user로 보냄"], Q), ("bot으로 보냄", NB, ERR), ("system만 보냄", X9["system만 보냄"], SYS))):
     assert NB == X9["system만 보냄"]
     o.append(bar(420, by + k * 72, n * 11, 54, col, 3, label_=lab, value=f"{n}토큰", fs=30))
-d.save("e_role", o, f"role에 user 대신 bot이라고 적어 보냈어요. Ollama는 오류를 내지 않아요. 그런데 스프링노트 두 개를 주문했는데도 모델은 광고 문구 같은 글을 썼어요. 읽은 토큰에서 이유를 찾을 수 있어요. 같은 메시지를 user로 보내면 {X9['user로 보냄']}토큰인데, bot으로 보내면 {NB}토큰이에요. 시스템 규칙만 보냈을 때와 같은 수죠. 모르는 역할의 메시지가 모델에 전달되지 않은 거예요. role은 system, user, assistant 가운데 하나로 적고, 답이 이상하면 읽은 토큰도 함께 확인해요.")
+d.save("e_role", o, f"role에 user 대신 bot이라고 적어 보냈어요. Ollama는 오류를 내지 않아요. 그런데 스프링노트 두 개를 주문했는데도 모델은 광고 문구 같은 글을 썼어요. 이유는 읽은 토큰에서 찾았어요. 같은 메시지를 user로 보내면 {X9['user로 보냄']}토큰인데, bot으로 보내면 {NB}토큰이에요. 시스템 규칙만 보냈을 때와 같은 수죠. bot이라고 적은 메시지가 모델에 전달되지 않은 거예요. role은 system, user, assistant 가운데 하나로 적고, 답이 이상하면 읽은 토큰도 함께 확인해요.")
 
 T6 = turns(O("140-06"))
 sent6 = O("140-06").strip().split("\n")[-1]
@@ -333,7 +333,7 @@ o.append(t.html())
 o.append(t.box(2, t.find("14,000원"), "총 금액은 14,000원이에요.", ERR))
 o.append(t.tag(3, t.find("14,000원"), "스프링노트 하나와 볼펜 하나는 9,500원이에요", ERR, size=24))
 o.append(t.mark(4, len(t.rows) - 1, "system user user user", Q))
-d.save("e_noanswer", o, "talk에서 assistant를 쌓는 줄을 주석으로 막고, 맨 아래에 리스트의 역할을 출력하는 줄을 더해 실행했어요. 오류는 나지 않아요. 그런데 하나는 볼펜으로 바꾼다는 말을 추가 주문으로 계산해서 14,000원이라고 답했어요. 스프링노트 하나와 볼펜 하나는 9,500원이죠. 마지막 줄을 보면 system 뒤로 user만 세 번 이어져요. 고객이 앞의 답을 듣고 한 말인지 모델은 알 수 없어요. 대화가 이상할 때는 이렇게 보낸 역할을 한 줄로 출력해 보면 빠진 답을 바로 찾을 수 있어요.")
+d.save("e_noanswer", o, "talk에서 assistant를 쌓는 줄을 주석으로 막고, 맨 아래에 리스트의 역할을 출력하는 줄을 더해 실행했어요. 오류는 나지 않아요. 그런데 하나는 볼펜으로 바꾼다는 말을 추가 주문으로 계산해서 14,000원이라고 답했어요. 스프링노트 하나와 볼펜 하나는 9,500원이죠. 마지막 줄을 보면 system 뒤로 user만 세 번 이어져요. 첫 주문에 답한 기록이 없으니 모델은 두 메시지를 모두 새 주문으로 계산했어요. 대화가 이상할 때 보낸 역할을 한 줄로 출력해 보면 빠진 답을 바로 찾을 수 있어요.")
 
 # =====================================================================================================================
 # part 6: 실제 상황
@@ -349,7 +349,7 @@ o.append(t.mark(1, 0, "미니 스프링노트", Q))
 o.append(t.box(2, t.find("미니 스프링노트", 1), "미니 스프링노트", ERR))
 o.append(t.mark(3, t.find("4,000원"), "4,000원", A))
 o.append(caption(200 + t.h + 50, "규칙에 상품이 세 개뿐이라고 적어도 막지 못했어요. 파는 상품인지는 데이터베이스에서 확인해요.", 4))
-d.save("x_menu", o, "상품 목록에 없는 미니 스프링노트를 주문해 봤어요. system 규칙에 형광펜, 스프링노트, 볼펜뿐이라고 적었지만 모델은 없다고 답하지 않아요. 오히려 미니 스프링노트가 하루를 밝히는 첫걸음이라며 파는 상품처럼 말해요. 이 답을 본 고객은 주문이 된 줄 알겠죠. 이어서 형광펜으로 바꾸자 4,000원이라고 맞게 답했어요. 규칙을 적는 것만으로는 부족해요. 주문을 받기 전에 파는 상품인지, 재고가 있는지는 코드로 데이터베이스를 확인해야 해요.", part=("p6", "실제 상황"))
+d.save("x_menu", o, "상품 목록에 없는 미니 스프링노트를 주문해 봤어요. system 규칙에 형광펜, 스프링노트, 볼펜뿐이라고 적었지만 모델은 없다고 답하지 않아요. 오히려 미니 스프링노트가 하루를 밝히는 첫걸음이라며 파는 상품처럼 말해요. 이 답을 본 고객은 주문된 줄 알겠죠. 이어서 형광펜으로 바꾸자 4,000원이라고 맞게 답했어요. 규칙만 적어서는 막지 못하니, 주문을 받기 전에 파는 상품인지, 재고가 있는지 데이터베이스에서 확인해요.", part=("p6", "실제 상황"))
 
 X8 = O("140-08").split("\n")
 o = d.page("x_summary", "6. 실제 상황", "요약하면 토큰은 줄지만 답이 틀릴 수 있어요")
@@ -362,7 +362,7 @@ o.append(t.mark(3, t.find("읽은 토큰"), X8[3].split()[-1].strip("]"), TOK))
 gy = 200 + t.h + 60
 o.append(bar(400, gy, T2[2][2] * 4.8, 80, TOK, 4, label_="모두 보내기", value=str(T2[2][2]), fs=28))
 o.append(bar(400, gy + 105, int(X8[3].split()[-1].strip("]")) * 4.8, 80, TOK, 4, label_="요약 보내기", value=X8[3].split()[-1].strip("]"), fs=28))
-d.save("x_summary", o, f"대화가 길 때 쓰는 다른 방법을 시험해 봤어요. 앞의 두 턴을 모델에게 한 문장으로 요약하게 하고, 그 요약을 system 규칙 뒤에 붙여 보냈어요. 읽은 토큰이 {T2[2][2]}에서 {X8[3].split()[-1].strip(']')}로 줄었죠. 요약에는 이름과 주문, 합계가 모두 맞게 들어갔어요. 그런데 이름을 묻자 제 이름은 우리 문구라고 해요. 요약이 맞아도 그다음 답이 맞는지는 따로 확인해야 해요. 요약이 틀리면 뒤의 답도 모두 틀린 내용을 보고 나오니, 이름과 금액이 맞는지 먼저 검사하고요.")
+d.save("x_summary", o, f"대화가 길 때 쓰는 다른 방법을 시험해 봤어요. 앞의 두 턴을 모델에게 한 문장으로 요약하게 하고, 그 요약을 system 규칙 뒤에 붙여 보냈어요. 읽은 토큰이 {T2[2][2]}에서 {X8[3].split()[-1].strip(']')}로 줄었죠. 요약에는 이름과 주문, 합계가 모두 맞게 들어갔어요. 그런데 이름을 묻자 제 이름은 우리 문구라고 해요. 요약이 틀리면 뒤의 답도 틀린 내용을 보고 나오니 이름과 금액부터 검사해요. 이번처럼 요약이 맞아도 그다음 답이 맞는지는 따로 확인해야 하고요.")
 
 # =====================================================================================================================
 # wrap
@@ -372,14 +372,14 @@ d.trouble([[f'<span style="font-family:{SANS}">{r_[0]}</span>', *r_[1:]] for r_ 
            ["주문했는데 엉뚱한 글이 와요", "role에 bot처럼 없는 이름을 썼어요", "system, user, assistant 중 하나로 고쳐요"],
            ["규칙을 지키지 않고 답이 길어요", "시스템 규칙이 없거나 잘렸어요", "trim()이 history[0]을 남기는지 확인해요"],
            ["대화가 길수록 답이 늦어요", "쌓인 메시지를 모두 다시 읽어요", "KEEP을 정해 오래된 메시지를 빼요"]]],
-          "대화 코드의 실수는 오류 메시지가 없을 때가 많아서 증상으로 찾아요. 가장 먼저 할 일은 보낸 리스트의 role을 한 줄로 출력하는 거예요. user가 연달아 나오면 답을 쌓지 않은 거고, 모르는 이름이 있으면 그 메시지가 빠진 거예요. 그다음 읽은 토큰이 예상한 만큼 늘었는지 봐요.", fs=28, rowh=112)
+          "대화 코드를 잘못 써도 오류 메시지가 없을 때가 많아서 증상으로 찾아요. 먼저 보낸 리스트의 role을 한 줄로 출력해요. user가 연달아 나오면 답을 쌓지 않은 거고, 모르는 이름이 있으면 그 메시지가 빠진 거예요. 그다음 읽은 토큰이 예상한 만큼 늘었는지 봐요.", fs=28, rowh=112)
 d.recap([("대화 내내 지킬 규칙", "system", '{"role": "system", "content": SYSTEM}', SYS),
          ("고객의 메시지를 넣을 때", "user", 'history.append({"role": "user", ...})', Q),
          ("모델의 답을 받은 직후", "assistant", 'history.append({"role": "assistant", ...})', A),
          ("대화가 얼마나 길어졌는지 볼 때", "prompt_eval_count", "response.prompt_eval_count", TOK),
          ("오래된 메시지를 뺄 때", "trim(), KEEP", "[history[0]] + history[1:][-KEEP:]", SET)],
         "다음 강의에서는 요청 하나에 적는 글을 역할, 지시, 자료, 출력 형식의 네 부분으로 나눠 써요.",
-        "질문 하나로 끝나는 일이면 새 리스트를 보내면 되고, 이어지는 대화라면 오늘 만든 talk를 써요. 규칙은 system으로 맨 앞에 한 번, 고객의 메시지는 user, 받은 답은 assistant로 넣어요. 대화가 길어지는지는 prompt_eval_count로 확인하고, 길어지면 trim으로 규칙과 최근 메시지만 보내요. 이름, 주문 번호, 금액처럼 틀리면 안 되는 값은 데이터베이스와 코드에서 가져와요. 다음 강의에서는 한 번에 보내는 글을 어떻게 적을지 배워요.")
+        "질문 하나로 끝나는 일이면 새 리스트를 보내고, 이어지는 대화라면 오늘 만든 talk를 써요. 규칙은 system으로 맨 앞에 한 번, 고객의 메시지는 user, 받은 답은 assistant로 넣어요. prompt_eval_count로 대화가 얼마나 길어졌는지 보고, 길어지면 trim으로 규칙과 최근 메시지만 보내요. 이름, 주문 번호, 금액처럼 틀리면 안 되는 값은 데이터베이스와 코드에서 가져와요. 다음 강의에서는 한 번에 보내는 글을 어떻게 적을지 배워요.")
 d.cheatsheet("대화를 이어 가는 코드",
              ("세 역할", SYS, [("system", "대화 내내 지킬 규칙, 맨 앞에 한 번"), ("user", "고객이 보낸 메시지"), ("assistant", "모델이 쓴 답, 받은 그대로"),
                             ("history.append()", "메시지 하나를 리스트 끝에 추가"), ("messages=history", "쌓인 메시지를 모두 보내기"), ("없는 role 이름", "오류 없이 그 메시지가 빠져요")]),
@@ -391,4 +391,4 @@ PARTS = [("Lightbulb", Q, "들어가기", "forget", "big"), ("Chat", A, "세 역
          ("Settings", SET, "잘라 내기", "trim", "keep_cmp"), ("Warning", ERR, "비교와 오류", "app", "e_noanswer"), ("Star", A, "실제 상황", "x_menu", "x_summary")]
 WANT = ["cover", "toc", "forget", "forget_code", "big", "talk", "chat_run", "chat_wrong", "system", "tokens", "tokens_long", "window", "trim", "keep2", "keep_cmp",
         "app", "e_role", "e_noanswer", "x_menu", "x_summary", "trouble", "recap", "cheatsheet"]
-d.finish(WANT, PARTS, "1파트에서는 모델이 방금 들은 이름을 모르는 이유를 찾아요. 2파트에서 talk 함수로 메시지를 쌓고 system 규칙을 적고, 3파트에서 읽는 토큰이 얼마나 느는지 재요. 4파트에서는 trim으로 오래된 메시지를 빼요. 5파트는 채팅 앱과 비교하고 오류 없이 틀리는 실수 두 가지를 봐요. 6파트에서는 팔지 않는 상품을 주문받았을 때와 대화를 요약해 보냈을 때를 시험해요.")
+d.finish(WANT, PARTS, "1파트에서는 모델이 방금 들은 이름을 모르는 이유를 찾아요. 2파트에서 talk 함수로 메시지를 쌓고 system 규칙을 적고, 3파트에서 읽는 토큰이 얼마나 느는지 재요. 4파트에서는 trim으로 오래된 메시지를 빼요. 5파트에서는 채팅 앱과 비교하고, 오류 없이 답이 틀리는 실수 두 가지를 봐요. 6파트에서는 팔지 않는 상품을 주문받았을 때와 대화를 요약해 보냈을 때를 시험해요.")

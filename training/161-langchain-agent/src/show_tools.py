@@ -8,4 +8,4 @@ for t in [get_price, get_hours]:
     print("입력:", json.dumps(t.args, ensure_ascii=False))
     print()
 
-print("직접 불러 보기:", get_price.invoke({"product": "스프링노트"}))
+print("직접 호출해 보기:", get_price.invoke({"product": "스프링노트"}))

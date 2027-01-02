@@ -11,5 +11,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:1243px;top:879px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#FF8A80">← 이름은 같은데 파일이 다를 때</p>
 <div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:225px;top:955px;width:387px;height:28px;border-radius:6px;background:rgba(31,138,76,0.4);mix-blend-mode:screen"></div>
-<aside>check_pins.py는 배포하기 전에 실행해요. ollama.list가 설치된 모델 목록을 반환하고, digest의 앞 12글자가 ollama list에 나오는 ID예요. 설정한 이름의 모델이 없거나, 이름은 있는데 ID가 다르면 sys.exit(1)로 끝내요. 3강에서 평가가 실패했을 때와 같은 방법이에요. GitHub Actions나 배포 스크립트는 종료 코드가 0이 아니면 다음 단계로 넘어가지 않아요. 그래서 이 프로그램을 서비스를 켜는 명령보다 앞에 두면, 평가하지 않은 모델로 서비스가 시작되지 않아요.</aside>
+<aside>check_pins.py는 배포하기 전에 실행해요. ollama.list가 설치된 모델 목록을 반환하고, digest의 앞 12글자가 ollama list에 나오는 ID예요. 설정한 이름의 모델이 없거나, 이름은 있는데 ID가 다르면 sys.exit(1)로 끝내요. 3강에서 평가가 실패했을 때도 이렇게 끝냈어요. GitHub Actions나 배포 스크립트는 종료 코드가 0이 아니면 다음 단계로 넘어가지 않아요. 그래서 서비스를 켜는 명령보다 이 프로그램을 먼저 실행하면, 평가하지 않은 모델로 서비스가 시작되는 일을 막아요.</aside>
 </section>

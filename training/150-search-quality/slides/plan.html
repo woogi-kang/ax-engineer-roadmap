@@ -18,5 +18,5 @@
 <p data-build-in="fade order 5" style="position:absolute;left:1206px;top:360px;width:140px;text-align:center;font-size:22px;font-weight:700;color:#6A7180">4파트</p>
 <p data-build-in="fade order 5" style="position:absolute;left:1580px;top:360px;width:140px;text-align:center;font-size:22px;font-weight:700;color:#6A7180">5파트</p>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:780px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">네 단계는 따로 쓸 수 있어요. 질문에 따라 필요한 것만 골라요.</p>
-<aside>오늘 추가할 네 단계를 순서대로 놓았어요. 먼저 WHERE로 찾을 문서를 좁힐 수 있어요. 그다음 4강의 벡터 검색 옆에서 글자 검색을 하나 더 해서 후보를 두 번 받아요. rrf()는 두 결과를 순위로 섞어 하나로 만들어요. 마지막으로 rerank()가 후보를 하나씩 모델에게 보내 0점에서 3점까지 받고, 점수가 높은 3개를 남겨요. 상자 위의 회색 글씨는 그 단계를 배우는 파트예요. 네 단계를 항상 다 쓸 필요는 없어요. 단계마다 어떤 질문에서 효과가 있는지 보면서 골라 봐요.</aside>
+<aside>오늘 추가할 네 단계를 순서대로 놓았어요. 먼저 WHERE로 찾을 문서를 좁힐 수 있어요. 그다음 4강의 벡터 검색과 새로 만들 글자 검색으로 후보를 따로 찾아요. 두 결과는 rrf()에서 순위로 섞어 하나로 만들어요. 마지막으로 rerank()에서 후보를 하나씩 모델에게 보내 0점에서 3점까지 받고, 점수가 높은 3개를 남겨요. 상자 위의 회색 글씨는 그 단계를 배우는 파트예요. 네 단계를 항상 다 쓸 필요는 없어요. 단계마다 어떤 질문에 효과가 있는지 확인하고, 필요한 단계만 골라요.</aside>
 </section>

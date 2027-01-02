@@ -1,10 +1,10 @@
-"""160강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""160강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
-load.py로 lc_chunks 표를 만들어 둔 뒤 이 폴더에서 실행해요. 표는 읽기만 하고 바꾸지 않아요.
+load.py로 lc_chunks 테이블을 만들어 둔 뒤 이 폴더에서 실행해요. 테이블은 읽기만 하고 바꾸지 않아요.
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]" tools/gen_slides_extra.py
 
-결과는 tools/out/160-05.txt~160-11.txt에 저장돼요. 대화 모델은 부르지 않고 임베딩 모델만 불러요.
+결과는 tools/out/160-05.txt~160-11.txt에 저장돼요. 대화 모델은 호출하지 않고 임베딩 모델만 호출해요.
 """
 
 import re
@@ -36,7 +36,7 @@ def psql(sql):
     return (done.stdout + done.stderr).rstrip()
 
 
-# 05 표를 만들기 전에 저장소를 열 때 (없는 표 이름으로 열어 봐요)
+# 05 테이블을 만들기 전에 저장소를 열 때 (없는 테이블 이름으로 열어 봐요)
 save("160-05", last_line("from store import PGVectorStore, engine, embeddings\n"
                          "PGVectorStore.create_sync(engine=engine, table_name='lc_not_made', embedding_service=embeddings)"))
 
@@ -53,7 +53,7 @@ from store import open_store  # noqa: E402
 store = open_store()
 retriever = store.as_retriever(search_kwargs={"k": 3})
 
-# 08 리트리버의 종류와, 매뉴얼에 없는 질문에도 조각 세 개를 돌려주는 모습
+# 08 리트리버의 종류와, 매뉴얼에 없는 질문에도 조각 세 개를 반환하는 모습
 docs = retriever.invoke("선물 포장도 해 주나요?")
 lines = [f">>> type(retriever).__name__\n'{type(retriever).__name__}'", '>>> retriever.invoke("선물 포장도 해 주나요?")']
 lines += [f"Document {d.metadata['source']}#{d.metadata['no']}  {d.page_content[:24]}" for d in docs]
@@ -72,7 +72,7 @@ text = "\n".join(f'<doc id="{d.metadata["source"]}#{d.metadata["no"]}">\n{d.page
 filled = rag_chain.prompt.invoke({"docs": text, "question": question, "not_found": rag_chain.NOT_FOUND})
 save("160-10", filled.to_messages()[1].content)
 
-# 11 저장소만 InMemoryVectorStore로 바꿔서 같은 질문 (임베딩 모델만 불러요)
+# 11 저장소만 InMemoryVectorStore로 바꿔서 같은 질문 (임베딩 모델만 호출해요)
 from langchain_core.documents import Document  # noqa: E402
 from langchain_core.vectorstores import InMemoryVectorStore  # noqa: E402
 

@@ -1,10 +1,10 @@
-"""148강 README의 출력 칸을 실제로 실행해서 만들어요.
+"""148강 README에 넣을 출력을 실제로 실행해서 받아요.
 
 먼저 README 1번처럼 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요.
 
     uv run --with ollama --with "psycopg[binary]" --with pgvector tools/gen_responses.py
 
-연습용 데이터베이스 toydb를 새로 만들어 SQL 장면을 찍고, src/의 store.py, search.py, explain.py를 차례로 실행해요.
+연습용 데이터베이스 toydb를 새로 만들어 SQL 출력을 받고, src/의 store.py, search.py, explain.py를 차례로 실행해요.
 결과는 tools/out/148-NN.txt에만 저장해요.
 """
 

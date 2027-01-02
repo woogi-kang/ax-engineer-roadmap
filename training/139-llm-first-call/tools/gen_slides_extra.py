@@ -1,4 +1,4 @@
-"""139강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬서 그 결과를 덮지 않아요.
+"""139강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬서 그 결과를 덮지 않아요.
 
 Ollama 서버가 켜져 있고 qwen3:4b-instruct-2507-q4_K_M를 받아 둔 컴퓨터에서, 이 강의 폴더를 현재 위치로 두고 실행해요.
 
@@ -52,7 +52,7 @@ try:
     if todo("139-07"):
         save("139-07", run(["curl", "-s", "http://localhost:11434"]))
 
-    # 응답 통째로 찍기
+    # 응답을 통째로 출력하기
     variant("whole.py", "print(response.message.content)", "print(response)")
     if todo("139-08"):
         save("139-08", run([PY, "whole.py"]))

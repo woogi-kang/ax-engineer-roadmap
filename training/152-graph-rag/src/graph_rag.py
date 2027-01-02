@@ -83,7 +83,7 @@ def graph_answer(question: str, facts: list[str]) -> str:
 
 
 def compare(conn, question: str) -> None:
-    """같은 질문을 벡터 RAG와 그래프 RAG로 답해 나란히 찍어요."""
+    """같은 질문을 벡터 RAG와 그래프 RAG로 답해 나란히 출력해요."""
     print("질문:", question)
     print()
     result, problems = answer(conn, question)

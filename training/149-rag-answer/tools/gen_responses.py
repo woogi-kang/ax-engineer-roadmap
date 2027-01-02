@@ -1,6 +1,6 @@
 """149강 README의 출력을 실제로 실행해서 받아요.
 
-4강의 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요. chunks 표가 없으면 store.py부터 실행해요.
+4강의 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요. chunks 테이블이 없으면 store.py부터 실행해요.
 
     uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic tools/gen_responses.py
 

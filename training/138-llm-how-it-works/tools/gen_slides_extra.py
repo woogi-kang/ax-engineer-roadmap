@@ -1,4 +1,4 @@
-"""138강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬서, 다시 돌려도 Mac에서 받은 두 칸을 덮지 않아요.
+"""138강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬서, 다시 돌려도 Mac에서 받은 두 출력을 덮어쓰지 않아요.
 
     uv run --with ollama tools/gen_slides_extra.py
 

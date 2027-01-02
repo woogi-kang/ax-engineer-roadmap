@@ -29,10 +29,10 @@
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 기기 안에서 답하는 모델 | 3~5 | 답한 곳이 다른 두 화면, 내장 모델과 앱에 넣는 모델, 페이지가 움직이는 순서 |
+| 1 · 기기 안에서 답하는 모델 | 3~5 | 답한 곳이 다른 두 화면, 내장 모델과 앱에 넣는 모델, 페이지가 답할 곳을 고르는 순서 |
 | 2 · 내장 모델 확인하기 | 6~9 | 기능이 있는지 확인하기, `availability()`의 네 값, 언어 조건, `create()`와 `prompt()` |
 | 3 · 서버로 넘기기 | 10~14 | `server.py`, 서버 실행, 답할 곳 정하기, `response.ok`, 화면 안내 |
-| 4 · 기기마다 쓰는 도구 | 15~18 | 도구 여섯 개, Swift와 Kotlin 코드 읽기, 두 방법의 차이 |
+| 4 · 기기마다 쓰는 도구 | 15~18 | 도구 여섯 개, Swift와 Kotlin 코드 읽기, 내장 모델과 앱에 넣은 모델의 차이 |
 | 5 · 오류와 주의할 점 | 19~23 | 한국어 지원, 첫 다운로드, 모델 업데이트, 503, `Failed to fetch` |
 | 6 · 대비책 정하기 | 24~26 | 문의 분류, 일기 요약, 창고 태블릿 |
 | 정리 | 27~29 | 막힐 때 보는 표, 상황별 정리, 한 장 요약 |
@@ -43,11 +43,11 @@
 
 생활용품 쇼핑몰의 문의 페이지에 배송, 교환, 결제, 기타를 자동으로 고르는 기능을 넣으려고 해요. 모든 문의를 서버의 모델로 보내면 문의가 늘 때마다 서버도 늘려야 해요. 그래서 팀은 Chrome에 들어 있는 모델을 바로 호출하기로 했어요.
 
-그런데 고객이 쓰는 브라우저로 확인해 보니 그대로는 내보낼 수 없었어요. Firefox 162에는 `LanguageModel`이라는 기능이 없어서 `ReferenceError: LanguageModel is not defined`가 나고 분류가 멈춰요. 기능이 있는 Chromium 160에서도 한국어로 쓸 수 있는지 물으면 `unavailable`이라고 답해요. 고객이 어떤 기기로 들어올지 정할 수 없으니, 모델이 없는 경우까지 준비해야 해요.
+그런데 고객이 쓸 만한 브라우저로 열어 보니 이대로는 배포할 수 없었어요. Firefox 162에는 `LanguageModel`이라는 기능이 없어서 `ReferenceError: LanguageModel is not defined`가 나고 분류가 멈춰요. 기능이 있는 Chromium 160에서도 한국어로 쓸 수 있는지 확인하면 `unavailable`이 나와요. 고객이 어떤 기기로 들어올지 정할 수 없으니, 모델이 없는 경우까지 준비해야 해요.
 
 ### 배우는 내용 (5쪽)
 
-온디바이스 AI는 고객의 휴대폰, 컴퓨터, 브라우저 안에서 모델을 실행하는 방식이에요. 이번 페이지는 쓸 수 있는 모델이 있는지 먼저 확인하고, 없으면 우리 서버로 문의를 보내요. 모델을 쓸 수 없을 때 대신 하는 일을 대비책(fallback)이라고 해요.
+온디바이스 AI는 고객의 휴대폰, 컴퓨터, 브라우저 안에서 모델을 실행하는 방식이에요. 실습에서는 쓸 수 있는 모델이 있는지 먼저 확인하고, 없으면 우리 서버로 문의를 보내는 페이지를 실행해요. 모델을 쓸 수 없을 때 대신 하는 일을 대비책(fallback)이라고 해요.
 
 ```mermaid
 flowchart LR
@@ -57,66 +57,66 @@ flowchart LR
 
 ### 필요한 이유 (6, 14쪽)
 
-기기 안에서 답하면 문의 글이 서버로 가지 않고, 모델을 받은 뒤에는 인터넷이 끊겨도 쓸 수 있어요. 대신 쓸 수 있는 기기가 정해져 있어요. 세 브라우저에서 확인한 값으로 비교하면 이렇게 달라요.
+기기 안에서 답하면 문의 글이 서버로 가지 않고, 모델을 받은 뒤에는 인터넷이 끊겨도 쓸 수 있어요. 다만 모델이 없는 기기가 많아서, 확인하지 않고 호출하면 그 기기에서는 기능이 멈춰요. 아래는 세 브라우저에서 확인한 결과예요.
 
-| 브라우저 | `"LanguageModel" in window` | 확인하지 않고 호출하면 | 먼저 확인하는 이번 페이지 |
+| 브라우저 | 내장 모델 기능이 있는지 | 확인하지 않고 호출하면 | 먼저 확인하면 |
 | --- | --- | --- | --- |
-| Firefox 162 | `false` | 오류가 나고 멈춰요 | 서버가 답해요 |
-| Safari 엔진(WebKit 27.2) | `false` | 오류가 나고 멈춰요 | 서버가 답해요 |
-| Chromium 160, 한국어 | `true` | 기능은 있지만 한국어로는 쓸 수 없어요 | 서버가 답해요 |
+| Firefox 162 | 없어요 | 오류가 나고 멈춰요 | 서버가 답해요 |
+| Safari 엔진(WebKit 27.2) | 없어요 | 오류가 나고 멈춰요 | 서버가 답해요 |
+| Chromium 160, 한국어 | 있어요 | 기능은 있어도 한국어로는 쓸 수 없어요 | 서버가 답해요 |
 
 지금은 세 브라우저 모두 서버가 답해요. 나중에 Chrome이 한국어를 지원해서 `available`을 반환하면, 코드를 고치지 않아도 기기 안의 모델이 답해요.
 
 ### 내장 모델과 앱에 넣는 모델 (4, 15~18쪽)
 
-운영체제나 브라우저에 이미 들어 있는 모델을 내장 모델이라고 해요. 앱에 모델 파일을 넣지 않아도 되지만, 어떤 모델을 쓸지는 Apple이나 Google이 정해요. 모델 파일을 앱에 넣거나 처음 실행할 때 내려받게 하는 방법도 있어요. [3강](../186-compare-models)처럼 직접 비교해서 고른 모델을 쓸 수 있는 대신, 파일 크기와 라이선스, 업데이트를 우리가 관리해요.
+운영체제나 브라우저에 이미 들어 있는 모델을 내장 모델이라고 해요. 앱에 모델 파일을 넣지 않아도 되지만, 어떤 모델을 쓸지는 Apple이나 Google이 정해요. 모델 파일을 앱에 넣거나, 앱을 처음 실행할 때 내려받게 하는 방법도 있어요. 이때는 [3강](../186-compare-models)처럼 직접 비교해서 고른 모델을 쓸 수 있지만, 파일 크기와 라이선스, 업데이트를 우리가 관리해야 해요.
 
 | 도구 | 실행되는 곳 | 모델 | 알아 둘 점 |
 | --- | --- | --- | --- |
 | [Apple Foundation Models](https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel) | iOS, macOS 26 이상 | 내장 모델 | 사용자가 Apple Intelligence를 켜야 해요 |
-| [ML Kit GenAI](https://developers.google.com/ml-kit/genai) | Gemini Nano를 지원하는 Android | 내장 모델 | 보기에서 고르는 [Decisions API](https://developers.google.com/ml-kit/genai/decision/android)는 알파 버전이에요 |
+| [ML Kit GenAI](https://developers.google.com/ml-kit/genai) | Gemini Nano를 지원하는 Android | 내장 모델 | 보기에서 고르는 [Decisions API](https://developers.google.com/ml-kit/genai/decision/android)는 아직 시험 단계(알파)예요 |
 | [Chrome Prompt API](https://developer.chrome.com/docs/ai/prompt-api) | 데스크톱 Chrome 148 이상 | 내장 모델 | 지원하는 언어에 한국어가 없어요 |
 | [LiteRT-LM](https://developers.google.com/edge/litert-lm/overview) | Android, iOS, 웹, 데스크톱 | 직접 고른 모델 | 모델 파일을 앱과 함께 배포해요 |
 | [WebLLM](https://github.com/mlc-ai/web-llm) | WebGPU를 지원하는 브라우저 | 직접 고른 모델 | 처음 방문할 때 모델을 내려받아요 |
 | [Transformers.js](https://github.com/huggingface/transformers.js) | 브라우저 | 직접 고른 모델 | 처음 방문할 때 모델을 내려받아요 |
 
-2026년 12월 23일에 공식 문서에서 확인한 내용이에요. 지원 범위는 자주 바뀌니 도입하기 전에 다시 확인해요.
+WebGPU는 웹 페이지에서 그래픽 카드를 쓰게 해 주는 브라우저 기능이에요. 표는 2026년 12월 23일에 공식 문서를 보고 정리했어요. 지원 범위는 자주 바뀌니 도입하기 전에 다시 확인해요.
 
 ### 쓸 수 있는 모델인지 확인하기 (6~9, 19쪽)
 
-Chrome의 내장 모델은 `LanguageModel`이라는 이름으로 사용해요. 이름이 없는 브라우저도 있으니 `"LanguageModel" in window`부터 확인하고, 있으면 `availability()`로 상태를 물어요.
+Chrome의 내장 모델은 `LanguageModel`이라는 이름으로 사용해요. 이 기능이 없는 브라우저도 있으니 `"LanguageModel" in window`가 `true`인지부터 확인하고, `true`이면 `availability()`로 모델의 상태를 확인해요.
 
 | 반환값 | 뜻 | 페이지가 할 일 |
 | --- | --- | --- |
 | `available` | 지금 바로 쓸 수 있어요 | 기기 안의 모델로 답해요 |
-| `downloadable` | 모델을 먼저 내려받아야 해요 | 받기 버튼을 보여 주고 서버로 답해요 |
-| `downloading` | 모델을 내려받고 있어요 | 끝날 때까지 서버로 답해요 |
-| `unavailable` | 기기나 요청한 조건을 지원하지 않아요 | 서버로 답해요 |
+| `downloadable` | 모델을 먼저 내려받아야 해요 | 받기 버튼을 보여 주고, 그동안 서버가 답해요 |
+| `downloading` | 모델을 내려받고 있어요 | 다 받을 때까지 서버가 답해요 |
+| `unavailable` | 기기나 요청한 조건을 지원하지 않아요 | 서버가 답해요 |
 
-`availability()`에는 사용할 언어도 넘겨요. 같은 Chromium 160에서 언어를 적지 않으면 `downloadable`, 한국어를 적으면 `unavailable`이 나왔어요. 언어를 빠뜨리면 한국어에는 쓸 수 없는 모델을 고객에게 내려받게 해요. [Chrome 문서](https://developer.chrome.com/docs/ai/prompt-api)도 확인할 때와 모델을 쓸 때 같은 옵션을 넘기라고 해서, `app.js`에서는 `OPTIONS` 하나를 두 곳에서 함께 써요.
+`availability()`에는 사용할 언어도 넘겨요. 같은 Chromium 160에서 언어를 적지 않으면 `downloadable`, 한국어를 적으면 `unavailable`이 나왔어요. 언어를 빠뜨리고 확인하면 한국어에는 쓸 수 없는 모델을 고객이 내려받게 돼요. [Chrome 문서](https://developer.chrome.com/docs/ai/prompt-api)에서도 확인할 때와 모델을 쓸 때 같은 옵션을 넘기라고 해요. 그래서 `app.js`에서는 `OPTIONS` 하나를 두 곳에서 함께 써요.
 
 ### 서버로 보내고 화면에 알리기 (10~14쪽)
 
-`pickPlace()`는 `available`일 때만 기기를 고르고 나머지는 모두 서버로 보내요. 반대로 "`unavailable`이 아니면 기기"라고 쓰면 아직 모델을 받지 않은 `downloadable`에서도 기기로 보내요. 쓸 수 있는 값 하나만 적어 두면 나중에 새로운 상태가 생겨도 서버가 답해요.
+`pickPlace()`는 `available`일 때만 기기를 고르고 나머지는 모두 서버로 보내요. 반대로 "`unavailable`이 아니면 기기"라고 쓰면, 아직 모델을 받지 않은 `downloadable`에서도 문의를 기기로 보내서 바로 답을 받지 못해요. 쓸 수 있는 값 하나만 적어 두면 나중에 새로운 상태가 생겨도 서버가 답해요.
 
-화면에는 두 번 알려요. 분류하기를 누르기 전에는 문의가 어디로 갈지 적어서, 고객이 전화번호를 지우거나 보내지 않기로 정할 수 있게 해요. 답을 받은 뒤에는 실제로 답한 곳을 적어요. 기기의 모델과 서버의 모델은 서로 달라서, 답이 이상할 때 어느 모델을 확인해야 하는지 알아야 해요.
+화면에는 두 번 알려요. 분류하기를 누르기 전에는 문의가 어디로 갈지 적어서, 고객이 전화번호를 지우거나 보내지 않기로 정할 수 있게 해요. 답을 받은 뒤에는 실제로 답한 곳을 적어요. 기기와 서버에서 쓰는 모델이 서로 달라서, 답이 이상하다는 연락을 받으면 어느 모델이 답했는지부터 알아야 해요.
 
 ### 업데이트된 뒤에 달라지는 답 (21쪽)
 
-내장 모델은 운영체제나 브라우저가 업데이트될 때 함께 바뀌어요. Apple 문서는 지금까지의 모델을 운영체제 26.0~26.3, 26.4, 27.0에 들어 있는 세 가지로 나눠요. 우리 코드를 고치지 않아도 고객이 업데이트한 날부터 답이 달라질 수 있으니, 새 버전이 나오면 LLM API와 프롬프팅 6강의 평가셋을 다시 실행해서 맞힌 수를 비교해요.
+내장 모델은 우리가 앱을 고치지 않아도 바뀌어요. Apple의 모델은 운영체제를 업데이트할 때 바뀌는데, 지금까지 나온 세 가지가 운영체제 26.0~26.3, 26.4, 27.0에 하나씩 들어 있어요. Chrome은 시작할 때 새 모델이 나왔는지 확인해서 내려받아요. 그래서 고객의 모델이 바뀐 날부터 같은 문의에도 답이 달라질 수 있어요. 새 버전이 나오면 [LLM API와 프롬프팅 6강](../143-prompt-eval-injection)의 평가셋을 다시 실행해서 맞힌 수를 비교해요.
 
 ### 실무에서 쓰는 방식 (21~22쪽)
 
 | 연습 코드 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
 | --- | --- | --- | --- |
-| 내 컴퓨터 한 대에서 확인하기 | 고객이 많이 쓰는 기기에서 속도, 메모리, 맞힌 수를 재요 | 최신 휴대폰에서는 빠른데 오래된 휴대폰에서는 답이 늦어요 | 다른 컴퓨터의 Chrome에서 실습 5번의 값 비교하기 |
+| 내 컴퓨터 한 대에서 확인하기 | 고객이 많이 쓰는 기기에서 속도, 메모리, 맞힌 수를 재요 | 오래된 휴대폰에서 답이 늦게 나오는 것을 출시한 뒤에야 알아요 | 다른 컴퓨터의 Chrome에서 실습 5번의 값 비교하기 |
 | 답한 곳을 화면에만 적기 | 답한 곳과 브라우저, 운영체제 버전을 서버에도 기록해요 | 업데이트한 고객에게서만 틀린 답이 늘어도 원인을 찾지 못해요 | `navigator.userAgent`를 콘솔에서 확인하기 |
-| 누구나 보낼 수 있는 `/classify` | 글의 길이와 고객마다 보낼 수 있는 횟수를 제한해요 | 다른 사람이 주소를 알아내서 우리 서버의 모델을 계속 써요 | [LLM API와 프롬프팅 7강](../232-llm-call-failures)의 하루 한도 |
-| 화면에 나오는 "Ollama 서버가 꺼져 있어요" | 고객에게는 잠시 뒤 다시 눌러 달라고 안내하고, 원인은 서버 기록에 남겨요 | 고객은 무엇을 해야 할지 모르고, 내부에서 쓰는 도구 이름이 공개돼요 | `server.py`의 `detail`을 안내 문장으로 바꾸기 |
+| `/classify`에 횟수 제한 없이 요청받기 | 한 번에 보낼 수 있는 글의 길이와 고객마다 보낼 수 있는 횟수를 제한해요 | 주소를 알아낸 사람이 우리 서버의 모델을 계속 써요 | [LLM API와 프롬프팅 7강](../232-llm-call-failures)의 하루 한도 |
+| "Ollama 서버가 꺼져 있어요"를 화면에 그대로 보여 주기 | 화면에는 잠시 뒤 다시 눌러 달라고 적고, 원인은 서버 기록에 남겨요 | 고객은 무엇을 해야 할지 모르고, 내부 도구의 이름까지 보게 돼요 | `server.py`의 `detail`을 안내 문장으로 바꾸기 |
 
-- 기기마다 속도가 달라요. [LiteRT-LM 문서](https://developers.google.com/edge/litert-lm/overview)에 적힌 속도를 보면, 같은 Gemma4-E2B를 CPU로 실행해도 Samsung S26 Ultra는 1초에 47토큰, iPhone 17 Pro는 25토큰을 만들어요. Raspberry Pi 5는 8토큰이에요.
-- 내장 모델은 우리가 모르는 사이에 바뀌어요. [Chrome 문서](https://developer.chrome.com/docs/ai/understand-built-in-model-management)에 따르면 Chrome은 시작할 때 모델의 업데이트를 확인하고, 새 모델을 다 받으면 바로 바꿔요. 바꾸는 순간에 실행 중이던 요청은 실패할 수 있고, 자바스크립트로는 모델 버전을 알 수 없어요. 그래서 브라우저 버전을 대신 기록해요.
-- 업데이트 전후의 답을 비교해요. [Apple 문서](https://developer.apple.com/documentation/foundationmodels/updating-prompts-for-new-model-versions)는 이전 모델의 답을 기록해 두고 새 모델의 답과 비교하라고 안내해요. 프롬프트를 고쳐야 하면 운영체제 버전마다 다른 프롬프트를 쓸 수 있어요.
+- 같은 모델도 기기마다 속도가 달라요. [LiteRT-LM 문서](https://developers.google.com/edge/litert-lm/overview)에서 Gemma4-E2B를 CPU로 실행한 값을 보면, 1초에 Samsung S26 Ultra는 47토큰, iPhone 17 Pro는 25토큰, 소형 컴퓨터인 Raspberry Pi 5는 8토큰을 만들어요.
+- [Chrome 문서](https://developer.chrome.com/docs/ai/understand-built-in-model-management)에 따르면 새 모델을 다 받은 Chrome은 쓰던 모델을 바로 바꾸고, 그 순간에 실행 중이던 요청은 실패할 수 있어요. 자바스크립트로는 모델 버전을 알 수 없으니, 답한 날짜와 브라우저 버전을 대신 기록해요.
+- [Apple 문서](https://developer.apple.com/documentation/foundationmodels/updating-prompts-for-new-model-versions)에서는 이전 모델의 답을 기록해 두고 새 모델의 답과 비교하라고 안내해요. 새 모델에서만 답이 나빠졌다면 운영체제 버전마다 다른 프롬프트를 쓸 수 있어요.
 - 앱에 넣은 모델은 파일에도 버전을 붙이고 일부 기기부터 바꿔요. 새 모델이 더 많이 틀리면 이전 파일로 되돌려요. 배포 순서는 [LLM 운영 5강](../174-versioning-deploy)과 같아요.
 
 ### 장단점 (18쪽)
@@ -129,7 +129,7 @@ Chrome의 내장 모델은 `LanguageModel`이라는 이름으로 사용해요. �
 
 ### 선택 기준 (24~26쪽)
 
-- **문의 분류**: 서버를 대비책으로 둬요. 문의는 원래 상담원에게 보내는 글이라 서버로 보내도 괜찮아요. 다만 보내기 전에 화면에 알려요.
+- **문의 분류**: 서버를 대비책으로 둬요. 문의는 원래 상담원에게 보내는 글이라 서버로 보내도 괜찮아요. 다만 보내기 전에 화면에서 알려 줘요.
 - **일기 요약**: 일기를 밖으로 보내지 않겠다고 약속한 앱이라면 서버로 넘기지 않아요. 모델이 없는 기기에서는 요약 버튼을 숨겨요.
 - **인터넷이 자주 끊기는 창고의 태블릿**: 서버에 연결하지 못할 때가 많으니 고른 모델을 앱에 넣어요. 회사가 같은 제품을 사서 나눠 주면 한 대에서 시험한 결과를 나머지에도 쓸 수 있어요.
 - 모든 고객이 같은 모델의 답을 받아야 하거나 작은 모델로는 정확도가 부족하면 온디바이스 대신 서버의 모델만 써요.
@@ -195,7 +195,7 @@ Ollama에 연결하지 못하면 503과 이유를 응답으로 보내요. 503은
         raise HTTPException(status_code=503, detail="Ollama 서버가 꺼져 있어요")
 ```
 
-마지막 줄은 `static` 폴더의 파일을 보여 줘요. 페이지와 서버의 주소가 같아서 `app.js`에서는 `/classify`만 적어도 돼요.
+마지막 줄이 있어서 같은 서버에서 `static` 폴더의 페이지도 열려요. 페이지와 서버의 주소가 같으니 `app.js`에서는 `/classify`만 적어도 돼요.
 
 ```python
 app.mount("/", StaticFiles(directory="static", html=True))
@@ -211,15 +211,15 @@ app.mount("/", StaticFiles(directory="static", html=True))
 우리 서버에서 답했어요
 ```
 
-### 5. 브라우저에 모델 상태 물어보기 (6~8, 19쪽)
+### 5. 브라우저에서 모델 상태 확인하기 (6~8, 19쪽)
 
-개발자 도구의 콘솔에 한 줄씩 입력해요. 상태만 물어보는 코드라서 모델을 내려받지 않아요.
+개발자 도구의 콘솔에 한 줄씩 입력해요. 상태만 확인하는 코드라서 모델을 내려받지 않아요.
 
 ```javascript
 "LanguageModel" in window
 ```
 
-`false`가 나오면 이 브라우저에는 기능이 없으니 여기까지만 해요. `true`가 나오면 언어를 적지 않고 한 번, 한국어를 적고 한 번 물어요.
+`false`가 나오면 이 브라우저에는 기능이 없으니 여기까지만 해요. `true`가 나오면 언어를 적지 않고 한 번, 한국어를 적고 한 번 확인해요.
 
 ```javascript
 await LanguageModel.availability()
@@ -236,7 +236,7 @@ await LanguageModel.availability({
 
 ### 6. 가짜 모델로 화면 확인하기 (3, 20쪽)
 
-아직 한국어로 `available`이 나오는 브라우저를 구하기 어려워서, 화면이 바뀌는 순서는 가짜 모델로 확인해요. [fake-model.js](./src/fake-model.js)의 내용을 콘솔에 모두 붙여 넣고 분류하기를 눌러요. Chrome이 붙여 넣기를 막으면 안내를 읽고, 직접 내려받은 이 파일일 때만 허용해요.
+아직 한국어로 `available`이 나오는 브라우저를 구하기 어려워서, 화면이 바뀌는 순서는 가짜 모델로 확인해요. [fake-model.js](./src/fake-model.js)의 내용을 콘솔에 모두 붙여 넣고 분류하기를 눌러요. Chrome에서 붙여 넣기를 막는다는 안내가 나오면, 방금 내려받은 이 파일의 내용인지 확인하고 허용해요.
 
 ```
 내장 모델이 준비됐어요. 문의가 이 기기를 떠나지 않아요.
@@ -266,7 +266,7 @@ function pickPlace(status) {
 
 ### 8. 휴대폰 앱 코드 읽기 (16~17쪽)
 
-아이폰과 Mac 앱도 [apple.swift](./src/apple.swift)처럼 `model.availability`를 먼저 확인해요. 쓸 수 없으면 이유도 함께 알려 줘요. Apple Intelligence를 켜지 않은 Mac(macOS 26.6)에서 실행한 결과예요.
+아이폰과 Mac 앱도 [apple.swift](./src/apple.swift)처럼 `model.availability`를 먼저 확인해요. 쓸 수 없을 때는 이유도 함께 나와요. 아래는 Apple Intelligence를 켜지 않은 Mac(macOS 26.6)에서 실행했을 때의 출력이에요.
 
 ```
 지금은 쓸 수 없어요 appleIntelligenceNotEnabled
@@ -291,7 +291,7 @@ Android의 ML Kit에서는 `checkStatus()`로 확인해요. Decisions API는 질
 | --- | --- |
 | `uv run fastapi dev server.py` | 대비책 서버 실행하기 |
 | `"LanguageModel" in window` | 내장 모델 기능이 있는 브라우저인지 확인하기 |
-| `LanguageModel.availability(OPTIONS)` | 이 언어로 지금 쓸 수 있는지 물어보기 |
+| `LanguageModel.availability(OPTIONS)` | `OPTIONS`에 적은 언어로 지금 쓸 수 있는지 확인하기 |
 | `LanguageModel.create(OPTIONS)` | 세션 열기. 모델이 없으면 내려받기 시작하기 |
 | `session.prompt(text)` | 문의를 보내고 답 받기 |
 | `session.destroy()` | 다 쓴 세션을 닫고 메모리 비우기 |
@@ -301,7 +301,7 @@ Android의 ML Kit에서는 `checkStatus()`로 확인해요. Decisions API는 질
 | 메시지나 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `ReferenceError: LanguageModel is not defined` | 기능이 없는 브라우저에서 바로 사용했어요 | `"LanguageModel" in window`로 먼저 확인해요 |
-| 항상 `unavailable`이 나와요 | 기기 사양이 모자라거나 한국어를 지원하지 않아요 | 서버로 답해요 |
+| 항상 `unavailable`이 나와요 | 기기 사양이 모자라거나 한국어를 지원하지 않아요 | 서버가 대신 답하게 해요 |
 | `서버 오류 503. Ollama 서버가 꺼져 있어요` | FastAPI는 실행 중이고 Ollama는 꺼져 있어요 | macOS에서는 `brew services start ollama`를 실행하고, Windows에서는 Ollama 앱을 열어요 |
 | `Failed to fetch` | `index.html`을 더블클릭해서 열었거나 서버가 꺼져 있어요 | 서버를 실행하고 `http://127.0.0.1:8000`으로 들어가요 |
 | `Field required` | 보낸 JSON에 `text`가 없어요 | `{"text": "문의"}` 형식으로 보내요 |

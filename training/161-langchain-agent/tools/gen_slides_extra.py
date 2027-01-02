@@ -1,9 +1,9 @@
-"""161강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""161강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
     uv run --with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0 tools/gen_slides_extra.py
 
 쇼핑몰 서버는 MCPAdapter가 이 파일을 돌리는 파이썬으로 띄워요.
-결과는 tools/out/161-07.txt~161-12.txt에 저장돼요. 모델을 부르는 것은 11 한 번이고, 주문은 승인 전에 멈춰서
+결과는 tools/out/161-07.txt~161-12.txt에 저장돼요. 모델을 호출하는 것은 11 한 번이고, 주문은 승인 전에 멈춰서
 orders.json은 생기지 않아요.
 """
 
@@ -39,7 +39,7 @@ def save(case_id, text):
 
 save("161-12", f"{type(caught[0].message).__name__}: {caught[0].message}")
 
-# 07 @tool이 만든 객체의 종류, 함수처럼 부를 때
+# 07 @tool이 만든 객체의 종류, 함수처럼 호출할 때
 lines = [">>> type(get_price).__name__", f"'{type(get_price).__name__}'", '>>> get_price("스프링노트")']
 try:
     get_price("스프링노트")
@@ -61,7 +61,7 @@ async def main():
 
     model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
 
-    # 09 체크포인터 없이 이어 가려고 할 때 (모델은 부르지 않아요)
+    # 09 체크포인터 없이 이어 가려고 할 때 (모델은 호출하지 않아요)
     bare = create_agent(model, tools=tools, middleware=[HumanInTheLoopMiddleware(interrupt_on={"place_order": True})])
     try:
         await bare.ainvoke(Command(resume={"decisions": [{"type": "approve"}]}), {"configurable": {"thread_id": "t"}})
@@ -70,7 +70,7 @@ async def main():
         save("161-09", f"{type(err).__name__}: {str(err).splitlines()[0]}")
 
     # 10 HumanInTheLoopMiddleware의 interrupt_on을 도구 이름과 다르게 적었을 때 무엇을 묻는지
-    #    (모델은 부르지 않고, 미들웨어가 들고 있는 설정만 봐요)
+    #    (모델은 호출하지 않고, 미들웨어의 설정만 봐요)
     hitl = HumanInTheLoopMiddleware(interrupt_on={"place_order": True, "get_hours": False})
     save("161-10", json.dumps(hitl.interrupt_on, ensure_ascii=False, indent=2, default=str))
 

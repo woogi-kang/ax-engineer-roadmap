@@ -8,5 +8,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:104px;top:741px;width:1712px;height:58px;border-radius:6px;background:rgba(178,106,0,0.22);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:320px;top:340px;width:140px;height:23px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:104px;top:834px;width:1712px;height:58px;border-radius:6px;background:rgba(162,59,114,0.22);mix-blend-mode:screen"></div>
-<aside>네 번째 방식은 평가하고 고치기예요. 영어로는 evaluator-optimizer라고 해요. 먼저 답글을 쓰고 반복에 들어가요. rule_check는 문장 수와 '~습니다'처럼 코드로 셀 수 있는 규칙을 확인해요. 여기를 통과한 답글만 모델에게 보내서 사과와 고칠 점이 모두 있는지 평가하게 해요. 걸리면 지난 답글과 고칠 점을 붙여서 다시 쓰게 해요. 검사는 최대 세 번이고, 그래도 통과하지 못하면 사람에게 넘겨요. 마지막 검사 뒤에 다시 쓴 답글은 검사할 기회가 없으니, round_no가 3보다 작을 때만 다시 써요.</aside>
+<aside>네 번째 방식은 평가하고 고치기이고, 영어로는 evaluator-optimizer라고 해요. 먼저 답글을 쓰고 반복에 들어가요. 문장 수와 '~습니다'처럼 코드로 확인할 수 있는 규칙은 rule_check에서 먼저 검사해요. 여기를 통과한 답글만 모델에게 보내서 사과와 고칠 점이 모두 있는지 평가하게 해요. 걸리면 지난 답글과 고칠 점을 붙여서 다시 쓰게 해요. 검사는 최대 세 번이고, 그래도 통과하지 못하면 사람에게 넘겨요. 마지막 검사 뒤에 다시 쓴 답글은 검사할 기회가 없으니, round_no가 3보다 작을 때만 다시 써요.</aside>
 </section>

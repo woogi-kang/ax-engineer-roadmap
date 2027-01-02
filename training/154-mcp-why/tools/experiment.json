@@ -1,7 +1,7 @@
 {
   "page": 14,
   "name": "도구를 한 번 실행하면 JSON 몇 줄이 오갈까?",
-  "why": "spy.py는 서버에 연결하면서 제공하는 것을 묻고, 도구 목록을 받고, 도구를 실행해요. 요청 하나에 응답이 하나씩 와서 모두 여섯 줄이에요.",
+  "why": "spy.py를 실행하면 서버의 버전과 기능을 묻고, 도구 목록을 받고, 도구를 실행해요. 요청 세 개에 응답이 하나씩 와서 모두 여섯 줄이에요.",
   "labels": [
     "id",
     "method"
@@ -37,7 +37,7 @@
         "1~3",
         "요청 3줄 + 응답 3줄"
       ],
-      "요청과 응답은 같은 id로 짝을 지어요."
+      "id가 같은 요청과 응답이 한 쌍이에요."
     ]
   ],
   "ask": "spy.py가 도구 목록을 받고 get_price를 한 번 실행하는 동안, 클라이언트와 서버는 JSON을 몇 줄 주고받을까요?",
@@ -45,5 +45,5 @@
   "wrong": "2줄",
   "hint": "서버에 연결할 때, 목록을 받을 때, 도구를 실행할 때를 따로 세어 보세요.",
   "try": "_meta를 모두 뺀 tools/list 한 줄만 서버에 보내면 어떻게 될까요?",
-  "check": "서버가 옛 버전의 요청으로 읽고 \"Received request before initialization was complete\" 오류로 답해요. 옛 버전에서는 initialize로 연결한 다음에 다른 요청을 보내야 했어요."
+  "check": "서버가 옛 버전의 요청으로 읽고 \"Received request before initialization was complete\" 오류를 보내요. 옛 버전에서는 initialize로 연결한 다음에 다른 요청을 보내야 했어요."
 }

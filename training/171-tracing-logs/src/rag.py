@@ -15,7 +15,7 @@ class Answer(BaseModel):
 
 
 def build_prompt(question: str, rows: list[tuple]) -> str:
-    """찾은 조각마다 <doc id="파일#번호">로 감싸 자료 칸에 넣어요."""
+    """찾은 조각마다 <doc id="파일#번호">로 감싸 [자료]에 넣어요."""
     docs = ""
     for source, no, content, distance in rows:
         docs += f'<doc id="{source}#{no}">\n{content}\n</doc>\n'
@@ -50,7 +50,7 @@ def answer(conn, question: str) -> tuple[Answer, list[str]]:
 
 
 def check(result: Answer, given: list[str]) -> list[str]:
-    """모양은 스키마가 막아 줘요. 내용은 코드로 한 번 더 살펴요."""
+    """답의 형식은 스키마가 맞춰 줘요. 내용은 코드로 한 번 더 확인해요."""
     problems = []
     for source in result.sources:
         if source not in given:

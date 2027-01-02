@@ -16,5 +16,5 @@
 <p data-build-in="fade order 5" style="position:absolute;left:992px;top:250px;width:380px;text-align:center;font-size:24px;font-weight:700;color:#6A7180">4파트</p>
 <p data-build-in="fade order 5" style="position:absolute;left:1460px;top:250px;width:364px;text-align:center;font-size:24px;font-weight:700;color:#6A7180">5파트</p>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:800px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">저장소를 다른 것으로 바꿔도 리트리버 뒤의 코드는 그대로 써요.</p>
-<aside>왼쪽부터 순서대로 볼게요. PGVectorStore는 조각과 임베딩을 테이블에 저장하고, 뜻이 가까운 조각을 찾아요. 이렇게 글과 벡터를 함께 저장하는 객체를 벡터 저장소라고 해요. 리트리버는 질문을 받으면 조각 목록을 반환하는 객체예요. 체인은 2강의 프롬프트 템플릿과 모델을 이은 것이고, 이번에는 답과 출처를 Answer 객체로 받아요. 문서를 나누는 일은 LangChain에 맡기지 않고 RAG 3강의 chunks.py를 그대로 써요. 그래야 RAG 과목의 결과와 비교할 수 있어요.</aside>
+<aside>왼쪽부터 순서대로 볼게요. 먼저 조각과 임베딩을 PGVectorStore로 테이블에 저장해요. 이렇게 글과 벡터를 함께 저장하고 뜻이 가까운 글을 찾는 객체를 벡터 저장소라고 해요. 저장소로 리트리버를 만들면 질문만 넘겨도 가까운 조각을 받아요. 마지막의 체인은 2강처럼 프롬프트 템플릿과 모델을 이은 것이고, 이번에는 답과 출처를 Answer 객체로 받아요. 문서를 나누는 일은 LangChain에 맡기지 않고 RAG 3강의 chunks.py를 그대로 써요. 그래야 RAG 과목의 결과와 비교할 수 있어요.</aside>
 </section>

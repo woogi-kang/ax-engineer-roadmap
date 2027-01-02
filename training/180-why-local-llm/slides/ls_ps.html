@@ -7,5 +7,5 @@
 <div data-build-in="fade order 2" style="position:absolute;left:822px;top:628px;width:94px;height:35px;border-radius:6px;background:rgba(178,106,0,0.38);mix-blend-mode:screen"></div>
 <svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B8BEC9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="1485.9999999999998" y="626.6" width="263.2" height="36.8" rx="8"/></g></svg>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:727px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">5분 동안 질문하지 않으면 메모리에서 자동으로 내려가요. 디스크의 파일은 그대로 남아요.</p>
-<aside>ollama ls는 디스크에 받아 둔 모델을, ollama ps는 메모리에 올라와 있는 모델을 보여 줘요. 디스크의 파일은 2.5GB인데 메모리는 3.2GB를 쓰고 있어요. 더 큰 이유는 3강에서 계산해 봐요. ps의 맨 오른쪽 UNTIL은 모델이 메모리에서 내려가는 시각이에요. 기본값은 마지막으로 쓴 뒤 5분이에요. 바로 내리고 싶으면 ollama stop 뒤에 모델 이름을 적으면 돼요. SIZE와 CONTEXT는 컴퓨터마다 달라요.</aside>
+<aside>디스크에 받아 둔 모델은 ollama ls로, 메모리에 올라와 있는 모델은 ollama ps로 봐요. 디스크의 파일은 2.5GB인데 메모리는 3.2GB를 쓰고 있어요. 왜 더 쓰는지는 3강에서 계산해 봐요. ps의 맨 오른쪽 UNTIL에는 모델이 언제 메모리에서 내려가는지 나와요. 따로 정하지 않으면 마지막으로 질문한 뒤 5분이 지났을 때 내려가요. 바로 내리고 싶으면 ollama stop 뒤에 모델 이름을 적으면 돼요. CONTEXT는 모델이 한 번에 읽을 수 있는 글의 길이예요. SIZE와 CONTEXT는 컴퓨터마다 달라요.</aside>
 </section>

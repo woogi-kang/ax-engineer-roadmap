@@ -22,7 +22,7 @@ for row in LOG:
     print(f"입력 {row['input']}토큰, 입력 읽기 {row['prompt_seconds']:.2f}초, 전체 {row['seconds']:.1f}초  {row['label']}")
 
 # 클라우드 모델의 프롬프트 캐시: 처음에 앞부분을 캐시에 쓰고(조금 비싸요), 다음부터 싸게 읽어요.
-# 질문 부분은 캐시에 들어가지 않지만, 몇 토큰뿐이라 여기서는 입력 전체를 캐시로 셈해요.
+# 질문 부분은 캐시에 들어가지 않지만, 몇 토큰뿐이라 여기서는 입력 전체를 캐시로 계산해요.
 first, rest = LOG[0]["input"], sum(row["input"] for row in LOG[1:])
 price = PRICES["Sonnet 5.5"]
 plain = (first + rest) * price["input"] / 1_000_000

@@ -1,4 +1,4 @@
-"""164강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""164강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 LangSmith 계정은 쓰지 않아요. 모두 내 컴퓨터의 LocalTracer와 평가 함수로 받아요.
 
 이 폴더에서 실행해요.

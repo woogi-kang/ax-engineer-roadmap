@@ -32,7 +32,7 @@ CELLS = [
      CLS + '''order = Order.model_validate_json('{"items": [{"product": "스프링노트", "qty": 2}]}')
 print(order)
 print(order.items[0].qty * 4500)''', None, None),
-    ("r2b", "a", 7, 0, "받지 않는 값을 넣고 틀린 위치 찾기",
+    ("r2b", "a", 7, 0, "정한 형식과 다른 값을 넣고 틀린 위치 찾기",
      '''raw = '{"items": [{"product": "미니 스프링노트", "qty": 0}]}'
 try:
     Order.model_validate_json(raw)
@@ -99,7 +99,7 @@ except ValidationError as error:
 for name in ["items", "product", "qty", "option"]:
     print(name, "있어요" if f'"{{name}}"' in message else "없어요")''',
      ('{error}"  # 이 줄을 고쳐요', '{error}" + \'{"items": [{"product": "상품 이름", "qty": 1, "option": ""}]}\''),
-     "오류 내용만으로는 필드 이름을 알 수 없어요. 원하는 JSON을 짧은 예로 덧붙여 네 줄이 모두 \"있어요\"로 끝나게 고쳐 보세요."),
+     "오류 내용만으로는 필드 이름을 알 수 없어요. 원하는 JSON의 짧은 예시를 덧붙여 네 줄이 모두 \"있어요\"로 끝나게 고쳐 보세요."),
     ("r6a", "a", 17, 4, "검사를 통과한 빈 주문 찾기",
      f'''answers = {{"하이라이터 하나 주세요": '{{"items": []}}',
            "미니 스프링노트 세 개요": '{RAW9}'}}
@@ -113,7 +113,7 @@ for text, raw in answers.items():
      "두 답 모두 검사를 통과했어요. 품목이 없는 첫 번째 주문은 상담원에게 넘기도록 조건을 고쳐 보세요. 상품이 바뀐 두 번째 주문은 이 조건으로 찾지 못해요."),
     ("r6b", "b", 18, 4, "목록에 없는 상품 건너뛰기",
      '''PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000}
-items = [("스프링노트", 1), ("없음", 3)]  # 직접 만든 예예요
+items = [("스프링노트", 1), ("없음", 3)]  # 직접 적은 예시예요
 
 total = 0
 for product, qty in items:
@@ -171,6 +171,6 @@ for cid, chain, page, part, title, code, fix, diff in CELLS:
     if diff:
         cell["diff"] = diff
     out.append(cell)
-data = {"v": 1, "kind": "python", "source": "실습의 Item, Order 클래스와 미리 받아 둔 모델의 답으로 만들었어요. 모델은 호출하지 않아요.", "packages": ["pydantic"], "cells": out}
+data = {"v": 1, "kind": "python", "source": "실습의 Item, Order 클래스에 미리 받아 둔 모델의 답을 넣어 봐요. 모델은 호출하지 않아요.", "packages": ["pydantic"], "cells": out}
 (HERE.parent / "practice.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(out), "cells")

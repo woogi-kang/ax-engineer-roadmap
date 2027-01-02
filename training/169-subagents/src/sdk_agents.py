@@ -9,7 +9,7 @@ price_checker = AgentDefinition(
     description="main.py의 가격표(PRICES)와 products.md의 상품 목록 가격이 같은지 확인할 때 써요. 파일을 읽기만 해요.",
     prompt="당신은 가격 확인 담당이에요. main.py의 PRICES와 products.md의 표를 읽고, 가격이 다른 상품만 한 줄씩 적어요.",
     tools=["Read"],    # 이 에이전트는 읽기만 해요
-    model="inherit",   # 부른 쪽과 같은 모델
+    model="inherit",   # 메인과 같은 모델
 )
 
 options = ClaudeAgentOptions(

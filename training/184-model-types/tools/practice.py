@@ -98,7 +98,7 @@ for name in ["shop", "refund", "wrong"]:
     else:
         print(name, "사람이 다시 봐요")
 '''
-cell("r3", "r", 15, P4, "합계가 다를 때만 사람에게 넘기기", R3 % "!=", fix=R3 % "==", wrong=[R3 % "<="],
+cell("r3", "r", 15, P4, "합계가 다른 영수증만 사람에게 넘기기", R3 % "!=", fix=R3 % "==", wrong=[R3 % "<="],
      hint="지금은 합계가 맞는 영수증을 사람에게 넘기고, 틀린 영수증을 저장해요. 비교 연산자를 고쳐 보세요.")
 lines = [l.strip().split(" / ") for l in out("16").split("\n")]
 after = [{"name": n, "qty": int(q[:-1])} for n, q in lines[5:8]]
@@ -109,7 +109,7 @@ for item in items:
         print("수량을 확인해요:", item["name"], item["qty"])
 '''
 cell("n1", "n", 17, P5, "수량이 이상한 품목 찾기", N1 % "<", fix=N1 % ">", wrong=[N1 % "=="],
-     hint="프롬프트를 고친 뒤 점토 1개를 200개로 읽었어요. 수량이 20보다 큰 품목만 출력되게 고쳐 보세요. 20은 이 강의에서 정한 예예요.")
+     hint="프롬프트를 고친 뒤 점토 1개를 200개로 읽었어요. 수량이 20보다 큰 품목만 출력되게 고쳐 보세요. 20은 이 강의에서 정한 값이에요.")
 S1 = f'''
 names = {[l[0] for l in lines[1:4]]!r}
 for name in names:
@@ -118,5 +118,5 @@ for name in names:
     print(head, "/", qty)
 '''
 cell("n2", "s", 17, P5, "이름 끝의 수량을 코드로 나누기", S1 % "1", fix=S1 % "int(last)", wrong=[S1 % "len(last)"],
-     hint="모델은 `스프링노트 2`를 통째로 이름으로 읽고 수량을 1로 답했어요. `last`에는 이름의 마지막 낱말이 들어 있어요. 이 값을 정수로 바꿔 `qty`에 넣어 보세요.")
+     hint="모델은 `스프링노트 2`를 통째로 이름에 넣고 수량을 1로 답했어요. `last`에는 이름의 마지막 낱말이 들어 있어요. 이 값을 정수로 바꿔 `qty`에 넣어 보세요.")
 build(HERE, "tools/gen_responses.py로 qwen3.5:2b(Ollama 0.40.25)에서 받은 답(2027-01-02). 여기서는 모델을 실행하지 않아요", C)

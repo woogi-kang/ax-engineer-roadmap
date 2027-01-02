@@ -1,7 +1,7 @@
 {
  "page": 21,
  "name": "코사인용 인덱스를 만들고 직선 거리로 찾으면 인덱스를 쓸까요?",
- "why": "HNSW 인덱스는 만들 때 정한 거리로 찾을 때만 써요. `vector_cosine_ops`로 만들었다면 `<=>`로 찾아야 해요.",
+ "why": "HNSW 인덱스는 만들 때 거리 종류를 정하고, 그 거리로 찾을 때만 써요. `vector_cosine_ops`로 만들었다면 `<=>`로 찾아야 해요.",
  "labels": [
   "찾을 때 쓴 연산자",
   "EXPLAIN에 나온 방법"
@@ -21,7 +21,7 @@
     "<=>",
     "Index Scan using chunks_embedding_idx"
    ],
-   "만든 인덱스를 써요."
+   "모든 행을 읽는 방법을 꺼서, 만들어 둔 인덱스를 써요."
   ],
   [
    "enable_seqscan을 끈 뒤",
@@ -32,10 +32,10 @@
    "쓸 수 있는 인덱스가 없어서 꺼 둔 방법으로 모두 읽어요."
   ]
  ],
- "ask": "chunks 테이블에 `vector_cosine_ops`로 HNSW 인덱스를 만들고, 모든 행을 읽는 방법을 껐어요. `ORDER BY embedding <-> 질문 벡터`로 찾으면 EXPLAIN에 무엇이 나올까요?",
+ "ask": "chunks 테이블에 `vector_cosine_ops`로 HNSW 인덱스를 만들고, `SET enable_seqscan = off`로 모든 행을 읽는 방법을 껐어요. `ORDER BY embedding <-> 질문 벡터`로 찾으면 EXPLAIN에 무엇이 나올까요?",
  "answer": "Seq Scan (Disabled: true)",
  "wrong": "Index Scan",
  "hint": "`vector_cosine_ops`는 코사인 거리 `<=>`에 쓰는 인덱스예요. `<->`는 직선 거리예요.",
  "try": "설정을 바꾸지 않고 `<=>`로 찾으면, 18행뿐인 테이블에서 PostgreSQL이 인덱스를 쓸까요?",
- "check": "쓰지 않아요. Seq Scan으로 18행을 모두 읽고 Sort로 정렬해요. 모두 읽는 예상 비용이 1.22로 더 적기 때문이에요. 행이 많아지면 같은 SQL에서 인덱스를 써요."
+ "check": "쓰지 않아요. 18행은 모두 읽어도 예상 비용이 1.22뿐이라서, Seq Scan으로 모두 읽고 Sort로 정렬해요. 행이 많아지면 같은 SQL에서 인덱스를 써요."
 }

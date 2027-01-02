@@ -1,4 +1,4 @@
-"""162강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""162강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
 이 폴더에서 실행해요.
 
@@ -6,13 +6,13 @@
 
 결과는 tools/out/162-05.txt~162-15.txt에 저장돼요. 기존 162-01~04는 건드리지 않아요.
 
-- 162-05 4강 create_agent가 안에서 만든 그래프의 Mermaid 글자 (모델을 부르지 않아요)
-- 162-06 invoke가 돌려준 상태 딕셔너리 전체 (좋은 리뷰, 모델 1번)
-- 162-07 stream_mode="values"로 본 상태가 쌓이는 모습 (좋은 리뷰, 모델 1번)
-- 162-08 틀린 키 lable이 오류 없이 버려지는 장면 (모델 없이)
-- 162-09 고르는 함수가 add_conditional_edges 목록에 없는 이름을 돌려줄 때 (모델 없이)
+- 162-05 4강 create_agent가 안에서 만든 그래프의 Mermaid 문법 (모델을 호출하지 않아요)
+- 162-06 invoke로 받은 마지막 상태 전체 (좋은 리뷰, 모델 1번)
+- 162-07 stream_mode="values"로 실행해 단계마다 받은 상태 전체 (좋은 리뷰, 모델 1번)
+- 162-08 틀린 키 lable이 오류 없이 버려질 때 (모델 없이)
+- 162-09 고르는 함수가 add_conditional_edges 목록에 없는 이름을 반환할 때 (모델 없이)
 - 162-10 START에서 나가는 엣지가 없을 때 (모델 없이)
-- 162-11 체크포인터가 있는데 thread_id 없이 부를 때 (README 4절과 같은 대화 그래프, 모델 없이)
+- 162-11 체크포인터가 있는데 thread_id 없이 실행할 때 (README 4절과 같은 대화 그래프, 모델 없이)
 - 162-12 실제 상황: 문의를 분류해 담당 노드로 나누기 (모델 3번)
 - 162-13 실제 상황: chat-1의 상담 기록 전체 (모델 2번)
 - 162-14 stream_mode="updates"로 본 좋은 리뷰 (모델 1번, 162-07과 같은 입력)
@@ -40,7 +40,7 @@ model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, s
 
 
 def need(case_id: str) -> bool:
-    """이미 받은 출력은 다시 받지 않아요(모델을 부르는 칸이 느려서요)."""
+    """이미 받은 출력은 다시 받지 않아요(모델을 호출하는 출력은 오래 걸려서요)."""
     if (OUT / f"{case_id}.txt").exists():
         print("있어서 건너뛰어요", case_id)
         return False
@@ -54,7 +54,7 @@ def save(case_id: str, text: str) -> None:
 
 
 def last_line(error: Exception) -> str:
-    """터미널에 찍히는 오류의 마지막 부분이에요(오류 줄과 LangGraph가 붙인 메모 줄)."""
+    """터미널에 출력되는 오류의 마지막 부분이에요(오류 줄과 LangGraph가 붙인 메모 줄)."""
     return "".join(traceback.format_exception_only(type(error), error)).strip()
 
 

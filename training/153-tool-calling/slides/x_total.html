@@ -9,5 +9,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:416px;top:640px;width:122px;height:40px;border-radius:6px;background:rgba(31,138,76,0.38);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 3" style="position:absolute;left:804px;top:640px;width:104px;height:40px;border-radius:6px;background:rgba(31,138,76,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:741px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">합계는 코드가 계산했어요. 하지만 이 도구를 고를지는 모델이 정하니, 주문 금액은 서버에서 다시 계산해요.</p>
-<aside>앞에서는 두 개 가격을 모델이 직접 곱했어요. 이번에는 상품과 개수를 받아 합계를 계산하는 get_total을 TOOLS에 추가하고, 설명에 여러 개의 값을 물으면 이 도구를 쓰라고 적었어요. 모델은 get_total을 상품마다 한 번씩 요청했고, 답에 있는 13500원과 8000원은 모두 코드가 계산한 값이에요. 그래도 모델이 늘 이 도구를 고르는 것은 아니에요. 설명을 적어 둬도 get_price를 요청해서 직접 곱할 수 있어요. 주문을 저장할 때 내는 금액은 모델의 답을 쓰지 않고 서버 코드에서 계산해요. 3강의 주문 도구를 그렇게 만들어요.</aside>
+<aside>4파트에서는 두 개 가격을 모델이 직접 곱했어요. 여기서는 상품과 개수를 받아 합계를 계산하는 get_total을 TOOLS에 추가하고, 여러 개의 값을 물으면 이 도구를 쓰라고 설명에 적었어요. 모델은 get_total을 상품마다 한 번씩 요청했고, 답에 있는 13500원과 8000원은 모두 코드가 계산한 값이에요. 그래도 모델이 늘 이 도구를 고르는 것은 아니에요. 설명을 적어 둬도 get_price를 요청해서 직접 곱할 수 있어요. 그래서 주문을 저장할 때는 모델의 답에 있는 금액을 쓰지 않고 서버 코드에서 다시 계산해요. 3강의 주문 도구를 그렇게 만들어요.</aside>
 </section>

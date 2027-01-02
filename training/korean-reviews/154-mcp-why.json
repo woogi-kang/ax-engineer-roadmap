@@ -1,0 +1,42 @@
+{
+  "files": [
+    "training/154-mcp-why/README.md",
+    "training/154-mcp-why/practice.json",
+    "training/154-mcp-why/quiz.json",
+    "training/154-mcp-why/tools/gen.py",
+    "training/154-mcp-why/tools/experiment.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 802,
+  "fixed": 212,
+  "samples": [
+    {
+      "file": "training/154-mcp-why/README.md",
+      "before": "MCP(Model Context Protocol)는 AI 앱과 도구를 가진 프로그램이 메시지를 주고받는 규칙이에요.",
+      "after": "MCP(Model Context Protocol)는 AI 앱이 도구를 가진 프로그램과 메시지를 주고받을 때 따르는 규칙이에요."
+    },
+    {
+      "file": "training/154-mcp-why/README.md",
+      "before": "서버의 응답에 있는 `capabilities`는 이 셋 가운데 무엇을 물어볼 수 있는지 알려 줘요.",
+      "after": "클라이언트는 서버의 첫 응답에 있는 `capabilities`를 보고 셋 가운데 무엇을 요청할 수 있는지 알아요."
+    },
+    {
+      "file": "training/154-mcp-why/README.md",
+      "before": "SDK의 오류 글에서는 여기에 필요한 항목을 봉투(envelope)라고 불러요.",
+      "after": "SDK의 오류 메시지에 나오는 `envelope`(봉투)는 `_meta`에 적는 이 항목들을 가리켜요."
+    },
+    {
+      "file": "training/154-mcp-why/tools/gen.py",
+      "before": "client.py는 호스트와 클라이언트를 함께 맡아요.",
+      "after": "client.py가 호스트이고, 그 안에서 만든 Client가 클라이언트예요."
+    },
+    {
+      "file": "training/154-mcp-why/quiz.json",
+      "before": "나눠 가질 세션이 없어요.",
+      "after": "함께 쓸 세션이 없어요."
+    }
+  ],
+  "skipped": "예제 코드의 주석과 실행 결과, 브라우저에서 본 슬라이드 배치"
+}

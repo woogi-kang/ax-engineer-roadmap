@@ -14,5 +14,5 @@
 <div style="position:absolute;left:330px;top:782px;width:425px;height:60px;background:#0F7C86;border-radius:8px 0 0 8px"></div><div data-build-in="wipe order 3" style="position:absolute;left:755px;top:782px;width:408px;height:60px;background:#B26A00;border-radius:0 8px 8px 0"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1193.0px;top:788px;width:560px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;text-align:left;word-break:keep-all">계산 4.9GB, 실제 5.0GB</p>
 <p data-build-in="fade order 3" style="position:absolute;left:330px;top:874px;width:425px;font-size:28px;line-height:1.45;font-weight:700;color:#0F7C86;text-align:left;word-break:keep-all">가중치 2.5GB는 그대로</p>
-<aside>계산이 맞는지 모델을 실행해서 확인했어요. 같은 모델과 같은 컴퓨터에서 컨텍스트 길이만 바꿨어요. 4,096토큰이면 SIZE가 3.2GB, 16,384토큰이면 5.0GB예요. 계산한 값은 3.1GB와 4.9GB였으니 0.1GB쯤 차이가 나요. 아래 막대를 보면 청록색 가중치는 그대로이고 주황색 컨텍스트만 길어졌어요. ollama ps의 CONTEXT가 지금 쓰는 컨텍스트 길이예요. 메모리가 예상보다 크면 이 값부터 확인해요.</aside>
+<aside>계산이 맞는지 보려고 같은 컴퓨터에서 같은 모델을 컨텍스트 길이만 바꿔 두 번 실행했어요. 4,096토큰일 때는 SIZE가 3.2GB, 16,384토큰일 때는 5.0GB예요. 계산한 값은 3.1GB와 4.9GB였으니 0.1GB씩 차이가 나요. 아래 막대에서 청록색 가중치는 그대로이고 주황색 컨텍스트만 길어졌어요. 지금 쓰는 컨텍스트 길이는 ollama ps의 CONTEXT에 나와요. 메모리를 예상보다 많이 쓰면 이 값부터 확인해요.</aside>
 </section>

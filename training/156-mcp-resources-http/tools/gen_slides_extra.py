@@ -78,7 +78,7 @@ try:
     # 05: 없는 주문 리소스, 필수 인자 없는 프롬프트, tone을 채운 프롬프트 (stdio)
     save("156-05", clean(asyncio.run(stdio_errors(work)), work))
 
-    # 06: HTTP 서버를 켜면 찍히는 줄
+    # 06: HTTP 서버를 켜면 출력되는 줄
     first = start(work)
     time.sleep(4)
     # 07: 같은 포트에 하나 더 켜면

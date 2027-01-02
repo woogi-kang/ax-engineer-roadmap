@@ -43,7 +43,7 @@
    "page": 14,
    "title": "질문을 바꾸면 달라지는 파일",
    "part": "4. 낱말로 찾기",
-   "code": "# 바꿔 보기: 하나는 못 찾고, 하나는 엉뚱한 파일을 골라요\n# \"편의점 택배도 되나요?\"\n# \"주말은 몇 시까지 해요?\"\n# \"주말에는 몇 시에 닫아요?\"\nquestions = [\"생일인 달에 할인이 있나요?\", \"울릉도까지 배달되나요?\"]\n\ndef search(q):\n    words = q.replace(\"?\", \"\").split()\n    scores = []\n    for name, text in manual.items():  # 매뉴얼 여섯 파일\n        hit = [w for w in words if w in text]\n        scores.append((len(hit), name, hit))\n    return max(scores)\n\nfor q in questions:\n    count, name, hit = search(q)\n    print(\"질문:\", q)\n    print(f\"  {name} {hit}\" if count > 0 else \"  못 찾았어요\")",
+   "code": "# 바꿔 보기: 아래 세 질문을 questions에 넣어 봐요\n# 하나는 못 찾고, 하나는 엉뚱한 파일이 나와요\n# \"편의점 택배도 되나요?\"\n# \"주말은 몇 시까지 해요?\"\n# \"주말에는 몇 시에 닫아요?\"\nquestions = [\"생일인 달에 할인이 있나요?\", \"울릉도까지 배달되나요?\"]\n\ndef search(q):\n    words = q.replace(\"?\", \"\").split()\n    scores = []\n    for name, text in manual.items():  # 매뉴얼 여섯 파일\n        hit = [w for w in words if w in text]\n        scores.append((len(hit), name, hit))\n    return max(scores)\n\nfor q in questions:\n    count, name, hit = search(q)\n    print(\"질문:\", q)\n    print(f\"  {name} {hit}\" if count > 0 else \"  못 찾았어요\")",
    "expect": [
     "질문: 생일인 달에 할인이 있나요?",
     "  points.md ['달에']",
@@ -61,7 +61,7 @@
    "expect": [
     "뽑힌 파일: shipping.md"
    ],
-   "diff": "처음 코드는 파일을 찾지 못해요. 묻는 내용은 그대로 두고 q의 낱말만 바꿔서 shipping.md가 뽑히게 고쳐 보세요. 매뉴얼에는 울릉도가 어떤 말로 적혀 있었나요?"
+   "diff": "처음 코드는 파일을 찾지 못해요. 묻는 내용은 그대로 두고, q의 낱말을 매뉴얼에 적힌 말로 바꿔서 shipping.md가 뽑히게 해 보세요."
   },
   {
    "id": "r145e",
@@ -95,7 +95,7 @@
    "page": 21,
    "title": "표준 모듈과 겹치는 파일 이름 찾기",
    "part": "6. 비교와 오류",
-   "code": "# 바꿔 보기: queue, search, token, chunks 가운데\n# 겹치는 이름은 몇 개일까요? 먼저 예상하고 names에 넣어요\nimport sys\n\nnames = [\"keyword\", \"keyword_search\", \"common\", \"random\"]\n\nfor name in names:\n    # 파이썬에 들어 있는 모듈의 이름이 모두 있는 값이에요\n    same = name in sys.stdlib_module_names\n    print(f\"{name}.py\", \"겹쳐요\" if same else \"써도 돼요\")",
+   "code": "# 바꿔 보기: queue, search, token, chunks 가운데\n# 겹치는 이름은 몇 개일까요? 먼저 예상하고 names에 넣어요\nimport sys\n\nnames = [\"keyword\", \"keyword_search\", \"common\", \"random\"]\n\nfor name in names:\n    # 파이썬 표준 모듈의 이름이 모두 들어 있어요\n    same = name in sys.stdlib_module_names\n    print(f\"{name}.py\", \"겹쳐요\" if same else \"써도 돼요\")",
    "expect": [
     "keyword.py 겹쳐요",
     "keyword_search.py 써도 돼요",

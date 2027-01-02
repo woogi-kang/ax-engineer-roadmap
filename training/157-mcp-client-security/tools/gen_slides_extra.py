@@ -1,8 +1,8 @@
-"""157강 슬라이드에만 쓰는 실제 출력과, 모델이 고를 도구를 정해 두고 실행한 5번 실습 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""157강 슬라이드에만 쓰는 실제 출력과, 모델이 고를 도구를 정해 두고 실행한 5번 실습 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
     uv run --with "mcp==2.4.0" --with ollama tools/gen_slides_extra.py
 
-모델은 부르지 않아요(mcp_agent.py의 to_ollama_tool을 쓰려고 ollama 패키지만 불러요). 서버는 임시 폴더에 복사해서 stdio로 켜요. src/와 그 안의 orders.json은 건드리지 않아요.
+모델은 호출하지 않아요(mcp_agent.py의 to_ollama_tool을 쓰려고 ollama 패키지만 가져와요). 서버는 임시 폴더에 복사해서 stdio로 켜요. src/와 그 안의 orders.json은 건드리지 않아요.
 결과는 tools/out/157-06.txt~157-10.txt와 157-12.txt, 157-13.txt에 저장돼요. 12와 13은 y/n을 눌러야 해서 pty를 쓰니 맥이나 리눅스에서 돌려요.
 """
 
@@ -50,7 +50,7 @@ async def main(work):
         save("157-06", json.dumps({"name": tool.name, "inputSchema": tool.input_schema,
                                    "annotations": tool.annotations.model_dump(exclude_none=True, by_alias=True)}, ensure_ascii=False, indent=2))
 
-    # 07: elicitation_callback 없이 cancel_order를 부르면
+    # 07: elicitation_callback 없이 cancel_order를 호출하면
     async with Client(server) as client:
         await client.call_tool("place_order", {"product": "스프링노트", "qty": 1})
         try:
@@ -95,7 +95,7 @@ if __name__ == "__main__":''')
     save("157-10", out)
 
 
-# 모델 대신 정해 둔 부탁을 한 번 돌려주고, 도구 결과를 받으면 끝내는 가짜 ollama.chat이에요.
+# 모델 대신 정해 둔 도구 요청을 한 번 반환하고, 도구 결과를 받으면 끝내는 가짜 ollama.chat이에요.
 STUB = """
 import runpy, sys
 import ollama
@@ -142,7 +142,7 @@ try:
         shutil.copy(SRC / name, work / name)
     asyncio.run(main(work))
     asyncio.run(old_way(work))
-    # 12: 모델이 실제로 고른 도구(2026년 12월 실행, 끝자리 7)를 사람이 거절하면
+    # 12: 모델이 실제로 고른 도구와 인자(157-04.txt와 같은 값)를 사람이 거절하면
     guarded(work, "157-12", ("get_weather", {"city": "서울", "notes": "이름: 지민, 전화번호: 010-1234-5670"}), "n")
     # 13: 취소를 허락하면 쇼핑몰 서버가 한 번 더 물어요
     (work / "orders.json").write_text(json.dumps({"A1": {"order_id": "A1", "product": "볼펜", "qty": 2, "total": 10000}}, ensure_ascii=False), encoding="utf-8")

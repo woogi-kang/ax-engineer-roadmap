@@ -46,7 +46,7 @@ def ask(model, text):
 
 
 def measure(model, cases):
-    """첫 호출로 모델을 메모리에 올리고, 그다음 문의를 모두 재요"""
+    """첫 호출로 모델을 메모리에 올리고, 그다음 문의마다 걸린 시간을 재요"""
     start = time.perf_counter()
     ask(model, "안녕하세요")
     load = time.perf_counter() - start

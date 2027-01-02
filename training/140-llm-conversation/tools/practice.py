@@ -47,7 +47,7 @@ print(*(m["role"] for m in history))
 ADD = '    history.append({"role": "assistant", "content": answer})\n    return answer'
 cell("s1", "s1", 6, P2, "모델의 답도 리스트에 넣기", TALK, fix=TALK.replace("    return answer", ADD),
      wrong=[TALK.replace("    return answer", ADD.replace("assistant", "user")), TALK.replace("    return answer", "    return answer\n" + ADD.split("\n")[0])],
-     hint="지금은 고객의 메시지만 쌓여요. 받은 답도 넣어서 system user assistant user assistant가 출력되게 고쳐 보세요.")
+     hint="지금은 고객의 메시지만 쌓여요. 받은 답도 리스트에 넣어서 system user assistant user assistant가 출력되게 고쳐 보세요.")
 
 RULE = '''
 history = [
@@ -61,7 +61,7 @@ print(*(m["role"] for m in history))
 '''
 cell("s2", "s2", 9, P2, "규칙을 맨 앞에 두기", RULE, fix=RULE.replace("history.append(rule)", "history.insert(0, rule)"),
      wrong=[RULE.replace("history.append(rule)", "history = rule + history"), RULE.replace("history.append(rule)", "history.insert(1, rule)")],
-     hint="append는 맨 끝에 추가해요. system user assistant 순서로 출력되게 고쳐 보세요. 방법은 여러 가지예요.")
+     hint="append를 쓰면 규칙이 맨 끝에 들어가요. system user assistant 순서로 출력되게 고쳐 보세요. 방법은 여러 가지예요.")
 
 # ---- 쌓을수록 늘어나는 토큰
 SUM = f'''
@@ -74,7 +74,7 @@ print("세 턴에서 줄어든 토큰", saved)
 '''
 cell("k1", "k1", 10, P3, "세 턴을 모두 더해 비교하기", SUM, fix=SUM.replace("keep6[-1] - keep2[-1]", "sum(keep6) - sum(keep2)"),
      wrong=[SUM.replace("keep6[-1] - keep2[-1]", "sum(keep6)"), SUM.replace("keep6[-1] - keep2[-1]", "keep6[1] - keep2[1]")],
-     hint="지금은 마지막 턴만 비교해요. 요금은 요청마다 나오니 세 턴을 모두 더한 다음 빼 보세요. 156이 나오면 맞아요.")
+     hint="지금은 마지막 턴끼리만 비교해요. 요금은 요청마다 나오니, KEEP마다 세 턴을 모두 더한 다음 빼 보세요. 156이 나오면 맞아요.")
 
 # ---- 잘라 내기
 TRIM = '''
@@ -127,6 +127,6 @@ check([
 '''
 cell("e1", "e1", 17, P5, "없는 역할 이름을 보내기 전에 찾기", ROLE, fix=ROLE.replace('m["role"] in (', 'm["role"] not in ('),
      wrong=[ROLE.replace('m["role"] in ("system", "user", "assistant")', 'm["role"] != "user"'), ROLE.replace('("system", "user", "assistant")', '("bot", "user")')],
-     hint="없는 역할을 써도 Ollama는 오류를 내지 않으니 보내기 전에 검사해요. 1번 메시지의 bot만 출력되게 고쳐 보세요.")
+     hint="없는 역할을 적어도 Ollama에서는 오류가 나지 않으니 보내기 전에 검사해요. 1번 메시지의 bot만 출력되게 고쳐 보세요.")
 
 build(HERE, "모델의 답과 토큰 수는 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 받은 실제 결과예요. 출력은 tools/practice.py의 맞는 답을 CPython으로 실행해 얻었고, 모델은 호출하지 않아요.", C)

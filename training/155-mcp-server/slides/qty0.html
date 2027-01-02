@@ -5,6 +5,6 @@
 <div data-build-in="fade order 1" style="position:absolute;left:1284px;top:302px;width:77px;height:28px;border-radius:6px;background:rgba(178,106,0,0.38);mix-blend-mode:screen"></div>
 <svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#FF8A80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="366.4" y="542.0" width="583.5999999999999" height="30.5" rx="8"/></g></svg>
 <div data-build-in="fade order 3" style="position:absolute;left:378px;top:750px;width:381px;height:28px;border-radius:6px;background:rgba(106,113,128,0.38);mix-blend-mode:screen"></div>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:874px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">place_order가 실행되지 않아서, 0개짜리 주문은 orders.json에 저장되지 않아요.</p>
-<aside>이번에는 스프링노트를 0개 주문했어요. Field에 1 이상이라고 적었으니, 서버는 place_order를 실행하기 전에 인자를 검사하고 1보다 크거나 같아야 한다는 오류를 보냈어요. 오류의 글은 LLM API와 프롬프팅 5강에서 본 Pydantic의 메시지예요. 함수가 실행되지 않았으니 0원짜리 주문이 파일에 남지도 않아요. 함수 안에서 if로 검사해도 되지만, 타입에 적어 두면 모델이 읽는 스키마에도 범위가 나와서 처음부터 맞는 값을 보낼 수 있어요.</aside>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:874px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">place_order가 실행되지 않아서 orders.json에도 저장되지 않아요.</p>
+<aside>이번에는 스프링노트를 0개 주문했어요. Field에 1 이상이라고 적었으니, 서버는 place_order를 실행하기 전에 인자를 검사하고 1보다 크거나 같아야 한다는 오류를 보냈어요. LLM API와 프롬프팅 5강에서 본 Pydantic의 오류 메시지예요. 함수가 실행되지 않았으니 0원짜리 주문이 파일에 남지도 않아요. 함수 안에서 if로 검사해도 되지만, 타입에 적으면 모델이 읽는 스키마에도 범위가 들어가요. 그러면 모델이 처음부터 맞는 값을 보낼 가능성이 커져요.</aside>
 </section>

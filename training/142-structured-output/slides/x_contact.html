@@ -11,5 +11,5 @@
 <div data-build-in="fade order 4" style="position:absolute;left:1236px;top:553px;width:236px;height:35px;border-radius:6px;background:rgba(31,138,76,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:921px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">전화번호처럼 그대로 옮겨야 하는 값은 원문에 있는지 코드로 확인해요.</p>
 <p style="position:absolute;left:96px;top:981px;width:1728px;font-size:28px;color:#6A7180">전체 코드는 src/contact.py에 있어요.</p>
-<aside>주문이 아닌 글도 같은 방법으로 처리해요. 상품을 찾으러 오겠다는 메시지에서 이름, 전화번호, 찾으러 오는 때를 뽑아 Contact 객체로 만들었어요. 전화번호가 틀리면 연락할 수 없으니, 뽑은 번호가 고객의 메시지에 그대로 있는지 in으로 확인해요. 모델이 숫자를 바꿨거나 하이픈을 뺐으면 다르다고 나와요. 앞에 contact.phone을 한 번 더 쓴 이유는 빈 문자열 때문이에요. 파이썬에서 빈 문자열은 어떤 글에도 들어 있는 것으로 계산돼서, 번호가 비었는지 먼저 확인해야 해요. 고객의 이름과 전화번호는 개인정보이니, 클라우드 모델에 보낼 때는 회사의 규정을 먼저 확인해요.</aside>
+<aside>주문이 아닌 글도 같은 방법으로 처리해요. 상품을 찾으러 오겠다는 메시지에서 이름, 전화번호, 찾으러 오는 때를 뽑아 Contact 객체로 만들었어요. 전화번호가 틀리면 연락할 수 없으니, 뽑은 번호가 고객의 메시지에 그대로 있는지 in으로 확인해요. 모델이 숫자를 바꿨거나 하이픈을 뺐으면 다르다고 나와요. 앞에 contact.phone을 한 번 더 쓴 이유는 빈 문자열 때문이에요. 번호가 없는 메시지를 보냈더니 phone에 빈 문자열이 왔는데, 파이썬에서는 빈 문자열이 어떤 글에나 들어 있다고 나와요. 그래서 번호가 비었는지 먼저 확인해요. 고객의 이름과 전화번호는 개인정보이니, 클라우드 모델에 보내기 전에 회사의 규정을 확인해요.</aside>
 </section>

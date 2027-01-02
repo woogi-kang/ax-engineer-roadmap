@@ -113,8 +113,8 @@ for (const c of cases.filter((c) => c.before !== c.after)) {
 CELLS = [
     ("a1", 6, P2, "내장 모델 기능이 있는지 확인하기", HAS, None, None),
     ("a2", 8, P2, "언어를 적고 다시 확인하기", LANGS, None, None),
-    ("b1", 12, P3, "쓸 수 없는 상태를 서버로 보내기", PICK.replace("OP", '!== "unavailable" ? "device" : "server"'), PICK.replace("OP", '=== "available" ? "device" : "server"'),
-     "지금은 모델이 없는 none과 downloadable에서도 device가 나와요. available일 때만 device가 나오도록 조건을 고쳐 보세요."),
+    ("b1", 12, P3, "모델이 준비되지 않았으면 서버로 보내기", PICK.replace("OP", '!== "unavailable" ? "device" : "server"'), PICK.replace("OP", '=== "available" ? "device" : "server"'),
+     "지금은 모델이 아직 없는 none, downloadable, downloading에서도 device가 나와요. available일 때만 device가 나오도록 조건을 고쳐 보세요."),
     ("b2", 14, P3, "처음 보는 상태에도 안내하기", FALLBACK.replace("FIX", ""), FALLBACK.replace("FIX", ' ?? "우리 서버로 보내요"'),
      "마지막 줄에 undefined가 나와요. MESSAGES에 없는 상태면 '우리 서버로 보내요'가 나오도록 ??를 써서 고쳐 보세요."),
     ("b3", 13, P3, "503 응답을 오류로 처리하기", OKCODE.replace("CHECK", ""), OKCODE.replace("CHECK", "\n  if (!response.ok) throw new Error(`서버 오류 ${response.status}. ${data.detail}`);"),

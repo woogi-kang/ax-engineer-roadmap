@@ -9,5 +9,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:719px;top:778px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#7EE787">← 바꿀 값만 반환해요</p>
 <div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:882px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">review를 반환하지 않아도 상태에 그대로 남아요. 반환한 키만 바뀌어요.</p>
-<aside>리뷰를 분류하는 노드예요. 노드는 평범한 파이썬 함수이고, 상태 딕셔너리 전체를 인자로 받아요. 여기서 리뷰를 꺼내 with_structured_output으로 분류하니 결과는 좋음, 나쁨, 섞임 중 하나예요. 마지막 줄을 보세요. 상태 전체를 반환하지 않고 label만 담은 딕셔너리를 반환해요. 그래프가 이 값을 원래 상태에 합치기 때문에 review는 그대로 남아요.</aside>
+<aside>리뷰를 분류하는 노드예요. 노드는 평범한 파이썬 함수이고, 상태 딕셔너리 전체를 인자로 받아요. 여기서 리뷰를 꺼내 모델에게 보내요. with_structured_output을 썼으니 결과는 좋음, 나쁨, 섞임 중 하나예요. 마지막 줄에서는 상태 전체가 아니라 label만 담은 딕셔너리를 반환해요. 그래프가 이 값을 원래 상태에 합치기 때문에 review는 그대로 남아요.</aside>
 </section>

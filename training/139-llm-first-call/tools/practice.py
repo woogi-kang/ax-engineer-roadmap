@@ -98,7 +98,7 @@ cell("a1", "a", 8, P3, "질문을 role과 content에 담기", MSG,
      fix=MSG.replace('["스프링노트를 한 문장으로 소개해 주세요."]', '[{"role": "user", "content": "스프링노트를 한 문장으로 소개해 주세요."}]'),
      wrong=[MSG.replace('["스프링노트를 한 문장으로 소개해 주세요."]', '{"role": "user", "content": "스프링노트를 한 문장으로 소개해 주세요."}'),
             MSG.replace('["스프링노트를 한 문장으로 소개해 주세요."]', '[{"role": "me", "content": "스프링노트를 한 문장으로 소개해 주세요."}]')],
-     hint="질문을 문자열로 넣어서 오류가 나요. role과 content를 담은 딕셔너리로 바꾸세요. 모델의 답이 나오면 돼요. 답은 강의에서 받은 응답이에요.")
+     hint="질문을 문자열로 넣어서 오류가 나요. role과 content를 담은 딕셔너리로 바꿔서 모델의 답이 나오게 하세요. 답은 강의에서 받아 둔 것이 나와요.")
 
 # ---- 응답에서 값 꺼내기
 fake("b")
@@ -145,7 +145,7 @@ print(response.message.content)
 '''
 cell("c1", "c", 14, P5, "잘린 답 찾아내기", CUT, fix=CUT.replace('== "stop"', '== "length"'),
      wrong=[CUT.replace('"num_predict": 10', '"num_predict": 100'), CUT.replace("response.done_reason", "response.eval_count")],
-     hint="길이 제한에 걸린 답인데 안내가 나오지 않아요. 잘렸을 때의 done_reason 값으로 조건을 고치세요.")
+     hint="길이 제한에 걸려 잘린 답인데 안내가 나오지 않아요. 답이 잘리면 done_reason에 어떤 값이 나오는지 떠올리고 조건을 고치세요.")
 
 # ---- 함수와 오류 처리
 fake("d")
@@ -201,6 +201,6 @@ print("모두", total, "토큰")
 '''
 cell("f1", "f", 20, P7, "읽은 토큰과 쓴 토큰의 합계 구하기", BILL, fix=BILL.replace("total += n_out", "total += n_in + n_out"),
      wrong=[BILL.replace("total += n_out", "total += n_in"), BILL.replace("total += n_out", "total = n_in + n_out")],
-     hint="쓴 토큰만 더하고 있어요. 클라우드 모델은 읽은 토큰에도 요금을 매기니 함께 더해서 모두 161 토큰이 나오게 고치세요.")
+     hint="쓴 토큰만 더하고 있어요. 클라우드 모델은 읽은 토큰에도 요금을 매겨요. 둘을 함께 더해서 161 토큰이 나오게 고치세요.")
 
 build(HERE, "답, 토큰 수, 오류 메시지는 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 받은 실제 기록이에요. 연습용 ollama 모듈이 기록을 반환하고, 출력은 tools/practice.py의 맞는 답을 CPython 3.13으로 실행한 값이에요.", C)

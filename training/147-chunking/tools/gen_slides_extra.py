@@ -1,8 +1,8 @@
-"""147강 슬라이드에만 쓰는 출력을 실제로 받아요. README 응답 칸(gen_responses.py)과 따로예요.
+"""147강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣는 출력(gen_responses.py)과 따로예요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-    147-02  uv run src/chunks.py (모델을 부르지 않아요)
+    147-02  uv run src/chunks.py (모델을 호출하지 않아요)
     147-03  파일 하나에 벡터 하나: 송장 번호 질문과 여섯 파일 통째로, shipping.md의 문단 셋 (점수)
     147-04  조각 크기 20, 60, 120, 300자 (겹침 없이)와 문단: 조각 수와 송장 번호 질문의 1등 조각
     147-05  꼬리표 쓰기: 각인 상품 반품 질문의 위에서 세 조각을 꼬리표와 함께, 니켈 질문은 allergy.md만 남기고 찾기
@@ -121,7 +121,7 @@ if not (OUT / "147-06.txt").exists():
         out.append(f"== {name}을 붙였을 때 ==\n답: {r.message.content.strip()}")
     save("147-06", "\n\n".join(out))
 
-# 147-07  줄 끝이 \r\n인 파일(Windows에서 만든 파일처럼)을 split_paragraphs()로 자르기 (모델을 부르지 않아요)
+# 147-07  줄 끝이 \r\n인 파일(Windows에서 만든 파일처럼)을 split_paragraphs()로 자르기 (모델을 호출하지 않아요)
 if not (OUT / "147-07.txt").exists():
     import tempfile
 

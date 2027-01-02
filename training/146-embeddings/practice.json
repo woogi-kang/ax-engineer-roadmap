@@ -15,7 +15,7 @@
    "page": 6,
    "title": "문장의 수와 벡터의 수 비교하기",
    "part": "2. 임베딩 만들기",
-   "code": "# 바꿔 보기: 문장을 하나 더 넣으면 두 숫자 가운데 무엇이 바뀔까요?\n# 여기의 ollama는 숫자를 4개만 주는 연습용이에요. 실제로는 1,024개예요\nsentences = [\"이름을 새긴 상품은 반품할 수 없어요.\", \"매달 첫째 월요일은 정기 휴무예요.\"]\n\nresponse = ollama.embed(model=\"qwen3-embedding:0.6b\", input=sentences)\n\nprint(\"벡터 개수:\", len(response.embeddings))\nprint(\"벡터 하나의 숫자 개수:\", len(response.embeddings[0]))\nprint(\"첫 번째 문장의 벡터:\", response.embeddings[0])",
+   "code": "# 바꿔 보기: 문장을 하나 더 넣으면 두 숫자 가운데 무엇이 바뀔까요?\n# 여기의 ollama는 연습용이라 숫자가 4개만 나와요. 실제로는 1,024개예요\nsentences = [\"이름을 새긴 상품은 반품할 수 없어요.\", \"매달 첫째 월요일은 정기 휴무예요.\"]\n\nresponse = ollama.embed(model=\"qwen3-embedding:0.6b\", input=sentences)\n\nprint(\"벡터 개수:\", len(response.embeddings))\nprint(\"벡터 하나의 숫자 개수:\", len(response.embeddings[0]))\nprint(\"첫 번째 문장의 벡터:\", response.embeddings[0])",
    "expect": [
     "벡터 개수: 2",
     "벡터 하나의 숫자 개수: 4",
@@ -46,7 +46,7 @@
     "1.00",
     "0.96"
    ],
-   "diff": "처음 코드는 긴 벡터에 더 큰 점수를 줘요. 방향이 같으면 길이와 상관없이 1.00이 나오도록 return 줄을 고쳐 보세요."
+   "diff": "처음 코드로 계산하면 벡터가 길수록 점수가 커져요. 방향이 같으면 길이와 상관없이 1.00이 나오도록 return 줄을 고쳐 보세요."
   },
   {
    "id": "r146n",
@@ -89,7 +89,7 @@
    "page": 18,
    "title": "기준 점수 하나로 문장 고르기",
    "part": "6. 점수와 오류",
-   "code": "# 바꿔 보기: limit을 바꿔서 세 질문 모두 정답 문장만 남길 수 있을까요?\n# scores에는 수업에서 받은 점수가 높은 순서로 있어요\nlimit = 0.4\n\nfor q, rows in scores.items():\n    picked = [f\"{name} {score:.3f}\" for score, name in rows if score >= limit]\n    print(q)\n    print(\"  남은 문장:\", picked)",
+   "code": "# 바꿔 보기: limit을 바꿔서 세 질문 모두 정답 문장만 남길 수 있을까요?\n# scores에는 수업에서 받은 점수를 높은 순서로 적어 뒀어요\nlimit = 0.4\n\nfor q, rows in scores.items():\n    picked = [f\"{name} {score:.3f}\" for score, name in rows if score >= limit]\n    print(q)\n    print(\"  남은 문장:\", picked)",
    "expect": [
     "울릉도까지 배달되나요?",
     "  남은 문장: []",
@@ -116,7 +116,7 @@
     "1.0",
     "모델이 달라요"
    ],
-   "diff": "처음 코드는 다른 모델의 벡터도 오류 없이 계산해요. 모델 이름이 다르면 \"모델이 달라요\"를 반환하는 if를 넣어 보세요. 숫자 개수가 같은 모델도 있어서 개수만 비교하면 막지 못해요."
+   "diff": "처음 코드로는 다른 모델의 벡터를 넣어도 오류 없이 점수가 나와요. 모델 이름이 다르면 \"모델이 달라요\"를 반환하는 if를 넣어 보세요. 숫자 개수가 같은 모델도 있어서 개수만 비교하면 막지 못해요."
   }
  ]
 }

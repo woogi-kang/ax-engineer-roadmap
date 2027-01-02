@@ -22,7 +22,7 @@
     "allergy.md#2  스탬프와 지우개에는 천연고무와 향료가 들",
     "allergy.md#3  볼펜과 형광펜에는 주요 알레르기 소재가 "
    ],
-   "diff": "처음 코드는 오류 없이 0개가 나와요. 저장된 이름과 글자까지 같도록 source를 고쳐 봐요."
+   "diff": "처음 코드에서는 오류 없이 0개가 나와요. 저장된 이름과 글자까지 같도록 source를 고쳐 봐요."
   },
   {
    "id": "trgm-pre",
@@ -59,7 +59,7 @@
     "refund.md#1  0.01639",
     "shipping.md#2  0.01613"
    ],
-   "diff": "처음 코드는 1등을 0등으로 세어서 점수가 수업보다 조금 높아요. 1등부터 세도록 고친 다음, by_vector 끝에 refund.md#1을 추가하면 두 조각의 순서가 바뀌는지도 확인해 봐요."
+   "diff": "처음 코드에서는 순위를 0부터 세어서 점수가 수업에서 본 값보다 조금 높아요. 1등부터 세도록 고친 다음, by_vector 끝에 refund.md#1을 추가하면 두 조각의 순서가 바뀌는지도 확인해 봐요."
   },
   {
    "id": "rerank",
@@ -67,13 +67,13 @@
    "page": 16,
    "title": "점수가 높은 조각만 남기기",
    "part": "모델로 다시 고르기",
-   "code": "# 모델 대신 수업에서 받은 점수를 써요. 점수를 물을 때마다 calls를 1씩 올려요\nSCORES = {\"groups.md#1\": 1, \"refund.md#1\": 2, \"hours.md#1\": 2}\ncalls = 0\n\n\ndef score_by_model(question, name):\n    global calls\n    calls += 1\n    return SCORES[name]\n\n\ndef rerank(question, names, keep=2):\n    scored = []\n    for name in names:\n        scored.append((score_by_model(question, name), name))\n    scored.sort(key=lambda pair: pair[0])\n    return scored[:keep]\n\n\n# 섞은 후보 가운데 점수를 아는 세 개예요\ncandidates = [\"groups.md#1\", \"refund.md#1\", \"hours.md#1\"]\nfor score, name in rerank(\"10일\", candidates):\n    print(f\"{score}점  {name}\")\nprint(\"모델을 호출한 횟수:\", calls)",
+   "code": "# 모델 대신 수업에서 받은 점수를 써요. 점수를 받을 때마다 calls가 1씩 늘어요\nSCORES = {\"groups.md#1\": 1, \"refund.md#1\": 2, \"hours.md#1\": 2}\ncalls = 0\n\n\ndef score_by_model(question, name):\n    global calls\n    calls += 1\n    return SCORES[name]\n\n\ndef rerank(question, names, keep=2):\n    scored = []\n    for name in names:\n        scored.append((score_by_model(question, name), name))\n    scored.sort(key=lambda pair: pair[0])\n    return scored[:keep]\n\n\n# 섞은 후보 가운데 점수를 아는 세 개예요\ncandidates = [\"groups.md#1\", \"refund.md#1\", \"hours.md#1\"]\nfor score, name in rerank(\"10일\", candidates):\n    print(f\"{score}점  {name}\")\nprint(\"모델을 호출한 횟수:\", calls)",
    "expect": [
     "2점  refund.md#1",
     "2점  hours.md#1",
     "모델을 호출한 횟수: 3"
    ],
-   "diff": "처음 코드는 점수가 낮은 조각부터 남겨요. 2점을 받은 두 조각이 남도록 정렬을 고쳐 봐요. 점수가 같으면 어느 조각이 먼저 오는지도 확인해 봐요."
+   "diff": "처음 코드에서는 점수가 낮은 조각부터 남아요. 2점을 받은 두 조각이 남도록 정렬을 고쳐 봐요. 점수가 같으면 어느 조각이 먼저 오는지도 확인해 봐요."
   },
   {
    "id": "connect",

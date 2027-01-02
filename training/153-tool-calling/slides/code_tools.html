@@ -9,6 +9,6 @@
 <p data-build-in="fade order 2" style="position:absolute;left:1304px;top:427px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#3F5873">← 첫 줄이 도구 설명</p>
 <div data-build-in="fade order 3" style="position:absolute;left:104px;top:521px;width:1164px;height:94px;border-radius:6px;background:rgba(63,88,115,0.3);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1304px;top:574px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#3F5873">← Args: 아래가 인자 설명</p>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:871px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">모델에게 보낼 설명을 따로 쓰지 않아도 돼요. 함수에 적은 내용으로 만들어져요.</p>
-<aside>shop_tools.py의 get_price예요. 타입 힌트와 docstring을 적은 보통 함수예요. 상품 이름을 받으면 딕셔너리에서 가격을 찾아 문장으로 반환하고, 목록에 없는 상품이면 없다는 문장을 반환해요. 이 함수를 도구로 쓰면 함수 이름이 도구 이름이 되고, docstring의 첫 줄은 도구 설명, Args 아래의 줄은 인자 설명이 돼요. 결과를 숫자 대신 문장으로 반환한 이유는 모델이 읽을 때 어떤 상품의 가격인지 함께 알 수 있어서예요. 운영 시간을 찾는 get_hours도 같은 방법으로 만들었어요.</aside>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:871px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">모델에게 보낼 설명은 함수에 적은 내용으로 만들어져서 따로 쓰지 않아도 돼요.</p>
+<aside>shop_tools.py에 있는 get_price는 타입 힌트와 docstring을 적은 보통 함수예요. 상품 이름을 받으면 딕셔너리에서 가격을 찾아 문장으로 반환하고, 목록에 없는 상품이면 없다는 문장을 반환해요. 이 함수를 도구로 쓰면 함수 이름이 도구 이름이 되고, docstring의 첫 줄은 도구 설명, Args 아래의 줄은 인자 설명이 돼요. 결과는 숫자 4500만 반환하지 않고 상품 이름까지 넣은 문장으로 만들었어요. 그래야 모델이 여러 결과를 읽을 때도 어떤 상품의 가격인지 알 수 있어요. 운영 시간을 찾는 get_hours도 같은 방법으로 만들었어요.</aside>
 </section>

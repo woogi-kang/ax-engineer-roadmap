@@ -1,7 +1,7 @@
 {
   "page": 24,
   "name": "저장소를 바꾸면 가장 가까운 조각의 숫자는 어떻게 달라질까?",
-  "why": "PGVectorStore는 작을수록 가까운 코사인 거리를, InMemoryVectorStore는 클수록 가까운 코사인 유사도를 반환해요. 유사도는 1에서 거리를 뺀 값이에요.",
+  "why": "PGVectorStore에서는 작을수록 가까운 코사인 거리를 받고, InMemoryVectorStore에서는 클수록 가까운 코사인 유사도를 받아요. 유사도는 1에서 거리를 뺀 값이에요.",
   "labels": [
     "저장소",
     "송장 번호 질문에서 받은 숫자"

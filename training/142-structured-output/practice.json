@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "python",
- "source": "실습의 Item, Order 클래스와 미리 받아 둔 모델의 답으로 만들었어요. 모델은 호출하지 않아요.",
+ "source": "실습의 Item, Order 클래스에 미리 받아 둔 모델의 답을 넣어 봐요. 모델은 호출하지 않아요.",
  "packages": [
   "pydantic"
  ],
@@ -28,7 +28,7 @@
     "('items', 0, 'qty') · Input should be greater than or equal to 1"
    ],
    "page": 7,
-   "title": "받지 않는 값을 넣고 틀린 위치 찾기",
+   "title": "정한 형식과 다른 값을 넣고 틀린 위치 찾기",
    "part": "주문 형식 정하기"
   },
   {
@@ -123,7 +123,7 @@
    "page": 15,
    "title": "다시 물을 때 필드 이름 알려 주기",
    "part": "실패하면 다시 묻기",
-   "diff": "오류 내용만으로는 필드 이름을 알 수 없어요. 원하는 JSON을 짧은 예로 덧붙여 네 줄이 모두 \"있어요\"로 끝나게 고쳐 보세요."
+   "diff": "오류 내용만으로는 필드 이름을 알 수 없어요. 원하는 JSON의 짧은 예시를 덧붙여 네 줄이 모두 \"있어요\"로 끝나게 고쳐 보세요."
   },
   {
    "id": "r6a",
@@ -141,7 +141,7 @@
   {
    "id": "r6b",
    "chain": "b",
-   "code": "PRICES = {\"형광펜\": 4000, \"스프링노트\": 4500, \"볼펜\": 5000}\nitems = [(\"스프링노트\", 1), (\"없음\", 3)]  # 직접 만든 예예요\n\ntotal = 0\nfor product, qty in items:\n    total += PRICES[product] * qty\n    print(f\"- {product} {qty}개\")\nprint(f\"합계 {total:,}원\")",
+   "code": "PRICES = {\"형광펜\": 4000, \"스프링노트\": 4500, \"볼펜\": 5000}\nitems = [(\"스프링노트\", 1), (\"없음\", 3)]  # 직접 적은 예시예요\n\ntotal = 0\nfor product, qty in items:\n    total += PRICES[product] * qty\n    print(f\"- {product} {qty}개\")\nprint(f\"합계 {total:,}원\")",
    "expect": [
     "- 스프링노트 1개",
     "- 목록에 없는 상품이 있어요. 상담원이 다시 여쭤볼게요.",

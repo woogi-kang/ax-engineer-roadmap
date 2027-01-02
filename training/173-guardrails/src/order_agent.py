@@ -59,7 +59,7 @@ def run(question: str, tools: dict, max_steps: int = 4) -> str:
             result = tools[name](**args) if name in tools else f"{name}이라는 도구는 없어요."
             print(f"  [{step}단계] {name}({args}) → {result}")
             messages.append({"role": "tool", "tool_name": name, "content": result})
-    return "도구를 너무 많이 불러서 멈췄어요."
+    return "도구를 너무 많이 호출해서 멈췄어요."
 
 
 if __name__ == "__main__":

@@ -1,0 +1,43 @@
+{
+  "files": [
+    "training/153-tool-calling/README.md",
+    "training/153-tool-calling/practice.json",
+    "training/153-tool-calling/quiz.json",
+    "training/153-tool-calling/tools/gen.py",
+    "training/153-tool-calling/tools/experiment.json",
+    "training/site/content/experiments/153-tool-calling.json"
+  ],
+  "date": "2027-01-03",
+  "writer": "AI 강의 다시 쓰기 2단계",
+  "reader": "AI 강의 다듬기 3단계",
+  "read": 820,
+  "fixed": 227,
+  "samples": [
+    {
+      "file": "training/153-tool-calling/README.md",
+      "before": "모델이 도구 이름과 넣을 값을 적어 답하면 그 답을 도구 호출이라고 해요.",
+      "after": "모델이 글로 답하는 대신 실행할 도구의 이름과 인자를 보내는 것을 도구 호출이라고 해요."
+    },
+    {
+      "file": "training/153-tool-calling/README.md",
+      "before": "이름은 `'get_price'`라는 글자여서 바로 호출할 수 없어요.",
+      "after": "이름 `'get_price'`는 문자열이라 함수처럼 바로 호출할 수 없어요."
+    },
+    {
+      "file": "training/153-tool-calling/README.md",
+      "before": "| 화면에 출력하는 기록 |",
+      "after": "| 실행 기록을 화면에만 출력하기 |"
+    },
+    {
+      "file": "training/153-tool-calling/tools/gen.py",
+      "before": "이 과정을 몇 번 반복할지는 모델이 정하고, 너무 많이 반복하지 않게 막는 일은 우리가 해요.",
+      "after": "모델은 필요하면 도구를 여러 번 요청하기 때문에, 반복하는 횟수는 우리가 제한해 둬야 해요."
+    },
+    {
+      "file": "training/153-tool-calling/quiz.json",
+      "before": "타입 힌트 `str`이 `\"type\": \"string\"`으로 바뀌어 함께 가요.",
+      "after": "타입 힌트 `str`이 `\"type\": \"string\"`으로 바뀌어 설명에 들어가요."
+    }
+  ],
+  "skipped": "예제 코드의 주석과 실행 결과, 브라우저에서 본 슬라이드 배치"
+}

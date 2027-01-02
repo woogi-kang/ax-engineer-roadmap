@@ -1,4 +1,4 @@
-"""158강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""158강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
     uv run --with ollama --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
 

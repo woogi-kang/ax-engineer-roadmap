@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "sql",
- "source": "src/toy.sql, data/manual의 조각 18개, 수업에서 실제로 받은 거리 아홉 개(search.py의 출력)를 써요. 사이트의 PGlite에는 pgvector가 없어서 <=>와 <->, 숫자 개수 검사는 같은 식의 함수로 만들었고, toy 테이블의 거리는 pgvector 1.0.0에서 받은 출력과 같아요",
+ "source": "src/toy.sql, data/manual의 조각 18개, 수업에서 실제로 받은 거리 아홉 개(search.py의 출력)를 써요. 사이트에서 실행하는 PGlite에는 pgvector가 없어서 <=>와 <->, 숫자 개수 검사는 같은 식으로 계산하는 함수로 만들었어요. toy 테이블의 거리는 pgvector 1.0.0에서 받은 출력과 같아요",
  "prompt": "postgres",
  "setup": "CREATE FUNCTION vec_in(t text) RETURNS real[] LANGUAGE sql IMMUTABLE AS $$ SELECT array_agg(x::real ORDER BY i) FROM jsonb_array_elements_text(t::jsonb) WITH ORDINALITY AS e(x, i) $$;\nCREATE FUNCTION vec_check(a real[], b real[]) RETURNS void LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN IF cardinality(a) <> cardinality(b) THEN RAISE EXCEPTION 'different vector dimensions % and %', cardinality(a), cardinality(b); END IF; END $$;\nCREATE FUNCTION vec_cosine(a text, b text) RETURNS double precision LANGUAGE plpgsql IMMUTABLE AS $$\nDECLARE p real[] := vec_in(a); q real[] := vec_in(b); s real := 0; n real := 0; m real := 0;\nBEGIN PERFORM vec_check(p, q);\nFOR i IN 1..cardinality(p) LOOP s := s + p[i] * q[i]; n := n + p[i] * p[i]; m := m + q[i] * q[i]; END LOOP;\nIF n = 0 OR m = 0 THEN RETURN 'NaN'; END IF;\nRETURN 1 - least(1, greatest(-1, s::double precision / sqrt(n::double precision * m::double precision))); END $$;\nCREATE FUNCTION vec_l2(a text, b text) RETURNS double precision LANGUAGE plpgsql IMMUTABLE AS $$\nDECLARE p real[] := vec_in(a); q real[] := vec_in(b); s real := 0;\nBEGIN PERFORM vec_check(p, q);\nFOR i IN 1..cardinality(p) LOOP s := s + (p[i] - q[i]) * (p[i] - q[i]); END LOOP; RETURN sqrt(s::double precision); END $$;\nCREATE OPERATOR <=> (LEFTARG = text, RIGHTARG = text, FUNCTION = vec_cosine);\nCREATE OPERATOR <-> (LEFTARG = text, RIGHTARG = text, FUNCTION = vec_l2);\nCREATE FUNCTION toy_check() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE a real[] := vec_in(NEW.v); BEGIN\nIF cardinality(a) <> 3 THEN RAISE EXCEPTION 'expected 3 dimensions, not %', cardinality(a); END IF;\nNEW.v := '[' || array_to_string(a, ',') || ']'; RETURN NEW; END $$;\nCREATE TABLE toy (id serial PRIMARY KEY, name text, v text);\nCREATE TRIGGER toy_check BEFORE INSERT OR UPDATE ON toy FOR EACH ROW EXECUTE FUNCTION toy_check();\nINSERT INTO toy (name, v) VALUES ('노트', '[0.9, 0.1, 0.0]'), ('스프링노트', '[0.85, 0.15, 0.05]'), ('휴무', '[0.0, 0.2, 0.9]');\nCREATE TABLE manual (source text, title text, no int, content text);\nINSERT INTO manual VALUES\n('allergy.md', '소재와 알레르기 안내', 1, '스프링노트와 바인더에는 니켈이 들어가요. 니켈 대신 플라스틱 링으로 바꿀 수 있고 500원이 더해져요.'),\n('allergy.md', '소재와 알레르기 안내', 2, '스탬프와 지우개에는 천연고무와 향료가 들어가요. 엽서에는 송진이 들어가요.'),\n('allergy.md', '소재와 알레르기 안내', 3, '볼펜과 형광펜에는 주요 알레르기 소재가 들어가지 않아요. 다만 같은 작업대에서 니켈을 다뤄서 아주 적은 양이 묻을 수 있어요.'),\n('groups.md', '대량 주문과 단체 제작', 1, '같은 상품을 10개 넘게 주문하려면 하루 전까지 채팅으로 알려 주세요. 재고를 확인하고 원하는 날짜에 맞춰 보내 드려요.'),\n('groups.md', '대량 주문과 단체 제작', 2, '회사 로고를 새기는 단체 제작은 평일 오후 6시 전에만 신청을 받아요. 최소 15개부터이고, 시안을 확인한 날부터 영업일 5일이 걸려요.'),\n('groups.md', '대량 주문과 단체 제작', 3, '제작을 취소하려면 하루 전까지 알려 주세요. 제작이 시작된 뒤에 취소하면 예약금 2만 원을 돌려드리지 않아요.'),\n('hours.md', '수령 창구 운영 시간과 휴무', 1, '수령 창구는 평일 오전 8시부터 오후 9시까지 열어요. 주말과 공휴일은 오전 10시부터 오후 8시까지예요.'),\n('hours.md', '수령 창구 운영 시간과 휴무', 2, '주문한 상품은 문 닫기 30분 전까지 찾을 수 있어요.'),\n('hours.md', '수령 창구 운영 시간과 휴무', 3, '매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일과 겹치면 그다음 화요일에 쉬어요.'),\n('points.md', '적립금과 쿠폰', 1, '결제한 금액의 1%를 적립금으로 드려요. 모인 적립금은 1,000원부터 다음 주문에서 쓸 수 있어요.'),\n('points.md', '적립금과 쿠폰', 2, '적립금은 받은 날부터 1년이 지나면 사라져요.'),\n('points.md', '적립금과 쿠폰', 3, '생일이 있는 달에는 2,000원 할인 쿠폰을 드려요. 마이페이지에 생일을 등록해 두셔야 해요.'),\n('refund.md', '환불과 교환', 1, '이름을 새긴 상품은 반품할 수 없어요. 글자가 잘못 새겨졌다면 받은 날부터 10일 안에 알려 주시면 한 번 다시 만들어 드려요.'),\n('refund.md', '환불과 교환', 2, '상품을 받은 날부터 14일 안에 반품을 신청할 수 있어요. 결제를 잘못한 경우에는 주문 번호를 알려 주시면 출고 전에 한해 취소해 드려요.'),\n('refund.md', '환불과 교환', 3, '필기구는 포장을 뜯지 않았다면 받은 날부터 14일 안에 다른 색으로 교환할 수 있어요.'),\n('shipping.md', '배송 안내', 1, '상품 금액이 30,000원 이상이면 배송비가 무료예요. 송장 번호는 출고할 때 보내 드리는 문자 아래쪽에 적혀 있어요.'),\n('shipping.md', '배송 안내', 2, '평일 오후 2시 전에 결제한 주문은 그날 출고해요. 주말에 결제한 주문은 월요일에 차례로 출고해서 하루나 이틀 늦어질 수 있어요.'),\n('shipping.md', '배송 안내', 3, '편의점 택배는 상품 금액과 상관없이 배송비가 2,000원이에요. 제주와 섬 지역은 이틀 더 걸리고 배송비 3,000원이 더 붙어요.');\nCREATE TABLE chunks (id bigserial PRIMARY KEY, source text, title text, no int, content text);\nCREATE TABLE saved (id bigserial PRIMARY KEY, source text, no int, content text);\nINSERT INTO saved (source, no, content) SELECT source, no, content FROM manual;\nCREATE TABLE found (question text, source text, no int, distance numeric(4, 3), result text);\nINSERT INTO found VALUES\n('송장 번호는 어디서 봐요?', 'shipping.md', 1, 0.669, '답 있음'),\n('송장 번호는 어디서 봐요?', 'hours.md', 2, 0.715, '답 없음'),\n('송장 번호는 어디서 봐요?', 'groups.md', 1, 0.786, '답 없음'),\n('생일인 달에 할인이 있나요?', 'points.md', 3, 0.348, '답 있음'),\n('생일인 달에 할인이 있나요?', 'hours.md', 3, 0.574, '답 없음'),\n('생일인 달에 할인이 있나요?', 'shipping.md', 2, 0.724, '답 없음'),\n('울릉도까지 배달되나요?', 'shipping.md', 3, 0.625, '답 있음'),\n('울릉도까지 배달되나요?', 'shipping.md', 1, 0.678, '답 없음'),\n('울릉도까지 배달되나요?', 'shipping.md', 2, 0.700, '답 없음');",
  "cells": [
@@ -53,8 +53,8 @@
    "chain": "big",
    "page": 9,
    "part": "3. 3차원 벡터로 연습하기",
-   "title": "두 거리의 순서가 달라지는 벡터",
-   "code": "-- 바꿔 보기: ORDER BY l2를 ORDER BY cosine으로 바꾸면\n-- 질문의 모든 숫자에 10을 곱한 벡터는 몇 등이 될까요?\nINSERT INTO toy (name, v) VALUES ('질문의 열 배', '[8.8, 1.2, 0.2]');\n\nSELECT name,\n       v <-> '[0.88, 0.12, 0.02]' AS l2,\n       v <=> '[0.88, 0.12, 0.02]' AS cosine\nFROM toy\nORDER BY l2;",
+   "title": "두 거리로 정렬한 순서가 달라지는 벡터",
+   "code": "-- 바꿔 보기: ORDER BY l2를 ORDER BY cosine으로 바꾸면\n-- 질문의 숫자에 모두 10을 곱한 벡터는 몇 등이 될까요?\nINSERT INTO toy (name, v) VALUES ('질문의 열 배', '[8.8, 1.2, 0.2]');\n\nSELECT name,\n       v <-> '[0.88, 0.12, 0.02]' AS l2,\n       v <=> '[0.88, 0.12, 0.02]' AS cosine\nFROM toy\nORDER BY l2;",
    "expect": [
     "postgres=# INSERT INTO toy (name, v) VALUES ('질문의 열 배', '[8.8, 1.2, 0.2]');",
     "INSERT 0 1",
@@ -98,8 +98,8 @@
    "chain": "store",
    "page": 13,
    "part": "4. 파이썬에서 저장하기",
-   "title": "두 번 저장하면 몇 행이 될까요",
-   "code": "-- 바꿔 보기: INSERT 문을 한 번 더 넣으면 몇 행이 될까요?\n-- store.py는 겹치지 않게 테이블을 지우고 새로 만들어요\nINSERT INTO chunks (source, title, no, content)\nSELECT source, title, no, content FROM manual;\n\nSELECT count(*) FROM chunks;",
+   "title": "조각을 두 번 저장했을 때의 행 수",
+   "code": "-- 바꿔 보기: INSERT 문을 한 번 더 넣으면 몇 행이 될까요?\n-- store.py에서는 이렇게 쌓이지 않게 테이블을 지우고 새로 만들어요\nINSERT INTO chunks (source, title, no, content)\nSELECT source, title, no, content FROM manual;\n\nSELECT count(*) FROM chunks;",
    "expect": [
     "postgres=# INSERT INTO chunks (source, title, no, content)",
     "postgres-# SELECT source, title, no, content FROM manual;",
@@ -118,7 +118,7 @@
    "page": 16,
    "part": "5. 파이썬에서 찾기",
    "title": "유사도로 정렬하면 무엇이 1등일까요",
-   "code": "-- 바꿔 보기: ORDER BY similarity로 바꾸면 답이 든 조각이 나올까요?\n-- 다른 조각이 나오면 뒤에 DESC를 붙여 보세요\nSELECT source, no, distance, 1 - distance AS similarity\nFROM found\nWHERE question = '송장 번호는 어디서 봐요?'\nORDER BY distance\nLIMIT 1;",
+   "code": "-- 바꿔 보기: ORDER BY similarity로 바꾸면 답이 든 조각이 나올까요?\n-- 나오지 않으면 뒤에 DESC를 붙여 보세요\nSELECT source, no, distance, 1 - distance AS similarity\nFROM found\nWHERE question = '송장 번호는 어디서 봐요?'\nORDER BY distance\nLIMIT 1;",
    "expect": [
     "postgres=# SELECT source, no, distance, 1 - distance AS similarity",
     "postgres-# FROM found",
@@ -137,8 +137,8 @@
    "chain": "line",
    "page": 17,
    "part": "5. 파이썬에서 찾기",
-   "title": "거리 기준 하나로 답이 든 조각만 남길 수 있을까요",
-   "code": "-- 바꿔 보기: 0.55와 0.7로 바꿔 보세요\n-- '답 있음' 세 개만 남기는 숫자가 있을까요?\nSELECT distance, result, source, no, question\nFROM found\nWHERE distance < 0.6\nORDER BY distance;",
+   "title": "거리 기준 하나로 답이 든 조각만 남겨 보기",
+   "code": "-- 바꿔 보기: 0.55와 0.7로 바꿔 보세요\n-- '답 있음' 세 행만 남는 숫자가 있을까요?\nSELECT distance, result, source, no, question\nFROM found\nWHERE distance < 0.6\nORDER BY distance;",
    "expect": [
     "postgres=# SELECT distance, result, source, no, question",
     "postgres-# FROM found",
@@ -157,8 +157,8 @@
    "chain": "plan",
    "page": 20,
    "part": "6. HNSW 인덱스",
-   "title": "행이 많아지면 인덱스를 쓸까요",
-   "code": "-- 바꿔 보기: 18을 5000으로 늘리면 Seq Scan이 무엇이 될까요?\n-- 벡터 인덱스 대신 번호(id) 인덱스로 확인해요\nCREATE TABLE many (id int, content text);\nINSERT INTO many SELECT n, '조각 ' || n FROM generate_series(1, 18) AS n;\nCREATE INDEX many_id_idx ON many (id);\nANALYZE many;\n\nEXPLAIN SELECT content FROM many WHERE id = 7;",
+   "title": "행을 늘려서 인덱스를 쓰는지 확인하기",
+   "code": "-- 바꿔 보기: 18을 5000으로 늘리면 Seq Scan 대신 무엇이 나올까요?\n-- 여기에는 pgvector가 없어서 번호(id) 인덱스로 확인해요\nCREATE TABLE many (id int, content text);\nINSERT INTO many SELECT n, '조각 ' || n FROM generate_series(1, 18) AS n;\nCREATE INDEX many_id_idx ON many (id);\nANALYZE many;\n\nEXPLAIN SELECT content FROM many WHERE id = 7;",
    "expect": [
     "postgres=# CREATE TABLE many (id int, content text);",
     "CREATE TABLE",
@@ -183,7 +183,7 @@
    "page": 23,
    "part": "7. 오류와 실무에서 확인할 것",
    "title": "바뀐 문서의 조각만 다시 넣기",
-   "code": "-- 바꿔 보기: DELETE 줄을 지우면 30분과 20분 가운데 무엇이 나올까요?\nDELETE FROM saved WHERE source = 'hours.md';\n\nINSERT INTO saved (source, no, content) VALUES\n  ('hours.md', 1, '평일은 오전 9시부터 열어요.'),\n  ('hours.md', 2, '주문한 상품은 문 닫기 20분 전까지 찾을 수 있어요.');\n\nSELECT no, left(content, 32) AS content FROM saved\nWHERE source = 'hours.md' ORDER BY no, id;",
+   "code": "-- 바꿔 보기: DELETE 줄을 지우면 30분과 20분 중 무엇이 나올까요?\nDELETE FROM saved WHERE source = 'hours.md';\n\nINSERT INTO saved (source, no, content) VALUES\n  ('hours.md', 1, '평일은 오전 9시부터 열어요.'),\n  ('hours.md', 2, '주문한 상품은 문 닫기 20분 전까지 찾을 수 있어요.');\n\nSELECT no, left(content, 32) AS content FROM saved\nWHERE source = 'hours.md' ORDER BY no, id;",
    "expect": [
     "postgres=# DELETE FROM saved WHERE source = 'hours.md';",
     "DELETE 3",

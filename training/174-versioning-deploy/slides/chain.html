@@ -13,5 +13,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:1296px;top:504px;width:520px;text-align:center;font-size:34px;font-weight:700;color:#B26A00">바로 답해요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:660px;width:1728px;font-size:36px;line-height:1.5;color:#1D2330;word-break:keep-all">예: 클라우드의 큰 모델 → 다른 회사 모델이나 로컬 모델 → 안내 문장</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:790px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">기다리는 시간은 더해져요. 고객이 기다릴 수 있는 시간 안에서 모델마다 나눠요.</p>
-<aside>모델을 여러 개 적어도 같은 서버에 있으면 함께 멈춰요. 실습에서도 Ollama가 꺼진 것처럼 실행하면 두 모델이 모두 실패해요. 그래서 마지막에는 모델이 필요 없는 문장을 둬요. 기다리는 시간도 계산해요. 첫 번째 모델을 60초, 두 번째 모델을 60초 기다리면 고객은 최대 2분을 기다려요. 고객이 화면 앞에 있다면 전체 시간을 먼저 정하고 모델마다 나눠요. 대신 답할 모델도 3강의 평가를 거쳐야 해요. 장애가 난 날 처음 써 보는 모델이라면 무엇을 틀리는지 알 수 없어요. 첫 요청만 시간을 넘긴다면 모델을 메모리에 올리는 시간 때문이니, 서비스를 시작할 때 한 번 미리 호출해요.</aside>
+<aside>모델을 여러 개 적어도 같은 서버에 있으면 함께 멈춰요. Ollama가 꺼진 것처럼 실행해 봤더니 두 모델 모두 ConnectionError로 실패했고, 정해 둔 문장만 나왔어요. 그래서 마지막에는 모델이 필요 없는 문장을 둬요. 기다리는 시간도 미리 계산해요. 첫 번째 모델을 60초, 두 번째 모델을 60초 기다리면 고객은 최대 2분을 기다려요. 고객이 화면 앞에 있다면 전체 시간을 먼저 정하고 모델마다 나눠요. 대신 답할 모델도 3강의 평가를 거쳐야 해요. 장애가 난 날 처음 써 보는 모델이라면 무엇을 틀리는지 알 수 없어요. 첫 요청만 시간을 넘긴다면 모델을 메모리에 올리는 시간 때문이니, 서비스를 시작할 때 한 번 미리 호출해요.</aside>
 </section>

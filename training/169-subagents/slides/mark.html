@@ -6,5 +6,5 @@
 <div data-build-in="fade order 2" style="position:absolute;left:291px;top:567px;width:273px;height:50px;border-radius:6px;background:rgba(63,88,115,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:291px;top:625px;width:273px;height:50px;border-radius:6px;background:rgba(63,88,115,0.4);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:746px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">parent_tool_use_id에는 서브에이전트를 실행한 Agent 호출의 번호가 들어 있어요.</p>
-<aside>실행 기록에는 메인이 한 일과 서브에이전트가 한 일이 섞여 나와요. 구분하는 값이 parent_tool_use_id예요. 서브에이전트가 한 일이면 자기를 실행한 Agent 도구 호출의 번호가 들어 있고, 메인이 한 일이면 비어 있어요. 2강의 show_run.py에 mark 함수를 추가해서, 이 값이 있으면 줄 앞에 (서브)를 붙였어요. 맡기라고 했는데 정말 맡겼는지 이 표시로 확인해요. 나머지 코드는 2강과 같아요.</aside>
+<aside>실행 기록에는 메인이 한 일과 서브에이전트가 한 일이 섞여 나오는데, 둘은 parent_tool_use_id로 구분해요. 서브에이전트가 한 일에는 자기를 실행한 Agent 도구 호출의 번호가 들어 있고, 메인이 한 일에는 비어 있어요. 2강의 show_run.py에 mark 함수를 추가해서, 이 값이 있으면 줄 앞에 (서브)를 붙였어요. 파일을 메인이 읽었는지 서브에이전트가 읽었는지 이 표시를 보고 구분해요. 나머지 코드는 2강과 같아요.</aside>
 </section>
