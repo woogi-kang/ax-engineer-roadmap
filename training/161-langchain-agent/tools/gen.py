@@ -261,7 +261,7 @@ o.append(t.html())
 o.append(t.box(1, 1, "Tool call limit exceeded.", ERR))
 o.append(t.rows_band(2, 2, t.find("[ai]") - 1, GRAY, 0.26))
 o.append(t.mark(3, t.find("[ai]"), "Tool call limit reached: run limit exceeded (3/2 calls).", SET))
-o.append(caption(210 + t.h + 50, "회색 두 줄은 함께 고른 나머지 호출이고, 마지막 줄은 미들웨어가 넣은 안내예요.", 4))
+o.append(caption(210 + t.h + 50, "회색은 함께 고른 나머지 호출 두 개이고, 마지막 줄은 미들웨어가 넣은 안내예요.", 4))
 d.save("limit_end", o, "exit_behavior가 end일 때의 결과예요. 모델이 세 상품의 get_price를 한꺼번에 골랐고, 세 번째 호출이 한도를 넘었어요. 그러자 한도 안에 있던 나머지 두 호출도 실행하지 않고 끝냈어요. 마지막 ai 줄은 모델이 쓴 답처럼 보이지만 미들웨어가 넣은 영어 안내예요. 비용은 더 들지 않지만 고객은 가격을 하나도 받지 못했어요. end를 쓴다면 고객에게 보여 줄 한국어 안내를 따로 준비하세요. 질문과 도구 요청은 결과를 비교하기 쉽게 출력에서 뺐어요.")
 
 o = d.page("limit_continue", "5. 횟수 제한", "continue는 한도 안의 호출까지 실행하고 답해요")

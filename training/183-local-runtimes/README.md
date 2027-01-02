@@ -58,7 +58,7 @@ flowchart TB
     S --> G
 ```
 
-Ollama의 API는 OpenAI가 만든 Chat Completions API와 요청 형식이 같아요. LM Studio나 llama.cpp 같은 도구도 이 형식을 지원해서, 도구를 바꿔도 질문을 보내는 코드는 거의 고치지 않아요.
+Ollama의 `/v1/chat/completions`는 OpenAI가 만든 Chat Completions API와 요청 형식이 같아요. LM Studio나 llama.cpp 같은 도구도 이 형식을 지원해서, 도구를 바꿔도 질문을 보내는 코드는 거의 고치지 않아요.
 
 ### 필요한 이유 (4, 8, 17쪽)
 
@@ -311,7 +311,7 @@ LM Studio로 바꾸면 `BASE_URL`은 `http://localhost:1234/v1`로, `MODEL`은 L
 
 ### 6. 쉬는 날 바꾸기 (17, 21쪽)
 
-`Modelfile`에서 운영 시간을 적은 줄을 고치고 저장해요. 먼저 `git init`을 하고 원래 파일을 커밋해 두면 `git diff`로 바뀐 줄을 볼 수 있어요.
+`git init`을 하고 지금의 `Modelfile`을 커밋해 둬요. 그러면 고친 뒤에 `git diff`로 바뀐 줄을 볼 수 있어요. 이제 운영 시간을 적은 줄을 아래처럼 고치고 저장해요.
 
 ```
 운영 시간: 수요일부터 월요일, 오전 10시부터 오후 8시까지. 화요일은 쉬어요.

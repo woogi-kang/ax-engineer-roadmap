@@ -344,7 +344,7 @@ Contact(name='김하늘', phone='010-1234-5678', pickup='내일 오전 10시')
                 file.write(json.dumps({"text": text, "raw": raw, "error": str(error)}, ensure_ascii=False) + "\n")
 ```
 
-실습 4에서 바꾼 `messages.append(...)`를 원래대로 돌리고 `format=` 줄을 잠시 지운 다음 실행해요. 세 고객이 두 번씩 실패해서 `failed.jsonl`에 여섯 줄이 생겨요. JSONL은 한 줄에 JSON을 하나씩 적는 형식이에요. 고객의 말에는 이름이나 전화번호가 있을 수 있으니, 실제 서비스에서는 볼 수 있는 사람과 보관 기간도 정해요.
+실습 4에서 바꾼 `messages.append(...)`와 실습 6에서 바꾼 `system` 메시지를 원래대로 돌리고, `format=` 줄을 잠시 지운 다음 실행해요. 세 고객이 두 번씩 실패해서 `failed.jsonl`에 여섯 줄이 생겨요. JSONL은 한 줄에 JSON을 하나씩 적는 형식이에요. 고객의 말에는 이름이나 전화번호가 있을 수 있으니, 실제 서비스에서는 볼 수 있는 사람과 보관 기간도 정해요.
 
 ## 명령어 요약
 

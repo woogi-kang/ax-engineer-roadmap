@@ -129,7 +129,7 @@ Hugging Face의 모델은 `hf.co/사용자/저장소:압축` 순서로 적어요
 
 모델을 내 컴퓨터에서만 실행하더라도 쇼핑몰 업무에 쓰면 상업적 이용이에요. 라이선스는 바뀔 수 있어서, 서비스를 공개하기 전에 원문을 다시 읽고 회사 담당자에게도 확인받아요.
 
-Hugging Face에 로그인해서 조건에 동의해야 받을 수 있는 모델도 있는데, 이런 모델을 gated 모델이라고 해요. 신청하면 내 이름과 이메일이 모델을 올린 사람에게 전달돼요. 회사 업무에 쓸 모델이라면 개인 계정으로 신청할지 회사 계정으로 신청할지 먼저 정해요.
+Hugging Face에 로그인해서 조건에 동의해야 받을 수 있는 모델도 있는데, 이런 모델을 gated 모델이라고 해요. 신청하면 보통 내 사용자 이름과 이메일 주소가 모델을 올린 사람에게 전달돼요. 회사 업무에 쓸 모델이라면 개인 계정으로 신청할지 회사 계정으로 신청할지 먼저 정해요.
 
 ### 받은 모델 시험하기 (11, 18쪽)
 
@@ -255,7 +255,7 @@ ollama show qwen3:4b-instruct-2507-q4_K_M
 
 ### 5. 라이선스 확인하기 (14쪽)
 
-라이선스 원문은 길어서 `| head -3`을 붙여 앞의 세 줄만 봐요. 끝까지 읽으려면 이 부분을 빼고 실행해요.
+라이선스 원문은 길어서 `| head -3`을 붙여 앞의 세 줄만 봐요. 끝까지 읽으려면 이 부분을 빼고 실행해요. PowerShell에서는 `| head -3` 대신 `| Select-Object -First 3`을 붙여요.
 
 ```bash
 ollama show qwen3:4b-instruct-2507-q4_K_M --license | head -3
@@ -329,6 +329,7 @@ node ../tools/export.js slides find-models-slides.pdf
 - 출력은 2026-12-23에 Ollama 0.40.25로 받았어요. `ollama ls`에는 이 강의에 나오는 모델만 남겼어요.
 - 파일 크기, 라이선스 이름, 동의가 필요한지는 같은 날 Hugging Face의 공개 API에서 읽었어요.
 - `hf.co` 이름과 기본 압축은 [Hugging Face의 Ollama 문서](https://huggingface.co/docs/hub/ollama), 동의 절차는 [Gated models 문서](https://huggingface.co/docs/hub/models-gated)에서 확인했어요.
+- "실무에서 쓰는 방식"에 쓴 [파일 받기 문서](https://huggingface.co/docs/huggingface_hub/guides/download)와 [pickle 검사 문서](https://huggingface.co/docs/hub/security-pickle), 표에 쓴 라이선스 원문 세 개는 2027-01-03에 다시 확인했어요.
 - `realm host` 오류에 동의 이야기가 나오지 않는 이유는 확인하지 못했어요. 동의하고 로그인한 상태로 받는 것도 해 보지 않았어요.
 - 0.6B 모델이 `--think=false`에도 추론 과정을 출력한 원인은 확인하지 못했어요. 라떼 답은 한 번 받은 결과예요.
 - LM Studio와 Docker Model Runner로 받는 방법은 문서로만 확인했고, Windows에서는 실행해 보지 않았어요.

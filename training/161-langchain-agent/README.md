@@ -25,7 +25,8 @@
 | 이 강의에서 쓰는 것 | 배운 강의 |
 | --- | --- |
 | 도구 호출 반복문, 도구 설명이 되는 docstring | [도구 호출과 MCP 1강](../153-tool-calling) |
-| 데코레이터, `async`와 `await` | [도구 호출과 MCP 2강](../154-mcp-why) |
+| 도구를 등록하는 데코레이터 | [도구 호출과 MCP 2강](../154-mcp-why) |
+| `async`와 `await` | [FastAPI 15강](../205-fastapi-concurrency) |
 | 쇼핑몰 MCP 서버 `shop_server.py`와 주문을 저장하는 `orders.json` | [도구 호출과 MCP 3강](../155-mcp-server) |
 | 데이터를 바꾸는 도구는 사람이 확인한다는 규칙 | [도구 호출과 MCP 5강](../157-mcp-client-security) |
 | `create_agent`와 메시지 종류 | [LangChain과 LangGraph 1강](../158-why-framework) |
@@ -178,7 +179,7 @@ cd langchain-agent
 uv add "langchain[mcp]==1.7.0" "langchain-ollama==1.2.0" "mcp==2.4.0"
 ```
 
-`langchain[mcp]`의 대괄호는 MCP에 필요한 패키지도 함께 설치한다는 뜻이에요. `mcp`는 `shop_server.py`에서 써요.
+`langchain[mcp]`의 대괄호는 MCP에 필요한 패키지도 함께 설치한다는 뜻이에요. `mcp`는 `shop_server.py`에서 써요. 모델은 1강과 같은 `qwen3:4b-instruct-2507-q4_K_M`이니 Ollama를 켜 둬요.
 
 이 강의의 [src](./src) 폴더에 있는 파이썬 파일 일곱 개를 받아 `langchain-agent` 폴더에 바로 넣어요. `pyproject.toml`이 있는 위치예요. `mcp_agent.py`와 `approval.py`는 명령을 실행한 폴더에서 `shop_server.py`를 찾으니, 명령도 모두 이 폴더에서 실행해요.
 

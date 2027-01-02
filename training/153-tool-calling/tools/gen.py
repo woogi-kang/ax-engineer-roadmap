@@ -103,17 +103,17 @@ o.append(caption(ty + max(t.h, m.h) + 40, "모델은 우리 상품 목록을 본
 d.save("made_up", o, "LLM API와 프롬프팅 2강에서 쓴 ollama.chat으로 우리 문구의 스프링노트가 얼마인지 물었어요. 모델은 3,000원이라고 답했는데, 오른쪽 shop_tools.py의 가격은 4500원이에요. 고객이 이 답을 보고 주문하면 결제 금액이 왜 1,500원 더 많은지 상담원이 설명해야 해요. 모델이 학습한 글에는 우리 상품 목록이 없는데도, 모른다고 하지 않고 숫자를 지어냈어요. 가격표를 프롬프트에 모두 붙이는 방법도 있지만, 상품이 많거나 가격이 자주 바뀌면 매번 긴 표를 보내야 해요. 그래서 오늘은 가격을 찾는 함수를 모델에게 알려 주고, 필요한 상품의 가격만 조회하게 만들어요." + RUNN, part=("p1", "가격을 지어낸 챗봇"))
 
 o = d.page("big", "1. 가격을 지어낸 챗봇", "모델은 도구를 요청하고, 내 코드가 실행해요")
-o.append(big(nbox(96, 240, 330, 200, "질문", Q, "스프링노트 두 개면 얼마예요?", order=1, fs=40, mono=False), 26))
-o.append(arrow(434, 340, 508, 340, Q, 1, 5, 16))
-o.append(big(nbox(516, 240, 300, 200, "모델", A, "ollama.chat()", order=1, fs=40, mono=False)))
-o.append(big(nbox(1364, 240, 460, 200, "내 코드", RES, 'get_price("스프링노트") 실행', order=3, fs=40, mono=False)))
-o.append(arrow(824, 305, 1356, 305, CALL, 2, 5, 16))
-o.append(label(1090, 266, "tool_calls: get_price {product: 스프링노트}", CALL, 2, size=24))
-o.append(arrow(1356, 375, 824, 375, RES, 4, 5, 16))
-o.append(label(1090, 414, 'role: tool "스프링노트은(는) 4500원이에요."', RES, 4, size=24))
-o.append(tag(842, 490, "↑ 가격이 더 필요하면 도구를 또 요청해요", A, 5, size=30, lead=False))
-o.append(arrow(666, 448, 666, 592, A, 5, 5, 16))
-o.append(big(nbox(516, 600, 840, 180, "답", A, "도구를 더 요청하지 않으면 이 글이 답이에요", order=5, fs=40, mono=False)))
+o.append(big(nbox(96, 240, 300, 200, "질문", Q, "스프링노트 두 개면 얼마예요?", order=1, fs=40, mono=False), 26))
+o.append(arrow(404, 340, 468, 340, Q, 1, 5, 16))
+o.append(big(nbox(476, 240, 280, 200, "모델", A, "ollama.chat()", order=1, fs=40, mono=False)))
+o.append(big(nbox(1394, 240, 430, 200, "내 코드", RES, 'get_price("스프링노트") 실행', order=3, fs=40, mono=False), 26))
+o.append(arrow(764, 305, 1386, 305, CALL, 2, 5, 16))
+o.append(label(1075, 266, "tool_calls: get_price {product: 스프링노트}", CALL, 2, size=24))
+o.append(arrow(1386, 375, 764, 375, RES, 4, 5, 16))
+o.append(label(1075, 414, 'role: tool "스프링노트은(는) 4500원이에요."', RES, 4, size=24))
+o.append(tag(790, 490, "↑ 가격이 더 필요하면 도구를 또 요청해요", A, 5, size=30, lead=False))
+o.append(arrow(616, 448, 616, 592, A, 5, 5, 16))
+o.append(big(nbox(476, 600, 840, 180, "답", A, "도구를 더 요청하지 않으면 이 글이 답이에요", order=5, fs=40, mono=False)))
 o.append(caption(850, "모델은 함수의 이름과 설명만 받아요. 실행은 내 코드에서 하니 위험한 요청은 막을 수 있어요.", 5, size=32))
 d.save("big", o, "질문 하나가 처리되는 순서예요. 모델은 가격이 필요하면 바로 답하지 않고, get_price를 스프링노트로 실행해 달라고 요청해요. 이 요청은 답의 tool_calls에 들어 있어요. 우리 코드에서는 요청받은 함수를 실행하고, 결과를 role이 tool인 메시지로 대화에 추가해 다시 보내요. 모델은 결과를 읽고 도구를 더 요청하거나 글로 답해요. 글로 답하면 그게 최종 답이에요. 함수는 우리 코드에서만 실행되니까, 모델이 위험한 요청을 하더라도 실행하기 전에 막을 수 있어요.")
 
@@ -228,16 +228,16 @@ o.append(c.mark(2, 4, "TOOLS[name]", CALL))
 o.append(c.mark(3, 4, "**args", RES))
 ry = 200 + c.h + 140
 CH = [("{'product': '스프링노트'}", CALL), ("get_price(product='스프링노트')", RES), ("'스프링노트은(는) 4500원이에요.'", RES)]
-cw = [tw(t_, 34) + 38 for t_, _ in CH]
+cw = [tw(t_, 28) + 38 for t_, _ in CH]
 gap = (1728 - sum(cw)) / 2
 x1 = 96 + cw[0] + gap
 x2 = x1 + cw[1] + gap
-o.append(chip(96, ry, *CH[0], rise(3), fs=34))
-o.append(arrow(96 + cw[0] + 16, ry + 34, x1 - 16, ry + 34, RES, 3, 5, 18, wipe=True))
+o.append(chip(96, ry, *CH[0], rise(3), fs=28))
+o.append(arrow(96 + cw[0] + 16, ry + 30, x1 - 16, ry + 30, RES, 3, 5, 18, wipe=True))
 o.append(label(96 + cw[0] + gap / 2, ry - 8, "**", RES, 3, size=34))
-o.append(chip(x1, ry, *CH[1], rise(3), fs=34))
-o.append(arrow(x1 + cw[1] + 16, ry + 34, x2 - 16, ry + 34, RES, 4, 5, 18, wipe=True))
-o.append(chip(x2, ry, *CH[2], rise(4), fs=34))
+o.append(chip(x1, ry, *CH[1], rise(3), fs=28))
+o.append(arrow(x1 + cw[1] + 16, ry + 30, x2 - 16, ry + 30, RES, 4, 5, 18, wipe=True))
+o.append(chip(x2, ry, *CH[2], rise(4), fs=28))
 o.append(why("도구가 늘면 TOOLS에만 추가하고, 실행하는 줄은 고치지 않아도 돼요", 5))
 d.save("table", o, "모델이 보낸 도구 이름 get_price는 문자열이라 함수처럼 호출할 수 없어요. 그래서 이름과 함수를 짝지은 딕셔너리 TOOLS를 만들어 두고, TOOLS[name]으로 이름에 맞는 함수를 꺼내요. 인자는 딕셔너리로 오는데, 앞에 별표 두 개를 붙이면 키와 값을 product='스프링노트'처럼 풀어서 넣어요. 그래서 마지막 줄은 get_price(product='스프링노트')를 실행한 것과 같아요. 주석에 적은 값은 앞 장에서 받은 이름과 인자예요.")
 
@@ -413,13 +413,13 @@ d.save("x_when", o, "표의 위에서부터 볼게요. 우리 쇼핑몰의 정�
 
 o = d.page("x_next", "6. 실무에서 쓰기", "다른 앱에서도 같은 도구를 쓰려면")
 o.append(big(nbox(96, 250, 520, 170, "shop_tools.py", RES, "get_price, get_hours", order=1, fs=38)))
-apps = [("agent_loop.py", "TOOLS와 반복문", A, 300), ("Claude Code", "연결 코드 없음", GRAY, 500), ("회사 챗봇", "연결 코드 없음", GRAY, 700)]
+apps = [("agent_loop.py", "TOOLS와 반복문", A, 300), ("Claude Code", "연결 코드 없음", GRAY, 500), ("사내 챗봇", "연결 코드 없음", GRAY, 700)]
 for k, (h, s_, col, y) in enumerate(apps):
     o.append(big(nbox(1100, y - 40, 724, 150, h, col, s_, order=1 + (k > 0) * 2, fs=38, mono=k == 0)))
     o.append(arrow(624, 335, 1092, y + 35, col, 1 + (k > 0) * 2, 5, 16, dash=k > 0))
 o.append(tag(1100, 846, "↑ 앱마다 연결 코드를 또 만들어야 해요", ERR, 3, size=30, lead=False, w=724))
 o.append(caption(900, "도구를 한 번 만들어 여러 앱에서 쓰는 방법은 2강의 MCP에서 배워요.", 4, size=32, w=1100))
-d.save("x_next", o, "오늘 만든 도구는 agent_loop.py의 TOOLS에 등록해서 썼어요. 같은 가격 조회를 Claude Code나 회사 챗봇에서도 쓰려면, 앱마다 도구 설명을 만들고 함수를 찾아 실행하고 결과를 보내는 코드를 또 만들어야 해요. 앱이 세 개면 같은 코드를 세 번 만들게 돼요. 다음 강의에서는 AI 앱이 도구를 가진 프로그램과 메시지를 주고받는 규칙인 MCP를 배우고, get_price를 MCP 서버로 바꿔요.")
+d.save("x_next", o, "오늘 만든 도구는 agent_loop.py의 TOOLS에 등록해서 썼어요. 같은 가격 조회를 Claude Code나 사내 챗봇에서도 쓰려면, 앱마다 도구 설명을 만들고 함수를 찾아 실행하고 결과를 보내는 코드를 또 만들어야 해요. 앱이 세 개면 같은 코드를 세 번 만들게 돼요. 다음 강의에서는 AI 앱이 도구를 가진 프로그램과 메시지를 주고받는 규칙인 MCP를 배우고, get_price를 MCP 서버로 바꿔요.")
 
 # =====================================================================================================================
 # wrap
@@ -441,7 +441,7 @@ d.recap([("함수를 도구로 알려 줄 때", "tools=", "ollama.chat(..., tool
         "2강에서는 오늘의 가격 도구를 MCP 서버로 바꾸고, 클라이언트와 서버가 주고받는 JSON을 읽어요.",
         "오늘 쓴 코드를 상황별로 정리했어요. 함수는 tools=로 알려 주고, 모델의 요청은 tool_calls에서 꺼내요. TOOLS에서 이름으로 함수를 찾아 실행하고, 결과는 role이 tool인 메시지로 추가해요. 모델을 호출하는 횟수는 max_steps로 제한해요. 없는 이름이나 틀린 인자가 오면 이유를 글로 적어 모델에게 보내요. 다음 강의에서는 이 도구를 다른 앱에서도 쓰게 MCP 서버로 만들어요.")
 d.cheatsheet("도구 호출 한 장 요약",
-             ("코드", CALL, [("tools=[함수, …]", "함수를 도구로 알려 줘요"), ("message.tool_calls", "모델이 요청한 도구 목록이에요"), ("call.function.name", "도구 이름이고 종류는 글자예요"),
+             ("코드", CALL, [("tools=[함수, …]", "함수를 도구로 알려 줘요"), ("message.tool_calls", "모델이 요청한 도구 목록이에요"), ("call.function.name", "문자열로 된 도구 이름이에요"),
                            ("call.function.arguments", "인자가 든 딕셔너리예요"), ("TOOLS[name](**args)", "이름으로 함수를 찾아 실행해요"), ("role: tool", "도구 결과를 담은 메시지예요")]),
              ("용어", DESC, [("도구", "모델이 쓸 수 있게 알려 준 함수"), ("도구 호출", "도구 이름과 인자를 적은 모델의 요청"), ("JSON 스키마", "이름, 설명, 인자의 종류를 적은 JSON"),
                            ("docstring", "첫 줄은 도구 설명, Args는 인자 설명"), ("반복", "도구 요청이 없을 때까지 다시 묻기"), ("max_steps", "모델을 호출하는 횟수의 제한")]),

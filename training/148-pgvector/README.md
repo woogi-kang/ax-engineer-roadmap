@@ -20,7 +20,7 @@
 
 ## 시작하기 전에
 
-- [3강](../147-chunking)의 `split_paragraphs()`와 꼬리표, [2강](../146-embeddings)의 `ollama.embed()`와 코사인 유사도를 이어서 써요.
+- [3강](../147-chunking)의 `split_paragraphs()`와 꼬리표, [2강](../146-embeddings)의 `ollama.embed()`와 코사인 유사도를 이어서 써요. 임베딩 모델을 아직 받지 않았다면 `ollama pull qwen3-embedding:0.6b`로 먼저 받아요.
 - PostgreSQL 컨테이너와 `psql`은 [Docker와 데이터베이스 6강](../34-docker-postgres), `ORDER BY`와 `LIMIT`은 SQL 1강, `psycopg`와 `%s`는 [SQL 9강](../44-python-postgres)에서 배웠어요.
 - 파일은 [1강](../145-why-rag#파일을-놓는-자리)에서 정한 대로 `llm-shop` 안에 `src`와 `data`를 나란히 두고, `llm-shop` 폴더에서 명령을 실행해요.
 - 5432번 포트는 컨테이너 하나만 쓸 수 있어요. `docker ps`의 PORTS 열에 5432가 보이면 `docker stop 이름`으로 그 컨테이너를 먼저 꺼요.
@@ -106,7 +106,7 @@ flowchart TB
 | 연습 코드 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
 | --- | --- | --- | --- |
 | `LIMIT 3`의 결과를 그대로 쓰기 | HNSW로 찾은 조각이 모든 행을 비교해서 찾은 조각과 얼마나 같은지 재요 | 인덱스 때문에 답이 든 조각이 빠져도 모르고 지나가요 | `explain.py`로 인덱스를 만든 뒤, `search.py`에 `SET enable_seqscan = off`를 넣었을 때와 뺐을 때의 결과 비교하기 |
-| `CREATE INDEX`로 만들기 | 서비스 중에는 `CREATE INDEX CONCURRENTLY`로 만들어요 | 인덱스가 다 만들어질 때까지 새 조각을 저장하지 못해요 | psql에서 다른 이름으로 인덱스를 하나 더 만들어 보기 |
+| `CREATE INDEX`로 만들기 | 서비스 중에는 `CREATE INDEX CONCURRENTLY`로 만들어요 | 인덱스가 다 만들어질 때까지 새 조각을 저장하지 못해요 | psql에서 `CONCURRENTLY`를 붙이고 이름을 바꿔서 인덱스 하나 더 만들어 보기 |
 | 볼륨 하나에만 저장하기 | 정기적으로 백업하고, 백업한 파일이 복원되는지도 확인해요 | 디스크가 고장 나면 조각을 모두 다시 임베딩할 때까지 봇이 답하지 못해요 | `docker exec vdb pg_dump -U postgres postgres > vdb.sql` |
 | `-p 5432:5432`로 켜기 | `-p 127.0.0.1:5432:5432`로 내 컴퓨터에서만 접속하게 해요 | 같은 네트워크의 다른 컴퓨터가 데이터베이스에 접속할 수 있어요 | `docker ps`의 PORTS 열에서 `0.0.0.0` 찾기 |
 

@@ -169,7 +169,8 @@ for k, tk in enumerate(CHUNKS):
         first_empty = (xs, y0)
     xs += w + 12
 fx, fy = first_empty
-o.append(tag(fx - 300, fy + 140, "↑ 답이 끝났다는 정보와 토큰 수", GRAY, 3, size=32, lead=False))
+END_ = "답이 끝났다는 정보와 토큰 수 ↑"
+o.append(tag((fx + xs - 12) / 2 + 16 - sw(END_, 32, True), fy + 140, END_, GRAY, 3, size=32, lead=False))   # the arrow sits under the two empty boxes
 o.append(caption(fy + 200, "채팅 화면에서 답이 조금씩 나타나게 할 때 이 조각을 차례로 보여 줘요.", 4))
 assert len(CHUNKS) == 13 and CHUNKS[:3] == ["형", "광", "펜"]
 d.save("stream", o, "invoke로 호출하면 답이 다 만들어질 때까지 기다려야 해요. stream을 쓰면 만들어진 만큼 바로 오니, for 문으로 받으면서 화면에 출력해요. 상품 세 개를 쉼표로 이어 달라고 했더니 13조각이 왔어요. 형광펜은 세 조각으로 나뉘었어요. LLM API와 프롬프팅 1강에서 본 것처럼 모델이 글을 토큰 단위로 만들기 때문이에요. 마지막 두 조각에는 글이 없고, 답이 끝났다는 정보와 토큰 수가 들어 있어요. ollama 패키지에서는 ollama.chat에 stream=True를 넣어 같은 일을 해요. 코드의 flush=True도 빠뜨리지 마세요. 이 값이 없으면 파이썬이 줄이 끝날 때까지 글자를 모아 둬서, 답이 한꺼번에 나온 것처럼 보여요.", part=("p3", "스트리밍"))

@@ -121,12 +121,12 @@ LangChain이 만든 것도 평범한 PostgreSQL 테이블이라 `psql`로 볼 �
 | 연습 코드 | 회사에서 더하는 것 | 없으면 생기는 일 | 직접 해 보기 |
 | --- | --- | --- | --- |
 | `load.py`를 실행할 때마다 테이블을 지우고 다시 만들기 | 테이블을 만드는 SQL 파일을 Git으로 따로 관리해요 | 다시 저장하는 동안 봇이 조각을 찾지 못해요 | `\d lc_chunks`를 보고 같은 테이블을 만드는 `CREATE TABLE` 문 써 보기 |
-| `ids` 없이 저장하기 | 조각마다 항상 같은 id를 만들어 함께 넘겨요 | 다시 저장할 때마다 같은 조각이 또 들어가요 | `load.py`에서 아래 `uuid5` id로 `add_documents()`를 두 번 호출한 뒤 행 수 세어 보기 |
+| `ids` 없이 저장하기 | 조각마다 항상 같은 id를 만들어 함께 넘겨요 | 다시 저장할 때마다 같은 조각이 또 들어가요 | `load.py`에서 아래 `uuid5` id로 `add_documents()`를 두 번 호출한 뒤 `SELECT count(*) FROM lc_chunks`로 행 수 세어 보기 |
 | 답의 길이를 제한하지 않기 | 답을 몇 토큰까지 받을지 정해요 | 모델이 같은 글을 되풀이하면 답이 끝나지 않아요 | `rag_chain.py`의 모델 줄에 `num_predict=500`을 넣고 네 질문 다시 실행하기 |
 
 - **테이블 관리**: `load.py`처럼 지우고 다시 만들면 직접 추가한 열과 인덱스도 사라져요. `PGVectorStore.create_sync()`로는 SQL로 만들어 둔 테이블도 열어요. 열 이름이 다르면 `id_column`, `content_column`, `embedding_column`에 적어요. 그래서 테이블은 SQL로 만들고 저장과 검색만 LangChain에 맡겨도 돼요.
-- **같은 id**: id가 같으면 새 행을 만들지 않고 그 행의 글과 벡터를 바꿔요. id 열이 `uuid`라서 파일 이름과 번호로 `str(uuid.uuid5(uuid.NAMESPACE_URL, "refund.md#1"))`처럼 만들어요. 다만 `add_documents()`로는 원본에서 없어진 조각이 지워지지 않고, 조각을 하나씩 저장하다가 중간에 멈추면 일부만 바뀌어요. 여러 조각을 한 번에 바꾸고 지우는 방법은 [RAG 9강](../233-rag-index-sync)에서 다뤘어요.
-- **잘린 답**: `num_predict`로 길이를 제한하면 답이 중간에 잘릴 수 있어요. [2강](../159-langchain-basics)의 실습 4처럼 `include_raw=True`로 원래 응답도 받아 `done_reason`이 `length`인지 확인해요.
+- **같은 id**: id가 같으면 새 행을 만들지 않고 그 행의 글과 벡터를 바꿔요. id 열이 `uuid`라서 파일 이름과 번호로 `str(uuid.uuid5(uuid.NAMESPACE_URL, "refund.md#1"))`처럼 만들고, 조각 순서대로 모은 목록을 `add_documents(docs, ids=ids)`로 넘겨요. 다만 `add_documents()`로는 원본에서 없어진 조각이 지워지지 않고, 조각을 하나씩 저장하다가 중간에 멈추면 일부만 바뀌어요. 여러 조각을 한 번에 바꾸고 지우는 방법은 [RAG 9강](../233-rag-index-sync)에서 다뤘어요.
+- **잘린 답**: `num_predict`로 길이를 제한하면 답이 중간에 잘릴 수 있어요. 500으로 정했을 때 네 질문의 답은 잘리지 않았지만, 질문이 달라지면 잘리기도 하니 [2강](../159-langchain-basics)의 실습 4처럼 `include_raw=True`로 원래 응답도 받아 `done_reason`이 `length`인지 확인해요.
 - **버전**: `langchain-postgres`는 아직 0.0.x 버전이라 올릴 때 쓰는 방법이 바뀌기도 해요. [공식 README](https://github.com/langchain-ai/langchain-postgres/blob/main/README.md)에도 0.0.14부터는 예전 `PGVector` 클래스 대신 `PGVectorStore`로 옮기라는 안내가 있어요. 버전을 고정해 두고, 올릴 때는 검색 평가를 다시 해요.
 
 ### 장단점 (25쪽)
@@ -358,6 +358,7 @@ uv run src/rag_safe.py
 | `load.py`가 `IndexError: list index out of range`로 멈춰요 | `src` 옆에 `data/manual`이 없어서 조각을 읽지 못했어요 | `src`와 `data`를 나란히 두고 다시 실행해요 |
 | `ValueError: Id column, langchain_id, does not exist.` | 테이블을 아직 만들지 않았어요 | `uv run src/load.py`를 먼저 실행해요 |
 | `sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb`를 실행해요 |
+| `Psycopg cannot use the 'ProactorEventLoop' to run in async mode` | Windows에서 파이썬이 기본으로 쓰는 비동기 실행 방식을 psycopg가 지원하지 않아요 | `store.py` 맨 위에 `import asyncio`와 `asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())` 두 줄을 넣어요 |
 | `ImportError: cannot import name 'HNSWIndex' from 'langchain_postgres'` | 가져오는 경로가 달라요 | `from langchain_postgres.v2.indexes import HNSWIndex`로 적어요 |
 | `filter`를 넣으면 결과가 비어 있어요 | 그 메타데이터를 저장하지 않았거나, 열은 있는데 저장소를 열 때 `metadata_columns`에서 빠뜨렸어요 | `load.py`의 `metadata`를 먼저 보고, 다음으로 `open_store()`의 `metadata_columns`를 봐요 |
 | 거리가 RAG 4강과 많이 달라요 | 임베딩 모델이나 문서를 나눈 방법이 달라요 | 두 코드가 같은 모델과 같은 `chunks.py`를 쓰는지 확인해요 |
@@ -382,8 +383,8 @@ node ../tools/export.js slides langchain-rag-slides.pdf
 - 출력은 2027-01-02에 GitHub Actions의 리눅스 서버(CPU 4개)와 `pgvector/pgvector:pg18` 컨테이너로 받았어요. `vdb`가 꺼졌을 때의 오류(160-06)만 2026-12-21에 받은 것이에요.
 - `langchain-postgres` 0.0.19는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치하고, RAG 과목의 0.5.1과는 한 프로젝트에 설치되지 않아요(2026-12-22 확인).
 - `filter`의 이름이 `metadata_columns`에 있으면 그 열을, 없으면 `langchain_metadata`를 찾는 것, `ids` 없이 두 번 저장하면 두 배가 되는 것은 2026-12-22에 PostgreSQL 17과 연습용 임베딩으로 확인했어요.
-- id가 같으면 행을 바꾸는 것(`ON CONFLICT … DO UPDATE`)과 조각마다 따로 저장하는 것은 2027-01-03에 `langchain-postgres` 0.0.19의 `v2/async_vectorstore.py`에서 읽었어요. `uuid5`와 `num_predict`를 넣은 코드는 2027-01-02에 다시 실행하려 했지만, 테이블을 만들기 전에 저장소를 열어 멈췄어요. 아직 확인하지 못했어요.
-- 근거(2027-01-03에 확인): [langchain-postgres README](https://github.com/langchain-ai/langchain-postgres/blob/main/README.md), [PGVectorStore 문서](https://docs.langchain.com/oss/python/integrations/vectorstores/pgvectorstore).
+- id가 같으면 행을 바꾸는 것(`ON CONFLICT … DO UPDATE`)과 조각마다 따로 저장하는 것은 2027-01-03에 `langchain-postgres` 0.0.19의 `v2/async_vectorstore.py`에서 읽었어요. `uuid5` id로 두 번 저장하는 연습은 아직 실행해 보지 못했어요. `rag_chain.py`의 모델 줄에 `num_predict=500`을 넣고 2027-01-03에 리눅스 서버에서 실행했더니, 네 질문의 답과 출처가 넣기 전과 같고 중간에 잘린 답도 없었어요.
+- Mac과 Windows에서는 실행해 보지 못했어요. 문제 해결의 `ProactorEventLoop`는 [psycopg 문서](https://www.psycopg.org/psycopg3/docs/advanced/async.html)의 Windows 안내를 보고 적었으니, Windows 수업이라면 `load.py`부터 먼저 실행해 보세요. 나머지 근거(2027-01-03에 확인): [langchain-postgres README](https://github.com/langchain-ai/langchain-postgres/blob/main/README.md), [PGVectorStore 문서](https://docs.langchain.com/oss/python/integrations/vectorstores/pgvectorstore).
 - 문서를 읽어 오는 loader와 글을 나누는 text splitter는 다루지 않아요. 결과를 RAG 과목과 비교하려고 RAG 3강의 `chunks.py`를 그대로 써요.
 - 슬라이드의 RAG 4강, 5강, 6강 코드와 출력은 그 강의 폴더에서 읽어요. 그림을 그리는 함수는 `../tools/llmdeck.py`에 있어요.
 

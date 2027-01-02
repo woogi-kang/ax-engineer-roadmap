@@ -216,20 +216,20 @@ d.save("hook_flow", o, "앞 장에서 일어난 일을 순서대로 그렸어요
 o = d.page("perm", "3. 권한", "권한 규칙은 deny, ask, allow 순서로 검사해요")
 PERM = SET[SET.index('"permissions"'):SET.index("},", SET.index('"permissions"')) + 1]
 PERM = "\n".join(l.removeprefix("  ") for l in PERM.split("\n"))
-c = Code(96, 200, 1728, PERM, title=".claude/settings.json (permissions 부분)", lang="json", fs=42, sid="perm")
+c = Code(96, 200, 1728, PERM, title=".claude/settings.json (permissions 부분)", lang="json", fs=34, sid="perm")
 o.append(c.html())
 o.append(c.mark(1, c.find('"allow"'), '"Bash(uv run main.py)", "mcp__shop__get_price"', RES))
 o.append(c.mark(2, c.find('"deny"'), '"Bash(git push *)", "Read(.env)"', ERR))
-oy = 200 + c.h + 70
+oy = 200 + c.h + 60
 for k, (w, cc, s_) in enumerate((("deny", ERR, "걸리면 막아요"), ("ask", USER, "걸리면 물어봐요"), ("allow", RES, "걸리면 바로 실행해요"))):
     x = 96 + k * 614
-    o.append(nbox(x, oy, 500, 150, w, cc, s_, order=3, fs=40, attrs=DELAY(k * 120)))
+    o.append(nbox(x, oy, 500, 140, w, cc, s_, order=3, fs=40, attrs=DELAY(k * 120)))
     if k < 2:
-        o.append(arrow(x + 508, oy + 75, x + 606, oy + 75, GRAY, 3, 5, 16))
-t = Term(96, oy + 180, 1728, [r for r in run_rows("167-13") if r[1].startswith(("[도구]", "[결과]"))], fs=26, title="Bash(git *)를 허용하고 git push를 부탁한 실행", sid="perm")
+        o.append(arrow(x + 508, oy + 70, x + 606, oy + 70, GRAY, 3, 5, 16))
+t = Term(96, oy + 200, 1728, [r for r in run_rows("167-13") if r[1].startswith("[결과]")], fs=26, title="Bash(git *)를 허용하고 git push를 부탁한 실행", sid="perm")
 o.append(f'<div{rise(4)}>' + t.html() + '</div>')
 o.append(t.mark(4, t.find("has been denied"), "has been denied", ERR))
-o.append(caption(oy + 180 + t.h + 20, "처음 걸린 규칙을 따라요. deny에 걸리면 allow에 적혀 있어도 막혀요.", 4))
+o.append(caption(oy + 200 + t.h + 40, "처음 걸린 규칙을 따라요. deny에 걸리면 allow에 적혀 있어도 막혀요.", 4))
 d.save("perm", o, "훅은 코드로 검사하지만, 막을 명령이 분명하면 권한 규칙 한 줄로도 충분해요. allow에는 묻지 않고 실행해도 되는 것, deny에는 실행하면 안 되는 것을 적어요. 이 폴더에서는 uv run main.py와 가격 조회 도구를 허용하고, git push와 .env 읽기를 막았어요. Claude Code는 deny부터 확인하고 처음 걸린 규칙을 따라요. 아래는 Git 저장소로 만든 폴더에서 git 명령을 모두 허용하고 git push를 부탁한 기록이에요. 허용 목록에 있는 명령이지만 deny에 먼저 걸려서 막혔어요. 어느 규칙에도 걸리지 않으면 사람에게 물어봐요. claude -p처럼 물어볼 사람이 없을 때는 거절해요.", part=("p3", "권한"))
 
 o = d.page("perm_env", "3. 권한", "Read(.env)는 Read 도구를 막지만 grep -r은 막지 못해요")
@@ -249,7 +249,7 @@ d.save("perm_env", o, ".env를 읽어 달라고 부탁했더니 Read 도구가 �
 
 WARN_ = O("167-04").split("\n")[0]
 o = d.page("trust", "3. 권한", "신뢰하지 않은 폴더에서 allow는 무시되지만 훅은 실행돼요")
-t = Term(96, 200, 1728, [("warn", WARN_)], fs=26, title="터미널 · 오늘 실행마다 나온 첫 줄", sid="trust")
+t = Term(96, 200, 1728, wrap_words([("warn", WARN_)], 26, 1728), fs=26, title="터미널 · 오늘 실행할 때마다 나온 첫 줄", sid="trust")
 o.append(t.html())
 o.append(t.mark(1, t.find("Ignoring 2"), "Ignoring 2 permissions.allow entries", LIM))
 o.append(t.mark(1, t.find("has not been trusted"), "has not been trusted", LIM))
@@ -307,19 +307,19 @@ o.append(caption(200 + t.h + 50, "답에 숫자가 있으면 [결과] 줄에도 
 d.save("mcp_denied", o, "볼펜 가격을 물었더니 모델이 get_price를 호출했어요. 시작 줄의 도구가 네 개이니 쇼핑몰 서버는 잘 연결됐어요. 그런데 결과 줄을 보면 이 도구를 쓸 권한이 없다고 나와요. settings.json의 allow에 적어 뒀지만, 신뢰하지 않은 폴더라서 무시된 거예요. 모델은 가격을 조회하지 못했다고 말하지 않고 3,500원이라고 답했어요. 실제 가격은 5,000원이에요. 답의 문장만 읽으면 조회한 값처럼 보여요. 그래서 숫자가 들어간 답은 결과 줄과 함께 확인해요." + CUTW)
 
 o = d.page("mcp_allowed", "4. MCP 서버 연결", "도구를 허용하면 서버에서 받은 가격으로 답해요")
-t = Term(96, 200, 1728, cmd("볼펜 가격을 알려 주세요.", '--tools "" --allowedTools mcp__shop__get_price') + run_rows("167-12"), fs=24, title="터미널 · ~/harness3/shop-app", sid="mcp_allowed")
+t = Term(96, 200, 1728, cmd("볼펜 가격을 알려 주세요.", '--tools "" --allowedTools mcp__shop__get_price') + [r for r in run_rows("167-12") if not r[1].startswith(("[경고]", "[기록]"))], fs=24, title="터미널 · ~/harness3/shop-app", sid="mcp_allowed")
 o.append(t.html())
 o.append(t.mark(1, t.find("--allowedTools"), "--allowedTools mcp__shop__get_price", LIM))
 o.append(t.mark(2, t.find("[결과]"), "5000원", RES))
 o.append(t.mark(2, t.find("[답]"), "5000원", RES))
-ty = 200 + t.h + 20
+ty = 200 + t.h + 44
 rows_ = [["연결되지 않음", "쓸 수 있는 도구 0개", "서버만 직접 실행해서 오류를 찾아요"],
          ["연결됨, 권한 없음", "you haven't granted it yet.", "--allowedTools로 도구를 허용해요"],
          ["연결됨, 권한 있음", "도구가 반환한 값", "답이 [결과] 줄의 값과 같은지 봐요"]]
 o.append(table(96, ty, 1728, [("상태", 440), ("실행 기록에 나오는 것", 600), ("할 일", 688)], rows_, fs=26, rowh=76,
                colors={(0, 1): ERR, (1, 1): ERR, (2, 1): RES}, attrs=STAGGER(3, 120)))
-o.append(caption(ty + table_h(rows_, 76) + 20, "서버가 연결되지 않아도 Claude Code는 멈추지 않아요. [시작] 줄의 도구 수부터 봐요.", 4))
-d.save("mcp_allowed", o, "같은 질문에 --allowedTools로 가격 조회 도구를 허용했어요. 이번에는 결과 줄에 5000원이 나오고 답도 같은 금액이에요. 아래 표는 답이 이상할 때 어디를 볼지 정리한 거예요. 도구가 0개면 서버가 연결되지 않은 거예요. 패키지를 내려받지 못하는 컴퓨터에서 실행했더니, 오류 메시지 없이 가격을 알려 주지 않았다는 답만 나왔어요. 이때는 uv run --with mcp==2.4.0 shop_server.py로 서버만 실행해 보세요. 오류가 나오면 그 오류부터 고치고, 아무 출력 없이 멈춰 있으면 정상이니 Ctrl+C로 끝내요. 도구를 호출했는데 권한이 없다고 나오면 연결은 된 것이니 도구만 허용하면 돼요." + CUTW)
+o.append(caption(ty + table_h(rows_, 76) + 36, "서버가 연결되지 않아도 Claude Code는 멈추지 않아요. [시작] 줄의 도구 수부터 봐요.", 4))
+d.save("mcp_allowed", o, "같은 질문에 --allowedTools로 가격 조회 도구를 허용했어요. 이번에는 결과 줄에 5000원이 나오고 답도 같은 금액이에요. 아래 표는 답이 이상할 때 어디를 볼지 정리한 거예요. 도구가 0개면 서버가 연결되지 않은 거예요. 패키지를 내려받지 못하는 컴퓨터에서 실행했더니, 오류 메시지 없이 가격을 알려 주지 않았다는 답만 나왔어요. 이때는 uv run --with mcp==2.4.0 shop_server.py로 서버만 실행해 보세요. 오류가 나오면 그 오류부터 고치고, 아무 출력 없이 멈춰 있으면 정상이니 Ctrl+C로 끝내요. 도구를 호출했는데 권한이 없다고 나오면 연결은 된 것이니 도구만 허용하면 돼요. 맨 위의 경고와 마지막 기록 줄은 화면에서 뺐어요.")
 
 # =====================================================================================================================
 # part 5: 스킬
@@ -427,7 +427,7 @@ d.trouble([["Ignoring 2 permissions.allow entries … has not been trusted.", "�
            ["PreToolUse:Bash hook error: […]: 막음: …", "훅이 2로 끝나 명령을 막았어요", "막아야 할 명령이면 그대로 둬요"],
            ["막아야 할 명령이 통과해요", "matcher가 도구 이름과 다르거나 훅이 오류로 끝났어요", "JSON을 넣어 훅만 시험하고 \"onFailure\": \"block\"을 적어요"],
            ["스킬의 단계를 건너뛰어요", "모델이 읽고 따르지 않았어요", "실행 기록에 명령이 있는지 코드로 확인해요"]],
-          "첫 줄의 경고는 오늘 실행마다 나왔어요. 내가 만든 폴더라면 대화형으로 한 번 열어 신뢰한다고 답하면 돼요. 둘째와 셋째 줄은 헷갈리기 쉬워요. 도구가 0개면 서버가 연결되지 않은 것이고, 도구를 호출한 뒤에 허락이 필요하다고 나오면 권한이 없는 거예요. 넷째 줄에는 error라고 적혀 있지만, 훅이 고장 난 것은 아니고 명령을 막았다는 기록이에요. 반대로 막아야 할 명령이 통과하면, 8쪽에서 한 것처럼 훅만 따로 시험해서 종료 코드부터 확인해요.",
+          "첫 줄의 경고는 오늘 실행할 때마다 나왔어요. 내가 만든 폴더라면 대화형으로 한 번 열어 신뢰한다고 답하면 돼요. 둘째와 셋째 줄은 헷갈리기 쉬워요. 도구가 0개면 서버가 연결되지 않은 것이고, 도구를 호출한 뒤에 허락이 필요하다고 나오면 권한이 없는 거예요. 넷째 줄에는 error라고 적혀 있지만, 훅이 고장 난 것은 아니고 명령을 막았다는 기록이에요. 반대로 막아야 할 명령이 통과하면, 8쪽에서 한 것처럼 훅만 따로 시험해서 종료 코드부터 확인해요.",
           cols=(("메시지·증상", 760), ("원인", 460), ("해결", 508)), fs=22, rowh=104)
 d.recap([("명령의 내용을 확인해 막기", "PreToolUse 훅", "sys.exit(2) + 표준 오류에 이유", LIM),
          ("읽거나 실행하면 안 되는 것", "deny", '"deny": ["Read(.env)", "Bash(git push *)"]', LIM),

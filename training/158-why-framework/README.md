@@ -99,7 +99,7 @@ flowchart LR
 
 `create_agent()`는 LangChain에 있고 실행은 LangGraph가 해요. 이름이 비슷한 LangSmith까지 세 가지를 구분해 두세요.
 
-- **LangChain**: 모델, 메시지, 프롬프트, 검색기, 도구를 같은 방식으로 쓰게 해 주는 패키지예요. 2~4강에서 배워요.
+- **LangChain**: 모델, 메시지, 프롬프트, 검색기(리트리버), 도구를 같은 방식으로 쓰게 해 주는 패키지예요. 2~4강에서 배워요.
 - **LangGraph**: 실행 순서와 갈림길을 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. `langchain`을 설치하면 함께 설치돼요. 5~6강에서 배워요.
 - **LangSmith**: 실행 기록을 모아서 보여 주고 답을 평가하는 서비스예요. 7강에서 배워요.
 
@@ -107,7 +107,7 @@ flowchart LR
 
 직접 만든 반복문에는 `max_steps=5`가 적혀 있어서 모델을 다섯 번 호출하면 멈춰요. `create_agent()` 줄에는 이런 숫자가 없어요. `langchain` 1.7.0은 노드를 9,999번 실행한 뒤에야 `GraphRecursionError`로 멈춰요. 도구만 계속 고르는 가짜 모델로 실행했더니 모델을 5,000번 호출한 뒤에 멈췄어요. [4강](../161-langchain-agent)에서 이 횟수를 우리 코드에 적어요.
 
-모델이 없는 도구를 고르면 프로그램을 끝내지 않고, 모델에게 `Error: get_weather is not a valid tool, try one of [get_price, get_hours].`라는 글을 보내요. 모델은 이 글을 읽고 다시 골라요.
+모델이 목록에 없는 도구를 고르면 프로그램을 끝내지 않고, 모델에게 `Error: get_weather is not a valid tool, try one of [get_price, get_hours].`라는 글을 보내요. 모델은 이 글을 읽고 다시 골라요.
 
 오류 메시지도 길어져요. Ollama를 끄고 실행하면 `langchain_core`, `langchain_ollama`, `httpx` 안의 파일 위치가 스무 줄 가까이 나와요. 맨 아래의 `httpx.ConnectError: [Errno 111] Connection refused`가 원인이에요. 에이전트로 실행했다면 그 아래에 `During task with name 'model' …` 줄이 하나 더 나오니 바로 윗줄을 읽어요.
 

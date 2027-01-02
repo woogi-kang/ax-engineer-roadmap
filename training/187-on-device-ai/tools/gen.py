@@ -111,7 +111,7 @@ d.save("two", o, "왼쪽과 오른쪽은 같은 페이지예요. 쇼핑몰 고�
 
 o = d.page("kinds", PARTS[0], "기기에 이미 있는 모델과 앱에 넣는 모델")
 for k, (h_, c, who, ex, good, bad) in enumerate((("내장 모델", DEV, "운영체제나 브라우저가 관리해요", "Apple Foundation Models, Gemini Nano", "앱에 모델 파일을 넣지 않아도 돼요", "없는 기기가 많고, 모델을 직접 고르지 못해요"),
-                                                  ("앱에 넣는 모델", BL, "직접 고른 파일을 앱과 함께 배포해요", "LiteRT-LM, WebLLM, Transformers.js", "모든 기기에서 같은 모델을 써요", "파일이 커서 받는 데 오래 걸려요"))):
+                                                  ("앱에 넣는 모델", BL, "직접 고른 파일을 앱과 함께 배포해요", "LiteRT-LM, WebLLM, Transformers.js", "기기가 달라도 같은 모델을 써요", "파일이 커서 받는 데 오래 걸려요"))):
     x = 96 + k * 884
     o.append(nbox(x, 220, 844, 170, h_, c, who, order=k + 1, fs=42, mono=False))
     for j, (a_, b_) in enumerate((("예", ex), ("장점", good), ("단점", bad))):

@@ -22,7 +22,7 @@
 
 - 프롬프트 인젝션은 [LLM API와 프롬프팅 6강](../143-prompt-eval-injection)에서, 도구를 호출하는 반복문은 [도구 호출과 MCP 1강](../153-tool-calling)에서 배웠어요. 5파트는 [LangChain과 LangGraph 4강](../161-langchain-agent)의 `create_agent`와 미들웨어를 이어서 써요.
 - 정규식을 몰라도 괜찮아요. 이 강의에서 쓰는 기호는 1번 실습에서 표로 설명해요.
-- Ollama에 `qwen3:4b-instruct-2507-q4_K_M`이 있어야 해요. 모델을 쓰지 않는 실습 두 개는 Ollama 없이도 할 수 있어요.
+- Ollama에 `qwen3:4b-instruct-2507-q4_K_M`이 있어야 해요. `mask_cases.py`와 `filter_demo.py`는 모델을 쓰지 않아서 Ollama 없이도 실행돼요.
 - 모델의 답은 Ollama 0.40.25, langchain 1.7.0, langchain-ollama 1.2.0으로 실제로 받은 결과예요. 다시 실행하면 문장이 조금 달라질 수 있어요.
 
 ## 구성

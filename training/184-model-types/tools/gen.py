@@ -75,7 +75,7 @@ o = d.page("sees", "1. 들어가기", "사진을 입력받는 모델은 합계�
 o.append(img("receipt_shop.png", 96, 200, 420, None))
 t = term("sees", [("cmd", "ollama run qwen3.5:2b --think=false \\"), ("cmd2", "    './img/receipt_shop.png 합계가 얼마예요?"), ("cmd2", "     한 문장으로 답해 주세요.'"), ("ok", O("184-03").split("\n")[0])], x=560, w=1264, fs=34)
 o += [t.html(), t.mark(1, 0, "qwen3.5:2b", SEE), t.ring(2, 3, "14,000원", OK)]
-o.append(outline(2, 150, 416, 312, 58, OK, 5, 8))
+o.append(outline(2, 158, 438, 296, 48, OK, 5, 8))
 o.append(caption(200 + t.h + 50, "모델만 바꿨어요. 입력할 정보를 지원하는 종류인지 먼저 확인해요.", 3, x=560, w=1264))
 d.save("sees", o, '사진은 그대로 두고 모델을 qwen3.5 2b로 바꿨더니 합계가 14,000원이라고 맞게 답했어요. 한 문장으로 답해 달라는 말도 질문에 추가했어요. 2b는 앞에서 쓴 4b보다 파라미터가 적은데도 사진을 입력받는 모델이라 합계를 맞게 답했어요. 그래서 모델의 크기를 비교하기 전에, 내가 넣을 정보를 지원하는 종류인지 먼저 확인해야 해요. 명령을 적는 방법은 3파트에서 배워요.')
 
@@ -153,7 +153,7 @@ o = d.page("shape", "4. 파이썬으로 영수증 읽기", "받을 값을 Pydant
 o.append(img("receipt_wrong.png", 1330, 200, 494, None))
 c = Code(96, 200, 1180, cut("class Item", "\n\n\ndef read_receipt"), title="receipt.py", fs=34, sid="shape", path="~/llm-shop")
 o += [c.html(), c.mark(1, c.find("store: str"), "store: str", IN), c.mark(1, c.find("date: str"), "date: str", IN), c.mark(2, c.find("items: list"), "items: list[Item]", SEE), c.mark(3, c.find("total: int"), "total: int", OK)]
-o += [outline(1, 1500, 256, 160, 90, IN, 4, 8), outline(2, 1402, 362, 354, 100, SEE, 4, 8), outline(3, 1402, 482, 354, 56, OK, 4, 8)]
+o += [outline(1, 1486, 262, 182, 88, IN, 4, 8), outline(2, 1402, 374, 352, 94, SEE, 4, 8), outline(3, 1402, 498, 352, 50, OK, 4, 8)]
 o.append(caption(200 + c.h + 50, "금액은 int로 받아요. 9,000원 같은 글자로 받으면 바로 더하지 못해요.", 4, w=1180))
 d.save("shape", o, '터미널에서는 합계를 문장으로 받았는데, 여러 장을 표로 모으려면 값이 항상 같은 형식이어야 해요. LLM API와 프롬프팅 5강에서 한 것처럼 받을 값을 Pydantic 클래스로 적어요. Item은 품목 한 줄이고 Receipt는 영수증 한 장이에요. 품목은 여러 개라서 리스트로 받고, 금액은 바로 더할 수 있게 int로 적었어요. 오른쪽은 이 파트의 끝에서 읽을 영수증이에요. 클래스에 적은 이름과 영수증에서 그 값이 있는 자리를 같은 색으로 표시했어요.', part=("p4", "파이썬으로 영수증 읽기"))
 
@@ -186,7 +186,7 @@ o = d.page("catch", "4. 파이썬으로 영수증 읽기", "검산으로 합계�
 o.append(img("receipt_wrong.png", 96, 200, 420, None))
 L10 = O("184-10").split("\n")
 t = term("catch", [("cmd", "uv run receipt.py img/receipt_wrong.png")] + [("out", l) for l in L10[:-1]] + [("err", L10[-1])], x=560, w=1264, fs=36, lh=1.85)
-o += [outline(1, 160, 438, 294, 48, ERR, 5, 8), t.html(), t.mark(1, 4, "16,500원", ERR), t.mark(2, 4, "15,500원", OK), t.ring(3, 5, "사람이 다시 봐요", ERR), t.box(4, 3, "스탯프", IN)]
+o += [outline(1, 158, 450, 296, 48, ERR, 5, 8), t.html(), t.mark(1, 4, "16,500원", ERR), t.mark(2, 4, "15,500원", OK), t.ring(3, 5, "사람이 다시 봐요", ERR), t.box(4, 3, "스탯프", IN)]
 o.append(caption(200 + t.h + 50, "스탬프를 스탯프로 잘못 읽은 것은 금액 검산으로 찾지 못해요.", 4, x=560, w=1264))
 d.save("catch", o, '일부러 합계를 틀리게 그린 영수증이에요. 9,000원과 6,500원을 더하면 15,500원인데 16,500원이 찍혀 있어요. 모델은 적힌 대로 16,500원이라고 읽었고, 코드가 품목 금액을 더해서 1,000원이 다르다는 것을 찾았어요. 그래서 사람이 확인하라는 결과가 나왔어요. 검산으로 찾지 못한 실수도 있어요. 사진에는 스탬프라고 적혀 있는데 모델은 스탯프라고 읽었어요. 금액만 비교하는 검산으로는 이름이 틀린 것을 알 수 없으니, 회사에서는 읽은 이름이 상품 테이블에 있는지도 확인해야 해요.')
 assert "16,500" in L10[3] and "15,500" in L10[3] and "스탯프" in L10[2]

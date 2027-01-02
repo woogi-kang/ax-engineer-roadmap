@@ -139,7 +139,7 @@ Chrome의 내장 모델은 `LanguageModel`이라는 이름으로 사용해요. �
 ### 1. 프로젝트 만들기
 
 ```bash
-cd ~/practice
+mkdir -p ~/practice && cd ~/practice
 uv init --no-package on-device
 cd on-device
 uv add "fastapi[standard]" ollama
@@ -169,7 +169,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 INFO:     Application startup complete.
 ```
 
-이 터미널은 그대로 두고, 새 터미널을 열어 문의를 보내요. 서버를 끌 때는 첫 번째 터미널에서 `Ctrl+C`를 눌러요.
+이 터미널은 그대로 두고, 새 터미널을 열어 문의를 보내요. Windows에서는 [FastAPI 5강](../133-fastapi-body)처럼 Git Bash에서 실행해요. 서버를 끌 때는 첫 번째 터미널에서 `Ctrl+C`를 눌러요.
 
 ```bash
 curl -s http://127.0.0.1:8000/classify -H "Content-Type: application/json" -d '{"text": "같은 금액이 두 번 빠져나갔어요"}'
@@ -236,7 +236,7 @@ await LanguageModel.availability({
 
 ### 6. 가짜 모델로 화면 확인하기 (3, 20쪽)
 
-아직 한국어로 `available`이 나오는 브라우저를 구하기 어려워서, 화면이 바뀌는 순서는 가짜 모델로 확인해요. [fake-model.js](./src/fake-model.js)의 내용을 콘솔에 모두 붙여 넣고 분류하기를 눌러요. Chrome에서 붙여 넣기를 막는다는 안내가 나오면, 방금 내려받은 이 파일의 내용인지 확인하고 허용해요.
+아직 한국어로 `available`이 나오는 브라우저를 구하기 어려워서, 화면이 바뀌는 순서는 가짜 모델로 확인해요. [fake-model.js](./src/fake-model.js)의 내용을 콘솔에 모두 붙여 넣고 분류하기를 눌러요. Chrome에서 붙여 넣기를 막는다는 안내가 나오면, 방금 내려받은 이 파일의 내용인지 확인한 다음, 안내에 적힌 문구를 콘솔에 입력하고 다시 붙여 넣어요.
 
 ```
 내장 모델이 준비됐어요. 문의가 이 기기를 떠나지 않아요.

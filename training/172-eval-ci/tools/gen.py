@@ -237,10 +237,10 @@ o.append(c.band(5, 16, 17, OK, 0.2))
 o.append(c.mark(5, 17, "run_eval.py", OK))
 o.append(c.tag(5, 16, "1로 끝나면 PR에 빨간 X", ERR))
 o.append(caption(200 + c.h + 40, "uses는 남이 만든 단계를 가져다 쓰고, run은 터미널 명령을 실행해요.", 6))
-d.save("yaml_steps", o, "두 번째 job인 eval이에요. needs에 changes를 적어서 changes가 끝난 뒤에 시작하고, if 조건 때문에 yes일 때만 실행돼요. services에는 함께 실행할 컨테이너를 적어요. Docker와 데이터베이스 과목에서 쓴 것과 같은 Ollama 공식 이미지예요. steps는 위에서부터 차례로 실행되고, 하나라도 실패하면 거기서 멈춰요. uses는 남이 만들어 둔 단계를 가져다 쓰는 줄이에요. actions/checkout은 저장소 파일을 받고, astral-sh/setup-uv는 uv를 설치해요. 골뱅이 뒤는 버전인데, setup-uv에는 v10처럼 앞자리만 적는 태그가 없어서 v10.4.2까지 적어요. 모델 받기 단계의 첫 줄은 2초 간격으로 Ollama에 요청을 보내면서 응답을 기다려요. 컨테이너가 켜져도 그 안의 Ollama는 몇 초 뒤에야 요청을 받기 때문이에요. 마지막 단계에서 run_eval.py가 1로 끝나면 eval 전체가 실패해요. 이 파일은 문법과 단계별 명령만 확인했고, GitHub에서 실행해 보지는 않았어요.")
+d.save("yaml_steps", o, "두 번째 job인 eval이에요. needs에 changes를 적어서 changes가 끝난 뒤에 시작하고, if 조건 때문에 yes일 때만 실행돼요. services에는 함께 실행할 컨테이너를 적어요. Docker 과목에서 쓴 컨테이너와 같은 방식이고, 여기서는 Ollama가 배포하는 이미지를 켜요. steps는 위에서부터 차례로 실행되고, 하나라도 실패하면 거기서 멈춰요. uses는 남이 만들어 둔 단계를 가져다 쓰는 줄이에요. actions/checkout은 저장소 파일을 받고, astral-sh/setup-uv는 uv를 설치해요. 골뱅이 뒤는 버전인데, setup-uv에는 v10처럼 앞자리만 적는 태그가 없어서 v10.4.2까지 적어요. 모델 받기 단계의 첫 줄은 2초 간격으로 Ollama에 요청을 보내면서 응답을 기다려요. 컨테이너가 켜져도 그 안의 Ollama는 몇 초 뒤에야 요청을 받기 때문이에요. 마지막 단계에서 run_eval.py가 1로 끝나면 eval 전체가 실패해요. 이 파일은 문법과 단계별 명령만 확인했고, GitHub에서 실행해 보지는 않았어요.")
 
 o = d.page("ci_flow", "4. PR마다 평가하기", "검사를 통과해야 병합되게 저장소를 설정해요")
-STEPS_ = [("PR 열기", "config.py를 v3로 변경", SET), ("changes", "config.py가 바뀜 → yes", Q), ("컴퓨터와 Ollama", "services", TIME),
+STEPS_ = [("PR 열기", "config.py를 v3로 변경", SET), ("changes", "config.py가 바뀜 → yes", Q), ("Ollama 켜기", "services", TIME),
           ("모델 받기", "curl /api/pull", A), ("run_eval.py", "60% < 80%", ERR)]
 for k, (h, s_, col) in enumerate(STEPS_):
     y = 220 + k * 120
@@ -331,7 +331,7 @@ d.trouble([["실행할 때마다 점수가 달라요", "temperature가 0이 아�
 d.recap([("정답이 하나인 일을 채점할 때", "평가셋", 'data/reviews.json의 review와 label', SET),
          ("프롬프트를 바꿀 때", "config.py", "BASELINE에 쓰던 버전, CURRENT에 새 버전", SET),
          ("점수가 기준보다 낮을 때", "sys.exit(1)", "if current < MIN_SCORE: sys.exit(1)", ERR),
-         ("종료 코드를 확인할 때", "echo $?", "echo $?", OK),
+         ("종료 코드를 확인할 때", "echo $?", "0이면 통과, 1이면 실패", OK),
          ("PR마다 평가할 때", "pull_request", "on: pull_request, 필요 없으면 if로 건너뛰기", TIME),
          ("심판 모델을 쓰기 전에", "일치율", "agree += same  →  7/8", HUM)],
         "다음 강의에서는 개인정보를 가리고, 다른 고객의 주문을 보지 못하게 서버에서 권한을 확인해요.",

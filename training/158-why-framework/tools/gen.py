@@ -208,7 +208,7 @@ o.append(t.mark(3, t.find('"description": "상품 이름.'), '"상품 이름. �
 o.append(c.mark(4, 0, "str", SET))
 o.append(t.mark(4, t.find('"type": "string"'), '"string"', SET))
 o.append(caption(200 + max(c.h, t.h) + 40, "모델은 이 설명만 보고 도구를 골라요. 하는 일과 넣을 수 있는 값을 docstring에 적어요.", 5))
-d.save("schema", o, "왼쪽은 우리가 쓴 함수이고, 오른쪽은 LangChain이 이 함수로 만든 도구 설명이에요. 같은 색끼리 비교해 보세요. 함수 이름은 name이 되고, docstring의 첫 줄은 description이 됐어요. Args 아래에 적은 글은 product의 설명이 됐고, 타입 힌트 str은 string으로 바뀌었어요. 모델은 함수의 코드를 보지 못하고 오른쪽 JSON만 읽어요. 넣을 수 있는 상품 이름을 docstring에 적어 둬야 모델이 없는 상품을 넣는 일이 줄어요.", part=("p3", "create_agent가 하는 일"))
+d.save("schema", o, "왼쪽은 우리가 쓴 함수이고, 오른쪽은 LangChain이 이 함수로 만든 도구 설명이에요. 같은 색끼리 비교해 보세요. 함수 이름은 name이 되고, docstring의 첫 줄은 description이 됐어요. Args 아래에 적은 글은 product의 설명이 됐고, 타입 힌트 str은 string으로 바뀌었어요. 모델은 함수의 코드를 보지 못하고 오른쪽 JSON만 읽어요. 넣을 수 있는 상품 이름을 docstring에 적어 둬야 모델이 팔지 않는 상품의 이름을 넣는 일이 줄어요.", part=("p3", "create_agent가 하는 일"))
 
 o = d.page("loop_inside", "3. create_agent가 하는 일", "create_agent 안에서도 같은 순서로 반복해요")
 c = Code(96, 200, 1728, src("raw_loop.py", 12, 21), title="raw_loop.py · 직접 만든 반복문", lang="py", fs=23, sid="loop_inside")
@@ -299,7 +299,7 @@ c2 = Code(96, 200 + c1.h + 40, 1728, src("lc_agent.py", 7, 7), title="lc_agent.p
 o.append(f'<div{rise(3)}>' + c2.html() + '</div>')
 o.append(c2.tag(3, 0, "횟수와 오류 처리가 보이지 않아요", SET))
 o.append(caption(200 + c1.h + 40 + c2.h + 40, "langchain 1.7.0의 기본값은 노드 9,999번이에요. 4강에서 횟수를 직접 정해요.", 4))
-d.save("limits", o, "위의 반복문에는 우리가 정한 기준이 두 개 있어요. 모델을 다섯 번 호출하면 멈추고, 모델이 없는 도구를 고르면 없다고 알려 줘요. 아래 create_agent 줄에는 둘 다 보이지 않아요. langchain 1.7.0은 노드를 9,999번 실행해야 멈춰요. 도구만 계속 고르는 가짜 모델로 실행했더니 모델을 5,000번 호출한 뒤에 GraphRecursionError가 났어요. 클라우드 모델이었다면 질문 하나에 요금이 크게 나왔을 거예요. 없는 도구를 골랐을 때는 쓸 수 있는 도구 이름을 모델에게 알려 주고 계속해요. 4강에서 호출 횟수를 우리 코드에 적어요.")
+d.save("limits", o, "위의 반복문에는 우리가 정한 기준이 두 개 있어요. 모델을 다섯 번 호출하면 멈추고, 모델이 목록에 없는 도구를 고르면 없다고 알려 줘요. 아래 create_agent 줄에는 둘 다 보이지 않아요. langchain 1.7.0은 노드를 9,999번 실행해야 멈춰요. 도구만 계속 고르는 가짜 모델로 실행했더니 모델을 5,000번 호출한 뒤에 GraphRecursionError가 났어요. 클라우드 모델이었다면 질문 하나에 요금이 크게 나왔을 거예요. 없는 도구를 골랐을 때는 쓸 수 있는 도구 이름을 모델에게 알려 주고 계속해요. 4강에서 호출 횟수를 우리 코드에 적어요.")
 
 o = d.page("deep_error", "4. 코드에 보이지 않는 것", "길어진 오류 메시지는 아래에서부터 읽어요")
 rows = [("py", "init_chat_model('ollama:qwen3:4b-instruct-2507-q4_K_M', base_url='http://localhost:11999').invoke('안녕')")] + out_rows(O("158-12"))
@@ -343,7 +343,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:1480px;top:220px;width:34
          + p(f"font-size:26px;line-height:1.45;color:{INK};text-align:center;word-break:keep-all", "실행 기록을 모아서 보고 답을 평가해요") + '</div>')
 o.append(arrow(1404, 505, 1470, 505, SLATE, 3, dash=True))
 o.append(caption(860, "create_agent는 LangChain에 있고, 실행은 LangGraph가 해요.", 4))
-d.save("map", o, "이름이 비슷해서 처음에 헷갈리기 쉬워요. LangChain에는 모델, 메시지, 프롬프트, 검색기, 도구와 create_agent가 있어요. 2강부터 4강까지 하나씩 써 봐요. LangGraph는 어떤 순서로 실행할지 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. 환불 승인을 기다리는 기능은 LangGraph로 만들어요. create_agent도 안에서는 LangGraph로 실행돼요. 오른쪽의 LangSmith는 실행 기록을 모아서 보고 답을 평가하는 서비스예요. 7강에서 배우고, 계정 없이 할 수 있는 방법부터 해 봐요.", part=("p5", "이름이 비슷한 세 가지"))
+d.save("map", o, "이름이 비슷해서 처음에 헷갈리기 쉬워요. LangChain에는 모델, 메시지, 프롬프트, 검색기, 도구와 create_agent가 있어요. 2강부터 4강까지 하나씩 써 봐요. 검색기는 3강에서 리트리버라는 이름으로 나와요. LangGraph는 어떤 순서로 실행할지 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. 환불 승인을 기다리는 기능은 LangGraph로 만들어요. create_agent도 안에서는 LangGraph로 실행돼요. 오른쪽의 LangSmith는 실행 기록을 모아서 보고 답을 평가하는 서비스예요. 7강에서 배우고, 계정 없이 할 수 있는 방법부터 해 봐요.", part=("p5", "이름이 비슷한 세 가지"))
 
 o = d.page("deps", "5. 이름이 비슷한 세 가지", "langchain과 함께 설치되는 패키지")
 rows = [("dim", "# importlib.metadata.requires(\"langchain\")")] + out_rows(O("158-11"))

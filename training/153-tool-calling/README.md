@@ -125,7 +125,7 @@ sequenceDiagram
 | 도구가 끝날 때까지 기다리기 | 도구마다 제한 시간을 정하고, 넘으면 실패했다는 글을 보내요 | 재고 조회 하나가 늦어지면 고객은 답을 받지 못해요 | [LLM API와 프롬프팅 7강](../232-llm-call-failures)에서 배운 제한 시간 넣기 |
 | 실행 기록을 화면에만 출력하기 | 질문마다 도구 이름, 인자, 결과, 호출 횟수를 저장해요 | 틀린 답이 도구 때문인지 모델 때문인지 찾지 못해요 | [LLM 운영 2강](../171-tracing-logs)에서 단계마다 기록 남기기 |
 
-[OpenAI의 함수 호출 안내](https://developers.openai.com/api/docs/guides/function-calling)에서도 이미 아는 값을 모델에게 채우게 하지 말라고 해요. 한 번에 알려 주는 함수는 20개보다 적게 두라고 권하는데, 도구 설명도 모델을 호출할 때마다 입력 토큰으로 계산돼요.
+[OpenAI의 함수 호출 안내](https://developers.openai.com/api/docs/guides/function-calling)에서도 이미 아는 값을 모델에게 채우게 하지 말라고 해요. 한 번에 알려 주는 함수는 20개보다 적게 두라고도 권해요. 도구 설명도 모델을 호출할 때마다 입력 토큰으로 계산되니, 쓰지 않는 도구는 `TOOLS`에서 빼 둬요.
 
 ### 장단점
 
@@ -374,6 +374,7 @@ node ../tools/export.js slides tool-calling-slides.pdf
 - 4번 실습의 출력과 `-13500원`은 모델 없이 Python 3.13에서 실행한 결과예요.
 - `schema.py`가 쓰는 `convert_function_to_tool`은 `ollama` 패키지 안쪽의 함수(`ollama._utils`)예요. 패키지 버전이 바뀌면 이 파일부터 실행해 확인해요.
 - 2026년 12월에 클라우드 작업 컴퓨터에서 예전 예제로 실행했을 때는 `get_total`을 추가해도 모델이 `get_price`를 두 번 요청해 직접 곱했어요. 어느 도구를 고르는지는 실행할 때마다 확인해요.
+- 확인한 문서(2027년 1월 3일): [OpenAI의 함수 호출 안내](https://developers.openai.com/api/docs/guides/function-calling). 20개는 엄격한 제한이 아니라 가볍게 권하는 숫자라고 적혀 있어요.
 - 클라우드 API의 도구 호출 형식, 답을 조금씩 받으면서 도구를 호출하는 방법, 도구를 동시에 실행하는 방법은 다루지 않아요.
 
 </details>

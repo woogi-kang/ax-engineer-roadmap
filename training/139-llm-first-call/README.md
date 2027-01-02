@@ -203,7 +203,7 @@ uv run main.py
 
 종이 공책을 컴퓨터 프로그램처럼 소개했어요. 질문을 "용수철로 묶은 종이 공책인 스프링노트를 한 문장으로 소개해 주세요."로 바꾸고 답이 어떻게 달라지는지 확인해 보세요. 확인했으면 원래 질문으로 되돌려요.
 
-### 3. 토큰 수와 시간 꺼내기 (10~11쪽)
+### 3. 토큰 수와 시간 꺼내고 답의 길이 제한하기 (10~11, 14쪽)
 
 `main.py`의 마지막 줄을 `print(response)`로 바꿔 실행하면 응답에 들어 있는 값이 한 줄로 길게 나와요. 어떤 값이 있는지 봤으면, 마지막 줄을 아래 두 줄로 바꿔 필요한 값만 꺼내요.
 
@@ -220,6 +220,23 @@ uv run main.py
 23 34
 2.456907836 초
 ```
+
+이번에는 답을 10토큰까지만 쓰게 해요. `messages` 줄 아래에 `options`를 넣고, 마지막 두 줄을 답과 `done_reason`을 출력하는 코드로 바꿔요.
+
+```python
+    options={"temperature": 0, "num_predict": 10},
+)
+
+print(response.message.content)
+print(response.eval_count, response.done_reason)
+```
+
+```
+스프링노트는 개인의 지식
+10 length
+```
+
+문장이 끝나기 전에 잘려서 `done_reason`에 `stop`이 아니라 `length`가 나왔어요. 확인했으면 `main.py`를 2번 실습의 코드로 되돌려요.
 
 ### 4. 함수로 묶고 오류 처리하기 (15~17쪽)
 
@@ -311,7 +328,7 @@ OpenAI는 새 프로젝트에 Responses API를 권하고, 이 API에서는 `mess
 | `response.message.content` | 답을 꺼내요 |
 | `response.prompt_eval_count`, `response.eval_count` | 읽은 토큰과 쓴 토큰의 수를 꺼내요 |
 | `response.total_duration / 1_000_000_000` | 걸린 시간을 초로 바꿔요 |
-| `options={"temperature": 0, "seed": 7}` | 같은 질문에 같은 답을 받아요 |
+| `options={"temperature": 0, "seed": 7}` | 같은 질문에 되도록 같은 답을 받아요 |
 | `options={"num_predict": 100}` | 답을 100토큰까지만 쓰게 해요 |
 | `ollama.Client(timeout=30)` | 응답이 30초 넘게 없으면 오류가 나게 해요 |
 

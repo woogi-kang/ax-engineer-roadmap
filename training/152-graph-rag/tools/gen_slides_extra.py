@@ -31,7 +31,7 @@ save("152-08", run(SHELL, """MATCH (m:Product)-[r]->(i:Material)
 RETURN m.name AS product, type(r) AS rel, i.name AS material, r.source AS source
 ORDER BY source, rel, product, material;"""))
 
-# 152-09: CREATE를 두 번 하면 점이 둘, MERGE를 두 번 하면 점이 하나
+# 152-09: CREATE를 두 번 실행하면 노드가 2개, MERGE를 두 번 실행하면 1개
 run(SHELL, "MATCH (n:Practice) DETACH DELETE n;")
 lines = []
 for verb in ("CREATE", "MERGE"):
@@ -41,13 +41,13 @@ for verb in ("CREATE", "MERGE"):
     run(SHELL, "MATCH (n:Practice) DETACH DELETE n;")
 save("152-09", "\n".join(lines))
 
-# 152-10: 스탬프에서 나가는 선
+# 152-10: 스탬프에서 나가는 관계
 save("152-10", run(SHELL, "MATCH (:Product {name: '스탬프'})-[r]->(i:Material)\nRETURN type(r) AS rel, i.name AS material;"))
 
 # 152-11: 관계 이름을 소문자로 쓰면 (줄이 없어서 verbose 형식으로 0 rows를 보여요)
 save("152-11", run(SHELL + ["--format", "verbose"], "MATCH (m:Product)-[:contains]->(i:Material)\nRETURN m.name AS product;"))
 
-# 152-12: 7474번 주소에 물으면 돌아오는 정보
+# 152-12: 7474번 주소로 요청하면 오는 서버 정보
 save("152-12", run(["curl", "-s", "http://localhost:7474"]))
 
 # 152-13: 켜져 있는 graph 컨테이너

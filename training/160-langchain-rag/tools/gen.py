@@ -370,7 +370,7 @@ SWAP = '''memory = InMemoryVectorStore(embedding=embeddings)
 memory.add_documents([Document(page_content=c["content"], metadata={"source": c["source"], "no": c["no"]}) for c in all_chunks()])
 memory.similarity_search_with_score("송장 번호는 어디서 봐요?", k=3)'''
 o = d.page("x_swap", "7. 실제 상황", "저장소를 바꾸면 점수의 뜻도 확인해요")
-c = Code(96, 196, 1728, SWAP, title="gen_slides_extra.py · 메모리에 저장하기", lang="py", fs=17, sid="x_swap")
+c = Code(96, 196, 1728, SWAP, title="gen_slides_extra.py · 메모리에 저장하기", lang="py", fs=20, sid="x_swap")
 o.append(c.html())
 o.append(c.mark(1, 0, "InMemoryVectorStore", DB))
 o.append(c.mark(1, 2, "similarity_search_with_score", DB))
@@ -415,7 +415,7 @@ d.recap([("테이블을 만들 때", "PGEngine", "engine.init_vectorstore_table(
         "1강의 create_agent에 직접 만든 도구를 주고, 호출 횟수를 제한하고, 주문 전에 사람의 승인을 받아요.",
         "오늘 배운 기능을 언제 쓰는지 정리했어요. init_vectorstore_table로 테이블을 만들고, 조각은 Document로 바꿔 add_documents로 저장해요. 거리를 함께 볼 때는 similarity_search_with_score를, 특정 문서에서만 찾을 때는 filter를 써요. 답변 코드에는 리트리버로 연결해요. 결과가 이상하면 psql로 저장된 값을 확인해요. 다음 강의에서는 에이전트에 도구를 주고, 주문처럼 되돌리기 어려운 일은 사람이 승인하게 해요.")
 d.cheatsheet("LangChain 코드와 RAG 과목 코드",
-             ("LangChain", DB, [("PGEngine.from_connection_string", "postgresql+psycopg://…로 연결하기"), ("init_vectorstore_table", "테이블 만들기"), ("PGVectorStore.create_sync", "저장소 열기"),
+             ("LangChain", DB, [("PGEngine.from_connection_string", "데이터베이스에 연결하기"), ("init_vectorstore_table", "테이블 만들기"), ("PGVectorStore.create_sync", "저장소 열기"),
                           ("Document(page_content, metadata)", "조각의 글과 메타데이터"), ("similarity_search_with_score", "조각과 거리 (작을수록 가까움)"), ("as_retriever(search_kwargs=)", "질문으로 조각 k개 찾기")]),
              ("RAG 과목", GRAY, [("CREATE TABLE … vector", "RAG 4강"), ("ollama.embed + INSERT", "RAG 4강"), ("ORDER BY <=> LIMIT", "RAG 4강"),
                                     ("WHERE source = %s", "RAG 6강"), ("<doc id>로 감싸기", "RAG 5강, 옮긴 뒤에도 직접"), ("check() 출처 검사", "RAG 5강, 옮긴 뒤에도 직접")]),

@@ -205,7 +205,7 @@ d.save("search_run", o, "eval_search.py를 실행했어요. 답을 쓰는 모델
 o = d.page("search_diff", P3, "점수는 하나 차이인데 틀린 질문은 세 개가 달라요")
 items = [flow_card("벡터 검색만 틀린 질문 · 예약금 얼마예요?", "1등 points.md#1: " + MAN["points.md#1"], SRC, 1, fs=34),
          flow_card("섞은 검색만 틀린 질문 · 생일 혜택 있어요?", "1등 points.md#1: " + MAN["points.md#1"], SC, 2, fs=34),
-         flow_card("섞은 검색만 틀린 질문 · 니켈이 안 맞는데 스프링노트 쓸 수 있어요?", "1등 points.md#1, 정답 allergy.md#1은 2등", SC, 2, fs=34, word="쓸 수 있", word_order=3, word_color=ERR),
+         flow_card("섞은 검색만 틀린 질문 · 니켈이 안 맞는데 스프링노트 쓸 수 있어요?", "1등 points.md#1, 정답 allergy.md#1은 2등 · \"쓸 수 있어요\"가 적립금 안내에도 있어요", SC, 2, fs=34, word="쓸 수 있어요", word_order=3, word_color=ERR),
          para("세 번 모두 적립금 안내가 1등이었어요. 점수만 보면 이 공통점을 놓쳐요.", 3)]
 o.append(stack(96, 200, 1728, items, 32))
 d.save("search_diff", o, "한쪽 방법만 틀린 질문 세 개예요. 벡터 검색은 예약금을 물었을 때 적립금 안내를 1등으로 가져왔어요. 섞은 검색은 이 질문을 맞혔지만, 대신 생일 혜택과 니켈 질문에서 적립금 안내가 1등이 됐어요. 니켈 질문에는 쓸 수 있어요라는 말이 있는데, 적립금 안내에도 똑같은 말이 있어요. 글자 검색에서는 뜻과 상관없는 흔한 말도 비교하니, 그 말이 겹쳐서 점수가 올라간 것으로 보여요. 그렇다면 6강에서 본 것처럼 글자 검색에는 문장 전체 대신 찾을 낱말만 넘겨 볼 수 있어요. 점수만 봤다면 벡터 검색이 하나 더 맞혔다는 것밖에 몰랐을 거예요. 틀린 질문을 읽으면 다음에 무엇을 고쳐 볼지 정할 수 있어요.")
@@ -278,7 +278,7 @@ for k, r in enumerate(R2):
     chips_ = "".join(f'<span style="display:inline-block;margin:12px 7px 0 0;padding:3px 9px;border-radius:8px;background:{"rgba(163,49,49,0.12)" if (("X" in m) or ("아니요" in m) or ("확인" in m)) else "rgba(15,124,134,0.12)"};'
                      f'font-size:22px;font-weight:700;color:{ERR if (("X" in m) or ("아니요" in m) or ("확인" in m)) else A};white-space:nowrap">{e(m.split("(")[0])}</span>' for m in marks_)
     o.append(f'<div{fade(1)}{DELAY(k * 30)} style="position:absolute;left:{x}px;top:{y}px;width:412px;height:136px;box-sizing:border-box;padding:0 14px;display:flex;flex-direction:column;justify-content:center;border-radius:12px;background:#FFFFFF;border:{3 if bad else 2}px solid {border}">'
-             + p(f"font-size:23px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis", e(r[0])) + f'<div>{chips_}</div></div>')
+             + p(f"font-size:{21 if len(r[0]) > 22 else 23}px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap", e(r[0])) + f'<div>{chips_}</div></div>')
 assert sum(any(("X" in m) or ("아니요" in m) or ("확인 필요" in m) for m in r[2].split(" · ")) for r in R2) == 7
 d.save("ans_grid", o, "고치기 전 평가의 결과 20개를 질문 순서대로 놓았어요. 빨간 테두리를 두른 일곱 개가 확인할 답이에요. 출처 X는 하나이고, 발송된 주문을 취소할 수 있는지 묻는 질문이에요. 고무, 저녁 주문, 제주도, 예약금 질문은 근거 아니요를 받았어요. 택배 조회 번호와 니켈 질문은 답에 sources가 섞여서 확인 필요가 붙었어요. 매뉴얼에 없는 마지막 세 질문은 모두 없다고 맞게 답했어요. 다음 파트에서 빨간 테두리의 답을 하나씩 읽어요.")
 

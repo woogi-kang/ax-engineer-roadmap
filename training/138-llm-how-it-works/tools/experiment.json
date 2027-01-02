@@ -14,5 +14,5 @@
   "wrong": "3가지",
   "hint": "temperature 0이 어떤 후보를 고르는지 떠올려 보세요.",
   "try": "temperature를 1.2로, seed를 7로 정하고 세 번 요청하면 어떻게 될까요?",
-  "check": "세 번 모두 같은 이름이 나와요. seed가 같으면 무작위로 고르는 순서도 같아서, temperature가 0이 아니어도 답이 달라지지 않아요."
+  "check": "보통은 세 번 모두 같은 이름이 나와요. seed가 같으면 temperature가 0이 아니어도 무작위로 고르는 순서가 같아요."
 }

@@ -252,7 +252,7 @@ d.save("when", o, "왼쪽은 맡기기 좋은 일이에요. 파일 수십 개를
 # =====================================================================================================================
 o = d.page("fix", "4. 권한 줄이기", "맡겨 달라고 했는데 메인이 직접 파일을 고쳤어요")
 FIX = "\n".join(l.split(" (file state")[0] + " …" if "(file state" in l else l for l in O("169-03").split("\n"))
-t = Term(96, 200, 1728, [("cmd", "cp products.md ../products.before.md")] + cmd(ASK_FIX, "--tools Agent,Read,Edit --allowedTools Edit") + run_rows(FIX), fs=20, title="터미널 · ~/subagents/shop-app", sid="fix")
+t = Term(96, 200, 1728, [("cmd", "cp products.md ../products.before.md")] + cmd(ASK_FIX, "--tools Agent,Read,Edit --allowedTools Edit") + soft(run_rows(FIX), 20), fs=20, title="터미널 · ~/subagents/shop-app", sid="fix")
 o.append(t.html())
 o.append(t.mark(1, t.find("--tools Agent,Read,Edit"), "--tools Agent,Read,Edit", LIM))
 o.append(t.mark(2, t.find("[도구] Edit"), "[도구] Edit", ERR))

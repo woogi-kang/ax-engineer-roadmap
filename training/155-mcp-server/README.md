@@ -65,9 +65,9 @@ flowchart LR
 
 ### 필요한 이유 (6, 13~15쪽)
 
-2강의 서버처럼 인자에 `str`이나 `int`만 적으면 `토요일`이나 `0`처럼 틀린 값이 와도 함수가 실행돼요. 같은 요청을 오늘 만드는 서버에도 보내 비교했어요.
+2강의 서버처럼 인자에 `str`이나 `int`만 적으면 `토요일`이나 `0`처럼 틀린 값이 와도 함수가 실행돼요. 오늘 만드는 서버에서 검사하는 코드를 뺐을 때와 넣었을 때, 같은 요청이 어떻게 달라지는지 비교했어요.
 
-| 모델이 보낸 요청 | 타입만 적었을 때 | 오늘 만드는 서버 |
+| 모델이 보낸 요청 | 검사하는 코드를 뺐을 때 | 오늘 만드는 서버 |
 | --- | --- | --- |
 | `토요일`의 운영 시간 | 함수에서 `KeyError`가 나요 | `평일`이나 `주말`이어야 한다는 오류를 보내요 |
 | 스프링노트 0개 주문 | 합계 0원짜리 주문을 저장해요 | 1 이상이어야 한다는 오류를 보내고 저장하지 않아요 |
@@ -129,7 +129,7 @@ MCP Inspector는 서버에 요청을 하나씩 보내 보는 공식 도구예요
 
 ## 실습
 
-1강부터 쓴 `llm-shop` 폴더를 이어서 써요. [src](./src)의 파이썬 파일 두 개를 `llm-shop` 바로 아래에 넣고, 명령도 그 폴더에서 실행해요. 아래 출력은 `mcp` 2.4.0, MCP Inspector 2.20.0, Claude Code 2.1.353으로 실행한 결과예요.
+1강부터 쓴 `llm-shop` 폴더를 이어서 써요. [src](./src)의 파이썬 파일 두 개를 `llm-shop` 바로 아래에 넣고, 명령도 그 폴더에서 실행해요. Windows에서는 Git Bash를 써요. 아래 출력은 `mcp` 2.4.0, MCP Inspector 2.20.0, Claude Code 2.1.353으로 실행한 결과예요.
 
 ### 1. 읽기 도구 만들기 (5~7쪽)
 
@@ -304,7 +304,7 @@ Checking MCP server health…
 shop: python shop_server.py - ✔ Connected
 ```
 
-위 명령대로 등록했다면 `python shop_server.py`가 있는 자리에 `uv run shop_server.py`가 나와요.
+위 명령대로 등록했다면 `python shop_server.py`가 있는 자리에 `uv run shop_server.py`가 나오고, `~/shop-mcp` 자리에는 여러분의 `llm-shop` 폴더가 나와요.
 
 `✔ Connected`가 나오면 `claude`를 실행하고 "스프링노트 두 개 주문해 줘"라고 입력해 보세요. Claude Code는 도구를 실행하기 전에 도구 이름과 인자를 보여 주고 허용할지 물어요. 다 썼으면 `claude mcp remove shop`으로 등록을 지워요.
 
@@ -361,7 +361,7 @@ node ../tools/export.js slides mcp-server-slides.pdf
 - `gen_responses.py`는 README의 출력을 `tools/out/155-01.txt`~`155-05.txt`에, `gen_slides_extra.py`는 슬라이드에만 쓰는 출력을 `155-06.txt`~`155-13.txt`에 저장해요. README를 고칠 때는 이 파일의 내용을 그대로 옮겨요.
 - 두 스크립트는 Claude Code에 서버를 등록했다가 지워요. 실행하는 컴퓨터의 `~/.claude.json`에 잠깐 기록이 생겼다가 사라져요.
 - 출력은 2027년 1월 2일에 리눅스 서버에서 받았어요. Claude Code에는 `python shop_server.py`로 등록했어요. `155-03`, `155-10`, `155-12`는 2026년 12월 21일의 출력과 같아요. Mac과 Windows에서는 실행해 보지 못했어요.
-- "필요한 이유" 표의 "타입만 적었을 때"와 `ValueError`를 냈을 때의 오류는 2027년 1월 3일에 `mcp` 2.3.0으로 확인했어요. 6번 실습의 `diff`는 실행한 출력이 없어 바뀌는 줄만 설명했어요.
+- "필요한 이유" 표의 "검사하는 코드를 뺐을 때"와 `ValueError`를 냈을 때의 오류는 2027년 1월 3일에 `mcp` 2.3.0으로 확인했어요. 6번 실습의 `diff`는 실행한 출력이 없어 바뀌는 줄만 설명했어요.
 - 근거(2027년 1월 3일에 확인): MCP 명세 2026-07-28판의 [도구](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)와 [stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio), [Inspector CLI](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/cli), [Claude Code의 MCP 문서](https://code.claude.com/docs/en/mcp).
 - 다루지 않은 것: 도구 결과에 그림 넣기, 진행률 알리기, 도구 목록이 바뀌었다는 알림, 서버를 시작하고 끝낼 때의 처리(lifespan).
 

@@ -235,8 +235,8 @@ for k, (cu, r_, w_, h_) in enumerate(DATA):
             o.append(f'<div{WIPE(1)} style="position:absolute;left:{x}px;top:{y}px;width:{v * UNIT - 4}px;height:72px;border-radius:8px;background:{c_}"></div>')
             o.append(p(f"position:absolute;left:{x}px;top:{y + 14}px;width:{v * UNIT - 4}px;text-align:center;font-size:30px;font-weight:700;color:{'#FFFFFF' if c_ != '#C9CED8' else INK}", str(v), fade(1)))
             x += v * UNIT
-for x, t_, c_ in ((250, "맞힘", YES), (420, "틀림", ERR), (590, "직원이 확인", SUB)):
-    o.append(p(f"position:absolute;left:{x}px;top:206px;font-size:28px;font-weight:700;color:{c_};white-space:nowrap", "■ " + t_))
+for x, t_, c_, b_ in ((250, "맞힘", YES, YES), (420, "틀림", ERR, ERR), (590, "직원이 확인", SUB, "#C9CED8")):
+    o.append(p(f"position:absolute;left:{x}px;top:206px;font-size:28px;font-weight:700;color:{c_};white-space:nowrap", f'<span style="color:{b_}">■</span> {t_}'))
 o.append(outline(2, 236, 270 + 2 * 108 - 10, 40 * UNIT + 24, 92, YES, 5, 12))
 o.append(caption(850, "맡긴 문의의 90% 이상을 맞히는 가장 낮은 기준은 0.80이에요.", 2, size=34))
 d.save("trade", o, "앞의 표를 막대로 그렸어요. 초록은 맞힌 문의, 빨강은 틀린 문의, 회색은 직원이 볼 문의예요. 아래로 갈수록 빨강이 줄고 회색이 늘어요. 기준은 직원이 하루에 몇 개를 확인할 수 있는지, 그리고 잘못 보냈을 때 손해가 얼마나 큰지를 보고 정해요. 담당자가 다른 담당자에게 다시 넘기면 끝나는 일이라면 기준을 낮춰도 돼요. 여기서는 맡긴 문의의 90퍼센트 이상을 맞히는 것을 목표로 정했어요. 0.6에서는 37개 중 33개를 맞혀 89퍼센트라서 모자라고, 0.8에서는 31개 중 28개를 맞혀 90퍼센트예요. 직원에게 넘긴 9개 가운데 4개는 모델이 실제로 틀린 문의예요.")

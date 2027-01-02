@@ -254,7 +254,7 @@ o.append(t.tag(2, 2, "같아요", A))
 o.append(t.rows_band(3, 4, 6, SET, 0.25))
 o.append(t.tag(3, 5, "두 가지", SET))
 o.append(caption(200 + c.h + 40, "1로 올려도 매번 달라지지는 않아요. 세 번 가운데 두 번은 같은 이름이 나왔어요.", 4))
-d.save("temps", o, "1강에서 curl의 options에 적던 temperature를 파이썬에서는 딕셔너리로 넘겨요. 새 파일 temps.py는 같은 질문을 temperature 0으로 세 번, 1로 세 번 보내요. 0에서는 확률이 가장 높은 토큰만 골라서 세 번 모두 스마일리우드예요. 1에서는 시원한바람이 두 번, 스프링베리가 한 번 나왔어요. 1강에서 1.2로 물었을 때는 세 번 모두 달랐는데, 여기서는 같은 이름이 두 번 나왔어요. 확률이 높은 토큰은 여러 번 뽑힐 수 있어서, 값을 올려도 답이 매번 달라지지는 않아요. seed도 같은 딕셔너리에 적어요. 3강부터는 예제의 답이 바뀌지 않도록 temperature 0과 seed 7을 함께 써요.", part=("p5", "options 정하기"))
+d.save("temps", o, "1강에서 curl의 options에 적던 temperature를 파이썬에서는 딕셔너리로 넘겨요. 새 파일 temps.py는 같은 질문을 temperature 0으로 세 번, 1로 세 번 보내요. 0에서는 확률이 가장 높은 토큰만 골라서 세 번 모두 스마일리우드예요. 1에서는 시원한바람이 두 번, 스프링베리가 한 번 나왔어요. 1강에서 1.2로 물었을 때는 세 번 모두 달랐는데, 여기서는 같은 이름이 두 번 나왔어요. 확률이 높은 토큰은 여러 번 뽑힐 수 있어서, 값을 올려도 답이 매번 달라지지는 않아요. seed도 같은 딕셔너리에 적어요. 3강부터는 실행할 때마다 답이 크게 바뀌지 않도록 temperature 0과 seed 7을 함께 써요.", part=("p5", "options 정하기"))
 
 SHORT = MAIN.replace('    messages=[{"role": "user", "content": "스프링노트를 한 문장으로 소개해 주세요."}],\n',
                      '    messages=[{"role": "user", "content": "스프링노트를 한 문장으로 소개해 주세요."}],\n    options={"temperature": 0, "num_predict": 10},\n')

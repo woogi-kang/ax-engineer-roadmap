@@ -347,6 +347,7 @@ node ../tools/export.js slides pass-conditions-slides.pdf
 - `start/`는 2강이 끝난 상태(잘못 두 개가 남은 `decide.py`), `src/`는 이 강의가 끝난 상태예요. 2강의 `src/decide.py`를 고치면 `start/decide.py`도 함께 바꿔요.
 - 출력은 2027-01-02에 CPU 4개짜리 리눅스 서버에서 받았어요. 파이썬 3.13.18, pytest 9.2.0, Ollama 0.40.25예요. 담당자의 답은 1강 `src/`의 `manager.py`와 역할 카드로 받았어요. Mac과 Windows에서는 아직 실행해 보지 않았어요.
 - 5번의 `7 passed`와 7번의 결과는 2027-01-03에 pytest 9.1.1로 따로 확인했어요. 22쪽처럼 정답 두 곳을 바꿨을 때 2강의 코드가 `8 passed`를 받는 것도 함께 확인했어요.
+- 실무 방식과 코딩 에이전트 절의 근거(Claude Code 문서, GitHub 문서 두 편)는 2027-01-03에 확인했어요.
 - 코드를 조금씩 틀리게 바꿔 테스트를 확인하는 변이 테스트는 여기서 손으로 한 번만 해요.
 - 웹 글 [문제 발견과 실행 계약](https://axroadmap.com/ax/contract/)의 아홉 항목을 처음 쓰는 사람에 맞게 줄였어요.
 

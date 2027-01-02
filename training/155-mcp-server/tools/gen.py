@@ -131,7 +131,16 @@ o.append(caption(860, "place_order는 잘못 호출해도 실제 주문이 생�
 d.save("from_ten", o, "상담 챗봇에만 있던 주문 기능을 개발팀의 Claude Code와 물류팀의 앱에서도 쓰기로 했다고 해 볼게요. 그래서 MCP 서버로 옮겨요. get_price와 get_hours는 1강에서도 만든 도구예요. 운영 시간은 주문한 상품을 찾아가는 수령 창구의 시간이에요. place_order는 상품과 개수를 받아 주문을 저장하고, find_order는 주문 번호로 저장한 주문을 찾아요. 조회는 잘못 호출해도 데이터가 바뀌지 않지만, place_order를 잘못 호출하면 실제 주문이 생겨요. 오늘 배우는 값 제한이 가장 필요한 도구예요.", part=("p1", "들어가기"))
 
 o = d.page("run_client", "1. 들어가기", "시험 클라이언트로 서버 전체 확인하기")
-rows = [("cmd", "uv run test_client.py")] + out_rows(O("155-01"))
+rows = [("cmd", "uv run test_client.py")]
+for k, s_ in out_rows(O("155-01")):  # break the two long schema lines after ", " only, so no key is cut in the middle
+    cur = ""
+    for part in s_.replace(", ", ", \0").split("\0"):
+        if cur and s_.startswith("place_order") and tw(cur + part, 28) > 1660:
+            rows.append((k, cur.rstrip()))
+            cur = "  " + part
+        else:
+            cur += part
+    rows.append((k, cur))
 t = Term(96, 196, 1728, rows, fs=28, title="터미널", sid="run_client")
 o.append(t.html())
 o.append(t.rows_band(1, t.find("- get_price"), t.find("- get_hours"), RES, 0.22))
@@ -223,7 +232,7 @@ o.append(caption(196 + c.h + 30 + t.h + 40, "ge는 greater or equal(이상), le�
 d.save("field_schema", o, "위의 파이썬 코드가 아래 JSON으로 바뀌어요. 클릭할 때마다 짝이 되는 곳을 표시할게요. Product에 적은 상품 세 개는 enum이 되고, ge=1과 le=20은 minimum 1과 maximum 20이 돼요. description에 적은 개수는 인자의 설명이 돼요. 1강에서는 이 설명을 docstring의 Args에 적었는데, MCP 서버에서는 Field의 description에 적어요. 모델은 이 JSON을 읽고 1개에서 20개 사이로 정해요. 그래도 0개가 오면 어떻게 되는지는 4파트에서 봐요.")
 
 o = d.page("output_schema", "3. 쓰기 도구", "Order를 반환하면 결과가 글과 JSON으로 함께 가요")
-t1 = Term(96, 196, 700, out_rows("\n".join(pj(po["outputSchema"], width=44)), "json"), fs=21, lh=1.7, title="place_order의 outputSchema", sid="output_schema")
+t1 = Term(96, 196, 700, out_rows("\n".join(pj(po["outputSchema"], width=38)), "json"), fs=21, lh=1.7, title="place_order의 outputSchema", sid="output_schema")
 o.append(t1.html())
 rows = [("cmd", INS), ("cmd2", "  --method tools/call --tool-name place_order \\"), ("cmd2", "  --tool-arg \"product=볼펜\" --tool-arg qty=3")] + out_rows(O("155-02"), "json")
 t2 = Term(836, 196, 988, rows, fs=fit_fs(rows, 988, 20), title="터미널", sid="output_schema", lh=1.7)
@@ -233,7 +242,7 @@ o.append(t2.mark(2, t2.find('"text": '), '"text"', A))
 o.append(t2.tag(2, t2.find('"content"'), "사람과 모델이 읽는 글", A, size=22))
 o.append(t2.rows_band(3, t2.find('"structuredContent"'), t2.find('"structuredContent"') + 5, RES, 0.25))
 o.append(t2.tag(3, t2.find('"structuredContent"'), "프로그램이 읽는 JSON", RES, size=22))
-o.append(caption(196 + max(t1.h, t2.h) + 40, "글만 반환하던 2강의 도구에는 result 하나뿐이었고, 지금은 네 항목으로 나뉘어요.", 4))
+o.append(caption(196 + max(t1.h, t2.h) + 40, "글만 반환한 2강의 도구는 JSON에도 result 하나뿐이었는데, 지금은 네 항목으로 나뉘어요.", 4))
 d.save("output_schema", o, "왼쪽의 outputSchema에는 Order의 네 항목과 타입이 적혀 있어요. 오른쪽은 Inspector로 볼펜 세 개를 주문한 결과예요. 앞에서 시험 클라이언트가 A1을 저장해 둬서 이번 번호는 A2예요. 결과를 보면 같은 주문이 두 번 들어 있어요. content의 text는 사람과 모델이 읽을 글이고, structuredContent는 프로그램이 읽을 JSON이에요. 물류팀 앱이라면 글에서 숫자를 찾지 않고 total에서 15000을 바로 꺼내면 돼요.")
 
 o7 = O("155-07").split("\n\n")
@@ -341,6 +350,7 @@ o.append(t.mark(1, 0, "--", SET))
 o.append(t.tag(1, 0, "-- 뒤에 서버를 실행하는 명령", SET, size=28))
 o.append(t.mark(2, 1, "local config", SET))
 o.append(t.mark(3, t.find("Connected"), "✔ Connected", RES))
+o.append(t.tag(3, t.find("Connected"), "위 명령대로 등록하면 uv run shop_server.py로 나와요", GRAY, size=24))
 o.append(caption(200 + t.h + 50, "Claude Code는 도구를 실행하기 전에 도구 이름과 인자를 보여 주고 허용할지 물어요.", 4))
 d.save("mcp_add", o, "이제 Claude Code에서 이 서버를 써요. 프로젝트 폴더에서 claude mcp add 뒤에 서버 이름을 적고, 빼기 기호 두 개 뒤에 서버를 실행하는 명령을 적어요. 범위를 적지 않으면 local로 등록돼서 이 폴더에서 나만 쓰고, 설정은 홈 폴더의 .claude.json에 저장돼요. claude mcp list를 실행하면 서버를 켜 보고 연결됐는지 보여 줘요. 화면에는 python shop_server.py라고 나왔지만, 위 명령대로 등록하면 uv run으로 시작해요. 연결됐으면 claude를 켜고 스프링노트 두 개 주문해 줘라고 입력해 보세요. 다 쓴 다음에는 claude mcp remove shop으로 지워요. Claude Code는 2.1.353을 썼어요.", part=("p6", "Claude Code에 등록하기"))
 

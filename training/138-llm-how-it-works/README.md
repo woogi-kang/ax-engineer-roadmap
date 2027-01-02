@@ -123,7 +123,7 @@ flowchart TB
 
 확률대로 고를지, 가장 높은 것만 고를지는 `temperature`로 정해요. 0이면 확률이 가장 높은 토큰만 고르고, 값을 올리면 확률이 낮은 토큰도 더 자주 골라요. 값을 정하지 않으면 모델에 적힌 기본값을 써요. 이 모델의 기본값은 0.7이고 `ollama show`에서 볼 수 있어요. 상담원들이 설정을 바꾸지 않았는데도 서로 다른 답을 받은 것은 기본값이 0보다 크기 때문이에요.
 
-`seed`는 무작위로 고를 때 쓰는 시작 번호예요. 번호가 같으면 `temperature`가 0이 아니어도 [같은 질문에 같은 답을 만들어요](https://github.com/ollama/ollama/blob/v0.40.25/docs/modelfile.mdx). 내 컴퓨터의 Ollama는 그렇지만, 클라우드 모델은 `temperature`가 0이어도 [답이 조금 달라질 수 있어요](https://platform.claude.com/docs/en/about-claude/glossary).
+`seed`는 무작위로 고를 때 쓰는 시작 번호예요. 번호가 같으면 `temperature`가 0이 아니어도 [같은 질문에 같은 답을 만들도록](https://github.com/ollama/ollama/blob/v0.40.25/docs/modelfile.mdx) 돼 있어요. 그래도 답이 항상 똑같지는 않아요. [3강](../140-llm-conversation)에서는 `temperature` 0과 `seed` 7로 같은 코드를 두 번 실행했는데 주문 합계가 서로 달랐어요. 클라우드 모델도 `temperature`가 0이어도 [답이 조금 달라질 수 있어요](https://platform.claude.com/docs/en/about-claude/glossary).
 
 ### 컨텍스트 창과 지어낸 답 (17~18쪽)
 
@@ -310,7 +310,7 @@ temperature 1.2 · 2번째: 사랑의 풍선
 temperature 1.2 · 3번째: 즐거운 토요일
 ```
 
-`"seed": 7`을 남기고 1.2로 세 번 보내면 어떻게 될지 먼저 예상한 다음 확인해 보세요. 시작 번호가 같으니 세 번 모두 같은 이름이 나와요.
+`"seed": 7`을 남기고 1.2로 세 번 보내면 어떻게 될지 먼저 예상한 다음 확인해 보세요. 시작 번호가 같으니 보통은 세 번 모두 같은 이름이 나와요.
 
 ### 5. 지어낸 답 확인하기 (4, 18쪽)
 

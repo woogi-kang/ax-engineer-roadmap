@@ -175,7 +175,7 @@ Windows에서는 winget으로 설치해요. 설치가 끝나면 서버도 자동
 winget install --id Ollama.Ollama -e
 ```
 
-설치가 끝났으면 버전을 확인해요. 아래보다 높은 버전이 나와도 괜찮아요.
+설치가 끝났으면 버전을 확인해요. 아래보다 높은 버전이 나와도 괜찮아요. `ollama`를 찾을 수 없다고 나오면 터미널을 닫고 새로 열어요.
 
 ```bash
 ollama --version
@@ -250,7 +250,7 @@ ollama stop qwen3:4b-instruct-2507-q4_K_M
 
 ### 5. 인터넷을 끊고 질문하기 (10~11쪽)
 
-2번에서 모델을 다 받았는지 먼저 확인하세요. 와이파이를 끄고 랜선도 뺀 다음, 인터넷이 정말 끊겼는지 `curl`로 봐요.
+2번에서 모델을 다 받았는지 먼저 확인하세요. 와이파이를 끄고 랜선도 뺀 다음, 인터넷이 정말 끊겼는지 `curl`로 봐요. PowerShell에서는 `curl` 대신 `curl.exe`로 적어요.
 
 ```bash
 curl -sS -m 5 -I https://ollama.com
@@ -292,7 +292,7 @@ Error: pull model manifest: Get "https://registry.ollama.ai/v2/library/qwen3/man
 }
 ```
 
-저장한 다음 Ollama를 껐다가 다시 켜야 설정이 적용돼요. macOS에서는 `brew services restart ollama`를 실행해요. 이제 `ollama run gpt-oss:20b-cloud 안녕`을 입력하면 질문을 보내지 않고 오류로 끝나요.
+저장한 다음 Ollama를 껐다가 다시 켜야 설정이 적용돼요. macOS에서는 `brew services restart ollama`를 실행하고, Windows에서는 작업 표시줄의 Ollama 아이콘을 눌러 종료한 다음 시작 메뉴에서 다시 켜요. 이제 `ollama run gpt-oss:20b-cloud 안녕`을 입력하면 질문을 보내지 않고 오류로 끝나요.
 
 ```
 Error: ollama cloud is disabled: remote model details are unavailable

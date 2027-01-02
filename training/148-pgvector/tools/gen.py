@@ -175,7 +175,8 @@ d.save("toy_out", o, "toy.sql을 psql에 붙여 넣은 결과예요. 확장을 �
 
 o = d.page("l2_cos", "3. 3차원 벡터로 연습하기", "같은 세 행의 직선 거리와 코사인 거리")
 Q9 = "SELECT name, v <-> '[0.88, 0.12, 0.02]' AS l2, v <=> '[0.88, 0.12, 0.02]' AS cosine FROM toy ORDER BY l2;"
-t = Term(96, 200, 1728, [("cmd", Q9)] + sql_rows(O("148-09")), fs=32.4, lh=2.0, title="psql", sid="l2_cos")
+q9_from = Q9.index("FROM toy")
+t = Term(96, 200, 1728, [("cmd", Q9[:q9_from].rstrip()), ("cmd", Q9[q9_from:])] + sql_rows(O("148-09")), fs=32.4, lh=2.0, title="psql", sid="l2_cos")
 o.append(t.html())
 o.append(t.mark(1, 0, "<->", DIST))
 o.append(t.mark(1, 0, "<=>", DIST))
@@ -312,7 +313,7 @@ for k, (v, lab, col, side) in enumerate(WD):
     o.append(ball(X(v), AY, 13, col, rise(2) + DELAY(k * 80)))
     yy = AY - 100 if side < 0 else AY + 110
     o.append(p(f"position:absolute;left:{X(v) - 170 - (125 if v == 0.574 else 0):.0f}px;top:{yy}px;width:340px;text-align:center;font-size:30px;font-weight:700;color:{col};white-space:nowrap", e(f"{lab} {v:.3f}"), fade(2)))
-o.append(f'<div{fade(3)} style="position:absolute;left:{X(0.6) - 2:.0f}px;top:{AY - 190}px;width:4px;height:260px;background:{DIST}"></div>')
+o.append(f'<div{fade(3)} style="position:absolute;left:{X(0.6) - 2:.0f}px;top:{AY - 190}px;width:4px;height:240px;background:{DIST}"></div>')
 o.append(p(f"position:absolute;left:{X(0.6) - 300:.0f}px;top:{AY - 245}px;width:600px;text-align:center;font-size:30px;font-weight:700;color:{DIST};white-space:nowrap", "0.6보다 먼 조각을 버리면", fade(3)))
 o.append(caption(790, "답이 든 조각 두 개(0.625, 0.669)를 버리고, 답이 없는 휴무 안내(0.574)는 남겨요.", 4))
 d.save("baby_close", o, "검색 결과에 상관없는 조각이 섞이면, 거리가 먼 조각을 버리면 되겠다고 생각하기 쉬워요. 그럴 만한 기준이 있는지 세 질문의 결과를 한 선에 놓고 볼게요. 파란 점은 답이 든 조각이에요. 생일 질문의 1등은 0.348인데 울릉도 질문은 0.625, 송장 번호 질문은 0.669예요. 질문마다 1등의 거리가 많이 달라요. 빨간 점은 생일 질문의 2등인 휴무 안내이고, 답이 없는데도 거리가 0.574예요. 0.6을 기준으로 먼 조각을 버리면 답이 든 조각 두 개가 사라지고 휴무 안내는 남아요. 그래서 6강에서는 글자로 찾은 결과와 합치고, 7강에서는 여러 질문으로 점수를 재면서 검색 방법을 골라요.")

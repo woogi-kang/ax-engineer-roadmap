@@ -336,7 +336,7 @@ for k, (h, s, col) in enumerate(EXP):
     o.append(nbox(770, y, 1054, 150, h, col, s, order=2 + k, fs=34))
 o.append(caption(820, "요청이 많으면 오류와 느린 요청은 모두, 정상 요청은 일부만 남기기도 해요.", 5))
 o.append(p(f"position:absolute;left:96px;top:884px;font-family:{MONO};font-size:28px;font-weight:700;color:{TIME};white-space:nowrap", "provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))", fade(5)))
-d.save("exporters", o, "실습에서는 끝난 구간을 파이썬 리스트에 모아서 직접 출력했어요. 프로그램이 끝나면 사라지니까 실무에서는 Jaeger나 Grafana Tempo처럼 추적을 저장하고 보여 주는 서비스로 보내요. telemetry.py에 맨 아래의 한 줄을 추가하면 되고, traced_rag.py는 고치지 않아요. 이름에 있는 OTLP는 OpenTelemetry의 기록을 네트워크로 보낼 때 쓰는 규칙이에요. MemoryExporter는 지우지 말고 그대로 둬요. show_trace가 그 안의 spans 리스트를 읽어서, 지우면 첫 요청에서 멈춰요. SimpleSpanProcessor는 구간이 끝날 때마다 하나씩 보내고, BatchSpanProcessor는 모아 두었다가 한꺼번에 보내요. 네트워크로 보낼 때는 요청이 기다리지 않게 모아서 보내는 쪽을 써요. 요청이 아주 많아지면 저장 비용도 커져서, 오류가 난 추적과 느린 추적은 모두 남기고 정상 추적은 일부만 남기기도 해요. 이것을 샘플링이라고 해요.", part=("p5", "실제 상황"))
+d.save("exporters", o, "실습에서는 끝난 구간을 파이썬 리스트에 모아서 직접 출력했어요. 프로그램이 끝나면 사라지니까 실무에서는 Jaeger나 Grafana Tempo처럼 추적을 저장하고 보여 주는 서비스로 보내요. telemetry.py에 import 두 줄과 화면 맨 아래의 한 줄을 추가하면 되고, traced_rag.py는 고치지 않아요. 이름에 있는 OTLP는 OpenTelemetry의 기록을 네트워크로 보낼 때 쓰는 규칙이에요. MemoryExporter는 지우지 말고 그대로 둬요. show_trace가 그 안의 spans 리스트를 읽어서, 지우면 첫 요청에서 멈춰요. SimpleSpanProcessor는 구간이 끝날 때마다 하나씩 보내고, BatchSpanProcessor는 모아 두었다가 한꺼번에 보내요. 네트워크로 보낼 때는 요청이 기다리지 않게 모아서 보내는 쪽을 써요. 요청이 아주 많아지면 저장 비용도 커져서, 오류가 난 추적과 느린 추적은 모두 남기고 정상 추적은 일부만 남기기도 해요. 이것을 샘플링이라고 해요.", part=("p5", "실제 상황"))
 
 o = d.page("tools_cmp", "5. 실제 상황", "LangSmith는 LLM 단계를, OpenTelemetry는 서비스 전체를 재요")
 TC_ = [["재는 것", "모델, 도구, 체인의 단계", "웹 서버, DB, 모델을 모두", "요청 하나의 결과"],
@@ -358,7 +358,7 @@ d.trouble([["ResponseError: model 'qwen3:14b' not found (status code: 404)", "�
            ["psycopg.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"]],
           "실습하면서 만날 수 있는 오류와 증상이에요. 첫 줄과 마지막 줄은 실제 오류 메시지이고, 가운데 세 줄은 오류 없이 결과만 이상하게 나오는 경우예요. 자식 구간이 부모 아래로 들어가지 않으면 with 블록의 들여쓰기부터 확인해요.", rowh=112)
 d.recap([("느린 단계를 찾을 때", "구간", 'with tracer.start_as_current_span("embed"):', TIME),
-         ("토큰 수를 함께 남길 때", "set_attribute", 'span.set_attribute("rows", len(rows))', TOK),
+         ("토큰 수를 함께 남길 때", "set_attribute", 'span.set_attribute("tokens.output", 28)', TOK),
          ("실패한 단계를 표시할 때", "record_exception", "root.record_exception(error)", ERR),
          ("모든 요청을 한 줄씩 남길 때", "jsonl", 'open(LOG_FILE, "a") + json.dumps(record)', OK),
          ("로그에서 추적을 찾을 때", "trace_id", "root.get_span_context().trace_id", SET),

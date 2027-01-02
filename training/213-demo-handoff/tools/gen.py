@@ -488,9 +488,9 @@ PROP = read("example", "proposal.md")
 ROWS = [[x.strip() for x in r_.strip("|").split("|")] for r_ in PROP.split("\n") if re.match(r"\| [12]안\.", r_)]
 assert len(ROWS) == 2
 o = d.page("not_build", P5, "만들지 않는 안을 함께 적고 비용이 적은 것부터 해 봐요")
-o.append(table(96, 192, 1728, [("안", 392), ("좋아지는 것", 498), ("드는 것", 370), ("남는 위험", 468)], [[e(x) for x in r_] for r_ in ROWS], fs=31, rowh=136,
+o.append(table(96, 192, 1728, [("안", 392), ("좋아지는 것", 498), ("드는 것", 370), ("남는 위험", 468)], [[e(x) for x in r_] for r_ in ROWS], fs=31, rowh=148,
                colors={(0, 0): HUM, (1, 0): CODE}, attrs=STAGGER(1, 120)))
-FY = 652
+FY = 668
 o.append(nbox(96, FY, 420, 170, "1안부터 2주", HUM, "안내문을 내일 적어요", order=2, fs=38, mono=False))
 o.append(arrow(526, FY + 85, 606, FY + 85, INK, 2, 5, 18))
 o.append(nbox(616, FY, 420, 170, "다시 세기", INK, "다시 물은 주문 수와 횟수", order=2, fs=38, mono=False))

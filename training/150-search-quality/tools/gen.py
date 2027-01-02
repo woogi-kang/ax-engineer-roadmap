@@ -100,7 +100,7 @@ o.append(nbox(1146, 420, 260, 140, "rrf()", SET, "③ 순위로 섞기", order=3
 o.append(arrow(1412, 490, 1470, 490, A, 4, 4, 14))
 o.append(nbox(1476, 420, 348, 140, "rerank()", A, "④ 모델이 0~3점, 3개", order=4, fs=32))
 for k, (x, txt) in enumerate(((516, "2파트"), (896, "3파트"), (1276, "4파트"), (1650, "5파트"))):
-    o.append(p(f"position:absolute;left:{x - 70}px;top:{360 if k != 1 else 220}px;width:140px;text-align:center;font-size:22px;font-weight:700;color:{GRAY}", txt, fade(5)))
+    o.append(p(f"position:absolute;left:{x - 70}px;top:{360 if k != 1 else 508}px;width:140px;text-align:center;font-size:22px;font-weight:700;color:{GRAY}", txt, fade(5)))
 o.append(caption(780, "네 단계는 따로 쓸 수 있어요. 질문에 따라 필요한 것만 골라요.", 5))
 d.save("plan", o, "오늘 추가할 네 단계를 순서대로 놓았어요. 먼저 WHERE로 찾을 문서를 좁힐 수 있어요. 그다음 4강의 벡터 검색과 새로 만들 글자 검색으로 후보를 따로 찾아요. 두 결과는 rrf()에서 순위로 섞어 하나로 만들어요. 마지막으로 rerank()에서 후보를 하나씩 모델에게 보내 0점에서 3점까지 받고, 점수가 높은 3개를 남겨요. 상자 위의 회색 글씨는 그 단계를 배우는 파트예요. 네 단계를 항상 다 쓸 필요는 없어요. 단계마다 어떤 질문에 효과가 있는지 확인하고, 필요한 단계만 골라요.")
 
@@ -421,7 +421,7 @@ o.append(nbox(96, 330, 400, 160, "고객", Q, "\"배송이 늦으면 보상돼�
 o.append(arrow(504, 410, 620, 410, SET, 2, 5, 16))
 o.append(p(f"position:absolute;left:640px;top:370px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:{TERM_BG};font-family:{MONO};font-size:28px;color:#F29AC6;white-space:nowrap",
            e("WHERE scope = ANY('{고객}')"), rise(2)))
-o.append(arrow(1260, 410, 1376, 410, SRC, 3, 5, 16))
+o.append(arrow(1140, 410, 1376, 410, SRC, 3, 5, 16))
 o.append(nbox(1384, 330, 440, 160, "고객용 배송 안내", SRC, "볼 수 있는 조각만 후보로", order=3, fs=32, mono=False))
 o.append(nbox(1384, 560, 440, 140, "상담팀의 보상 기준", GRAY, "처음부터 후보에 없음", order=4, fs=30, mono=False))
 o.append(caption(780, "모델에게 \"말하지 마\"라고 지시해도 답에 나올 수 있으니, 처음부터 넘기지 않아요.", 4))
@@ -431,7 +431,7 @@ d.save("x_dept", o, "WHERE는 권한을 지킬 때도 써요. 조각마다 누�
 # wrap
 # =====================================================================================================================
 d.trouble([["UndefinedFunction: function word_similarity(unknown, text) does not exist", "pg_trgm 확장을 켜지 않았어요", "psql에서 CREATE EXTENSION pg_trgm;"],
-           ["거른 뒤에 조각이 0개예요", "source 이름이 틀렸어요 (allergy, allergy.md)", "SELECT DISTINCT source FROM chunks;"],
+           ["거른 뒤에 조각이 0개예요", "source 이름에서 .md를 빠뜨렸어요", "SELECT DISTINCT source FROM chunks;"],
            ["글자 검색의 결과가 비어 있어요", "글자가 겹치지 않거나 0.3보다 낮아요", "psql에서 점수를 먼저 확인해요"],
            ["정답이 2등에 머물러요", "정답이 한쪽 검색에만 나왔어요", "리랭크로 후보를 다시 읽어요"],
            ["리랭크가 너무 느려요", "후보 수만큼 모델을 호출해요", "후보를 줄이고 필요한 질문에만 써요"]],

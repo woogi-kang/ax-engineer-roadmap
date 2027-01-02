@@ -95,7 +95,7 @@ sequenceDiagram
 | 둘 다 | `CLAUDE.md`만 |
 | 둘 다 있고, `CLAUDE.md` 안에 `@AGENTS.md`가 있음 | 두 파일 모두 |
 
-`CLAUDE.md`에 `@AGENTS.md`라고 적으면 그 자리에 `AGENTS.md`의 내용이 들어가요. Claude Code는 실행한 폴더뿐 아니라 그 위쪽 폴더에 있는 `CLAUDE.md`도 읽어요. 위쪽 폴더에 `CLAUDE.md`가 하나라도 있으면 내 폴더의 `AGENTS.md`는 읽지 않으니, 규칙이 적용되지 않을 때는 위쪽 폴더부터 확인해 보세요.
+`CLAUDE.md`에 `@AGENTS.md`라고 적으면 그 자리에 `AGENTS.md`의 내용이 들어가요. Claude Code는 실행한 폴더뿐 아니라 그 위쪽 폴더에 있는 `CLAUDE.md`도 읽어요. 위쪽 폴더에 `CLAUDE.md`가 하나라도 있으면 내 폴더의 `AGENTS.md`는 읽지 않으니, 규칙이 적용되지 않을 때는 위쪽 폴더부터 확인해 보세요. `claude --version`으로 버전도 확인해요. `AGENTS.md`는 [2.1.277 버전부터 읽어요](https://code.claude.com/docs/en/memory).
 
 ### 규칙 파일이 차지하는 토큰 (16~19쪽)
 
@@ -156,7 +156,7 @@ sequenceDiagram
 
 ### 0. Claude Code를 로컬 모델로 실행하기 (5~7쪽)
 
-Claude Code를 설치해요. macOS는 `brew install --cask claude-code`, Windows는 `winget install Anthropic.ClaudeCode`예요.
+Claude Code를 설치해요. macOS는 `brew install --cask claude-code`, Windows는 `winget install Anthropic.ClaudeCode`예요. 이 강의의 나머지 명령은 macOS에서는 터미널에, Windows에서는 Git Bash에 입력해요.
 
 Ollama는 그래픽 메모리가 24GiB보다 적은 컴퓨터에서 컨텍스트 창을 4,096토큰으로 열어요. Claude Code의 시스템 프롬프트와 도구 설명만으로도 이 크기를 넘기 때문에, 창을 32K로 늘린 모델을 따로 만들어요. 빈 폴더에 아래 내용으로 `Modelfile`을 만들고 명령을 실행해요.
 

@@ -25,6 +25,7 @@ Usage: python3 tools/gen.py slides
 """
 
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +38,22 @@ SRC = os.path.join(HERE, "..", "src")
 Q, A, FMT, ERR, SET, OBJ = OR, TEAL, PUR, RED, MAG, GR
 P = ["JSON을 읽지 못한 코드", "주문 형식 정하기", "Ollama에 형식 넘기기", "받은 답 검사하기", "실패하면 다시 묻기", "검사를 통과한 틀린 답", "업무에 적용하기"]
 E = [f"{i + 1}. {p_}" for i, p_ in enumerate(P)]
+
+
+def wordwrap(rows, fs, width):
+    """Breaks long rows at spaces. JSON and repr() rows break after a comma or a bracket, so a value is never cut in two."""
+    out = []
+    for kind, line in rows:
+        cur = ""
+        data = line.startswith("{") or "='" in line
+        for w in re.split(r"(?<=[,{}\[\]]) " if data else " ", line):
+            if cur and tw(cur + " " + w, fs) > width - 52:
+                out.append((kind, cur))
+                cur = w
+            else:
+                cur = (cur + " " + w) if cur else w
+        out.append((kind, cur))
+    return out
 
 
 def src(name):
@@ -82,9 +99,8 @@ rows = out_rows("\n".join(shown), "ai")
 rows = [(("dim" if t_.startswith("… (") else k_), t_) for k_, t_ in rows]
 t = Term(96, 200 + c.h + 24, 1728, rows, fs=fit_fs(rows, 1728, 20), title="터미널 · uv run plain.py", sid="plain", lh=1.4)
 o.append(t.html())
-o.append(t.box(2, 0, "물론입니다!", ERR))
-bx, by, bw, bh = t.word(1, "```json")
-o.append(box(2, bx - 6, by - 2, bw + 12, bh + 2, lt(ERR), 3, 8))
+o.append(t.mark(2, 0, "물론입니다!", ERR))
+o.append(t.mark(2, 1, "```json", ERR))
 o.append(t.box(3, len(t.rows) - 1, "Expecting value: line 1 column 1 (char 0)", ERR))
 d.save("plain", o, "모델이 JSON 앞에 인사말을 붙여서 프로그램이 첫 글자에서 멈췄어요. plain.py는 스프링노트 두 개랑 볼펜 하나 주문을 JSON으로 정리해 달라고 묻고, 받은 답을 json.loads로 읽어요. 답 가운데에 있는 JSON은 올바른데, 앞에는 물론입니다로 시작하는 문장이 있고 뒤에는 설명이 붙었어요. 백틱 세 개와 json은 마크다운에서 코드 블록을 여는 표시예요. json.loads는 전달받은 글이 처음부터 끝까지 JSON이어야 해서, 첫째 줄 첫 글자인 '물'에서 JSONDecodeError가 났어요. 오늘 보는 출력은 리눅스 서버에서 실제로 받은 결과예요. 컴퓨터가 다르거나 다시 실행하면 글자가 조금 달라질 수 있어요.", part=("p1", P[0]))
 
@@ -173,7 +189,7 @@ c = Code(96, 200, 860, CALL, title="order.py · read_order() 안", fs=26, sid="f
 o.append(c.html())
 o.append(c.mark(1, c.find("format="), "format=Order.model_json_schema()", FMT))
 rows = [("you", O("142-03").split("\n")[0].removeprefix("고객: "))] + out_rows(X6[0], "ai")
-t = Term(996, 200, 828, rows, fs=fit_fs(rows, 828, 27), title="고객의 말과 모델이 쓴 답", sid="format")
+t = Term(996, 200, 828, wordwrap(rows, 27, 828), fs=27, title="고객의 말과 모델이 쓴 답", sid="format")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 for k_ in ('"items"', '"product"', '"qty"'):
     o.append(t.mark(3, t.find(k_), k_, FMT))
@@ -197,7 +213,7 @@ o.append(p(f"position:absolute;left:96px;top:{by + 166}px;width:408px;font-size:
 o.append(p(f"position:absolute;left:536px;top:{by + 166}px;width:1288px;font-size:28px;line-height:1.4;font-weight:700;color:{OBJ};text-align:center;word-break:keep-all", "상품 이름이 될 수 있어서 남겨요", fade(2)))
 o.append(p(f"position:absolute;left:536px;top:{by}px;width:408px;height:150px;box-sizing:border-box;border-radius:16px;border:6px solid {OBJ}", "", fade(3)))
 o.append(caption(by + 240, "모델은 남은 후보에서만 골라요. \"미니\"라고 쓸 방법이 없어요.", 3))
-o.append(caption(by + 310, "후보는 과정을 보여 주려고 만든 예시예요. 실제 후보와 확률은 1강 실습 3에서 봐요.", color=GRAY, size=26))
+o.append(caption(by + 310, "후보는 과정을 보여 주려고 만든 예시예요. 실제 후보와 확률은 1강 실습 3에서 확인했어요.", color=GRAY, size=26))
 d.save("format_mask", o, "상품 이름을 쓰기 직전에 후보가 지워지는 과정이에요. 고객은 미니 스프링노트 세 개를 주문했고, 모델은 product의 여는 따옴표까지 썼어요. 고객의 말대로라면 다음 글자는 미가 자연스러워요. 하지만 스키마의 enum에는 형광펜, 스프링노트, 볼펜만 있어서 Ollama가 미를 지워요. 나머지 세 글자는 상품 이름의 첫 글자라 남아요. 모델이 토큰을 하나 쓸 때마다 이 과정을 반복해요. 이렇게 하면 형식은 맞지만, 고객이 주문한 것이 미니였다는 사실은 product에 남지 않아요. 화면의 후보는 설명하려고 만든 예시라서 확률은 적지 않았어요.")
 
 o = d.page("format_off", E[2], "같은 질문에서 format만 빼면 사람이 읽는 글이 와요")
@@ -282,8 +298,8 @@ d.save("retry_run", o, "틀렸다는 말만으로는 모델이 형식을 고치�
 # part 6
 # =====================================================================================================================
 o = d.page("vs141", E[5], "4강은 글로 부탁했고, 5강은 쓸 수 있는 글자를 제한해요")
-rows_ = [["형식을 적는 곳", "프롬프트의 [출력 형식]", "Pydantic 클래스"], ["전달하는 방법", "모델이 읽는 글로 보내요", "JSON 스키마로 보내고 Ollama가 후보를 지워요"], ["형식이 틀리는 경우", "쉼표가 있을 때도, 없을 때도 있어요", "길이 제한에 걸려 답이 잘릴 때예요"],
-         ["받은 답을 읽는 방법", "분류: 로 시작하는 줄을 찾아요", "model_validate_json()으로 객체를 만들어요"], ["내용이 맞는지", "알 수 없어요", "알 수 없어요"]]
+rows_ = [["형식을 적는 곳", "프롬프트의 [출력 형식]", "Pydantic 클래스"], ["전달하는 방법", "모델이 읽는 글로 보내요", "JSON 스키마로 보내고 Ollama가 후보를 지워요"], ["형식이 틀리는 경우", "이유에 쉼표가 빠진 답이 있었어요", "길이 제한에 걸려 답이 잘릴 때예요"],
+         ["받은 답을 읽는 방법", "\"분류:\"로 시작하는 줄을 찾아요", "model_validate_json()으로 객체를 만들어요"], ["내용이 맞는지", "알 수 없어요", "알 수 없어요"]]
 o.append(table(96, 210, 1728, [("", 360), ("4강 프롬프트에 적기", 640), ("5강 구조화 출력", 728)], rows_, fs=28, rowh=110, colors={(2, 2): OBJ, (3, 2): OBJ, (4, 1): ERR, (4, 2): ERR}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 110) + 40, "어느 방법을 써도 내용이 맞는지는 따로 확인해야 해요.", 2))
 d.save("vs141", o, "두 방법은 형식을 지키게 하는 방식이 달라요. 4강에서는 프롬프트에 분류와 이유를 두 줄로 써 달라고 적었어요. 모델이 읽고 따르는 부탁이라서, 이유가 쉼표로 나뉘어 올 때도 있고 무난 중립처럼 쉼표 없이 올 때도 있었어요. 오늘은 스키마에 맞지 않는 토큰을 Ollama가 지우니까 형식을 벗어난 글자를 쓸 수 없어요. 답이 길이 제한에 걸려 잘렸을 때만 형식이 틀려요. 마지막 줄은 두 방법이 같아요. 형식이 맞아도 내용은 틀릴 수 있고, 다음 쪽에서 실제로 틀린 주문 두 건을 봐요.", part=("p6", P[5]))
@@ -361,7 +377,7 @@ o.append(c.mark(3, c.find("contact ="), "Contact.model_validate_json(response.me
 o.append(c.mark(4, c.find("if contact.phone"), "contact.phone and contact.phone in text", OBJ))
 o.append(p(f"position:absolute;left:1216px;top:210px;width:608px;font-size:22px;font-weight:700;color:{GRAY}", "고객 메시지", fade(1)))
 o.append(p(f"position:absolute;left:1216px;top:250px;width:608px;font-size:32px;line-height:1.5;color:{Q};word-break:keep-all", e(X10[0]), fade(1)))
-t = Term(1216, 400, 608, [("ok", X10[1]), ("out", "번호가 원문에 있어요")], fs=24, lh=1.7, title="터미널 · uv run contact.py", sid="x_contact")
+t = Term(1216, 400, 608, wordwrap([("ok", X10[1]), ("out", "번호가 원문에 있어요")], 24, 608), fs=24, lh=1.7, title="터미널 · uv run contact.py", sid="x_contact")
 o.append(f'<div{rise(3)}>' + t.html() + '</div>')
 o.append(t.mark(4, t.find("번호가 원문에"), "번호가 원문에 있어요", OBJ))
 o.append(caption(200 + c.h + 40, "전화번호처럼 그대로 옮겨야 하는 값은 원문에 있는지 코드로 확인해요.", 5))
@@ -378,7 +394,7 @@ d.trouble([["json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (cha
            ["오류는 없는데 합계가 0원이에요", "품목이 없는 주문도 검사를 통과해요", "order.items가 비었는지 확인해요"],
            ["오류는 없는데 상품이 달라요", "목록에 없는 상품이 셋 중 하나로 바뀌었어요", "결제 전에 고객에게 확인받아요"]],
           "위쪽 네 줄은 오류 메시지의 마지막 줄로 찾고, 아래쪽 두 줄은 결과를 보고 찾아요. 합계가 0원이거나 상품이 바뀐 주문은 아무 메시지도 나오지 않으니, 코드에 조건을 추가하고 결제 전에 고객에게 확인받아요.",
-          cols=(("메시지나 증상", 780), ("원인", 470), ("해결", 478)), fs=24, rowh=108)
+          cols=(("메시지나 증상", 760), ("원인", 520), ("해결", 448)), fs=24, rowh=108)
 d.recap([("답의 형식을 정할 때", "BaseModel", "class Order(BaseModel): items: list[Item]", OBJ),
          ("받을 값을 제한할 때", "Literal, Field", 'Literal["스프링노트", ...], Field(ge=1, le=20)', FMT),
          ("Ollama에 형식을 넘길 때", "format=", "format=Order.model_json_schema()", FMT),

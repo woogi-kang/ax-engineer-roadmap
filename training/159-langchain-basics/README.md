@@ -125,7 +125,7 @@ flowchart TB
 | 요청을 한 번만 보내기 | 실패하면 몇 번까지 다시 보낼지 정해요 | 서버가 잠깐 바빴을 뿐인데 작업이 실패해요 | [LLM API와 프롬프팅 7강](../232-llm-call-failures)의 재시도 실습 |
 | 리뷰를 `batch()`로 한꺼번에 보내기 | 한 번에 몇 개까지 보낼지 정해요 | 리뷰가 많으면 요청 한도를 넘어 429 오류를 받아요 | `template.py`의 `batch()`에 `config={"max_concurrency": 2}` 넣어 보기 |
 | `batch()`의 답만 받기 | 실패한 리뷰는 답 대신 예외로 받아 따로 모아요 | 리뷰 하나가 실패하면 나머지 답도 받지 못해요 | `template.py`의 `batch()`에 `return_exceptions=True` 넣어 보기 |
-| `Order` 객체만 받기 | 원래 응답도 함께 받아 답이 잘렸는지 확인해요 | 상품이 빠진 주문이 오류 없이 통과하기도 해요 | 실습 4의 마지막 코드 |
+| `Order` 객체만 받기 | 원래 응답도 함께 받아 답이 잘렸는지 확인해요 | 상품이 빠진 주문이 오류 없이 통과하기도 해요 | 실습 4의 `include_raw=True` 써 보기 |
 
 - **재시도 기본값**: [LangChain 문서](https://docs.langchain.com/oss/python/langchain/models)에 따르면 `ChatOpenAI`와 `ChatAnthropic`은 기본으로 두 번까지 다시 보내고, `ChatOllama`는 다시 보내지 않아요. 여기에 직접 만든 재시도를 겹치면 요청이 몇 배로 늘어요.
 - **제한 시간**: [`ChatOllama`](https://reference.langchain.com/python/langchain-ollama/chat_models/ChatOllama)에는 `timeout` 설정이 없어요. 그래서 안에서 쓰는 HTTP 라이브러리 httpx에 `client_kwargs={"timeout": 30}`으로 넘겨요. 다른 제공사의 모델에는 `timeout=30`을 바로 적어요. 30초는 예로 든 값이고, 모델을 처음 메모리에 올리는 시간보다 길게 잡아야 해요.
@@ -265,7 +265,7 @@ if order:
 
 실행해 보니 오류 없이 `qty=1`인 스프링노트 항목이 26개 왔어요. Ollama는 스키마를 벗어나는 값을 쓰지 못하게 하니, 모델이 `30` 대신 1개짜리 항목을 되풀이한 거예요. 형식 검사로는 이런 주문을 걸러 내지 못하니, 읽은 주문을 고객에게 보여 주고 확인받거나 큰 수량은 상담원에게 넘겨요.
 
-길이 제한에 걸려 잘린 답도 검사를 통과하곤 해요. LangChain이 닫히지 않은 JSON의 괄호를 닫은 다음 검사하기 때문이에요. 아래처럼 첫 상품까지만 온 답을 넣으면 오류 없이 볼펜이 빠진 주문이 나와요.
+길이 제한에 걸려 잘린 답도 검사를 통과하곤 해요. LangChain이 닫히지 않은 JSON의 괄호를 닫은 다음 검사하기 때문이에요. 첫 상품까지만 온 답을 넣은 아래 코드를 `structured.py`에 이어 붙이면 오류 없이 볼펜이 빠진 주문이 나와요.
 
 ```python
 from langchain_core.output_parsers import PydanticOutputParser
@@ -280,7 +280,7 @@ items=[Item(product='스프링노트', qty=2, option='')]
 
 어디에서 잘렸는지에 따라 오류가 나기도 해요. 모델 줄에 `num_predict=25`를 넣어 답을 25토큰에서 잘랐더니 수량이 빠져서 `items.0.qty`에 `Field required` 오류가 났어요.
 
-검사 결과만으로는 잘린 답인지 알 수 없으니 원래 응답도 함께 받아요. `reader`를 `model.with_structured_output(Order, include_raw=True)`로 만들면 `raw`, `parsed`, `parsing_error`가 든 딕셔너리가 와요. `result["raw"].response_metadata["done_reason"]`이 `length`이면 잘린 답이니 `parsed`에 주문이 있어도 쓰지 않아요.
+검사 결과만으로는 잘린 답인지 알 수 없으니 원래 응답도 함께 받아요. `reader`를 `model.with_structured_output(Order, include_raw=True)`로 만들고 `result = reader.invoke(…)`로 받으면 `raw`, `parsed`, `parsing_error`가 든 딕셔너리가 와요. `result["raw"].response_metadata["done_reason"]`이 `length`이면 잘린 답이니 `parsed`에 주문이 있어도 쓰지 않아요.
 
 ### 5. 모델 이름을 환경 변수로 받기 (21쪽)
 

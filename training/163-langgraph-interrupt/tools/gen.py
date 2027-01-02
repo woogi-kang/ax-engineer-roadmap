@@ -81,7 +81,7 @@ d.cover(["사람이 고를 때까지", "멈추고 이어 가요"], ["interrupt()
 # =====================================================================================================================
 o = d.page("tone", "1. 게시 전에 확인하기", "모델이 쇼핑몰에서 정하지 않은 약속을 답글에 썼어요")
 r5 = O5("162-01").split("\n")[4:7]
-t = Term(96, 200, 1728, [("cmd", "uv run review_graph.py")] + out_rows("\n".join(r5), "ai"), fs=40, title="터미널 · 5강, 둘째 리뷰", sid="tone")
+t = Term(96, 200, 1728, [("cmd", "uv run review_graph.py")] + out_rows("\n".join(r5), "ai"), fs=40, title="터미널 · 5강, 두 번째 리뷰", sid="tone")
 o.append(t.html())
 o.append(t.box(1, t.find("24시간 내에"), "출고 후 24시간 내에 바로 문자로 안내드릴게요.", ERR))
 fy = t.top + t.h + 90
@@ -206,7 +206,7 @@ d.save("raw", o, "그래프가 멈추면 invoke의 결과에 __interrupt__라는
 
 o = d.page("next", "2. 노드에서 멈추기", "get_state()로 저장된 상태와 다음 노드를 확인해요")
 rows = [("py", "saved = graph.get_state(config)"), ("py", 'print("values:", saved.values)'), ("py", 'print("next:", saved.next)')] + out_rows(O("163-08"), "ai")
-t = Term(96, 200, 1728, rows, fs=33, title="파이썬 · 앞 장과 같은 대화", sid="next")
+t = Term(96, 200, 1728, rows, fs=33, title="파이썬 · 앞 장에서 이어서", sid="next")
 o.append(t.html())
 o.append(t.mark(1, t.find("values:", 1), "'reply'", A))
 o.append(t.mark(2, t.find("next: ("), "('review_by_admin',)", SET))

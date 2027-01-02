@@ -217,13 +217,14 @@ o.append(t.mark(3, t.find("스프링노트가 튼튼해요!"), "스프링노트�
 d.save("prompt_get", o, "http_client.py에서는 프롬프트의 목록을 받아 인자마다 꼭 넣어야 하는지 출력하고, review만 넣어서 요청문을 받아요. 꼭 넣어야 하는 review는 True, 넣지 않아도 되는 tone은 False로 나왔어요. 받은 요청문은 역할이 user인 메시지 하나예요. tone을 넣지 않아서 기본값인 친절하게가 들어갔고, 자료 부분에는 우리가 넣은 리뷰가 들어갔어요. 서버는 요청문을 만들기만 하고 모델을 호출하지 않아요. 호스트가 이 메시지를 모델에게 보내야 답글이 나와요.")
 
 o = d.page("prompt_args", "3. 프롬프트", "review를 빠뜨리면 오류가 나고, tone을 넣으면 지시가 바뀌어요")
-t = Term(96, 210, 1728, out_rows("\n".join(o5[1:])), fs=30, lh=1.7, title="출력", sid="prompt_args")
+c = Code(96, 210, 1728, 'await client.get_prompt("review_reply", {})\nawait client.get_prompt("review_reply", {"review": "포장이 뜯겼어요.", "tone": "정중하게 사과하며"})', title="보낸 요청", fs=29, lh=1.7, sid="prompt_args")
+o.append(c.html())
+t = Term(96, 210 + c.h + 40, 1728, out_rows("\n".join(o5[1:])), fs=30, lh=1.7, title="출력", sid="prompt_args")
 o.append(t.html())
 o.append(t.box(1, 0, "Missing required arguments: {'review'}", ERR))
+o.append(c.mark(2, 1, '"tone": "정중하게 사과하며"', PR))
 o.append(t.mark(2, 2, "정중하게 사과하며", PR))
-c = Code(96, 210 + t.h + 40, 1728, 'await client.get_prompt("review_reply", {})\nawait client.get_prompt("review_reply", {"review": "포장이 뜯겼어요.", "tone": "정중하게 사과하며"})', title="보낸 요청", fs=29, lh=1.7, sid="prompt_args")
-o.append(f'<div{rise(1)}>' + c.html() + '</div>')
-o.append(caption(210 + t.h + 40 + c.h + 40, "인자는 사람이 입력해요. 꼭 필요한 인자가 무엇인지는 프롬프트 목록에 나와요.", 3))
+o.append(caption(210 + c.h + 40 + t.h + 40, "인자는 사람이 입력해요. 꼭 필요한 인자가 무엇인지는 프롬프트 목록에 나와요.", 3))
 d.save("prompt_args", o, "인자를 하나도 넣지 않고 review_reply를 요청했더니, 서버가 review를 빠뜨렸다는 오류를 보냈어요. 두 번째 요청에서는 포장이 뜯겼다는 리뷰와 함께 tone에 정중하게 사과하며를 넣었어요. 그러자 지시에서 친절하게가 있던 자리가 정중하게 사과하며로 바뀌었어요. 화면에는 바뀐 지시 한 줄만 옮겼어요. 프롬프트의 인자는 사람이 입력해요. 어떤 인자가 꼭 필요한지 프롬프트 목록에 나오니, 호스트는 비어 있는 인자를 입력하라고 안내할 수 있어요.")
 
 o = d.page("human_picks", "3. 프롬프트", "상담원이 프롬프트를 고르고 답글을 받기까지")

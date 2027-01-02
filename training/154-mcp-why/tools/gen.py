@@ -122,7 +122,7 @@ d.cover(["MCP는", "왜 생겼나"], ["도구를 한 번 만들어", "여러 앱
 # =====================================================================================================================
 # part 1: 앱마다 만든 연결 코드
 # =====================================================================================================================
-APPS = [("agent_loop.py", A), ("Claude Code", A), ("회사 챗봇", A)]
+APPS = [("agent_loop.py", A), ("Claude Code", A), ("사내 챗봇", A)]
 SRVS = [("쇼핑몰 도구", SRV), ("GitHub", SRV), ("데이터베이스", SRV)]
 YS = (260, 470, 680)
 
@@ -208,7 +208,7 @@ rr = [[f'<b style="color:{CALL}">도구</b> tools', "모델이 쓸지 정해요"
 o = d.page("three", "3. 서버가 제공하는 세 가지", "도구는 모델이, 리소스는 앱이, 프롬프트는 사람이 골라요")
 o.append(table(96, 220, 1728, [("서버가 제공하는 것", 440), ("누가 고르나요", 520), ("쇼핑몰 서버의 예", 520), ("만드는 강의", 248)], rr, fs=34, rowh=150,
                mono_cols=(2,), attrs=STAGGER(1, 120)))
-o.append(caption(220 + table_h(rr, 150) + 60, "무엇을 만들지는 언제 쓸지를 누가 정하는지 보고 골라요.", 2))
+o.append(caption(220 + table_h(rr, 150) + 60, "언제 쓸지를 누가 정해야 하는지 생각하고 셋 중 하나로 만들어요.", 2))
 d.save("three", o, "MCP 서버가 제공하는 것은 세 가지예요. 도구는 1강에서 만든 것처럼 모델이 질문을 읽고 쓸지 정해요. 리소스는 오늘의 상품 목록처럼 읽을 자료이고, 앱이 골라서 대화에 넣어요. 프롬프트는 미리 만들어 둔 요청문이에요. 예를 들어 사람이 앱의 메뉴에서 리뷰 답장 쓰기를 고르면, 그 요청문으로 대화를 시작해요. 오늘은 도구만 만들고 리소스와 프롬프트는 4강에서 만들어요. 표에 적은 이름은 3강과 4강에서 만들 쇼핑몰 서버의 이름이에요.", part=("p3", "서버가 제공하는 세 가지"))
 
 o = d.page("caps", "3. 서버가 제공하는 세 가지", "서버의 첫 응답에 있는 capabilities")
@@ -471,7 +471,7 @@ d.recap([("MCP 서버를 만들 때", "MCPServer", 'mcp = MCPServer("shop")', SR
          ("함수를 도구로 등록할 때", "@mcp.tool()", "@mcp.tool()  def get_price(product: str) -> str:", CALL),
          ("stdio로 요청을 받을 때", "mcp.run()", "mcp.run()", SRV),
          ("서버에 연결할 때", "Client", "async with Client(StdioServerParameters(...)) as client:", RPC),
-         ("도구를 찾아 실행할 때", "list_tools", 'await client.call_tool("get_price", {"product": "스프링노트"})', CALL),
+         ("도구를 실행할 때", "call_tool", 'await client.call_tool("get_price", {"product": "스프링노트"})', CALL),
          ("주고받은 줄을 볼 때", "tee", 'tee -a wire.log | python server.py | tee -a wire.log', SET)],
         "3강에서는 주문을 저장하고 찾는 쇼핑몰 서버를 만들고, MCP Inspector와 Claude Code에서 실행해 봐요.",
         "오늘 쓴 코드를 상황별로 정리했어요. MCPServer로 서버를 만들고 @mcp.tool()로 함수를 도구로 등록해요. mcp.run()은 stdio로 요청을 기다려요. 쓰는 쪽에서는 Client로 연결해서 list_tools로 목록을 받고 call_tool로 실행해요. 주고받은 메시지를 확인할 때는 tee로 저장해서 읽어요. 다음 강의에서는 도구 네 개가 있는 쇼핑몰 서버를 만들어요.")

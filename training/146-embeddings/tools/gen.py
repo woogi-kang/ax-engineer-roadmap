@@ -291,7 +291,7 @@ for k, (v, s) in enumerate(rk):
     o.append(p(f"position:absolute;left:96px;top:{y + 6}px;width:820px;font-size:26px;font-weight:{700 if hot else 400};color:{DOC if hot else (INK if k < 3 else GRAY)};white-space:nowrap", e(s), fade(1)))
     o.append(f'<div{WIPE(1)}{DELAY(k * 70)} style="position:absolute;left:940px;top:{y}px;width:{v * SCb:.0f}px;height:52px;border-radius:8px;background:{DOC if hot else (DIST if k < 3 else "#CFC6EA")}"></div>')
     o.append(p(f"position:absolute;left:{940 + v * SCb + 16:.0f}px;top:{y + 6}px;font-family:{MONO};font-size:28px;font-weight:700;color:{DIST}", f"{v:.3f}", fade(1)))
-o.append(tag(940 + rk[0][0] * SCb + 130, 246, "필요한 문장", DOC, 2))
+o.append(tag(940 + rk[0][0] * SCb + 106, 246, "필요한 문장", DOC, 2))
 cut = 220 + 3 * 96 + 8
 o.append(f'<div{fade(3)} style="position:absolute;left:96px;top:{cut}px;width:1728px;height:0;border-top:4px dashed {DIST}"></div>')
 o.append(label(1700, cut, "scored[:3]", DIST, 3, size=26))
@@ -307,12 +307,12 @@ for l in O("146-09").split("\n"):
     if l.startswith("질문: "):
         cur = l[4:]
     elif l.strip() and cur:
-        kw[cur] = "찾지 못함" if "없어요" in l else "\"달에\"로 " + l.strip().split("  ", 1)[1][:8] + "…"
+        kw[cur] = "찾지 못함" if "없어요" in l else "\"달에\"가 겹친 쿠폰 문장"
 o = d.page("vs_table", "5. 낱말 검색과 비교", "같은 질문을 두 방법으로 찾은 결과")
 rows_ = []
 for q in QS:
     v, s = TOP[q][0]
-    rows_.append([e(q), e(kw[q]), e(f"{v:.3f} {s[:14]}…")])
+    rows_.append([e(q), e(kw[q]), e(f"{v:.3f} {' '.join(s.split()[:4])}…")])
 o.append(table(96, 210, 1728, [("질문", 560), ("낱말 검색 1등", 520), ("임베딩 1등", 648)], rows_, fs=30, rowh=150,
                colors={(0, 0): Q, (1, 0): Q, (2, 0): Q, (0, 1): ERR, (2, 1): ERR, (0, 2): DOC, (1, 2): DOC, (2, 2): DOC}, attrs=STAGGER(1, 100)))
 o.append(caption(210 + table_h(rows_, 150) + 50, "쿠폰 코드처럼 글자가 정확히 같아야 하는 값은 낱말 검색이 더 정확해요.", 2))
@@ -351,10 +351,10 @@ o.append(t.mark(1, t.find(f"{TOP[BDAY][0][0]:.3f}"), f"{TOP[BDAY][0][0]:.3f}", D
 o.append(t.box(2, t.find(f"{CLOSED[0]:.3f}"), f"{CLOSED[0]:.3f}  {CLOSED[1]}", ERR, pad=8))
 o.append(t.tag(2, t.find(f"{CLOSED[0]:.3f}"), "생일과 상관없는 문장", ERR))
 ry = 200 + t.h + 50
-rows_ = [[e(ISL), e(f"{V1:.3f}"), e("정답 문장")], [e(NAME), e(f"{TOP[NAME][0][0]:.3f}"), e("정답 문장")]]
-o.append(table(96, ry, 1728, [("다른 질문의 1등", 760), ("점수", 300), ("", 668)], rows_, fs=30, rowh=80, mono_cols=(1,), colors={(0, 1): DOC, (1, 1): DOC}, attrs=rise(3)))
+rows_ = [[e(ISL), e(f"{V1:.3f}"), e("제주와 섬 지역 배송 문장")], [e(NAME), e(f"{TOP[NAME][0][0]:.3f}"), e("이름을 새긴 상품 문장")]]
+o.append(table(96, ry, 1728, [("다른 질문", 760), ("정답 점수", 300), ("정답 문장", 668)], rows_, fs=30, rowh=80, mono_cols=(1,), colors={(0, 1): DOC, (1, 1): DOC}, attrs=rise(3)))
 o.append(caption(ry + table_h(rows_, 80) + 36, "그래서 \"0.4점 이상만 쓰기\"처럼 기준 하나를 모든 질문에 쓰면 울릉도의 정답이 빠져요.", 4))
-d.save("trap", o, f"생일 질문의 점수를 모두 출력했어요. 1등은 쿠폰 문장으로 맞아요. 그런데 2등은 매달 첫째 월요일에 쉰다는 문장이고 점수가 {CLOSED[0]:.3f}나 돼요. 생일과는 상관없지만 질문의 달에와 문장의 매달이 비슷하고, 둘 다 날짜를 말하고 있어요. 이 점수는 울릉도 질문의 정답 {V1:.3f}이나 각인 질문의 정답 {TOP[NAME][0][0]:.3f}보다 높아요. 만약 0.4점 이상인 문장만 쓰기로 정하면 울릉도의 정답은 빠지고 휴무 문장은 남아요. 그래서 질문이 다르면 점수를 서로 비교하지 않아요. 기준 점수를 꼭 쓰고 싶다면 실제 질문으로 먼저 시험해 봐야 해요. 5강에서 매뉴얼 전체로 다시 확인해요.", part=("p6", "점수와 오류"))
+d.save("trap", o, f"생일 질문의 점수를 모두 출력했어요. 1등은 쿠폰 문장으로 맞아요. 그런데 2등은 매달 첫째 월요일에 쉰다는 문장이고 점수가 {CLOSED[0]:.3f}나 돼요. 질문에는 달에가, 문장에는 매달이 있지만 생일과는 상관없는 안내예요. 이 점수는 울릉도 질문의 정답 {V1:.3f}이나 각인 질문의 정답 {TOP[NAME][0][0]:.3f}보다 높아요. 만약 0.4점 이상인 문장만 쓰기로 정하면 울릉도의 정답은 빠지고 휴무 문장은 남아요. 그래서 질문이 다르면 점수를 서로 비교하지 않아요. 기준 점수를 꼭 쓰고 싶다면 실제 질문으로 먼저 시험해 봐야 해요. 5강에서 매뉴얼 전체로 다시 확인해요.", part=("p6", "점수와 오류"))
 
 o = d.page("e_models", "6. 점수와 오류", "모델 이름이 틀렸을 때 embed()에서 나는 오류 두 가지")
 e3, e4 = O("146-03").strip("`").strip(), O("146-04").strip("`").strip()

@@ -342,19 +342,22 @@ d.save("cmp_answer", o, "앞 장에서 찾은 두 조각을 각각 프롬프트�
 # part 6: 크기 정하기
 # =====================================================================================================================
 B4 = O("147-04").split("\n")[1:]
-HAS = ["없음", "없음", "있음", "없음 (다른 문서)", "있음"]
+HAS = ["없음", "없음", "있음 (중간에)", "없음 (다른 문서)", "있음"]
 rows_ = []
 for l, has in zip(B4, HAS):
     head, rest = l.split(": ", 1)
     n = rest.split("조각 ")[1].split("개")[0]
     sc = rest.split("(")[1].split(")")[0]
-    piece = rest.split(") ", 1)[1].strip("'").replace("\\n", " ").strip()
-    assert ("문자 아래쪽" in piece) == (has == "있음"), l
-    piece = piece[:26] + "…" if len(piece) > 26 else piece
+    piece = rest.split(") ", 1)[1].strip("'").replace("\\n\\n", " / ").replace("\\n", " ").strip()
+    assert ("문자 아래쪽" in piece) == has.startswith("있음"), l
+    if len(piece) > 30:  # where the piece ends is the point: its first words and its last three
+        first = piece.split(" / ")[0] if piece.startswith("# ") else " ".join(piece.split()[:2])
+        long, short = (first + " … " + " ".join(piece.split()[-k:]) for k in (4, 3))
+        piece = long if sw(long, 28) < 780 else short
     rows_.append([e(head), n, sc, e(piece), has])
 o = d.page("size_table", "6. 조각 크기 정하기", "점수가 가장 높은 20자 조각에는 답이 없어요")
 cols = {(0, 2): DIST, (0, 4): ERR, (1, 4): ERR, (3, 4): ERR, (2, 4): DOC, (4, 4): DOC, (4, 0): DOC}
-o.append(table(96, 210, 1728, [("자르는 방법", 220), ("조각 수", 160), ("1등 점수", 190), ("송장 번호 질문의 1등 조각", 838), ("조각에 든 답", 320)], rows_, fs=28, rowh=108, colors=cols, mono_cols=(2,), attrs=STAGGER(1, 90)))
+o.append(table(96, 210, 1728, [("자르는 방법", 220), ("조각 수", 160), ("1등 점수", 190), ("1등 조각의 처음과 끝", 838), ("조각에 든 답", 320)], rows_, fs=28, rowh=108, colors=cols, mono_cols=(2,), attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 108) + 40, "점수는 질문과 얼마나 비슷한지만 나타내요. 답이 들어 있는지는 1등 조각을 읽어 봐야 해요.", 2))
 d.save("size_table", o, "글자 수를 20자부터 300자까지 바꾸면서 같은 질문으로 1등 조각을 찾았어요. 점수는 20자 조각이 0.614로 가장 높아요. 짧은 조각에 송장 번호 이야기만 있으니 질문과 비슷하게 나온 거예요. 하지만 '보내 드리는'에서 끝나서 답은 없어요. 120자 조각에는 답이 있지만 출고일 안내가 섞여서 점수가 0.289로 내려갔어요. 300자로 자르면 여섯 파일이 모두 300자보다 짧아서 파일 하나가 조각 하나가 되고, 처음에 본 것처럼 운영 시간 안내가 1등이 돼요. 크기는 점수로만 고르지 말고, 1등 조각을 직접 읽어 보면서 안내 한 가지가 온전히 들어가는 크기로 정하세요.", part=("p6", "조각 크기 정하기"))
 

@@ -96,7 +96,7 @@
    "page": 15,
    "title": "없는 도구를 골라도 멈추지 않게 고치기",
    "part": "4. 코드에 보이지 않는 것",
-   "diff": "모델이 없는 도구 get_weather를 고르면 KeyError로 멈춰요. 이때는 NO_TOOL을 반환해서 세 줄이 모두 나오게 고쳐 보세요."
+   "diff": "모델이 목록에 없는 도구 get_weather를 고르면 KeyError로 멈춰요. 이때는 NO_TOOL을 반환해서 세 줄이 모두 나오게 고쳐 보세요."
   },
   {
    "id": "r6a",

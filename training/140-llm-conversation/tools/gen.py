@@ -173,7 +173,7 @@ o = d.page("chat_wrong", "2. 세 역할", "같은 코드를 다시 실행하니 
 ans_ = lambda T: [e(T[1][1][0].removeprefix("도우미: ")), e(" ".join(l.removeprefix("도우미: ").strip() for l in T[2][1]))]  # noqa: E731
 rows_ = [["첫 번째 실행"] + ans_(T2), ["두 번째 실행"] + ans_(T10)]
 assert "9,500원" in rows_[0][1] and "5,000원" in rows_[1][1]
-o.append(table(96, 220, 1728, [("chat.py", 300), (e(T2[1][0]), 714), (e(T2[2][0]), 714)], rows_, fs=34, rowh=200, colors={(0, 1): GR, (1, 1): ERR}, attrs=STAGGER(1, 120)))
+o.append(table(96, 220, 1728, [("chat.py", 260), (e(T2[1][0]), 764), (e(T2[2][0]), 704)], rows_, fs=34, rowh=200, colors={(0, 1): GR, (1, 1): ERR}, attrs=STAGGER(1, 120)))
 o.append(caption(220 + table_h(rows_, 200) + 50, "맞는 합계는 4,500원 + 5,000원 = 9,500원이에요. 금액은 코드로 계산해요.", 2))
 d.save("chat_wrong", o, "chat.py를 고치지 않고 한 번 더 실행했어요. 이름은 두 번 모두 지민이라고 답했어요. 그런데 합계가 달라졌죠. 첫 번째는 9,500원으로 맞았고, 두 번째는 5,000원이라고 했어요. 스프링노트와 볼펜의 가격은 system 규칙에 적혀 있었고 temperature와 seed도 같았어요. 메시지를 쌓으면 앞의 내용을 보고 답하지만, 계산은 틀릴 수 있어요. 한 번 맞았다고 믿지 말고 금액은 코드로 계산해요. 5강에서 모델에게는 상품과 개수만 받고 합계를 코드로 구해요.")
 

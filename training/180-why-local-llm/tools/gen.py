@@ -208,7 +208,7 @@ job("j_mix", "회사 이름을 가리고 큰 모델로 쓰는 제안서 초안",
     "세 번째 업무는 제휴 제안서 초안을 쓰는 일이에요. 글이 길어서 작은 모델로 써 보면 앞뒤가 자주 어긋나요. 한 달에 두세 번만 쓰니 클라우드 요금도 많이 나오지 않아요. 다만 상대 회사의 이름은 밖으로 보낼 수 없어요. 그래서 내 컴퓨터에서 이름을 가린 다음, 가린 글만 클라우드에 보내요. 이름이 모두 가려졌는지는 보내기 전에 사람이 확인해요. 세 업무의 조건은 연습하려고 지은 예예요. 실제로는 여러분 회사의 규칙을 먼저 확인하세요.")
 
 d.trouble([["could not connect to ollama server", "Ollama 서버가 꺼져 있어요", "brew services start ollama, Windows는 앱 실행"],
-           ["pull model manifest: file does not exist", "모델 이름을 잘못 적었어요", "ollama ls에 나온 이름을 복사해요"],
+           ["… manifest: file does not exist", "모델 이름을 잘못 적었어요", "ollama ls에 나온 이름을 복사해요"],
            ["dial tcp: lookup … no such host", "인터넷 없이 새 모델을 받으려고 했어요", "인터넷이 되는 곳에서 미리 받아요"],
            ["ollama cloud is disabled", "클라우드 기능을 끄고 cloud 모델을 골랐어요", "이름에 cloud가 없는 모델을 써요"],
            ["model '…' not found", "지우려는 모델이 목록에 없어요", "ollama ls로 이름을 확인해요"],

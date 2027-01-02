@@ -22,7 +22,7 @@
 
 - `ollama.chat()`은 [LLM API와 프롬프팅 2강](../139-llm-first-call)에서, 자료를 감싸는 구분 태그는 [4강](../141-prompt-four-parts)에서 배웠어요.
 - 낱말 검색 코드에는 [딕셔너리](../15-python-dict), [`max()`](../22-python-sorting), [리스트 컴프리헨션](../23-python-comprehension)을 써요. 파일 읽기는 [FastAPI 1강](../129-python-errors-files)에서 배웠어요.
-- Ollama에 `qwen3:4b-instruct-2507-q4_K_M`이 있어야 해요.
+- Ollama에 `qwen3:4b-instruct-2507-q4_K_M`이 있어야 해요. 없으면 `ollama pull qwen3:4b-instruct-2507-q4_K_M`으로 받아요.
 
 ### 파일을 놓는 자리
 

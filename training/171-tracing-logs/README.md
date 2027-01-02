@@ -30,10 +30,12 @@
 | 실행 기록 보기와 전화번호 가리기 | [LangChain과 LangGraph 7강](../164-langsmith) |
 | 토큰 수와 비용 | [1강](../170-llm-cost) |
 
-데이터베이스 컨테이너를 켜 두고 시작해요.
+Ollama와 데이터베이스 컨테이너를 켜 두고 시작해요. 모델은 RAG 과목에서 쓰던 두 개를 그대로 써요. 이미 받아 둔 모델이면 `ollama pull`은 금방 끝나요.
 
 ```bash
 docker start vdb
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+ollama pull qwen3-embedding:0.6b
 ```
 
 ## 구성

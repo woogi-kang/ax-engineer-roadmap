@@ -69,7 +69,7 @@
   {
    "id": "r168e",
    "chain": "r168e",
-   "code": "# 명령마다 무엇이 실행할지 정하는지 확인해요. 세 목록을 바꿔 보세요.\nblocked_by_hook = [\"rm -rf\"]          # 훅이 막는 명령\nallowed_tools = [\"uv run main.py\"]    # 묻지 않고 실행할 명령\nread_only = [\"ls\", \"cat\", \"grep\"]     # 읽기만 하는 명령\n\ndef route(command):\n    if any(text in command for text in blocked_by_hook):\n        return \"훅이 막음\"\n    if command in allowed_tools:\n        return \"묻지 않고 실행 (allowed_tools)\"\n    if command.split()[0] in read_only:\n        return \"묻지 않고 실행 (읽기 명령)\"\n    return \"can_use_tool에 물음\"\n\nfor command in [\"uv run main.py\", \"cat .env\", \"rm -rf build\", \"rm -r build\", \"git push origin main\"]:\n    print(f\"{command:<22}{route(command)}\")",
+   "code": "# 명령마다 실행할지 말지를 어디에서 정하는지 확인해요. 세 목록을 바꿔 보세요.\nblocked_by_hook = [\"rm -rf\"]          # 훅이 막는 명령\nallowed_tools = [\"uv run main.py\"]    # 묻지 않고 실행할 명령\nread_only = [\"ls\", \"cat\", \"grep\"]     # 읽기만 하는 명령\n\ndef route(command):\n    if any(text in command for text in blocked_by_hook):\n        return \"훅이 막음\"\n    if command in allowed_tools:\n        return \"묻지 않고 실행 (allowed_tools)\"\n    if command.split()[0] in read_only:\n        return \"묻지 않고 실행 (읽기 명령)\"\n    return \"can_use_tool에 물음\"\n\nfor command in [\"uv run main.py\", \"cat .env\", \"rm -rf build\", \"rm -r build\", \"git push origin main\"]:\n    print(f\"{command:<22}{route(command)}\")",
    "expect": [
     "uv run main.py        묻지 않고 실행 (allowed_tools)",
     "cat .env              묻지 않고 실행 (읽기 명령)",

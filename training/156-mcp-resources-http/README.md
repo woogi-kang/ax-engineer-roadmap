@@ -132,7 +132,7 @@ Streamable HTTP는 MCP 메시지를 HTTP POST로 주고받는 방식이에요. �
 
 ## 실습
 
-`llm-shop` 폴더를 이어서 써요. [src](./src)의 파이썬 파일 세 개를 `llm-shop` 바로 아래에 넣고, `shop_server.py`는 3강의 파일에 덮어써요. 직접 고친 곳이 있으면 먼저 다른 이름으로 복사해 둬요.
+`llm-shop` 폴더를 이어서 써요. [src](./src)의 파이썬 파일 세 개를 `llm-shop` 바로 아래에 넣고, `shop_server.py`는 3강의 파일에 덮어써요. 직접 고친 곳이 있으면 먼저 다른 이름으로 복사해 둬요. Windows에서는 Git Bash를 써요.
 
 아래 출력은 저장된 주문이 없는 폴더에서 `mcp` 2.4.0으로 실행한 결과예요. 번호를 A1부터 똑같이 보려면 서버를 켜기 전에 `orders.json`을 지워요.
 

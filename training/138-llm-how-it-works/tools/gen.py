@@ -256,9 +256,9 @@ t = Term(924, ty, 900, out_rows("\n".join(keep_), "json"), fs=18, title="응답 
 o.append(t.html())
 o.append(t.mark(3, t.find('"content"'), '"스마일버킷"', A))
 o.append(t.mark(4, t.find('"eval_count"'), '6', TOK))
-o.append(note(96, ty + 10, 780, "<b style=\"color:#A23B72\">temperature 0</b><br>확률이 가장 높은 토큰만 골라요<br><br><b style=\"color:#A23B72\">seed</b><br>무작위로 고를 때의 시작 번호예요. 번호가 같으면 같은 답이 나와요", INK, 30, rise(2)))
+o.append(note(96, ty + 10, 780, "<b style=\"color:#A23B72\">temperature 0</b><br>확률이 가장 높은 토큰만 골라요<br><br><b style=\"color:#A23B72\">seed</b><br>무작위로 고를 때의 시작 번호예요. 번호가 같으면 거의 같은 답이 나와요", INK, 30, rise(2)))
 o.append(why("ollama run에는 temperature를 정하는 옵션이 없어서 서버에 직접 요청해요", 5))
-d.save("temp_json", o, "ollama run에는 temperature를 정하는 옵션이 없어서 서버의 /api/chat 주소에 직접 요청해요. Docker와 데이터베이스 3강에서 쓴 curl로, 자바스크립트 7강에서 배운 JSON을 보내요. options의 temperature를 0으로 정하면 확률이 가장 높은 토큰만 골라요. seed는 무작위로 고를 때 쓰는 시작 번호예요. 번호가 같으면 temperature가 0이 아니어도 같은 답이 나와요. 응답의 content가 모델의 답이고, eval_count 6은 답에 토큰 여섯 개를 썼다는 뜻이에요. 뒤에 붙인 json.tool은 한 줄로 온 JSON을 여러 줄로 나눠 출력해요. 화면에서는 시간을 적은 줄 몇 개를 뺐어요.")
+d.save("temp_json", o, "ollama run에는 temperature를 정하는 옵션이 없어서 서버의 /api/chat 주소에 직접 요청해요. Docker와 데이터베이스 3강에서 쓴 curl로, 자바스크립트 7강에서 배운 JSON을 보내요. options의 temperature를 0으로 정하면 확률이 가장 높은 토큰만 골라요. seed는 무작위로 고를 때 쓰는 시작 번호예요. 번호가 같으면 temperature가 0이 아니어도 보통은 같은 답이 나와요. 항상 똑같다고 보장되지는 않아서, 3강에서는 같은 코드를 두 번 실행했을 때 합계가 달라진 결과를 볼 거예요. 응답의 content가 모델의 답이고, eval_count 6은 답에 토큰 여섯 개를 썼다는 뜻이에요. 뒤에 붙인 json.tool은 한 줄로 온 JSON을 여러 줄로 나눠 출력해요. 화면에서는 시간을 적은 줄 몇 개를 뺐어요.")
 
 o = d.page("temp_runs", P4, "0으로는 이름이 모두 같고, 1.2로는 모두 달라요")
 runs = O("138-07").split("\n")
@@ -267,7 +267,7 @@ assert len({r[2] for r in rows_[:3]}) == 1 and len({r[2] for r in rows_[3:]}) ==
 cols = {(i, 2): (A if i < 3 else SET) for i in range(6)}
 o.append(table(96, 210, 1728, [("temperature", 400), ("보낸 순서", 400), ("모델이 지은 이름", 928)], rows_, fs=32, rowh=96, colors=cols, mono_cols=(0,), attrs=STAGGER(1, 80)))
 o.append(caption(210 + table_h(rows_, 96) + 50, "여러 이름 가운데 고르고 싶으면 값을 올리고, 답이 하나여야 하면 0으로 정해요.", 2))
-d.save("temp_runs", o, "앞 장의 요청에서 seed를 지우고 temperature만 바꿔 세 번씩 보냈어요. 0일 때는 확률이 가장 높은 토큰만 고르니 세 번 모두 스마일버킷이에요. 1.2로 올리자 시선을 사로잡는 그림자, 사랑의 풍선, 즐거운 토요일이 나왔어요. 확률이 낮은 토큰도 자주 고르게 돼서 이름이 매번 달라졌어요. 문구 이름으로 쓸 만한지는 사람이 읽고 판단해야 해요. seed를 7로 남겨 두면 1.2여도 세 번 모두 같은 이름이 나와요. 처음에 상담원 두 명의 답이 달랐던 것은 이 모델의 기본값이 0.7이기 때문이에요. ollama show로 확인하는 값이고 모델마다 달라요.")
+d.save("temp_runs", o, "앞 장의 요청에서 seed를 지우고 temperature만 바꿔 세 번씩 보냈어요. 0일 때는 확률이 가장 높은 토큰만 고르니 세 번 모두 스마일버킷이에요. 1.2로 올리자 시선을 사로잡는 그림자, 사랑의 풍선, 즐거운 토요일이 나왔어요. 확률이 낮은 토큰도 자주 고르게 돼서 이름이 매번 달라졌어요. 문구 이름으로 쓸 만한지는 사람이 읽고 판단해야 해요. seed를 7로 남겨 두면 1.2여도 보통은 세 번 모두 같은 이름이 나와요. 처음에 상담원 두 명의 답이 달랐던 것은 이 모델의 기본값이 0.7이기 때문이에요. ollama show로 확인하는 값이고 모델마다 달라요.")
 
 o = d.page("sure", P4, "후보가 하나뿐이면 temperature를 올려도 답이 같아요")
 rr = [("cmd", "# 스프링노트가 한 개에 4500원이에요. 3개면 얼마예요? 숫자만 답하세요.")] + out_rows(O("138-17"))

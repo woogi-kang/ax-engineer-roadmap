@@ -13,7 +13,7 @@ with GraphDatabase.driver(URI, auth=AUTH) as driver:
     for chunk in split_paragraphs(MANUAL / "allergy.md"):
         source = f"{chunk['source']}#{chunk['no']}"
         for fact in extract(chunk["content"]):
-            # 관계 이름은 Cypher의 $값으로 넘길 수 없어서, 정해 둔 세 가지 중에서 골라 넣어요.
+            # 관계 이름은 모델이 쓴 글을 그대로 넣지 않고, 정해 둔 세 가지 중에서 골라 넣어요.
             driver.execute_query(
                 f"""MERGE (m:Product {{name: $product}})
                     MERGE (i:Material {{name: $material}})

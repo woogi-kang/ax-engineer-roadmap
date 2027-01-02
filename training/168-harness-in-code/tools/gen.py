@@ -61,8 +61,25 @@ def run_rows(k):
         elif l.startswith("  ("):
             rows.append(("warn", l))
         else:
-            rows += out_rows(l, "ai")
+            rows += out_rows(l.rstrip(), "ai")
     return rows
+
+
+def soft(rows, fs, room=1676):
+    """Break long rows between words, so no word is cut in the middle."""
+    out = []
+    for kind, text in rows:
+        while kind != "cmd":
+            parts = wrap_mono(text, fs, room)
+            if len(parts) < 2:
+                break
+            cut = len(parts[0])
+            if text[cut - 1] != " " and text[cut] != " " and " " in text[:cut].strip():
+                cut = text.rindex(" ", 0, cut) + 1
+            out.append((kind, text[:cut]))
+            text = text[cut:].lstrip(" ")
+        out.append((kind, text))
+    return out
 
 
 # =====================================================================================================================
@@ -158,7 +175,7 @@ o.append(caption(200 + c.h + 40, "도구를 정말 썼는지는 AssistantMessage
 d.save("show_py", o, "show 함수는 메시지를 2강의 실행 기록과 같은 모양으로 출력해요. SDK가 보내는 메시지는 파이썬 객체라서 isinstance로 종류를 구분해요. 모델이 보낸 메시지는 AssistantMessage이고, 모델이 도구를 써 달라고 요청하면 그 안에 ToolUseBlock이 들어 있어요. 도구를 실행한 결과는 UserMessage로 와요. 마지막에 오는 ResultMessage에는 최종 답과 주고받은 횟수가 들어 있어요. 답만 저장하고 싶다면 이 메시지의 result를 쓰면 돼요. 하지만 답만 봐서는 에이전트가 무엇을 했는지 알 수 없어요. 다음 쪽에서 그런 결과를 볼게요.")
 
 o = d.page("hello_run", "2. 에이전트 실행하기", "파일만 읽고 합계를 59000원이라고 답했어요")
-t = Term(96, 200, 1728, [("cmd", "uv run hello_sdk.py")] + run_rows("168-01"), fs=22, title="터미널 · ~/harness/src", sid="hello_run", lh=1.9)
+t = Term(96, 200, 1728, [("cmd", "uv run hello_sdk.py")] + soft(run_rows("168-01"), 22), fs=22, title="터미널 · ~/harness/src", sid="hello_run", lh=1.9)
 o.append(t.html())
 o.append(t.rows_band(1, 1, t.find("주고받기 2번"), AG, 0.14))
 o.append(t.mark(1, t.find("[도구] Read"), "Read", TOOL))
@@ -179,7 +196,7 @@ o.append(c.html())
 o.append(c.mark(1, 1, "You are a Claude agent, built on Anthropic's Claude Agent SDK.", AG))
 o.append(c.mark(2, 3, '"preset": "claude_code"', AG))
 ry = 200 + c.h + 50
-rows_ = [["9쪽의 결과", "59000원이라고 틀리게 답했어요", "파일을 볼 수 없다고 답했어요"], ["여러 번 더 실행", "맞히기도, 13,500원이라고 틀리기도 해요", "맞히기도, 파일이 없다고 하기도 해요"]]
+rows_ = [["9쪽의 결과", "59000원이라고 틀리게 답했어요", "파일을 볼 수 없다고 답했어요"], ["여러 번 더 실행", "맞힐 때도, 13,500원이라고 할 때도 있어요", "맞힐 때도, 파일이 없다고 할 때도 있어요"]]
 o.append(table(96, ry, 1728, [("", 380), ("SDK 기본", 680), ("claude_code", 668)], rows_, fs=28, rowh=90,
                colors={(0, 1): ERR, (0, 2): ERR, (1, 1): AG, (1, 2): AG}, attrs=STAGGER(3, 120)))
 o.append(caption(ry + table_h(rows_, 90) + 40, "설정을 비교할 때는 정답을 아는 질문을 여러 개 실행해요(LangChain과 LangGraph 7강).", 4))
@@ -187,8 +204,8 @@ d.save("sys_prompt", o, "system_prompt를 정하지 않으면 SDK는 자신이 C
 
 o = d.page("setting_sources", "2. 에이전트 실행하기", "setting_sources로 읽을 설정 파일을 정해요")
 rows_ = [["None (정하지 않음)", "사용자, 프로젝트, 로컬 설정 모두", "서버에 있는 다른 설정까지 읽어요"],
-         ['["project"]', "작업 폴더와 위쪽 폴더의 CLAUDE.md, 작업 폴더의 .claude/", "팀 규칙 파일을 함께 쓸 때"],
-         ["[]", "위의 설정을 읽지 않아요. 관리자 정책과 자동 기억은 그래도 읽어요", "규칙을 모두 코드에 적을 때"]]
+         ['["project"]', "작업 폴더와 위쪽 폴더의 CLAUDE.md, 작업 폴더의 .claude/", "팀 규칙 파일을 함께 쓸 때 골라요"],
+         ["[]", "위의 설정을 읽지 않아요. 관리자 정책과 자동 기억은 그래도 읽어요", "규칙을 모두 코드에 적을 때 골라요"]]
 o.append(table(96, 220, 1728, [("setting_sources", 440), ("읽는 것", 760), ("알아 둘 것", 528)], rows_, fs=28, rowh=130,
                colors={(0, 0): ERR, (1, 0): RES, (2, 0): RULE}, mono_cols=(0,), attrs=STAGGER(1, 100)))
 sy = 220 + table_h(rows_, 130) + 50
@@ -254,7 +271,7 @@ o.append(c.tag(4, c.find("allowed_tools="), "rm은 묻지 않고 실행하게 �
 d.save("hook_fn", o, "3강에서 만든 block_rm.py를 함수로 옮겼어요. 스크립트는 표준 입력으로 JSON을 받았는데, 함수는 같은 내용을 input_data라는 딕셔너리로 받아요. 명령에 rm -rf가 있으면 permissionDecision에 deny를 적은 딕셔너리를 반환해요. 이유에 적은 글은 모델에게 전달돼요. 막을 명령이 아니면 빈 딕셔너리를 반환해요. 딕셔너리의 모양이 다르면 막지 못해요. 3강의 스크립트처럼 숫자 2를 반환하거나, hookSpecificOutput 없이 permissionDecision만 반환하면 명령이 그대로 실행돼요. 아래의 allowed_tools에는 일부러 rm을 허용해 뒀어요. 허용한 명령도 훅에서 막히는지 보려는 거예요. 화면에서는 함수 설명과 옵션 일부를 뺐어요.", part=("p4", "함수 훅"))
 
 o = d.page("hook_run", "4. 함수 훅", "rm을 허용했는데도 훅이 먼저 막았어요")
-t = Term(96, 200, 1728, [("cmd", "uv run code_hook.py")] + run_rows("168-03"), fs=27, title="터미널 · ~/harness/src", sid="hook_run")
+t = Term(96, 200, 1728, [("cmd", "uv run code_hook.py")] + soft(run_rows("168-03"), 27), fs=27, title="터미널 · ~/harness/src", sid="hook_run")
 o.append(t.html())
 o.append(t.mark(1, t.find("[도구] Bash"), "'rm -rf build'", TOOL))
 o.append(t.mark(2, t.find("(훅이 막음"), "(훅이 막음: rm -rf build)", LIM))
