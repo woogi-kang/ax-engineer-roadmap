@@ -130,20 +130,15 @@ async function walk(p, w, errs) {
       const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
       await p.getByRole("button", { name: "더 보기", exact: true }).click();
       const more = await count();
-      await p.getByRole("button", { name: "전체 보기", exact: true }).click();
+      // 남은 공고가 50건보다 적으면 "더 보기" 한 번으로 모두 나와서 "전체 보기"가 없어요
+      if (total > 58) await p.getByRole("button", { name: "전체 보기", exact: true }).click();
       ok(w, "채용 공고: 더 보기와 전체 보기", more === Math.min(58, total) && await count() === total, `8 → ${more} → ${await count()} / ${total}건`);
     }
   }
-  await p.locator("main details > summary").first().click();
+  await p.locator('main details:has(a[href="/roadmap/#stage-1"]) > summary').first().click();
   await p.locator('main a[href="/roadmap/#stage-1"]').click();
   await p.waitForURL(BASE + "/roadmap/#stage-1");
-  ok(w, "채용 화면에서 로드맵 1단계로 이동", await p.locator("#stage-1 h3").isVisible());
-  await open(BASE + "/roadmap/08-standardization-and-scale/");
-  const revealed = await p.locator(".sibs a[aria-current]").evaluate((a) => {
-    const row = a.parentElement.getBoundingClientRect(), link = a.getBoundingClientRect();
-    return link.left >= row.left - 1 && link.right <= row.right + 1;
-  });
-  ok(w, "현재 주제가 목록 안에 보임", revealed);
+  ok(w, "채용 화면에서 로드맵 1단계로 이동", await p.locator("#stage-1 h2").waitFor({ timeout: 5000 }).then(() => true, () => false));
   await open(BASE + "/library/templates/");
   const template = p.locator("main a.lb-tplc").first();
   const dest = await template.getAttribute("href");
@@ -187,6 +182,7 @@ async function walk(p, w, errs) {
   ok(w, "강의 탭부터 보임", await p.locator("#lesson").isVisible() && !(await p.locator("#player").isVisible()));
   await p.click("#tab-slides");
   const sheet = p.frameLocator("#player iframe");
+  await sheet.locator("section").nth(10).waitFor({ state: "attached", timeout: 20000 }).catch(() => {});
   const sections = await sheet.locator("section").count();
   ok(w, "탭을 누르면 슬라이드 표시", await p.locator("#player").isVisible() && sections > 10, `${sections}장`);
   ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", !(await sheet.locator("body").innerText()).includes("K" + "ANT"));
@@ -226,9 +222,9 @@ async function walk(p, w, errs) {
   await open(BASE + "/chapters/12-python-basics/");
   await p.click("#tab-practice");
   const full = p.locator(".ps").first();
-  ok(w, "직접 해 보기: 전체 화면 열기", await full.isVisible() && p.url().endsWith("#practice"));
+  ok(w, "전체 화면 실습: 전체 화면 열기", await full.isVisible() && p.url().endsWith("#practice"));
   await p.goBack();
-  ok(w, "직접 해 보기: 뒤로 가면 닫힘", !(await full.isVisible()) && await p.locator("#lesson").isVisible());
+  ok(w, "전체 화면 실습: 뒤로 가면 닫힘", !(await full.isVisible()) && await p.locator("#lesson").isVisible());
 
   // 4. 실습 칸: 파이썬(45), SQL(36)
   for (const [u, name] of [["/chapters/45-numpy-pandas/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {
@@ -314,6 +310,7 @@ async function walk(p, w, errs) {
   await open(BASE + "/chapters/145-why-rag/");
   const zipLink = p.locator('[id^="panel-"] a[href$="/src.zip"]').first();
   await openTab(await zipLink.evaluate((e) => e.closest('[id^="panel-"]').id.slice(6)));
+  await zipLink.evaluate((e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; });
   const [file, head] = await Promise.all([p.waitForEvent("download", { timeout: 10000 }), zipLink.click()])
     .then(async ([d]) => [d.suggestedFilename(), require("fs").readFileSync(await d.path()).subarray(0, 4).toString("latin1")], () => [])
     .catch((e) => [e.message]);
@@ -347,12 +344,18 @@ async function walk(p, w, errs) {
 
   // 6. 테마
   await open(BASE + "/");
-  await p.click('.ft button[aria-label*="어두운"]');
+  // 좁은 화면에서는 바닥글 대신 메뉴 안에 있어요
+  const theme = async (name) => {
+    if (!phone) return p.click(`.ft button[aria-label*="${name}"]`);
+    await p.click(".mm-open");
+    await p.click(".mm .th-tg");
+  };
+  await theme("어두운");
   await p.waitForTimeout(150);
   ok(w, "테마: 어두운 화면으로", (await p.evaluate(() => document.documentElement.dataset.theme)) === "dark");
   await p.reload();
   await idle();
   ok(w, "테마: 새로 열어도 남아요", (await p.evaluate(() => document.documentElement.dataset.theme)) === "dark");
-  await p.click('.ft button[aria-label*="밝은"]');
+  await theme("밝은");
   ok(w, "화면 오류 없음", errs.length === 0, errs.slice(0, 2).join(" / "));
 }

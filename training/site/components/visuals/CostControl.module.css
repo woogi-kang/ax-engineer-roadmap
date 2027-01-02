@@ -117,7 +117,7 @@
 .table .current { background: var(--ac-s); }
 
 .assumptions { margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
-.assumptions summary { cursor: pointer; font-weight: 600; }
+.assumptions summary { padding: 4px 0; cursor: pointer; font-weight: 600; }
 .assumptions p { margin: 8px 0 0; }
 
 @container (max-width: 34rem) {

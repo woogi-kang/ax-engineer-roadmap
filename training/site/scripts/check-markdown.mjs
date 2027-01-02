@@ -77,7 +77,7 @@ function notedCommands(code) {
 }
 
 // 흐름도 규칙을 지키는 글: 강의, 번외, 미니 프로젝트, AX 강의, 로드맵의 기술 기초
-const FLOW_DOCS = /^(?:training\/(?:\d+-[^/]+|extras\/[^/]+|projects\/[^/]+)\/README\.md|training\/site\/content\/ax\/.+\.md|technical-foundations\/.+\.md)$/;
+const FLOW_DOCS = /^(?:training\/(?:\d+-[^/]+|extras\/[^/]+|projects\/[^/]+|cases\/[^/]+)\/README\.md|training\/site\/content\/ax\/.+\.md|technical-foundations\/.+\.md)$/;
 const OUTPUT_SECTION = /^(?:실습|문제 해결|명령어 요약|단축키 요약|강사용)/;
 const FLOW_MAX = 960; // 이보다 넓으면 882px 칸에서 글자가 90% 아래로 줄어요
 

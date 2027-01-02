@@ -48,6 +48,14 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if (/^extras(\/README\.md)?$/.test(rel)) return `/tips/${h}`;
   if ((m = rel.match(/^projects\/([a-z0-9-]+)(\/README\.md)?$/))) return `/lectures/projects/${m[1]}/${h}`;
   if (/^projects(\/README\.md)?$/.test(rel)) return `/lectures/projects/${h}`;
+  // 문제 해결 사례의 앱 폴더는 zip으로, 그림은 복사한 파일로 이어요(scripts/copy-assets.mjs)
+  if ((m = rel.match(/^cases\/([a-z0-9-]+)(\/README\.md)?$/))) return `/lectures/cases/${m[1]}/${h}`;
+  if (/^cases(\/README\.md)?$/.test(rel)) return `/lectures/cases/${h}`;
+  if ((m = rel.match(/^cases\/([a-z0-9-]+)\/(?:(start|solution)|(img\/.+))$/))) {
+    const url = `/decks/cases/${m[1]}/${m[2] ? `${m[2]}.zip` : m[3]}`;
+    if (!fs.existsSync(path.join(ROOT, "site/public", url))) throw new Error(`${fromDir}/README.md: ${href} 파일이 없어요. node scripts/copy-assets.mjs를 다시 돌려요`);
+    return url;
+  }
   // 미니 프로젝트의 시작 파일과 예시 답안은 빌드 전에 public/projects로 복사해요(scripts/copy-assets.mjs)
   if (/^projects\/[a-z0-9-]+\/(starter|solution)(\/.+)?$/.test(rel)) {
     const stat = fs.statSync(path.join(ROOT, rel), { throwIfNoEntry: false });
@@ -79,7 +87,7 @@ export function mapRepoLink(fromDir: string, href: string): string {
 }
 
 /** 강의마다 start.zip, 프로젝트마다 starter.zip이라 받은 폴더에서 헷갈려요. 강의나 프로젝트 이름을 앞에 붙여 저장해요. */
-export const zipName = (href: string) => href.replace(/^\/(?:decks\/)?/, "").replaceAll("/", "-").replace(/^(?:extras|projects)-/, "");
+export const zipName = (href: string) => href.replace(/^\/(?:decks\/)?/, "").replaceAll("/", "-").replace(/^(?:extras|projects|cases)-/, "");
 
 function cells(row: Element) {
   return row.children.filter((c): c is Element => c.type === "element" && (c.tagName === "td" || c.tagName === "th"));
@@ -216,6 +224,23 @@ export async function renderMarkdown(md: string, map: Mapper = (h) => h, plugins
   for (const p of plugins) u = u.use(p);
   const file = await u.use(rehypeHighlight).use(rehypeStringify).process(md);
   return String(file);
+}
+
+/** 글을 여러 조각으로 나눠 그리면 조각마다 제목 id를 새로 매겨서 한 페이지에 같은 id가 생겨요.
+ *  seen에 이미 있는 id에는 -2, -3을 붙이고, 그 조각 안의 링크도 같이 고쳐요. 화면에 놓는 순서대로 불러요. */
+export function uniqueIds(html: string, seen: Set<string>) {
+  const moved = new Map<string, string>();
+  const out = html.replace(/(<[a-z][^<>]*?\sid=")([^"]+)(")/gi, (_, head: string, id: string, tail: string) => {
+    let to = id;
+    for (let n = 2; seen.has(to); n++) to = `${id}-${n}`;
+    seen.add(to);
+    if (to !== id && !moved.has(id)) moved.set(id, to);
+    return head + to + tail;
+  });
+  return moved.size ? out.replace(/(\shref="#)([^"]+)(")/g, (all, head: string, id: string, tail: string) => {
+    const to = moved.get(id) ?? moved.get(decodeURIComponent(id));
+    return to ? head + to + tail : all;
+  }) : out;
 }
 
 /** 로드맵 레포 문서를 HTML로. 링크는 사이트 주소나 로드맵 레포 GitHub 주소로 바꿔요. */

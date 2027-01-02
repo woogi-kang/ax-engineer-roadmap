@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, UserRound } from "lucide-react";
 import { roadmap, readRm, ghBlob, sections } from "@/lib/roadmap";
-import { renderRoadmapMd } from "@/lib/markdown";
+import { renderRoadmapMd, uniqueIds } from "@/lib/markdown";
 import { TEMPLATES, TEMPLATE_GROUPS, headIcon } from "@/lib/library-show";
 import { Fold, LibHead, LibRead, PrevNext, Sec } from "@/components/LibShow";
 import { Ic } from "@/components/ui";
@@ -190,7 +190,14 @@ export default async function TemplatePage({ params }: Params) {
       }),
   );
   const last = await Promise.all(secs.filter((s) => isLast(s.title)).map(async (s) => ({ title: /^0\./.test(s.title) ? "이 저장소에 사례를 올릴 때만 채우는 항목" : "작성 예시", body: await html(s.body) })));
-  const introHtml = intro ? await html(intro) : "";
+  // 화면에 놓는 순서대로 id를 맞춰요. 차례가 가리키는 항목 제목이 먼저예요
+  const ids = new Set(main.map((s) => s.id));
+  for (const s of main) {
+    s.front = uniqueIds(s.front, ids);
+    s.back = uniqueIds(s.back, ids);
+  }
+  const introHtml = intro ? uniqueIds(await html(intro), ids) : "";
+  for (const s of last) s.body = uniqueIds(s.body, ids);
 
   return (
     <>
