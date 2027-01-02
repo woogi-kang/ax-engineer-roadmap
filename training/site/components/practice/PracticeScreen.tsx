@@ -1,8 +1,9 @@
 "use client";
-// 화면을 다 쓰는 "직접 해 보기"예요. 왼쪽에 문제, 오른쪽에 코드와 실행 결과를 두고, 좁은 화면에서는 문제와 코드를 탭으로 오가요.
+// 화면을 다 쓰는 "실습"이에요. 왼쪽에 문제, 오른쪽에 코드와 실행 결과를 두고, 좁은 화면에서는 문제와 코드를 탭으로 오가요.
 // 실행 방식은 교안 안의 실습 칸과 같아요(use-practice.ts, engine.ts). 주소 끝이 #practice일 때 열려요(open.ts).
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, ListChecks, LoaderCircle } from "lucide-react";
+import { inertBehind } from "@/lib/inert-behind";
 import { renderInline } from "@/lib/inline";
 import { tabKeys } from "@/lib/tab-keys";
 import Editor from "./Editor";
@@ -59,7 +60,8 @@ function Problem({ cell, scene }: { cell: Item["cell"]; scene?: Scene }) {
 }
 
 function RunExercise({ dir, cell, scene, drafts, go }: { dir: string; cell: RunCell; scene?: Scene; drafts: Map<string, string>; go: (tab: Tab) => void }) {
-  const p = usePractice(dir, cell.kind, cell, drafts.get(cell.id));
+  const from = scene?.start ?? cell.code;
+  const p = usePractice(dir, cell.kind, cell, drafts.get(cell.id) ?? from, from);
   const [answer, setAnswer] = useState(false);
   const done = p.state === "done";
   const said = done && !p.note && p.out ? verdict(cell.kind, cell, p.out) : null;
@@ -140,8 +142,10 @@ function Screen({ dir, level, bar, items, at, setAt, drafts }: { dir: string; le
     const from = document.activeElement;
     const overflow = document.body.style.overflow;
     el.showModal();
+    const unlock = inertBehind(el);
     document.body.style.overflow = "hidden";
     return () => {
+      unlock();
       el.close();
       document.body.style.overflow = overflow;
       // 주소로 바로 들어왔으면 돌아갈 단추가 없어서, 보고 있던 탭에 초점을 둬요
@@ -185,7 +189,7 @@ function Screen({ dir, level, bar, items, at, setAt, drafts }: { dir: string; le
   };
 
   return (
-    <dialog ref={box} className="ps on-dark" aria-label="직접 해 보기" data-tab={tab} onKeyDown={keys}
+    <dialog ref={box} className="ps on-dark" aria-label="실습" data-tab={tab} onKeyDown={keys}
       onCancel={(e) => {
         e.preventDefault();
         closePractice();
@@ -201,7 +205,7 @@ function Screen({ dir, level, bar, items, at, setAt, drafts }: { dir: string; le
       {bar}
       <div className="ps-head">
         <button ref={pick} type="button" className="ps-pick" aria-expanded={list} aria-controls="ps-list" onClick={() => setList(!list)}>
-          <span>직접 해 보기</span>
+          <span>실습</span>
           <span className="sr-only">, 문제 고르기</span>
           <ChevronDown aria-hidden="true" className="wide" />
           <ListChecks aria-hidden="true" className="narrow" />

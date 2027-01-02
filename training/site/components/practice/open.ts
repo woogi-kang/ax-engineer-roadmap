@@ -1,5 +1,5 @@
 "use client";
-// 전체 화면 "직접 해 보기"를 열고 닫는 곳이에요. 주소 끝의 #practice가 열려 있다는 뜻이라, 뒤로 가기로도 닫혀요.
+// 전체 화면 "실습"을 열고 닫는 곳이에요. 주소 끝의 #practice가 열려 있다는 뜻이라, 뒤로 가기로도 닫혀요.
 const HASH = "#practice";
 export const PRACTICE_EVENT = "practice-screen";
 

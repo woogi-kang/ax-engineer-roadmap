@@ -226,6 +226,23 @@ export async function renderMarkdown(md: string, map: Mapper = (h) => h, plugins
   return String(file);
 }
 
+/** 글을 여러 조각으로 나눠 그리면 조각마다 제목 id를 새로 매겨서 한 페이지에 같은 id가 생겨요.
+ *  seen에 이미 있는 id에는 -2, -3을 붙이고, 그 조각 안의 링크도 같이 고쳐요. 화면에 놓는 순서대로 불러요. */
+export function uniqueIds(html: string, seen: Set<string>) {
+  const moved = new Map<string, string>();
+  const out = html.replace(/(<[a-z][^<>]*?\sid=")([^"]+)(")/gi, (_, head: string, id: string, tail: string) => {
+    let to = id;
+    for (let n = 2; seen.has(to); n++) to = `${id}-${n}`;
+    seen.add(to);
+    if (to !== id && !moved.has(id)) moved.set(id, to);
+    return head + to + tail;
+  });
+  return moved.size ? out.replace(/(\shref="#)([^"]+)(")/g, (all, head: string, id: string, tail: string) => {
+    const to = moved.get(id) ?? moved.get(decodeURIComponent(id));
+    return to ? head + to + tail : all;
+  }) : out;
+}
+
 /** 로드맵 레포 문서를 HTML로. 링크는 사이트 주소나 로드맵 레포 GitHub 주소로 바꿔요. */
 export async function renderRoadmapMd(fromFile: string, md: string) {
   const { mapRoadmapLink } = await import("./roadmap");

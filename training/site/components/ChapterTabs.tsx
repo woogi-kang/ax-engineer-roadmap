@@ -13,7 +13,7 @@ export type ChapterTab = {
   /** 개수 뒤에 붙는 말(예: 쪽) */
   unit?: string;
   matchHashes: string[];
-  /** 영역 대신 전체 화면 "직접 해 보기"를 여는 탭 */
+  /** 영역 대신 전체 화면 "실습"을 여는 탭 */
   practice?: boolean;
 };
 

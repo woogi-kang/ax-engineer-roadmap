@@ -130,7 +130,8 @@ async function walk(p, w, errs) {
       const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
       await p.getByRole("button", { name: "더 보기", exact: true }).click();
       const more = await count();
-      await p.getByRole("button", { name: "전체 보기", exact: true }).click();
+      // 남은 공고가 50건보다 적으면 "더 보기" 한 번으로 모두 나와서 "전체 보기"가 없어요
+      if (total > 58) await p.getByRole("button", { name: "전체 보기", exact: true }).click();
       ok(w, "채용 공고: 더 보기와 전체 보기", more === Math.min(58, total) && await count() === total, `8 → ${more} → ${await count()} / ${total}건`);
     }
   }
@@ -226,9 +227,9 @@ async function walk(p, w, errs) {
   await open(BASE + "/chapters/12-python-basics/");
   await p.click("#tab-practice");
   const full = p.locator(".ps").first();
-  ok(w, "직접 해 보기: 전체 화면 열기", await full.isVisible() && p.url().endsWith("#practice"));
+  ok(w, "전체 화면 실습: 전체 화면 열기", await full.isVisible() && p.url().endsWith("#practice"));
   await p.goBack();
-  ok(w, "직접 해 보기: 뒤로 가면 닫힘", !(await full.isVisible()) && await p.locator("#lesson").isVisible());
+  ok(w, "전체 화면 실습: 뒤로 가면 닫힘", !(await full.isVisible()) && await p.locator("#lesson").isVisible());
 
   // 4. 실습 칸: 파이썬(45), SQL(36)
   for (const [u, name] of [["/chapters/45-numpy-pandas/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {

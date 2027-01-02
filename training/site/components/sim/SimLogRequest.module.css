@@ -55,7 +55,7 @@
 .gates label { position: relative; display: grid; place-items: center; min-height: 44px; margin: var(--sp-1) 0; border: 1px solid var(--line); border-left-width: 0; background: var(--card); color: var(--sub); font-size: var(--fs-ui); cursor: pointer; }
 .gates label:first-child { border-left-width: 1px; border-radius: var(--r-s) 0 0 var(--r-s); }
 .gates label:last-child { border-radius: 0 var(--r-s) var(--r-s) 0; }
-.gates label:has(:checked) { background: var(--pri); color: var(--ac-ink); font-weight: var(--fw-bold); }
+.gates label:has(:checked) { background: var(--pri); color: var(--pri-ink); font-weight: var(--fw-bold); }
 .gates label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; z-index: 1; }
 .gates input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .fixed { place-self: center; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
