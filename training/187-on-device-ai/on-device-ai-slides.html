@@ -198,7 +198,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 1"><p style="position:absolute;left:96px;top:712px;width:180px;font-size:28px;font-weight:700;color:#0F7C86">단점</p><p style="position:absolute;left:276px;top:712px;width:650px;font-size:30px;line-height:1.45;color:#1D2330;word-break:keep-all">없는 기기가 많고, 모델을 직접 고르지 못해요</p></div>
 <div data-build-in="rise order 2" style="position:absolute;left:980px;top:220px;width:844px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #2459C9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:42px;font-weight:700;color:#2459C9;white-space:nowrap">앱에 넣는 모델</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">직접 고른 파일을 앱과 함께 배포해요</p></div>
 <div data-build-in="rise order 2"><p style="position:absolute;left:980px;top:440px;width:180px;font-size:28px;font-weight:700;color:#2459C9">예</p><p style="position:absolute;left:1160px;top:440px;width:650px;font-size:30px;line-height:1.45;color:#1D2330;word-break:keep-all">LiteRT-LM, WebLLM, Transformers.js</p></div>
-<div data-build-in="rise order 2"><p style="position:absolute;left:980px;top:576px;width:180px;font-size:28px;font-weight:700;color:#2459C9">장점</p><p style="position:absolute;left:1160px;top:576px;width:650px;font-size:30px;line-height:1.45;color:#1D2330;word-break:keep-all">모든 기기에서 같은 모델을 써요</p></div>
+<div data-build-in="rise order 2"><p style="position:absolute;left:980px;top:576px;width:180px;font-size:28px;font-weight:700;color:#2459C9">장점</p><p style="position:absolute;left:1160px;top:576px;width:650px;font-size:30px;line-height:1.45;color:#1D2330;word-break:keep-all">기기가 달라도 같은 모델을 써요</p></div>
 <div data-build-in="rise order 2"><p style="position:absolute;left:980px;top:712px;width:180px;font-size:28px;font-weight:700;color:#2459C9">단점</p><p style="position:absolute;left:1160px;top:712px;width:650px;font-size:30px;line-height:1.45;color:#1D2330;word-break:keep-all">파일이 커서 받는 데 오래 걸려요</p></div>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:880px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">오늘 실습에서는 브라우저의 내장 모델을 확인해요.</p>
 <aside>기기 안에서 쓰는 모델은 두 가지예요. 왼쪽은 운영체제나 브라우저에 이미 들어 있는 내장 모델이에요. 아이폰의 Apple Foundation Models, 안드로이드와 Chrome의 Gemini Nano가 여기에 들어가요. 앱에 큰 파일을 넣지 않아도 되지만 지원하지 않는 기기에는 없고, 어떤 모델을 쓸지도 우리가 정하지 못해요. 오른쪽은 직접 고른 모델 파일을 앱에 넣거나, 앱을 처음 실행할 때 내려받게 하는 방법이에요. 지난 강의처럼 비교해서 고른 모델을 그대로 쓸 수 있어요. 대신 파일이 커요.</aside>
@@ -476,7 +476,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="pl-rotate">휴대폰을 가로로 돌리면 슬라이드가 크게 보여요</div>
 <div id="pl-notes"><div class="nin"></div><i class="rz" data-d="n"></i><i class="rz" data-d="s"></i><i class="rz" data-d="e"></i><i class="rz" data-d="w"></i><i class="rz" data-d="nw"></i><i class="rz" data-d="ne"></i><i class="rz" data-d="sw"></i><i class="rz" data-d="se"></i></div>
 <div id="pl-bar"><button id="pl-prev" data-tip="이전 (←)" aria-label="이전"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-count" data-tip="눌러서 쪽 번호로 가기" aria-label="쪽 번호로 가기"></button><input id="pl-go" inputmode="numeric" placeholder="쪽" aria-label="쪽 번호"><button id="pl-next" data-tip="다음 (→)" aria-label="다음"><svg viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></svg></button><span class="sep"></span><button id="pl-replay" data-tip="다시 보기 (R)" aria-label="다시 보기"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><polyline points="3.5,3.5 3.5,8.5 8.5,8.5"/></svg></button><button id="pl-anim" data-tip="애니메이션 끄기 (A)" aria-label="애니메이션 끄기"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button id="pl-nb" data-tip="발표자 노트 (N)" aria-label="발표자 노트"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></button><button id="pl-fs" data-tip="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pl-pdf" data-tip="PDF 받기" aria-label="PDF 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><polyline points="7,10.5 12,15.5 17,10.5"/><path d="M5 19.5h14"/></svg></button><button id="pl-help-btn" data-tip="단축키 (?)" aria-label="단축키"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg></button></div>
-<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
+<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요. 넘어간 장은 완성된 화면으로 열리고, <kbd>R</kbd>을 누르면 처음부터 다시 볼 수 있어요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
 <script>const PDF_NAME="on-device-ai-slides.pdf";
 
 const stage=document.getElementById('pl-stage');
@@ -683,11 +683,12 @@ function fxState(i,n,animate){
 }
 function rectIn(el){const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),k=stage._s;return{x:(r.left-S.left)/k,y:(r.top-S.top)/k,w:r.width/k,h:r.height/k};}
 function topIds(sec){return [...sec.querySelectorAll('[id]')].filter(el=>!el.parentElement.closest('section [id]'));}
-function show(n,dir){
+// done: open slide n in its finished state (page turns and jumps), so nothing on it stays hidden
+function show(n,dir,done){
   if(n<0||n>=slides.length)return;
   const a=slides[cur],b=slides[n];
   if(a._fx&&a._fx.leave&&n!==cur)try{a._fx.leave();}catch(e){console.error(e);}
-  const target=(!animOn||dir<0)?steps[n].length:seen[n];
+  const target=(!animOn||dir<0||done)?steps[n].length:seen[n];
   setBuild(n,target,false);
   const magic=b.getAttribute('data-transition')==='magic'&&Math.abs(n-cur)===1&&n!==cur;
   if(magic){
@@ -713,8 +714,8 @@ function show(n,dir){
 }
 function next(){if(animOn&&step<steps[cur].length){step++;seen[cur]=Math.max(seen[cur],step);setBuild(cur,step,true);update();}else show(cur+1,1);}
 function prev(){show(cur-1,-1);}
-// the on-screen arrows turn the page at once, without stepping through the builds left on this slide
-function nextPage(){show(cur+1,1);}
+// the on-screen arrows turn the page at once: the builds left on this slide are skipped and the next slide opens finished
+function nextPage(){show(cur+1,1,true);}
 // R or the bar button: put this slide back to its first screen, so its builds can be watched again with → or Space
 function replay(){
   if(!steps[cur].length){toast('이 장은 애니메이션이 없어요');return;}
@@ -723,7 +724,7 @@ function replay(){
   slides[cur].animate([{opacity:.4},{opacity:1}],{duration:300,easing:'ease'});
   hideCopy();toast('처음 화면으로 돌렸어요. → 키를 누르면 다시 나와요',2400);update();
 }
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1);}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1,true);}
 // ---- presenter notes: the aside's plain text laid out as a card ----
 // first sentence = the point of the slide, the rest one sentence per line, notes about how outputs were made go to the bottom
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -963,7 +964,7 @@ slides.forEach(s=>{
 });
 const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
 slides.forEach((s,i)=>setBuild(i,0,false));
-cur=start;step=animOn?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
+cur=start;step=animOn&&!cur?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
 animBtn();
 slides[cur].classList.add('on');update();
 // The bands around the stage take a slightly darker shade of the slide's own background.

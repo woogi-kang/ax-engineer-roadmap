@@ -298,7 +298,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="fade order 4" style="position:absolute;left:432px;top:278px;width:48px;height:34px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:1181px;top:556px;width:99px;height:22px;border-radius:6px;background:rgba(162,59,114,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:896px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">모델은 이 설명만 보고 도구를 골라요. 하는 일과 넣을 수 있는 값을 docstring에 적어요.</p>
-<aside>왼쪽은 우리가 쓴 함수이고, 오른쪽은 LangChain이 이 함수로 만든 도구 설명이에요. 같은 색끼리 비교해 보세요. 함수 이름은 name이 되고, docstring의 첫 줄은 description이 됐어요. Args 아래에 적은 글은 product의 설명이 됐고, 타입 힌트 str은 string으로 바뀌었어요. 모델은 함수의 코드를 보지 못하고 오른쪽 JSON만 읽어요. 넣을 수 있는 상품 이름을 docstring에 적어 둬야 모델이 없는 상품을 넣는 일이 줄어요.</aside>
+<aside>왼쪽은 우리가 쓴 함수이고, 오른쪽은 LangChain이 이 함수로 만든 도구 설명이에요. 같은 색끼리 비교해 보세요. 함수 이름은 name이 되고, docstring의 첫 줄은 description이 됐어요. Args 아래에 적은 글은 product의 설명이 됐고, 타입 힌트 str은 string으로 바뀌었어요. 모델은 함수의 코드를 보지 못하고 오른쪽 JSON만 읽어요. 넣을 수 있는 상품 이름을 docstring에 적어 둬야 모델이 팔지 않는 상품의 이름을 넣는 일이 줄어요.</aside>
 </section>
 <section id="loop_inside" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. create_agent가 하는 일</p>
@@ -368,7 +368,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 3"><div style="position:absolute;left:96px;top:714px;width:1728px;height:132px;background:#1F1F1F;border-radius:16px;overflow:hidden"><div style="height:56px;background:#181818;display:flex;flex-direction:row;align-items:flex-end"><div style="height:48px;min-width:240px;box-sizing:border-box;padding:0 24px;background:#1F1F1F;border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:900;color:#3E9FD6">PY</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;color:#FFFFFF;white-space:nowrap">lc_agent.py</p></div><p style="margin-left:auto;margin-right:22px;align-self:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#8B949E;white-space:nowrap"></p></div><div style="padding:18px 0"><div style="height:40.3px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">agent</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#DCDCAA">create_agent</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">model</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">tools</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">[</span><span style="color:#9CDCFE">get_price</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">get_hours</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">)</span></span></div></div></div></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1057px;top:789px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#F29AC6">← 횟수와 오류 처리가 보이지 않아요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:886px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">langchain 1.7.0의 기본값은 노드 9,999번이에요. 4강에서 횟수를 직접 정해요.</p>
-<aside>위의 반복문에는 우리가 정한 기준이 두 개 있어요. 모델을 다섯 번 호출하면 멈추고, 모델이 없는 도구를 고르면 없다고 알려 줘요. 아래 create_agent 줄에는 둘 다 보이지 않아요. langchain 1.7.0은 노드를 9,999번 실행해야 멈춰요. 도구만 계속 고르는 가짜 모델로 실행했더니 모델을 5,000번 호출한 뒤에 GraphRecursionError가 났어요. 클라우드 모델이었다면 질문 하나에 요금이 크게 나왔을 거예요. 없는 도구를 골랐을 때는 쓸 수 있는 도구 이름을 모델에게 알려 주고 계속해요. 4강에서 호출 횟수를 우리 코드에 적어요.</aside>
+<aside>위의 반복문에는 우리가 정한 기준이 두 개 있어요. 모델을 다섯 번 호출하면 멈추고, 모델이 목록에 없는 도구를 고르면 없다고 알려 줘요. 아래 create_agent 줄에는 둘 다 보이지 않아요. langchain 1.7.0은 노드를 9,999번 실행해야 멈춰요. 도구만 계속 고르는 가짜 모델로 실행했더니 모델을 5,000번 호출한 뒤에 GraphRecursionError가 났어요. 클라우드 모델이었다면 질문 하나에 요금이 크게 나왔을 거예요. 없는 도구를 골랐을 때는 쓸 수 있는 도구 이름을 모델에게 알려 주고 계속해요. 4강에서 호출 횟수를 우리 코드에 적어요.</aside>
 </section>
 <section id="deep_error" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 코드에 보이지 않는 것</p>
@@ -397,7 +397,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 3" style="position:absolute;left:1480px;top:220px;width:344px;height:570px;box-sizing:border-box;border-radius:16px;border:4px dashed #3F5873;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 20px"><p style="font-size:34px;font-weight:900;color:#3F5873">LangSmith</p><p style="font-size:26px;font-weight:700;color:#6A7180">7강</p><p style="font-size:26px;line-height:1.45;color:#1D2330;text-align:center;word-break:keep-all">실행 기록을 모아서 보고 답을 평가해요</p></div>
 <svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#3F5873" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="12 10" d="M1404,505 L1470,505"></path><path d="M1454,513 L1470,505 L1454,497"></path></g></svg>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">create_agent는 LangChain에 있고, 실행은 LangGraph가 해요.</p>
-<aside>이름이 비슷해서 처음에 헷갈리기 쉬워요. LangChain에는 모델, 메시지, 프롬프트, 검색기, 도구와 create_agent가 있어요. 2강부터 4강까지 하나씩 써 봐요. LangGraph는 어떤 순서로 실행할지 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. 환불 승인을 기다리는 기능은 LangGraph로 만들어요. create_agent도 안에서는 LangGraph로 실행돼요. 오른쪽의 LangSmith는 실행 기록을 모아서 보고 답을 평가하는 서비스예요. 7강에서 배우고, 계정 없이 할 수 있는 방법부터 해 봐요.</aside>
+<aside>이름이 비슷해서 처음에 헷갈리기 쉬워요. LangChain에는 모델, 메시지, 프롬프트, 검색기, 도구와 create_agent가 있어요. 2강부터 4강까지 하나씩 써 봐요. 검색기는 3강에서 리트리버라는 이름으로 나와요. LangGraph는 어떤 순서로 실행할지 그래프로 만들고, 중간에 멈췄다가 이어서 실행해요. 환불 승인을 기다리는 기능은 LangGraph로 만들어요. create_agent도 안에서는 LangGraph로 실행돼요. 오른쪽의 LangSmith는 실행 기록을 모아서 보고 답을 평가하는 서비스예요. 7강에서 배우고, 계정 없이 할 수 있는 방법부터 해 봐요.</aside>
 </section>
 <section id="deps" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 이름이 비슷한 세 가지</p>
@@ -506,7 +506,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="pl-rotate">휴대폰을 가로로 돌리면 슬라이드가 크게 보여요</div>
 <div id="pl-notes"><div class="nin"></div><i class="rz" data-d="n"></i><i class="rz" data-d="s"></i><i class="rz" data-d="e"></i><i class="rz" data-d="w"></i><i class="rz" data-d="nw"></i><i class="rz" data-d="ne"></i><i class="rz" data-d="sw"></i><i class="rz" data-d="se"></i></div>
 <div id="pl-bar"><button id="pl-prev" data-tip="이전 (←)" aria-label="이전"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-count" data-tip="눌러서 쪽 번호로 가기" aria-label="쪽 번호로 가기"></button><input id="pl-go" inputmode="numeric" placeholder="쪽" aria-label="쪽 번호"><button id="pl-next" data-tip="다음 (→)" aria-label="다음"><svg viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></svg></button><span class="sep"></span><button id="pl-replay" data-tip="다시 보기 (R)" aria-label="다시 보기"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><polyline points="3.5,3.5 3.5,8.5 8.5,8.5"/></svg></button><button id="pl-anim" data-tip="애니메이션 끄기 (A)" aria-label="애니메이션 끄기"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button id="pl-nb" data-tip="발표자 노트 (N)" aria-label="발표자 노트"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></button><button id="pl-fs" data-tip="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pl-pdf" data-tip="PDF 받기" aria-label="PDF 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><polyline points="7,10.5 12,15.5 17,10.5"/><path d="M5 19.5h14"/></svg></button><button id="pl-help-btn" data-tip="단축키 (?)" aria-label="단축키"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg></button></div>
-<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
+<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요. 넘어간 장은 완성된 화면으로 열리고, <kbd>R</kbd>을 누르면 처음부터 다시 볼 수 있어요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
 <script>const PDF_NAME="why-framework-slides.pdf";
 
 const stage=document.getElementById('pl-stage');
@@ -713,11 +713,12 @@ function fxState(i,n,animate){
 }
 function rectIn(el){const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),k=stage._s;return{x:(r.left-S.left)/k,y:(r.top-S.top)/k,w:r.width/k,h:r.height/k};}
 function topIds(sec){return [...sec.querySelectorAll('[id]')].filter(el=>!el.parentElement.closest('section [id]'));}
-function show(n,dir){
+// done: open slide n in its finished state (page turns and jumps), so nothing on it stays hidden
+function show(n,dir,done){
   if(n<0||n>=slides.length)return;
   const a=slides[cur],b=slides[n];
   if(a._fx&&a._fx.leave&&n!==cur)try{a._fx.leave();}catch(e){console.error(e);}
-  const target=(!animOn||dir<0)?steps[n].length:seen[n];
+  const target=(!animOn||dir<0||done)?steps[n].length:seen[n];
   setBuild(n,target,false);
   const magic=b.getAttribute('data-transition')==='magic'&&Math.abs(n-cur)===1&&n!==cur;
   if(magic){
@@ -743,8 +744,8 @@ function show(n,dir){
 }
 function next(){if(animOn&&step<steps[cur].length){step++;seen[cur]=Math.max(seen[cur],step);setBuild(cur,step,true);update();}else show(cur+1,1);}
 function prev(){show(cur-1,-1);}
-// the on-screen arrows turn the page at once, without stepping through the builds left on this slide
-function nextPage(){show(cur+1,1);}
+// the on-screen arrows turn the page at once: the builds left on this slide are skipped and the next slide opens finished
+function nextPage(){show(cur+1,1,true);}
 // R or the bar button: put this slide back to its first screen, so its builds can be watched again with → or Space
 function replay(){
   if(!steps[cur].length){toast('이 장은 애니메이션이 없어요');return;}
@@ -753,7 +754,7 @@ function replay(){
   slides[cur].animate([{opacity:.4},{opacity:1}],{duration:300,easing:'ease'});
   hideCopy();toast('처음 화면으로 돌렸어요. → 키를 누르면 다시 나와요',2400);update();
 }
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1);}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1,true);}
 // ---- presenter notes: the aside's plain text laid out as a card ----
 // first sentence = the point of the slide, the rest one sentence per line, notes about how outputs were made go to the bottom
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -993,7 +994,7 @@ slides.forEach(s=>{
 });
 const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
 slides.forEach((s,i)=>setBuild(i,0,false));
-cur=start;step=animOn?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
+cur=start;step=animOn&&!cur?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
 animBtn();
 slides[cur].classList.add('on');update();
 // The bands around the stage take a slightly darker shade of the slide's own background.

@@ -402,112 +402,112 @@
     "htmlSha256": "a3565e550d7bfac35e03a6094105f5d055eaaa1b214fe44327f57ae713a7f9fa"
   },
   "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
-    "htmlSha256": "6ad67a53db3f72a4faec353cac535b3a73eb23390d4d372dbd8a82c1b80674fa"
+    "htmlSha256": "c10c0bc60303562fa0b08d88f81d2ad954d9b3d76b10d595bd46d27636b98f82"
   },
   "139-llm-first-call/llm-first-call-slides.pdf": {
-    "htmlSha256": "72c6dd0c257649986b5ae8dbfa9565a7c17a88468b055a7d2f0b8eadc05d9067"
+    "htmlSha256": "529d917fc5040a99cf1bab9f0be427fd8243b88c19ad4169039594506730f707"
   },
   "140-llm-conversation/llm-conversation-slides.pdf": {
-    "htmlSha256": "8d29bc7eaca6a87e0f159ef97eab41854c4d0b898a9795d6132952d9a6949af0"
+    "htmlSha256": "4e6bbc95c8f6d8e1fd875385d40d217a3571c3a5135ec39ed344b08378922b6e"
   },
   "141-prompt-four-parts/prompt-four-parts-slides.pdf": {
-    "htmlSha256": "c2443e8211a83a7a7fde70f94bded067df4e2cfe656cec4eb7ef3a448b128363"
+    "htmlSha256": "69a127ded452001cc20be31e86066bfe01e46aa8904a57f6f250682e8921691a"
   },
   "142-structured-output/structured-output-slides.pdf": {
-    "htmlSha256": "b0551e08272f4472a7dc8ef6dd08538b287afa35c47dbf3795b8928b55cd7498"
+    "htmlSha256": "2d27e67b1b0d8c6add1b926621abc2749f3e04f3a567e977c3ac5160a5d0b027"
   },
   "143-prompt-eval-injection/prompt-eval-injection-slides.pdf": {
-    "htmlSha256": "7072a544fe3fbc5b2f164fa4f218bd8e79dfc79acdbf4b2da103f97ce7d0f962"
+    "htmlSha256": "f0fb83b44beb2bdf1c3f05effcf463155f08f205f5adcfee1396430170a1608a"
   },
   "145-why-rag/why-rag-slides.pdf": {
-    "htmlSha256": "83f1aa72676c452a2a8d91d91bd863493c73f8a6c445c684f97cc2b769ba3c7a"
+    "htmlSha256": "764b8ff54b360b5572a55d83ceca0fe6a84b1b28499b051b480bd7bedb87bb40"
   },
   "146-embeddings/embeddings-slides.pdf": {
-    "htmlSha256": "fed77b67819f1acce25c9f9082905dd72069dbe1cfb0ee29a517436e04427d9b"
+    "htmlSha256": "32193c893f4433f16cafeb2448cf19ba4a9d0457266c64b121e9b0fdeeadaff1"
   },
   "147-chunking/chunking-slides.pdf": {
-    "htmlSha256": "c45f50b031ddb563d3aebf2b5f27b3cd12f1b88965548ee4383238371916e2fd"
+    "htmlSha256": "26bc198940427a0031d44471daf6a6842bdb3fda9eb9f88041dc55eec287fbab"
   },
   "148-pgvector/pgvector-slides.pdf": {
-    "htmlSha256": "ad2ad820d9ceee296de14020b57e1dd04a53bee2c22fd2b4558ac979c16d771e"
+    "htmlSha256": "5467341e0f93245d72a1d1265caf4af261c2a9b07bf090b85ab59611ac387280"
   },
   "149-rag-answer/rag-answer-slides.pdf": {
-    "htmlSha256": "30b33356be0b842ac691202cb1c35f2a62293114f0fd363507477221fa06aace"
+    "htmlSha256": "b9283b5b66923518badcf5204c77bab621970e3f3b4e36c3549ae03d368deb01"
   },
   "150-search-quality/search-quality-slides.pdf": {
-    "htmlSha256": "e477f5fd0a8016b6579cc720615fadd8a62b7c1f30ac30db98e722777864162a"
+    "htmlSha256": "1f7ac42eb68f59f2e42491bc6eb18268889d777902e675fbeca033b6cdbe9dfd"
   },
   "151-rag-eval/rag-eval-slides.pdf": {
-    "htmlSha256": "624550ac35380f2e8ae47e187ec8c0450dd3636d46d9304ddb1ef46b0548d533"
+    "htmlSha256": "c70cad527766f2a9d4bbe8e8bc60c1830a1527ea3ac5a886795fe57c507ccb89"
   },
   "152-graph-rag/graph-rag-slides.pdf": {
-    "htmlSha256": "09b563d5872d96075c2599978d894defa718346182c7ccd96e9ce72d6a7b2ed3"
+    "htmlSha256": "8dd71e4e210ad24849a8aa0f498d1eab94cedb85b6be5ba1de52053460e1bf42"
   },
   "153-tool-calling/tool-calling-slides.pdf": {
-    "htmlSha256": "ba52c712f9f14233ab84a6d141b6a288ad2e2980b3931d7d5d54f1a215334bb8"
+    "htmlSha256": "46074ffaa3b48e9aa9c7b05fcad6fc6459c8187d4a9c832cd53c3a33379d9603"
   },
   "154-mcp-why/mcp-why-slides.pdf": {
-    "htmlSha256": "0695eb201812bed078adc6d38026c97f1dca98edfdd6194c26a56d4e8e3b7aa0"
+    "htmlSha256": "84169a88bc60f166e472d10e8b430c29483b5c12d205f3ed9878159656912dd7"
   },
   "155-mcp-server/mcp-server-slides.pdf": {
-    "htmlSha256": "f29d4a3ba1e389a447fd6ffb150daa5903d38160300e26bbf688b4bf71330744"
+    "htmlSha256": "68ebc9abe586fdd17c9103d6cf84ea0b4cb6915ba4d4098e09f06ef8004722d8"
   },
   "156-mcp-resources-http/mcp-resources-http-slides.pdf": {
-    "htmlSha256": "a357a26144bd2385a89b52c86043b818bbe4b00324df8cd4a73787e63d3576d8"
+    "htmlSha256": "c8488a794a888fa93dcebc636bb2d0373784a62cce5faa057382708955702fb2"
   },
   "157-mcp-client-security/mcp-client-security-slides.pdf": {
-    "htmlSha256": "b969f46e11b408b693d8a9ae31ba43e0b56f912dc42aa903afb381aa8de09cec"
+    "htmlSha256": "809093a30b8f5ffa0ce2fda8c01a8b563b2f46dc12d250d5f00e4556576ab186"
   },
   "158-why-framework/why-framework-slides.pdf": {
-    "htmlSha256": "afbb2ee50143f6f6f080b0ee84158708dcf121e3863f39eaf125297069ac1539"
+    "htmlSha256": "9bc6cdc0072b3878d0c11fcda2064f431c0a77779ab0f8c371343989a66727db"
   },
   "159-langchain-basics/langchain-basics-slides.pdf": {
-    "htmlSha256": "e08c428648ae00c3e591aeb775a2b1ce29e249be09b748fd25ab6a81fc9334a2"
+    "htmlSha256": "3d359e268347eaa7e064787f37587bac7e50e3d90cce83f1e3bd68ac09db605f"
   },
   "160-langchain-rag/langchain-rag-slides.pdf": {
-    "htmlSha256": "7c3979581b0ff72113e67c3d65ba4060221dc03f0228d34d643cad4570a15978"
+    "htmlSha256": "ed1bea766aa2b89959608f4dda1a47d7693ae2eff36335a08efcacb9f01c81c6"
   },
   "161-langchain-agent/langchain-agent-slides.pdf": {
-    "htmlSha256": "d487332c4c16b3e942779cca68244e8c876e8ddd57f83e3b792e0b3ce4a64277"
+    "htmlSha256": "b1a9fd00e40120a163f20eedd9fe83a448b26455e76407f43cee211bb1ded7cf"
   },
   "162-langgraph-state/langgraph-state-slides.pdf": {
-    "htmlSha256": "f1ab146dadf6c03ac0dd26bb3346b03b7bd63d70d0e986ffd555a890830ac40f"
+    "htmlSha256": "ebb8ad632de28d91b2f6a645c6bfdd34a1f71039c6e097e7b71794420c50f5f4"
   },
   "163-langgraph-interrupt/langgraph-interrupt-slides.pdf": {
-    "htmlSha256": "13d4797d5d0831a8a1b2cd021453851ba64427220b0f154e7c05f27f1112b3ef"
+    "htmlSha256": "99c0b27d973680152296abd8dcce788dc787cbd1e2f1e0278dffa4a84c389bab"
   },
   "164-langsmith/langsmith-slides.pdf": {
-    "htmlSha256": "94bae9a24e2e04c821c44346c7b8e3547f263db8e809a122a315a286953918ff"
+    "htmlSha256": "efe6a5daae28de754cb7de76a702c636944df77c8216088ab9a7be48255dccda"
   },
   "165-workflow-vs-agent/workflow-vs-agent-slides.pdf": {
-    "htmlSha256": "61b089b10e617ead5d8b795d6167dde70bc89b7c5c8801d7fdc712b146c7e1b5"
+    "htmlSha256": "7748183aaf55629ace29079b839edab006f45a7aaf98d135991165e3058b54d3"
   },
   "166-harness-rules/harness-rules-slides.pdf": {
-    "htmlSha256": "93f4524b916f0f8f4399b3c88e714d2dce1ab16de3d9650eb7cb8d85c63554fc"
+    "htmlSha256": "fd68f578d8446daf63320e644805decaf02cd5f2b5f10c35639df63e8555e99d"
   },
   "167-harness-skills-hooks/harness-skills-hooks-slides.pdf": {
-    "htmlSha256": "501ffe6c62bda78329d95061cc2ccba35293f7b597fdf12e201d373b9beee4ff"
+    "htmlSha256": "7cc589cef8ec61802dd3aafddd328919b2c72483c6c46643103a7ebabbc1b7a6"
   },
   "168-harness-in-code/harness-in-code-slides.pdf": {
-    "htmlSha256": "a45528613bf99af16aea8bd008c50cca24beae9b35513670386ff87795a949a6"
+    "htmlSha256": "249b22ab5afa394c8aa500123f8558f478f57e4a94e22dba6e3dc3935b840130"
   },
   "169-subagents/subagents-slides.pdf": {
-    "htmlSha256": "d64ad49faf9dc9de647327f80b74e74b38e6627f915288199b26052862a55896"
+    "htmlSha256": "a473f6964ccf8a72d77fdbf493ec4f22b062e591fd1c6e25826f5cef49868055"
   },
   "170-llm-cost/llm-cost-slides.pdf": {
-    "htmlSha256": "669fee4cc0a78e59b611ebb591107b5504c465e22fff346d371e999b9745be2b"
+    "htmlSha256": "2fe40920dc348ae70f333b5d1eb9c964a88e678a8749fbb968f414f630e51043"
   },
   "171-tracing-logs/tracing-logs-slides.pdf": {
-    "htmlSha256": "8800d410e4a06764c03b9fc86d1666e71e042ae24645485f23690ebb1046195f"
+    "htmlSha256": "4f6ff97758be73961302bcb30092acd3a8f49caa937e078503d1bb118061d7a0"
   },
   "172-eval-ci/eval-ci-slides.pdf": {
-    "htmlSha256": "cfb088050d13e5b19196298411dbceccbfd1c9b84d4e8205cef42a838ced9606"
+    "htmlSha256": "0c92de26cfab116356088e0be3216c64293d3c276aa8519e8b70ac01dbae83d3"
   },
   "173-guardrails/guardrails-slides.pdf": {
-    "htmlSha256": "421c2c116823c3f2993ea556ab97a3eb15979f8a35c4db1c4268029cc9e2a2f1"
+    "htmlSha256": "5453b657bf4a8a1853194abcbf86ed0aeda5950704d9169e2e8ccf8bb0baf12f"
   },
   "174-versioning-deploy/versioning-deploy-slides.pdf": {
-    "htmlSha256": "5ce14e5a4b0be36d01694d7fb4b535ace3490fe88760cd90ae0be6f638477d5b"
+    "htmlSha256": "c710f317587f011ebf14800a90d612faefc4692e8bde0890f242e41aa5f7be1b"
   },
   "extras/ai-branding/ai-branding-slides.pdf": {
     "htmlSha256": "e5e09972d734dfaee7d51d91a867bfba8e49516db5eb121c233ec360a16fda51"
@@ -555,28 +555,28 @@
     "htmlSha256": "bf6abc40c828a5197ee552a7b8f34b993c765e7ced1ac90d0eee041703cf58b8"
   },
   "180-why-local-llm/why-local-llm-slides.pdf": {
-    "htmlSha256": "0c4b4e2870946d481da107f276dcd0961a4e329e314dddf0cc9f38cea3bf4abb"
+    "htmlSha256": "1c6caa721600baf517377bcb0768760a7d2c0c5af11680c85680abd752a173a0"
   },
   "181-find-models/find-models-slides.pdf": {
-    "htmlSha256": "d4e4a5bb0a4b825b57c4341c85001bd401ab46d305edce74af7cae113d3bc546"
+    "htmlSha256": "215d8f4e23c0fe7abd7199573bd4d859423fda201297e62ed6706e7e2e08d3a5"
   },
   "182-model-size/model-size-slides.pdf": {
-    "htmlSha256": "9cd47c2cbfd96252f374f59550c405665741d7a7f830fde5db869b10dc748815"
+    "htmlSha256": "23db3865552492b61e981f2fb7131cb7f169ca69d10f948e5bcc8d0fde9c983c"
   },
   "183-local-runtimes/local-runtimes-slides.pdf": {
-    "htmlSha256": "9066683058b8e41aa5532dd62d6f1620d749b4377ff03f5adbcce92902fee324"
+    "htmlSha256": "ed216c8f961eb53d716d440ea43701dce950a4d109b475cb876d99a94a6016d3"
   },
   "184-model-types/model-types-slides.pdf": {
-    "htmlSha256": "a163970a2ac376244c5021059180b3376504e85ab09e340a9c5c8b3e5ec9f659"
+    "htmlSha256": "138e301d2fd0023da65c38549505dd1e358e047bb6d11a9d6e2681b50593fb54"
   },
   "185-decision-models/decision-models-slides.pdf": {
-    "htmlSha256": "dcbc7b8e2dac305468b5c27700a11a7d84dc2aee0c9b20aa8208594edc1db89a"
+    "htmlSha256": "bf1493bf045c77571ae684331732523fd7f26e3ca0d00c03071ed3bae302c7f4"
   },
   "186-compare-models/compare-models-slides.pdf": {
-    "htmlSha256": "672f8598712b12f100fddfd0b79a14446a3a628d63982e7ca8a6fd9ba49a1ac2"
+    "htmlSha256": "9c88fb2d9f03b14004cf41489426a53ba87ed9a862ecf5c0ee8cea16ba48e583"
   },
   "187-on-device-ai/on-device-ai-slides.pdf": {
-    "htmlSha256": "9c5a1143a4ae7d2d1a86bf718de1679c26cfbc0197cfa548a15311a07debd712"
+    "htmlSha256": "9d29adea42672f4c4add01e099f3ccf2bfc4f652296b9fc061c2f884ed8f6d43"
   },
   "189-fastapi-structure/fastapi-structure-slides.pdf": {
     "htmlSha256": "74be9de38eb52f2827bb312bd28d2c8aa380c0d00d94d7c7b3971f2334dde9a4"
@@ -606,16 +606,16 @@
     "htmlSha256": "be3492bd1bd29151b3b87284ecf014fe10a2b7684dd20a1063e0c4e5995d1b0b"
   },
   "210-work-interview/work-interview-slides.pdf": {
-    "htmlSha256": "ad9b13f7666b95951a042e8b3bdc0366aef89e38094707dd74be51399bf1f0c7"
+    "htmlSha256": "db18e4e4425b0497c5434a7f2cc3c217df88e40fbf54b5ba2fd9a0be89c5b981"
   },
   "211-choose-task/choose-task-slides.pdf": {
-    "htmlSha256": "eee4b89a4f4ec4653fa88fce9a61c8e52b77219dd5c8d38df1e382653b98980d"
+    "htmlSha256": "6c520ee91f89301a6c6a7437b9e04f4f58a0085046c84cc94429c819f9c0770a"
   },
   "212-pass-conditions/pass-conditions-slides.pdf": {
-    "htmlSha256": "db581e7f4e43d9cdb731cfeec7b33c79a20bf4eb0e3cae1af796e2623ca69490"
+    "htmlSha256": "bbca354426795fde441b2706c1227f190371e82c5e4343c29df04a5452d3955c"
   },
   "213-demo-handoff/demo-handoff-slides.pdf": {
-    "htmlSha256": "d5a5f34c5a970b620f6df2b86b4d1d5d18e659d6430cc858c92641fc187828ec"
+    "htmlSha256": "d0cde37929a08d22e1a1e23789315f0d57a18eaf4c804d83db39491ef54645b9"
   },
   "214-fastapi-slow-query/fastapi-slow-query-slides.pdf": {
     "htmlSha256": "e8f97d5fa6c863331ca6260c6c64fb81d9c27c159e7838f5803f4681ef2f77e9"
