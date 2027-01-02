@@ -1,0 +1,2 @@
+$ aws sts get-caller-identity --query Arn --output text
+arn:aws:iam::123456789012:user/kim

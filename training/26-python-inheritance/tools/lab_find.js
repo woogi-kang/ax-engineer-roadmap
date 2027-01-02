@@ -57,10 +57,10 @@ function run() {
     $('lf-out').textContent = out;
     if (!found) $('lf-out').style.color = '#A33131';
     $('lf-msg').innerHTML = !found
-      ? `Animal 클래스까지 찾아도 없어서 AttributeError가 나요. ${who === 'a' ? 'a는 Animal로 만들어서 자식 클래스 Dog는 보지 않아요.' : ''}`
-      : found.el.startsWith('lf-o-') ? '객체에 붙은 칸이라 객체에서 바로 찾았어요.'
-      : found.name === `${OBJS[who].cls} 클래스` ? (who === 'd' && what === 'speak' ? 'Dog에서 찾아서 Animal까지 가지 않아요. 덮어쓴 speak예요.' : '객체에는 없어서, 그 객체를 만든 클래스에서 찾았어요.')
-      : '자기 클래스에도 없어서 부모 클래스까지 올라가 찾았어요. 물려받은 거예요.';
+      ? `Animal 클래스까지 찾아도 없어서 AttributeError가 나요. ${who === 'a' ? 'a는 Animal로 만든 객체라서 자식 클래스 Dog에서는 찾지 않아요.' : ''}`
+      : found.el.startsWith('lf-o-') ? '객체에 저장된 속성이라 객체에서 바로 찾았어요.'
+      : found.name === `${OBJS[who].cls} 클래스` ? (who === 'd' && what === 'speak' ? 'Dog에서 재정의한 speak를 찾았으니 Animal에서는 찾지 않아요.' : '객체에는 없어서 그 객체를 만든 클래스에서 찾았어요.')
+      : 'Dog에도 없어서 부모 클래스 Animal에서 찾았어요. 물려받은 메서드예요.';
     lock(false);
   });
 }

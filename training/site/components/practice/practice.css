@@ -1,18 +1,20 @@
 /* 바로 쳐 보기(실습 칸). 색은 tokens.css 변수만 써요. */
+.practice-full { margin-top: var(--sp-6); }
 .practice .pc-lead { color: var(--sub); margin: 4px 0 0; font-size: var(--fs-body); }
 .pc-parts { margin: 14px 0 6px; }
-.pc-list { display: grid; gap: 14px; margin-top: 10px; }
+.pc-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 
-.pc { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); padding: 14px; min-width: 0; }
+.pc { padding: var(--sp-5) 0; border-top: 1px solid var(--line); min-width: 0; }
+.pc-list > .pc:first-child { border-top: 0; }
 .pc-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; min-width: 0; }
-.pc-h h3 { font-size: var(--fs-body); font-weight: var(--fw-bold); margin: 0; flex: 1; min-width: 0; line-height: 1.4; }
-.pc-pg { display: inline-flex; align-items: center; gap: 5px; flex: none; height: 28px; padding: 0 10px; border-radius: var(--r-m); border: 1px solid var(--ac-line); background: var(--ac-s); color: var(--ac); font-size: var(--fs-sm); font-weight: var(--fw-bold); cursor: pointer; }
+.pc-h h3 { font-size: var(--fs-lede); font-weight: var(--fw-bold); margin: 0; flex: 1; min-width: 0; line-height: 1.4; }
+.pc-pg { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; flex: none; height: 32px; padding: 0 10px; border-radius: var(--r-m); border: 0; background: var(--ac-s); color: var(--ac); font-size: var(--fs-sm); font-weight: var(--fw-semibold); cursor: pointer; }
 .pc-pg svg { width: 14px; height: 14px; }
-.pc-pg:hover { border-color: var(--ac); }
+.pc-pg:hover { background: var(--surface-subtle); }
 .pc-tag { flex: none; font-size: var(--fs-xs); color: var(--sub); border: 1px solid var(--line2); border-radius: var(--r-m); padding: 2px 9px; }
 
 /* 코드 칸 */
-.pc-ed { border: 1px solid var(--ide-line); border-radius: var(--r-m); background: var(--ide-bg); color: var(--syn-fg); overflow: hidden; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; }
+.pc-ed { border: 1px solid var(--ide-line); border-radius: var(--r-l); background: var(--ide-bg); color: var(--syn-fg); overflow: hidden; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; }
 .pc-ed:focus-within { border-color: var(--ac); outline: 2px solid var(--ac); outline-offset: 1px; }
 .pc-static { margin: 0; padding: 10px 14px 10px 0; overflow-x: auto; font: inherit; color: var(--syn-fg); white-space: pre; }
 .pc-static i { display: inline-block; width: 40px; padding-right: 12px; margin-right: 12px; border-right: 1px solid var(--ide-line); text-align: right; color: var(--ide-gutter); font-style: normal; user-select: none; font-variant-numeric: tabular-nums; }
@@ -39,6 +41,10 @@
 .pc-ed .tok-typeName, .pc-ed .tok-className, .pc-ed .tok-namespace { color: var(--syn-type); }
 .pc-ed .tok-punctuation, .pc-ed .tok-operator { color: var(--syn-pn); }
 .pc-html { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+/* 고치는 코드가 미리보기보다 길어요. 코드 한 칸과 미리보기 한 칸이면 코드에 더 줘요. */
+@container lesson (width >= 760px) {
+  .pc-html:has(> .pc-ed:first-child + iframe:last-child) { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+}
 .pc-html .pc-ed { min-width: 0; }
 .pc-html .cm-editor { height: 100%; }
 .pc-html .tok-typeName, .pc-html .tok-tagName { color: var(--syn-kw); }
@@ -48,7 +54,7 @@
 
 /* 버튼 줄 */
 .pc-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-.pc-bar .btn { height: 38px; padding: 0 14px; font-size: var(--fs-ui); }
+.pc-bar .btn { height: 40px; padding: 0 14px; font-size: var(--fs-ui); }
 .pc-bar .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pc-bar .btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
 .pc-st { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-ui); color: var(--sub); min-height: 24px; }
@@ -76,7 +82,7 @@
 .pc-out .more-lines { color: var(--mute); }
 
 /* 재생형 칸: 터미널 창 하나. 위 띠(점 세 개, 위치, 친 수), 화면(기록 + 프롬프트 뒤 입력), 아래 띠(도움말, 조용한 버튼) */
-.rp-win { border-radius: var(--r-m); background: var(--ide-bg); border: 1px solid var(--ide-line); overflow: hidden; color: var(--syn-fg); }
+.rp-win { border-radius: var(--r-l); background: var(--ide-bg); border: 1px solid var(--ide-line); overflow: hidden; color: var(--syn-fg); }
 .rp-top { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; background: var(--ide-head); border-bottom: 1px solid var(--ide-line); font-size: var(--fs-xs); color: var(--ide-mute); }
 .rp-dots { display: none; }
 .rp-where { flex: 1; min-width: 0; font-family: var(--font-mono); font-weight: var(--fw-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
@@ -110,7 +116,6 @@
 .rp-acts button:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
 
 @media (max-width: 720px) {
-  .pc { padding: 12px; border-radius: var(--r-m); }
   .pc-res.two { grid-template-columns: minmax(0, 1fr); }
   .pc-ed { font-size: var(--fs-body); } /* iOS가 입력할 때 화면을 키우지 않게 16px */
   .pc-bar .btn { padding: 0 12px; flex: 1; justify-content: center; }

@@ -52,19 +52,14 @@ uv add pydantic
 
 ## 핵심 개념
 
-```
-"라떼 두 잔이랑 레몬 에이드 하나요"
-        │  system 규칙과 함께 모델이 읽어요
-        ▼
-     모델  (Ollama가 format= 스키마에 안 맞는 토큰을 막아요)
-        │
-        ▼
-  '{"items": [{"menu": "라떼", "qty": 2, "option": ""}, …]}'
-        │  Order.model_validate_json()
-        ▼
-  Order(items=[Item(menu='라떼', qty=2), Item(menu='레몬 에이드', qty=1)])  ──▶ 합계 14,000원
-        │  검사 실패(ValidationError)면
-        └──▶ 오류를 붙여 한 번 더 묻기 → 그래도 안 되면 None, 사람에게
+```mermaid
+flowchart TB
+    Q["#quot;라떼 두 잔이랑 레몬 에이드 하나요#quot;"] -->|"system 규칙과 함께 읽어요"| M["모델<br/>Ollama가 format= 스키마에<br/>안 맞는 토큰을 막아요"]
+    M --> J["JSON 글자<br/>{#quot;items#quot;: [{#quot;menu#quot;: #quot;라떼#quot;,<br/>#quot;qty#quot;: 2, #quot;option#quot;: #quot;#quot;}, …]}"]
+    J -->|"Order<br/>.model_validate_json()"| O["Order<br/>라떼 2, 레몬 에이드 1"]:::hot --> S["합계 14,000원"]
+    J -->|"검사 실패<br/>(ValidationError)"| R["오류를 붙여<br/>한 번 더 묻기"]
+    R -->|"그래도 안 되면"| H["None, 사람에게"]
+    R --> M
 ```
 
 - **Pydantic 클래스**는 데이터의 모양을 정한 틀이에요. 칸 이름, 타입, 고를 수 있는 값, 범위를 한곳에 적어요.
@@ -84,6 +79,10 @@ uv add pydantic
 | `레` | 레몬 에이드 | 남겨요 |
 
 모델은 남은 후보에서만 골라요. 그래서 칸 이름과 값은 스키마를 벗어나지 않지만, 녹차 라떼라는 뜻은 이 자리에서 사라져요. 후보는 흐름을 보여 주려고 지은 예시예요. 실제 후보와 확률을 보는 법은 1강 실습 3에 있어요.
+
+### 더 깊이 보기
+
+[LLM 엔지니어링](https://axroadmap.com/ax/models/) 글에서는 모델 여러 개의 구조화 출력을 같은 평가 기준으로 비교하고, 답의 근거가 원문에 있는지 확인해요.
 
 ## 실습
 
@@ -376,7 +375,6 @@ python3 ../tools/fill_llm_responses.py 142-structured-output
 - 버전: `pydantic` 2.14.4, `ollama`(파이썬) 0.6.5, 서버 Ollama 0.40.25.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - M1 Max에서 라이브러리 모델로도 돌려 봤어요(2026-12-23). 실습 5의 "라떼 서른 잔이요"는 3잔, "라떼 스물다섯 잔이요"는 20잔으로 적혔고 둘 다 검사를 통과했어요. 실습 6은 `"없음"` 자리를 만들어도 라떼 3잔이었어요. 실습 7의 이름은 `김하늘이`로 뽑혔고, 메시지에서 번호를 빼면 `phone`이 빈 글자로 왔어요.
-- "현업에서는" 링크: /ax/models
 
 슬라이드에만 쓰는 출력(`format`을 붙여 받은 글자와 객체, `format` 없이 받은 답과 검사 오류, 손으로 넣은 틀린 JSON의 오류, `"없음"`을 더한 스키마, 규칙 한 줄을 더한 system, 연락처 뽑기, 잘린 JSON과 서른 잔)은 `tools/gen_slides_extra.py`가 `tools/out/142-06.txt`~`142-13.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 

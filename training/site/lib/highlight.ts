@@ -8,8 +8,13 @@ import { toString } from "hast-util-to-string";
 import type { Root, Element, ElementContent } from "hast";
 
 const THEME = "dark-plus";
+/** dark-plus가 고른 색을 사이트 코드 칸 색(app/tokens.css의 --syn-*)으로 바꿔요. 실습 편집기와 같은 색이에요. shiki는 소문자 색으로 찾아요. */
+const COLORS: Record<string, string> = {
+  "#6a9955": "#9aa8be", "#c586c0": "#cdaeff", "#569cd6": "#cdaeff", "#ce9178": "#a5e0ae", "#d7ba7d": "#a5e0ae", "#d16969": "#a5e0ae",
+  "#b5cea8": "#f7bd7f", "#4fc1ff": "#f7bd7f", "#dcdcaa": "#9cc1ff", "#4ec9b0": "#8fd3e8", "#9cdcfe": "#e6ecf5", "#d4d4d4": "#e6ecf5", "#808080": "#9aa8be", "#f44747": "#ff9b8f", "#646695": "#cdaeff",
+};
 /** 터미널 기록의 프롬프트 색(VS Code 터미널의 초록 계열) */
-const PROMPT = "#4EC9B0";
+const PROMPT = "#6fdcaa";
 const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx", "jsx", "dotenv"] as const;
 const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown", "`markdown": "markdown", js: "javascript", ts: "typescript" };
 
@@ -22,7 +27,7 @@ export function guessLang(code: string): string | null {
   if (/^<[A-Za-z>/!]/.test(s)) return "tsx";
   if (/^(export\s+(default\s+|function\s+|const\s+|let\s+|type\s+|interface\s+|class\s+|async\s+|\{)|import\s+(type\s+)?[\w{*"']|const\s+|let\s+|var\s+|function\s+|async\s+function\b|interface\s+|type\s+\w+\s*=|console\.|document\.|window\.|fetch\(|useState|useEffect|useRef|useMemo|return\s+<)/.test(s)) return "tsx";
   if (/^([.#@:][\w-]+\s*\{|@media\b|@keyframes\b|@import\b|(display|flex|grid|background|color|padding|margin|position)\s*:)/.test(s)) return "css";
-  if (/^(\$ |git |gh |docker |uv |cd |ls\b|pwd\b|mkdir |touch |cat |rm |cp |mv |echo |curl |brew |winget |wsl |npm |npx |pnpm |yarn |nvm |node |psql |mysql |source |deactivate\b|export [A-Z_]|code |open |start |explorer|nano |vim |clear\b|exit\b|chmod |which |where |history\b|tree\b|python3? |pip |pytest |uvicorn |fastapi )/.test(s)) return "bash";
+  if (/^(\$ |git |gh |docker |uv |cd |ls\b|pwd\b|mkdir |touch |cat |rm |cp |mv |echo |curl |brew |winget |wsl |npm |npx |pnpm |yarn |nvm |node |psql |mysql |source |deactivate\b|export [A-Z_]|code |open |start |explorer|nano |vim |clear\b|exit\b|chmod |which |where |history\b|tree\b|python3? |pip |pytest |uvicorn |fastapi |aws |gcloud |ssh |scp |ssh-keygen |pg_dump |claude )/.test(s)) return "bash";
   if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|TRUNCATE|BEGIN|COMMIT|ROLLBACK|WITH|SHOW|USE|DESCRIBE|GRANT|EXPLAIN|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT JOIN|UNION|CASE|SET)\b/i.test(s)) return "sql";
   if (/^(def |class |for |while |if |elif |else:|import |from \w+ import |return\b|print\(|lambda |with |try:|except\b|@)/.test(s) || /^[A-Za-z_][\w.]*\s*(\(|=[^=]|\[)/.test(s)) return "python";
   return null;
@@ -107,7 +112,7 @@ function sessionHast(h: Highlighter, text: string): ElementContent[] {
       const [m, lang] = hit;
       kids.push(span({ content: m![1], color: PROMPT }));
       const rest = line.slice(m![1].length);
-      if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME })[0] ?? []) kids.push(span(t));
+      if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME, colorReplacements: COLORS })[0] ?? []) kids.push(span(t));
     } else if (line) kids.push({ type: "text", value: line });
     out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "ln-cmd"] : ["line"] }, children: kids });
   });
@@ -134,7 +139,7 @@ function markPrompts(lines: ElementContent[]) {
 }
 
 function inside(h: Highlighter, text: string, lang: string): ElementContent[] {
-  const out = h.codeToHast(text, { lang, theme: THEME });
+  const out = h.codeToHast(text, { lang, theme: THEME, colorReplacements: COLORS });
   let inner: ElementContent[] = [];
   visit(out, "element", (el: Element) => {
     if (el.tagName === "code") {

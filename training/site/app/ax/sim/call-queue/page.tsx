@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimCallQueue from "@/components/sim/SimCallQueue";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function CallQueueSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="쉬운 전화만 넘겼더니"
-        lede="가상의 B공단에서 고객센터를 맡은 디지털혁신부 담당자가 되어 보세요. 어떤 전화를 AI에 넘길지 고르고, 고객센터의 하루를 돌려 봐요." />
+      <SimHead slug="call-queue" />
       <SimCallQueue />
     </div>
   );

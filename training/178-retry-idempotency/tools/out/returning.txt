@@ -1,4 +1,4 @@
-shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)
 shop_demo-# VALUES ('k-2', 1, 2)
 shop_demo-# ON CONFLICT (idem_key) DO NOTHING
 shop_demo-# RETURNING id;
@@ -7,7 +7,7 @@ shop_demo-# RETURNING id;
 (0 rows)
 
 INSERT 0 0
-shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo=# INSERT INTO shop_order (idem_key, product_id, qty)
 shop_demo-# VALUES ('k-3', 1, 2)
 shop_demo-# ON CONFLICT (idem_key) DO NOTHING
 shop_demo-# RETURNING id;

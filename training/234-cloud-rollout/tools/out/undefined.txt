@@ -1,0 +1,2 @@
+$ docker compose logs --no-log-prefix stable | grep UndefinedColumn | tail -1
+psycopg.errors.UndefinedColumn: column "unit_price" of relation "orders" does not exist

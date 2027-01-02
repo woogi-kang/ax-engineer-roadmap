@@ -1,0 +1,9 @@
+ PASS  Waiting for file changes...
+       press h to show help, press q to quit
+
+ RERUN  src/components/Cart.tsx
+
+ ❯ src/components/Cart.test.tsx (2 tests | 1 failed) 119ms
+   × 합계는 가격과 수량을 곱해 더해요 37ms
+   ✓ 빼기를 누르면 그 메뉴 번호를 알려 줘요 80ms
+ ✓ src/App.test.tsx (5 tests) 268ms

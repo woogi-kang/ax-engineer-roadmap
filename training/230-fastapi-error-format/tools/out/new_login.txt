@@ -1,0 +1,11 @@
+$ curl -i localhost:8000/orders
+HTTP/1.1 401 Unauthorized
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+www-authenticate: Bearer
+content-length: 82
+content-type: application/json
+x-request-id: 462ee605
+vary: Origin
+
+{"code":"LOGIN_REQUIRED","detail":"로그인해 주세요","requestId":"462ee605"}

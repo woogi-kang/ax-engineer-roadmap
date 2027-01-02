@@ -46,7 +46,8 @@ export async function servePdf(context, manifest) {
     if (!meta) return error(404);
     size = meta.size;
   }
-  const headers = { ETag: etag, "Cache-Control": "public, no-cache" };
+  // _headers는 Functions 응답에 붙지 않아요. 슬라이드 HTML처럼 PDF도 검색 결과에서는 강의 화면에 양보해요.
+  const headers = { ETag: etag, "Cache-Control": "public, no-cache", "X-Robots-Tag": "noindex, follow" };
   const validators = request.headers.get("If-None-Match")?.split(",") ?? [];
   if (validators.some(value => ["*", etag].includes(value.trim().replace(/^W\//, "")))) {
     return new Response(null, { status: 304, headers });

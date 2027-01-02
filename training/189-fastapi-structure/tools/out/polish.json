@@ -1,0 +1,213 @@
+{
+ "code": {
+  "words": {
+   "products.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom db import PRODUCT_COLS, get_conn\nfrom models import Product, ProductIn\n\nrouter = APIRouter(prefix=\"/products\", tags=[\"상품\"])\n\n\n@router.get(\"\")\ndef read_products(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Product]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {PRODUCT_COLS} FROM products ORDER BY id\").fetchall()\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\n    \"/{product_id}\",\n    summary=\"상품 하나 보기\",\n    description=\"목록에서 받은 id를 주소에 넣어요. 품절인 상품도 보여 줘요.\",\n)\ndef read_product(product_id: int, conn=Depends(get_conn)) -> Product:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (product_id,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    return product\n\n\n@router.post(\"\", status_code=201)\ndef create_product(body: ProductIn, conn=Depends(get_conn)) -> Product:\n    sql = f\"\"\"\n    INSERT INTO products (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {PRODUCT_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{product_id}\")\ndef replace_product(product_id: int, body: ProductIn, conn=Depends(get_conn)) -> Product:\n    sql = f\"\"\"\n    UPDATE products SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {PRODUCT_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, product_id)\n    product = conn.execute(sql, values).fetchone()\n    if product is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    return product\n\n\n@router.delete(\"/{product_id}\", status_code=204)\ndef delete_product(product_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM products WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (product_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 상품은 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n"
+  },
+  "examples": {
+   "models.py": "from pydantic import BaseModel, Field\n\n\nclass ProductIn(BaseModel):\n    name: str = Field(examples=[\"젤펜세트\"])\n    price: int = Field(gt=0, examples=[5500])\n    soldOut: bool = False\n\n\nclass Product(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    productId: int\n    qty: int\n    status: str\n"
+  },
+  "errors": {
+   "products.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom db import PRODUCT_COLS, get_conn\nfrom models import ErrorBody, Product, ProductIn\n\nrouter = APIRouter(prefix=\"/products\", tags=[\"상품\"])\n\n\n@router.get(\"\")\ndef read_products(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Product]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {PRODUCT_COLS} FROM products ORDER BY id\").fetchall()\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\n    \"/{product_id}\",\n    summary=\"상품 하나 보기\",\n    description=\"목록에서 받은 id를 주소에 넣어요. 품절인 상품도 보여 줘요.\",\n    responses={404: {\"model\": ErrorBody, \"description\": \"그 번호의 상품이 없어요\"}},\n)\ndef read_product(product_id: int, conn=Depends(get_conn)) -> Product:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (product_id,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    return product\n\n\n@router.post(\"\", status_code=201)\ndef create_product(body: ProductIn, conn=Depends(get_conn)) -> Product:\n    sql = f\"\"\"\n    INSERT INTO products (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {PRODUCT_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{product_id}\")\ndef replace_product(product_id: int, body: ProductIn, conn=Depends(get_conn)) -> Product:\n    sql = f\"\"\"\n    UPDATE products SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {PRODUCT_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, product_id)\n    product = conn.execute(sql, values).fetchone()\n    if product is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    return product\n\n\n@router.delete(\"/{product_id}\", status_code=204)\ndef delete_product(product_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM products WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (product_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 상품은 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n",
+   "models.py": "from pydantic import BaseModel, Field\n\n\nclass ProductIn(BaseModel):\n    name: str = Field(examples=[\"젤펜세트\"])\n    price: int = Field(gt=0, examples=[5500])\n    soldOut: bool = False\n\n\nclass Product(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    productId: int\n    qty: int\n    status: str\n\n\nclass ErrorBody(BaseModel):\n    detail: str = Field(examples=[\"9번 상품은 없어요\"])\n"
+  }
+ },
+ "docs": {
+  "before": {
+   "read_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "Read Product",
+    "description": "",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Product",
+    "description": "",
+    "body": "{\n  \"name\": \"string\",\n  \"price\": 1,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  },
+  "words": {
+   "read_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "상품 하나 보기",
+    "description": "목록에서 받은 id를 주소에 넣어요. 품절인 상품도 보여 줘요.",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Product",
+    "description": "",
+    "body": "{\n  \"name\": \"string\",\n  \"price\": 1,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  },
+  "examples": {
+   "read_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "상품 하나 보기",
+    "description": "목록에서 받은 id를 주소에 넣어요. 품절인 상품도 보여 줘요.",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Product",
+    "description": "",
+    "body": "{\n  \"name\": \"젤펜세트\",\n  \"price\": 5500,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  },
+  "errors": {
+   "read_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "상품 하나 보기",
+    "description": "목록에서 받은 id를 주소에 넣어요. 품절인 상품도 보여 줘요.",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "404",
+      "description": "그 번호의 상품이 없어요",
+      "example": "{\n  \"detail\": \"9번 상품은 없어요\"\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_product": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Product",
+    "description": "",
+    "body": "{\n  \"name\": \"젤펜세트\",\n  \"price\": 5500,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  }
+ },
+ "same": [
+  {
+   "cmd": "curl localhost:8000/products",
+   "out": "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
+  },
+  {
+   "cmd": "curl localhost:8000/products/9",
+   "out": "{\"detail\":\"9번 상품은 없어요\"}"
+  },
+  {
+   "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 2, \"qty\": 1}'",
+   "out": "{\"detail\":\"볼펜 상품은 품절이에요\"}"
+  },
+  {
+   "cmd": "curl localhost:8000/products/2",
+   "out": "{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true}"
+  }
+ ],
+ "no_name": {
+  "cmd": "curl -i -X POST localhost:8000/products -H \"Content-Type: application/json\" -d '{\"price\": 5500}'",
+  "out": "HTTP/1.1 422 Unprocessable Content\ndate: Wed, 30 Dec 2026 01:07:00 GMT\nserver: uvicorn\ncontent-length: 99\ncontent-type: application/json\nvary: Origin\n\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"name\"],\"msg\":\"Field required\",\"input\":{\"price\":5500}}]}"
+ },
+ "no_raise": {
+  "cmd": "curl -i localhost:8000/products/9",
+  "out": "HTTP/1.1 500 Internal Server Error\ndate: Wed, 30 Dec 2026 01:07:08 GMT\nserver: uvicorn\ncontent-length: 21\ncontent-type: text/plain; charset=utf-8\n\nInternal Server Error",
+  "codes": [
+   "200",
+   "404",
+   "422"
+  ],
+  "error": "fastapi.exceptions.ResponseValidationError: 1 validation error:"
+ },
+ "no_import": "NameError: name 'ErrorBody' is not defined",
+ "versions": {
+  "python": "Python 3.15.3",
+  "fastapi": "0.168.3",
+  "uv": "uv 0.14.0",
+  "server": "18.7",
+  "swagger_ui": "5.36.0"
+ }
+}

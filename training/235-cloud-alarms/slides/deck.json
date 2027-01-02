@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "지표와 알람, 장애 대응",
+  "order": [
+    "cover",
+    "toc",
+    "late",
+    "three",
+    "symptom",
+    "health",
+    "flow",
+    "count",
+    "wrap2",
+    "raw",
+    "ratio",
+    "p95",
+    "first",
+    "dawn",
+    "window",
+    "least",
+    "numbers",
+    "slo",
+    "levels",
+    "message",
+    "noisy",
+    "gone",
+    "beat",
+    "tryit",
+    "order",
+    "runbook",
+    "drill1",
+    "drill2",
+    "blame",
+    "record",
+    "names",
+    "aws",
+    "gcp",
+    "cost",
+    "field",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "늦게 알게 된 장애",
+      "start": "late"
+    },
+    "p2": {
+      "description": "지표 남기기",
+      "start": "flow"
+    },
+    "p3": {
+      "description": "알람 기준 정하기",
+      "start": "first"
+    },
+    "p4": {
+      "description": "받는 사람과 알람 경로",
+      "start": "levels"
+    },
+    "p5": {
+      "description": "장애 연습과 기록",
+      "start": "order"
+    },
+    "p6": {
+      "description": "클라우드에서 쓸 때",
+      "start": "names"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

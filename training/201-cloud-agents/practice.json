@@ -1,0 +1,113 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "재생형 칸은 tools/demo.sh로 Ollama 0.40.26에서 받은 출력(2026-12-28), 파이썬 칸은 모델 자리에 정해 둔 함수를 넣고 실행한 출력",
+ "cells": [
+  {
+   "id": "p1",
+   "chain": "p1",
+   "code": "sessions = {}\n\ndef answer(messages):\n    \"\"\"모델 자리에 둔 함수예요. 이 대화에 회비 이야기가 있었는지만 봐요\"\"\"\n    if any(\"회비\" in m for m in messages[:-1]):\n        return \"6만 원이에요\"\n    return \"무엇의 1년인가요?\"\n\ndef invoke(session, prompt):\n    messages = sessions.setdefault(\"local\", [])  # 이 줄을 고쳐요\n    messages.append(prompt)\n    return answer(messages)\n\ninvoke(\"kim\", \"회비 얼마예요?\")\nprint(\"kim:\", invoke(\"kim\", \"그럼 1년이면요?\"))\nprint(\"lee:\", invoke(\"lee\", \"그럼 1년이면요?\"))",
+   "expect": [
+    "kim: 6만 원이에요",
+    "lee: 무엇의 1년인가요?"
+   ],
+   "page": 7,
+   "title": "손님마다 대화를 나눠요",
+   "part": "2. 에이전트 읽기",
+   "diff": "고쳐 보는 칸이에요. 지금은 lee가 kim의 대화를 이어받아요. lee가 \"무엇의 1년인가요?\"라고 되묻게 한 줄을 고쳐 보세요. 모델 자리에는 정해 둔 함수를 넣었어요."
+  },
+  {
+   "id": "p2",
+   "chain": "p2",
+   "code": "def fake_model(turn):\n    \"\"\"모델 자리에 둔 함수예요. 도구를 부르겠다는 말만 되풀이해요\"\"\"\n    return \"find_notice\"\n\nLIMIT = 4  # 숫자를 바꿔 봐요\n\nfor turn in range(LIMIT):\n    call = fake_model(turn)\n    print(f\"{turn + 1}번째: {call}를 불러요\")\n    if call is None:\n        print(\"답이 나왔어요\")\n        break\nelse:\n    print(\"답을 끝내지 못했어요\")",
+   "expect": [
+    "1번째: find_notice를 불러요",
+    "2번째: find_notice를 불러요",
+    "3번째: find_notice를 불러요",
+    "4번째: find_notice를 불러요",
+    "답을 끝내지 못했어요"
+   ],
+   "page": 8,
+   "title": "도구만 부르는 모델을 멈춰요",
+   "part": "2. 에이전트 읽기"
+  },
+  {
+   "id": "r1",
+   "kind": "replay",
+   "page": 9,
+   "title": "켠 에이전트가 살아 있는지 봐요",
+   "part": "3. 묶어서 켜기",
+   "steps": [
+    {
+     "cmd": "curl http://localhost:8080/ping",
+     "out": [
+      "{\"status\":\"Healthy\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "kind": "replay",
+   "page": 12,
+   "title": "두 손님이 따로 물어요",
+   "part": "4. 두 손님과 기억",
+   "steps": [
+    {
+     "cmd": "curl -X POST http://localhost:8080/invocations -H \"Content-Type: application/json\" -H \"X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: kim\" -d '{\"prompt\": \"회비 얼마예요?\"}'",
+     "out": [
+      "{\"response\":\"회비는 한 학기 3만 원입니다.\",\"status\":\"success\",\"used\":[\"회비\"]}"
+     ]
+    },
+    {
+     "cmd": "curl -X POST http://localhost:8080/invocations -H \"Content-Type: application/json\" -H \"X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: kim\" -d '{\"prompt\": \"그럼 1년이면 얼마예요?\"}'",
+     "out": [
+      "{\"response\":\"한 학기 회비가 3만 원이라면, 1년(학기 2개)은 3만 원 × 2 = 6만 원입니다.\",\"status\":\"success\",\"used\":[]}"
+     ]
+    },
+    {
+     "cmd": "curl -X POST http://localhost:8080/invocations -H \"Content-Type: application/json\" -H \"X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: lee\" -d '{\"prompt\": \"그럼 1년이면 얼마예요?\"}'",
+     "out": [
+      "{\"response\":\"한 학기 회비는 3만 원입니다. 따라서 1년에 걸쳐 4학기 기준으로 12만 원이 됩니다.\",\"status\":\"success\",\"used\":[\"회비\"]}"
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 답이 조금 달라질 수 있어요. 여기서는 수업에서 받은 답을 보여 줘요. 명령이 길면 README에서 복사해 붙여도 돼요."
+  },
+  {
+   "id": "r3",
+   "kind": "replay",
+   "page": 14,
+   "title": "다시 켜고 기억하는지 물어요",
+   "part": "4. 두 손님과 기억",
+   "steps": [
+    {
+     "cmd": "docker restart agent",
+     "out": [
+      "agent"
+     ]
+    },
+    {
+     "cmd": "curl -X POST http://localhost:8080/invocations -H \"Content-Type: application/json\" -H \"X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: kim\" -d '{\"prompt\": \"제가 방금 뭘 물어봤죠?\"}'",
+     "out": [
+      "{\"response\":\"제가 방금 물어본 것은 동아리 모집 안내에 대한 정보를 찾는 것이에요. 구체적으로는 모집 기간, 회비, 또는 모임 관련 내용을 찾아야 했어요.\",\"status\":\"success\",\"used\":[]}"
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 답이 조금 달라질 수 있어요. 여기서는 수업에서 받은 답을 보여 줘요."
+  },
+  {
+   "id": "p3",
+   "chain": "p3",
+   "code": "NOTICE = {\"모집 기간\": \"3월 2일부터 3월 13일까지\", \"회비\": \"한 학기 3만 원\", \"모임\": \"매주 목요일 18시, 학생회관 302호\"}\nWORDS = {\"언제\": \"모집 기간\", \"회비\": \"회비\", \"어디\": \"모임\"}\n\ndef route(question):\n    \"\"\"질문에 나온 낱말로 공고에서 찾고, 없으면 사람에게 넘겨요\"\"\"\n    if \"돌려\" in question or \"환불\" in question:\n        return \"운영진에게 넘겨요\"\n    for word, item in WORDS.items():\n        if word in question:\n            return NOTICE[item]\n    return \"운영진에게 넘겨요\"\n\nfor q in [\"회비 얼마예요?\", \"중간에 그만두면 회비 돌려줘요?\", \"차를 가져가도 되나요?\"]:\n    print(q, \"/\", route(q))",
+   "expect": [
+    "회비 얼마예요? / 한 학기 3만 원",
+    "중간에 그만두면 회비 돌려줘요? / 운영진에게 넘겨요",
+    "차를 가져가도 되나요? / 운영진에게 넘겨요"
+   ],
+   "page": 22,
+   "title": "공고에 없는 질문은 사람에게 넘겨요",
+   "part": "6. 같은 일을 에이전트에게"
+  }
+ ]
+}

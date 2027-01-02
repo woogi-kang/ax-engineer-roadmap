@@ -6,20 +6,20 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "menu = [\"coffee\", \"latte\", \"cake\"]\nprint(menu.count(\"juice\"))\nmenu.index(\"juice\")",
+   "code": "products = [\"note\", \"pen\", \"stamp\"]\nprint(products.count(\"tape\"))\nproducts.index(\"tape\")",
    "expect": [
     "0",
     "ValueError: list.index(x): x not in list"
    ],
    "err": true,
    "page": 4,
-   "title": "count나 index로 있는지 물으면 한 번 더 따져야 해요",
+   "title": "있는지만 확인할 때 count와 index는 불편해요",
    "part": "1. in과 not in"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "print(\"latte\" in menu)\nprint(\"juice\" in menu)\nprint(\"juice\" not in menu)\nprint(\"latte\" not in menu)",
+   "code": "print(\"pen\" in products)\nprint(\"tape\" in products)\nprint(\"tape\" not in products)\nprint(\"pen\" not in products)",
    "expect": [
     "True",
     "False",
@@ -33,7 +33,7 @@
   {
    "id": "r1c3",
    "chain": "r1",
-   "code": "order = (\"coffee\", 4500, 2)\nprint(4500 in order)\nprint(\"4500\" in order)",
+   "code": "order = (\"note\", 4500, 2)\nprint(4500 in order)\nprint(\"4500\" in order)",
    "expect": [
     "True",
     "False"
@@ -58,27 +58,27 @@
   {
    "id": "r1c5",
    "chain": "r1",
-   "code": "has_both = \"latte\" in menu and \"cake\" in menu\nprint(has_both)\nprint(\"juice\" in menu or \"tea\" in menu)\nprint(not \"juice\" in menu)",
+   "code": "has_both = \"pen\" in products and \"stamp\" in products\nprint(has_both)\nprint(\"tape\" in products or \"scissors\" in products)\nprint(not \"tape\" in products)",
    "expect": [
     "True",
     "False",
     "True"
    ],
    "page": 7,
-   "title": "in의 답은 and, or, not과 섞어 써요",
+   "title": "in을 and, or, not과 함께 쓰기",
    "part": "1. in과 not in"
   },
   {
    "id": "r1c6",
    "chain": "r1",
-   "code": "orders = [(\"coffee\", 4500, 2), (\"latte\", 5000, 1), (\"cake\", 6500, 3)]\nprint((\"cake\", 6500, 3) in orders)\nprint(\"cake\" in orders)\nprint(\"cake\" in orders[2])",
+   "code": "orders = [(\"note\", 4500, 2), (\"pen\", 5000, 1), (\"stamp\", 6500, 3)]\nprint((\"stamp\", 6500, 3) in orders)\nprint(\"stamp\" in orders)\nprint(\"stamp\" in orders[2])",
    "expect": [
     "True",
     "False",
     "True"
    ],
    "page": 8,
-   "title": "in은 바깥 한 겹만 들여다봐요",
+   "title": "in은 바깥 리스트의 값만 확인해요",
    "part": "1. in과 not in"
   },
   {
@@ -99,7 +99,7 @@
     "739"
    ],
    "page": 9,
-   "title": "학생마다 변수를 따로 두면 학생 수만큼 코드가 늘어요",
+   "title": "학생이 늘면 변수와 sum도 그만큼 늘어요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -112,7 +112,7 @@
     "3"
    ],
    "page": 10,
-   "title": "리스트 안에 리스트를 넣으면 표가 돼요",
+   "title": "리스트 안에 리스트를 넣어 표 만들기",
    "part": "2. 2차원 리스트"
   },
   {
@@ -126,7 +126,7 @@
     "99"
    ],
    "page": 11,
-   "title": "[행][열] 순서로 칸 하나를 꺼내요",
+   "title": "[행][열] 순서로 값 하나를 꺼내요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -138,7 +138,7 @@
     "[[90, 100, 77], [70, 95, 88], [65, 80, 90]]"
    ],
    "page": 12,
-   "title": "번호 두 개면 칸 하나, 번호 하나면 행 하나를 바꿔요",
+   "title": "값 하나만 바꾸거나 행 전체를 바꿔요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -151,7 +151,7 @@
     "[65, 80, 90] 합계: 235 최고: 90"
    ],
    "page": 13,
-   "title": "for로 한 행씩 꺼내면 row에는 리스트가 들어가요",
+   "title": "for를 쓰면 행이 하나씩 row에 들어가요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -163,20 +163,20 @@
     "영어 합계: 275"
    ],
    "page": 14,
-   "title": "열 하나는 행마다 같은 번호의 칸을 모아요",
+   "title": "열은 행마다 같은 번호의 값을 꺼내 모아요",
    "part": "2. 2차원 리스트"
   },
   {
    "id": "r2c7",
    "chain": "r2",
-   "code": "total = 0\ncount = 0\nfor row in scores:\n    total += sum(row)\n    count += len(row)\nprint(\"전체 합계:\", total)\nprint(\"칸 수:\", count)\nprint(f\"평균: {total / count:.1f}\")",
+   "code": "total = 0\ncount = 0\nfor row in scores:\n    total += sum(row)\n    count += len(row)\nprint(\"전체 합계:\", total)\nprint(\"점수 개수:\", count)\nprint(f\"평균: {total / count:.1f}\")",
    "expect": [
     "전체 합계: 755",
-    "칸 수: 9",
+    "점수 개수: 9",
     "평균: 83.9"
    ],
    "page": 15,
-   "title": "표 전체 합계는 행 합계를 차례로 쌓아요",
+   "title": "행 합계를 더해 전체 합계와 평균 구하기",
    "part": "2. 2차원 리스트"
   },
   {
@@ -189,7 +189,7 @@
     "[77, 100, 90]"
    ],
    "page": 16,
-   "title": "자르기도 앞 번호는 행, 뒤 번호는 열에 써요",
+   "title": "행을 자르거나, 한 행을 꺼내 그 안을 잘라요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -205,7 +205,7 @@
     "[65, 80, 90] False"
    ],
    "page": 17,
-   "title": "2차원 리스트에서 in은 바깥의 행만 봐요",
+   "title": "2차원 리스트에서 in은 행 전체와 비교해요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -220,7 +220,7 @@
     "[80, 70, 60, 0]"
    ],
    "page": 18,
-   "title": "행은 append 한 번, 열은 행마다 append해요",
+   "title": "행은 append 한 번, 열은 for로 추가하기",
    "part": "2. 2차원 리스트"
   },
   {
@@ -231,7 +231,7 @@
     "[[9, 0, 0], [9, 0, 0], [9, 0, 0]]"
    ],
    "page": 20,
-   "title": "[[0] * 3] * 3은 같은 행 하나를 세 번 담아요",
+   "title": "[[0] * 3] * 3의 세 행은 같은 리스트예요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -242,7 +242,7 @@
     "[[9, 0, 0], [0, 0, 0], [0, 0, 0]]"
    ],
    "page": 20,
-   "title": "[[0] * 3] * 3은 같은 행 하나를 세 번 담아요",
+   "title": "[[0] * 3] * 3의 세 행은 같은 리스트예요",
    "part": "2. 2차원 리스트"
   },
   {
@@ -254,7 +254,7 @@
    ],
    "err": true,
    "page": 21,
-   "title": "번호가 넘치면 IndexError, 개수가 다르면 ValueError예요",
+   "title": "범위를 넘으면 IndexError, 개수가 다르면 ValueError",
    "part": "2. 2차원 리스트"
   },
   {
@@ -266,7 +266,7 @@
    ],
    "err": true,
    "page": 21,
-   "title": "번호가 넘치면 IndexError, 개수가 다르면 ValueError예요",
+   "title": "범위를 넘으면 IndexError, 개수가 다르면 ValueError",
    "part": "2. 2차원 리스트"
   },
   {
@@ -278,7 +278,7 @@
    ],
    "err": true,
    "page": 21,
-   "title": "번호가 넘치면 IndexError, 개수가 다르면 ValueError예요",
+   "title": "범위를 넘으면 IndexError, 개수가 다르면 ValueError",
    "part": "2. 2차원 리스트"
   },
   {
@@ -293,7 +293,7 @@
     "park     60   75   99"
    ],
    "page": 22,
-   "title": "이름을 넣은 성적표를 칸 맞춰 찍어요",
+   "title": "이름을 넣은 성적표를 줄 맞춰 출력하기",
    "part": "3. 실제로 써 보기"
   },
   {
@@ -308,21 +308,21 @@
     "12"
    ],
    "page": 23,
-   "title": "좌석표도 행과 열이 있는 2차원 리스트예요",
+   "title": "좌석표에서 자리를 예약하고 찬 자리 세기",
    "part": "3. 실제로 써 보기"
   },
   {
    "id": "r3c3",
    "chain": "r3",
-   "code": "menu = [\"coffee\", \"latte\", \"cake\"]\nsales = [[12, 8, 5],\n         [10, 9, 7],\n         [15, 11, 4]]\nfor row in sales:\n    print(row, \"하루 합계:\", sum(row))\ncol = menu.index(\"latte\")\nlatte = []\nfor row in sales:\n    latte.append(row[col])\nprint(\"latte:\", latte, \"합계:\", sum(latte))",
+   "code": "products = [\"note\", \"pen\", \"stamp\"]\nsales = [[12, 8, 5],\n         [10, 9, 7],\n         [15, 11, 4]]\nfor row in sales:\n    print(row, \"하루 합계:\", sum(row))\ncol = products.index(\"pen\")\npen = []\nfor row in sales:\n    pen.append(row[col])\nprint(\"pen:\", pen, \"합계:\", sum(pen))",
    "expect": [
     "[12, 8, 5] 하루 합계: 25",
     "[10, 9, 7] 하루 합계: 26",
     "[15, 11, 4] 하루 합계: 30",
-    "latte: [8, 9, 11] 합계: 28"
+    "pen: [8, 9, 11] 합계: 28"
    ],
    "page": 24,
-   "title": "카페 판매표에서 하루 합계와 메뉴 합계를 구해요",
+   "title": "우리 문구 판매표로 날짜별, 상품별 합계 구하기",
    "part": "3. 실제로 써 보기"
   },
   {
@@ -335,9 +335,9 @@
     "O O O O"
    ],
    "page": 20,
-   "title": "[[0] * 3] * 3은 같은 행 하나를 세 번 담아요",
+   "title": "[[0] * 3] * 3의 세 행은 같은 리스트예요",
    "part": "2. 2차원 리스트",
-   "diff": "0행 1열 자리 하나만 예약하려던 코드예요. 이대로 실행하면 세 줄이 모두 바뀌어요. 한 자리만 X가 되도록 첫 줄을 고쳐 보세요."
+   "diff": "0행 1열 자리만 예약하려고 했는데, 이대로 실행하면 세 줄에 모두 X가 들어가요. 그 자리 하나만 X가 되도록 첫 줄을 고쳐 보세요."
   }
  ]
 }

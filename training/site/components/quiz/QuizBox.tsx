@@ -24,6 +24,45 @@ function textLength(html: string): number {
   return n;
 }
 
+/** 문제 코드와 보기. 코드와 보기가 짧으면 나란히 놓아요. */
+export function Choices({ q, pick, onPick }: { q: ViewQ; pick?: number; onPick: (k: number) => void }) {
+  const answered = pick !== undefined;
+  return (
+    <div className={q.code && q.choices.every((c) => textLength(c) <= 22) ? "qz-body pair" : "qz-body"}>
+      {q.code && (
+        <pre className="qz-code">
+          {q.codeHtml ? <code className="hl" dangerouslySetInnerHTML={{ __html: q.codeHtml }} /> : <code>{q.code}</code>}
+        </pre>
+      )}
+      <div className="qz-choices" role="group" aria-label="보기">
+        {q.choices.map((c, k) => {
+          const state = !answered ? "" : k === q.answer ? "ok" : k === pick ? "no" : "dim";
+          return (
+            <button key={k} type="button" className={`qz-c ${state}`} aria-pressed={pick === k} aria-disabled={answered} onClick={() => !answered && onPick(k)}>
+              <span className="qz-t" dangerouslySetInnerHTML={{ __html: c }} />
+              {state === "ok" && <span className="qz-r">{pick === k ? "맞았어요" : "정답"}<Check aria-hidden="true" /></span>}
+              {state === "no" && <span className="qz-r">다시 볼까요<X aria-hidden="true" /></span>}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** 고른 보기의 설명과 해설 */
+export function Feedback({ q, pick }: { q: ViewQ; pick: number }) {
+  return (
+    <div className={`qz-fb ${pick === q.answer ? "ok" : "no"}`} role="status">
+      <span className="sr-only">{pick === q.answer ? "맞았어요" : `정답은 ${q.answer + 1}번이에요`}</span>
+      {pick !== q.answer && q.notes?.[pick] && (
+        <p className="qz-why"><span>고른 {pick + 1}번</span> <span dangerouslySetInnerHTML={{ __html: q.notes[pick] }} /></p>
+      )}
+      <p dangerouslySetInnerHTML={{ __html: q.explain }} />
+    </div>
+  );
+}
+
 type Item = { q: ViewQ; part: number };
 
 /**
@@ -145,34 +184,9 @@ export default function QuizBox({ parts }: { parts: ViewPart[] }) {
             </button>
           </p>
           <p className="qz-ask" dangerouslySetInnerHTML={{ __html: item.q.q }} />
-          {item.q.code && (
-            <pre className="qz-code">
-              {item.q.codeHtml ? <code className="hl" dangerouslySetInnerHTML={{ __html: item.q.codeHtml }} /> : <code>{item.q.code}</code>}
-            </pre>
-          )}
-          <div className={`qz-choices${item.q.choices.every((c) => textLength(c) <= 26) ? " short" : ""}`} role="group" aria-label="보기">
-            {item.q.choices.map((c, k) => {
-              const state = !answered ? "" : k === item.q.answer ? "ok" : k === pick ? "no" : "dim";
-              return (
-                <button key={k} type="button" className={`qz-c ${state}`} aria-pressed={pick === k} aria-disabled={answered} onClick={() => choose(k)}>
-                  <span className="qz-k" aria-hidden="true">
-                    {state === "ok" ? <Check /> : state === "no" ? <X /> : k + 1}
-                  </span>
-                  <span className="qz-t" dangerouslySetInnerHTML={{ __html: c }} />
-                  {state === "ok" && <span className="sr-only">정답</span>}
-                  {state === "no" && <span className="sr-only">고른 답, 오답</span>}
-                </button>
-              );
-            })}
-          </div>
+          <Choices q={item.q} pick={pick} onPick={choose} />
           {answered ? (
-            <div className={`qz-fb ${pick === item.q.answer ? "ok" : "no"}`} role="status">
-              <b>{pick === item.q.answer ? "맞았어요" : `정답은 ${item.q.answer + 1}번이에요`}</b>
-              {pick !== undefined && pick !== item.q.answer && item.q.notes?.[pick] && (
-                <p className="qz-why"><span>고른 {pick + 1}번</span> <span dangerouslySetInnerHTML={{ __html: item.q.notes[pick] }} /></p>
-              )}
-              <p dangerouslySetInnerHTML={{ __html: item.q.explain }} />
-            </div>
+            <Feedback q={item.q} pick={pick} />
           ) : (
             <p className="qz-tip">숫자 키 1~{item.q.choices.length}로도 고를 수 있어요.</p>
           )}

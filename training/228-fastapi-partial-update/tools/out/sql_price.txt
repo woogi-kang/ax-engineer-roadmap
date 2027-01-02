@@ -1,0 +1,2 @@
+2026-12-31 02:17:45.224 UTC [362] STATEMENT:  UPDATE products SET name = $1, price = $2, sold_out = $3, memo = $4 WHERE id = $5 RETURNING id, name, price, sold_out AS "soldOut", memo
+2026-12-31 02:17:47.570 UTC [366] LOG:  execute <unnamed>: UPDATE products SET price = $1 WHERE id = $2 RETURNING id, name, price, sold_out AS "soldOut", memo

@@ -1,0 +1,10 @@
+$ curl -i -X PATCH localhost:8000/products/2 -H "Authorization: Bearer $BOSS" --json '{"memo": null, "soldOut": false}'
+HTTP/1.1 200 OK
+date: Thu, 31 Dec 2026 02:17:51 GMT
+server: uvicorn
+content-length: 65
+content-type: application/json
+x-request-id: 7837c4ce
+vary: Origin
+
+{"id":2,"name":"볼펜","price":5300,"soldOut":false,"memo":null}

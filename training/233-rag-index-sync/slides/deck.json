@@ -1,0 +1,92 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "문서가 바뀔 때 색인 맞추기",
+  "order": [
+    "cover",
+    "toc",
+    "stale",
+    "rows",
+    "five",
+    "map",
+    "header",
+    "hash",
+    "planc",
+    "plano",
+    "fields",
+    "reuse",
+    "bars",
+    "again",
+    "stopeach",
+    "together",
+    "outside",
+    "empty",
+    "lock",
+    "leak",
+    "where",
+    "late",
+    "login",
+    "date",
+    "dup",
+    "hnsw",
+    "mix",
+    "swap",
+    "check",
+    "evals",
+    "when",
+    "work",
+    "choose",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "옛 규정으로 답하는 봇",
+      "start": "stale"
+    },
+    "p2": {
+      "description": "원본과 색인 비교하기",
+      "start": "header"
+    },
+    "p3": {
+      "description": "한 번에 바꾸고 사고 막기",
+      "start": "stopeach"
+    },
+    "p4": {
+      "description": "볼 수 있는 문서만 찾기",
+      "start": "leak"
+    },
+    "p5": {
+      "description": "임베딩 모델 바꾸기",
+      "start": "mix"
+    },
+    "p6": {
+      "description": "맞는지 확인하기",
+      "start": "check"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

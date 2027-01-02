@@ -1,0 +1,2 @@
+$ docker compose exec prometheus promtool query instant http://localhost:9090 'max_over_time(shop_db_connections_used[1m])'
+{instance="app:9100", job="shop"} => 4 @[1798698002.45]

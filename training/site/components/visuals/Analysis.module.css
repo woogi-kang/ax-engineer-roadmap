@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -24,13 +24,13 @@
   margin: 0;
   height: 44px;
   cursor: pointer;
-  accent-color: var(--ac);
+  accent-color: var(--pri);
 }
 
-.limits, .legend { color: var(--sub); font-size: 13px; font-weight: 400; }
+.limits, .legend { color: var(--sub); font-size: var(--fs-sm); font-weight: 400; }
 .limits { margin-top: -5px; }
 .row { margin-top: 20px; }
-.row .heading span { font-size: 14px; }
+.row .heading span { font-size: var(--fs-sm); }
 .track {
   display: flex;
   overflow: hidden;
@@ -40,7 +40,7 @@
   background: var(--code);
 }
 
-.work { background: var(--ac); }
+.work { background: var(--pri); }
 .machine { background: var(--ok); }
 .wait {
   background: repeating-linear-gradient(120deg, var(--sub) 0 2px, var(--line) 2px 5px);

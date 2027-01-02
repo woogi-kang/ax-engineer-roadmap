@@ -47,9 +47,9 @@
 
 ## 핵심 개념
 
-```
-+ 누름 ─▶ setQty(1) ─▶ React가 MenuCard()를 다시 불러요 ─▶ 화면 1잔
-                         (qty는 React가 기억해 둔 1)
+```mermaid
+flowchart LR
+    A["버튼 + 누름"] --> B["setQty(1)"] --> C["React가 MenuCard()를<br/>다시 불러요<br/>qty는 React가<br/>기억해 둔 1"]:::hot --> D["화면 1잔"]
 ```
 
 ### 변수를 올렸는데 왜 화면은 0잔일까요?

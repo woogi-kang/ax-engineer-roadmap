@@ -13,6 +13,7 @@ export const TRACKS = {
   Firebase: "firebase",
   FastAPI: "fastapi",
   AI: "ai",
+  클라우드: "cloud",
 } as const;
 export type TrackName = keyof typeof TRACKS;
 export type TrackKey = (typeof TRACKS)[TrackName];

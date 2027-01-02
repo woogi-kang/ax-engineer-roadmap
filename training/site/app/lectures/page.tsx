@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import CurriculumList from "@/components/CurriculumList";
-import Link from "next/link";
-import { PageHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
-import { isNew, load } from "@/lib/content";
+import { problemCases } from "@/lib/cases";
+import { load } from "@/lib/content";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./lectures.css";
 
@@ -15,8 +14,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function LecturesPage() {
-  const { areas, chapters, extras } = load();
-  const fresh = chapters.filter((c) => isNew(c)).map((c) => c.dir);
+  const { areas, stages, extras, projects } = load();
   return (
     <>
       <JsonLd
@@ -26,12 +24,12 @@ export default function LecturesPage() {
             name: "개발 기초 무료 강의 커리큘럼",
             description: "터미널, Git, 파이썬, Docker, 데이터베이스, 데이터 분석, React, Next.js를 슬라이드와 브라우저 실습으로 익히는 무료 강의예요.",
             path: "/lectures/",
-            items: chapters.map((c) => ({ name: `${c.label} · ${c.title}`, path: `/chapters/${c.dir}/` })),
+            items: stages.map((s) => ({ name: s.title, path: s.href })),
           }),
         ]}
       />
-      <PageHead title="개발 기초" lede={<>위에서부터 차례로 들으면 돼요. 꼭 필요한 강의만 먼저 보려면 <Link href="/start/">시작하기</Link>의 순서를 따라요. 막대 세 칸은 난이도예요.</>} />
-      <CurriculumList areas={areas} extras={extras} fresh={fresh} />
+      <noscript><style>{`.catalog-results .stage[hidden] { display: grid !important; }`}</style></noscript>
+      <CurriculumList areas={areas} extras={extras} projects={projects.length} cases={problemCases().length} />
     </>
   );
 }

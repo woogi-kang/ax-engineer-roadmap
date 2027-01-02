@@ -48,7 +48,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "왜 API 서버인가요",
+      "description": "API 서버가 필요한 이유",
       "start": "why"
     },
     "p2": {
@@ -60,7 +60,7 @@
       "start": "code_app"
     },
     "p4": {
-      "description": "메뉴 주소 더하기",
+      "description": "상품 주소 추가하기",
       "start": "code_menus"
     },
     "p5": {

@@ -1,17 +1,17 @@
 """Generates every slide of the deck "경로와 쿼리 매개변수" (FastAPI 4강) and slides/deck.json.
 
-Story: 3강 ended with ~/cafe-api answering GET / and GET /menus. A student who wants one menu calls /menus/1 and gets
-404, then writes one function per menu (/menus/1, /menus/2 ...), which works until there are 100 menus or a price filter.
+Story: 3강 ended with ~/shop-api answering GET / and GET /products. A student who wants one product calls /products/1 and gets
+404, then writes one function per product (/products/1, /products/2 ...), which works until there are 100 products or a price filter.
 Part 1: that wall and the big picture (an address has a path part and a query part; FastAPI hands each to a function
-parameter). Part 2: the path parameter {menu_id}, its name pair with the function, the for loop, the 200 for a missing
-menu. Part 3: what the type hint does (without it menu_id is the string "3"; with : int FastAPI converts and checks),
+parameter). Part 2: the path parameter {product_id}, its name pair with the function, the for loop, the 200 for a missing
+product. Part 3: what the type hint does (without it product_id is the string "3"; with : int FastAPI converts and checks),
 next to 1강's hints and React 4강's TypeScript. Part 4: reading a 422 (detail: type, loc, msg, input). Part 5: the query
 parameter maxPrice (int | None = None, optional versus required, the comprehension, 422 in the query). Part 6: path or
 query, and the /docs parameter boxes (reconstructed from the real openapi.json). Part 7: errors and traps. Part 8: real
 situations with 2강's curl lines. Then trouble, recap, the end code.
 
 Every terminal line is real: tools/demo.py ran uv 0.14.0, Python 3.15.3, FastAPI 0.168.3 (fastapi dev), curl 8.5.0 and
-zsh 5.9 and saved tools/out/res.json. Paths read /Users/haneul/cafe-api; the Date header is the time of that run.
+zsh 5.9 and saved tools/out/res.json. Paths read /Users/haneul/shop-api; the Date header is the time of that run.
 2강's lines come from ../130-http-rest/tools/out/res.json (its own real run).
 
 Layout rules (Stageshow, github.com/benjitaylor/skills: SKILL.md and references read for 2강, kept here):
@@ -21,7 +21,7 @@ Layout rules (Stageshow, github.com/benjitaylor/skills: SKILL.md and references 
 4. one color per role on every slide (2강's colors): client blue, server green, request orange, response teal,
    headers purple, errors red. New for this deck: the path part and path parameter take request orange, the query part
    and query parameter take header purple (as on 2강's address slide), the type hint takes magenta (1강's hint color).
-5. a comparison changes one thing (no hint and : int, default and no default, {menu_id} and {id})
+5. a comparison changes one thing (no hint and : int, default and no default, {product_id} and {id})
 6. direction shows transfer: a value travels from the address into the function's parameter
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 New syntax gets the "왜 이렇게 쓰나요?" line at the bottom left (CLAUDE.md 2-3).
@@ -53,8 +53,8 @@ PATHC, QRYC, HINT = OR, PUR, MAG      # path part / path parameter, query part /
 CW = "#F6F5F1"
 V = {k: v for k, v in (l.split()[:2] for l in RES["versions"]["packages"])}
 VERS = f"FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, uv 0.14.0, Python 3.15.3, curl 8.5.0"
-CURLN = f" 출력은 uv run fastapi dev로 켠 서버에 curl을 실제로 보낸 결과예요({VERS}). 경로는 /Users/haneul/cafe-api로 맞췄어요."
-ONELINE = " 응답은 원래 한 줄로 와요. 화면 폭에 맞춰 쉼표 뒤에서 줄을 나눴고 글자는 그대로예요."
+CURLN = f" 터미널 출력은 uv run fastapi dev로 실행한 서버에 curl을 실제로 보내서 받은 결과예요({VERS}). 프로젝트 경로만 /Users/haneul/shop-api로 바꿨고, 뒤에 나오는 터미널도 같은 방법으로 실행했어요."
+ONELINE = " 응답 본문은 원래 한 줄인데 화면 폭에 맞춰 쉼표 뒤에서 줄을 나눴어요. 뒤에 나오는 긴 응답도 같은 방법으로 나눴어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -234,7 +234,7 @@ def out_rows(out, w, fs):
     return rows
 
 
-def cterm(x, y, w, scene, cmd, fs=24, title="터미널 · 손님", attrs="", tid=None, keep=None, nth=0, min_fs=18):
+def cterm(x, y, w, scene, cmd, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, keep=None, nth=0, min_fs=18):
     """A terminal with one real command and its output (long JSON broken after commas, say so in the notes)."""
     c, out, _ = cmdout(scene, cmd, nth)
     rows = None
@@ -253,7 +253,7 @@ def server_rows(lines):
     for l in lines:
         if "▕" in l:
             rows.append(("lwarn" if "WatchFiles detected changes" in l else "info", l))
-        elif l.startswith("menu_id:"):
+        elif l.startswith("product_id:"):
             rows.append(("pr", l))
         else:
             rows.append(("out", l))
@@ -279,7 +279,7 @@ def lno(state, needle, nth=0):
 def ed(x, y, w, state, a, b, fs=30, **kw):
     """VS Code editor showing lines a..b (1-based, inclusive) of the real main.py of a state."""
     ls = code_lines(state)[a - 1:b]
-    kw.setdefault("folder", "cafe-api")
+    kw.setdefault("folder", "shop-api")
     return Ed(x, y, w, ls, "main.py", fs, start=a, lang="PY", **kw)
 
 

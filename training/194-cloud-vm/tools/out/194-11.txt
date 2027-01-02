@@ -1,0 +1,2 @@
+$ aws ec2 release-address --allocation-id eipalloc-04ac4bc2acde19509
+$ aws ec2 describe-addresses --query 'Addresses[].[PublicIp,AllocationId]' --output text

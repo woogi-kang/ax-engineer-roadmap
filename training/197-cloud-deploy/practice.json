@@ -1,0 +1,126 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.sh로 내 컴퓨터의 Docker에서 실제로 받은 출력(2026-12-28)",
+ "cells": [
+  {
+   "id": "m1",
+   "page": 7,
+   "title": "한 대로 켜고 세 번 불러요",
+   "part": "2. 서버가 여러 대로 늘면",
+   "steps": [
+    {
+     "cmd": "docker compose up -d --build",
+     "out": []
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"302a\",\"memory\":1,\"file\":1}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"302a\",\"memory\":2,\"file\":2}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"302a\",\"memory\":3,\"file\":3}"
+     ]
+    }
+   ],
+   "diff": "docker compose가 켜면서 보여 주는 진행 글자는 뺐어요. 서버 이름은 켤 때마다 달라요."
+  },
+  {
+   "id": "m2",
+   "page": 8,
+   "title": "세 대로 늘리고 여섯 번 불러요",
+   "part": "2. 서버가 여러 대로 늘면",
+   "steps": [
+    {
+     "cmd": "docker compose up -d --scale app=3",
+     "out": []
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"02d4\",\"memory\":1,\"file\":1}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"b357\",\"memory\":1,\"file\":1}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"302a\",\"memory\":4,\"file\":4}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"302a\",\"memory\":5,\"file\":5}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"02d4\",\"memory\":2,\"file\":2}"
+     ]
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"b357\",\"memory\":2,\"file\":2}"
+     ]
+    }
+   ],
+   "diff": "docker compose가 켜면서 보여 주는 진행 글자는 뺐어요. 어느 서버가 답할지는 부를 때마다 달라요."
+  },
+  {
+   "id": "m3",
+   "page": 9,
+   "title": "새로 만들어 켜고 다시 불러요",
+   "part": "2. 서버가 여러 대로 늘면",
+   "steps": [
+    {
+     "cmd": "docker compose up -d --force-recreate --scale app=1",
+     "out": []
+    },
+    {
+     "cmd": "curl http://localhost:8000/",
+     "out": [
+      "{\"server\":\"8804\",\"memory\":1,\"file\":1}"
+     ]
+    }
+   ],
+   "diff": "docker compose가 켜면서 보여 주는 진행 글자는 뺐어요."
+  },
+  {
+   "id": "c1",
+   "page": 11,
+   "title": "꺼진 서버의 첫 답을 재요",
+   "part": "3. 첫 손님은 기다려요",
+   "steps": [
+    {
+     "cmd": "docker compose down",
+     "out": []
+    },
+    {
+     "cmd": "bash first.sh",
+     "out": [
+      "첫 답까지 2558밀리초",
+      "두 번째 답 12밀리초"
+     ]
+    }
+   ],
+   "diff": "걸린 시간은 컴퓨터마다 달라요."
+  }
+ ]
+}

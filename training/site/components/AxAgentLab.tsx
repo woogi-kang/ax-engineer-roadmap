@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./AxAgentLab.module.css";
+import { Switch, labStyles as styles } from "./ax/controls";
 
 // 「AI 에이전트와 도구 호출」 강의 결과 표와 labs/07-agents-and-mcp의 AgentController.run()과 같은 순서로 판정해요(인자 형식 검사는 생략).
 // 1) 스텝·비용 예산 2) 읽기 전용 허용 목록 3) 같은 호출 반복 4) 서버의 주문 주인 확인
@@ -130,33 +130,26 @@ export default function AxAgentLab() {
 
   return (
     <section className={styles.lab} aria-label="반품 조회 에이전트 안전 경계 실습">
-      <h3>어디서 조회를 멈춰야 할까요?</h3>
-      <div className="ax-presets" role="group" aria-label="문의 상황">
+      <div className={`fchips ${styles.chips}`} role="group" aria-label="문의 상황">
         {cases.map((item, i) => (
           <button key={item.id} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{item.label}</button>
         ))}
       </div>
-      <p className={styles.ask}>{c.ask}</p>
-      <fieldset className={styles.guards}>
-        <legend>에이전트 앞에 둔 장치</legend>
-        {guardLabels.map(([key, label]) => (
-          <label key={key}>
-            <input type="checkbox" checked={on[key]} onChange={(e) => setOn({ ...on, [key]: e.target.checked })} />
-            {label}
-          </label>
-        ))}
-      </fieldset>
-      <div className={styles.result} data-bad={bad} role="status" aria-atomic="true">
-        <strong>{title} · {usage}</strong>
-        <span>{note}</span>
+      <p className={styles.lead}>{c.ask}</p>
+      <div className={styles.form} role="group" aria-label="에이전트 앞에 둔 장치">
+        {guardLabels.map(([key, label]) => <Switch key={key} label={label} on={on[key]} onChange={(v) => setOn({ ...on, [key]: v })} />)}
+      </div>
+      <div className={styles.card} data-tone={bad ? "bad" : "ok"} role="status" aria-atomic="true">
+        <div className={styles.top}><strong>{title}</strong><span>{usage}</span></div>
+        <p>{note}</p>
       </div>
       <ol className={styles.log} aria-label="도구 호출 기록">
         {run.rows.map((row, i) => (
-          <li key={`${i}-${row.call}`} data-bad={row.bad}><code>{row.call}</code> {row.result}</li>
+          <li key={`${i}-${row.call}`} data-bad={row.bad}><span><code>{row.call}</code> {row.result}</span></li>
         ))}
       </ol>
       {run.stop && (
-        <dl className={styles.handoff} aria-label="담당자 인계 요약">
+        <dl className={styles.pairs} aria-label="담당자 인계 요약">
           {on.handoff ? (
             <>
               <div><dt>중단 사유</dt><dd><code>{run.stop}</code></dd></div>
@@ -168,7 +161,7 @@ export default function AxAgentLab() {
           )}
         </dl>
       )}
-      <small>가상 주문과 호출 기록이에요. 실제 주문 시스템이나 모델을 부르지 않아요. 네 장치를 모두 켜면 「AI 에이전트와 도구 호출」 강의 결과 표와 같은 스텝과 비용이 나와요.</small>
+      <p className={styles.note}>가상 주문과 호출 기록이에요. 실제 주문 시스템이나 모델을 부르지 않아요. 네 장치를 모두 켜면 「AI 에이전트와 도구 호출」 강의 결과 표와 같은 스텝과 비용이 나와요.</p>
     </section>
   );
 }

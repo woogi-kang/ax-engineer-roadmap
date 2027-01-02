@@ -2,9 +2,9 @@
 
 주문을 저장하는 방법은 save.py에 있고, 수업에서는 save.py를 고쳐요.
 
-켜기  uv run order_server.py            바로 답해요
-      uv run order_server.py slow 1     처음 1번은 저장한 뒤 3초 늦게 답해요
-      uv run order_server.py busy 2     처음 2번은 저장하지 않고 503으로 답해요
+켜기  uv run order_server.py            바로 응답해요
+      uv run order_server.py slow 1     처음 1번은 저장한 뒤 3초 늦게 응답해요
+      uv run order_server.py busy 2     처음 2번은 저장하지 않고 503으로 응답해요
 멈추기  Ctrl+C
 """
 
@@ -20,14 +20,14 @@ import psycopg
 from save import save_order
 
 DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
-MENUS = {1: "아메리카노", 2: "라떼", 3: "모카", 4: "녹차"}
+PRODUCTS = {1: "스프링노트", 2: "볼펜", 3: "필통", 4: "가위"}
 MODE = sys.argv[1] if len(sys.argv) > 1 else ""
 LEFT = [int(sys.argv[2]) if len(sys.argv) > 2 else 0]
 LOCK = threading.Lock()
 
 
 def take(mode):
-    """slow나 busy로 켰고 아직 횟수가 남았으면 하나 쓰고 True예요."""
+    """slow나 busy로 켰고 아직 횟수가 남았으면 하나 쓰고 True를 반환해요."""
     with LOCK:
         if MODE != mode or LEFT[0] <= 0:
             return False
@@ -36,14 +36,14 @@ def take(mode):
 
 
 def problem(order):
-    """주문에 잘못이 있으면 이유를, 없으면 None을 돌려줘요."""
+    """주문에 잘못이 있으면 이유를, 없으면 None을 반환해요."""
     if not isinstance(order, dict):
         return "본문은 { }로 감싼 객체여야 해요"
-    for name in ("menuId", "qty"):
+    for name in ("productId", "qty"):
         if name not in order:
             return f"{name}가 빠졌어요"
-    if order["menuId"] not in MENUS:
-        return f"{order['menuId']}번 메뉴는 없어요"
+    if order["productId"] not in PRODUCTS:
+        return f"{order['productId']}번 상품은 없어요"
     if not isinstance(order["qty"], int) or order["qty"] < 1:
         return "qty는 1 이상의 숫자예요"
     return None
@@ -64,7 +64,7 @@ class Orders(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def client_left(self):
-        """답을 기다리던 손님이 연결을 끊었으면 True예요."""
+        """응답을 기다리던 클라이언트가 연결을 끊었으면 True를 반환해요."""
         self.connection.settimeout(0.05)
         try:
             return self.connection.recv(1, socket.MSG_PEEK) == b""
@@ -93,7 +93,7 @@ class Orders(BaseHTTPRequestHandler):
         key = (self.headers.get("Idempotency-Key") or "").strip().strip('"')
         try:
             with psycopg.connect(DSN) as conn:
-                status, data = save_order(conn, key, order["menuId"], order["qty"])
+                status, data = save_order(conn, key, order["productId"], order["qty"])
         except psycopg.Error as e:
             say(f"500 {type(e).__name__}: {str(e).splitlines()[0]}")
             return self.reply(500, {"error": "저장하다가 오류가 났어요"})
@@ -101,7 +101,7 @@ class Orders(BaseHTTPRequestHandler):
         if take("slow"):
             time.sleep(3)
             if self.client_left():
-                return say("    3초 뒤에 답하려고 보니 손님이 이미 끊었어요")
+                return say("    3초 뒤에 응답하려고 보니 클라이언트가 이미 연결을 끊었어요")
         self.reply(status, data)
 
     def do_GET(self):

@@ -6,26 +6,26 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\ncart = [\"coffee\", \"cake\"]\ntotal = 0\nfor m in cart:\n    total += menu[m]\nprint(f\"합계 {total:,}원\")\ncart = [\"latte\", \"latte\", \"cake\"]\ntotal = 0\nfor m in cart:\n    total += menu[m]\nprint(f\"합계 {total:,}원\")",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\ncart = [\"note\", \"stamp\"]\ntotal = 0\nfor name in cart:\n    total += prices[name]\nprint(f\"합계 {total:,}원\")\ncart = [\"pen\", \"pen\", \"stamp\"]\ntotal = 0\nfor name in cart:\n    total += prices[name]\nprint(f\"합계 {total:,}원\")",
    "expect": [
     "합계 11,000원",
     "합계 16,500원"
    ],
    "page": 4,
-   "title": "같은 계산을 손님마다 복사하고 있어요",
+   "title": "고객마다 복사한 합계 계산",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "cart = [\"coffee\", \"cake\"]\nprint(len(cart))\nprint(sorted([6500, 4500, 5000]))\nprint(sum([4500, 6500]))",
+   "code": "cart = [\"note\", \"stamp\"]\nprint(len(cart))\nprint(sorted([6500, 4500, 5000]))\nprint(sum([4500, 6500]))",
    "expect": [
     "2",
     "[4500, 5000, 6500]",
     "11000"
    ],
    "page": 5,
-   "title": "함수는 재료를 넣으면 결과가 나오는 상자예요",
+   "title": "함수에 값을 넣으면 결과가 나와요",
    "part": "1. 왜 필요한가"
   },
   {
@@ -37,16 +37,16 @@
     "어서 오세요"
    ],
    "page": 6,
-   "title": "def로 만들고, 이름()으로 불러요",
+   "title": "def로 만들고, 이름()으로 호출해요",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r2c1",
    "chain": "r2",
-   "code": "def hello():\n    print(\"어서 오세요\")\n    print(\"주문하시겠어요?\")",
+   "code": "def hello():\n    print(\"어서 오세요\")\n    print(\"우리 문구예요\")",
    "expect": [],
    "page": 8,
-   "title": "정의만 하면 아무것도 찍히지 않아요",
+   "title": "정의만 하면 아무것도 출력되지 않아요",
    "part": "2. 정의와 호출"
   },
   {
@@ -55,26 +55,26 @@
    "code": "hello()",
    "expect": [
     "어서 오세요",
-    "주문하시겠어요?"
+    "우리 문구예요"
    ],
    "page": 8,
-   "title": "정의만 하면 아무것도 찍히지 않아요",
+   "title": "정의만 하면 아무것도 출력되지 않아요",
    "part": "2. 정의와 호출"
   },
   {
    "id": "r2c3",
    "chain": "r2",
-   "code": "print(\"가게 문 열어요\")\nhello()\nprint(\"다음 손님\")\nhello()",
+   "code": "print(\"첫 번째 고객\")\nhello()\nprint(\"다음 고객\")\nhello()",
    "expect": [
-    "가게 문 열어요",
+    "첫 번째 고객",
     "어서 오세요",
-    "주문하시겠어요?",
-    "다음 손님",
+    "우리 문구예요",
+    "다음 고객",
     "어서 오세요",
-    "주문하시겠어요?"
+    "우리 문구예요"
    ],
    "page": 9,
-   "title": "부르면 몸통으로 갔다가 제자리로 돌아와요",
+   "title": "함수를 호출했을 때의 실행 순서",
    "part": "2. 정의와 호출"
   },
   {
@@ -86,30 +86,30 @@
     "lee님, 어서 오세요"
    ],
    "page": 10,
-   "title": "괄호 안에 재료 칸을 만들어요",
+   "title": "매개변수로 값 받기",
    "part": "3. 매개변수와 인자"
   },
   {
    "id": "r3c2",
    "chain": "r3",
-   "code": "def order(menu_name, qty):\n    print(f\"{menu_name} {qty}잔 주문 받았어요\")\n\norder(\"latte\", 2)\norder(\"coffee\", 1)",
+   "code": "def order(product_name, qty):\n    print(f\"{product_name} {qty}개 주문 받았어요\")\n\norder(\"pen\", 2)\norder(\"note\", 1)",
    "expect": [
-    "latte 2잔 주문 받았어요",
-    "coffee 1잔 주문 받았어요"
+    "pen 2개 주문 받았어요",
+    "note 1개 주문 받았어요"
    ],
    "page": 11,
-   "title": "재료 칸은 쉼표로 여러 개 만들어요",
+   "title": "매개변수가 여러 개면 쉼표로 나눠요",
    "part": "3. 매개변수와 인자"
   },
   {
    "id": "r3c3",
    "chain": "r3",
-   "code": "order(2, \"latte\")",
+   "code": "order(2, \"pen\")",
    "expect": [
-    "2 latte잔 주문 받았어요"
+    "2 pen개 주문 받았어요"
    ],
    "page": 12,
-   "title": "인자는 적은 순서대로 칸에 들어가요",
+   "title": "인자는 적은 순서대로 매개변수에 들어가요",
    "part": "3. 매개변수와 인자"
   },
   {
@@ -121,7 +121,7 @@
     "14500"
    ],
    "page": 13,
-   "title": "return은 결과를 부른 자리로 돌려줘요",
+   "title": "return으로 결과 반환하기",
    "part": "4. return"
   },
   {
@@ -133,7 +133,7 @@
     "a: None"
    ],
    "page": 14,
-   "title": "print는 화면에 찍기만, return은 값을 돌려줘요",
+   "title": "print는 화면에 출력하고, return은 값을 반환해요",
    "part": "4. return"
   },
   {
@@ -145,7 +145,7 @@
     "10000"
    ],
    "page": 14,
-   "title": "print는 화면에 찍기만, return은 값을 돌려줘요",
+   "title": "print는 화면에 출력하고, return은 값을 반환해요",
    "part": "4. return"
   },
   {
@@ -158,7 +158,7 @@
     "<class 'NoneType'>"
    ],
    "page": 15,
-   "title": "return이 없으면 None을 돌려줘요",
+   "title": "return이 없으면 None을 반환해요",
    "part": "4. return"
   },
   {
@@ -170,7 +170,7 @@
     "None"
    ],
    "page": 15,
-   "title": "return이 없으면 None을 돌려줘요",
+   "title": "return이 없으면 None을 반환해요",
    "part": "4. return"
   },
   {
@@ -194,7 +194,7 @@
     "16000 3"
    ],
    "page": 17,
-   "title": "쉼표로 값 여러 개를 한 번에 돌려줘요",
+   "title": "값 두 개를 한 번에 반환하기",
    "part": "4. return"
   },
   {
@@ -205,7 +205,7 @@
     "<function __main__.hello()>"
    ],
    "page": 18,
-   "title": "괄호를 빼면 실행하지 않고 함수 자체가 나와요",
+   "title": "괄호를 빼면 함수가 실행되지 않아요",
    "part": "5. 오류와 함정"
   },
   {
@@ -216,31 +216,31 @@
     "<function hello at 0x7ffa03ac94e0>"
    ],
    "page": 18,
-   "title": "괄호를 빼면 실행하지 않고 함수 자체가 나와요",
+   "title": "괄호를 빼면 함수가 실행되지 않아요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r5c3",
    "chain": "r5",
-   "code": "def order(menu_name, qty):\n    print(f\"{menu_name} {qty}잔 주문 받았어요\")\n\norder(\"latte\")",
+   "code": "def order(product_name, qty):\n    print(f\"{product_name} {qty}개 주문 받았어요\")\n\norder(\"pen\")",
    "expect": [
     "TypeError: order() missing 1 required positional argument: 'qty'"
    ],
    "err": true,
    "page": 19,
-   "title": "칸 수와 인자 수가 다르면 TypeError가 나요",
+   "title": "인자 수가 맞지 않을 때의 TypeError",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r5c4",
    "chain": "r5",
-   "code": "order(\"latte\", 2, \"L\")",
+   "code": "order(\"pen\", 2, \"red\")",
    "expect": [
     "TypeError: order() takes 2 positional arguments but 3 were given"
    ],
    "err": true,
    "page": 19,
-   "title": "칸 수와 인자 수가 다르면 TypeError가 나요",
+   "title": "인자 수가 맞지 않을 때의 TypeError",
    "part": "5. 오류와 함정"
   },
   {
@@ -264,7 +264,7 @@
    ],
    "err": true,
    "page": 21,
-   "title": "찍기만 하는 함수로 계산하면 TypeError가 나요",
+   "title": "출력만 하는 함수로 계산하면 TypeError가 나요",
    "part": "5. 오류와 함정"
   },
   {
@@ -276,7 +276,7 @@
    ],
    "err": true,
    "page": 22,
-   "title": "정의보다 먼저 부르면 NameError가 나요",
+   "title": "정의하기 전에 호출하면 NameError가 나요",
    "part": "5. 오류와 함정"
   },
   {
@@ -288,32 +288,32 @@
    ],
    "err": true,
    "page": 22,
-   "title": "정의보다 먼저 부르면 NameError가 나요",
+   "title": "정의하기 전에 호출하면 NameError가 나요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r7c1",
    "chain": "r7",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\n\ndef calc_total(cart, menu):\n    total = 0\n    for m in cart:\n        total += menu[m]\n    return total\n\ncart1 = [\"coffee\", \"cake\"]\ncart2 = [\"latte\", \"latte\", \"cake\"]\nprint(f\"합계 {calc_total(cart1, menu):,}원\")\nprint(f\"합계 {calc_total(cart2, menu):,}원\")",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\n\ndef calc_total(cart, prices):\n    total = 0\n    for name in cart:\n        total += prices[name]\n    return total\n\ncart1 = [\"note\", \"stamp\"]\ncart2 = [\"pen\", \"pen\", \"stamp\"]\nprint(f\"합계 {calc_total(cart1, prices):,}원\")\nprint(f\"합계 {calc_total(cart2, prices):,}원\")",
    "expect": [
     "합계 11,000원",
     "합계 16,500원"
    ],
    "page": 23,
-   "title": "장바구니 총액을 함수로 만들어요",
+   "title": "장바구니 총액 함수 만들기",
    "part": "6. 실습"
   },
   {
    "id": "r7c2",
    "chain": "r7",
-   "code": "def can_order(stock, name):\n    if stock[name] > 0:\n        return True\n    return False\n\nstock = {\"coffee\": 3, \"latte\": 0, \"cake\": 2}\nfor o in [\"coffee\", \"latte\", \"cake\"]:\n    if can_order(stock, o):\n        print(o, \"주문 받았어요\")\n    else:\n        print(o, \"품절이에요\")",
+   "code": "def can_order(stock, name):\n    if stock[name] > 0:\n        return True\n    return False\n\nstock = {\"note\": 3, \"pen\": 0, \"stamp\": 2}\nfor o in [\"note\", \"pen\", \"stamp\"]:\n    if can_order(stock, o):\n        print(o, \"주문 받았어요\")\n    else:\n        print(o, \"품절이에요\")",
    "expect": [
-    "coffee 주문 받았어요",
-    "latte 품절이에요",
-    "cake 주문 받았어요"
+    "note 주문 받았어요",
+    "pen 품절이에요",
+    "stamp 주문 받았어요"
    ],
    "page": 24,
-   "title": "주문할 수 있는지 True, False로 돌려줘요",
+   "title": "주문할 수 있는지 True나 False로 반환해요",
    "part": "6. 실습"
   },
   {
@@ -327,7 +327,7 @@
     "choi  59  F"
    ],
    "page": 25,
-   "title": "6강의 등급 계산을 함수로 바꿔요",
+   "title": "6강의 등급 계산을 함수로 바꾸기",
    "part": "6. 실습"
   },
   {
@@ -340,7 +340,7 @@
     "19800"
    ],
    "page": 26,
-   "title": "함수 안에서 다른 함수를 불러요",
+   "title": "함수 안에서 다른 함수를 호출해요",
    "part": "6. 실습"
   }
  ]

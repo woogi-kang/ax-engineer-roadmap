@@ -40,6 +40,18 @@ def fresh(seed=True):
             raise SystemExit(r.stderr)
 
 
+# 처음으로 돌리기 (README): after sports.sql the database numbers new rows itself
+IDENTITY = "ALTER TABLE enrollments ALTER COLUMN enrollment_id ADD GENERATED ALWAYS AS IDENTITY (START WITH 188)"
+
+
+def reset():
+    fresh()
+    r = sh(f'docker exec my-pg psql -U postgres -d shop_demo -c "{IDENTITY}"')
+    if r.returncode:
+        raise SystemExit(r.stderr)
+    return r.stdout.rstrip("\n").split("\n")
+
+
 def want(name):
     return not ONLY or name in ONLY
 
@@ -130,20 +142,52 @@ for name, src in [("hello", "hello"), ("fetchall", "fetchall"), ("fetchone", "fe
         prog(name, src)
 
 if want("enroll"):
-    fresh()
+    OUT["identity"] = [{"cmd": IDENTITY, "cwd": "~", "out": reset()}]
     psql("enroll", ["SELECT COUNT(*) FROM enrollments;"], append=False)
     prog("enroll", "enroll", append=True, reset=False)
     psql("enroll", ["SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;"])
 
 if want("rollback"):
-    fresh()
+    reset()
     prog("rollback", "rollback", reset=False)
     psql("rollback", ["SELECT COUNT(*) FROM enrollments;"])
 
 if want("dup"):
-    fresh()
+    reset()
+    # slide 21 ran before slide 30: its cancelled sign-up already used number 188
+    shutil.copy(os.path.join(SRC, "rollback.py"), os.path.join(APP, "main.py"))
+    sh("uv run main.py", cwd=APP)
     prog("dup", "dup", reset=False)
     psql("dup", ["SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;"])
+
+# two people sign up at the same moment: two psql sessions, the first one still inside BEGIN when the second inserts
+def race(name, columns, values):
+    import time
+    ins = f"INSERT INTO enrollments ({columns}) VALUES ({values}, '2026-11', '신청', 60000) RETURNING enrollment_id;"
+    sess = [subprocess.Popen("docker exec -i my-pg psql -U postgres -d shop_demo 2>&1", shell=True, stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, text=True) for _ in range(2)]
+
+    def say(i, text):
+        sess[i].stdin.write(text + "\n")
+        sess[i].stdin.flush()
+        time.sleep(1)
+    say(0, "BEGIN;")
+    say(0, ins.replace("%m", "10"))
+    say(1, ins.replace("%m", "11"))
+    say(0, "COMMIT;")
+    for i, who in enumerate(("A", "B")):
+        save(name, ins.replace("%m", str(10 + i)), who, sess[i].communicate()[0].rstrip("\n").split("\n"), append=i > 0)
+    psql(name, ["SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 3;"])
+
+
+if want("race-max"):
+    fresh()
+    race("race-max", "enrollment_id, member_id, course_id, enroll_month, status, pay_amount",
+         "(SELECT MAX(enrollment_id) + 1 FROM enrollments), %m, 5")
+
+if want("race-identity"):
+    reset()
+    race("race-identity", "member_id, course_id, enroll_month, status, pay_amount", "%m, 5")
 
 if want("nocommit"):
     fresh()

@@ -1,0 +1,28 @@
+<section id="three" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">4. 응답을 감싸는 세 가지 방법</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">같은 내용을 세 가지 모양으로 보낼 수 있어요</h2>
+<p style="position:absolute;left:470px;top:200px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.4;color:#4A5262">상품 하나</p>
+<p style="position:absolute;left:1160px;top:200px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.4;color:#4A5262">주문 목록</p>
+<div style="position:absolute;left:96px;top:248px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:276px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#2459C9">감싸지 않기</p>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:330px;width:340px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:25px;font-weight:400;line-height:1.4;color:#4A5262">주소마다 데이터를 그대로 보내요</p>
+<p data-build-in="rise order 1" style="position:absolute;left:470px;top:276px;width:664px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:1.5;color:#1D2330;white-space:pre">{"id": 1, "name": "스프링노트"}</p>
+<p data-build-in="rise order 1" style="position:absolute;left:1160px;top:276px;width:664px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:1.5;color:#1D2330;white-space:pre">[{"id": 20}, {"id": 19}]</p>
+<div style="position:absolute;left:96px;top:454px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:482px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#1F8A4C">목록만 객체로</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:536px;width:340px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:25px;font-weight:400;line-height:1.4;color:#4A5262">하나는 그대로, 목록에는 페이지 정보를 붙여요</p>
+<p data-build-in="rise order 2" style="position:absolute;left:470px;top:482px;width:664px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:1.5;color:#1D2330;white-space:pre">{"id": 1, "name": "스프링노트"}</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1160px;top:482px;width:664px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:1.5;color:#1D2330;white-space:pre">{"items": [{"id": 20}, {"id": 19}],
+ "nextBefore": 19}</p>
+<div style="position:absolute;left:96px;top:660px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:688px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.4;color:#5A3BB8">모두 감싸기</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:742px;width:340px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:25px;font-weight:400;line-height:1.4;color:#4A5262">모든 응답의 바깥 모양이 같아요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:470px;top:688px;width:664px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:1.5;color:#1D2330;white-space:pre">{"success": true,
+ "data": {"id": 1, "name": "스프링노트"},
+ "error": null}</p>
+<p data-build-in="rise order 3" style="position:absolute;left:1160px;top:688px;width:664px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:1.5;color:#1D2330;white-space:pre">{"success": true,
+ "data": {"items": […], "nextBefore": 19},
+ "error": null}</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:890px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">성공 여부를 상태 코드로 볼지, 본문의 success로 볼지가 가장 큰 차이예요.</p>
+<aside>응답의 바깥 모양을 정하는 방법은 크게 세 가지예요. 첫 번째는 데이터를 그대로 보내는 방법으로, 지금까지 쓴 방식이에요. 두 번째는 상품 하나는 그대로 보내고 목록만 객체에 넣는 방법이에요. 2파트에서 주문 목록을 이렇게 바꿨어요. 세 번째는 모든 응답을 success, data, error 같은 필드로 감싸는 방법이고, 국내 회사의 API와 사내 규칙에서 자주 볼 수 있어요. 하나로 정해진 정답은 없어서, 세 번째 방법도 직접 만들어 보고 비교해요. 슬라이드의 응답은 필드를 줄여서 옮겼어요.</aside>
+</section>

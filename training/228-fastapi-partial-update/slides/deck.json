@@ -1,0 +1,89 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T02:00:00Z"
+  },
+  "lists": "js",
+  "title": "보낸 필드만 고치기",
+  "order": [
+    "cover",
+    "toc",
+    "put",
+    "order_pen",
+    "whole",
+    "model",
+    "plain",
+    "options",
+    "unset",
+    "patch",
+    "sql",
+    "three",
+    "none",
+    "null500",
+    "missing",
+    "after",
+    "jsonmode",
+    "sale",
+    "minus",
+    "check",
+    "which",
+    "leak",
+    "copies",
+    "trycopy",
+    "deep",
+    "time",
+    "nested",
+    "nestfix",
+    "ways",
+    "traps",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "PUT으로 가격만 고치기",
+      "start": "put"
+    },
+    "p2": {
+      "description": "보낸 값만 저장하기",
+      "start": "model"
+    },
+    "p3": {
+      "description": "null과 빠진 값 구분하기",
+      "start": "three"
+    },
+    "p4": {
+      "description": "model_copy로 고친 사본 만들기",
+      "start": "sale"
+    },
+    "p5": {
+      "description": "얕은 복사와 깊은 복사",
+      "start": "leak"
+    },
+    "p6": {
+      "description": "실무에서 고르는 기준",
+      "start": "ways"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

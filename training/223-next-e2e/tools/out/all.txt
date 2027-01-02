@@ -1,0 +1,10 @@
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/order.spec.ts:8:1 › 품절인 라떼에는 담는 버튼이 없어요 (735ms)
+  ✓  2 e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (1.0s)
+  ✓  3 e2e/order.spec.ts:32:1 › 이름을 비우면 주문이 저장되지 않아요 (569ms)
+  ✓  4 e2e/order.spec.ts:43:1 › 사장님이 완료로 바꾸면 손님 화면도 바뀌어요 (5.6s)
+
+  4 passed (9.5s)
+
+[exit 0]

@@ -1,0 +1,5 @@
+$ aws secretsmanager get-secret-value --secret-id club/db-password --query SecretString --output text
+cafe1234
+$ aws s3 ls s3://club-files
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied

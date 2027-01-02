@@ -6,6 +6,7 @@ next-env.d.ts
 # 빌드할 때 레포에서 복사해 오는 파일
 public/decks/
 public/updates/
+public/blog/
 public/projects/
 public/design/
 public/img/
@@ -14,3 +15,5 @@ public/practice/
 .pyodide-packages/
 __pycache__/
 .venv/
+# flow-preview.mjs가 만드는 확인용 화면
+design-review/flow-preview.html

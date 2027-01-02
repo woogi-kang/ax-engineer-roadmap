@@ -1,0 +1,269 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "206-fastapi-realtime/tools/practice.py. 출력은 tools/demo.py가 Linux에서 FastAPI 서버에 실제로 요청을 보내 받은 결과예요. 토큰은 고객_토큰으로 바꿔 적었어요.",
+ "cells": [
+  {
+   "id": "still",
+   "page": 3,
+   "part": "새로고침해야 보이는 주문",
+   "title": "주문하기 전과 후에 주문 목록 요청하기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "[]"
+     ],
+     "cwd": "~/shop-api",
+     "note": "주문이 들어오기 전이라 비어 있어요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "고객이 주문했어요. 출고 화면에는 아직 나오지 않아요."
+    },
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "[{\"id\":1,\"productId\":1,\"qty\":2,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/shop-api",
+     "note": "다시 요청하면 1번 주문이 나와요."
+    }
+   ]
+  },
+  {
+   "id": "tick",
+   "page": 6,
+   "part": "SSE로 새 주문 보내기",
+   "title": "1초마다 숫자 하나씩 받기",
+   "steps": [
+    {
+     "cmd": "curl -N localhost:8000/tick",
+     "out": [
+      "data: {\"number\": 1}",
+      "",
+      "data: {\"number\": 2}",
+      "",
+      "data: {\"number\": 3}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "실제로는 1초 간격으로 한 줄씩 나와요."
+    },
+    {
+     "cmd": "curl -i -N localhost:8000/tick",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 28 Dec 2026 07:18:55 GMT",
+      "server: uvicorn",
+      "content-type: text/event-stream; charset=utf-8",
+      "cache-control: no-cache",
+      "x-accel-buffering: no",
+      "transfer-encoding: chunked",
+      "",
+      "data: {\"number\": 1}",
+      "",
+      "data: {\"number\": 2}",
+      "",
+      "data: {\"number\": 3}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "content-type이 text/event-stream이에요."
+    }
+   ]
+  },
+  {
+   "id": "packing",
+   "page": 9,
+   "part": "SSE로 새 주문 보내기",
+   "title": "연결해 둔 터미널에서 새 주문 받기",
+   "steps": [
+    {
+     "cmd": "curl -N localhost:8000/packing/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "data: {\"id\": 2, \"productId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}",
+      "id: 2"
+     ],
+     "cwd": "~/shop-api",
+     "note": "연결해 둔 동안 다른 터미널에서 주문했어요. \\uc811\\uc218는 접수예요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"productId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":2,\"productId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "고객 터미널에서 이 주문을 넣었어요."
+    }
+   ]
+  },
+  {
+   "id": "patch",
+   "page": 14,
+   "part": "출고 화면 연결하기",
+   "title": "주문 상태를 바꿀 때의 200, 422, 403",
+   "steps": [
+    {
+     "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+     "out": [
+      "{\"id\":2,\"productId\":1,\"qty\":2,\"status\":\"완료\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "관리자가 완료로 바꿨어요."
+    },
+    {
+     "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"status\": \"다 됨\"}'",
+     "out": [
+      "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be '접수' or '완료'\",\"input\":\"다 됨\",\"ctx\":{\"expected\":\"'접수' or '완료'\"}}]}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "Literal에 없는 값이라 422가 와요."
+    },
+    {
+     "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+     "out": [
+      "{\"detail\":\"관리자만 할 수 있어요\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "고객이 보내면 403이 와요."
+    }
+   ]
+  },
+  {
+   "id": "resume",
+   "page": 15,
+   "part": "출고 화면 연결하기",
+   "title": "마지막 번호 다음부터 받기",
+   "steps": [
+    {
+     "cmd": "curl -N localhost:8000/packing/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "data: {\"id\": 3, \"productId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}",
+      "id: 3",
+      "",
+      "data: {\"id\": 4, \"productId\": 3, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 4",
+      "",
+      "data: {\"id\": 5, \"productId\": 4, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 5"
+     ],
+     "cwd": "~/shop-api",
+     "note": "번호를 보내지 않으면 접수된 주문이 모두 와요."
+    },
+    {
+     "cmd": "curl -N localhost:8000/packing/orders -H \"Authorization: Bearer $BOSS\" -H \"Last-Event-ID: 3\"",
+     "out": [
+      "data: {\"id\": 4, \"productId\": 3, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 4",
+      "",
+      "data: {\"id\": 5, \"productId\": 4, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 5"
+     ],
+     "cwd": "~/shop-api",
+     "note": "3번까지 받았다고 보내면 4번부터 와요."
+    }
+   ]
+  },
+  {
+   "id": "held",
+   "page": 17,
+   "part": "오래 열린 연결 관리하기",
+   "title": "화면 20개를 열었을 때의 데이터베이스 연결 수",
+   "steps": [
+    {
+     "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+     "out": [
+      "        state        | count",
+      "---------------------+-------",
+      " idle in transaction |    20",
+      "(1 row)"
+     ],
+     "cwd": "~/shop-api",
+     "note": "scope를 적기 전이에요."
+    },
+    {
+     "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+     "out": [
+      " state | count",
+      "-------+-------",
+      "(0 rows)"
+     ],
+     "cwd": "~/shop-api",
+     "note": "scope=\"function\"을 적은 뒤예요."
+    }
+   ]
+  },
+  {
+   "id": "closed",
+   "page": 27,
+   "part": "WebSocket으로 대화방 만들기",
+   "title": "다른 고객의 방과 틀린 토큰",
+   "steps": [
+    {
+     "cmd": "uv run websockets ws://localhost:8000/chat/2",
+     "out": [
+      "Connected to ws://localhost:8000/chat/2.",
+      "> 고객_토큰",
+      "Connection closed: 1008 (policy violation) 내 대화방이 아니에요."
+     ],
+     "cwd": "~/shop-api",
+     "note": "고객이 옆 번호의 방에 연결했어요."
+    },
+    {
+     "cmd": "uv run websockets ws://localhost:8000/chat/1",
+     "out": [
+      "Connected to ws://localhost:8000/chat/1.",
+      "> 틀린 토큰",
+      "Connection closed: 1008 (policy violation) 다시 로그인해 주세요."
+     ],
+     "cwd": "~/shop-api",
+     "note": "첫 메시지로 틀린 토큰을 보냈어요."
+    }
+   ]
+  },
+  {
+   "id": "inside",
+   "page": 29,
+   "part": "자주 나는 오류",
+   "title": "yield 함수 안에서 낸 401",
+   "steps": [
+    {
+     "cmd": "curl -i -N localhost:8000/packing/orders",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 28 Dec 2026 07:23:59 GMT",
+      "server: uvicorn",
+      "content-type: text/event-stream; charset=utf-8",
+      "cache-control: no-cache",
+      "x-accel-buffering: no",
+      "vary: Origin",
+      "transfer-encoding: chunked",
+      "",
+      "curl: (18) transfer closed with outstanding read data remaining"
+     ],
+     "cwd": "~/shop-api",
+     "note": "함수 안에서 401을 냈지만 200이 왔어요."
+    },
+    {
+     "cmd": "curl -i -N localhost:8000/packing/orders",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Mon, 28 Dec 2026 07:24:01 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 30",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"Not authenticated\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "Depends(get_admin)으로 확인하면 401이 와요."
+    }
+   ]
+  }
+ ]
+}

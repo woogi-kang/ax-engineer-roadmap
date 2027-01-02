@@ -62,7 +62,7 @@
       "start": "list-make"
     },
     "examples": {
-      "description": "영수증 만들기",
+      "description": "주문 내역 만들기",
       "start": "ex-line"
     },
     "trouble": {

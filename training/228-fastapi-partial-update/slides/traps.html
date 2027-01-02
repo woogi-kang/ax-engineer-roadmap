@@ -1,0 +1,21 @@
+<section id="traps" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">6. 실무에서 고르는 기준</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">자주 하는 실수와 확인 방법</h2>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:214px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:1.4;color:#A33131">1</p>
+<p data-build-in="rise order 1" style="position:absolute;left:170px;top:214px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">수정 모델에 가격 규칙을 빠뜨려요</p>
+<p data-build-in="rise order 1" style="position:absolute;left:170px;top:272px;width:1650px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:400;line-height:1.4;color:#1F8A4C">ProductIn의 gt=0을 ProductPatch에도 적고, 0원을 보내는 테스트를 둬요.</p>
+<div style="position:absolute;left:96px;top:350px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:378px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:1.4;color:#A33131">2</p>
+<p data-build-in="rise order 2" style="position:absolute;left:170px;top:378px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">보낸 필드 이름을 그대로 SQL에 넣어요</p>
+<p data-build-in="rise order 2" style="position:absolute;left:170px;top:436px;width:1650px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:400;line-height:1.4;color:#1F8A4C">SET처럼 고칠 수 있는 열을 코드에 적어 두고, 거기에 있는 것만 써요.</p>
+<div style="position:absolute;left:96px;top:514px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:542px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:1.4;color:#A33131">3</p>
+<p data-build-in="rise order 3" style="position:absolute;left:170px;top:542px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">캐시를 지우지 않아요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:170px;top:600px;width:1650px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:400;line-height:1.4;color:#1F8A4C">가격을 고친 뒤에는 상품 목록 캐시도 지워요. 여기서는 clear_products가 지워요.</p>
+<div style="position:absolute;left:96px;top:678px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:706px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:44px;font-weight:700;line-height:1.4;color:#A33131">4</p>
+<p data-build-in="rise order 4" style="position:absolute;left:170px;top:706px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">파일 맨 위에 둔 기본값을 바로 고쳐요</p>
+<p data-build-in="rise order 4" style="position:absolute;left:170px;top:764px;width:1650px;word-break:keep-all;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:400;line-height:1.4;color:#1F8A4C">BASE처럼 서버가 켜져 있는 동안 남는 값에는 append나 대입을 하지 않아요.</p>
+<div style="position:absolute;left:96px;top:842px;width:1728px;height:2px;background:#E1DED6"></div>
+<aside>실무에서 자주 보는 실수 네 가지예요. 수정 모델을 따로 만들면서 가격 규칙을 옮겨 적지 않으면, 등록할 때 막히는 0원이 수정할 때는 저장돼요. 필드 이름을 SQL에 바로 넣으면 고치면 안 되는 열까지 바뀔 수 있어요. 캐시는 17강에서 다뤘어요. 가격을 고쳤는데 목록에 예전 가격이 나오면 캐시부터 확인해요. 마지막은 알림 설정에서 본 문제예요. 파일 맨 위에 적어 둔 값은 모든 요청이 함께 써요.</aside>
+</section>

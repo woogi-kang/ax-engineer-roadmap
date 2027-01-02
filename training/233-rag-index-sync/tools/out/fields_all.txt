@@ -1,0 +1,4 @@
+$ uv run plan.py
+새것 0, 바뀐 것 2, 그대로 21, 지워진 것 0
+  바뀐 것: gift-wrap.md#1
+  바뀐 것: gift-wrap.md#2

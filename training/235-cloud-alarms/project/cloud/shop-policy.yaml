@@ -1,0 +1,15 @@
+displayName: shop-failing
+severity: CRITICAL
+combiner: OR
+conditions:
+  - displayName: 5분 동안 5xx가 5%를 넘고 요청이 100건 이상
+    conditionPrometheusQueryLanguage:
+      query: |
+        sum(rate(run_googleapis_com:request_count{monitored_resource="cloud_run_revision", service_name="shop-api", response_code_class="5xx"}[5m]))
+          / sum(rate(run_googleapis_com:request_count{monitored_resource="cloud_run_revision", service_name="shop-api"}[5m])) > 0.05
+        and sum(increase(run_googleapis_com:request_count{monitored_resource="cloud_run_revision", service_name="shop-api"}[5m])) >= 100
+      duration: 300s
+      evaluationInterval: 30s
+documentation:
+  mimeType: text/markdown
+  content: runbook.md의 "주문이 실패할 때"를 따라 하세요.

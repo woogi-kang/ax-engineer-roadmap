@@ -8,5 +8,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:243px;top:762px;width:210px;height:29px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
 <div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:896px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">next가 비어 있지 않은 대화가 아직 사장님을 기다리는 환불이에요.</p>
-<aside>배운 것을 모아 환불 승인함을 만들어요. 환불 요청 하나가 대화 하나라서 refund-1, refund-2, refund-3처럼 thread_id를 따로 줘요. ask_owner가 주문과 금액을 넘기며 멈추고, 승인이면 refund 노드가 환불을 처리해요. 실제 환불 대신 print로 대신했어요. 환불처럼 돈이 오가는 일은 5파트에서 배운 대로 interrupt() 앞이 아니라 승인 뒤 노드에 뒀어요. show_waiting은 요청마다 get_state를 불러 next가 남은 것만 대기 중으로 찍어요. 위 두 함수는 refund_start.py에, show_waiting은 refund_inbox.py에 있어요. 모델은 쓰지 않아요.</aside>
+<aside>배운 것을 모아 환불 승인함을 만들어요. 환불 요청 하나가 대화 하나라서 refund-1, refund-2, refund-3처럼 thread_id를 따로 줘요. ask_owner가 주문과 금액을 넘기며 멈추고, 승인이면 refund 노드가 환불을 처리해요. 실제 환불 대신 print로 대신했어요. 환불처럼 돈이 오가는 일은 5파트에서 배운 대로 interrupt() 앞이 아니라 승인 뒤 노드에 뒀어요. 실제 결제 서버에 보낼 때는 refund-2 같은 thread_id를 멱등 키로 함께 보내서, 이 노드가 다시 실행돼도 환불이 한 번만 되게 해요. show_waiting은 요청마다 get_state를 불러 next가 남은 것만 대기 중으로 찍어요. 위 두 함수는 refund_start.py에, show_waiting은 refund_inbox.py에 있어요. 모델은 쓰지 않아요.</aside>
 </section>

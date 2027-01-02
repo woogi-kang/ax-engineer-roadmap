@@ -1,0 +1,3 @@
+$ docker image ls cafe-api
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+cafe-api:latest   0d49de15699b        386MB         94.7MB

@@ -1,0 +1,84 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T04:00:00Z"
+  },
+  "lists": "js",
+  "title": "오류 응답의 형식",
+  "order": [
+    "cover",
+    "toc",
+    "objobj",
+    "shapes",
+    "phrase",
+    "password",
+    "body",
+    "keep",
+    "rfc",
+    "codes",
+    "shoperror",
+    "raised",
+    "handler",
+    "starlette",
+    "ours",
+    "wrong",
+    "messages",
+    "noecho",
+    "number",
+    "trace",
+    "front",
+    "after",
+    "docs",
+    "tests",
+    "traps",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "오류마다 모양이 다른 응답",
+      "start": "objobj"
+    },
+    "p2": {
+      "description": "오류 응답의 형식 정하기",
+      "start": "body"
+    },
+    "p3": {
+      "description": "오류를 한곳에서 응답으로 바꾸기",
+      "start": "shoperror"
+    },
+    "p4": {
+      "description": "422를 칸마다 한국어로 알려 주기",
+      "start": "wrong"
+    },
+    "p5": {
+      "description": "문의 번호로 기록 찾기",
+      "start": "number"
+    },
+    "p6": {
+      "description": "화면과 문서 맞추기",
+      "start": "front"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

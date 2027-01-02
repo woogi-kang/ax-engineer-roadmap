@@ -1,0 +1,195 @@
+{
+ "region": "서울 (ap-northeast-2, asia-northeast3)",
+ "currency": "USD, 세금 제외",
+ "hours": 730,
+ "checked": "2026-12-28",
+ "rows": [
+  {
+   "key": "vm",
+   "name": "작은 가상 컴퓨터",
+   "unit": "시간",
+   "aws": {
+    "name": "t3.micro",
+    "usd": 0.013,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+    "note": "가격 파일이 200MB쯤 돼요"
+   },
+   "gcp": {
+    "name": "e2-micro",
+    "usd": 0.010745715,
+    "source": "https://cloud.google.com/products/compute/pricing/general-purpose"
+   }
+  },
+  {
+   "key": "disk",
+   "name": "서버 디스크",
+   "unit": "GB·월",
+   "aws": {
+    "name": "gp3",
+    "usd": 0.0912,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+    "note": "가격 파일이 200MB쯤 돼요"
+   },
+   "gcp": {
+    "name": "Balanced PD",
+    "usd": 0.13,
+    "source": "https://cloud.google.com/compute/disks-image-pricing"
+   }
+  },
+  {
+   "key": "ip",
+   "name": "공인 IPv4 주소",
+   "unit": "시간",
+   "aws": {
+    "name": "공인 IPv4",
+    "usd": 0.005,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "외부 IPv4",
+    "usd": 0.005,
+    "source": "https://cloud.google.com/vpc/network-pricing"
+   }
+  },
+  {
+   "key": "file",
+   "name": "파일 보관",
+   "unit": "GB·월",
+   "aws": {
+    "name": "S3 Standard",
+    "usd": 0.025,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "Cloud Storage Standard",
+    "usd": 0.023,
+    "source": "https://cloud.google.com/storage/pricing"
+   }
+  },
+  {
+   "key": "db",
+   "name": "작은 PostgreSQL",
+   "unit": "시간",
+   "aws": {
+    "name": "db.t4g.micro (1GiB)",
+    "usd": 0.025,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "db-f1-micro (0.6GiB)",
+    "usd": 0.0137,
+    "source": "https://cloud.google.com/sql/pricing",
+    "note": "한 달 $10.001을 730시간으로 나눈 값이에요. 보장(SLA) 대상이 아니에요"
+   }
+  },
+  {
+   "key": "db_disk",
+   "name": "데이터베이스 디스크",
+   "unit": "GB·월",
+   "aws": {
+    "name": "RDS gp3",
+    "usd": 0.131,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "Cloud SQL SSD",
+    "usd": 0.221,
+    "source": "https://cloud.google.com/sql/pricing"
+   }
+  },
+  {
+   "key": "secret",
+   "name": "비밀 값",
+   "unit": "개·월",
+   "aws": {
+    "name": "Secrets Manager",
+    "usd": 0.4,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "Secret Manager",
+    "usd": 0.06,
+    "source": "https://cloud.google.com/secret-manager/pricing",
+    "note": "버전 6개까지 무료예요"
+   }
+  },
+  {
+   "key": "lb",
+   "name": "로드 밸런서",
+   "unit": "시간",
+   "aws": {
+    "name": "ALB",
+    "usd": 0.0225,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/ap-northeast-2/index.csv",
+    "note": "사용량(LCU) 요금은 따로예요"
+   },
+   "gcp": null
+  },
+  {
+   "key": "cpu",
+   "name": "컨테이너 CPU",
+   "unit": "vCPU·시간",
+   "aws": {
+    "name": "Fargate",
+    "usd": 0.04656,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "Cloud Run",
+    "usd": 0.12096,
+    "source": "https://cloud.google.com/run/pricing",
+    "note": "초당 $0.0000336이에요. 매달 무료 제공이 있어요"
+   }
+  },
+  {
+   "key": "mem",
+   "name": "컨테이너 메모리",
+   "unit": "GB·시간",
+   "aws": {
+    "name": "Fargate",
+    "usd": 0.00511,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-northeast-2/index.csv"
+   },
+   "gcp": {
+    "name": "Cloud Run",
+    "usd": 0.0126,
+    "source": "https://cloud.google.com/run/pricing",
+    "note": "GiB초당 $0.0000035예요. 매달 무료 제공이 있어요"
+   }
+  },
+  {
+   "key": "tok_in",
+   "name": "모델 입력",
+   "unit": "100만 토큰",
+   "aws": {
+    "name": "Bedrock Claude Sonnet 5.6",
+    "usd": 2.0,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/ap-northeast-2/index.csv",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
+   },
+   "gcp": {
+    "name": "Gemini platform Claude Sonnet 5.6",
+    "usd": 2.0,
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
+   }
+  },
+  {
+   "key": "tok_out",
+   "name": "모델 출력",
+   "unit": "100만 토큰",
+   "aws": {
+    "name": "Bedrock Claude Sonnet 5.6",
+    "usd": 10.0,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/ap-northeast-2/index.csv",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
+   },
+   "gcp": {
+    "name": "Gemini platform Claude Sonnet 5.6",
+    "usd": 10.0,
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
+   }
+  }
+ ]
+}

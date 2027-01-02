@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.html) · [PDF 받기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.pdf) | [React 14강 · 로딩과 오류 상태 처리](../93-react-loading-error) | [Next.js 2강 · 설치와 프로젝트 구조](../95-nextjs-setup) |
+| [브라우저로 열기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.html) · [PDF 받기](https://axroadmap.com/decks/94-why-nextjs/why-nextjs-slides.pdf) | [React 15강 · 화면 단위 테스트](../222-react-testing) | [Next.js 2강 · 설치와 프로젝트 구조](../95-nextjs-setup) |
 
 <!-- /curriculum:top -->
 
@@ -41,13 +41,17 @@
 
 ## 핵심 개념
 
-```
-브라우저에서 그리기 (CSR, Vite 앱)
-  서버 ── 빈 HTML + JS ──▶ 브라우저: JS 받기 → 데이터 받기 → 그리기 (다 끝나야 보여요)
-
-서버에서 그리기 (SSR, Next.js 앱)
-  서버(React 실행) ── 내용이 찬 HTML ──▶ 브라우저: 바로 보여요 → JS 받기 → 버튼이 살아나요
-                                                         (하이드레이션)
+```mermaid
+flowchart TB
+    subgraph CSR["브라우저에서 그리기 (CSR, Vite 앱)"]
+        direction LR
+        A["서버가 보낸<br/>빈 HTML + JS"] --> B["JS 받기"] --> C["데이터 받기"] --> D["그리기<br/>다 끝나야 보여요"]:::hot
+    end
+    subgraph SSR["서버에서 그리기 (SSR, Next.js 앱)"]
+        direction LR
+        E["서버에서<br/>React 실행"] --> F["내용이 찬 HTML<br/>바로 보여요"]:::hot --> G["JS 받기"] --> H["버튼이 살아나요<br/>(하이드레이션)"]
+    end
+    CSR ~~~ SSR
 ```
 
 - 라이브러리는 내가 불러 쓰는 도구예요. my-cafe의 `main.tsx`가 `createRoot(...).render(<App />)`로 React를 불렀어요.
@@ -149,6 +153,6 @@ node ../tools/export.js slides why-nextjs-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: React 14강 · 로딩과 오류 상태 처리](../93-react-loading-error) · [커리큘럼](../README.md) · [다음: Next.js 2강 · 설치와 프로젝트 구조 →](../95-nextjs-setup)
+[← 이전: React 15강 · 화면 단위 테스트](../222-react-testing) · [커리큘럼](../README.md) · [다음: Next.js 2강 · 설치와 프로젝트 구조 →](../95-nextjs-setup)
 
 <!-- /curriculum:nav -->

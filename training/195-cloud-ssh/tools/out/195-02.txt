@@ -1,0 +1,4 @@
+-rw------- 1 kim staff 387 Dec 28 04:19 /Users/kim/.ssh/club-key
+-rw-r--r-- 1 kim staff  86 Dec 28 04:19 /Users/kim/.ssh/club-key.pub
+
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC44h/oNtk3Z2S6G4LsQOenGnaLaDhn5xJD1X2UgFWJe club

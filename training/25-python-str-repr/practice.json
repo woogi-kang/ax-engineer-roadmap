@@ -6,83 +6,83 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "print(3)\nprint(\"팥\")\nprint([1, 2])",
+   "code": "print(3)\nprint(\"연필\")\nprint([1, 2])",
    "expect": [
     "3",
-    "팥",
+    "연필",
     "[1, 2]"
    ],
    "page": 4,
-   "title": "숫자와 리스트는 잘 보이는데, 붕어빵은 안 보여요",
+   "title": "값이 보이는 숫자와 리스트, 주소만 나오는 상품 객체",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(a)\nprint([a, b])",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(a)\nprint([a, b])",
    "expect": [
-    "<__main__.Bread object at 0x7f32d56002f0>",
-    "[<__main__.Bread object at 0x7f32d56002f0>, <__main__.Bread object at 0x7f32e40fb750>]"
+    "<__main__.Product object at 0x7f32d56002f0>",
+    "[<__main__.Product object at 0x7f32d56002f0>, <__main__.Product object at 0x7f32e40fb750>]"
    ],
    "page": 4,
-   "title": "숫자와 리스트는 잘 보이는데, 붕어빵은 안 보여요",
+   "title": "값이 보이는 숫자와 리스트, 주소만 나오는 상품 객체",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r1c3",
    "chain": "r1",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return \"붕어빵이에요\"\n\na = Bread(\"팥\", 1000)\nprint(a)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return \"상품이에요\"\n\na = Product(\"연필\", 1000)\nprint(a)",
    "expect": [
-    "붕어빵이에요"
+    "상품이에요"
    ],
    "page": 6,
-   "title": "가장 짧은 __str__: 글자 하나를 돌려주기",
+   "title": "가장 짧은 __str__: 문자열 하나만 반환하기",
    "part": "1. 왜 필요한가"
   },
   {
    "id": "r2c1",
    "chain": "r2",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(a)\nprint(b)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name} {self.price:,}원\"\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(a)\nprint(b)",
    "expect": [
-    "팥 붕어빵 1,000원",
-    "슈크림 붕어빵 1,200원"
+    "연필 1,000원",
+    "지우개 1,200원"
    ],
    "page": 7,
-   "title": "__str__에 self의 값을 넣어 붕어빵마다 다르게",
+   "title": "self의 속성을 넣으면 상품마다 다르게 나와요",
    "part": "2. `__str__`"
   },
   {
    "id": "r2c2",
    "chain": "r2",
-   "code": "print(str(a))\nprint(f\"주문: {a}\")\nprint(\"오늘의 빵:\", b)",
+   "code": "print(str(a))\nprint(f\"주문: {a}\")\nprint(\"오늘의 상품:\", b)",
    "expect": [
-    "팥 붕어빵 1,000원",
-    "주문: 팥 붕어빵 1,000원",
-    "오늘의 빵: 슈크림 붕어빵 1,200원"
+    "연필 1,000원",
+    "주문: 연필 1,000원",
+    "오늘의 상품: 지우개 1,200원"
    ],
    "page": 8,
-   "title": "print 말고도 글자가 필요한 곳에서 불려요",
+   "title": "__str__은 str()과 f-string에서도 호출돼요",
    "part": "2. `__str__`"
   },
   {
    "id": "r2c3",
    "chain": "r2",
-   "code": "msg = \"포장할게요: \" + str(a)\nprint(msg)\nprint(len(str(a)))",
+   "code": "msg = \"출고할 상품: \" + str(a)\nprint(msg)\nprint(len(str(a)))",
    "expect": [
-    "포장할게요: 팥 붕어빵 1,000원",
-    "12"
+    "출고할 상품: 연필 1,000원",
+    "9"
    ],
    "hidden": true
   },
   {
    "id": "r3c1",
    "chain": "r3",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\na",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name} {self.price:,}원\"\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\na",
    "expect": [
-    "<__main__.Bread at 0x7f81bf7f81a0>"
+    "<__main__.Product at 0x7f81bf7f81a0>"
    ],
    "page": 10,
-   "title": "__str__을 만들었는데도 낯선 글자가 남아요",
+   "title": "__str__을 만들었는데도 주소가 나오는 곳",
    "part": "3. `__repr__`"
   },
   {
@@ -90,46 +90,46 @@
    "chain": "r3",
    "code": "print([a, b])",
    "expect": [
-    "[<__main__.Bread object at 0x7f81bf7f81a0>, <__main__.Bread object at 0x7f81dc00b250>]"
+    "[<__main__.Product object at 0x7f81bf7f81a0>, <__main__.Product object at 0x7f81dc00b250>]"
    ],
    "page": 10,
-   "title": "__str__을 만들었는데도 낯선 글자가 남아요",
+   "title": "__str__을 만들었는데도 주소가 나오는 곳",
    "part": "3. `__repr__`"
   },
   {
    "id": "r3c3",
    "chain": "r3",
-   "code": "\"팥\"",
+   "code": "\"연필\"",
    "expect": [
-    "'팥'"
+    "'연필'"
    ],
    "page": 11,
-   "title": "이 차이는 \"팥\"에서 이미 봤어요",
+   "title": "연필과 '연필'로 보는 str과 repr의 차이",
    "part": "3. `__repr__`"
   },
   {
    "id": "r3c4",
    "chain": "r3",
-   "code": "print(\"팥\")\nprint([\"팥\", \"슈크림\"])\nprint(str(\"팥\"))\nprint(repr(\"팥\"))",
+   "code": "print(\"연필\")\nprint([\"연필\", \"지우개\"])\nprint(str(\"연필\"))\nprint(repr(\"연필\"))",
    "expect": [
-    "팥",
-    "['팥', '슈크림']",
-    "팥",
-    "'팥'"
+    "연필",
+    "['연필', '지우개']",
+    "연필",
+    "'연필'"
    ],
    "page": 11,
-   "title": "이 차이는 \"팥\"에서 이미 봤어요",
+   "title": "연필과 '연필'로 보는 str과 repr의 차이",
    "part": "3. `__repr__`"
   },
   {
    "id": "r3c5",
    "chain": "r3",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n\n    def __repr__(self):\n        return f\"Bread('{self.flavor}', {self.price})\"\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\na",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name} {self.price:,}원\"\n\n    def __repr__(self):\n        return f\"Product('{self.name}', {self.price})\"\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\na",
    "expect": [
-    "Bread('팥', 1000)"
+    "Product('연필', 1000)"
    ],
    "page": 12,
-   "title": "__repr__까지 만들면 어디서나 보여요",
+   "title": "__repr__까지 만들면 셀과 리스트에서도 값이 보여요",
    "part": "3. `__repr__`"
   },
   {
@@ -137,23 +137,23 @@
    "chain": "r3",
    "code": "print(a)\nprint([a, b])",
    "expect": [
-    "팥 붕어빵 1,000원",
-    "[Bread('팥', 1000), Bread('슈크림', 1200)]"
+    "연필 1,000원",
+    "[Product('연필', 1000), Product('지우개', 1200)]"
    ],
    "page": 12,
-   "title": "__repr__까지 만들면 어디서나 보여요",
+   "title": "__repr__까지 만들면 셀과 리스트에서도 값이 보여요",
    "part": "3. `__repr__`"
   },
   {
    "id": "r3c7",
    "chain": "r3",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __repr__(self):\n        return f\"Bread('{self.flavor}', {self.price})\"\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(a)\nprint([a, b])",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __repr__(self):\n        return f\"Product('{self.name}', {self.price})\"\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(a)\nprint([a, b])",
    "expect": [
-    "Bread('팥', 1000)",
-    "[Bread('팥', 1000), Bread('슈크림', 1200)]"
+    "Product('연필', 1000)",
+    "[Product('연필', 1000), Product('지우개', 1200)]"
    ],
    "page": 15,
-   "title": "하나만 만든다면 __repr__이에요",
+   "title": "하나만 만든다면 __repr__을 만들어요",
    "part": "3. `__repr__`"
   },
   {
@@ -167,75 +167,75 @@
     "7"
    ],
    "page": 16,
-   "title": "len과 +도 같은 원리예요",
+   "title": "len과 +에서 호출되는 메서드",
    "part": "3. `__repr__`"
   },
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n\n    def __repr__(self):\n        return f\"Bread('{self.flavor}', {self.price})\"\n\nbreads = [Bread(\"팥\", 1000), Bread(\"슈크림\", 1200), Bread(\"피자\", 1500)]\nfor b in breads:\n    print(b)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name} {self.price:,}원\"\n\n    def __repr__(self):\n        return f\"Product('{self.name}', {self.price})\"\n\nproducts = [Product(\"연필\", 1000), Product(\"지우개\", 1200), Product(\"자\", 1500)]\nfor p in products:\n    print(p)",
    "expect": [
-    "팥 붕어빵 1,000원",
-    "슈크림 붕어빵 1,200원",
-    "피자 붕어빵 1,500원"
+    "연필 1,000원",
+    "지우개 1,200원",
+    "자 1,500원"
    ],
    "page": 17,
-   "title": "붕어빵 여러 개를 리스트에 담아 하나씩 찍어요",
-   "part": "4. 붕어빵 여러 개 다루기"
+   "title": "리스트에 담은 상품을 for로 하나씩 출력해요",
+   "part": "4. 상품 여러 개 다루기"
   },
   {
    "id": "r4c2",
    "chain": "r4",
-   "code": "print([b.flavor for b in breads])\nprint(sum([b.price for b in breads]))\nprint([b for b in breads if b.price >= 1200])",
+   "code": "print([p.name for p in products])\nprint(sum([p.price for p in products]))\nprint([p for p in products if p.price >= 1200])",
    "expect": [
-    "['팥', '슈크림', '피자']",
+    "['연필', '지우개', '자']",
     "3700",
-    "[Bread('슈크림', 1200), Bread('피자', 1500)]"
+    "[Product('지우개', 1200), Product('자', 1500)]"
    ],
    "page": 18,
-   "title": "12강의 컴프리헨션으로 맛만, 가격만, 비싼 것만",
-   "part": "4. 붕어빵 여러 개 다루기"
+   "title": "컴프리헨션으로 이름, 가격, 비싼 상품만 골라내기",
+   "part": "4. 상품 여러 개 다루기"
   },
   {
    "id": "r4c3",
    "chain": "r4",
-   "code": "print(sorted(breads, key=lambda b: b.price, reverse=True))\nprint(max(breads, key=lambda b: b.price))",
+   "code": "print(sorted(products, key=lambda p: p.price, reverse=True))\nprint(max(products, key=lambda p: p.price))",
    "expect": [
-    "[Bread('피자', 1500), Bread('슈크림', 1200), Bread('팥', 1000)]",
-    "피자 붕어빵 1,500원"
+    "[Product('자', 1500), Product('지우개', 1200), Product('연필', 1000)]",
+    "자 1,500원"
    ],
    "page": 19,
-   "title": "11강의 key=lambda로 가격순 정렬과 가장 비싼 붕어빵",
-   "part": "4. 붕어빵 여러 개 다루기"
+   "title": "가격순으로 정렬하고 가장 비싼 상품 찾기",
+   "part": "4. 상품 여러 개 다루기"
   },
   {
    "id": "r4c4",
    "chain": "r4",
-   "code": "print(sorted(breads))",
+   "code": "print(sorted(products))",
    "expect": [
-    "TypeError: '<' not supported between instances of 'Bread' and 'Bread'"
+    "TypeError: '<' not supported between instances of 'Product' and 'Product'"
    ],
    "err": true,
    "page": 19,
-   "title": "11강의 key=lambda로 가격순 정렬과 가장 비싼 붕어빵",
-   "part": "4. 붕어빵 여러 개 다루기"
+   "title": "가격순으로 정렬하고 가장 비싼 상품 찾기",
+   "part": "4. 상품 여러 개 다루기"
   },
   {
    "id": "r4c5",
    "chain": "r4",
-   "code": "class Stall:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n\n    def __str__(self):\n        return f\"{self.name}: 남은 {self.stock}개, 판매 {self.sold}개\"\n\ns = Stall(\"팥\", 10)\nprint(s)\ns.sell(3)\nprint(s)",
+   "code": "class Inventory:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n\n    def __str__(self):\n        return f\"{self.name}: 남은 {self.stock}개, 판매 {self.sold}개\"\n\ns = Inventory(\"연필\", 10)\nprint(s)\ns.sell(3)\nprint(s)",
    "expect": [
-    "팥: 남은 10개, 판매 0개",
-    "팥: 남은 7개, 판매 3개"
+    "연필: 남은 10개, 판매 0개",
+    "연필: 남은 7개, 판매 3개"
    ],
    "page": 20,
-   "title": "메서드로 재고와 판매 개수를 바꿔요",
-   "part": "4. 붕어빵 여러 개 다루기"
+   "title": "판매할 때마다 재고를 줄이는 메서드",
+   "part": "4. 상품 여러 개 다루기"
   },
   {
    "id": "r4c6",
    "chain": "r4",
-   "code": "class Stall:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        if qty > self.stock:\n            return \"재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return \"판매 완료\"\n\ns = Stall(\"팥\", 5)\nprint(s.sell(3))\nprint(s.sell(4))\nprint(s.stock, s.sold)",
+   "code": "class Inventory:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        if qty > self.stock:\n            return \"재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return \"판매 완료\"\n\ns = Inventory(\"연필\", 5)\nprint(s.sell(3))\nprint(s.sell(4))\nprint(s.stock, s.sold)",
    "expect": [
     "판매 완료",
     "재고가 모자라요",
@@ -243,92 +243,92 @@
    ],
    "page": 21,
    "title": "재고가 모자라면 팔지 않게 if로 막아요",
-   "part": "4. 붕어빵 여러 개 다루기"
+   "part": "4. 상품 여러 개 다루기"
   },
   {
    "id": "r5c1",
    "chain": "r5",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        print(self.flavor, \"붕어빵\")\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(a)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        print(self.name, self.price, \"원\")\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(a)",
    "expect": [
-    "팥 붕어빵",
+    "연필 1000 원",
     "TypeError: __str__ returned non-string (type NoneType)"
    ],
    "err": true,
    "page": 22,
-   "title": "__str__ 안에서 print하면 returned non-string",
+   "title": "return 대신 print를 쓴 __str__",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r5c2",
    "chain": "r5",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return self.price\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(a)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return self.price\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(a)",
    "expect": [
     "TypeError: __str__ returned non-string (type int)"
    ],
    "err": true,
    "page": 23,
-   "title": "숫자를 돌려줘도 returned non-string",
+   "title": "숫자를 반환해도 같은 TypeError가 나요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r5c3",
    "chain": "r5",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def _str_(self):\n        return f\"{self.flavor} 붕어빵\"\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(a)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def _str_(self):\n        return f\"{self.name} {self.price:,}원\"\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(a)",
    "expect": [
-    "<__main__.Bread object at 0x7ff3ddc73770>"
+    "<__main__.Product object at 0x7ff3ddc73770>"
    ],
    "page": 24,
-   "title": "밑줄이 하나면 오류 없이 그냥 무시돼요",
+   "title": "밑줄을 하나씩만 붙이면 호출되지 않아요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r5c4",
    "chain": "r5",
-   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint(\"주문: \" + a)",
+   "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name} {self.price:,}원\"\n\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\nprint(\"주문: \" + a)",
    "expect": [
-    "TypeError: can only concatenate str (not \"Bread\") to str"
+    "TypeError: can only concatenate str (not \"Product\") to str"
    ],
    "err": true,
    "page": 25,
-   "title": "글자에 붕어빵을 바로 더하면 can only concatenate",
+   "title": "문자열에 객체를 바로 더했을 때",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "class Stall:\n    def __init__(self, flavor, price, stock):\n        self.flavor = flavor\n        self.price = price\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        if qty > self.stock:\n            return f\"{self.flavor} 재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return f\"{self.flavor} {qty}개 판매\"\n\n    def __str__(self):\n        return f\"{self.flavor}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원\"",
+   "code": "class Inventory:\n    def __init__(self, name, price, stock):\n        self.name = name\n        self.price = price\n        self.stock = stock\n        self.sold = 0\n\n    def sell(self, qty):\n        if qty > self.stock:\n            return f\"{self.name} 재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return f\"{self.name} {qty}개 판매\"\n\n    def __str__(self):\n        return f\"{self.name}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원\"",
    "expect": [],
    "page": 26,
-   "title": "붕어빵 노점의 하루 ①: 노점 틀 만들기",
+   "title": "상품 재고 관리 ①: 재고 클래스 만들기",
    "part": "6. 실습"
   },
   {
    "id": "r6c2",
    "chain": "r6",
-   "code": "pat = Stall(\"팥\", 1000, 20)\ncream = Stall(\"슈크림\", 1200, 10)\nprint(pat.sell(5))\nprint(cream.sell(12))\nprint(cream.sell(4))\nprint(pat)\nprint(cream)",
+   "code": "pencil = Inventory(\"연필\", 1000, 20)\neraser = Inventory(\"지우개\", 1200, 10)\nprint(pencil.sell(5))\nprint(eraser.sell(12))\nprint(eraser.sell(4))\nprint(pencil)\nprint(eraser)",
    "expect": [
-    "팥 5개 판매",
-    "슈크림 재고가 모자라요",
-    "슈크림 4개 판매",
-    "팥: 판매 5개, 매출 5,000원",
-    "슈크림: 판매 4개, 매출 4,800원"
+    "연필 5개 판매",
+    "지우개 재고가 모자라요",
+    "지우개 4개 판매",
+    "연필: 판매 5개, 매출 5,000원",
+    "지우개: 판매 4개, 매출 4,800원"
    ],
    "page": 27,
-   "title": "붕어빵 노점의 하루 ②: 팔고, 막고, 매출 찍기",
+   "title": "상품 재고 관리 ②: 판매하고 매출 출력하기",
    "part": "6. 실습"
   },
   {
    "id": "r6c3",
    "chain": "r6",
-   "code": "class Drink:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name:<7}{self.price:>6,}원\"\n\n    def __repr__(self):\n        return f\"Drink('{self.name}', {self.price})\"\n\nmenu = [Drink(\"latte\", 5000), Drink(\"tea\", 4000), Drink(\"coffee\", 4500)]\nfor d in sorted(menu, key=lambda d: d.price):\n    print(d)\nprint([d for d in menu if d.price < 5000])",
+   "code": "class Notebook:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name:<7}{self.price:>6,}원\"\n\n    def __repr__(self):\n        return f\"Notebook('{self.name}', {self.price})\"\n\nproducts = [Notebook(\"lined\", 5000), Notebook(\"grid\", 4000), Notebook(\"plain\", 4500)]\nfor n in sorted(products, key=lambda n: n.price):\n    print(n)\nprint([n for n in products if n.price < 5000])",
    "expect": [
-    "tea     4,000원",
-    "coffee  4,500원",
-    "latte   5,000원",
-    "[Drink('tea', 4000), Drink('coffee', 4500)]"
+    "grid    4,000원",
+    "plain   4,500원",
+    "lined   5,000원",
+    "[Notebook('grid', 4000), Notebook('plain', 4500)]"
    ],
    "page": 28,
-   "title": "카페 메뉴판: 손님용 줄 맞춤과 개발자용 확인",
+   "title": "노트 상품 목록: 고객용 출력과 개발자용 출력",
    "part": "6. 실습"
   }
  ]

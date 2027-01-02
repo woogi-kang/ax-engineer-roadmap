@@ -1,0 +1,17 @@
+/* 주문 내역 그림(직접 해 보기) */
+.receipt { margin: 0 0 22px; line-height: 1.5; }
+.item { display: flex; align-items: center; gap: var(--sp-2); height: 48px; font-family: var(--font-mono); }
+.item b { flex: 1; font-family: var(--font-sans); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.icons { display: flex; gap: var(--sp-1); flex: none; width: 92px; color: var(--ac); }
+.icons svg { width: 24px; height: 24px; flex: none; }
+.how { font-size: var(--fs-ui); color: var(--mute); }
+.price { width: 60px; font-size: var(--fs-title); font-weight: var(--fw-semibold); text-align: right; }
+.sum { display: flex; align-items: center; height: 53px; border-top: 1px solid var(--line); }
+.sum b { flex: 1; font-size: var(--fs-title); font-weight: var(--fw-bold); }
+.sum span { font-family: var(--font-mono); font-size: 22px; font-weight: var(--fw-bold); }
+.split { display: flex; gap: var(--sp-1); margin-top: var(--sp-2); }
+.split span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; border-radius: var(--r-b); background: var(--pri); color: var(--pri-ink); font-family: var(--font-mono); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.split svg { width: 18px; height: 18px; flex: none; }
+.split .rest { flex: none; width: 36px; background: var(--warn); color: var(--bg); font-weight: var(--fw-bold); }
+.names { display: flex; justify-content: space-between; margin-top: var(--sp-2); font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); }
+.names .left { font-weight: var(--fw-semibold); color: var(--warn); }

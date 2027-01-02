@@ -1,0 +1,2 @@
+$ curl localhost:8000/wrapped/products/1
+{"success":true,"data":{"id":1,"name":"스프링노트","price":4500,"soldOut":false,"memo":null},"error":null}

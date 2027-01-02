@@ -2,7 +2,7 @@ $ uv run pytest -q
 
 ==================================== ERRORS ====================================
 ________________________ ERROR collecting test_price.py ________________________
-ImportError while importing test module '/Users/haneul/cafe-report/test_price.py'.
+ImportError while importing test module '/Users/haneul/shop-report/test_price.py'.
 Hint: make sure your test modules/packages have valid Python names.
 Traceback:
 .../lib/python3.15/importlib/__init__.py:88: in import_module
@@ -10,7 +10,7 @@ Traceback:
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 test_price.py:3: in <module>
     from price import pya
-E   ImportError: cannot import name 'pya' from 'price' (/Users/haneul/cafe-report/price.py)
+E   ImportError: cannot import name 'pya' from 'price' (/Users/haneul/shop-report/price.py)
 =========================== short test summary info ============================
 ERROR test_price.py
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!

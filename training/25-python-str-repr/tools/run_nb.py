@@ -28,39 +28,39 @@ def run(cells, timeout=None):
 
 
 
-B = '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+B = '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 '''
 STR = '''
     def __str__(self):
-        return f"{self.flavor} 붕어빵 {self.price:,}원"
+        return f"{self.name} {self.price:,}원"
 '''
 REPR = '''
     def __repr__(self):
-        return f"Bread('{self.flavor}', {self.price})"
+        return f"Product('{self.name}', {self.price})"
 '''
 AB = '''
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)'''
+a = Product("연필", 1000)
+b = Product("지우개", 1200)'''
 
 print("=== 1. 왜 필요한가")
 run(['''print(3)
-print("팥")
+print("연필")
 print([1, 2])''',
      B + AB + '''
 print(a)
 print([a, b])''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+     '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def __str__(self):
-        return "붕어빵이에요"
+        return "상품이에요"
 
-a = Bread("팥", 1000)
+a = Product("연필", 1000)
 print(a)'''])
 
 print("=== 2. __str__")
@@ -69,8 +69,8 @@ print(a)
 print(b)''',
      '''print(str(a))
 print(f"주문: {a}")
-print("오늘의 빵:", b)''',
-     '''msg = "포장할게요: " + str(a)
+print("오늘의 상품:", b)''',
+     '''msg = "출고할 상품: " + str(a)
 print(msg)
 print(len(str(a)))'''])
 
@@ -78,11 +78,11 @@ print("=== 3. __repr__")
 run([B + STR + AB + '''
 a''',
      '''print([a, b])''',
-     '''"팥"''',
-     '''print("팥")
-print(["팥", "슈크림"])
-print(str("팥"))
-print(repr("팥"))''',
+     '''"연필"''',
+     '''print("연필")
+print(["연필", "지우개"])
+print(str("연필"))
+print(repr("연필"))''',
      B + STR + REPR + AB + '''
 a''',
      '''print(a)
@@ -95,18 +95,18 @@ print([1, 2, 3].__len__())
 print(3 + 4)
 print((3).__add__(4))'''])
 
-print("=== 4. 붕어빵 여러 개 다루기")
+print("=== 4. 상품 여러 개 다루기")
 run([B + STR + REPR + '''
-breads = [Bread("팥", 1000), Bread("슈크림", 1200), Bread("피자", 1500)]
-for b in breads:
-    print(b)''',
-     '''print([b.flavor for b in breads])
-print(sum([b.price for b in breads]))
-print([b for b in breads if b.price >= 1200])''',
-     '''print(sorted(breads, key=lambda b: b.price, reverse=True))
-print(max(breads, key=lambda b: b.price))''',
-     '''print(sorted(breads))''',
-     '''class Stall:
+products = [Product("연필", 1000), Product("지우개", 1200), Product("자", 1500)]
+for p in products:
+    print(p)''',
+     '''print([p.name for p in products])
+print(sum([p.price for p in products]))
+print([p for p in products if p.price >= 1200])''',
+     '''print(sorted(products, key=lambda p: p.price, reverse=True))
+print(max(products, key=lambda p: p.price))''',
+     '''print(sorted(products))''',
+     '''class Inventory:
     def __init__(self, name, stock):
         self.name = name
         self.stock = stock
@@ -119,11 +119,11 @@ print(max(breads, key=lambda b: b.price))''',
     def __str__(self):
         return f"{self.name}: 남은 {self.stock}개, 판매 {self.sold}개"
 
-s = Stall("팥", 10)
+s = Inventory("연필", 10)
 print(s)
 s.sell(3)
 print(s)''',
-     '''class Stall:
+     '''class Inventory:
     def __init__(self, name, stock):
         self.name = name
         self.stock = stock
@@ -136,7 +136,7 @@ print(s)''',
         self.sold = self.sold + qty
         return "판매 완료"
 
-s = Stall("팥", 5)
+s = Inventory("연필", 5)
 print(s.sell(3))
 print(s.sell(4))
 print(s.stock, s.sold)'''])
@@ -144,7 +144,7 @@ print(s.stock, s.sold)'''])
 print("=== 5. 오류와 함정")
 run([B + '''
     def __str__(self):
-        print(self.flavor, "붕어빵")
+        print(self.name, self.price, "원")
 ''' + AB + '''
 print(a)''',
      B + '''
@@ -154,37 +154,37 @@ print(a)''',
 print(a)''',
      B + '''
     def _str_(self):
-        return f"{self.flavor} 붕어빵"
+        return f"{self.name} {self.price:,}원"
 ''' + AB + '''
 print(a)''',
      B + STR + AB + '''
 print("주문: " + a)'''])
 
 print("=== 6. 실습")
-run(['''class Stall:
-    def __init__(self, flavor, price, stock):
-        self.flavor = flavor
+run(['''class Inventory:
+    def __init__(self, name, price, stock):
+        self.name = name
         self.price = price
         self.stock = stock
         self.sold = 0
 
     def sell(self, qty):
         if qty > self.stock:
-            return f"{self.flavor} 재고가 모자라요"
+            return f"{self.name} 재고가 모자라요"
         self.stock = self.stock - qty
         self.sold = self.sold + qty
-        return f"{self.flavor} {qty}개 판매"
+        return f"{self.name} {qty}개 판매"
 
     def __str__(self):
-        return f"{self.flavor}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"''',
-     '''pat = Stall("팥", 1000, 20)
-cream = Stall("슈크림", 1200, 10)
-print(pat.sell(5))
-print(cream.sell(12))
-print(cream.sell(4))
-print(pat)
-print(cream)''',
-     '''class Drink:
+        return f"{self.name}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"''',
+     '''pencil = Inventory("연필", 1000, 20)
+eraser = Inventory("지우개", 1200, 10)
+print(pencil.sell(5))
+print(eraser.sell(12))
+print(eraser.sell(4))
+print(pencil)
+print(eraser)''',
+     '''class Notebook:
     def __init__(self, name, price):
         self.name = name
         self.price = price
@@ -193,9 +193,9 @@ print(cream)''',
         return f"{self.name:<7}{self.price:>6,}원"
 
     def __repr__(self):
-        return f"Drink('{self.name}', {self.price})"
+        return f"Notebook('{self.name}', {self.price})"
 
-menu = [Drink("latte", 5000), Drink("tea", 4000), Drink("coffee", 4500)]
-for d in sorted(menu, key=lambda d: d.price):
-    print(d)
-print([d for d in menu if d.price < 5000])'''])
+products = [Notebook("lined", 5000), Notebook("grid", 4000), Notebook("plain", 4500)]
+for n in sorted(products, key=lambda n: n.price):
+    print(n)
+print([n for n in products if n.price < 5000])'''])

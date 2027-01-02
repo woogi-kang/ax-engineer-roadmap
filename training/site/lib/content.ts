@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseFragment, type DefaultTreeAdapterTypes } from "parse5";
 import display from "../content/course-display.json";
+import intros from "../content/course-intro.json";
 
 export const ROOT = path.resolve(process.cwd(), "..");
 export const REPO_URL = "https://github.com/woogi-kang/ax-engineer-roadmap";
@@ -28,6 +29,7 @@ type RawExtra = { dir: string; title: string; related: string[]; summary: string
 type RawUpdate = { dir: string; date: string; title: string; summary: string };
 // also: from~to 밖에 있지만 이 묶음에 들어가는 폴더 번호예요. 나중에 나뉜 강의를 앞 묶음에 넣을 때 써요
 type RawStage = { title: string; summary: string; groups: { title: string; from: string; to: string; also?: string[] }[] };
+type RawArea = { id: string; title: string; short?: string; tab?: { short: string; logo: string }; summary: string; courses: { stage: number; logo: string; short?: string; line?: string }[] };
 type RawProject = { dir: string; title: string; goal: string; level: LevelName; hours: number; review: { from: string; to: string }[] };
 type Raw = { pages: string; stages: RawStage[]; chapters: RawChapter[]; extras: RawExtra[]; projects?: RawProject[]; updates: RawUpdate[] };
 
@@ -67,10 +69,19 @@ export type Group = { title: string; from: string; to: string; chapters: Chapter
 export type Stage = {
   no: number; title: string; summary: string; groups: Group[]; from: string; to: string; range: string; count: number;
   logo: LogoKey; areaId: string; areaTitle: string;
+  /** 과목 화면 주소, "/lectures/python/" */
+  href: string;
+  /** 과목 띠와 첫 화면에 쓰는 짧은 이름 */
+  short: string;
+  /** 과목 화면 제목 아래 한 줄 */
+  line: string;
   project: { dir: string; title: string; goal: string; level: LevelName; hours: number } | null;
 };
 /** 분야. 과목 여러 개를 묶어요(개발 도구, 프로그래밍, 데이터와 AI 같은). course-display.json의 areas에 적어요. */
-export type Area = { id: string; title: string; summary: string; stages: Stage[]; count: number };
+export type Area = { id: string; title: string; short: string; summary: string;
+  /** 과목이 많은 분야는 과목 띠에서 칸 하나로 묶어요 */
+  tab: { short: string; logo: LogoKey } | null;
+  stages: Stage[]; count: number };
 export type Extra = RawExtra & { relatedChapters: ChapterRef[] };
 export type Update = RawUpdate;
 export type NewsItem = {
@@ -124,6 +135,8 @@ export function load() {
 
   const stages: Stage[] = raw.stages.map((stage, si) => {
     const s = display.stages[si] ?? stage;
+    const slug = (intros as unknown as Record<string, { slug: string } | undefined>)[stage.title]?.slug;
+    if (!slug) throw new Error(`과목 ${stage.title}: 소개가 없어요. content/course-intro.json에 한 칸 더해 주세요`);
     let seq = 0;
     const groups = s.groups.map((g) => {
       const list = chapters.filter((c) => (Number(c.no) >= Number(g.from) && Number(c.no) <= Number(g.to)) || g.also?.includes(c.no));
@@ -159,8 +172,11 @@ export function load() {
       range,
       count: groups.reduce((n, g) => n + g.chapters.length, 0),
       logo: "git" as LogoKey,
+      href: `/lectures/${slug}/`,
       areaId: "",
       areaTitle: "",
+      short: s.title,
+      line: s.summary,
       project: null,
     };
   });
@@ -168,19 +184,21 @@ export function load() {
   // 분야: 과목마다 정확히 한 분야에 들어가고, 분야를 차례로 이은 순서가 학습 순서와 같아야 해요.
   // 그래야 목록 순서와 강의 화면의 이전, 다음이 어긋나지 않아요. 새 분야(백엔드, RAG 등)는 순서에 맞는 자리에 넣어요.
   const seen: number[] = [];
-  const areas: Area[] = display.areas.map((a) => {
-    const list = a.courses.map(({ stage, logo }) => {
+  const areas: Area[] = (display.areas as RawArea[]).map((a) => {
+    const list = a.courses.map(({ stage, logo, short, line }) => {
       const s = stages[stage - 1];
       if (!s) throw new Error(`분야 ${a.id}: 없는 과목 ${stage}`);
       if (seen.includes(stage)) throw new Error(`과목 ${stage}(${s.title})이 분야 두 곳에 들어 있어요`);
       if (!(logo in LOGOS)) throw new Error(`과목 ${s.title}: 모르는 로고 ${logo}`);
       seen.push(stage);
       s.logo = logo as LogoKey;
+      s.short = short ?? s.title;
+      s.line = line ?? s.summary;
       s.areaId = a.id;
       s.areaTitle = a.title;
       return s;
     });
-    return { id: a.id, title: a.title, summary: a.summary, stages: list, count: list.reduce((n, s) => n + s.count, 0) };
+    return { id: a.id, title: a.title, short: a.short ?? a.title, summary: a.summary, tab: (a.tab as Area["tab"]) ?? null, stages: list, count: list.reduce((n, s) => n + s.count, 0) };
   });
   if (seen.length !== stages.length || seen.some((n, i) => n !== i + 1))
     throw new Error(`course-display.json의 areas가 과목 ${stages.length}개를 학습 순서대로 한 번씩 담아야 해요(지금: ${seen.join(", ")})`);
@@ -264,13 +282,6 @@ export function news(): NewsItem[] {
       })),
   ];
   return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === "update" && b.kind === "update" ? 0 : a.kind === b.kind ? b.href.localeCompare(a.href, "en", { numeric: true }) : a.kind === "update" ? -1 : 1));
-}
-
-/** 빌드한 날 기준 7일 안에 처음 올라온 챕터에 "새 챕터" 표시를 달아요. */
-export function isNew(c: Chapter, today = new Date()) {
-  if (!c.added) return false;
-  const days = (today.getTime() - new Date(c.added + "T00:00:00+09:00").getTime()) / 86400000;
-  return days >= 0 && days < 7;
 }
 
 export function deckUrl(dir: string, slides: string, extra = false) {

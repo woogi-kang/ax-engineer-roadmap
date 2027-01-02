@@ -41,10 +41,11 @@
 
 출발점은 A, B 뒤에 main에는 C, `feature/login-button`에는 D, E가 있는 모습이에요.
 
-```
-        D ── E          feature/login-button
-       /
-A ── B ── C             main
+```mermaid
+flowchart LR
+    A((A)) --- B((B))
+    B --- D((D)) --- E((E)) -.- F["feature/<br/>login-button"]
+    B --- C((C)) -.- M["main"]
 ```
 
 | 방법 | 명령 | 새로 생기는 커밋 | D, E 해시 | main 기록 |

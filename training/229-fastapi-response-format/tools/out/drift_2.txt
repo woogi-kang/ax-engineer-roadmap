@@ -1,0 +1,7 @@
+$ SELECT id FROM orders ORDER BY id DESC LIMIT 3 OFFSET 3
+ id 
+----
+ 18
+ 17
+ 16
+(3 rows)

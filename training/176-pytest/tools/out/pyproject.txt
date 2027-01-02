@@ -1,6 +1,6 @@
 $ cat pyproject.toml
 [project]
-name = "cafe-report"
+name = "shop-report"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"

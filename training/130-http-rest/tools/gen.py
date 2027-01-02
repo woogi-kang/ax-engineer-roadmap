@@ -1,10 +1,10 @@
 """Generates every slide of the deck "HTTP와 REST 기초" (2강) and slides/deck.json.
 
-Story: 92 served menus.json with `uv run python -m http.server 8000` and 99 fetched it from a Next server. That server
+Story: 92 served products.json with `uv run python -m http.server 8000` and 99 fetched it from a Next server. That server
 only hands out files: asking it to take an order (curl -X POST) gets 501 Unsupported method. Before FastAPI (106~) the
 students need words for what travels between a client and a server. The deck uses a small practice server
-(../cafe_server.py, Python standard library, port 8000) that students download with curl -O and start with
-`uv run cafe_server.py` in ~/http-lab. Part 1: why and the big picture. Part 2: reading a request and a response with curl,
+(../shop_server.py, Python standard library, port 8000) that students download with curl -O and start with
+`uv run shop_server.py` in ~/http-lab. Part 1: why and the big picture. Part 2: reading a request and a response with curl,
 -i and -v, the parts of an address. Part 3: methods on /orders (POST 201 + Location, PATCH, PUT, DELETE 204, 404, 405).
 Part 4: status codes in five groups and who fixes a 4xx or a 5xx. Part 5: headers, Content-Type and 415, the query
 string, curl --json next to the long form. Part 6: REST, nouns for addresses and methods for the work. Part 7: the same
@@ -46,8 +46,6 @@ MAG, SLATE = "#A23B72", "#3F5873"
 RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per role on every slide
 CW = "#F6F5F1"
-CURLN = " 출력은 연습 서버(cafe_server.py)를 uv 0.14.0과 Python 3.15.3으로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. Mac의 curl은 버전이 달라서 -v의 * 줄이 조금 다를 수 있어요."
-NODEN = " 출력은 Node 26.15.1에서 node main.js를 실제로 실행한 결과이고, 코드는 저장할 때 Prettier가 정리한 모양이에요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -179,7 +177,7 @@ def cterm(x, y, w, scene, i, fs=24, title="터미널 · http-lab", attrs="", tid
     return Term(x, y, w, rows, fs, title, attrs, tid)
 
 
-def sterm(x, y, w, lines, fs=22, title="서버 터미널 · uv run cafe_server.py", attrs="", tid=None):
+def sterm(x, y, w, lines, fs=22, title="서버 터미널 · uv run shop_server.py", attrs="", tid=None):
     """The server's terminal: each request shows up as one log line."""
     rows = [("log" if '" 2' in l else ("err" if re.search(r'" [45]\d\d ', l) else "out"), l) for l in lines]
     fs = fit(rows, w, fs)

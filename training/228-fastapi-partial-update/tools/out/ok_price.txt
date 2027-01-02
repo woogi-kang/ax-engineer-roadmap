@@ -1,0 +1,10 @@
+$ curl -i -X PATCH localhost:8000/products/2 -H "Authorization: Bearer $BOSS" --json '{"price": 5300}'
+HTTP/1.1 200 OK
+date: Thu, 31 Dec 2026 02:17:51 GMT
+server: uvicorn
+content-length: 78
+content-type: application/json
+x-request-id: 55fa7a9b
+vary: Origin
+
+{"id":2,"name":"볼펜","price":5300,"soldOut":true,"memo":"1월 8일 입고"}

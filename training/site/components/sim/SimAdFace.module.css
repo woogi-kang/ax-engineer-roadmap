@@ -3,14 +3,14 @@
 .jump { outline: none; scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
 
 /* 상세 페이지 */
-.sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); max-width: var(--w-text); margin-top: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line2); border-radius: var(--r-l); background: var(--card); }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); max-width: var(--w-text); margin-top: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); }
 .side blockquote { margin: var(--sp-3) 0 0; }
-.side small { display: block; font-size: var(--fs-xs); color: var(--mute); }
-.side .foot { font-size: var(--fs-xs); color: var(--mute); }
+.side small { display: block; font-size: var(--fs-sm); color: var(--mute); }
+.side .foot { font-size: var(--fs-sm); color: var(--mute); }
 .photo { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-m); }
 .art { display: block; width: 100%; max-height: 240px; }
 .look .caption, .sheet .caption { margin-top: var(--sp-1); font-size: var(--fs-ui); color: var(--sub); }
-.chip { position: absolute; right: var(--sp-2); bottom: var(--sp-2); padding: 0 var(--sp-2); border: 1px solid var(--ink); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+.chip { position: absolute; right: var(--sp-2); bottom: var(--sp-2); padding: 0 var(--sp-2); border: 1px solid var(--ink); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
 .words { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface-subtle); }
 .words p { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-snug); }
 .words .chip { position: static; display: inline-block; margin-top: var(--sp-2); }
@@ -31,10 +31,10 @@
 .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--sp-6) var(--sp-8); margin-top: var(--sp-5); }
 .half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-8); }
 .pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
-.pieces button, .tiles > * { min-width: 0; min-height: 56px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
+.pieces button, .tiles > * { min-width: 0; min-height: 56px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
 .pieces button { cursor: pointer; }
 .pieces b { display: block; font-weight: var(--fw-semibold); }
-.pieces small, .tiles small { font-size: var(--fs-xs); }
+.pieces small, .tiles small { font-size: var(--fs-sm); }
 .pieces button[aria-pressed="true"], .tiles button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 .look { display: grid; justify-items: start; gap: var(--sp-3); min-width: 0; scroll-margin: calc(var(--top-h) + var(--sp-4)) 0 var(--sp-4); }
 .look > * { width: 100%; }
@@ -43,20 +43,20 @@
 /* 넓은 화면에서는 규칙을 고르는 동안 조각 설명이 따라와요. */
 .stay { position: sticky; top: calc(var(--top-h) + 150px); }
 .record { font-size: var(--fs-ui); }
-.record b { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.record b { display: block; font-size: var(--fs-sm); color: var(--sub); }
 
 /* 규칙. 고른 칸은 색과 굵은 글자로 함께 알려요. */
 .knobs { display: grid; gap: var(--sp-5); min-width: 0; }
 .pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
 .pick legend { margin-bottom: var(--sp-2); padding: 0; font-size: var(--fs-ui); font-weight: var(--fw-bold); }
-.pick legend small { display: block; font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--sub); }
-.pick label { position: relative; display: flex; align-items: center; min-width: 0; min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); cursor: pointer; }
-.pick label:has(:checked) { border-color: var(--ac); background: var(--ac-s); font-weight: var(--fw-bold); }
+.pick legend small { display: block; font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--sub); }
+.pick label { position: relative; display: flex; align-items: center; min-width: 0; min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); cursor: pointer; }
+.pick label:has(:checked) { border-color: var(--pri); background: var(--ac-s); font-weight: var(--fw-bold); }
 .pick label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
 /* 조각 하나가 한 칸 */
-.board { position: sticky; top: var(--top-h); z-index: 2; margin-top: var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line2); background: var(--bg); }
+.board { position: sticky; top: var(--top-h); z-index: 2; margin-top: var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); background: var(--bg); }
 .board .count { margin-top: var(--sp-2); font-size: var(--fs-ui); }
 .tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-2); }
 .tiles.many { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: var(--sp-4) 0; }
@@ -96,7 +96,7 @@
   .tiles.many > * { min-height: 76px; }
   /* 규칙을 바꾸는 동안에도 여덟 조각의 결과가 보이게 작게 붙여 둬요. */
   .board .tiles { gap: var(--sp-1); }
-  .board .tiles button { min-height: 44px; padding: var(--sp-1); font-size: var(--fs-xs); }
+  .board .tiles button { min-height: 44px; padding: var(--sp-1); font-size: var(--fs-sm); }
   .board .tiles small { display: none; }
   .board .count { margin-top: var(--sp-1); font-size: var(--fs-sm); }
   .look { scroll-margin-top: 260px; }

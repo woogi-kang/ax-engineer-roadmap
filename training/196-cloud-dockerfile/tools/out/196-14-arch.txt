@@ -1,0 +1,2 @@
+$ docker image inspect cafe-api --format '{{.Os}}/{{.Architecture}}'
+linux/amd64

@@ -1,0 +1,2 @@
+$ aws sns create-topic --name shop-oncall --query TopicArn --output text
+arn:aws:sns:ap-northeast-2:123456789012:shop-oncall

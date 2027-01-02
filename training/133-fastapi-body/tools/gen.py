@@ -1,18 +1,18 @@
 """Generates every slide of the deck "POST와 Pydantic으로 주문 받기" (FastAPI 5강) and slides/deck.json.
 
-Story: 4강 ended with menus that answer GET, path and query. 2강's order request (POST /orders with a JSON body) sent to
-our server gets 404: there is no way in. Taking the order from the query (the 4강 way) works for curl with ?menuId=1&qty=2
+Story: 4강 ended with products that answer GET, path and query. 2강's order request (POST /orders with a JSON body) sent to
+our server gets 404: there is no way in. Taking the order from the query (the 4강 way) works for curl with ?productId=1&qty=2
 but the 2강 request, with the order in the body, gets 422 and the order lands in the server log. So the order goes in the
 body, and a Pydantic model (class OrderIn(BaseModel)) says what the body must look like. Part 1: why the body, the big
-picture. Part 2: BaseModel, the field names (menuId, the JSON name), @app.post with a model parameter, order.menuId, the
+picture. Part 2: BaseModel, the field names (productId, the JSON name), @app.post with a model parameter, order.productId, the
 orders list and GET /orders. Part 3: a default value, then Field(default=1, ge=1, le=10). Part 4: reading a 422. Part 5:
 /docs (a reconstruction of Swagger UI from the real openapi.json). Part 6: fetch, then path and query (4강) next to the
-body, and 1강's hand-written checks next to the model. Part 7: traps (order["menuId"] is a 500, saving wipes orders,
-menu 99 and the sold-out latte get in, 200 instead of 201). Part 8: real situations. Then trouble and recap.
+body, and 1강's hand-written checks next to the model. Part 7: traps (order["productId"] is a 500, saving wipes orders,
+product 99 and the sold-out pen get in, 200 instead of 201). Part 8: real situations. Then trouble and recap.
 
 Every terminal line is real: tools/demo.py ran uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, Pydantic 2.14.4,
 Uvicorn 0.58.0, fastapi-cli 0.0.34, curl 8.5.0 and Node v22.24.0 and saved tools/out/res.json. The date header is the
-time of that run. Paths show /Users/haneul/cafe-api.
+time of that run. Paths show /Users/haneul/shop-api.
 
 Layout rules (Stageshow, github.com/benjitaylor/skills, the same as 130's gen.py):
 1. one focal object per slide: the request, the code or the diagram; everything else is a satellite
@@ -46,10 +46,10 @@ MAG, SLATE, BRN = "#A23B72", "#3F5873", "#8B5A2B"
 RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, REQ, RESP, HDR, BODY, MDL = BL, GR, OR, TEAL, PUR, MAG, BRN   # one color per role on every slide
 SHOTS = None
-CURLN = (f" 출력은 cafe-api를 uv 0.14.0, Python {V['python']}, FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}"
-         f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul/cafe-api로 맞췄어요.")
-NODEN = (f" 출력은 Node {V['node']}에서 node main.js를 실제로 실행한 결과예요. 수업 기준은 Node 26이지만 이 출력은 22로 찍었고, fetch 결과는 같아요."
-         " 코드는 저장할 때 Prettier 3.8.1이 정리한 모양이에요.")
+CURLN = (f" 화면에 나오는 출력은 shop-api를 uv 0.14.0, Python {V['python']}, FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}"
+         f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 실행하고 curl 8.5.0으로 요청을 보낸 실제 결과예요. 경로는 /Users/haneul/shop-api로 바꿔 적었어요.")
+NODEN = (f" 출력은 Node {V['node']}에서 node main.js를 실행한 실제 결과예요. 수업에서는 Node 26을 쓰지만 fetch 결과는 같아요."
+         " 코드는 Prettier 3.8.1로 정리했어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -200,7 +200,7 @@ def drop_headers(rows):
     return [r for r in rows if r[0] != "hdr"]
 
 
-def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
+def cterm(x, y, w, scene, i, fs=24, title="터미널", attrs="", tid=None, keep=None, cmd=None, lh=1.5):
     """A terminal with one real command and its output, soft-wrapped at the window's width."""
     c, out, _ = cmdout(scene, i)
     rows = [("cmd", cmd or c)] + (kinds(out) if out else [])
@@ -209,7 +209,7 @@ def cterm(x, y, w, scene, i, fs=24, title="터미널 · 손님", attrs="", tid=N
     return Term(x, y, w, wrap(rows, w, fs), fs, title, attrs, tid, lh)
 
 
-def multi(x, y, w, items, fs=22, title="터미널 · 손님", attrs="", tid=None, lh=1.5):
+def multi(x, y, w, items, fs=22, title="터미널", attrs="", tid=None, lh=1.5):
     """One terminal with several real commands one after another. items: (scene, i) or ('blank',)."""
     rows = []
     for it in items:
@@ -372,7 +372,7 @@ def ed(x, y, w, key_or_lines, a, b=None, fs=26, attrs="", tid=None, unsaved=Fals
     """VS Code with lines a..b (1-based, inclusive) of one main.py version. Line numbers are the file's own."""
     lines = code_of(key_or_lines) if isinstance(key_or_lines, str) else key_or_lines
     b = b or len(lines)
-    return Ed(x, y, w, lines[a - 1:b], fname=fname, fs=fs, start=a, tid=tid, attrs=attrs, path="cafe-api › " + fname, lang="PY",
+    return Ed(x, y, w, lines[a - 1:b], fname=fname, fs=fs, start=a, tid=tid, attrs=attrs, path="shop-api › " + fname, lang="PY",
               unsaved=unsaved, squig=squig, h=h, min_fs=18, lh=lh)
 
 

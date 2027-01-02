@@ -1,0 +1,48 @@
+$ curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'
+{"id":5,"productId":1,"qty":1,"status":"접수"}* Host localhost:8000 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying 127.0.0.1:8000...
+* Connected to localhost (127.0.0.1) port 8227
+> POST /order HTTP/1.1
+> Host: localhost:8000
+> User-Agent: curl/8.5.0
+> Authorization: Bearer …
+> Content-Type: application/json
+> Accept: application/json
+> Content-Length: 16
+> 
+} [16 bytes data]
+< HTTP/1.1 308 Permanent Redirect
+< date: Wed, 30 Dec 2026 05:41:40 GMT
+< server: uvicorn
+< content-length: 0
+* Please rewind output before next send
+< location: /orders
+< x-request-id: 0a321220
+< vary: Origin
+< 
+* Connection #0 to host localhost left intact
+* Issue another request to this URL: 'http://localhost:8000/orders'
+* Found bundle for host: 0x563987c8d110 [serially]
+* Can not multiplex, even if we wanted to
+* Re-using existing connection with host localhost
+> POST /orders HTTP/1.1
+> Host: localhost:8000
+> User-Agent: curl/8.5.0
+> Authorization: Bearer …
+> Content-Type: application/json
+> Accept: application/json
+> Content-Length: 16
+> 
+} [16 bytes data]
+< HTTP/1.1 201 Created
+< date: Wed, 30 Dec 2026 05:41:40 GMT
+< server: uvicorn
+< content-length: 48
+< content-type: application/json
+< x-request-id: 91f2a630
+< vary: Origin
+< 
+{ [48 bytes data]
+* Connection #0 to host localhost left intact

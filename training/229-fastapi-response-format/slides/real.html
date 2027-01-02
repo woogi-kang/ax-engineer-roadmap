@@ -1,0 +1,26 @@
+<section id="real" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">4. 응답을 감싸는 세 가지 방법</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">공개 API 네 곳의 응답 모양</h2>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:218px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">Stripe</p>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:274px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.4;color:#1F8A4C">목록만 객체로</p>
+<p data-build-in="rise order 1" style="position:absolute;left:470px;top:218px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:29px;font-weight:700;line-height:1.4;color:#1D2330">{"object": "list", "data": […], "has_more": false}</p>
+<p data-build-in="rise order 1" style="position:absolute;left:470px;top:274px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:400;line-height:1.4;color:#4A5262">하나를 조회하면 감싸지 않고 바로 보내요</p>
+<div style="position:absolute;left:96px;top:342px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:380px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">카카오 로컬</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:436px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.4;color:#1F8A4C">목록만 객체로</p>
+<p data-build-in="rise order 2" style="position:absolute;left:470px;top:380px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:29px;font-weight:700;line-height:1.4;color:#1D2330">{"meta": {"total_count": 14, "is_end": true}, "documents": […]}</p>
+<p data-build-in="rise order 2" style="position:absolute;left:470px;top:436px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:400;line-height:1.4;color:#4A5262">페이지 정보는 meta에 있어요</p>
+<div style="position:absolute;left:96px;top:504px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:542px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">GitHub</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:598px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.4;color:#2459C9">감싸지 않기</p>
+<p data-build-in="rise order 3" style="position:absolute;left:470px;top:542px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:29px;font-weight:700;line-height:1.4;color:#1D2330">[…]</p>
+<p data-build-in="rise order 3" style="position:absolute;left:470px;top:598px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:400;line-height:1.4;color:#4A5262">다음 페이지 주소는 Link 헤더에 있어요</p>
+<div style="position:absolute;left:96px;top:666px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:704px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;line-height:1.4;color:#1D2330">Slack</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:760px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.4;color:#5A3BB8">모두 감싸기</p>
+<p data-build-in="rise order 4" style="position:absolute;left:470px;top:704px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:29px;font-weight:700;line-height:1.4;color:#1D2330">{"ok": false, "error": "channel_not_found"}</p>
+<p data-build-in="rise order 4" style="position:absolute;left:470px;top:760px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:400;line-height:1.4;color:#4A5262">실패해도 200인 경우가 많아서 ok를 꼭 확인해야 해요</p>
+<div style="position:absolute;left:96px;top:828px;width:1728px;height:2px;background:#E1DED6"></div>
+<p data-build-in="rise order 5" style="position:absolute;left:96px;top:880px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">큰 회사도 방식이 서로 달라요. 한 서비스 안에서는 모든 주소가 같은 규칙을 따라요.</p>
+<aside>많이 쓰는 API 네 곳의 응답을 공식 문서에서 확인했어요. 스트라이프는 목록을 data에 넣고, 뒤에 더 있는지 has_more로 알려 줘요. 결제 하나를 조회하면 감싸지 않고 바로 보내요. 카카오 로컬은 검색 결과를 documents에, 페이지 정보를 meta에 넣어요. 깃허브는 리스트를 그대로 보내고, 다음 페이지 주소를 응답 헤더에 넣어요. 슬랙은 모든 응답에 ok가 있어요. 실패해도 상태 코드가 200인 경우가 많아서, 슬랙 API를 쓸 때는 본문의 ok를 꼭 확인해야 해요. 다른 회사 API를 연결할 때는 우리 규칙과 같을 거라고 짐작하지 말고 문서부터 확인해요. 예시는 문서의 응답에서 필드를 줄여 옮겼어요.</aside>
+</section>

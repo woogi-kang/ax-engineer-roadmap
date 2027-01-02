@@ -49,16 +49,15 @@ docker exec -it vdb psql -U postgres -c "CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 ## 핵심 개념
 
-```
-평가셋 20문항 (질문, 정답 조각)
-   │
-   ├─ 찾기 재기:   search() 결과 3개 안에 정답 조각이 있나        → 3등 안에 정답 17/17
-   │
-   └─ 답하기 재기: answer()의 답을
-                   · 출처에 정답 조각이 있나                      → 출처
-                   · 없는 질문에 "없음"이라고 했나                 → 없음
-                   · 답의 내용이 모두 자료에 있나 (LLM 심판)        → 근거
-                   · 사람이 적은 짧은 정답이 답에 있나              → 정답
+```mermaid
+flowchart LR
+    E["평가셋 20문항<br/>질문, 정답 조각"]:::hot
+    E -->|"찾기 재기"| S["search() 결과 3개 안에<br/>정답 조각이 있나"] --> S1["3등 안에 정답<br/>17/17"]
+    E -->|"답하기 재기"| A["answer()의 답"]
+    A --> A1["출처<br/>정답 조각이 있나"]
+    A --> A2["없음<br/>없는 질문에<br/>#quot;없음#quot;이라고 했나"]
+    A --> A3["근거<br/>답의 내용이 모두<br/>자료에 있나 (LLM 심판)"]
+    A --> A4["정답<br/>사람이 적은 짧은 정답이<br/>답에 있나"]
 ```
 
 - **찾기와 답하기를 따로** 재요. 답이 틀렸을 때 조각을 못 찾아서인지, 찾았는데 모델이 잘못 썼는지 알아야 고칠 곳을 알아요.
@@ -66,6 +65,10 @@ docker exec -it vdb psql -U postgres -c "CREATE EXTENSION IF NOT EXISTS pg_trgm;
 - **근거**(faithfulness)는 답의 내용이 넘겨준 자료에만 기대고 있는지예요. 출처를 맞게 달아도 내용을 바꿔 말하면 근거가 없는 답이에요.
 - **정답**(correctness)은 질문에 맞는 답인지예요. 근거가 있어도 틀릴 수 있어요. 평일에 여는 시간을 물었는데 주말 시간을 말하면, 자료에 적힌 말이지만 틀린 답이에요.
 - **LLM 심판**은 근거 판정처럼 사람이 하나하나 보기 힘든 일을 모델에게 맡기는 거예요. 심판도 모델이라 틀려요. 처음에는 심판 판정을 사람이 다시 보고, 심판을 믿어도 되는지부터 확인해요.
+
+### 더 깊이 보기
+
+[평가 설계 심화](https://axroadmap.com/ax/evaluation/) 글에서는 LLM 심판의 점수를 사람의 검토와 비교하고, 운영하면서 나간 답도 일부 뽑아 채점해요.
 
 ## 실습
 
@@ -368,7 +371,6 @@ python3 ../tools/fill_llm_responses.py 151-rag-eval
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요.
 - 임베딩은 Docker Hub `ai/qwen3-embedding:0.6b-q8_0` GGUF로 만든 `qwen3-embedding:0.6b`, 저장소는 `pgvector/pgvector:pg18`(pgvector 1.0.0)이에요.
 - 평가 도구 라이브러리(Ragas 같은), 큰 모델을 심판으로 쓰기, 평가셋을 모델로 만들기, 배포 때마다 자동으로 재기는 7강에서 다루지 않아요. 자동으로 재기와 추적은 LangSmith와 LLM 운영 과목에서 다뤄요.
-- "현업에서는" 링크: /ax/evaluation
 
 슬라이드에만 쓰는 출력(손님 말투와 매뉴얼 말투로 물었을 때 정답 조각까지의 거리, 심판이 적은 판정 이유)은 `tools/gen_slides_extra.py`가 `tools/out/151-04.txt`, `151-05.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 

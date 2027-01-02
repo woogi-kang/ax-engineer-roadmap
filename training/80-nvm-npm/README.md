@@ -42,15 +42,22 @@
 
 ## 핵심 개념
 
-```
-nvm (컴퓨터에 하나)                       npm (프로젝트마다)
-~/.nvm/versions/node/                     npm 저장소 (registry.npmjs.org)
-  v18.20.8   npm 10.8.2                         │ npm install dayjs
-  v22.23.5   npm 10.9.9                         ▼
-  v26.14.0   npm 11.21.3  ◀ nvm use 26    npm-practice/
-                                            package.json        필요한 패키지 목록
-                                            package-lock.json   받은 정확한 버전
-                                            node_modules/       받은 코드 (GitHub에 안 올려요)
+```mermaid
+flowchart TB
+    subgraph N["nvm (컴퓨터에 하나) · ~/.nvm/versions/node/"]
+        direction LR
+        U["nvm use 26"] --> A["v26.14.0<br/>npm 11.21.3"]:::hot
+        U ~~~ B["v22.23.5<br/>npm 10.9.9"]
+        U ~~~ C["v18.20.8<br/>npm 10.8.2"]
+    end
+    subgraph M["npm (프로젝트마다) · npm-practice/"]
+        direction LR
+        R["npm 저장소<br/>registry.npmjs.org"] --> I["npm install dayjs"]:::hot
+        I --> D["package.json<br/>필요한 패키지 목록"]
+        I --> E["package-lock.json<br/>받은 정확한 버전"]
+        I --> F["node_modules/<br/>받은 코드<br/>(GitHub에 안 올려요)"]
+    end
+    N ~~~ M
 ```
 
 - nvm은 Node를 버전별 서랍에 나눠 두고, `nvm use`로 지금 터미널이 쓸 서랍을 골라요. npm은 Node와 같은 서랍에 들어 있어서 Node를 바꾸면 npm 버전도 같이 바뀌어요.

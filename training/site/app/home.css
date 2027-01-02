@@ -1,24 +1,63 @@
-/* 첫 화면: 머리 → 노선도 → 실무 과제 → 소식과 자료 */
-.home-head { margin-bottom: var(--sp-14); }
-.home-head h1 { font-size: var(--fs-display); max-width: 15em; letter-spacing: -.035em; }
-.home-head .lede { max-width: 34em; }
-.home-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-6); }
-.home-try { font-weight: var(--fw-semibold); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; min-height: 42px; display: inline-flex; align-items: center; }
-.home-try:hover { color: var(--ac); text-decoration-color: currentColor; }
-.home-task { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; }
-.home-task > span { color: var(--sub); font-size: var(--fs-ui); }
-.home-task:hover b { color: var(--ac); }
-.home-end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--sp-14); margin-top: var(--sp-14); }
-.home-end .sh { min-height: 28px; }
-.home-refs { list-style: none; margin: 0; padding: 0; }
-.home-refs li { border-top: 1px solid var(--line); }
-.home-refs a { display: grid; padding: 9px 0; }
-.home-refs b { font-weight: var(--fw-semibold); }
-.home-refs span { font-size: var(--fs-sm); color: var(--mute); }
-.home-refs a:hover b { color: var(--ac); }
-@media (max-width: 860px) {
-  .home-head { margin-bottom: var(--sp-10); }
-  .home-task { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-  .home-task > span { grid-row: 2; grid-column: 1; }
-  .home-end { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+/* 첫 화면: 머리와 실행 그림 → 배우는 순서 → 실무 과제 → 소식과 블로그. 절 사이는 화면 폭을 다 쓰는 회색 띠로 갈라요. */
+.main:has(.home) { padding-block: 0; }
+.home-head { display: grid; grid-template-columns: minmax(0, 452px) minmax(0, 1fr); gap: var(--sp-14); align-items: center; padding: 56px 0 64px; }
+.home-head h1 { font-size: var(--fs-display); }
+.home-head .lede { margin-top: 14px; font-size: var(--fs-h3); line-height: 1.6; }
+.home-go { display: flex; gap: var(--sp-2); margin-top: 26px; }
+.home-sec { padding-bottom: 56px; }
+.home-sec::before { content: ""; display: block; height: 12px; margin-bottom: 52px; background: var(--surface-subtle); box-shadow: 0 0 0 100vmax var(--surface-subtle); clip-path: inset(0 -100vmax); }
+.home-sec .sh { margin-bottom: 9px; }
+.home-sec .sh h2 { font-size: var(--fs-h2-home); }
+.home-sec .sh:has(+ .lr) { margin-bottom: var(--sp-6); }
+.home-work { padding-bottom: 36px; }
+.home-work .sh { margin-bottom: var(--sp-3); }
+
+.home-task { display: flex; align-items: center; height: 68px; }
+.home-task > .ib, .home-task small { display: none; }
+.home-task b { flex: none; width: 240px; font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.5; }
+.home-task .go, .home-news .go { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--subtle-ink); }
+.home-flow { display: grid; grid-template-columns: repeat(3, 266px); }
+.home-flow > span { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--sub); white-space: nowrap; }
+.home-flow svg { flex: none; width: 24px; height: 24px; color: var(--mute); stroke-width: 1.8; }
+.home-flow .home-arr { width: 28px; height: 12px; margin: 0 14px 0 auto; color: var(--node); }
+.home-flow > span:last-child { font-weight: var(--fw-semibold); color: var(--ink); }
+.home-flow > span:last-child svg { color: var(--ac); }
+
+.home-news { display: flex; align-items: center; gap: 18px; padding: 13px 0; }
+.home-news > svg.i:first-child { width: 24px; height: 24px; margin: 0 2px; color: var(--ac); stroke-width: 1.8; }
+.home-news b { flex: 1; min-width: 0; font-size: var(--fs-lede); font-weight: var(--fw-medium); line-height: 1.45; }
+.home-news time { font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; color: var(--mute); }
+.home-news .go { margin-left: 0; }
+/* 소식과 블로그는 나란히. 좁아지면 위아래로 놓고 절마다 회색 띠를 둬요 */
+.home-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; }
+.home-two .sh { align-items: center; }
+.home-two .sh a { color: var(--mute); }
+.home-two .sh a:hover { color: var(--ac); }
+.home-two .go { display: none; }
+@media (min-width: 961px) { .home-two .home-sec + .home-sec::before { visibility: hidden; } }
+@media (max-width: 960px) { .home-two { display: block; } }
+:is(.home-task, .home-news):hover b { color: var(--ac); }
+
+@media (max-width: 1180px) {
+  .home-head { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: var(--sp-5) 0 28px; }
+  .home-task { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-2); height: auto; padding: 14px 28px 14px 0; }
+  .home-task .go { position: absolute; right: 0; top: 18px; }
+  .home-flow { grid-template-columns: repeat(3, auto); column-gap: 14px; }
+  .home-flow .home-arr { margin: 0 0 0 6px; }
+}
+@media (max-width: 640px) {
+  .home-go .btn { flex: 1; }
+  .home-head .lede { font-size: var(--fs-lede); }
+  .home-sec { padding-bottom: 36px; }
+  .home-sec::before { height: 10px; margin-bottom: 28px; }
+  .home-sec .sh:has(+ .lr) { margin-bottom: var(--sp-5); }
+  .home-work { padding-bottom: 24px; }
+  .home-work .sh { margin-bottom: 10px; }
+  /* 휴대폰에서는 세 단계 대신 그림 칸과 결과만 보여요 */
+  .home-task { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 13px 0; }
+  .home-task > .ib { display: flex; }
+  .home-task b { width: auto; font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: 1.45; }
+  .home-task small { display: block; margin-top: 1px; font-size: var(--fs-ui); font-weight: var(--fw-regular); line-height: 1.5; color: var(--mute); }
+  .home-flow, .home-task .go, .home-news .go { display: none; }
+  .home-news { gap: 14px; padding: var(--sp-3) 0; }
 }

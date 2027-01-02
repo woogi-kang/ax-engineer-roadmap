@@ -1,0 +1,143 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "222-react-testing/tools/practice.py. 터미널 칸은 tools/demo.py가 my-cafe에서 Vitest 5.1.2로 실제로 돌린 출력이에요. React 칸과 자바스크립트 칸은 이 실습을 위해 줄여 쓴 코드예요.",
+ "cells": [
+  {
+   "id": "reset",
+   "page": 3,
+   "part": "1 · 눈으로만 확인하면",
+   "title": "조건 지우기 고치기",
+   "kind": "react",
+   "goal": "차를 누르고 조건 지우기를 눌러 보세요. 1개에서 그대로예요. reset 함수에 한 줄을 더해서 조건 지우기를 누르면 3개로 돌아오게 해요.",
+   "code": "import { useState } from \"react\";\n\nconst menus = [\n  { id: 1, name: \"아메리카노\", category: \"커피\" },\n  { id: 2, name: \"모카\", category: \"커피\" },\n  { id: 3, name: \"녹차\", category: \"차\" },\n];\nconst categories = [\"전체\", \"커피\", \"차\"];\n\nfunction App() {\n  const [keyword, setKeyword] = useState(\"\");\n  const [category, setCategory] = useState(\"전체\");\n\n  const shown = menus.filter(\n    (m) =>\n      m.name.includes(keyword.trim()) &&\n      (category === \"전체\" || m.category === category),\n  );\n\n  function reset() {\n    setKeyword(\"\");\n  }\n\n  return (\n    <section className=\"max-w-md flex flex-col gap-2\">\n      <input\n        className=\"rounded border border-gray-200 bg-white p-2 text-sm\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      <div className=\"flex gap-2\">\n        {categories.map((c) => (\n          <button\n            key={c}\n            className=\"rounded border border-gray-200 bg-white p-2 text-sm\"\n            onClick={() => setCategory(c)}\n          >\n            {c === category ? `[${c}]` : c}\n          </button>\n        ))}\n      </div>\n      <button\n        className=\"rounded border border-gray-200 bg-white p-2 text-sm\"\n        onClick={reset}\n      >\n        조건 지우기\n      </button>\n      <p className=\"text-sm\">{shown.length}개</p>\n      {shown.map((m) => (\n        <p key={m.id} className=\"text-sm\">\n          {m.name}\n        </p>\n      ))}\n    </section>\n  );\n}\n"
+  },
+  {
+   "id": "first",
+   "page": 10,
+   "part": "2 · 첫 테스트",
+   "title": "첫 테스트 돌리기",
+   "steps": [
+    {
+     "cmd": "npx vitest run src/components/Cart.test.tsx",
+     "out": [
+      " RUN  v5.1.2 /home/me/my-cafe",
+      "",
+      " ✓ src/components/Cart.test.tsx (1 test) 35ms",
+      "",
+      " Test Files  1 passed (1)",
+      "      Tests  1 passed (1)",
+      "   Start at  03:18:47",
+      "   Duration  756ms (environment 73%, setup 13%, transform 7%, tests 6%, import 1%, worker 1%)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "걸린 시간은 컴퓨터마다 달라요."
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "page": 11,
+   "part": "2 · 첫 테스트",
+   "title": "수량을 빼먹고 돌리기",
+   "steps": [
+    {
+     "cmd": "npx vitest run src/components/Cart.test.tsx",
+     "out": [
+      "   × 합계는 가격과 수량을 곱해 더해요 59ms",
+      "      Tests  1 failed (1)",
+      "TestingLibraryElementError: Unable to find an element with the text: 합계 14500원. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.",
+      "        10000"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "Cart.tsx에서 * c.qty를 지운 뒤예요. 긴 출력에서 볼 줄만 옮겼어요."
+    }
+   ]
+  },
+  {
+   "id": "conf",
+   "page": 12,
+   "part": "2 · 첫 테스트",
+   "title": "설정을 빠뜨리고 돌리기",
+   "steps": [
+    {
+     "cmd": "npx vitest run src/components/Cart.test.tsx",
+     "out": [
+      " FAIL  src/components/Cart.test.tsx > 합계는 가격과 수량을 곱해 더해요",
+      "ReferenceError: document is not defined"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "environment 줄을 지운 뒤예요. 긴 출력에서 볼 줄만 옮겼어요."
+    },
+    {
+     "cmd": "npx vitest run src/components/Cart.test.tsx",
+     "out": [
+      " FAIL  src/components/Cart.test.tsx > 합계는 가격과 수량을 곱해 더해요",
+      "Error: Invalid Chai property: toBeInTheDocument"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "setupFiles 줄을 지운 뒤예요. 긴 출력에서 볼 줄만 옮겼어요."
+    }
+   ]
+  },
+  {
+   "id": "caught",
+   "page": 23,
+   "part": "4 · 서버 없이 App 전체 보기",
+   "title": "조건 지우기 고장 잡기",
+   "steps": [
+    {
+     "cmd": "npx vitest run",
+     "out": [
+      " ✓ src/components/Cart.test.tsx (2 tests) 159ms",
+      " ❯ src/App.test.tsx (5 tests | 1 failed) 382ms",
+      "   × 조건 지우기를 누르면 처음 목록으로 돌아가요 66ms",
+      "      Tests  1 failed | 6 passed (7)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "setCategory(\"전체\"); 줄을 지운 뒤예요. 긴 출력에서 볼 줄만 옮겼어요."
+    }
+   ]
+  },
+  {
+   "id": "await",
+   "page": 25,
+   "part": "5 · 통과했는데 틀린 경우",
+   "title": "가짜 통과 고치기",
+   "chain": "await",
+   "kind": "js",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"녹차\"];\n\n// findBy를 흉내 낸 함수예요. 조금 기다린 뒤 찾고, 없으면 오류를 던져요.\nasync function findMenu(name) {\n  await new Promise((resolve) => setTimeout(resolve, 100));\n  if (!menus.includes(name)) {\n    throw new Error(\"Unable to find \" + name);\n  }\n  return name;\n}\n\ntry {\n  const bread = findMenu(\"붕어빵\");\n  bread.catch(() => {});\n  console.log(bread ? \"통과\" : \"실패\");\n} catch (error) {\n  console.log(error.message);\n}\n",
+   "expect": [
+    "Unable to find 붕어빵"
+   ],
+   "diff": "없는 메뉴를 찾았는데 통과라고 나와요. `findMenu` 앞에 `await`를 붙여서 못 찾았다는 메시지가 나오게 해요."
+  },
+  {
+   "id": "miss",
+   "page": 26,
+   "part": "5 · 통과했는데 틀린 경우",
+   "title": "주소를 틀리게 적고 돌리기",
+   "steps": [
+    {
+     "cmd": "npx vitest run",
+     "out": [
+      " Test Files  2 passed (2)",
+      "      Tests  7 passed (7)"
+     ],
+     "cwd": "~/my-cafe",
+     "note": "/api/menu.json으로 바꾼 뒤예요. 일곱 개가 모두 통과해서 고장을 몰라요. 긴 출력에서 볼 줄만 옮겼어요."
+    },
+    {
+     "cmd": "npx vitest run",
+     "out": [
+      "   × 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 164ms",
+      "Expected: \"/api/menus.json\"",
+      "Received: \"/api/menu.json\""
+     ],
+     "cwd": "~/my-cafe",
+     "note": "ask가 받은 주소를 확인하는 한 줄을 더한 뒤예요. 긴 출력에서 볼 줄만 옮겼어요."
+    }
+   ]
+  }
+ ]
+}

@@ -65,33 +65,33 @@ c = Cat("나비")
 c.speak()'''])
 
 print("=== 2. 클래스 변수")
-run(['''class Bread:
-    shop = "붕어빵 1호점"
+run(['''class Product:
+    shop = "우리 문구 1호점"
 
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
 print(a.shop)
 print(b.shop)
-print(Bread.shop)''',
-     '''Bread.shop = "붕어빵 2호점"
+print(Product.shop)''',
+     '''Product.shop = "우리 문구 2호점"
 print(a.shop)
 print(b.shop)''',
-     '''class Bread:
+     '''class Product:
     count = 0
 
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
-        Bread.count = Bread.count + 1
+        Product.count = Product.count + 1
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
-c = Bread("피자", 1500)
-print(Bread.count)'''])
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
+c = Product("자", 1500)
+print(Product.count)'''])
 
 print("=== 3. 상속")
 run([A,
@@ -168,84 +168,85 @@ d = Dog("초코", "푸들")''',
         self.breed = breed
 
 d = Dog("초코")''',
-     '''class Bread:
-    shop = "붕어빵 1호점"
+     '''class Product:
+    shop = "우리 문구 1호점"
 
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
-a.shop = "옆 가게"
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
+a.shop = "다른 가게"
 print(a.shop)
 print(b.shop)
-print(Bread.shop)''',
-     '''class Bread:
+print(Product.shop)''',
+     '''class Product:
     count = 0
 
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
         self.count = self.count + 1
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
 print(a.count, b.count)
-print(Bread.count)''',
+print(Product.count)''',
      '''class Dog(Anmal):
     pass'''])
 
 print("=== 6. 실습")
-run(['''class Card:
-    shop = "우리 카페"
+run(['''class Member:
+    shop = "우리 문구"
     goal = 10
 
     def __init__(self, name):
         self.name = name
-        self.stamps = 0
+        self.points = 0
 
     def add(self):
-        self.stamps = self.stamps + 1
+        self.points = self.points + 1
 
     def __str__(self):
-        left = Card.goal - self.stamps
-        return f"[{Card.shop}] {self.name}: 도장 {self.stamps}개, {left}개 남음"
+        left = Member.goal - self.points
+        return f"[{Member.shop}] {self.name}: 적립 {self.points}점, {left}점 남음"
 
-class VipCard(Card):
+class VipMember(Member):
     def add(self):
-        self.stamps = self.stamps + 2''',
-     '''kim = Card("kim")
-lee = VipCard("lee")
+        self.points = self.points + 2''',
+     '''kim = Member("kim")
+lee = VipMember("lee")
 kim.add()
 kim.add()
 lee.add()
 lee.add()
 print(kim)
 print(lee)''',
-     '''class Bread:
+     '''class Product:
     count = 0
 
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
-        Bread.count = Bread.count + 1
+        Product.count = Product.count + 1
 
     def __str__(self):
-        return f"{self.flavor} 붕어빵 {self.price:,}원"
+        return f"{self.name} {self.price:,}원"
 
-class MiniBread(Bread):
-    def __init__(self, flavor, price, qty):
-        super().__init__(flavor, price)
+class BundleProduct(Product):
+    def __init__(self, name, price, qty):
+        super().__init__(name, price)
         self.qty = qty
 
     def __str__(self):
-        return f"미니 {self.flavor} {self.qty}개 {self.price * self.qty:,}원"''',
-     '''menu = [Bread("팥", 1000), MiniBread("팥", 300, 5), Bread("슈크림", 1200), MiniBread("슈크림", 400, 5)]
-for m in menu:
-    print(m)
-print("찍은 붕어빵:", Bread.count)
-print([m.flavor for m in menu if isinstance(m, MiniBread)])'''])
+        return f"묶음 {self.name} {self.qty}개 {self.price * self.qty:,}원"''',
+     '''products = [Product("연필", 1000), BundleProduct("연필", 300, 5),
+            Product("지우개", 1200), BundleProduct("지우개", 400, 5)]
+for product in products:
+    print(product)
+print("만든 상품:", Product.count)
+print([product.name for product in products if isinstance(product, BundleProduct)])'''])
 
 print("=== 눌러 보기 (메서드 찾기 장의 출력)")
 run(['''class Animal:

@@ -1,0 +1,9 @@
+$ cat door/split.conf
+split_clients $request_id $target {
+    *    stable;
+}
+$ cat .env
+STABLE=v1
+CANARY=v2
+$ cat releases.txt
+2026-12-31 04:59:16 v2 되돌림(오류율 초과), 5% 단계, 요청 32건, 오류 3건, p95 6ms

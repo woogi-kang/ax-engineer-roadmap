@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "스프링노트", "price": 4500, "soldOut": false },
+  { "id": 2, "name": "볼펜", "price": 5000, "soldOut": true },
+  { "id": 3, "name": "필통", "price": 5500, "soldOut": false },
+  { "id": 4, "name": "가위", "price": 4800, "soldOut": false }
+]

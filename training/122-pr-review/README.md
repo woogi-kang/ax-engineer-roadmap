@@ -34,13 +34,12 @@
 
 ### 리뷰가 낀 PR의 순서
 
-```
-PR 열기(kim) → 리뷰어 지정 → 리뷰 남기기(lee)
-                                  │ Request changes
-                                  ▼
-                 다시 요청 ← 같은 이름표에 고쳐서 push(kim)
-                                  │
-승인(lee, Approve) → 합치기(kim, gh pr merge)
+```mermaid
+flowchart LR
+    O["PR 열기<br/>(kim)"] --> R["리뷰어 지정"] --> V["리뷰 남기기<br/>(lee)"]:::hot
+    V -->|"Request changes"| F["같은 이름표에<br/>고쳐서 push (kim)"]
+    F -->|"다시 요청"| V
+    V -->|"승인 (Approve)"| M["합치기 (kim)<br/>gh pr merge"]
 ```
 
 고칠 게 남아 있으면 가운데 고리를 몇 번이든 돌아요. 12강에서는 PR을 열고 바로 합치기로 갔어요.

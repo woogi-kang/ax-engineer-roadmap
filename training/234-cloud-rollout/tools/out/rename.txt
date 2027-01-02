@@ -1,0 +1,5 @@
+$ docker compose exec -T db psql -U postgres -d shop_demo -c "ALTER TABLE orders RENAME COLUMN unit_price TO paid_price"
+ALTER TABLE
+$ uv run traffic.py 50 10
+목록 250건 가운데 실패 0건
+주문 250건 가운데 실패 250건

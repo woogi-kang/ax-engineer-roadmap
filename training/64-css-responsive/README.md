@@ -43,11 +43,10 @@
 
 ## 핵심 개념
 
-```
-창 폭  0px ─────────── 600px ──────── 900px ────────▶
-       기본 규칙 (휴대폰, 카드 1칸) ─────────────────────▶
-                       @media (width >= 600px) ─────▶  카드 2칸
-                                      @media (width >= 900px) ▶  카드 3칸 + aside
+```mermaid
+flowchart LR
+    A["0px부터<br/>기본 규칙 (휴대폰)<br/>카드 1칸"] -->|"창이 넓어지면"| B["600px부터<br/>@media (width #gt;= 600px)<br/>카드 2칸"]:::hot
+    B -->|"더 넓어지면"| C["900px부터<br/>@media (width #gt;= 900px)<br/>카드 3칸 + aside"]:::hot
 ```
 
 - viewport 줄이 없으면 휴대폰은 페이지를 980px 넓이로 그린 뒤 화면에 맞게 줄여요. `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`을 넣으면 기기 폭(예: 390px) 그대로 그려요.

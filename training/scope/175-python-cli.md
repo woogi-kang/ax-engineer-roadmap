@@ -35,7 +35,7 @@
 
 ## 다음 강의로 넘기는 모양
 
-`examples/cafe-report/report.py`에서 계산 함수 `read_orders(lines)`(주문 목록과 틀린 줄 목록을 돌려줘요), `sales_by_menu(orders)`, `at_least(sales, minimum)`(경계값을 포함해요)는 파일을 열거나 화면에 찍지 않아요. 파일 열기, 찍기, 종료 코드는 모두 `main()`에 있어서 `from report import at_least`로 함수만 꺼내 쓸 수 있어요.
+`examples/shop-report/report.py`에서 계산 함수 `read_orders(lines)`(주문 목록과 틀린 줄 목록을 돌려줘요), `sales_by_product(orders)`, `at_least(sales, minimum)`(경계값을 포함해요)는 파일을 열거나 화면에 찍지 않아요. 파일 열기, 찍기, 종료 코드는 모두 `main()`에 있어서 `from report import at_least`로 함수만 꺼내 쓸 수 있어요.
 
 ## 근거
 

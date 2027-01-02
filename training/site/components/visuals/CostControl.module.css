@@ -2,7 +2,7 @@
   container-type: inline-size;
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -18,7 +18,7 @@
   display: grid;
   gap: 6px;
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 .fields label strong { color: var(--ac); }
@@ -28,14 +28,14 @@
 .fields input[type=number] {
   min-height: 40px;
   padding: 0 10px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
   color: var(--ink);
   font: inherit;
 }
 .fields input[type=number]:disabled { opacity: 0.5; }
-.slider input { accent-color: var(--ac); min-height: 40px; }
+.slider input { accent-color: var(--pri); min-height: 40px; }
 
 .switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .switch button {
@@ -43,7 +43,7 @@
   align-items: center;
   min-height: 40px;
   padding: 0 14px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
   color: var(--sub);
@@ -51,9 +51,9 @@
   font-weight: 600;
   cursor: pointer;
 }
-.switch button:hover { border-color: var(--ac); }
+.switch button:hover { border-color: var(--pri); }
 .switch button[aria-pressed=true] {
-  border-color: var(--ac);
+  border-color: var(--pri);
   background: var(--ac-s);
   color: var(--ac);
 }
@@ -61,7 +61,7 @@
 .status {
   margin-top: 14px;
   padding: 12px 14px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
 }
@@ -104,9 +104,9 @@
   width: 100%;
   border-spacing: 0;
   margin: 16px 0 4px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
-.table caption { text-align: left; color: var(--sub); font-size: 13px; padding-bottom: 6px; }
+.table caption { text-align: left; color: var(--sub); font-size: var(--fs-sm); padding-bottom: 6px; }
 .table th, .table td {
   padding: 7px 6px;
   text-align: right;
@@ -116,15 +116,15 @@
 .table tbody th { text-align: left; font-weight: 500; }
 .table .current { background: var(--ac-s); }
 
-.assumptions { margin-top: 12px; color: var(--sub); font-size: 14px; }
-.assumptions summary { cursor: pointer; font-weight: 600; }
+.assumptions { margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
+.assumptions summary { padding: 4px 0; cursor: pointer; font-weight: 600; }
 .assumptions p { margin: 8px 0 0; }
 
 @container (max-width: 34rem) {
   .fields { grid-template-columns: 1fr 1fr; }
   .slider { grid-column: 1 / -1; }
   .calc div { grid-template-columns: 1fr; gap: 0; }
-  .table { font-size: 13px; }
+  .table { font-size: var(--fs-sm); }
   .table th, .table td { padding: 6px 3px; }
 }
 

@@ -100,6 +100,11 @@ export function zip(entries) {
   return Buffer.concat([...body, central, end]);
 }
 
+/** 문제 해결 사례(cases/<이름>)의 start와 solution. 압축을 풀면 바로 실행할 수 있게 파일만 담아요. */
+export function caseZip(root, rel) {
+  return zip(filesOf(root, rel).map(({ name, exec }) => ({ name, exec, data: fs.readFileSync(path.join(root, rel, name)) })));
+}
+
 /** start와 starter는 풀면 앱 안의 경로가 바로 나오고, 나머지는 src/처럼 폴더째 나와요. */
 export function folderZip(root, rel) {
   const folder = rel.match(FOLDER)[2];

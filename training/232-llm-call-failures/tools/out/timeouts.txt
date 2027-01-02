@@ -1,0 +1,5 @@
+$ uv run try_timeout.py
+always-slow · read None초 · 전체 None초: 200, 10.2초 걸림
+always-slow · read 3초 · 전체 None초: ReadTimeout, 3.0초 걸림
+always-drip · read 3초 · 전체 None초: 200, 6.3초 걸림
+always-drip · read 3초 · 전체 4초: TimeoutError, 4.0초 걸림

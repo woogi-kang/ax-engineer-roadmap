@@ -1,0 +1,8 @@
+$ SELECT doc, no, left(content, 24) AS content FROM help_chunks WHERE doc = 'refund.md' ORDER BY no;
+    doc    | no |                  content                   
+-----------+----+--------------------------------------------
+ refund.md |  1 | 상품을 받은 날부터 14일 안에 반품을 신청
+ refund.md |  2 | 포장을 뜯은 필기구와 이름을 새긴 상품은 반
+ refund.md |  3 | 환불 금액은 반품한 상품이 물류 창고에 도착
+ refund.md |  4 | 상담은 평일 오전 9시부터 오후 6시까지 채
+(4 rows)

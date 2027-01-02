@@ -7,14 +7,14 @@ from send_order import send
 DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 
 
-# 해설 6단계에서 여기에 keep을 적어요
+# 실습 6번에서 여기에 keep을 적어요
 
 
 if __name__ == "__main__":
     with open("orders.json", encoding="utf-8") as f:
         orders = json.load(f)
     for row in orders:
-        order = {"menuId": row["menuId"], "qty": row["qty"]}
+        order = {"productId": row["productId"], "qty": row["qty"]}
         print(row["key"], order)
         status, text, tries = send(row["key"], order)
         if status != 201:

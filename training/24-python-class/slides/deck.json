@@ -47,7 +47,7 @@
       "start": "c-why"
     },
     "p2": {
-      "description": "가장 작은 틀",
+      "description": "가장 작은 클래스",
       "start": "m-empty"
     },
     "p3": {

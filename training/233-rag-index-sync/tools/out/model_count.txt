@@ -1,0 +1,6 @@
+$ SELECT model, count(*) FROM help_chunks GROUP BY model ORDER BY model;
+        model         | count 
+----------------------+-------
+ mxbai-embed-large    |    23
+ qwen3-embedding:0.6b |    23
+(2 rows)

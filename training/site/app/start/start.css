@@ -1,33 +1,41 @@
-/* 시작하기(/start/): 상황 고르기 → 고른 길 하나의 노선 */
-.st-paths { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-6) var(--sp-14); align-items: start; }
-.st-choose { display: grid; border-top: 1px solid var(--line2); }
-.st-choose button { display: grid; gap: 2px; padding: var(--sp-4) var(--sp-4) var(--sp-4) 0; border: 0; border-bottom: 1px solid var(--line2); border-left: 0 solid var(--rt-1); background: none; text-align: left; cursor: pointer; transition: border-width var(--t-fast), padding var(--t-fast); }
-.st-choose b { font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
-.st-choose span { font-size: var(--fs-ui); color: var(--mute); }
-.st-choose button:hover b { color: var(--ac); }
-.st-choose button[aria-pressed="true"] { border-left-width: 6px; padding-left: var(--sp-4); }
-.st-path { --rt: var(--rt-1); scroll-margin-top: calc(var(--top-h) + var(--sp-6)); }
-.st-path h2 { max-width: 26em; }
-.st-who { margin: var(--sp-2) 0 var(--sp-5); color: var(--sub); }
-.st-run { margin-bottom: var(--sp-5); }
-.st-run p { font-size: var(--fs-ui); color: var(--sub); }
+/* 시작하기(/start/): 왼쪽에서 상황 고르기 → 오른쪽에 첫 강의부터 첫 결과물까지 한 줄 */
+.st-paths { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-8) var(--sp-20); align-items: start; }
+.st-choose { display: grid; gap: var(--sp-2); }
+.st-choose button { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--bg); font-size: var(--fs-lede); font-weight: var(--fw-medium); text-align: left; cursor: pointer; transition: background-color var(--t-fast), border-color var(--t-fast); }
+.st-choose svg { flex: none; width: 24px; height: 24px; color: var(--mute); stroke-width: 1.8; }
+.st-choose button:hover { border-color: var(--ac); }
+.st-choose button[aria-pressed="true"] { padding: 0 17px; border: 2px solid var(--pri); background: var(--ac-s); font-weight: var(--fw-bold); }
+.st-choose [aria-pressed="true"] svg { color: var(--ac); }
+.st-also { margin-top: var(--sp-4); }
+.st-also .row { min-height: 52px; padding-block: 0; font-weight: var(--fw-medium); align-items: center; }
+.st-also .row > svg:first-child { width: 22px; height: 22px; color: var(--mute); }
+.st-also .row span { flex: 1; }
+.st-also .row:hover { color: var(--ac); }
+.st-path { min-width: 0; scroll-margin-top: calc(var(--top-h) + var(--sp-6)); }
+.st-path h2 { margin-bottom: var(--sp-5); max-width: 26em; }
+/* 순서: 동그란 칸을 세로 선으로 이어요 */
+.st-line { list-style: none; margin: 0; padding: 0; }
+.st-line li { position: relative; padding-bottom: 30px; }
+.st-line li:last-child { padding-bottom: 0; }
+.st-line li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 56px; bottom: 4px; width: 2px; background: var(--line); }
+.st-stop { display: flex; align-items: center; gap: var(--sp-4); }
+.st-dot { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 1px solid var(--line); border-radius: var(--r-full); background: var(--bg); color: var(--mute); }
+.st-dot svg { flex: none; width: 24px; height: 24px; }
+.st-tx { display: grid; min-width: 0; }
+.st-tx b { font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: 1.45; }
+.st-tx small { margin-top: 1px; font-size: var(--fs-ui); color: var(--mute); line-height: 1.5; }
+.st-tx small a:hover { color: var(--ac); }
+a.st-stop:hover b { color: var(--ac); }
+a.st-stop:hover .st-dot { border-color: var(--ac); }
+.is-end .st-dot { border: 2px solid var(--pri); background: var(--ac-s); color: var(--ac); }
+.st-go { margin-top: var(--sp-6); }
+.st-run { margin-bottom: var(--sp-6); }
+.st-run p { color: var(--sub); }
 .st-cmd { margin: var(--sp-2) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--ide-bg); color: var(--syn-fg); font-size: var(--fs-ui); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
-.st-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); }
-.st-links a, .st-also a { color: var(--ac); font-weight: var(--fw-semibold); }
-.st-links a:hover, .st-also a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.st-also { list-style: none; margin: var(--sp-14) 0 0; padding: var(--sp-5) 0 0; border-top: 1px solid var(--line2); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2) var(--sp-10); color: var(--sub); }
-@media (prefers-reduced-motion: no-preference) { .st-path:not([hidden]) { animation: st-in 180ms ease-out; } }
-@keyframes st-in { from { opacity: 0; transform: translateX(8px); } }
+@media (max-width: 1000px) { .st-paths { grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-8) var(--sp-10); } }
 @media (max-width: 860px) {
   .st-paths { grid-template-columns: minmax(0, 1fr); }
-  .st-choose { grid-template-columns: 1fr 1fr; gap: var(--sp-2); border: 0; }
-  .st-choose button { padding: var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); }
-  .st-choose button[aria-pressed="true"] { padding: calc(var(--sp-3) - 1px); border: 2px solid var(--ink); }
-  .st-choose b { font-size: var(--fs-ui); }
-  .st-choose span { font-size: var(--fs-sm); }
-  .st-also { grid-template-columns: minmax(0, 1fr); }
-  .st-det .table-wrap table { min-width: 560px; }
+  .st-choose button { font-size: var(--fs-title); }
+  .st-also .row { min-height: 49px; }
+  .st-path h2 { margin-bottom: 18px; }
 }
-
-.st-path .btn { margin-block: var(--sp-3) var(--sp-5); }
-.st-choose button[aria-pressed="true"] { background: var(--ac-s); }

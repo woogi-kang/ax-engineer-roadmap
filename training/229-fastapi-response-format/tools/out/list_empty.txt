@@ -1,0 +1,2 @@
+$ curl "localhost:8000/orders?limit=2&before=1" -H "Authorization: Bearer $TOKEN"
+[]

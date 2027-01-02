@@ -46,14 +46,21 @@ run(['age = 25\nprint(age > 20)\nprint(age < 20)\nprint(age == 25)\nprint(age !=
      'height = 130\nage = 9\nheight >= 120 and age >= 7', 'height = 110\nheight >= 120 and age >= 7',
      '2 + 3 > 4 and not False', 'age = 25\nage >= 20 and age < 30', 'is_member = true'])
 print("=== 5. 실제 상황 예제")
-run(['americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\npaid = 20000\nprint("합계:", total)\nprint("잔돈:", paid - total)',
-     'americano = 4800\ntotal = americano * 2 + latte\nprint("합계:", total)\nprint("잔돈:", paid - total)',
+run(['note = 4500\npen = 5000\ntotal = note * 2 + pen\ngift = 20000\nprint("합계:", total)\nprint("잔액:", gift - total)',
+     'note = 4800\ntotal = note * 2 + pen\nprint("합계:", total)\nprint("잔액:", gift - total)',
      'qty = "3"\ntotal = 4500 * int(qty) + 5000\npeople = 3\nprint("합계:", total)\nprint("한 사람:", total // people)\nprint("남는 돈:", total % people)',
      'qty = "3"\nprint(5000 + qty)',
-     'is_member = False\nhas_coupon = True\ntotal = 18500\nsize_up = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint("사이즈 업:", size_up)\nprint("할인:", discount)\nprint("비회원:", not is_member)'])
+     'is_member = False\nhas_coupon = True\ntotal = 18500\nfree_ship = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint("무료 배송:", free_ship)\nprint("할인:", discount)\nprint("비회원:", not is_member)'])
 print("=== 6. 실습 칸에만 있는 셀")
 run(['print(7 // 2)\nprint(-7 // 2)\nprint(7.0 // 2)'])
 run(['age = 25\nprint(age = 30)'])
 # 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
-run(['americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\nprint("합계:", total)',
-     'americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\ntotal = americano * 2 + latte\nprint("합계:", total)'])
+run(['note = 4500\npen = 5000\ntotal = note * 2 + pen\n\n# 가격이 올랐어요\nnote = 4800\nprint("합계:", total)',
+     'note = 4500\npen = 5000\ntotal = note * 2 + pen\n\n# 가격이 올랐어요\nnote = 4800\ntotal = note * 2 + pen\nprint("합계:", total)'])
+print("=== 7. 강의 글에만 있는 셀 (README, site의 PythonBasics.tsx)")
+run(['print(14000 * 1.1)\nprint(14000 * 110 // 100)'])
+run(['print(int(10500 * 0.7))\nprint(10500 * 70 // 100)'])
+run(['price = 4500\nqty = 3\nsupply = price * qty\nvat = supply * 10 // 100\ntotal = supply + vat\npeople = 4\nprint("부가세:", vat)\nprint("합계:", total)\nprint("한 사람:", total // people)\nprint("남는 돈:", total % people)'])
+run(['qty = "12"\nprint(qty * 3)'])
+run(['print(int("06236"))'])
+run(['is_member = False\nhas_coupon = True\ntotal = 18500\nprint("무료 배송:", total >= 15000 and has_coupon)\nprint("할인:", is_member or total >= 50000)'])

@@ -1,11 +1,41 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { inertBehind } from "@/lib/inert-behind";
+import { BookA, Briefcase, ChartColumn, CodeXml, FolderOpen, Hand, House, Newspaper, Search, Workflow, type LucideIcon } from "lucide-react";
 
-type Item = { t: string; s: string; h: string; k?: string };
+/** a는 제목, b는 요약에 나온 도구의 다른 이름(lib/search-alias.ts). 거기에 적힌 것처럼 찾아요 */
+type Item = { t: string; s: string; h: string; k?: string; a?: string; b?: string };
+
+/** 주소로 묶음과 아이콘을 정해요. 위에서부터 먼저 맞는 것을 써요. */
+const GROUPS: [string, string, LucideIcon][] = [
+  ["/roadmap/", "로드맵", Workflow],
+  ["/ax/projects/", "AX 실무 과제", Briefcase],
+  ["/ax/", "AX 엔지니어링", Workflow],
+  ["/tips/", "실전 심화", Hand],
+  ["/extras/", "실전 심화", Hand],
+  ["/glossary/", "용어", BookA],
+  ["/chapters/", "개발 기초", CodeXml],
+  ["/lectures/", "개발 기초", CodeXml],
+  ["/library/jobs/", "채용 현황", ChartColumn],
+  ["/library/", "사례·자료", FolderOpen],
+  ["/cases/", "사례·자료", FolderOpen],
+  ["/updates/", "소식", Newspaper],
+];
+const groupOf = (h: string): [string, LucideIcon] => {
+  const g = GROUPS.find(([p]) => h.startsWith(p));
+  return g ? [g[1], g[2]] : ["바로 가기", House];
+};
+
+/** 제목에서 찾은 말을 표시해요 */
+function Hit({ text, words }: { text: string; words: string[] }) {
+  if (!words.length) return text;
+  const parts = text.split(new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi"));
+  return parts.map((x, i) => (i % 2 ? <mark key={i}>{x}</mark> : x));
+}
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ");
+const titleOf = (x: Item) => norm(x.a ? `${x.t} ${x.a}` : x.t);
 
 /** 찾기 창. data-search가 붙은 버튼, / 키, Ctrl(⌘)+K로 열어요. 목록은 처음 열 때 /search.json에서 받아요. */
 export default function SearchDialog() {
@@ -16,6 +46,7 @@ export default function SearchDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const unlock = useRef(() => {});
   const router = useRouter();
 
   const show = useCallback((initialQuery = "") => {
@@ -63,27 +94,33 @@ export default function SearchDialog() {
     if (!open || !box) return;
     const overflow = document.body.style.overflow;
     box.showModal();
+    unlock.current = inertBehind(box);
     input.current?.focus();
     document.body.style.overflow = "hidden";
     return () => {
+      unlock.current();
       box.close();
       document.body.style.overflow = overflow;
     };
   }, [open]);
 
+  const words = useMemo(() => norm(q).trim().split(" ").filter(Boolean), [q]);
   const hits = useMemo(() => {
     if (!items) return [];
-    const words = norm(q).trim().split(" ").filter(Boolean);
-    if (!words.length) return items.filter((x) => x.s.startsWith("로드맵") || x.s.startsWith("강의")).slice(0, 12);
+    if (!words.length) return items.filter((x) => ["/start/", "/roadmap/", "/lectures/", "/ax/", "/tips/", "/cases/", "/glossary/"].includes(x.h));
     const scored: [number, Item][] = [];
     for (const x of items) {
-      const t = norm(x.t);
-      const all = t + " " + norm(x.k ?? "") + " " + norm(x.s);
+      const t = titleOf(x);
+      const all = t + " " + norm(`${x.k ?? ""} ${x.s} ${x.b ?? ""}`);
       if (!words.every((w) => all.includes(w))) continue;
       scored.push([words.every((w) => t.includes(w)) ? (t.startsWith(words[0]) ? 0 : 1) : 2, x]);
     }
-    return scored.sort((a, b) => a[0] - b[0]).slice(0, 40).map((x) => x[1]);
-  }, [items, q]);
+    const top = scored.sort((a, b) => a[0] - b[0]).slice(0, 40).map((x) => x[1]);
+    // 제목에 있는 것은 같은 묶음끼리 모으고, 글 안에만 있는 것은 맨 끝에 한데 둬요
+    const inTitle = top.filter((x) => words.every((w) => titleOf(x).includes(w)));
+    const order = [...new Set(inTitle.map((x) => groupOf(x.h)[0]))];
+    return [...order.flatMap((g) => inTitle.filter((x) => groupOf(x.h)[0] === g)), ...top.filter((x) => !inTitle.includes(x))];
+  }, [items, words]);
 
   useEffect(() => {
     list.current?.querySelector(".on")?.scrollIntoView({ block: "nearest" });
@@ -91,10 +128,11 @@ export default function SearchDialog() {
 
   if (!open) return null;
   const dismiss = () => {
+    unlock.current(); // 먼저 풀어야 열기 전에 있던 단추로 초점이 돌아가요
     dialog.current?.close();
     setOpen(false);
     if (document.activeElement === document.body)
-      document.querySelector<HTMLButtonElement>("[data-search]")?.focus({ preventScroll: true });
+      [...document.querySelectorAll<HTMLElement>("[data-search]")].find((x) => x.offsetParent || x.getClientRects().length)?.focus({ preventScroll: true });
   };
   const go = (h: string) => {
     setOpen(false);
@@ -139,25 +177,36 @@ export default function SearchDialog() {
         <div className="dlg-list" id="dlg-list" ref={list} role="listbox">
           {!items && <p className="dlg-empty">목록을 불러오고 있어요</p>}
           {items && !hits.length && <p className="dlg-empty">찾는 내용이 없어요. 다른 말로 찾아 보세요.</p>}
-          {!q && items && <p className="dlg-group">자주 찾는 곳</p>}
-          {hits.map((x, j) => (
-            <a
-              key={x.h + j}
-              href={x.h}
-              role="option"
-              aria-selected={j === on}
-              className={j === on ? "dlg-item on" : "dlg-item"}
-              onMouseEnter={() => setOn(j)}
-              onClick={(e) => {
-                e.preventDefault();
-                go(x.h);
-              }}
-            >
-              <b>{x.t}</b>
-              <small>{x.s}</small>
-            </a>
-          ))}
+          {hits.map((x, j) => {
+            const [group, Icon] = groupOf(x.h);
+            const headOf = (y: Item) => (!words.length ? "자주 찾는 곳" : words.every((w) => titleOf(y).includes(w)) ? groupOf(y.h)[0] : "글 안에 나와요");
+            const head = j === 0 || headOf(hits[j - 1]) !== headOf(x) ? headOf(x) : "";
+            return (
+              <Fragment key={x.h + j}>
+                {head && <p className="dlg-group">{head}</p>}
+                <a
+                  href={x.h}
+                  role="option"
+                  aria-selected={j === on}
+                  className={j === on ? "dlg-item on" : "dlg-item"}
+                  onMouseEnter={() => setOn(j)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go(x.h);
+                  }}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>
+                    <b><Hit text={x.t} words={words} /></b>
+                    <small>{group === "용어" && x.k ? x.k : x.s}</small>
+                  </span>
+                  {j === on && <kbd>Enter</kbd>}
+                </a>
+              </Fragment>
+            );
+          })}
         </div>
+        <p className="dlg-tip">위아래 화살표로 고르고 Enter로 열어요</p>
       </div>
     </dialog>
   );
