@@ -1,0 +1,80 @@
+name: Build decks for review
+# 작업 브랜치에서만 써요. 고친 덱의 HTML, 표지, 파트 그림을 만들고 글자 넘침을 검사해 아티팩트로 올려요. dev에는 합치지 않아요.
+on:
+  push:
+    branches: [sample/deck-build]
+permissions:
+  contents: read
+concurrency:
+  group: deck-build
+  cancel-in-progress: true
+jobs:
+  decks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: training/site/.node-version
+          cache: npm
+          cache-dependency-path: training/site/package-lock.json
+      - name: Install Chromium and Korean fonts
+        working-directory: training/site
+        run: |
+          npm ci --no-fund --no-audit
+          npm install --no-save --package-lock=false --no-fund --no-audit playwright@1.66.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk imagemagick
+      - name: Build, check and shoot
+        run: |
+          export NODE_PATH="$GITHUB_WORKSPACE/training/site/node_modules"
+          OUT="$RUNNER_TEMP/decks"; mkdir -p "$OUT/review"
+          while read -r dir html; do
+            [ -n "$dir" ] || continue
+            echo "::group::$dir"
+            (cd "training/$dir"
+              node ../tools/build_player.js slides "$html"
+              node ../tools/boxcheck.js slides > "$OUT/review/$dir.box.txt" 2>&1 || true
+              node ../tools/check.js slides "$RUNNER_TEMP/raw/$dir" > "$OUT/review/$dir.check.txt" 2>&1 || true)
+            (cd training/site && node scripts/shoot-covers.mjs "$dir" && node scripts/shoot-parts.mjs "$dir")
+            montage "$RUNNER_TEMP/raw/$dir"/*.png -tile 3x3 -geometry 960x540+6+6 -quality 80 "$OUT/review/$dir-%02d.jpg" || true
+            ls "$RUNNER_TEMP/raw/$dir" | head -3
+            tail -20 "$OUT/review/$dir.box.txt"
+            echo "::endgroup::"
+          done < <(awk -v s=${{ matrix.shard }} 'NF && (n++ % 12) == s' training/.deck-build)
+          git add -A training
+          git diff --cached --name-only -z | xargs -0 -r tar rf "$OUT/files.tar"
+          ls -la "$OUT" "$OUT/review"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: decks-${{ matrix.shard }}
+          path: ${{ runner.temp }}/decks
+          retention-days: 3
+  publish:
+    # 만든 파일만 임시 브랜치에 올려요. 패키지를 설치하는 위 작업에는 쓰기 권한을 주지 않아요.
+    needs: decks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: decks-*
+          path: out
+      - run: |
+          git checkout --orphan sample/deck-out
+          git rm -rfq --cached .
+          git add -f out
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "검토용 덱 (합치지 않는 브랜치)"
+          git push -f origin sample/deck-out
