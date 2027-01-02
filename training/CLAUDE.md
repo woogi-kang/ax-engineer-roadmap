@@ -44,6 +44,7 @@
 ## 수업 규칙 (자료 내용)
 
 - 자료(덱, README, 예제 코드, 샘플 데이터, 파일과 폴더 이름, 이미지, PDF)에 옛 과정 이름(영문 네 글자, 철자 K, A, N, T)과 그 과정 전용 예제를 쓰지 않아요. 대표 예시는 일반 프로그래밍 교재처럼 일반 이름(폴더 `~/practice`, 데이터베이스 `shop_demo`, 상호 "우리 문구" 등)으로 적어요. 여러 강의가 함께 쓰는 예제는 온라인 문구 쇼핑몰이고, 상품 이름과 가격은 [쇼핑몰 예제](templates/shop-example.md)의 표에서 골라요. 카페, 붕어빵처럼 일상에 빗대어 개념을 설명하지 않아요. 아직 카페가 남은 강의는 과목별로 바꾸는 중이니, 그 강의를 고칠 때 함께 바꿔요. 표지 브랜드는 "풀스택 AI/AX 엔지니어 · 번호"예요. 자체 제작 자료는 모두 MIT 라이선스로 공개해요. 새 덱은 올리기 전에 `git grep -i "k""ant"`(그림 데이터 `base64`는 제외)와 PDF 글자(`pdftotext`)에서 0건이어야 해요.
+- 새 강의와 크게 고치는 강의에는 "실무에서 쓰는 방식" 절을 넣어요. 연습 코드를 회사 서비스에 쓸 때 더하는 것, 그것이 없으면 생기는 일, 근거 링크를 적고 하나 이상은 실습으로 해 봐요. 무엇을 넣을지는 [실무에서 쓰는 방식 고르기](COURSE-WORKFLOW.md#실무에서-쓰는-방식-고르기)의 여섯 질문으로 정해요. 맞는 내용이 없는 문법 강의에서는 이 절을 빼고 범위 파일에 이유를 적어요.
 - 모든 장과 PDF의 모든 쪽에 MIT 라이선스 표기(`© 2026 Woogi Kang · AX Engineer Roadmap · MIT License`)가 있어야 해요. 표기는 위 "라이선스 표기" 규칙의 `COVER_LINE` `PLAYER_LINE` `PDF_LINE`으로만 넣고, 새 덱과 고친 덱은 PDF 쪽마다 "MIT License"가 있는지 확인해요.
 - `git push -u`, `--set-upstream`, `push.autoSetupRemote`는 쓰지 않아요. push와 pull은 항상 `git push origin main`, `git pull origin main`처럼 끝까지 적어요.
 - pull 설정은 `git config --global pull.rebase false`(merge로 합치기) 하나로 통일해요. `git pull --rebase`, `pull.rebase true`, `pull.ff only`는 쓰지 않아요. 08은 이 설정들을 비교로만 보여 주고, 설정을 바꾸게 하지 않아요. pull이 나오는 덱은 이 설정이 없을 때 나는 `fatal: Need to specify how to reconcile divergent branches.`와 해결을 함께 보여 줘요.

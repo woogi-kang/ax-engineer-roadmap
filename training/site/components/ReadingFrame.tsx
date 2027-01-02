@@ -1,9 +1,10 @@
 // 강의 화면(/chapters/, /extras/)의 틀이에요. 위에 짙은 강의 띠, 왼쪽에 과목 목차, 가운데 글, 오른쪽에 이 글의 차례를 놓아요.
 import { Fragment } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, Search } from "lucide-react";
 import type { LogoKey } from "@/lib/logos";
 import LessonToc from "./LessonToc";
+import ThemeToggle from "./ThemeToggle";
 import { Logo } from "./ui";
 import "./reading-frame.css";
 
@@ -33,7 +34,8 @@ export type LessonBarProps = {
 
 /** 강의 띠. back이면 전체 화면 실습 위의 띠라서, 강의 이름과 목록이 읽던 강의로 돌아가요(PracticeScreen이 눌림을 받아요). */
 export function LessonBar({ crumb, short, mini, list, prev, next, back }: LessonBarProps & { back?: boolean }) {
-  const lesson = (text: string) => (back ? <a href="#lesson" data-practice-close title="강의로 돌아가기">{text}</a> : text);
+  const cut = mini.lastIndexOf(" ");
+  const lesson = (text: React.ReactNode) => (back ? <a href="#lesson" data-practice-close title="강의로 돌아가기">{text}</a> : text);
   return (
     <div className="rd-bar">
       <Link className="rd-home" href="/" aria-label="첫 화면">
@@ -48,8 +50,16 @@ export function LessonBar({ crumb, short, mini, list, prev, next, back }: Lesson
         ))}
         <b aria-current="page">{lesson(short)}</b>
       </nav>
-      <b className="rd-mini">{lesson(mini)}</b>
+      {/* 자리가 모자라면 과목 이름만 줄이고 "3강"은 남겨요 */}
+      <b className="rd-mini">{lesson(cut < 0 ? mini : <><span>{mini.slice(0, cut)}</span> {mini.slice(cut + 1)}</>)}</b>
       <div className="rd-go">
+        {/* 전체 화면 실습 위의 띠에는 두지 않아요. 여기서는 강의로 돌아가기만 해요 */}
+        {!back && (
+          <div className="rd-tool">
+            <button type="button" data-search aria-label="찾기" title="찾기 (/)"><Search aria-hidden="true" /></button>
+            <ThemeToggle icon />
+          </div>
+        )}
         {prev && <Link className="rd-prev" href={prev.href} title={prev.title}>이전 강의</Link>}
         {back ? lesson("목록") : <Link href={list}>목록</Link>}
         {next && <Link className="rd-next" href={next.href} title={next.title}><span className="t">다음 강의</span><ChevronRight aria-hidden="true" /></Link>}

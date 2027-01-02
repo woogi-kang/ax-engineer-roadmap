@@ -9,6 +9,7 @@ const OUT = path.join(SITE, "out");
 const cur = JSON.parse(fs.readFileSync(path.join(SITE, "..", "curriculum.json"), "utf8"));
 const published = JSON.parse(fs.readFileSync(path.join(SITE, "..", "course-source.json"), "utf8")).published;
 const pdfs = JSON.parse(fs.readFileSync(path.join(SITE, "..", "pdf-manifest.json"), "utf8"));
+const cases = JSON.parse(fs.readFileSync(path.join(SITE, "..", "cases/cases.json"), "utf8"));
 const posts = readPosts(path.join(SITE, ".."));
 const names = new Set(cur.chapters.map(c => c.dir));
 const intros = JSON.parse(fs.readFileSync(path.join(SITE, "content/course-intro.json"), "utf8"));
@@ -37,6 +38,8 @@ const need = [
   ...cur.extras.map((e) => `decks/extras/${e.dir}/${e.slides}`),
   ...cur.updates.map((u) => `updates/${u.dir}/index.html`),
   ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
+  "lectures/cases/index.html",
+  ...cases.flatMap((c) => [`lectures/cases/${c.dir}/index.html`, `decks/cases/${c.dir}/start.zip`, `decks/cases/${c.dir}/solution.zip`, `decks/cases/${c.dir}/${c.slides}`]),
   ...courses.map((d) => `${d}/index.html`),
   "ax-engineer/index.html",
   "blog/index.html",
@@ -109,6 +112,16 @@ for (const p of cur.projects) {
   const ids = ["steps", "prep", "done", "check", "more", "answer", "review", ...Array.from({ length: steps }, (_, i) => `step-${i + 1}`)];
   const lost = ids.filter((id) => html.split(`id="${id}"`).length !== 2);
   if (lost.length) throw new Error(`/lectures/projects/${p.dir}/에 한 번씩 있어야 하는 자리: ${lost.join(", ")}`);
+}
+// 문제 해결 사례마다 목록과 관련 강의에 링크가 있고, 여섯 단계가 모두 있는지 확인해요.
+for (const c of cases) {
+  const html = content(`lectures/cases/${c.dir}`);
+  if (!content("lectures/cases").includes(`href="/lectures/cases/${c.dir}/"`)) throw new Error(`/lectures/cases/ 목록에 ${c.dir}가 없어요`);
+  const steps = ["1-상황", "2-증상", "3-추측", "4-원인", "5-고치기", "6-다시-만든다면"];
+  const lost = steps.filter((id) => html.split(`id="${id}"`).length !== 2 || !html.includes(`href="#${id}"`));
+  if (lost.length) throw new Error(`/lectures/cases/${c.dir}/에 없는 단계: ${lost.join(", ")}`);
+  const away = c.lectures.filter((d) => !content(`chapters/${d}`).includes(`href="/lectures/cases/${c.dir}/"`));
+  if (away.length) throw new Error(`${c.dir} 사례로 가는 링크가 없는 강의: ${away.join(", ")}`);
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {
@@ -199,16 +212,29 @@ console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.
 
 // `코드`를 그대로 내보낸 칸을 찾아요. 코드 칸 밖의 글에 백틱이 보이면 그 칸이 components/lesson/Inline을 안 쓴 거예요.
 const ticks = [];
+// 한 페이지에 같은 id가 둘이면 차례와 주소 끝의 #이 엉뚱한 곳으로 가요. 글을 나눠 그릴 때는 lib/markdown.ts의 uniqueIds를 써요.
+const twice = [];
 for (const file of fs.readdirSync(OUT, { recursive: true })) {
-  if (!file.endsWith("index.html") || /^(?:decks|projects|updates|blog)[\\/]/.test(file)) continue;
+  if (!file.endsWith("index.html") || /^(?:decks|projects)[\\/]/.test(file)) continue;
+  const ids = new Set();
+  const idOf = (node) => {
+    const id = node.attrs?.find((a) => a.name === "id")?.value;
+    if (id && ids.has(id)) twice.push(`${file} #${id}`);
+    if (id) ids.add(id);
+    (node.childNodes ?? []).forEach(idOf);
+  };
+  const page = parse(fs.readFileSync(path.join(OUT, file), "utf8"));
+  idOf(page);
+  if (/^(?:updates|blog)[\\/]/.test(file)) continue;
   const scan = (node) => {
     if (["script", "style", "pre", "code", "kbd", "textarea", "template"].includes(node.tagName)) return;
     if (node.attrs?.some((a) => a.name === "data-mermaid")) return;
     if (node.nodeName === "#text" && /`[^`\s][^`]*`/.test(node.value)) ticks.push(`${file} ${node.value.trim().slice(0, 70)}`);
     (node.childNodes ?? []).forEach(scan);
   };
-  scan(parse(fs.readFileSync(path.join(OUT, file), "utf8")));
+  scan(page);
 }
+if (twice.length) throw new Error(`같은 id가 두 번 나오는 곳 ${twice.length}개\n  ${twice.slice(0, 40).join("\n  ")}`);
 if (ticks.length) throw new Error(`백틱이 글자로 보이는 곳 ${ticks.length}개\n  ${ticks.slice(0, 40).join("\n  ")}`);
 
 // 배포 파일만 집계해요. Git 이력과 빌드 캐시는 포함하지 않아요.
