@@ -31,12 +31,80 @@ const VENDORS = [
 
 const ORDER = ["위험", "주의", "정상", "참고"];
 
+/** 시방서, 회사 기준, 협력사를 견준 결과. canSeeLegalPolicy가 거짓이면 회사 기준은 빼고 만들어요 */
+function reviewOf(canSeeLegalPolicy: boolean, useV21: boolean, vendor: (typeof VENDORS)[number]) {
+  const specVersion = useV21 ? "v2.1" : "v2.0";
+  const specRate = useV21 ? 0.09 : 0.15;
+  const excludedSuperseded = useV21 ? 2 : 1;
+  const excludedAcl = canSeeLegalPolicy ? 0 : 1;
+
+  // 서버의 인용과 같은 조항 번호예요. v2.0은 제3조, 테스트가 올리는 v2.1은 제1조에 지체상금률이 있어요.
+  const specClause = useV21 ? "C01" : "C03";
+  const specCite = `[시방서 ${specVersion} · ${specClause}]`;
+  const policyCite = "[사내 계약 기준 v1.0 · C03]";
+
+  const findings: Finding[] = [];
+
+  if (!canSeeLegalPolicy) {
+    findings.push({
+      level: "참고",
+      title: `사내 규정 대조 보류 (권한 없는 문서 ${excludedAcl}건)`,
+      detail: `최신 시방서(${specVersion}, 지체상금률 하루 ${specRate.toFixed(2)}%)만 보여요. 사내 계약 기준은 법무팀과 임원만 볼 수 있어서 상한과 비교하지 못했어요. 역할을 법무팀이나 임원으로 바꿔서 확인해요.`,
+      citation: specCite,
+    });
+  } else if (specRate > 0.1) {
+    findings.push({
+      level: "위험",
+      title: `계약 리스크 · 지체상금률 초과 (${specRate.toFixed(2)}% > 0.10%)`,
+      detail: `최신 시방서(${specVersion}) 조건이 사내 허용 상한(하루 0.10%)을 넘어요. 발주처(일을 맡긴 기관)에 질문하거나 임원의 예외 승인을 받아야 해요.`,
+      citation: `${specCite} · ${policyCite}`,
+    });
+  } else {
+    findings.push({
+      level: "정상",
+      title: `계약 기준 충족 (${specRate.toFixed(2)}% ≤ 0.10%)`,
+      detail: `고친 시방서(${specVersion})의 지체상금률이 사내 허용 상한(하루 0.10%) 안이에요. 이 항목은 예외 승인을 받지 않아도 돼요.`,
+      citation: `${specCite} · ${policyCite}`,
+    });
+  }
+
+  findings.push({
+    level: vendor.active ? "정상" : "위험",
+    title: `국세청 협력사 검증 · ${vendor.name} (${vendor.status})`,
+    detail: `${vendor.bizNo} — ${vendor.note}`,
+    citation: `[국세청 사업자상태조회 ${vendor.bizNo}]`,
+  });
+
+  findings.push({
+    level: "주의",
+    title: "법제처 관련 법령 · 국가계약법 시행규칙 제75조",
+    detail: "용역 계약의 지체상금률은 하루 0.125%가 기준이에요. 특수조건으로 더 높게 정했다면 그렇게 정한 근거를 확인해야 해요. 2026-12-22에 확인해 저장해 둔 내용이에요.",
+    citation: "[법제처 국가계약법 시행규칙 제75조 · 시행 2026-12-10]",
+  });
+
+  findings.push({
+    level: "참고",
+    title: "나라장터 공고 · 기업마당 AX 바우처 · PMS 이력 연계",
+    detail: canSeeLegalPolicy
+      ? "배정예산 4.8억원(나라장터) · NIPA AX 바우처 최대 2억원(기업마당) · PMS 과거 스캔 PDF 지연 및 폐업 협력사 이력 2건 확인."
+      : "배정예산 4.8억원(나라장터) · NIPA AX 바우처 최대 2억원(기업마당) · PMS 과거 스캔 PDF 지연 이력 1건 확인.",
+    citation: "[나라장터 20260415001-00] · [기업마당 PBLN_2026_000142] · [PMS PRJ-2025-04]",
+  });
+
+  const riskCount = findings.filter((f) => f.level === "위험").length;
+  return { findings, riskCount, excludedSuperseded, excludedAcl, specVersion, specRate };
+}
+
+/** 초안은 만들 때의 시방서와 협력사로 남아요. 나중에 화면 값을 바꿔도 승인할 내용은 그대로예요 */
+type Draft = { by: Role; useV21: boolean; vendor: (typeof VENDORS)[number]; ask: boolean };
+
 export default function AxDocOpsWorkbench() {
   const [role, setRole] = useState<Role>("legal");
   const [vendorBizNo, setVendorBizNo] = useState<string>("211-88-12345");
   const [useV21, setUseV21] = useState<boolean>(false);
   const [reportStatus, setReportStatus] = useState<ReportStatus>("NONE");
   const [approver, setApprover] = useState<string>("");
+  const [draft, setDraft] = useState<Draft | null>(null);
   const [asked, setAsked] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string>("");
   const [audits, setAudits] = useState<string[]>([
@@ -48,69 +116,7 @@ export default function AxDocOpsWorkbench() {
     [vendorBizNo],
   );
 
-  const review = useMemo(() => {
-    const canSeeLegalPolicy = role === "legal" || role === "exec";
-    const specVersion = useV21 ? "v2.1" : "v2.0";
-    const specRate = useV21 ? 0.09 : 0.15;
-    const excludedSuperseded = useV21 ? 2 : 1;
-    const excludedAcl = canSeeLegalPolicy ? 0 : 1;
-
-    // 서버의 인용과 같은 조항 번호예요. v2.0은 제3조, 테스트가 올리는 v2.1은 제1조에 지체상금률이 있어요.
-    const specClause = useV21 ? "C01" : "C03";
-    const specCite = `[시방서 ${specVersion} · ${specClause}]`;
-    const policyCite = "[사내 계약 기준 v1.0 · C03]";
-
-    const findings: Finding[] = [];
-
-    if (!canSeeLegalPolicy) {
-      findings.push({
-        level: "참고",
-        title: `사내 규정 대조 보류 (권한 없는 문서 ${excludedAcl}건)`,
-        detail: `최신 시방서(${specVersion}, 지체상금률 하루 ${specRate.toFixed(2)}%)만 보여요. 사내 계약 기준은 법무팀과 임원만 볼 수 있어서 상한과 비교하지 못했어요. 역할을 법무팀이나 임원으로 바꿔서 확인해요.`,
-        citation: specCite,
-      });
-    } else if (specRate > 0.1) {
-      findings.push({
-        level: "위험",
-        title: `계약 리스크 · 지체상금률 초과 (${specRate.toFixed(2)}% > 0.10%)`,
-        detail: `최신 시방서(${specVersion}) 조건이 사내 허용 상한(하루 0.10%)을 넘어요. 발주처(일을 맡긴 기관)에 질문하거나 임원의 예외 승인을 받아야 해요.`,
-        citation: `${specCite} · ${policyCite}`,
-      });
-    } else {
-      findings.push({
-        level: "정상",
-        title: `계약 기준 충족 (${specRate.toFixed(2)}% ≤ 0.10%)`,
-        detail: `고친 시방서(${specVersion})의 지체상금률이 사내 허용 상한(하루 0.10%) 안이에요. 이 항목은 예외 승인을 받지 않아도 돼요.`,
-        citation: `${specCite} · ${policyCite}`,
-      });
-    }
-
-    findings.push({
-      level: vendor.active ? "정상" : "위험",
-      title: `국세청 협력사 검증 · ${vendor.name} (${vendor.status})`,
-      detail: `${vendor.bizNo} — ${vendor.note}`,
-      citation: `[국세청 사업자상태조회 ${vendor.bizNo}]`,
-    });
-
-    findings.push({
-      level: "주의",
-      title: "법제처 관련 법령 · 국가계약법 시행규칙 제75조",
-      detail: "용역 계약의 지체상금률은 하루 0.125%가 기준이에요. 특수조건으로 더 높게 정했다면 그렇게 정한 근거를 확인해야 해요. 2026-12-22에 확인해 저장해 둔 내용이에요.",
-      citation: "[법제처 국가계약법 시행규칙 제75조 · 시행 2026-12-10]",
-    });
-
-    findings.push({
-      level: "참고",
-      title: "나라장터 공고 · 기업마당 AX 바우처 · PMS 이력 연계",
-      detail: canSeeLegalPolicy
-        ? "배정예산 4.8억원(나라장터) · NIPA AX 바우처 최대 2억원(기업마당) · PMS 과거 스캔 PDF 지연 및 폐업 협력사 이력 2건 확인."
-        : "배정예산 4.8억원(나라장터) · NIPA AX 바우처 최대 2억원(기업마당) · PMS 과거 스캔 PDF 지연 이력 1건 확인.",
-      citation: "[나라장터 20260415001-00] · [기업마당 PBLN_2026_000142] · [PMS PRJ-2025-04]",
-    });
-
-    const riskCount = findings.filter((f) => f.level === "위험").length;
-    return { findings, riskCount, excludedSuperseded, excludedAcl, specVersion, specRate };
-  }, [role, useV21, vendor]);
+  const review = useMemo(() => reviewOf(role !== "staff", useV21, vendor), [role, useV21, vendor]);
 
   const log = (entry: string) => setAudits((prev) => [entry, ...prev.slice(0, 7)]);
 
@@ -132,6 +138,7 @@ export default function AxDocOpsWorkbench() {
     setVendorBizNo("211-88-12345");
     setUseV21(false);
     setReportStatus("NONE");
+    setDraft(null);
     setApprover("");
     setAsked(false);
     setErrorMsg("");
@@ -140,6 +147,7 @@ export default function AxDocOpsWorkbench() {
 
   const makeDraft = () => {
     setReportStatus("DRAFT");
+    setDraft({ by: role, useV21, vendor, ask: over });
     setApprover("");
     setAsked(false);
     setErrorMsg("");
@@ -202,6 +210,7 @@ export default function AxDocOpsWorkbench() {
         </dl>
         <p>하루 늦을 때마다 계약금에서 빠지는 비율이에요.</p>
         {status && <p className={styles.status} role="status"><b>{status}</b>{reportStatus === "DRAFT" && asked && role !== "exec" && " 역할을 임원으로 바꿔 승인해 봐요."}</p>}
+        {draft && <DraftText draft={draft} role={role} />}
         {errorMsg && <p className={styles.alert} role="alert">{errorMsg}</p>}
         <div className={styles.acts}>
           {reportStatus === "DRAFT" ? (
@@ -261,6 +270,31 @@ export default function AxDocOpsWorkbench() {
         </Fold>
       </section>
     </div>
+  );
+}
+
+/** 승인하거나 반려하기 전에 읽을 초안 본문. 실무자에게는 회사 기준과 비교한 내용을 가려요 */
+function DraftText({ draft, role }: { draft: Draft; role: Role }) {
+  const policy = draft.by !== "staff" && role !== "staff";
+  const { findings, specVersion, specRate } = reviewOf(policy, draft.useV21, draft.vendor);
+  return (
+    <section className={styles.draft} aria-labelledby="wb-draft">
+      <h3 id="wb-draft">{draft.ask ? "발주처에 보낼 질문서" : "입찰 서류 검토 보고서"}</h3>
+      <p className={styles.meta}>시방서 {specVersion} · {draft.vendor.name} · {ROLES.find((r) => r.id === draft.by)?.label} 작성</p>
+      {draft.ask && (
+        <p>지체상금률을 국가 기준인 하루 0.125%보다 높은 하루 {specRate.toFixed(2)}%로 정한 근거를 알려 주세요. 국가 기준까지 낮출 수 있는지도 함께 답해 주세요.</p>
+      )}
+      <h4>{draft.ask ? "질문하기 전에 검토한 내용" : "검토한 내용"}</h4>
+      <ul className={styles.list}>
+        {[...findings].sort((a, b) => ORDER.indexOf(a.level) - ORDER.indexOf(b.level)).map((f) => (
+          <li key={f.title}>
+            <b>{f.level} · {f.title}</b>
+            <p>{f.detail}</p>
+            <small>{f.citation}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

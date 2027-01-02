@@ -47,7 +47,7 @@
 
 ## 전체 화면으로 풀기
 
-파이썬, SQL, 자바스크립트 칸이 있는 강의는 주소 끝에 `#practice`를 붙이면 화면을 다 쓰는 "직접 해 보기"(`components/practice/PracticeScreen.tsx`)가 열려요. 문제는 `practice.json`의 `title`, `diff`를 보여 주고, 결과는 `expect`와 줄마다 견줘요. 섞어 쓴 강의의 재생형 칸도 같이 나와요.
+파이썬, SQL, 자바스크립트 칸이 있는 강의는 주소 끝에 `#practice`를 붙이면 화면을 다 쓰는 "실습"(`components/practice/PracticeScreen.tsx`)이 열려요. 문제는 `practice.json`의 `title`, `diff`를 보여 주고, 결과는 `expect`와 줄마다 견줘요. 섞어 쓴 강의의 재생형 칸도 같이 나와요.
 그림이나 설명을 따로 쓰고 싶은 문제는 `components/practice/scenes.tsx`에 강의 폴더와 칸 `id`로 적어요. 적어 둔 문제가 그 강의에서 처음 열려요.
 
 ## 만들기

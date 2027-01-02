@@ -15,7 +15,7 @@ const mds = (at) => fs.readdirSync(at).filter((f) => f.endsWith(".md")).map((f) 
 const args = process.argv.slice(2).map((f) => path.resolve(f));
 const files = args.length ? args : [
   ...dirs(TRAINING).filter((f) => /^\d+-/.test(path.basename(path.dirname(f)))),
-  ...dirs(path.join(TRAINING, "extras")), ...dirs(path.join(TRAINING, "projects")),
+  ...dirs(path.join(TRAINING, "extras")), ...dirs(path.join(TRAINING, "projects")), ...dirs(path.join(TRAINING, "cases")),
   ...mds(path.join(SITE, "content/ax")),
   ...["technical-foundations", "roadmap", "tracks", "learning-paths", "research"].flatMap((d) => mds(path.join(ROOT, d))),
   ...["start-here", "delivery-lifecycle", "projects", "organization-maturity"].map((d) => path.join(ROOT, d, "README.md")),

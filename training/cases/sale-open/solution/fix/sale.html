@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>우리 문구</title>
+<style>
+  body { font: 18px/1.6 sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; }
+  section { border: 1px solid #ccc; border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  ol { margin: 0; padding-left: 28px; }
+  .time { color: #666; font-size: 15px; margin: 8px 0 0; }
+  .wait { color: #999; }
+</style>
+<h1>우리 문구 할인 판매</h1>
+<p id="clock">아직 판매 전이에요</p>
+<section>
+  <h2>할인 상품</h2>
+  <div id="product" class="wait">판매를 시작하면 상품을 불러와요</div>
+  <p id="productTime" class="time"></p>
+</section>
+<section>
+  <h2>인기 상품</h2>
+  <ol id="popular"></ol>
+  <p id="popularTime" class="time"></p>
+</section>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+  let opened = 0;
+
+  async function read(path, timeBox) {
+    $(timeBox).textContent = "응답을 기다리는 중이에요";
+    const start = performance.now();
+    const data = await (await fetch(path)).json();
+    $(timeBox).textContent = `${Math.round(performance.now() - start)}ms 걸렸어요`;
+    return data;
+  }
+
+  async function showPopular() {
+    const popular = await read("/popular", "popularTime");
+    $("popular").replaceChildren(...popular.map((product) => {
+      const item = document.createElement("li");
+      item.textContent = `${product.name} · ${product.sold.toLocaleString()}개`;
+      return item;
+    }));
+  }
+
+  async function showProduct() {
+    $("product").textContent = "불러오는 중이에요";
+    const product = await read("/products/812", "productTime");
+    $("product").textContent = `${product.name} ${product.price.toLocaleString()}원`;
+    $("product").className = "";
+  }
+
+  async function startSale(sale) {
+    const left = (sale.openAt - sale.now) * 1000;
+    $("clock").textContent = `${Math.ceil(left / 1000)}초 뒤에 판매를 시작해요`;
+    opened = sale.openAt;
+    setTimeout(() => {
+      $("clock").textContent = "판매를 시작했어요";
+      setTimeout(showProduct, 200);
+    }, left);
+    setTimeout(showPopular, left + Math.random() * sale.spread * 1000);
+  }
+
+  async function watchSale() {
+    while (true) {
+      const sale = await (await fetch("/sale")).json();
+      if (sale.openAt > sale.now && sale.openAt !== opened) startSale(sale);
+      await sleep(2000);
+    }
+  }
+
+  showPopular();
+  watchSale();
+</script>
+</html>
