@@ -1,4 +1,4 @@
-"""150강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""150강 슬라이드에만 쓰는 실제 출력을 받아요. README의 출력(gen_responses.py)과 따로 둬요.
 
 4강의 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요.
 
@@ -52,18 +52,18 @@ def psql(sql, db="postgres"):
     return (done.stdout + done.stderr).strip("\n").rstrip()
 
 
-# 150-05: 글자 세 개 묶음 보기와 '라스트 오더'의 글자 점수
+# 150-05: 글자 세 개 묶음 보기와 '막판 수령'의 글자 점수
 if want("150-05"):
-    save("150-05", psql("SELECT show_trgm('스콘');\n"
-                        "SELECT source, no, round(word_similarity('라스트 오더', content)::numeric, 2) AS score\n"
+    save("150-05", psql("SELECT show_trgm('지우개');\n"
+                        "SELECT source, no, round(word_similarity('막판 수령', content)::numeric, 2) AS score\n"
                         "FROM chunks ORDER BY score DESC LIMIT 3;"))
 
 with psycopg.connect(DSN) as conn:
     register_vector(conn)
 
-    # 150-06: '10분'의 두 검색 순위와 RRF 점수
+    # 150-06: '10일'의 두 검색 순위와 RRF 점수
     def rrf_detail():
-        question = "10분"
+        question = "10일"
         by_vector = vector_search(conn, question)
         by_keyword = keyword_search(conn, question)
         print("뜻으로:", ", ".join(f"{r[1]}#{r[2]}" for r in by_vector))
@@ -77,12 +77,12 @@ with psycopg.connect(DSN) as conn:
     if want("150-06"):
         save("150-06", capture(rrf_detail))
 
-    # 150-07: 거리와 글자 점수는 단위가 달라요 ('10분'의 두 1등)
+    # 150-07: 거리와 글자 점수는 단위가 달라요 ('10일'의 두 1등)
     if want("150-07"):
-        q = Vector(ollama.embed(model=EMBED_MODEL, input="10분").embeddings[0])
+        q = Vector(ollama.embed(model=EMBED_MODEL, input="10일").embeddings[0])
         rows = conn.execute(
             """SELECT source, no, round((embedding <=> %s)::numeric, 3) AS distance,
-                      round(word_similarity('10분', content)::numeric, 2) AS similarity
+                      round(word_similarity('10일', content)::numeric, 2) AS similarity
                FROM chunks WHERE (source, no) IN (('groups.md', 1), ('refund.md', 1))
                ORDER BY source""",
             (q,),
@@ -91,7 +91,7 @@ with psycopg.connect(DSN) as conn:
 
     # 150-09: source 이름을 틀리게 주면 ('allergy.md' 대신 'allergy')
     def narrow():
-        found = vector_search(conn, "케이크 괜찮을까요?", k=3, source="allergy")
+        found = vector_search(conn, "필기구 괜찮을까요?", k=3, source="allergy")
         print("찾은 조각 수:", len(found))
     if want("150-09"):
         save("150-09", capture(narrow))
@@ -102,7 +102,7 @@ if want("150-10"):
     psql("CREATE TABLE chunks (id bigserial PRIMARY KEY, source text, no int, content text);", db="tmp150_notrgm")
     try:
         with psycopg.connect(DSN.rsplit("/", 1)[0] + "/tmp150_notrgm") as conn:
-            keyword_search(conn, "스콘")
+            keyword_search(conn, "지우개")
     except Exception:
         tb = traceback.format_exc().strip().splitlines()
         save("150-10", "\n".join(tb[next(i for i, l in enumerate(tb) if l.startswith("psycopg.")):]))

@@ -1,10 +1,10 @@
-네, 월요일에 가도는 것이 좋습니다.
+는료, 월요일에 쉬고, 오전 10시에 열어요.
 
-        total duration:       1.045202875s
-load duration:        814.275917ms
+total duration:       2.146818826s
+load duration:        1.28773076s
 prompt eval count:    66 token(s)
-prompt eval duration: 53.102ms
-prompt eval rate:     1242.89 tokens/s
-eval count:           15 token(s)
-eval duration:        175.5ms
-eval rate:            85.47 tokens/s
+prompt eval duration: 243.455ms
+prompt eval rate:     271.10 tokens/s
+eval count:           23 token(s)
+eval duration:        612.894ms
+eval rate:            37.53 tokens/s

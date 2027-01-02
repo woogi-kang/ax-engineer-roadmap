@@ -1,6 +1,6 @@
-"""171강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""171강 README의 출력을 실제로 실행해서 받아요.
 
-RAG 4강의 vdb 컨테이너(chunks 표 18조각)를 켜고 이 폴더에서 실행해요.
+RAG 4강의 vdb 컨테이너(chunks 테이블에 조각 18개)를 켜고 이 폴더에서 실행해요.
 
     uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic --with opentelemetry-sdk tools/gen_responses.py
 

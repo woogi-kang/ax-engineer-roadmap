@@ -40,6 +40,6 @@ if current < MIN_SCORE:
     print(f"실패: 지금 프롬프트 점수 {current:.0%}가 기준 {MIN_SCORE:.0%}보다 낮아요.")
     sys.exit(1)
 if current < baseline:
-    print(f"실패: 지난 판({baseline:.0%})보다 점수가 내려갔어요({current:.0%}).")
+    print(f"실패: 지난 버전({baseline:.0%})보다 점수가 내려갔어요({current:.0%}).")
     sys.exit(1)
 print(f"통과: {baseline:.0%} → {current:.0%}")

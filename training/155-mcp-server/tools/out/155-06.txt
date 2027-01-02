@@ -2,16 +2,16 @@
   "tools": [
     {
       "name": "get_price",
-      "description": "메뉴 이름을 받아 가격을 알려 줘요. 메뉴는 아메리카노, 라떼, 레몬 에이드예요.",
+      "description": "상품 이름을 받아 가격을 알려 줘요. 상품은 형광펜, 스프링노트, 볼펜이에요.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "menu": {
+          "product": {
             "type": "string"
           }
         },
         "required": [
-          "menu"
+          "product"
         ]
       },
       "outputSchema": {
@@ -31,7 +31,7 @@
     },
     {
       "name": "get_hours",
-      "description": "평일 또는 주말의 영업시간을 알려 줘요.",
+      "description": "평일 또는 주말의 수령 창구 운영 시간을 알려 줘요.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -64,27 +64,27 @@
     },
     {
       "name": "place_order",
-      "description": "주문을 하나 받아 저장하고, 주문 번호와 합계를 돌려줘요.",
+      "description": "주문을 하나 받아 저장하고, 주문 번호와 합계를 알려 줘요.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "menu": {
+          "product": {
             "enum": [
-              "아메리카노",
-              "라떼",
-              "레몬 에이드"
+              "형광펜",
+              "스프링노트",
+              "볼펜"
             ],
             "type": "string"
           },
           "qty": {
-            "description": "잔 수",
+            "description": "개수",
             "maximum": 20,
             "minimum": 1,
             "type": "integer"
           }
         },
         "required": [
-          "menu",
+          "product",
           "qty"
         ]
       },
@@ -94,7 +94,7 @@
           "order_id": {
             "type": "string"
           },
-          "menu": {
+          "product": {
             "type": "string"
           },
           "qty": {
@@ -106,7 +106,7 @@
         },
         "required": [
           "order_id",
-          "menu",
+          "product",
           "qty",
           "total"
         ],
@@ -133,7 +133,7 @@
           "order_id": {
             "type": "string"
           },
-          "menu": {
+          "product": {
             "type": "string"
           },
           "qty": {
@@ -145,7 +145,7 @@
         },
         "required": [
           "order_id",
-          "menu",
+          "product",
           "qty",
           "total"
         ],

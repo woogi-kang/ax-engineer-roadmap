@@ -10,7 +10,7 @@ LABELS = {
 
 
 def classify(text):
-    """문의 하나를 분류하고 (분류, 확률, 선택지별 확률)을 돌려줘요"""
+    """문의 하나를 분류하고 고른 분류, 그 확률, 선택지마다의 확률을 반환해요"""
     response = ollama.systemone(
         model=MODEL,
         state=text,

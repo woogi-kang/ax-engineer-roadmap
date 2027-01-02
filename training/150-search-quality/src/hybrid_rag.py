@@ -8,7 +8,7 @@ from search import search
 
 
 def find(conn, question: str) -> list[tuple]:
-    """섞어 찾은 후보 5개를 다시 골라, build_prompt()가 읽는 칸 순서로 돌려줘요."""
+    """섞어 찾은 후보 5개를 다시 골라, build_prompt()가 읽는 순서로 맞춰요."""
     candidates = rrf(vector_search(conn, question), keyword_search(conn, question))[:5]
     ranked = rerank(question, candidates)
     # row는 (id, source, no, content)예요. id를 빼고, 거리 자리는 None으로 채워요
@@ -35,7 +35,7 @@ def names(rows: list[tuple]) -> list[str]:
 
 
 if __name__ == "__main__":
-    questions = ["10분", "애기 데리고 가도 되나요?", "아이스크림 팔아요?"]
+    questions = ["10일", "울릉도까지 배달되나요?", "만년필 팔아요?"]
     with psycopg.connect(DSN) as conn:
         register_vector(conn)
         for question in questions:

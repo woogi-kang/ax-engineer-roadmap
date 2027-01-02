@@ -1,6 +1,6 @@
 """도구를 실행하기 직전에 사람에게 물어봐요. 다른 서버와 질문을 넣으려면 이렇게 써요.
 
-    uv run guarded_agent.py cafe_server.py "A1 주문 취소해 주세요."
+    uv run guarded_agent.py shop_server.py "A1 주문 취소해 주세요."
 """
 
 import asyncio
@@ -10,7 +10,7 @@ from mcp_agent import main
 
 
 def approve(name: str, arguments: dict) -> bool:
-    """모델이 고른 도구와 인자를 그대로 보여 주고, y라고 할 때만 실행해요."""
+    """모델이 고른 도구와 인자를 보여 주고, y를 입력했을 때만 실행해요."""
     print(f"  [실행할까요?] {name}({arguments})")
     return input("  y/n: ").strip().lower() == "y"
 

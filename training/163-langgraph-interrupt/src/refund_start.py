@@ -4,9 +4,9 @@ from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-DB = "postgresql://postgres:cafe1234@localhost:5432/postgres"
-# 환불 요청 하나가 대화 하나예요. 왼쪽이 thread_id예요.
-REQUESTS = {"refund-1": ("케이크 1조각", 6500), "refund-2": ("라떼 2잔", 9000), "refund-3": ("스콘 1개", 3500)}
+DB = "postgresql://postgres:shop1234@localhost:5432/postgres"
+# 환불 요청마다 thread_id를 하나씩 줘요. 왼쪽이 thread_id예요.
+REQUESTS = {"refund-1": ("스탬프 1개", 6500), "refund-2": ("스프링노트 2개", 9000), "refund-3": ("지우개 1개", 3500)}
 
 
 class RefundState(TypedDict):
@@ -15,7 +15,7 @@ class RefundState(TypedDict):
     approved: bool
 
 
-def ask_owner(state: RefundState) -> dict:
+def ask_admin(state: RefundState) -> dict:
     decision = interrupt({"order": state["order"], "amount": state["amount"]})
     return {"approved": decision["action"] == "approve"}
 
@@ -33,10 +33,10 @@ def after_ask(state: RefundState) -> str:
 
 def build_refund(checkpointer):
     builder = StateGraph(RefundState)
-    builder.add_node("ask_owner", ask_owner)
+    builder.add_node("ask_admin", ask_admin)
     builder.add_node("refund", refund)
-    builder.add_edge(START, "ask_owner")
-    builder.add_conditional_edges("ask_owner", after_ask, ["refund", END])
+    builder.add_edge(START, "ask_admin")
+    builder.add_conditional_edges("ask_admin", after_ask, ["refund", END])
     builder.add_edge("refund", END)
     return builder.compile(checkpointer=checkpointer)
 

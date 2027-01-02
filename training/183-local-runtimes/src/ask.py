@@ -1,7 +1,7 @@
 from openai import OpenAI
 
 BASE_URL = "http://localhost:11434/v1"  # Ollama
-MODEL = "cafe-guide"
+MODEL = "shop-guide"
 
 client = OpenAI(base_url=BASE_URL, api_key="none")
 response = client.chat.completions.create(

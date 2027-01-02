@@ -1,17 +1,17 @@
-질문: 10분
-  5강에서 넘긴 조각: groups.md#1, hours.md#2, points.md#2
-  고친 뒤 넘긴 조각: refund.md#1
-답: 음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 같은 메뉴로 한 번 다시 만들어 드려요.
+질문: 10일
+  5강에서 넘긴 조각: groups.md#1, shipping.md#2, hours.md#2
+  고친 뒤 넘긴 조각: refund.md#1, hours.md#1, groups.md#1
+답: 글자가 잘못 새겨졌다면 받은 날부터 10일 안에 알려 주시면 한 번 다시 만들어 드려요.
 출처: refund.md#1
 
-질문: 애기 데리고 가도 되나요?
-  5강에서 넘긴 조각: seats.md#3, refund.md#3, points.md#1
-  고친 뒤 넘긴 조각: seats.md#3
-답: 유모차는 1층 어디든 들어올 수 있어요.
-출처: seats.md#3
+질문: 울릉도까지 배달되나요?
+  5강에서 넘긴 조각: shipping.md#3, shipping.md#1, shipping.md#2
+  고친 뒤 넘긴 조각: shipping.md#3
+답: 매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.
+출처: (없음)
 
-질문: 아이스크림 팔아요?
-  5강에서 넘긴 조각: refund.md#3, allergy.md#3, seats.md#1
+질문: 만년필 팔아요?
+  5강에서 넘긴 조각: refund.md#3, points.md#2, hours.md#2
   고친 뒤 넘긴 조각: (없음)
-답: 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.
+답: 매뉴얼에 없는 내용이에요. 고객센터에 문의해 주세요.
 출처: (없음)

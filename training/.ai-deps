@@ -1,0 +1,79 @@
+138	gen_slides_extra	--with ollama
+138	gen_responses	--with ollama
+139	gen_slides_extra	--with ollama
+139	gen_responses	--with ollama
+140	gen_slides_extra	--with ollama
+140	gen_responses	--with ollama
+141	gen_slides_extra	--with ollama
+141	gen_responses	--with ollama
+142	gen_slides_extra	--with ollama --with pydantic
+142	gen_responses	--with ollama --with pydantic
+143	gen_slides_extra	--with ollama --with pydantic
+143	gen_responses	--with ollama --with pydantic
+145	gen_slides_extra	--with ollama
+145	gen_responses	--with ollama
+146	gen_slides_extra	--with ollama
+146	gen_responses	--with ollama
+147	gen_slides_extra	--with ollama
+147	gen_responses	--with ollama
+148	gen_slides_extra	--with ollama --with "psycopg[binary]" --with pgvector
+148	gen_responses	--with ollama --with "psycopg[binary]" --with pgvector
+149	gen_slides_extra	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic
+149	gen_responses	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic
+150	gen_slides_extra	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic
+150	gen_responses	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic
+151	gen_slides_extra	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic
+151	gen_responses	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic
+152	gen_slides_extra	-
+152	gen_responses	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic --with neo4j
+153	gen_slides_extra	--with ollama
+153	gen_responses	--with ollama
+154	gen_slides_extra	--with "mcp==2.4.0"
+154	gen_responses	--with "mcp==2.4.0"
+155	gen_slides_extra	--with "mcp==2.4.0"
+155	gen_responses	--with "mcp==2.4.0"
+156	gen_slides_extra	--with "mcp==2.4.0"
+156	gen_responses	--with "mcp==2.4.0"
+157	gen_slides_extra	--with "mcp==2.4.0" --with ollama
+157	gen_responses	--with "mcp==2.4.0" --with ollama
+158	gen_slides_extra	--with ollama --with langchain==1.7.0 --with langchain-ollama==1.2.0
+158	gen_responses	--with ollama --with langchain==1.7.0 --with langchain-ollama==1.2.0
+159	gen_slides_extra	--with langchain==1.7.0 --with langchain-ollama==1.2.0
+159	gen_responses	--with langchain==1.7.0 --with langchain-ollama==1.2.0
+160	gen_slides_extra	--with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]"
+160	gen_responses	--with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-postgres==0.0.19 --with "psycopg[binary]"
+161	gen_slides_extra	--with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0
+161	gen_responses	--with "langchain[mcp]==1.7.0" --with langchain-ollama==1.2.0 --with mcp==2.4.0
+162	gen_slides_extra	--with langchain==1.7.0 --with langchain-ollama==1.2.0
+162	gen_responses	--with langchain==1.7.0 --with langchain-ollama==1.2.0
+163	gen_slides_extra	--with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langgraph-checkpoint-postgres==3.3.0 --with "psycopg[binary]"
+163	gen_responses	--with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langgraph-checkpoint-postgres==3.3.0 --with "psycopg[binary]"
+164	gen_slides_extra	--with langchain==1.7.0 --with langchain-ollama==1.2.0
+164	gen_responses	--with langchain==1.7.0 --with langchain-ollama==1.2.0
+165	gen_responses	--with ollama --with pydantic
+166	gen_slides_extra	-
+166	gen_responses	-
+167	gen_responses	-
+168	gen_responses	--with claude-agent-sdk==0.2.200
+169	gen_responses	--with claude-agent-sdk==0.2.200
+170	gen_slides_extra	--with ollama
+170	gen_responses	--with ollama
+171	gen_slides_extra	--with ollama
+171	gen_responses	--with ollama --with "psycopg[binary]" --with pgvector --with pydantic --with opentelemetry-sdk
+172	gen_responses	--with ollama --with pydantic
+173	gen_slides_extra	--with langchain
+173	gen_responses	--with ollama --with langchain --with langchain-ollama
+174	gen_slides_extra	
+174	gen_responses	--with ollama --with langchain --with langchain-ollama
+180	gen_responses	-
+181	gen_responses	-
+182	gen_responses	-
+183	gen_responses	-
+184	gen_responses	-
+185	gen_responses	-
+186	gen_responses	-
+187	gen_responses	-
+210	gen_outputs	--with ollama --with pandas
+211	gen_outputs	--with ollama --with pydantic
+212	gen_outputs	--with ollama --with pydantic --with pytest
+213	gen_outputs	--with ollama --with pydantic --with pandas --with pytest

@@ -3,7 +3,7 @@ import psycopg
 from pgvector import Vector
 from pgvector.psycopg import register_vector
 
-DSN = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DSN = "postgresql://postgres:shop1234@localhost:5432/postgres"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 
 
@@ -23,9 +23,9 @@ def search(conn, question: str, k: int = 3) -> list[tuple]:
 
 if __name__ == "__main__":
     questions = [
-        "와이파이 비밀번호는 어디서 봐요?",
+        "송장 번호는 어디서 봐요?",
         "생일인 달에 할인이 있나요?",
-        "애기 데리고 가도 되나요?",
+        "울릉도까지 배달되나요?",
     ]
     with psycopg.connect(DSN) as conn:
         register_vector(conn)

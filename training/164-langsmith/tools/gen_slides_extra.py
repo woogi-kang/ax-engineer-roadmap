@@ -1,4 +1,4 @@
-"""164강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""164강 슬라이드에만 쓰는 실제 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 LangSmith 계정은 쓰지 않아요. 모두 내 컴퓨터의 LocalTracer와 평가 함수로 받아요.
 
 이 폴더에서 실행해요.
@@ -62,7 +62,7 @@ if need("164-07"):
     from review_graph import graph
 
     tracer = LocalTracer()
-    graph.invoke({"review": "직원분이 친절해요!"}, {"callbacks": [tracer]})
+    graph.invoke({"review": "상담원이 친절해요!"}, {"callbacks": [tracer]})
     todo, llm = [tracer.traces[0]], None
     while todo:
         run = todo.pop(0)
@@ -89,8 +89,8 @@ classifier = model.with_structured_output(Label)
 
 def prompt_v2(review: str) -> str:
     return (
-        "카페 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n"
-        "예: 빵은 맛있는데 직원이 불친절해요. → 섞임\n\n"
+        "쇼핑몰 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n"
+        "예: 배송은 빠른데 상담원이 불친절해요. → 섞임\n\n"
         f"<review>\n{review}\n</review>"
     )
 
@@ -111,8 +111,8 @@ if need("164-08"):
 if need("164-09"):
     tracer = LocalTracer()
     model.invoke([
-        {"role": "system", "content": "당신은 '우리 카페'의 예약 도우미예요. 해요체로 한 문장만 답해요."},
-        {"role": "user", "content": "내일 오후 2시에 케이크 하나 예약하고 싶어요. 010-1234-5678로 연락 주세요."},
+        {"role": "system", "content": "당신은 '우리 문구'의 방문 수령 예약 도우미예요. 해요체로 한 문장만 답해요."},
+        {"role": "user", "content": "내일 오후 2시에 스탬프 방문 수령을 예약하고 싶어요. 010-1234-5678로 연락 주세요."},
     ], {"callbacks": [tracer]})
     path = HERE / "traces_plain_extra.jsonl"
     save_trace(tracer, path)

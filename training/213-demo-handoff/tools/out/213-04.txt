@@ -6,7 +6,7 @@ day = '16일', want = '되묻기'
 
     @pytest.mark.parametrize("day, want", [("15일", "접수"), ("16일", "되묻기")])
     def test_delivery_ends(day, want):
->       assert decide(make(day=day, way="배달"), TODAY)[0] == want
+>       assert decide(make(day=day, way="퀵"), TODAY)[0] == want
 E       AssertionError: assert '접수' == '되묻기'
 E         
 E         - 되묻기
@@ -16,13 +16,16 @@ test_decide.py:48: AssertionError
 ____________________________ test_no_delivery_reply ____________________________
 
     def test_no_delivery_reply():
-        order = make(day="18일", way="배달")
+        order = make(day="18일", way="퀵")
         reply = draft(order, *decide(order, TODAY))
->       assert "찾으러" in reply and "배달" in reply
-E       AssertionError: assert ('찾으러' in '주문 확인했어요. 18일 오후 2시, 라떼 10개, 배달 맞으실까요?')
+>       assert "찾으러" in reply and "퀵" in reply
+E       AssertionError: assert ('찾으러' in '주문 확인했어요. 18일 오후 2시, 스프링노트 10개, 퀵 맞으실까요?')
 
 test_decide.py:54: AssertionError
 =========================== short test summary info ============================
-FAILED test_decide.py::test_delivery_ends[16\uc77c-\ub418\ubb3b\uae30] - Asse...
-FAILED test_decide.py::test_no_delivery_reply - AssertionError: assert ('찾으...
-2 failed, 9 passed in 0.17s
+FAILED test_decide.py::test_delivery_ends[16\uc77c-\ub418\ubb3b\uae30] - AssertionError: assert '접수' == '되묻기'
+  
+  - 되묻기
+  + 접수
+FAILED test_decide.py::test_no_delivery_reply - AssertionError: assert ('찾으러' in '주문 확인했어요. 18일 오후 2시, 스프링노트 10개, 퀵 맞으실까요?')
+2 failed, 9 passed in 0.12s

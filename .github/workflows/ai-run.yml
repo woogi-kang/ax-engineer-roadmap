@@ -1,0 +1,40 @@
+name: AI 강의 응답 다시 받기
+# 작업 브랜치에서만 써요. 로컬 모델로 강의 예제를 돌려 출력을 임시 브랜치에 모아요. dev에는 합치지 않아요.
+on: {push: {branches: [sample/ai-run]}}
+permissions: {contents: read}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {n: "${{ steps.x.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - id: x
+        run: echo "n=$(tr -s ' \n' '\n' < training/.ai-run | jq -Rnc '[inputs|select(.!="")]')" >> "$GITHUB_OUTPUT"
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {n: "${{ fromJson(needs.list.outputs.n) }}"}}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: python3 -m pip install -q --break-system-packages uv==0.14.0 && sudo cp "$(which uv)" /usr/local/bin/uv
+      - run: bash training/.ai-run.sh ${{ matrix.n }} > run.log 2>&1; tail -80 run.log
+      - if: always()
+        run: |
+          d=$(ls -d training/${{ matrix.n }}-*); mkdir -p up; tail -c 200000 run.log > up/run.log; cp -r $d/tools/out up/ || true
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with: {name: "ai-${{ matrix.n }}", path: up, retention-days: 3}
+  save:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: {path: out}
+      - run: |
+          git init -q -b sample/ai-out . && git add out && git -c user.name=bot -c user.email=noreply@anthropic.com commit -qm out
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/sample/ai-out

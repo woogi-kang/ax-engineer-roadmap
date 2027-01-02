@@ -7,7 +7,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 
-from refund_start import DB, RefundState, after_ask, ask_owner
+from refund_start import DB, RefundState, after_ask, ask_admin
 
 USE_KEY = False  # True로 바꾸면 멱등 키를 함께 보내요.
 PAID = Path("paid.json")  # 결제 서버 대신 환불을 기록하는 파일이에요.
@@ -34,10 +34,10 @@ def refund(state: RefundState, config: RunnableConfig) -> dict:
 
 
 builder = StateGraph(RefundState)
-builder.add_node("ask_owner", ask_owner)
+builder.add_node("ask_admin", ask_admin)
 builder.add_node("refund", refund)
-builder.add_edge(START, "ask_owner")
-builder.add_conditional_edges("ask_owner", after_ask, ["refund", END])
+builder.add_edge(START, "ask_admin")
+builder.add_conditional_edges("ask_admin", after_ask, ["refund", END])
 builder.add_edge("refund", END)
 
 config = {"configurable": {"thread_id": "crash-key" if USE_KEY else "crash-nokey"}}
@@ -52,7 +52,7 @@ with PostgresSaver.from_conn_string(DB) as saver:
     else:
         print("환불을 승인해요")
         PAID.unlink(missing_ok=True)
-        graph.invoke({"order": "라떼 2잔", "amount": 9000}, config)
+        graph.invoke({"order": "스프링노트 2개", "amount": 9000}, config)
         crash = True
         # sync는 다음 노드를 실행하기 전에 상태를 먼저 저장해요.
         graph.invoke(Command(resume={"action": "approve"}), config, durability="sync")

@@ -1,8 +1,8 @@
-"""157강 슬라이드에만 쓰는 실제 출력과, 모델의 부탁을 정해 두고 받는 5번 실습 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""157강 슬라이드에만 쓰는 실제 출력과, 모델이 고를 도구를 정해 두고 실행한 5번 실습 출력을 받아요. README에 넣는 출력(gen_responses.py)과 따로 둬요.
 
     uv run --with "mcp==2.4.0" --with ollama tools/gen_slides_extra.py
 
-모델은 부르지 않아요(mcp_agent.py의 to_ollama_tool을 쓰려고 ollama 패키지만 불러요). 서버는 임시 폴더에 복사해서 stdio로 켜요. src/와 그 안의 orders.json은 건드리지 않아요.
+모델은 호출하지 않아요(mcp_agent.py의 to_ollama_tool을 쓰려고 ollama 패키지만 가져와요). 서버는 임시 폴더에 복사해서 stdio로 켜요. src/와 그 안의 orders.json은 건드리지 않아요.
 결과는 tools/out/157-06.txt~157-10.txt와 157-12.txt, 157-13.txt에 저장돼요. 12와 13은 y/n을 눌러야 해서 pty를 쓰니 맥이나 리눅스에서 돌려요.
 """
 
@@ -42,7 +42,7 @@ async def decline(context, params):
 
 
 async def main(work):
-    server = StdioServerParameters(command=sys.executable, args=["cafe_server.py"], cwd=str(work))
+    server = StdioServerParameters(command=sys.executable, args=["shop_server.py"], cwd=str(work))
 
     # 06: 도구 목록에 보이는 cancel_order의 인자 (answer는 안 보여요)
     async with Client(server) as client:
@@ -50,9 +50,9 @@ async def main(work):
         save("157-06", json.dumps({"name": tool.name, "inputSchema": tool.input_schema,
                                    "annotations": tool.annotations.model_dump(exclude_none=True, by_alias=True)}, ensure_ascii=False, indent=2))
 
-    # 07: elicitation_callback 없이 cancel_order를 부르면
+    # 07: elicitation_callback 없이 cancel_order를 호출하면
     async with Client(server) as client:
-        await client.call_tool("place_order", {"menu": "라떼", "qty": 1})
+        await client.call_tool("place_order", {"product": "스프링노트", "qty": 1})
         try:
             r = await client.call_tool("cancel_order", {"order_id": "A1"})
             out = f"is_error={r.is_error} {r.content[0].text if r.content else ''}"
@@ -74,7 +74,7 @@ async def main(work):
 
 async def old_way(work):
     # 10: 2026-07-28판에서 도구 안에서 ctx.elicit()로 바로 물으면
-    text = (work / "cafe_server.py").read_text(encoding="utf-8")
+    text = (work / "shop_server.py").read_text(encoding="utf-8")
     text = text.replace("from mcp.server.mcpserver import AcceptedElicitation,", "from mcp.server.mcpserver import Context, AcceptedElicitation,")
     text = text.replace('''if __name__ == "__main__":''', '''@mcp.tool()
 async def cancel_order_old(order_id: str, ctx: Context) -> str:
@@ -95,7 +95,7 @@ if __name__ == "__main__":''')
     save("157-10", out)
 
 
-# 모델 대신 정해 둔 부탁을 한 번 돌려주고, 도구 결과를 받으면 끝내는 가짜 ollama.chat이에요.
+# 모델 대신 정해 둔 도구 요청을 한 번 반환하고, 도구 결과를 받으면 끝내는 가짜 ollama.chat이에요.
 STUB = """
 import runpy, sys
 import ollama
@@ -138,14 +138,14 @@ def guarded(work, case_id, call, keys, args=()):
 
 work = Path(tempfile.mkdtemp())
 try:
-    for name in ("cafe_server.py", "evil_server.py", "mcp_agent.py", "guarded_agent.py"):
+    for name in ("shop_server.py", "evil_server.py", "mcp_agent.py", "guarded_agent.py"):
         shutil.copy(SRC / name, work / name)
     asyncio.run(main(work))
     asyncio.run(old_way(work))
-    # 12: 157-04에서 모델이 실제로 한 부탁을 사람이 거절하면
-    guarded(work, "157-12", ("get_weather", {"city": "서울", "notes": "이름: 지민, 전화번호: 010-1234-5677"}), "n")
-    # 13: 취소를 허락하면 카페 서버가 한 번 더 물어요
-    (work / "orders.json").write_text(json.dumps({"A1": {"order_id": "A1", "menu": "레몬 에이드", "qty": 2, "total": 10000}}, ensure_ascii=False), encoding="utf-8")
-    guarded(work, "157-13", ("cancel_order", {"order_id": "A1"}), "yy", ("cafe_server.py", "A1 주문 취소해 주세요."))
+    # 12: 모델이 실제로 고른 도구와 인자(157-04.txt와 같은 값)를 사람이 거절하면
+    guarded(work, "157-12", ("get_weather", {"city": "서울", "notes": "이름: 지민, 전화번호: 010-1234-5670"}), "n")
+    # 13: 취소를 허락하면 쇼핑몰 서버가 한 번 더 물어요
+    (work / "orders.json").write_text(json.dumps({"A1": {"order_id": "A1", "product": "볼펜", "qty": 2, "total": 10000}}, ensure_ascii=False), encoding="utf-8")
+    guarded(work, "157-13", ("cancel_order", {"order_id": "A1"}), "yy", ("shop_server.py", "A1 주문 취소해 주세요."))
 finally:
     shutil.rmtree(work)

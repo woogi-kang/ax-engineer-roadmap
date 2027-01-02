@@ -1,2 +1,2 @@
-./app/cafe_server.py
+./app/shop_server.py
 ./orders.json

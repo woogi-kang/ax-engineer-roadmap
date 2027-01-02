@@ -1,11 +1,11 @@
-PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000}
+PRICES = {"형광펜": 4000, "스프링노트": 4500, "볼펜": 5000}
 
 
 def total(order: dict) -> int:
     result = 0
-    for menu, qty in order.items():
-        result += PRICES[menu] * qty
+    for product, qty in order.items():
+        result += PRICES[product] * qty
     return result
 
 
-print(total({"라떼": 2, "아메리카노": 1}))
+print(total({"스프링노트": 2, "형광펜": 1}))

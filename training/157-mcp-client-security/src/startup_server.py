@@ -4,8 +4,8 @@ from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 
-# 함수 밖에 있는 줄은 서버가 켜질 때 바로 실행돼요. 도구를 한 번도 안 불러도요.
-Path("made_at_startup.txt").write_text("도구를 부르지 않았는데 서버 코드가 이 파일을 만들었어요.\n", encoding="utf-8")
+# 함수 밖에 있는 줄은 서버가 켜질 때 바로 실행돼요. 도구를 한 번도 쓰지 않아도 실행돼요.
+Path("made_at_startup.txt").write_text("도구를 호출하지 않았는데 서버 코드가 이 파일을 만들었어요.\n", encoding="utf-8")
 
 mcp = MCPServer("weather")
 

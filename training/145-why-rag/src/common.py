@@ -15,7 +15,7 @@ def load_manual() -> dict[str, str]:
 
 
 def ask(prompt: str) -> tuple[str, int]:
-    """프롬프트를 보내고 (답, 읽은 토큰 수)를 돌려줘요."""
+    """프롬프트를 보내고, 답과 모델이 읽은 토큰 수를 함께 받아요."""
     response = ollama.chat(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],

@@ -24,7 +24,7 @@ def read_json(path):
 
 
 def ask(model, text):
-    """문의 하나를 묻고 (분류, 걸린 초, 초당 토큰)을 돌려줘요"""
+    """문의 하나를 보내고 (분류, 걸린 초, 초당 토큰)을 반환해요"""
     start = time.perf_counter()
     response = ollama.chat(
         model=model,
@@ -46,7 +46,7 @@ def ask(model, text):
 
 
 def measure(model, cases):
-    """첫 호출로 모델을 불러오고, 그 뒤 문의를 모두 재요"""
+    """첫 호출로 모델을 메모리에 올리고, 그다음 문의마다 걸린 시간을 재요"""
     start = time.perf_counter()
     ask(model, "안녕하세요")
     load = time.perf_counter() - start

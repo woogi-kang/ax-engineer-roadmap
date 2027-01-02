@@ -1,13 +1,10 @@
-Initialized project `llm-cafe` at `~/llm-cafe`
-Using CPython 3.13.18 interpreter at: /usr/bin/python3.13
+Initialized project `llm-shop` at `~/llm-shop`
+Using CPython 3.13.18
 Creating virtual environment at: .venv
-Resolved 13 packages in 100ms
-Downloading pydantic-core (2.2MiB)
- Downloaded pydantic-core
-Prepared 1 package in 236ms
-Installed 12 packages in 3ms
- + annotated-types==0.8.0
- + anyio==4.16.0
+Resolved 13 packages in 104ms
+Installed 12 packages in 358ms
+ + annotated-types==0.9.0
+ + anyio==4.17.0
  + certifi==2026.11.20
  + h11==0.16.0
  + httpcore==1.0.9

@@ -1,10 +1,10 @@
 from usage import LOG, PRICES, ask, cost
 
-review = "주문하고 20분을 기다렸어요."
+review = "주문하고 일주일을 기다렸어요."
 answers = []
-answers.append(ask("당신은 '우리 카페' 사장님이에요. 리뷰에 답글을 써요.", review, "그냥"))
-answers.append(ask("당신은 '우리 카페' 사장님이에요. 리뷰에 해요체 두 문장으로 답글을 써요.", review, "두 문장"))
-answers.append(ask("당신은 '우리 카페' 사장님이에요. 리뷰에 해요체 두 문장으로 답글을 써요.", review, "상한 30", num_predict=30))
+answers.append(ask("당신은 '우리 문구' 관리자예요. 리뷰에 답글을 써요.", review, "그냥"))
+answers.append(ask("당신은 '우리 문구' 관리자예요. 리뷰에 해요체 두 문장으로 답글을 써요.", review, "두 문장"))
+answers.append(ask("당신은 '우리 문구' 관리자예요. 리뷰에 해요체 두 문장으로 답글을 써요.", review, "상한 30", num_predict=30))
 
 for n, row in enumerate(LOG):
     dollars = cost(row["input"], row["output"], "Sonnet 5.5") * 10_000

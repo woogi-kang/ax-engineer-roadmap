@@ -11,13 +11,13 @@ class State(TypedDict):
 
 
 def notify_and_wait(state: State) -> dict:
-    print("  사장님께 알림 문자를 보냈어요.")  # 멈추기 전에 한 일
+    print("  관리자에게 알림 문자를 보냈어요.")  # 멈추기 전에 한 일
     decision = interrupt({"review": state["review"]})
     return {"approved": decision["action"] == "approve"}
 
 
 def notify(state: State) -> dict:
-    print("  사장님께 알림 문자를 보냈어요.")
+    print("  관리자에게 알림 문자를 보냈어요.")
     return {}
 
 
@@ -31,7 +31,7 @@ def run(title: str, builder: StateGraph) -> None:
     config = {"configurable": {"thread_id": "t1"}}
     print(f"== {title}")
     print("처음 실행:")
-    graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)
+    graph.invoke({"review": "주문하고 일주일을 기다렸어요."}, config)
     print("이어 가기:")
     graph.invoke(Command(resume={"action": "approve"}), config)
     print()

@@ -1,9 +1,8 @@
-아메리카노
+형광펜
 모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
 
-바닐라 라떼
+바인더
 모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
 
-레몬 에이드
+볼펜
 모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
-

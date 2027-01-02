@@ -1,4 +1,4 @@
-"""139강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""139강 README에 넣을 출력을 실제로 실행해서 받아요.
 
 Ollama 서버가 켜져 있고 qwen3:4b-instruct-2507-q4_K_M를 받아 둔 컴퓨터에서, 이 강의 폴더를 현재 위치로 두고 실행해요.
 
@@ -34,8 +34,8 @@ def sh(cmd: str, cwd: Path) -> str:
 
 work = Path(tempfile.mkdtemp())
 try:
-    save("139-01", sh("uv init --no-package llm-cafe", work) + "\n" + sh("uv add ollama", work / "llm-cafe"))
-    proj = work / "llm-cafe"
+    save("139-01", sh("uv init --no-package llm-shop", work) + "\n" + sh("uv add ollama", work / "llm-shop"))
+    proj = work / "llm-shop"
     shutil.copy(SRC / "main.py", proj / "main.py")
     shutil.copy(SRC / "ask.py", proj / "ask.py")
     save("139-02", sh("uv run main.py", proj))

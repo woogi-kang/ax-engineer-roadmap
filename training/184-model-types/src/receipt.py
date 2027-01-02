@@ -21,7 +21,7 @@ class Receipt(BaseModel):
 
 
 def read_receipt(path):
-    """영수증 사진을 읽어 Receipt로 돌려줘요"""
+    """영수증 사진을 읽어 Receipt에 담아요"""
     response = ollama.chat(
         model=MODEL,
         messages=[
@@ -35,7 +35,7 @@ def read_receipt(path):
 
 
 def check(receipt):
-    """품목 금액을 코드로 더해 합계와 견줘요"""
+    """품목 금액을 코드로 더해 합계와 비교해요"""
     added = sum(item.amount for item in receipt.items)
     return added == receipt.total, added
 

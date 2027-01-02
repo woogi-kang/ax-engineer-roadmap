@@ -1,7 +1,7 @@
 CREATE EXTENSION
-   source   | no | score 
-------------+----+-------
- allergy.md |  2 |  0.67
- allergy.md |  3 |  0.00
- allergy.md |  1 |  0.00
+   source    | no | score 
+-------------+----+-------
+ allergy.md  |  2 |  0.75
+ points.md   |  2 |  0.25
+ shipping.md |  3 |  0.25
 (3 rows)

@@ -2,8 +2,8 @@ from pydantic import BaseModel
 
 from llm import ask
 
-review = "음악 소리가 너무 커서 대화가 힘들었어요."
-WRITER = "당신은 '우리 카페' 사장님이에요. 리뷰에 사과하고 고칠 점 하나를 약속하는 답글을 해요체 두 문장으로 써요."
+review = "포장 테이프가 너무 많아서 상자를 뜯기 힘들었어요."
+WRITER = "당신은 '우리 문구' 관리자예요. 리뷰에 사과하고 고칠 점 하나를 약속하는 답글을 해요체 두 문장으로 써요."
 
 
 class Review(BaseModel):
@@ -29,7 +29,7 @@ for round_no in range(1, 4):
     problems = rule_check(draft)
     if not problems:
         judged = Review.model_validate_json(ask(
-            "카페 답글을 평가해요. 사과와 구체적인 고칠 점이 모두 있으면 good은 true, 아니면 무엇이 빠졌는지 feedback에 써요.",
+            "쇼핑몰 답글을 평가해요. 사과와 구체적인 고칠 점이 모두 있으면 good은 true, 아니면 무엇이 빠졌는지 feedback에 써요.",
             f"리뷰: {review}\n답글: {draft}", schema=Review))
         if judged.good:
             print("  통과")

@@ -1,4 +1,4 @@
-"""158강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""158강 README에 넣을 출력을 실제로 실행해서 받아요.
 
     uv run --with ollama --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_responses.py
 

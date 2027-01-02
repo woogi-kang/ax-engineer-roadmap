@@ -1,11 +1,11 @@
-"""147강 슬라이드에만 쓰는 출력을 실제로 받아요. README 응답 칸(gen_responses.py)과 따로예요.
+"""147강 슬라이드에만 쓰는 출력을 실제로 받아요. README에 넣는 출력(gen_responses.py)과 따로예요.
 
     uv run --with ollama tools/gen_slides_extra.py
 
-    147-02  uv run src/chunks.py (모델을 부르지 않아요)
-    147-03  파일 하나에 벡터 하나: 와이파이 질문과 여섯 파일 통째로, seats.md의 문단 셋 (점수)
-    147-04  조각 크기 20, 60, 120, 300자 (겹침 없이)와 문단: 조각 수와 와이파이 질문의 1등 조각
-    147-05  꼬리표 쓰기: 강아지 질문의 위에서 세 조각을 꼬리표와 함께, allergy.md만 남기고 찾기
+    147-02  uv run src/chunks.py (모델을 호출하지 않아요)
+    147-03  파일 하나에 벡터 하나: 송장 번호 질문과 여섯 파일 통째로, shipping.md의 문단 셋 (점수)
+    147-04  조각 크기 20, 60, 120, 300자 (겹침 없이)와 문단: 조각 수와 송장 번호 질문의 1등 조각
+    147-05  꼬리표 쓰기: 각인 상품 반품 질문의 위에서 세 조각을 꼬리표와 함께, 니켈 질문은 allergy.md만 남기고 찾기
     147-06  compare.py의 두 1등 조각을 각각 붙여 대화 모델에게 묻기
     147-07  줄 끝이 \\r\\n인 파일을 split_paragraphs()로 자르기. read_text()가 줄 끝을 \\n으로 바꿔 읽어서 3개로
             나뉘었어요(README 문제 해결 표의 증상이 재현되지 않음). 슬라이드에는 쓰지 않아요.
@@ -65,11 +65,11 @@ if not (OUT / "147-03.txt").exists():
     out = [f"질문: {QUESTION}", "== 파일 하나에 벡터 하나 =="]
     for sc, name in sorted(((cosine(q, v), p.name) for v, p in zip(wv, files)), reverse=True):
         out.append(f"  {sc:.3f}  {name}")
-    seats = [c for c in paras if c["source"] == "seats.md"]
-    sv = embed([c["content"] for c in seats])
-    out.append("== seats.md를 문단 셋으로 ==")
-    for c, v in zip(seats, sv):
-        out.append(f"  {cosine(q, v):.3f}  seats.md {c['no']}: {c['content'][:24]}…")
+    shipping = [c for c in paras if c["source"] == "shipping.md"]
+    sv = embed([c["content"] for c in shipping])
+    out.append("== shipping.md를 문단 셋으로 ==")
+    for c, v in zip(shipping, sv):
+        out.append(f"  {cosine(q, v):.3f}  shipping.md {c['no']}: {c['content'][:24]}…")
     save("147-03", "\n".join(out))
 
 if not (OUT / "147-04.txt").exists():
@@ -90,13 +90,13 @@ if not (OUT / "147-04.txt").exists():
 if not (OUT / "147-05.txt").exists():
     vs = embed([c["content"] for c in paras])
     out = []
-    q1 = "강아지랑 같이 가도 돼요?"
+    q1 = "각인한 것도 반품돼요?"
     qv = embed([q1])[0]
     top = sorted(((cosine(qv, v), c) for v, c in zip(vs, paras)), key=lambda x: x[0], reverse=True)[:3]
     out.append(f"질문: {q1}")
     for sc, c in top:
         out.append(f"  {sc:.3f}  [{c['source']} · {c['title']} · {c['no']}] {c['content'][:22]}…")
-    q2 = "우유 안 들어간 음료 있어요?"
+    q2 = "니켈 안 들어간 상품 있어요?"
     qv = embed([q2])[0]
     out.append("")
     out.append(f"질문: {q2}")
@@ -112,22 +112,22 @@ if not (OUT / "147-05.txt").exists():
 # 147-06  compare.py가 찾은 1등 조각 두 개를 각각 붙여 대화 모델에게 묻기 (temperature 0, seed 7)
 if not (OUT / "147-06.txt").exists():
     CHAT = "qwen3:4b-instruct-2507-q4_K_M"
-    fixed_top = split_fixed((MANUAL / "seats.md").read_text(encoding="utf-8"), 60, 0)[0]
-    para_top = next(c["content"] for c in paras if c["source"] == "seats.md" and c["no"] == 1)
+    fixed_top = split_fixed((MANUAL / "shipping.md").read_text(encoding="utf-8"), 60, 0)[0]
+    para_top = next(c["content"] for c in paras if c["source"] == "shipping.md" and c["no"] == 1)
     out = []
     for name, piece in (("60자 조각", fixed_top), ("문단 조각", para_top)):
-        prompt = f"아래 자료만 보고 손님 질문에 답해 주세요. 자료에 없으면 모른다고 답해요.\n\n<context>\n{piece}\n</context>\n\n질문: {QUESTION}"
+        prompt = f"아래 자료만 보고 고객 질문에 답해 주세요. 자료에 없으면 모른다고 답해요.\n\n<context>\n{piece}\n</context>\n\n질문: {QUESTION}"
         r = ollama.chat(model=CHAT, messages=[{"role": "user", "content": prompt}], options={"temperature": 0, "seed": 7})
         out.append(f"== {name}을 붙였을 때 ==\n답: {r.message.content.strip()}")
     save("147-06", "\n\n".join(out))
 
-# 147-07  줄 끝이 \r\n인 파일(Windows에서 만든 파일처럼)을 split_paragraphs()로 자르기 (모델을 부르지 않아요)
+# 147-07  줄 끝이 \r\n인 파일(Windows에서 만든 파일처럼)을 split_paragraphs()로 자르기 (모델을 호출하지 않아요)
 if not (OUT / "147-07.txt").exists():
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
-        crlf = Path(tmp) / "seats.md"
-        crlf.write_bytes((MANUAL / "seats.md").read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
+        crlf = Path(tmp) / "shipping.md"
+        crlf.write_bytes((MANUAL / "shipping.md").read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
         chunks = split_paragraphs(crlf)
         text = crlf.read_text(encoding="utf-8")
         out = [f"'\\n\\n' in text: {chr(10) * 2 in text}", f"조각 수: {len(chunks)}"]

@@ -2,12 +2,12 @@
   "content": [
     {
       "type": "text",
-      "text": "{\"order_id\":\"A1\",\"menu\":\"라떼\",\"qty\":2,\"total\":9000}"
+      "text": "{\"order_id\":\"A1\",\"product\":\"스프링노트\",\"qty\":2,\"total\":9000}"
     }
   ],
   "structuredContent": {
     "order_id": "A1",
-    "menu": "라떼",
+    "product": "스프링노트",
     "qty": 2,
     "total": 9000
   },

@@ -4,7 +4,7 @@ import ollama
 from pgvector import Vector
 from pydantic import BaseModel
 
-DSN = "postgresql://postgres:cafe1234@localhost:5432/postgres"
+DSN = "postgresql://postgres:shop1234@localhost:5432/postgres"
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 
@@ -51,7 +51,7 @@ def rerank(question: str, rows: list[tuple], keep: int = 3) -> list[tuple[int, t
     scored = []
     for row in rows:
         prompt = f"""[지시]
-손님 질문에 답하는 데 아래 자료가 얼마나 쓸모 있는지 0~3점으로 매겨요.
+고객 질문에 답하는 데 아래 자료가 얼마나 쓸모 있는지 0~3점으로 매겨요.
 3: 이 자료만으로 답할 수 있어요. 2: 답의 일부가 있어요. 1: 주제만 비슷해요. 0: 상관없어요.
 
 [질문]

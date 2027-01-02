@@ -1,6 +1,6 @@
 >>> type(retriever).__name__
 'VectorStoreRetriever'
->>> retriever.invoke("주차할 곳 있어요?")
-Document seats.md#3  반려동물은 1층 테라스 자리에서만 함께하실 
-Document points.md#1  음료 한 잔에 도장 하나를 찍어 드려요. 도
-Document seats.md#1  2층 창가 자리에는 콘센트가 있어요. 와이파
+>>> retriever.invoke("선물 포장도 해 주나요?")
+Document refund.md#3  필기구는 포장을 뜯지 않았다면 받은 날부터 
+Document shipping.md#3  편의점 택배는 상품 금액과 상관없이 배송비가
+Document shipping.md#1  상품 금액이 30,000원 이상이면 배송비가
