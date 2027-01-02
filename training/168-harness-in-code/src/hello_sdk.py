@@ -4,9 +4,9 @@ from claude_agent_sdk import ClaudeAgentOptions, query
 
 from show import show
 
-# 2강 0절의 환경 변수 셋(ANTHROPIC_BASE_URL 등)을 켜 둔 터미널에서 실행해요.
+# 2강의 환경 변수 세 개(ANTHROPIC_BASE_URL 등)를 설정한 터미널에서 실행해요.
 SYSTEM_PROMPTS = {
-    "SDK 기본": None,  # 거의 비어 있는 시스템 프롬프트
+    "SDK 기본": None,  # 한 줄짜리 시스템 프롬프트
     "Claude Code와 같게": {"type": "preset", "preset": "claude_code"},
 }
 
@@ -17,8 +17,8 @@ async def main() -> None:
             model="qwen3-4b-32k",
             system_prompt=system_prompt,
             cwd="../project",                  # 에이전트가 일할 폴더
-            setting_sources=["project"],       # CLAUDE.md(위 폴더까지)와 .claude/ 설정을 읽어요
-            tools=["Read", "Bash"],            # 기본 도구 중 이 둘만
+            setting_sources=["project"],       # CLAUDE.md(위쪽 폴더 포함)와 .claude/를 읽어요
+            tools=["Read", "Bash"],            # 기본 도구 가운데 두 개만 써요
             allowed_tools=["Bash(uv run main.py)"],  # 묻지 않고 실행할 명령
         )
         print(f"== 시스템 프롬프트: {name}")

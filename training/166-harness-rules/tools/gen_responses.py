@@ -1,6 +1,6 @@
-"""166강 README의 출력 칸을 실제로 실행해서 만들어요.
+"""166강 README와 슬라이드의 출력을 실제로 실행해서 받아요.
 
-Ollama에 32K 대화 창 모델 qwen3-4b-32k를 만들어 두고(README 0절), Claude Code가 설치된 컴퓨터에서
+Ollama에 컨텍스트 창이 32K인 모델 qwen3-4b-32k를 만들어 두고(README 0절), Claude Code가 설치된 컴퓨터에서
 이 폴더 안에서 실행해요. Anthropic 계정이나 API 키는 쓰지 않아요.
 
     python3 tools/gen_responses.py
@@ -76,7 +76,7 @@ CASES = {
     "166-08": lambda: claude(project("hello-big", {"CLAUDE.md": big_rules}), HELLO, ["--tools", ""]),
 }
 
-# python3 tools/gen_responses.py 166-02 처럼 번호를 주면 그 칸만 다시 받아요.
+# python3 tools/gen_responses.py 166-02 처럼 번호를 주면 하나만 다시 받아요.
 for case_id in sys.argv[1:] or CASES:
     save(case_id, CASES[case_id]())
 shutil.rmtree(WORK)

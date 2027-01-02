@@ -1,7 +1,7 @@
-"""151강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""151강 README의 출력을 실제로 실행해서 만들어요.
 
 4강의 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요. chunks 표가 없으면 store.py부터 실행해요.
-답 평가는 질문마다 모델을 두 번 불러서 오래 걸려요(클라우드 작업 컴퓨터에서 한 번에 6분쯤).
+답 평가는 질문마다 모델을 두 번까지 호출해서 오래 걸려요.
 
     uv run --with ollama --with "psycopg[binary]" --with pgvector --with pydantic tools/gen_responses.py
 

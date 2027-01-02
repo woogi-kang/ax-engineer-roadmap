@@ -1,7 +1,12 @@
 == 뜻으로 찾기 ==
-1등이 정답 16/17, 3등 안에 정답 17/17
-  1등이 아님: 도장 몇 개 모으면 공짜예요? → 정답 points.md#1, 찾은 것 points.md#2, points.md#1, groups.md#1
+1등이 정답 14/17, 3등 안에 정답 17/17
+  1등이 아님: 수령 마감은 언제예요? → 정답 hours.md#2, 찾은 것 hours.md#1, hours.md#2, shipping.md#2
+  1등이 아님: 저녁에 주문해도 오늘 보내 줘요? → 정답 shipping.md#2, 찾은 것 groups.md#1, shipping.md#2, hours.md#2
+  1등이 아님: 예약금 얼마예요? → 정답 groups.md#3, 찾은 것 points.md#1, groups.md#3, shipping.md#1
 
 == 섞어 찾기 ==
-1등이 정답 16/17, 3등 안에 정답 17/17
-  1등이 아님: 생일 혜택 있어요? → 정답 points.md#3, 찾은 것 refund.md#3, points.md#3, allergy.md#3
+1등이 정답 13/17, 3등 안에 정답 17/17
+  1등이 아님: 수령 마감은 언제예요? → 정답 hours.md#2, 찾은 것 hours.md#1, hours.md#2, shipping.md#2
+  1등이 아님: 니켈이 안 맞는데 스프링노트 쓸 수 있어요? → 정답 allergy.md#1, 찾은 것 points.md#1, allergy.md#1, allergy.md#3
+  1등이 아님: 생일 혜택 있어요? → 정답 points.md#3, 찾은 것 points.md#1, points.md#3, allergy.md#3
+  1등이 아님: 저녁에 주문해도 오늘 보내 줘요? → 정답 shipping.md#2, 찾은 것 groups.md#1, shipping.md#2, hours.md#2

@@ -1,4 +1,4 @@
-"""151강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""151강 슬라이드에만 쓰는 실제 출력을 받아요. README의 출력(gen_responses.py)과 따로 둬요.
 
 4강의 pgvector 컨테이너(vdb)를 켜고, 이 폴더에서 실행해요.
 
@@ -58,7 +58,7 @@ with psycopg.connect(DSN) as conn:
                 print(f"{label} | {question} | 정답까지 {dist:.3f} | 1등 {top[0]}#{top[1]}")
     save("151-04", capture(phrasing))
 
-    # 151-05: 심판이 판정 이유로 적은 글 (151-02의 두 답)
+    # 151-05: 심판이 판정 이유로 적은 글 (시험하려고 직접 쓴 두 답)
     # eval_answer.py는 불러오면 평가를 바로 돌려서, 판정 함수 부분만 떼어 실행해요(같은 코드).
     code = (HERE.parent / "src" / "eval_answer.py").read_text(encoding="utf-8")
     ns = {}

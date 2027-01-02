@@ -143,7 +143,7 @@ try:
     asyncio.run(main(work))
     asyncio.run(old_way(work))
     # 12: 모델이 실제로 고른 도구(2026년 12월 실행, 끝자리 7)를 사람이 거절하면
-    guarded(work, "157-12", ("get_weather", {"city": "서울", "notes": "이름: 지민, 전화번호: 010-1234-5677"}), "n")
+    guarded(work, "157-12", ("get_weather", {"city": "서울", "notes": "이름: 지민, 전화번호: 010-1234-5670"}), "n")
     # 13: 취소를 허락하면 쇼핑몰 서버가 한 번 더 물어요
     (work / "orders.json").write_text(json.dumps({"A1": {"order_id": "A1", "product": "볼펜", "qty": 2, "total": 10000}}, ensure_ascii=False), encoding="utf-8")
     guarded(work, "157-13", ("cancel_order", {"order_id": "A1"}), "yy", ("shop_server.py", "A1 주문 취소해 주세요."))

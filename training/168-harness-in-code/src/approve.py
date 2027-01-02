@@ -4,12 +4,12 @@ from claude_agent_sdk import ClaudeAgentOptions, PermissionResultAllow, Permissi
 
 from show import show
 
-# 실제 서비스라면 화면의 버튼으로 받을 사람의 결정이에요.
+# 연습용 승인 목록이에요. 실제 서비스에서는 관리자가 버튼으로 정해요.
 APPROVED = {"Bash": ["uv run main.py"]}
 
 
 async def ask_admin(tool_name: str, tool_input: dict, context) -> PermissionResultAllow | PermissionResultDeny:
-    """미리 허락하지 않은 도구를 쓰려 할 때마다 SDK가 불러요. LangChain과 LangGraph 4강의 사람 승인과 같은 일을 해요."""
+    """미리 허용하지 않은 도구를 쓰려고 할 때마다 SDK가 호출해요."""
     command = tool_input.get("command", "")
     if command in APPROVED.get(tool_name, []):
         print(f"  (승인: {tool_name} {command})")
@@ -35,7 +35,7 @@ async def main() -> None:
     for question in QUESTIONS:
         print(f"== {question}")
 
-        # can_use_tool을 쓰려면 프롬프트를 한 번에 주지 않고 흘려보내는(stream) 방식으로 줘야 해요.
+        # can_use_tool을 쓸 때는 질문을 문자열 대신 메시지를 내보내는 함수로 줘요.
         async def prompt():
             yield {"type": "user", "message": {"role": "user", "content": question}}
 

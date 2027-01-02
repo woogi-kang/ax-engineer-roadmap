@@ -1,10 +1,10 @@
-"""152강 슬라이드에만 쓰는 실제 출력을 받아요. README 응답 칸(gen_responses.py)과 따로 둬요.
+"""152강 슬라이드에만 쓰는 실제 출력을 받아요. README의 출력(gen_responses.py)과 따로 둬요.
 
 README 1번의 neo4j 컨테이너(graph)를 켜고, gen_responses.py로 그래프를 채운 뒤 이 폴더에서 실행해요.
 
     python3 tools/gen_slides_extra.py
 
-결과는 tools/out/152-08.txt ~ 152-13.txt에 저장돼요. 모델은 부르지 않아요.
+결과는 tools/out/152-08.txt ~ 152-13.txt에 저장돼요. 모델은 호출하지 않아요.
 그래프에 들어 있는 상품과 소재는 읽기만 해요. CREATE와 MERGE 비교(152-09)는 연습용 라벨 Practice로 만들고,
 끝나면 Practice 노드만 지워요.
 """

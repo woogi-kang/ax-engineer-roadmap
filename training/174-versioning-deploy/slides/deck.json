@@ -33,19 +33,19 @@
   ],
   "sections": {
     "p1": {
-      "description": "들어가기",
+      "description": "바뀐 것 찾기",
       "start": "same_name"
     },
     "p2": {
-      "description": "판 고정",
+      "description": "버전 고정하기",
       "start": "config"
     },
     "p3": {
-      "description": "대비책",
+      "description": "대비책 만들기",
       "start": "fallback_code"
     },
     "p4": {
-      "description": "나눠 내보내기",
+      "description": "일부에게 먼저 배포하기",
       "start": "canary"
     },
     "p5": {

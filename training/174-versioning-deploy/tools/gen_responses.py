@@ -1,12 +1,13 @@
-"""174강 README의 응답 칸을 실제로 실행해서 만들어요.
+"""174강 README의 출력을 실제로 실행해서 만들어요.
 
-이 폴더에서 실행해요. src를 임시 폴더로 복사해서 돌려요(174-02는 config.py 한 줄을, 174-06은 canary.json의 비율을 바꿔요).
+이 폴더에서 실행해요. src를 임시 폴더로 복사해서 실행해요(174-02는 config.py의 MODEL_ID를 설치된 모델의 ID로, 174-06은 canary.json의 비율을 0으로 바꿔요).
 
     uv run --with ollama --with langchain --with langchain-ollama tools/gen_responses.py
 
 결과는 tools/out/174-NN.txt에만 저장해요.
 """
 
+import re
 import shutil
 import subprocess
 import sys
@@ -35,7 +36,8 @@ def save(case_id: str, text: str) -> None:
 
 
 save("174-01", run("check_pins.py"))
-save("174-02", run("check_pins.py", 'MODEL_ID = "7d17a4cf14ec"', 'MODEL_ID = "a80c4f17acd5"'))
+installed = re.search(r"설치: \S+ (\w+)", (OUT / "174-01.txt").read_text(encoding="utf-8")).group(1)
+save("174-02", run("check_pins.py", 'MODEL_ID = "7d17a4cf14ec"', f'MODEL_ID = "{installed}"'))
 save("174-03", run("fallback.py").rsplit("\n$ echo", 1)[0])
 save("174-04", run("fallback_lc.py").rsplit("\n$ echo", 1)[0])
 save("174-05", run("canary.py").rsplit("\n$ echo", 1)[0])

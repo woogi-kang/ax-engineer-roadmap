@@ -52,7 +52,7 @@
       "start": "no_tools"
     },
     "p5": {
-      "description": "대화 창",
+      "description": "컨텍스트 창",
       "start": "ctx_runs"
     },
     "p6": {

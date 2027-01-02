@@ -1,4 +1,4 @@
-"""Claude Code가 Bash를 실행하기 직전에 부르는 훅이에요. rm -rf가 들어 있으면 막아요."""
+"""Claude Code가 Bash를 실행하기 직전에 거치는 훅이에요. rm -rf가 들어 있으면 막아요."""
 
 import json
 import sys

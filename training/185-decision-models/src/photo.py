@@ -6,7 +6,7 @@ MODEL = "d3:2b"
 
 
 def yes(path, question):
-    """그림을 보고 예일 확률을 돌려줘요"""
+    """사진을 보고 질문의 답이 예일 확률을 반환해요"""
     with open(path, "rb") as f:
         image = base64.b64encode(f.read()).decode()
     response = ollama.systemone(

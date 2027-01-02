@@ -22,12 +22,12 @@ async def get_price(args: dict) -> dict:
     return {"content": [{"type": "text", "text": f"{product}은(는) {PRICES[product]}원이에요."}]}
 
 
-# 별도 프로그램 없이, 이 파이썬 프로그램 안에서 도는 MCP 서버예요.
+# 따로 실행하지 않고 이 파이썬 프로그램 안에서 쓰는 MCP 서버예요.
 shop = create_sdk_mcp_server("shop", tools=[get_price])
 
 options = ClaudeAgentOptions(
     model="qwen3-4b-32k",
-    tools=[],                                  # 기본 도구는 하나도 안 줘요
+    tools=[],                                  # 기본 도구는 쓰지 않아요
     mcp_servers={"shop": shop},
     allowed_tools=["mcp__shop__get_price"],
     system_prompt="당신은 '우리 문구'의 안내 도우미예요. 해요체로 짧게 답해요.",
