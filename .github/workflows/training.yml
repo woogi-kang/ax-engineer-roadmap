@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version-file: .python-version
@@ -34,6 +35,12 @@ jobs:
           cache-dependency-path: training/site/package-lock.json
       - name: Test the engines with independent examples
         run: node --test training/site/engines/smoke.test.mjs
+      - name: Test the Korean review check
+        run: node --test training/site/scripts/korean-review.test.mjs
+      - name: Check Korean review records
+        # 병합 커밋의 첫 부모가 dev예요. main으로 올리는 PR은 이미 dev에서 확인했어요.
+        if: github.event_name == 'pull_request' && github.base_ref == 'dev'
+        run: node training/site/scripts/korean-review.mjs check HEAD^1
       - name: Install packages for Python answer checks
         run: |
           python3 -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3
