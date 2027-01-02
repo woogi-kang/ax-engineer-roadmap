@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CurriculumList from "@/components/CurriculumList";
 import JsonLd from "@/components/JsonLd";
+import { problemCases } from "@/lib/cases";
 import { load } from "@/lib/content";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./lectures.css";
@@ -28,7 +29,7 @@ export default function LecturesPage() {
         ]}
       />
       <noscript><style>{`.catalog-results .stage[hidden] { display: grid !important; }`}</style></noscript>
-      <CurriculumList areas={areas} extras={extras} projects={projects.length} />
+      <CurriculumList areas={areas} extras={extras} projects={projects.length} cases={problemCases().length} />
     </>
   );
 }

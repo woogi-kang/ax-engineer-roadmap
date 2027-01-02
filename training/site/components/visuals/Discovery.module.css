@@ -16,7 +16,7 @@
 .picks button { cursor: pointer; width: 34px; height: 34px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--card); color: var(--sub); font-size: var(--fs-sm); }
 .picks button:hover { border-color: var(--pri); }
 .picks button[data-low=true] { border-style: dashed; }
-.picks button[aria-pressed=true] { background: var(--pri); border-color: var(--pri); color: var(--ac-ink); font-weight: 650; }
+.picks button[aria-pressed=true] { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); font-weight: 650; }
 .picks button[aria-pressed=true][data-low=true] { background: var(--warn); border-color: var(--warn); border-style: solid; }
 .sub { text-align: right; color: var(--sub); font-size: var(--fs-sm); }
 .table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: var(--fs-sm); }

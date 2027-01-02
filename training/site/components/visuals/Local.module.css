@@ -28,7 +28,7 @@
 .capacity button[aria-pressed="true"] {
   border-color: var(--pri);
   background: var(--pri);
-  color: var(--ac-ink);
+  color: var(--pri-ink);
   font-weight: 600;
 }
 

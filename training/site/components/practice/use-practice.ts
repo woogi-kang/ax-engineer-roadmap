@@ -12,8 +12,8 @@ export const STATUS: Record<string, string> = {
   running: "실행하고 있어요",
 };
 
-/** first는 처음 보여 줄 코드예요. 고치던 코드로 이어 갈 때 넘겨요. */
-export function usePractice(dir: string, kind: Kind, cell: ViewCell, first = cell.code) {
+/** first는 처음 보여 줄 코드예요. 고치던 코드로 이어 갈 때 넘겨요. from은 "처음 코드로"를 눌렀을 때의 코드예요. */
+export function usePractice(dir: string, kind: Kind, cell: ViewCell, first = cell.code, from = cell.code) {
   const [code, setCode] = useState(first);
   const [version, setVersion] = useState(0);
   const [out, setOut] = useState<string[] | null>(null);
@@ -73,7 +73,7 @@ export function usePractice(dir: string, kind: Kind, cell: ViewCell, first = cel
     setState("idle");
   };
   const reset = () => {
-    edit(cell.code);
+    edit(from);
     setVersion((v) => v + 1);
   };
 

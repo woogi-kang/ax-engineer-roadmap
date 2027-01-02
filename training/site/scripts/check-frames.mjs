@@ -15,6 +15,8 @@ const FRAMES = [
   [/^\/lectures\/$/, "개발 기초", "lecture-catalog"],
   [/^\/lectures\/projects\/$/, "미니 프로젝트 목록", "pj-lv"],
   [/^\/lectures\/projects\/[^/]+\/$/, "미니 프로젝트", "proj-steps"],
+  [/^\/lectures\/cases\/$/, "문제 해결 사례 목록", "pj-lv"],
+  [/^\/lectures\/cases\/[^/]+\/$/, "문제 해결 사례", "case-steps"],
   [/^\/lectures\/[^/]+\/$/, "과목", "course-two"],
   [/^\/ax-engineer\/$/, "AX 엔지니어 소개", "axe-path"],
   [/^\/(chapters|extras)\/[^/]+\/$/, "강의", "rd"],

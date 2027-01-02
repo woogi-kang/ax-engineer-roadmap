@@ -1,0 +1,29 @@
+[
+  {
+    "dir": "sale-open",
+    "title": "10시에 할인 판매를 시작하자 상품 화면까지 느려졌어요",
+    "summary": "고객 200명이 한꺼번에 몰리는 상황을 재현하고, 상품 화면이 느려진 원인을 찾아 고쳐요",
+    "area": "백엔드",
+    "level": "응용",
+    "hours": "2~3",
+    "stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "lectures": [
+      "207-fastapi-redis",
+      "209-fastapi-deploy-ready",
+      "214-fastapi-slow-query",
+      "225-fastapi-load-test"
+    ],
+    "keywords": [
+      "캐시 스탬피드",
+      "캐시 쇄도",
+      "트래픽",
+      "오픈런",
+      "p95"
+    ],
+    "slides": "sale-open-slides.html"
+  }
+]
