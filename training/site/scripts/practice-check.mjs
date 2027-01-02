@@ -3,6 +3,7 @@
 //   node scripts/practice-check.mjs 13 36      고른 챕터만(번외는 extras/react-why처럼 폴더 이름으로)
 //   node scripts/practice-check.mjs --accept   다른 칸에 diff 메모를 적어 둬요(사람이 먼저 차이를 읽고 써요)
 // 다른 칸은 practice.json에 "diff" 메모가 있어야 해요. 메모 없이 다르면 실패로 끝나요.
+// 고쳐 보라고 적은 칸은 반대로 봐요. 처음 코드가 이미 정답이면 풀 것이 없어서 실패로 끝나요.
 import fs from "node:fs";
 import path from "node:path";
 import { loadPyodide } from "pyodide";
@@ -33,6 +34,9 @@ let total = 0;
 let same = 0;
 let noted = 0;
 const bad = [];
+const solved = [];
+/** 메모가 "무엇을 고치라"는 말이면 고쳐 보는 칸이에요. 고치면 출력이 달라지는 칸(76, 77, 78강)은 처음 출력을 expect에 적어 둬서 빼요. */
+const asksFix = (diff = "") => /고쳐|고치(?!기 전)|고친(?! 뒤에는)|채워|더해|추가|바꿔|바꾸(?!면)|넣어|옮겨|되게|나오게|처음 코드는/.test(diff) && !/"수업 출력과 달라요"가 (?:뜨|떠)|Safari|사파리/.test(diff);
 const t0 = Date.now();
 
 // 받아 두지 못한 패키지(CDN이 막힌 환경)를 쓰는 챕터는 건너뛰어요. Cloudflare 빌드와 CI에서는 copy-engines가 먼저 멈춰요.
@@ -106,6 +110,7 @@ for (const d of dirs) {
     const c = compare(r.out, cell.expect);
     if (c.same) {
       same++;
+      if (asksFix(cell.diff) && !accept) solved.push(`${d} ${cell.id}  ${cell.title ?? ""}`);
       if (cell.diff && accept) {
         delete cell.diff;
         changed = true;
@@ -144,6 +149,8 @@ for (const { d, cell, c } of bad) {
 }
 console.log(`\n실습 칸 ${total}개: 같음 ${same}, 다름(메모 있음) ${noted}, 다름(메모 없음) ${bad.length}  ${((Date.now() - t0) / 1000).toFixed(1)}초`);
 if (skipped.length) console.warn(`경고: 파이썬 패키지를 받아 두지 못해서 건너뛴 챕터: ${skipped.join(", ")}`);
+if (solved.length) console.error(`\n처음 코드가 이미 정답인 고쳐 보는 칸 ${solved.length}개\n  ${solved.join("\n  ")}
+고치는 법: practice.json의 code에서 고칠 곳을 비우거나 틀리게 적어요. 고친 뒤에 나올 출력은 expect에 그대로 둬요.`);
 const missing = missingClasses();
 if (missing.length) {
   console.error(`\nReact 실습 칸의 CSS에 없는 클래스 ${missing.length}개\n  ${missing.join("\n  ")}
@@ -151,4 +158,4 @@ if (missing.length) {
   Tailwind 이름이면: node scripts/practice/tailwind.mjs <Tailwind가 깔린 앱 폴더>로 engines/practice-tailwind.css를 다시 만들어요.
   직접 만든 CSS의 이름이거나 일부러 틀리게 적은 이름이면: scripts/practice/tailwind.mjs의 NOT_TAILWIND에 더해요.`);
 }
-if ((bad.length || missing.length) && !accept) process.exit(1);
+if ((bad.length || solved.length || missing.length) && !accept) process.exit(1);

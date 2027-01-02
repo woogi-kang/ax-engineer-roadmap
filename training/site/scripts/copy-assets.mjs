@@ -5,6 +5,7 @@ import path from "node:path";
 import { siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
 import { readPosts } from "../lib/blog-files.mjs";
 import { lessonThumbs } from "./lesson-thumbs.mjs";
+import { turnDeck } from "./deck-turn.mjs";
 import { caseZip, folderZip, linkedFolders, zip, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
@@ -35,7 +36,7 @@ function copy(from, to) {
   if (!fs.existsSync(from)) throw new Error(`없는 파일: ${path.relative(ROOT, from)}`);
   fs.mkdirSync(path.dirname(to), { recursive: true });
   if (to.endsWith("-slides.html")) {
-    const html = fs.readFileSync(from, "utf8");
+    const html = turnDeck(fs.readFileSync(from, "utf8"), path.relative(ROOT, from));
     const output = html.replace("</title>", "</title>" + favicon);
     fs.writeFileSync(to, output.replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Noto\+Sans\+KR:[^"]*family=JetBrains\+Mono:[^"]*">/g, localFonts));
   } else {
