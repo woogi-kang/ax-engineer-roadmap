@@ -47,7 +47,7 @@
       "start": "cover"
     },
     "p1": {
-      "description": "왜 매개변수가 필요한가요",
+      "description": "매개변수가 필요한 이유",
       "start": "why"
     },
     "p2": {
@@ -59,7 +59,7 @@
       "start": "hint_trap"
     },
     "p4": {
-      "description": "422 읽기",
+      "description": "422 응답 읽기",
       "start": "e422"
     },
     "p5": {
@@ -67,7 +67,7 @@
       "start": "query_code"
     },
     "p6": {
-      "description": "경로와 쿼리 나눠 쓰기",
+      "description": "경로와 쿼리 구분하기",
       "start": "pvq"
     },
     "p7": {
@@ -75,7 +75,7 @@
       "start": "e_name"
     },
     "p8": {
-      "description": "실제 상황",
+      "description": "실무 예제",
       "start": "x_cheap"
     },
     "wrap": {

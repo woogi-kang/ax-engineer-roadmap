@@ -1,0 +1,9 @@
+FROM astral/uv:python3.15-trixie-slim
+WORKDIR /app
+# Copy pyproject.toml and uv.lock first, then sync
+COPY pyproject.toml uv.lock /app/
+RUN uv sync --locked --no-dev
+# Copy the rest of the code
+COPY . .
+# Start the app
+CMD ["uv", "run", "--no-dev", "fastapi", "run", "main.py"]

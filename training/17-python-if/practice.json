@@ -6,31 +6,31 @@
   {
    "id": "r1c1",
    "chain": "r1",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\norder = \"tea\"\nprint(menu[order])",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\norder = \"tape\"\nprint(prices[order])",
    "expect": [
-    "KeyError: 'tea'"
+    "KeyError: 'tape'"
    ],
    "err": true,
    "page": 4,
-   "title": "메뉴판에 없는 주문이 오면 셀이 멈춰요",
-   "part": "1. 참과 거짓으로 길 고르기"
+   "title": "가격표에 없는 상품을 주문하면 셀이 멈춰요",
+   "part": "1. 참과 거짓으로 실행할 줄 고르기"
   },
   {
    "id": "r1c2",
    "chain": "r1",
-   "code": "money = 5000\nprice = 4500\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"다음 손님\")",
+   "code": "money = 5000\nprice = 4500\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"다음 고객\")",
    "expect": [
     "주문할 수 있어요",
-    "다음 손님"
+    "다음 고객"
    ],
    "page": 6,
-   "title": "가장 짧은 if는 조건 한 줄, 들여쓴 줄 하나예요",
-   "part": "1. 참과 거짓으로 길 고르기"
+   "title": "조건 한 줄, 들여쓴 한 줄로 쓰는 가장 짧은 if",
+   "part": "1. 참과 거짓으로 실행할 줄 고르기"
   },
   {
    "id": "r1c3",
    "chain": "r1",
-   "code": "print(money >= price)\nprint(money == price)\nprint(\"tea\" in menu)\nprint(\"tea\" not in menu)\nprint(type(money >= price))",
+   "code": "print(money >= price)\nprint(money == price)\nprint(\"tape\" in prices)\nprint(\"tape\" not in prices)\nprint(type(money >= price))",
    "expect": [
     "True",
     "False",
@@ -40,15 +40,15 @@
    ],
    "page": 7,
    "title": "조건 자리에는 True나 False가 나오는 식을 적어요",
-   "part": "1. 참과 거짓으로 길 고르기"
+   "part": "1. 참과 거짓으로 실행할 줄 고르기"
   },
   {
    "id": "r2c1",
    "chain": "r2",
-   "code": "price = 4500\nmoney = 5000\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"다음 손님\")",
+   "code": "price = 4500\nmoney = 5000\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"다음 고객\")",
    "expect": [
     "주문할 수 있어요",
-    "다음 손님"
+    "다음 고객"
    ],
    "page": 8,
    "title": "조건이 False면 들여쓴 줄을 건너뛰어요",
@@ -57,9 +57,9 @@
   {
    "id": "r2c2",
    "chain": "r2",
-   "code": "money = 3000\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"다음 손님\")",
+   "code": "money = 3000\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"다음 고객\")",
    "expect": [
-    "다음 손님"
+    "다음 고객"
    ],
    "page": 8,
    "title": "조건이 False면 들여쓴 줄을 건너뛰어요",
@@ -68,9 +68,9 @@
   {
    "id": "r2c3",
    "chain": "r2",
-   "code": "money = 3000\nif money >= price:\n    print(\"주문할 수 있어요\")\n    print(\"커피 나왔어요\")\nprint(\"다음 손님\")",
+   "code": "money = 3000\nif money >= price:\n    print(\"주문할 수 있어요\")\n    print(\"상품을 보냈어요\")\nprint(\"다음 고객\")",
    "expect": [
-    "다음 손님"
+    "다음 고객"
    ],
    "page": 9,
    "title": "들여쓴 줄까지가 if에 속해요",
@@ -79,10 +79,10 @@
   {
    "id": "r2c4",
    "chain": "r2",
-   "code": "money = 3000\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"커피 나왔어요\")\nprint(\"다음 손님\")",
+   "code": "money = 3000\nif money >= price:\n    print(\"주문할 수 있어요\")\nprint(\"상품을 보냈어요\")\nprint(\"다음 고객\")",
    "expect": [
-    "커피 나왔어요",
-    "다음 손님"
+    "상품을 보냈어요",
+    "다음 고객"
    ],
    "page": 9,
    "title": "들여쓴 줄까지가 if에 속해요",
@@ -96,7 +96,7 @@
     "1500원 더 필요해요"
    ],
    "page": 10,
-   "title": "else는 조건이 False일 때 갈 길이에요",
+   "title": "조건이 False일 때 실행하는 else",
    "part": "2. if, else, elif"
   },
   {
@@ -107,7 +107,7 @@
     "5% 할인"
    ],
    "page": 11,
-   "title": "elif로 갈림길을 셋 이상 만들어요",
+   "title": "elif로 셋 이상 가운데 하나를 골라요",
    "part": "2. if, else, elif"
   },
   {
@@ -118,7 +118,7 @@
     "10% 할인"
    ],
    "page": 11,
-   "title": "elif로 갈림길을 셋 이상 만들어요",
+   "title": "elif로 셋 이상 가운데 하나를 골라요",
    "part": "2. if, else, elif"
   },
   {
@@ -129,7 +129,7 @@
     "할인 없음"
    ],
    "page": 11,
-   "title": "elif로 갈림길을 셋 이상 만들어요",
+   "title": "elif로 셋 이상 가운데 하나를 골라요",
    "part": "2. if, else, elif"
   },
   {
@@ -191,9 +191,9 @@
   {
    "id": "r3c4",
    "chain": "r3",
-   "code": "is_member = False\ntotal = 60000\nif is_member or total >= 50000:\n    print(\"할인해 드려요\")",
+   "code": "is_member = False\ntotal = 60000\nif is_member or total >= 50000:\n    print(\"배송비가 무료예요\")",
    "expect": [
-    "할인해 드려요"
+    "배송비가 무료예요"
    ],
    "page": 16,
    "title": "or는 하나만 True여도 True예요",
@@ -202,42 +202,42 @@
   {
    "id": "r3c5",
    "chain": "r3",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\norder = \"tea\"\nif not order in menu:\n    print(\"메뉴판에 없어요\")\nif order not in menu:\n    print(\"메뉴판에 없어요\")",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\norder = \"tape\"\nif not order in prices:\n    print(\"가격표에 없어요\")\nif order not in prices:\n    print(\"가격표에 없어요\")",
    "expect": [
-    "메뉴판에 없어요",
-    "메뉴판에 없어요"
+    "가격표에 없어요",
+    "가격표에 없어요"
    ],
    "page": 17,
-   "title": "not과 not in으로 반대를 물어요",
+   "title": "not과 not in으로 반대를 확인해요",
    "part": "3. 조건 합치기"
   },
   {
    "id": "r3c6",
    "chain": "r3",
-   "code": "hour = 14\nif 9 <= hour < 18:\n    print(\"영업 중이에요\")\nif hour >= 9 and hour < 18:\n    print(\"영업 중이에요\")",
+   "code": "hour = 14\nif 9 <= hour < 18:\n    print(\"상담할 수 있어요\")\nif hour >= 9 and hour < 18:\n    print(\"상담할 수 있어요\")",
    "expect": [
-    "영업 중이에요",
-    "영업 중이에요"
+    "상담할 수 있어요",
+    "상담할 수 있어요"
    ],
    "page": 18,
-   "title": "범위는 9 <= hour < 18처럼 이어 적어요",
+   "title": "범위는 9 <= hour < 18처럼 이어서 적어요",
    "part": "3. 조건 합치기"
   },
   {
    "id": "r3c7",
    "chain": "r3",
-   "code": "hour = 20\nif 9 <= hour < 18:\n    print(\"영업 중이에요\")\nelse:\n    print(\"문 닫았어요\")",
+   "code": "hour = 20\nif 9 <= hour < 18:\n    print(\"상담할 수 있어요\")\nelse:\n    print(\"상담 시간이 끝났어요\")",
    "expect": [
-    "문 닫았어요"
+    "상담 시간이 끝났어요"
    ],
    "page": 18,
-   "title": "범위는 9 <= hour < 18처럼 이어 적어요",
+   "title": "범위는 9 <= hour < 18처럼 이어서 적어요",
    "part": "3. 조건 합치기"
   },
   {
    "id": "r3c8",
    "chain": "r3",
-   "code": "print(bool(0), bool(4500))\nprint(bool(\"\"), bool(\"tea\"))\nprint(bool([]), bool([\"tea\"]))\nprint(bool({}), bool(set()))\nprint(bool(None))",
+   "code": "print(bool(0), bool(4500))\nprint(bool(\"\"), bool(\"pen\"))\nprint(bool([]), bool([\"pen\"]))\nprint(bool({}), bool(set()))\nprint(bool(None))",
    "expect": [
     "False True",
     "False True",
@@ -252,48 +252,48 @@
   {
    "id": "r3c9",
    "chain": "r3",
-   "code": "orders = []\nif orders:\n    print(len(orders), \"잔 주문\")\nelse:\n    print(\"아직 주문이 없어요\")\nif len(orders) > 0:\n    print(len(orders), \"잔 주문\")\nelse:\n    print(\"아직 주문이 없어요\")",
+   "code": "orders = []\nif orders:\n    print(len(orders), \"개 주문\")\nelse:\n    print(\"아직 주문이 없어요\")\nif len(orders) > 0:\n    print(len(orders), \"개 주문\")\nelse:\n    print(\"아직 주문이 없어요\")",
    "expect": [
     "아직 주문이 없어요",
     "아직 주문이 없어요"
    ],
    "page": 20,
-   "title": "if orders:는 하나라도 있는지 묻는 거예요",
+   "title": "if orders:는 주문이 하나라도 있는지 확인해요",
    "part": "3. 조건 합치기"
   },
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\nprices = [4500, 5000, 6500, 4000]\ncheap = []\nfor p in prices:\n    if p <= 5000:\n        cheap.append(p)\nprint(cheap)",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\nprice_list = [4500, 5000, 6500, 4000]\ncheap = []\nfor p in price_list:\n    if p <= 5000:\n        cheap.append(p)\nprint(cheap)",
    "expect": [
     "[4500, 5000, 4000]"
    ],
    "page": 21,
-   "title": "for 안의 if로 골라 담아요",
+   "title": "for 안에 if를 넣어 필요한 값만 담아요",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
    "id": "r4c2",
    "chain": "r4",
-   "code": "orders = [\"coffee\", \"latte\", \"coffee\", \"cake\", \"tea\", \"coffee\"]\nn = 0\nfor o in orders:\n    if o == \"coffee\":\n        n += 1\nprint(n)\nprint(orders.count(\"coffee\"))",
+   "code": "orders = [\"note\", \"pen\", \"note\", \"stamp\", \"scissors\", \"note\"]\nn = 0\nfor o in orders:\n    if o == \"note\":\n        n += 1\nprint(n)\nprint(orders.count(\"note\"))",
    "expect": [
     "3",
     "3"
    ],
    "page": 22,
-   "title": "조건에 맞는 것만 세요",
+   "title": "조건에 맞는 값의 개수 세기",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
    "id": "r4c3",
    "chain": "r4",
-   "code": "for name, price in menu.items():\n    if price <= 5000:\n        print(name, price)",
+   "code": "for name, price in prices.items():\n    if price <= 5000:\n        print(name, price)",
    "expect": [
-    "coffee 4500",
-    "latte 5000"
+    "note 4500",
+    "pen 5000"
    ],
    "page": 23,
-   "title": "딕셔너리에서 조건에 맞는 메뉴를 찾아요",
+   "title": "딕셔너리에서 조건에 맞는 상품 찾기",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
@@ -305,62 +305,62 @@
     "5% 할인"
    ],
    "page": 24,
-   "title": "if와 else를 한 줄로 줄여 쓸 수 있어요",
+   "title": "if와 else를 한 줄로 줄여 쓰기",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
    "id": "r4c5",
    "chain": "r4",
-   "code": "if \"cakee\" in menu:\n    price = menu[\"cakee\"]\nelse:\n    price = 5000\nprint(price)\nprint(menu[\"cakee\"] if \"cakee\" in menu else 5000)\nprint(menu.get(\"cakee\", 5000))",
+   "code": "if \"stampp\" in prices:\n    price = prices[\"stampp\"]\nelse:\n    price = 5000\nprint(price)\nprint(prices[\"stampp\"] if \"stampp\" in prices else 5000)\nprint(prices.get(\"stampp\", 5000))",
    "expect": [
     "5000",
     "5000",
     "5000"
    ],
    "page": 25,
-   "title": "4강의 get을 이제 if로 풀어서 읽어요",
+   "title": "4강의 get을 if로 풀어 써요",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
    "id": "r4c6",
    "chain": "r4",
-   "code": "menus = {\"coffee\", \"cake\"}\nif \"juice\" in menus:\n    menus.remove(\"juice\")\nprint(sorted(menus))\nmenus.discard(\"juice\")\nprint(sorted(menus))",
+   "code": "products = {\"note\", \"stamp\"}\nif \"tape\" in products:\n    products.remove(\"tape\")\nprint(sorted(products))\nproducts.discard(\"tape\")\nprint(sorted(products))",
    "expect": [
-    "['cake', 'coffee']",
-    "['cake', 'coffee']"
+    "['note', 'stamp']",
+    "['note', 'stamp']"
    ],
    "page": 26,
-   "title": "5강에서 읽기만 한 코드를 직접 쳐 봐요",
+   "title": "5강에서 읽기만 한 코드 직접 적기",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
    "id": "r4c7",
    "chain": "r4",
-   "code": "kinds = []\nfor o in orders:\n    if o not in kinds:\n        kinds.append(o)\nprint(kinds)\nprint(sorted(set(orders)))",
+   "code": "orders = [\"pen\", \"note\", \"pen\",\n          \"stamp\", \"note\"]\nkinds = []\nfor o in orders:\n    if o not in kinds:\n        kinds.append(o)\nprint(kinds)\nprint(sorted(set(orders)))",
    "expect": [
-    "['coffee', 'latte', 'cake', 'tea']",
-    "['cake', 'coffee', 'latte', 'tea']"
+    "['pen', 'note', 'stamp']",
+    "['note', 'pen', 'stamp']"
    ],
    "page": 26,
-   "title": "5강에서 읽기만 한 코드를 직접 쳐 봐요",
+   "title": "5강에서 읽기만 한 코드 직접 적기",
    "part": "4. for와 함께, 줄여 쓰기"
   },
   {
    "id": "r5c1",
    "chain": "r5",
-   "code": "order = \"coffee\"\nif order = \"coffee\":\n    print(\"커피예요\")",
+   "code": "order = \"pen\"\nif order = \"pen\":\n    print(\"볼펜이에요\")",
    "expect": [
     "SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
    ],
    "err": true,
    "page": 27,
-   "title": "if 뒤에는 = 하나가 아니라 == 두 개예요",
+   "title": "if에서 같은지 비교할 때는 ==를 써요",
    "part": "5. 자주 나는 오류"
   },
   {
    "id": "r5c2",
    "chain": "r5",
-   "code": "if order == \"coffee\"\n    print(\"커피예요\")",
+   "code": "if order == \"pen\"\n    print(\"볼펜이에요\")",
    "expect": [
     "SyntaxError: expected ':'"
    ],
@@ -372,7 +372,7 @@
   {
    "id": "r5c3",
    "chain": "r5",
-   "code": "if order == \"coffee\":\nprint(\"커피예요\")",
+   "code": "if order == \"pen\":\nprint(\"볼펜이에요\")",
    "expect": [
     "IndentationError: expected an indented block after 'if' statement on line 1"
    ],
@@ -384,7 +384,7 @@
   {
    "id": "r5c4",
    "chain": "r5",
-   "code": "if order == \"coffee\":\n    print(\"커피예요\")\n      print(\"나왔어요\")",
+   "code": "if order == \"pen\":\n    print(\"볼펜이에요\")\n      print(\"5,000원이에요\")",
    "expect": [
     "IndentationError: unexpected indent"
    ],
@@ -396,10 +396,10 @@
   {
    "id": "r5c5",
    "chain": "r5",
-   "code": "order = \"cake\"\nif order == \"coffee\" or \"latte\":\n    print(\"커피 종류예요\")\nprint(order == \"coffee\" or \"latte\")",
+   "code": "order = \"stamp\"\nif order == \"note\" or \"pen\":\n    print(\"할인 상품이에요\")\nprint(order == \"note\" or \"pen\")",
    "expect": [
-    "커피 종류예요",
-    "latte"
+    "할인 상품이에요",
+    "pen"
    ],
    "page": 29,
    "title": "or 뒤에도 비교를 다시 적어요",
@@ -408,9 +408,9 @@
   {
    "id": "r5c6",
    "chain": "r5",
-   "code": "if order == \"coffee\" or order == \"latte\":\n    print(\"커피 종류예요\")\nelse:\n    print(\"커피 종류가 아니에요\")\nprint(order in [\"coffee\", \"latte\"])",
+   "code": "if order == \"note\" or order == \"pen\":\n    print(\"할인 상품이에요\")\nelse:\n    print(\"할인 상품이 아니에요\")\nprint(order in [\"note\", \"pen\"])",
    "expect": [
-    "커피 종류가 아니에요",
+    "할인 상품이 아니에요",
     "False"
    ],
    "page": 29,
@@ -426,7 +426,7 @@
    ],
    "err": true,
    "page": 30,
-   "title": "글자와 숫자는 크기를 비교할 수 없어요",
+   "title": "문자열과 숫자는 크기를 비교할 수 없어요",
    "part": "5. 자주 나는 오류"
   },
   {
@@ -437,20 +437,20 @@
     "4000원 넘어요"
    ],
    "page": 30,
-   "title": "글자와 숫자는 크기를 비교할 수 없어요",
+   "title": "문자열과 숫자는 크기를 비교할 수 없어요",
    "part": "5. 자주 나는 오류"
   },
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\ncart = {\"coffee\": 2, \"cake\": 1}\ntotal = 0\nfor name, qty in cart.items():\n    total += menu[name] * qty\nif total >= 20000:\n    rate = 10\nelif total >= 10000:\n    rate = 5\nelse:\n    rate = 0\nsale = total * rate // 100\nprint(f\"합계 {total:>7,}원\")\nprint(f\"할인 {sale:>7,}원 ({rate}%)\")\nprint(f\"결제 {total - sale:>7,}원\")",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\ncart = {\"note\": 2, \"stamp\": 1}\ntotal = 0\nfor name, qty in cart.items():\n    total += prices[name] * qty\nif total >= 20000:\n    rate = 10\nelif total >= 10000:\n    rate = 5\nelse:\n    rate = 0\nsale = total * rate // 100\nprint(f\"합계 {total:>7,}원\")\nprint(f\"할인 {sale:>7,}원 ({rate}%)\")\nprint(f\"결제 {total - sale:>7,}원\")",
    "expect": [
     "합계  15,500원",
     "할인     775원 (5%)",
     "결제  14,725원"
    ],
    "page": 31,
-   "title": "장바구니 금액에 따라 할인해요",
+   "title": "장바구니 금액별 할인 계산하기",
    "part": "6. 실습"
   },
   {
@@ -464,22 +464,22 @@
     "choi  59  F"
    ],
    "page": 32,
-   "title": "점수로 등급을 매겨요",
+   "title": "점수로 등급 매기기",
    "part": "6. 실습"
   },
   {
    "id": "r6c3",
    "chain": "r6",
-   "code": "orders = [\"coffee\", \"tea\", \"cake\", \"coffee\", \"juice\"]\ntotal = 0\nskipped = []\nfor o in orders:\n    if o in menu:\n        print(f\"{o:<8}{menu[o]:>6,}원\")\n        total += menu[o]\n    else:\n        skipped.append(o)\nprint(f\"합계 {total:,}원\")\nif skipped:\n    print(\"준비 중:\", skipped)",
+   "code": "orders = [\"note\", \"scissors\", \"stamp\", \"note\", \"tape\"]\ntotal = 0\nskipped = []\nfor o in orders:\n    if o in prices:\n        print(f\"{o:<8}{prices[o]:>6,}원\")\n        total += prices[o]\n    else:\n        skipped.append(o)\nprint(f\"합계 {total:,}원\")\nif skipped:\n    print(\"없는 상품:\", skipped)",
    "expect": [
-    "coffee   4,500원",
-    "cake     6,500원",
-    "coffee   4,500원",
+    "note     4,500원",
+    "stamp    6,500원",
+    "note     4,500원",
     "합계 15,500원",
-    "준비 중: ['tea', 'juice']"
+    "없는 상품: ['scissors', 'tape']"
    ],
    "page": 33,
-   "title": "메뉴판에 없는 주문은 빼고 계산해요",
+   "title": "가격표에 없는 주문은 빼고 계산해요",
    "part": "6. 실습"
   }
  ]

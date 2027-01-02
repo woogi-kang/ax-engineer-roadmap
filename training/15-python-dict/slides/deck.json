@@ -43,7 +43,7 @@
       "start": "cover"
     },
     "make": {
-      "description": "만들고 꺼내기",
+      "description": "만들고 조회하기",
       "start": "d-why"
     },
     "change": {
@@ -51,11 +51,11 @@
       "start": "d-add"
     },
     "browse": {
-      "description": "둘러보기",
+      "description": "모든 항목 다루기",
       "start": "d-views"
     },
     "mix": {
-      "description": "리스트와 섞기",
+      "description": "리스트와 함께 쓰기",
       "start": "x-listval"
     },
     "use": {

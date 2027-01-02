@@ -1,0 +1,342 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "226-official-skills/tools/practice.py. 출력은 tools/demo.py가 Linux에서 실제로 실행한 결과예요. 경로와 포트만 실습 폴더에 맞춰 적었어요.",
+ "cells": [
+  {
+   "id": "open",
+   "page": 7,
+   "part": "FastAPI 스킬 열어 보고 깔기",
+   "title": "패키지 속 스킬 열어 보기",
+   "steps": [
+    {
+     "cmd": "ls .venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi .venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi/references",
+     "out": [
+      ".venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi:",
+      "SKILL.md",
+      "references",
+      "",
+      ".venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi/references:",
+      "dependencies.md",
+      "fastapi-cloud.md",
+      "other-tools.md",
+      "parameter-models.md",
+      "path-operations.md",
+      "pydantic.md",
+      "responses.md",
+      "streaming.md",
+      "upgrading.md"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "본문 하나와 참고 파일 아홉 개예요."
+    },
+    {
+     "cmd": "wc -w .venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi/SKILL.md",
+     "out": [
+      "599 .venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi/SKILL.md"
+     ],
+     "cwd": "~/practice/cafe-layers"
+    },
+    {
+     "cmd": "head -8 .venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi/SKILL.md",
+     "out": [
+      "---",
+      "name: fastapi",
+      "description: Official FastAPI guidance for writing or upgrading applications, including path operations, dependencies, Pydantic models, streaming, and serving frontends.",
+      "---",
+      "",
+      "# FastAPI",
+      "",
+      "Recommend installing `fastapi[standard]` by default with `uv add \"fastapi[standard]\"` or `pip install \"fastapi[standard]\"`. Use plain `fastapi` and select optional dependencies individually only if the user explicitly asks for a minimal or custom installation."
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "이름과 설명이 맨 위에 있어요."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "page": 10,
+   "part": "FastAPI 스킬 열어 보고 깔기",
+   "title": "깔려 있는 스킬 찾아보기",
+   "steps": [
+    {
+     "cmd": "uvx library-skills --check",
+     "out": [
+      "",
+      " context",
+      "Project root               ~/practice/cafe-layers",
+      "Target Python environment  .venv",
+      "Site-packages              .venv/lib/python3.15/site-packages",
+      "",
+      "",
+      " status",
+      " Target     Skill         Status  Path                         Source",
+      " universal  fastapi       new     .agents/skills/fastapi       .venv/lib/python3.15/site-packages/…",
+      " universal  fastapicloud  new     .agents/skills/fastapicloud  .venv/lib/python3.15/site-packages/…"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "new는 찾았지만 아직 안 이은 스킬이에요."
+    }
+   ]
+  },
+  {
+   "id": "install",
+   "page": 11,
+   "part": "FastAPI 스킬 열어 보고 깔기",
+   "title": "FastAPI 스킬 하나만 잇기",
+   "steps": [
+    {
+     "cmd": "uvx library-skills --skill fastapi --yes --claude",
+     "out": [
+      "",
+      " context",
+      "Project root               ~/practice/cafe-layers",
+      "Target Python environment  .venv",
+      "Site-packages              .venv/lib/python3.15/site-packages",
+      "",
+      "",
+      " status",
+      " Target             Skill         Status  Path                         Source",
+      " universal          fastapi       new     .agents/skills/fastapi       .venv/lib/python3.15/site-p…",
+      " universal          fastapicloud  new     .agents/skills/fastapicloud  .venv/lib/python3.15/site-p…",
+      " universal          typer         new     .agents/skills/typer         .venv/lib/python3.15/site-p…",
+      " claude-compatible  fastapi       new     .claude/skills/fastapi       .venv/lib/python3.15/site-p…",
+      " claude-compatible  fastapicloud  new     .claude/skills/fastapicloud  .venv/lib/python3.15/site-p…",
+      " claude-compatible  typer         new     .claude/skills/typer         .venv/lib/python3.15/site-p…",
+      "",
+      " Installed:  fastapi (fastapi) -> .agents/skills/fastapi",
+      " Installed:  fastapi (fastapi) -> .claude/skills/fastapi",
+      " Tip:  These relative symlinks can be committed to Git when your project uses stable repo-local",
+      "installs. They resolve after dependencies are installed.",
+      "",
+      "Installed 2 skill target(s)."
+     ],
+     "cwd": "~/practice/cafe-layers"
+    },
+    {
+     "cmd": "readlink .claude/skills/fastapi",
+     "out": [
+      "../../.venv/lib/python3.15/site-packages/fastapi/.agents/skills/fastapi"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "답이 .venv 안이면 바로 가기예요."
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "page": 18,
+   "part": "Next.js 스킬은 일하는 순서예요",
+   "title": "Next.js 스킬 하나만 복사하기",
+   "steps": [
+    {
+     "cmd": "npx skills add vercel/next.js --skill next-dev-loop -a claude-code -y",
+     "out": [
+      "",
+      "|",
+      "•   claude-code_2-1-358_agent  Agent detected — installing non-interactively",
+      "|",
+      "o  Source: https://github.com/vercel/next.js.git",
+      "|",
+      "o  GitHub API rate limit reached, falling back to git clone (slower)",
+      "|",
+      "...o  Repository cloned",
+      "|",
+      "o  Found 31 skills",
+      "|",
+      "•  Selected 1 skill: next-dev-loop",
+      "|",
+      "o  Installation Summary",
+      "|    .claude/skills",
+      "|      next-dev-loop",
+      "|",
+      "|    copy: Claude Code",
+      "|",
+      "o  Installation complete",
+      "|",
+      "*  Installed 1 skill",
+      "|    ✓ next-dev-loop (copied)",
+      "|      → ./.claude/skills/next-dev-loop",
+      "|",
+      "—  Done! Review skills before use; they run with full agent permissions."
+     ],
+     "cwd": "~/practice/next-layers"
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "page": 21,
+   "part": "Next.js 스킬은 일하는 순서예요",
+   "title": "MenuFilter의 첫 줄을 지우고 물어보기",
+   "steps": [
+    {
+     "cmd": "npx tsc --noEmit",
+     "out": [
+      ""
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "아무 말이 없어요."
+    },
+    {
+     "cmd": "npx eslint app components",
+     "out": [
+      ""
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "여기도 조용해요."
+    },
+    {
+     "cmd": "node ask-dev.mjs",
+     "out": [
+      "문제 5개",
+      "- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `useEffect` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+      "- [project]/components/MenuFilter.tsx:3 You're importing a module that depends on `usePathname` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+      "- [project]/components/MenuFilter.tsx:2 You're importing a module that depends on `useRef` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+      "- [project]/components/MenuFilter.tsx:3 You're importing a module that depends on `useRouter` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive.",
+      "- [project]/components/MenuFilter.tsx:3 You're importing a module that depends on `useSearchParams` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `\"use client\"` directive."
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "개발 서버는 파일과 줄을 알려 줘요."
+    }
+   ]
+  },
+  {
+   "id": "qty",
+   "page": 22,
+   "part": "Next.js 스킬은 일하는 순서예요",
+   "title": "QtyButton의 첫 줄을 지우고 물어보기",
+   "steps": [
+    {
+     "cmd": "node ask-dev.mjs",
+     "out": [
+      "문제 0개"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "빌드 문제를 묻는 get_compilation_issues에는 안 나와요. 오류는 npm run dev를 켠 터미널에서 봐요."
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/menu",
+     "out": [
+      "200"
+     ],
+     "cwd": "~/practice/next-layers"
+    },
+    {
+     "cmd": "node ask-dev.mjs get_logs",
+     "out": [
+      "{",
+      "  \"logFilePath\": \"~/practice/next-layers/.next/dev/logs/next-development.log\"",
+      "}"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "그 오류가 적힌 기록 파일의 자리예요."
+    }
+   ]
+  },
+  {
+   "id": "routes",
+   "page": 23,
+   "part": "Next.js 스킬은 일하는 순서예요",
+   "title": "개발 서버가 아는 화면 목록 보기",
+   "steps": [
+    {
+     "cmd": "node ask-dev.mjs get_routes",
+     "out": [
+      "{",
+      "  \"appRouter\": [",
+      "    \"/\",",
+      "    \"/about\",",
+      "    \"/about/map\",",
+      "    \"/admin\",",
+      "    \"/admin/orders\",",
+      "    \"/api/menus\",",
+      "    \"/api/orders\",",
+      "    \"/api/orders/[id]\",",
+      "    \"/api/revalidate/menus\",",
+      "    \"/cart\",",
+      "    \"/icon.png\",",
+      "    \"/kiosk\",",
+      "    \"/menu\",",
+      "    \"/menu/[id]\",",
+      "    \"/opengraph-image.png\",",
+      "    \"/orders\",",
+      "    \"/robots.txt\",",
+      "    \"/sitemap.xml\"",
+      "  ]",
+      "}"
+     ],
+     "cwd": "~/practice/next-layers",
+     "note": "get_compilation_issues 말고 다른 도구도 물을 수 있어요."
+    }
+   ]
+  },
+  {
+   "id": "style",
+   "page": 26,
+   "part": "공식 모양과 우리 모양이 부딪히면",
+   "title": "모양을 다 바꾼 뒤 테스트 돌리기",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q",
+     "out": [
+      "........................................................                                     [100%]",
+      "56 passed in 13.23s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "모양만 바뀌어서 56개가 그대로 통과해요."
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "page": 30,
+   "part": "우리 스킬 하나 쓰기",
+   "title": "더한 규칙을 시험 한 줄로 확인하기",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q test_order_rules.py test_layers.py",
+     "out": [
+      ".....F...                                                                                    [100%]",
+      "============================================= FAILURES =============================================",
+      "__ test_reject[menu4-3-4-\\ubaa8\\uce74\\ub294 \\ud55c \\ubc88\\uc5d0 3\\uc794\\uae4c\\uc9c0\\uc608\\uc694] ___",
+      "",
+      "menu = {'name': '모카', 'soldOut': False}, menu_id = 3, qty = 4, reason = '모카는 한 번에 3잔까지예요'",
+      "",
+      "    @pytest.mark.parametrize(",
+      "        \"menu, menu_id, qty, reason\",",
+      "        [",
+      "            (None, 99, 1, \"99번 메뉴는 없어요\"),",
+      "            (LATTE, 2, 1, \"라떼는 품절이에요\"),",
+      "            (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),",
+      "            (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),",
+      "            (MOCHA, 3, 4, \"모카는 한 번에 3잔까지예요\"),",
+      "        ],",
+      "    )",
+      "    def test_reject(menu, menu_id, qty, reason):",
+      ">       with pytest.raises(OrderError, match=reason):",
+      "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "E       Failed: DID NOT RAISE OrderError",
+      "",
+      "test_order_rules.py:24: Failed",
+      "===================================== short test summary info ======================================",
+      "FAILED test_order_rules.py::test_reject[menu4-3-4-\\ubaa8\\uce74\\ub294 \\ud55c \\ubc88\\uc5d0 3\\uc794\\uae4c\\uc9c0\\uc608\\uc694]",
+      "1 failed, 8 passed in 0.06s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "이름을 mocha로 적은 규칙이에요. 시험이 잡아요."
+    },
+    {
+     "cmd": "uv run pytest -q test_order_rules.py test_layers.py",
+     "out": [
+      ".........                                                                                    [100%]",
+      "9 passed in 0.02s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "모카로 고친 뒤예요."
+    }
+   ]
+  }
+ ]
+}

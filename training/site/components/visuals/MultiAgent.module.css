@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -13,14 +13,14 @@
   cursor: pointer;
   background: var(--card);
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
 }
-.buttons button:hover, .yesno button:hover { border-color: var(--ac); }
-.buttons button[aria-pressed="true"], .yesno button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.buttons button:hover, .yesno button:hover { border-color: var(--pri); }
+.buttons button[aria-pressed="true"], .yesno button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); color: var(--ink); }
 .yesno { flex-wrap: nowrap; }
 .yesno button { padding: 6px 12px; }
 
@@ -36,14 +36,14 @@
   border: 1px solid var(--ok-line);
   background: var(--bg);
 }
-.outcome strong { display: block; color: var(--ok); font-size: 16px; }
+.outcome strong { display: block; color: var(--ok); font-size: var(--fs-body); }
 .outcome[data-split="true"] { border-color: var(--warn); }
 .outcome[data-split="true"] strong { color: var(--warn); }
 .outcome p { margin: 6px 0 0; color: var(--sub); }
 .outcome .passTitle { color: var(--ink); font-weight: 650; margin-top: 10px; }
 .outcome ul { margin: 4px 0 0; padding-left: 20px; color: var(--sub); }
 
-.foot { display: block; margin-top: 12px; color: var(--sub); font-size: 13px; }
+.foot { display: block; margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
 
 @media (prefers-reduced-motion: no-preference) {
   .buttons button, .yesno button { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
@@ -51,5 +51,5 @@
 
 @container (max-width: 510px) {
   .buttons { display: grid; }
-  .outcome { padding: 12px; font-size: 14px; }
+  .outcome { padding: 12px; font-size: var(--fs-sm); }
 }

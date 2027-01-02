@@ -1,0 +1,261 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "221-agent-layers/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 실제로 받은 결과예요.",
+ "cells": [
+  {
+   "id": "records",
+   "page": 5,
+   "part": "같은 부탁, 다른 자리",
+   "title": "여섯 번의 기록에서 규칙이 든 파일 찾기",
+   "steps": [
+    {
+     "cmd": "grep -rln \"모카\" lab/records --include=\"*.py\" | sort",
+     "out": [
+      "lab/records/mixed-1/ordering.py",
+      "lab/records/mixed-2/place_order.py",
+      "lab/records/mixed-3/ordering.py",
+      "lab/records/split-1/order_rules.py",
+      "lab/records/split-2/order_rules.py",
+      "lab/records/split-3/order_rules.py"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "mixed는 이름이 두 가지, split은 모두 order_rules.py예요."
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "page": 8,
+   "part": "규칙 하나를 고칠 때 읽을 양",
+   "title": "규칙 하나를 고칠 때 건넬 글 세기",
+   "steps": [
+    {
+     "cmd": "uv run python lab/count.py order_rules.py",
+     "out": [
+      "   109토큰  order_rules.py",
+      "   109토큰  모두"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "규칙 파일 하나예요."
+    },
+    {
+     "cmd": "uv run python lab/count.py lab/mixed/orders.py",
+     "out": [
+      "   505토큰  lab/mixed/orders.py",
+      "   505토큰  모두"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "나누지 않은 orders.py예요."
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "page": 9,
+   "part": "규칙 하나를 고칠 때 읽을 양",
+   "title": "주문 전체를 읽을 때 건넬 글 세기",
+   "steps": [
+    {
+     "cmd": "uv run python lab/count.py order_rules.py order_service.py order_store.py orders.py",
+     "out": [
+      "   109토큰  order_rules.py",
+      "    87토큰  order_service.py",
+      "   237토큰  order_store.py",
+      "   313토큰  orders.py",
+      "   746토큰  모두"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "네 파일을 합치면 섞인 파일보다 많아요."
+    }
+   ]
+  },
+  {
+   "id": "mixed",
+   "page": 11,
+   "part": "규칙 하나를 고칠 때 읽을 양",
+   "title": "섞인 파일을 건네고 세 번 부탁하기",
+   "steps": [
+    {
+     "cmd": "uv run python lab/ask.py mixed mocha 3",
+     "out": [
+      "1번째 틀림  건넨 양 652토큰  3 failed, 8 passed in 2.14s",
+      "2번째 맞음  건넨 양 652토큰  11 passed in 3.46s",
+      "3번째 틀림  건넨 양 652토큰  3 failed, 8 passed in 4.09s",
+      "mixed mocha: 3번 중 1번 맞았어요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "실제로 받은 결과예요. 내 컴퓨터에서 돌리면 맞은 횟수가 다를 수 있어요."
+    }
+   ]
+  },
+  {
+   "id": "wide",
+   "page": 13,
+   "part": "규칙 하나를 고칠 때 읽을 양",
+   "title": "규칙 파일만 건네고 세 번 부탁하기",
+   "steps": [
+    {
+     "cmd": "uv run python lab/ask.py wide mocha 3",
+     "out": [
+      "1번째 맞음  건넨 양 257토큰  11 passed in 4.08s",
+      "2번째 맞음  건넨 양 257토큰  11 passed in 6.28s",
+      "3번째 맞음  건넨 양 257토큰  11 passed in 3.22s",
+      "wide mocha: 3번 중 3번 맞았어요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "규칙 함수가 잔 수까지 받는 모양이에요."
+    }
+   ]
+  },
+  {
+   "id": "narrow",
+   "page": 15,
+   "part": "잘못 나누면 더 자주 틀려요",
+   "title": "잔 수를 안 넘기는 모양으로 세 번 부탁하기",
+   "steps": [
+    {
+     "cmd": "uv run python lab/ask.py narrow mocha 3",
+     "out": [
+      "1번째 틀림  건넨 양 315토큰  2 failed, 9 passed in 1.82s",
+      "2번째 틀림  건넨 양 315토큰  2 failed, 9 passed in 1.81s",
+      "3번째 틀림  건넨 양 315토큰  2 failed, 9 passed in 1.70s",
+      "narrow mocha: 3번 중 0번 맞았어요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "두 파일을 함께 고쳐야 하는 모양이에요."
+    }
+   ]
+  },
+  {
+   "id": "layers",
+   "page": 22,
+   "part": "방향 시험을 훅에 걸기",
+   "title": "규칙 파일에 fastapi를 넣고 방향 시험 돌리기",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q test_layers.py",
+     "out": [
+      "...                                                                                                              [100%]",
+      "3 passed in 0.02s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "그대로일 때예요."
+    },
+    {
+     "cmd": "uv run pytest -q test_layers.py",
+     "out": [
+      "F..                                                                                                              [100%]",
+      "======================================================= FAILURES =======================================================",
+      "_________________________________ test_inside_does_not_import_outside[order_rules.py] __________________________________",
+      "",
+      "name = 'order_rules.py'",
+      "",
+      "    @pytest.mark.parametrize(\"name\", FORBIDDEN)",
+      "    def test_inside_does_not_import_outside(name):",
+      ">       assert read_imports(name) & FORBIDDEN[name] == set()",
+      "E       AssertionError: assert {'fastapi'} == set()",
+      "E",
+      "E         Extra items in the left set:",
+      "E         'fastapi'",
+      "E         Use -v to get more diff",
+      "",
+      "test_layers.py:25: AssertionError",
+      "=============================================== short test summary info ================================================",
+      "FAILED test_layers.py::test_inside_does_not_import_outside[order_rules.py] - AssertionError: assert {'fastapi'} == set()",
+      "1 failed, 2 passed in 0.03s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "from fastapi import HTTPException을 맨 위에 넣은 뒤예요."
+    }
+   ]
+  },
+  {
+   "id": "hook",
+   "page": 25,
+   "part": "방향 시험을 훅에 걸기",
+   "title": "에이전트 없이 훅만 시험하기",
+   "steps": [
+    {
+     "cmd": "echo '{\"tool_input\": {\"file_path\": \"order_rules.py\"}}' | uv run python .claude/hooks/check_layers.py; echo $?",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "그대로일 때는 0이에요."
+    },
+    {
+     "cmd": "echo '{\"tool_input\": {\"file_path\": \"order_rules.py\"}}' | uv run python .claude/hooks/check_layers.py; echo $?",
+     "out": [
+      "F..                                                                                                              [100%]",
+      "======================================================= FAILURES =======================================================",
+      "E   AssertionError: assert {'fastapi'} == set()",
+      "",
+      "      Extra items in the left set:",
+      "      'fastapi'",
+      "      Use -v to get more diff",
+      "~/practice/cafe-layers/test_layers.py:25: AssertionError: assert {'fastapi'} == set()",
+      "=============================================== short test summary info ================================================",
+      "FAILED test_layers.py::test_inside_does_not_import_outside[order_rules.py] - AssertionError: assert {'fastapi'} == set()",
+      "1 failed, 2 passed in 0.01s",
+      "",
+      "방향 시험이 실패했어요. 위의 까닭과 AGENTS.md를 보고 다시 고쳐요.",
+      "2"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "fastapi를 넣으면 까닭을 적고 2로 끝나요."
+    }
+   ]
+  },
+  {
+   "id": "webonly",
+   "page": 28,
+   "part": "고친 것은 사람이 검토해요",
+   "title": "규칙을 웹 입구에만 넣었을 때",
+   "steps": [
+    {
+     "cmd": "uv run pytest -q test_layers.py test_orders.py",
+     "out": [
+      "..........                                                                                                       [100%]",
+      "10 passed in 2.95s"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "시험은 모두 통과해요."
+    },
+    {
+     "cmd": "uv run python phone_order.py 3 5",
+     "out": [
+      "5번 주문을 받았어요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "전화로는 모카 5잔이 들어가요."
+    }
+   ]
+  },
+  {
+   "id": "stat",
+   "page": 29,
+   "part": "고친 것은 사람이 검토해요",
+   "title": "규칙 파일에 넣었을 때",
+   "steps": [
+    {
+     "cmd": "git diff --stat",
+     "out": [
+      " order_rules.py | 2 ++",
+      " 1 file changed, 2 insertions(+)"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "부탁한 칸의 파일 하나만 바뀌었어요."
+    },
+    {
+     "cmd": "uv run python phone_order.py 3 5",
+     "out": [
+      "주문을 못 받았어요: 모카는 한 번에 3잔까지예요"
+     ],
+     "cwd": "~/practice/cafe-layers",
+     "note": "전화 주문도 막혀요."
+    }
+   ]
+  }
+ ]
+}

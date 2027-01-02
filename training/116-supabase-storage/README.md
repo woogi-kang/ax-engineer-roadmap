@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 3강의 끝 상태를 써요. `~/next-cafe`의 `data/menus.ts`와 `data/orders.ts`는 `lib/db.ts`의 pg로 표를 읽고 써요. `lib/supabase/server.ts`, `lib/auth.ts`, 맨 위 `proxy.ts`, `/login`, `/my-orders`가 있어요. `a@example.com`은 사장님(`ADMIN_USER_ID`), `b@example.com`은 손님이에요. `/admin`은 사장님만 열어요.
-- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 3강 실습 7에서 넣은 Vercel 환경 변수를 그대로 써요.
+- `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`은 Next.js 9강에서 배운 대로 둬요. 배포한 사이트는 3강 실습 7에서 넣은 Vercel 환경 변수를 그대로 써요. 버킷과 정책은 프로젝트마다 따로 있으니, 배포하기 전에 운영용 프로젝트에도 버킷 두 개를 만들고 `db/storage.sql`을 운영용 사장님의 번호로 고쳐 실행해요.
 - 슬라이드의 출력과 화면은 로컬 Supabase에서 받아서 주소가 `127.0.0.1`로 보여요. 내 화면에는 `<프로젝트>.supabase.co`로 나와요. 로컬 Supabase로 따라 하면 실습 6에서 `/menu`의 새 사진이 깨져요. 문제 해결 표의 `private IP` 줄을 봐요.
 - 폼은 Next.js 11강의 Server Action과 Next.js 12강의 `useActionState`를 그대로 써요.
 - 올릴 사진을 하나 준비해요. 1MB보다 작은 사진으로 시작하고, 큰 사진은 5파트에서 따로 해 봐요.
@@ -45,15 +45,14 @@
 
 ## 핵심 개념
 
+```mermaid
+flowchart TB
+    B["브라우저"] -->|"사진 파일"| S["Next 서버<br/>createMenu"]:::hot
+    S -->|"supabase-js<br/>upload"| K[("Storage 버킷 menu-images<br/>storage.objects 정책이<br/>열고 막아요")]
+    S -->|"pg<br/>insert"| T[("menus 표<br/>image 칸 (주소 글자)")]
 ```
-브라우저 ──사진 파일──▶ Next 서버 (createMenu)
-                          │
-                          ├── supabase-js · upload ──▶ Storage 버킷 menu-images
-                          │                              (storage.objects 정책이 열고 막아요)
-                          └── pg · insert ───────────▶ menus 표의 image 칸 (주소 글자)
 
-/menu ── next/image ──▶ Next 서버가 menus.image의 주소로 Storage에서 사진을 받아 크기를 줄여 줘요
-```
+`/menu` 화면의 `next/image`는 Next 서버에 사진을 달라고 해요. Next 서버가 `menus.image`의 주소로 Storage에서 사진을 받아 크기를 줄여 줘요.
 
 - 버킷은 파일을 담는 곳이에요. 공개 버킷의 파일은 주소만 알면 누구나 열어요. 비공개 버킷의 파일은 정책이 허락한 사람이 만든 서명 주소로만 열려요.
 - 올린 파일 하나하나는 `storage.objects` 표의 한 줄이고, 이 표에는 RLS가 켜져 있어요. 버킷만 만들고 정책이 없으면 로그인해도 올리기가 막혀요.

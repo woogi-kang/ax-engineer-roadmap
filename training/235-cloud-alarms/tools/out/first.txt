@@ -1,0 +1,6 @@
+$ date +%T
+14:19:20
+$ docker compose stop db
+$ docker compose logs -f inbox --no-log-prefix
+14:19:34 [울림] 급한 정도 없음 | OrdersFailing | 주문의 6.337%가 실패하고 있어요
+14:20:34 [해결] 급한 정도 없음 | OrdersFailing

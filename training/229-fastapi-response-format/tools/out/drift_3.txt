@@ -1,0 +1,7 @@
+$ SELECT id FROM orders WHERE id < 18 ORDER BY id DESC LIMIT 3
+ id 
+----
+ 17
+ 16
+ 15
+(3 rows)

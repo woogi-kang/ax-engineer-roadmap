@@ -1,0 +1,24 @@
+$ uv run rush.py
+상태 코드마다 받은 응답: {429: 290, 200: 10}
+Traceback (most recent call last):
+  File "/Users/haneul/practice/review-job/rush.py", line 34, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.15/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.15/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.15/asyncio/base_events.py", line 730, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/haneul/practice/review-job/rush.py", line 29, in main
+    raise answer
+  File "/Users/haneul/practice/review-job/rush.py", line 17, in ask
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/haneul/practice/review-job/.venv/lib/python3.15/site-packages/httpx2/_models.py", line 843, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '429 Too Many Requests' for url 'http://127.0.0.1:19200/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429

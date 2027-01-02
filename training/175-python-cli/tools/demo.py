@@ -27,17 +27,17 @@ OUT.mkdir(exist_ok=True)
 ROOT.mkdir(parents=True, exist_ok=True)
 if any(ROOT.iterdir()):
     raise SystemExit(f"작업 폴더가 비어 있지 않아요: {ROOT}")
-PROJ = ROOT / "cafe-report"
+PROJ = ROOT / "shop-report"
 ENV = {**os.environ, "HOME": str(ROOT), "TERM": "xterm-256color", "LANG": "ko_KR.UTF-8", "UV_PYTHON": "3.15",
        "GIT_CONFIG_GLOBAL": "/dev/null", "PS1": ""}
-for k in ("REPORT_MIN", "CAFE_API_KEY", "COLUMNS", "NO_COLOR", "PYTHONUTF8", "VIRTUAL_ENV"):
+for k in ("REPORT_MIN", "SHOP_API_KEY", "COLUMNS", "NO_COLOR", "PYTHONUTF8", "VIRTUAL_ENV"):
     ENV.pop(k, None)
 MARK = "\x1e"
 bad = []
 
 
 def session(cmds, cwd):
-    """명령을 한 셸에서 차례로 실행하고 명령마다 화면에 나온 줄을 돌려줘요. 앞 명령의 $?와 export가 이어져요."""
+    """명령을 한 셸에서 차례로 실행하고 명령마다 화면에 나온 줄을 반환해요. 앞 명령의 $?와 export가 이어져요."""
     script = "".join(f"{c}\n__r=$?; printf '{MARK}'; (exit $__r)\n" for c in cmds)
     pid, fd = pty.fork()
     if pid == 0:
@@ -86,7 +86,7 @@ def stage(name):
     put("report.py", STAGES[name])
 
 
-save("init", ["uv init --no-package cafe-report", "cd cafe-report", "uv run main.py", "ls"], ROOT)
+save("init", ["uv init --no-package shop-report", "cd shop-report", "uv run main.py", "ls"], ROOT)
 save("orders", [f'echo "{l}" {">" if i == 0 else ">>"} {n}' for n, ls in ORDERS.items() for i, l in enumerate(ls)] + ["cat mon.txt"])
 
 stage("hard")
@@ -159,14 +159,14 @@ save("env-type", ["REPORT_MIN=만원 uv run report.py mon.txt"])
 
 put("key_check.py", KEY_CHECK)
 save("key-miss", ["uv run key_check.py", "echo $?"])
-save("key-ignore", ['echo ".env*" >> .gitignore', "echo '!.env.example' >> .gitignore", 'echo "CAFE_API_KEY=" > .env.example'])
-put(".env", "CAFE_API_KEY=demo-secret-123\n")
+save("key-ignore", ['echo ".env*" >> .gitignore', "echo '!.env.example' >> .gitignore", 'echo "SHOP_API_KEY=" > .env.example'])
+put(".env", "SHOP_API_KEY=demo-secret-123\n")
 save("key-status", ["git check-ignore -v .env", "git status --short"])
 save("key-env", ["uv run --env-file .env key_check.py", "echo $?", "uv run key_check.py"])
 save("final", ["cat mon.txt tue.txt wed.txt | REPORT_MIN=20000 uv run report.py - | uv run bars.py"])
 save("final-code", ["cat mon.txt tue.txt wed.txt | REPORT_MIN=20000 uv run report.py - > sum.txt", "echo $?", "cat sum.txt"])
 
-want = HERE.parent / "examples" / "cafe-report"
+want = HERE.parent / "examples" / "shop-report"
 files = {"report.py": STAGES["env"], "bars.py": BARS, "key_check.py": KEY_CHECK, "try_min.py": TRY_MIN,
          **{n: "\n".join(ls) + "\n" for n, ls in ORDERS.items()}}
 for n, t in files.items():

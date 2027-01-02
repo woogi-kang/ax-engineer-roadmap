@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimGauge from "@/components/sim/SimGauge";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function GaugeSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="계기판 사진 마흔 장"
-        lede="가상의 E금속에서 생산관리를 맡은 과장이 되어 보세요. 중고폰으로 찍은 계기판 사진을 판독기에 맡기고, 어떤 사진을 사람이 볼지 정해요." />
+      <SimHead slug="gauge" />
       <SimGauge />
     </div>
   );

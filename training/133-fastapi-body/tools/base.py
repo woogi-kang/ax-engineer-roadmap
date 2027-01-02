@@ -240,7 +240,7 @@ ED_TABH, ED_PAD = 54, 18
 class Ed:
     """A VS Code editor box; remembers its geometry so overlays can be placed on line i.
     squig = {line index: word}: a red wavy underline under the first such word on that line (VS Code's error mark)."""
-    def __init__(self, left, top, w, lines, fname="App.tsx", fs=24, start=1, tid=None, attrs="", lh=1.5, h=None, folder="my-cafe",
+    def __init__(self, left, top, w, lines, fname="App.tsx", fs=24, start=1, tid=None, attrs="", lh=1.5, h=None, folder="my-shop",
                  unsaved=False, squig=None, extra_tabs=(), path=None, min_fs=15, clip=False, lang="TSX"):
         # shrink the font until the longest line fits (VS Code would cut it at the edge)
         while fs > min_fs:
@@ -351,7 +351,7 @@ def tsc_msg(state, file_hint=None, nth=0):
 
 
 # ---------- VS Code explorer ----------
-def explorer(x, y, w, items, fs=24, title="MY-CAFE", attrs="", tid=None, rowh=None):
+def explorer(x, y, w, items, fs=24, title="MY-SHOP", attrs="", tid=None, rowh=None):
     """items: (depth, name, kind 'dir'|'open'|'tsx'|'file', color or None, attrs). Returns (html, row y centers)."""
     rh = rowh or int(fs * 1.75)
     idt = f' id="{tid}"' if tid else ""

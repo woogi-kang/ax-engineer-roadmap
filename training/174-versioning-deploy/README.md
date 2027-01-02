@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.pdf) | [LLM 운영 4강 · 가드레일과 보안](../173-guardrails) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.pdf) | [LLM 운영 4강 · 가드레일과 보안](../173-guardrails) | [AI 에이전트 실무 1강 · 담당자에게 묻고 일 적기](../210-work-interview) |
 
 <!-- /curriculum:top -->
 
@@ -53,6 +53,10 @@
 | 프롬프트 | `prompts/` 파일과 판 이름 | `prompt` |
 | 설정 값 | 코드의 `options` | 필요하면 `temperature` |
 | 라이브러리 | `uv.lock` | 배포 기록 |
+
+### 더 깊이 보기
+
+[AX 서비스 운영](https://axroadmap.com/ax/operations/) 글에서는 새 버전을 일부 고객에게 먼저 보낼 때의 기준 숫자와, 오류가 늘면 자동으로 멈추는 스위치를 다뤄요.
 
 ## 실습
 
@@ -357,7 +361,6 @@ node ../tools/export.js slides versioning-deploy-slides.pdf
 - 응답을 받은 컴퓨터에는 다른 크기의 모델이 없어서, 큰 모델 자리에 받지 않은 `qwen3:14b`를 두고 404로 실패시켰어요. 키 없이 클라우드 모델을 첫 길로 두는 예는 쓰지 않았어요.
 - 스트리밍 없이 부르면 답 전체가 끝날 때까지 기다려요. 0.5초 안에 한 문장을 다 쓰지 못해서 실패해요. M1 Max에서도 한 문장에 0.7초쯤 걸려 세 번 모두 실패했어요(2026-12-23). 컴퓨터가 더 빨라 성공한다면 값을 더 줄여 다시 받아요.
 - 블루그린 배포, 기능 플래그 서비스, A/B 실험의 통계(표본 크기, 유의성)는 다루지 않아요.
-- "현업에서는" 링크: /ax/local, /ax/operations
 
 </details>
 
@@ -365,6 +368,6 @@ node ../tools/export.js slides versioning-deploy-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: LLM 운영 4강 · 가드레일과 보안](../173-guardrails) · [커리큘럼](../README.md)
+[← 이전: LLM 운영 4강 · 가드레일과 보안](../173-guardrails) · [커리큘럼](../README.md) · [다음: AI 에이전트 실무 1강 · 담당자에게 묻고 일 적기 →](../210-work-interview)
 
 <!-- /curriculum:nav -->

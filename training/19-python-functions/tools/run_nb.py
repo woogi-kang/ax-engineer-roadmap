@@ -25,22 +25,22 @@ def run(cells, timeout=None):
 
 
 
-MENU = 'menu = {"coffee": 4500, "latte": 5000, "cake": 6500}'
+PRICES = 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}'
 
 print("=== 1. 왜 필요한가")
-run([MENU + '\ncart = ["coffee", "cake"]\ntotal = 0\nfor m in cart:\n    total += menu[m]\nprint(f"합계 {total:,}원")\ncart = ["latte", "latte", "cake"]\ntotal = 0\nfor m in cart:\n    total += menu[m]\nprint(f"합계 {total:,}원")',
-     'cart = ["coffee", "cake"]\nprint(len(cart))\nprint(sorted([6500, 4500, 5000]))\nprint(sum([4500, 6500]))',
+run([PRICES + '\ncart = ["note", "stamp"]\ntotal = 0\nfor name in cart:\n    total += prices[name]\nprint(f"합계 {total:,}원")\ncart = ["pen", "pen", "stamp"]\ntotal = 0\nfor name in cart:\n    total += prices[name]\nprint(f"합계 {total:,}원")',
+     'cart = ["note", "stamp"]\nprint(len(cart))\nprint(sorted([6500, 4500, 5000]))\nprint(sum([4500, 6500]))',
      'def hello():\n    print("어서 오세요")\n\nhello()\nhello()'])
 
 print("=== 2. 정의와 호출")
-run(['def hello():\n    print("어서 오세요")\n    print("주문하시겠어요?")',
+run(['def hello():\n    print("어서 오세요")\n    print("우리 문구예요")',
      'hello()',
-     'print("가게 문 열어요")\nhello()\nprint("다음 손님")\nhello()'])
+     'print("첫 번째 고객")\nhello()\nprint("다음 고객")\nhello()'])
 
 print("=== 3. 매개변수와 인자")
 run(['def greet(name):\n    print(f"{name}님, 어서 오세요")\n\ngreet("kim")\ngreet("lee")',
-     'def order(menu_name, qty):\n    print(f"{menu_name} {qty}잔 주문 받았어요")\n\norder("latte", 2)\norder("coffee", 1)',
-     'order(2, "latte")'])
+     'def order(product_name, qty):\n    print(f"{product_name} {qty}개 주문 받았어요")\n\norder("pen", 2)\norder("note", 1)',
+     'order(2, "pen")'])
 
 print("=== 4. return")
 run(['def price_of(qty):\n    return 4500 * qty\n\nx = price_of(2)\nprint(x)\nprint(price_of(3) + 1000)',
@@ -54,15 +54,15 @@ run(['def price_of(qty):\n    return 4500 * qty\n\nx = price_of(2)\nprint(x)\npr
 print("=== 5. 오류와 함정")
 run(['def hello():\n    print("어서 오세요")\n\nhello',
      'print(hello)',
-     'def order(menu_name, qty):\n    print(f"{menu_name} {qty}잔 주문 받았어요")\n\norder("latte")',
-     'order("latte", 2, "L")',
+     'def order(product_name, qty):\n    print(f"{product_name} {qty}개 주문 받았어요")\n\norder("pen")',
+     'order("pen", 2, "red")',
      'def calc(qty):\n    total = 4500 * qty\n    return total\n    print("계산 끝")\n\nprint(calc(2))',
      'def show(qty):\n    print(4500 * qty)\n\nshow(2) + 1000'])
 run(['welcome()\n\ndef welcome():\n    print("어서 오세요")',
      'welcome()'])
 
 print("=== 6. 실습")
-run([MENU + '\n\ndef calc_total(cart, menu):\n    total = 0\n    for m in cart:\n        total += menu[m]\n    return total\n\ncart1 = ["coffee", "cake"]\ncart2 = ["latte", "latte", "cake"]\nprint(f"합계 {calc_total(cart1, menu):,}원")\nprint(f"합계 {calc_total(cart2, menu):,}원")',
-     'def can_order(stock, name):\n    if stock[name] > 0:\n        return True\n    return False\n\nstock = {"coffee": 3, "latte": 0, "cake": 2}\nfor o in ["coffee", "latte", "cake"]:\n    if can_order(stock, o):\n        print(o, "주문 받았어요")\n    else:\n        print(o, "품절이에요")',
+run([PRICES + '\n\ndef calc_total(cart, prices):\n    total = 0\n    for name in cart:\n        total += prices[name]\n    return total\n\ncart1 = ["note", "stamp"]\ncart2 = ["pen", "pen", "stamp"]\nprint(f"합계 {calc_total(cart1, prices):,}원")\nprint(f"합계 {calc_total(cart2, prices):,}원")',
+     'def can_order(stock, name):\n    if stock[name] > 0:\n        return True\n    return False\n\nstock = {"note": 3, "pen": 0, "stamp": 2}\nfor o in ["note", "pen", "stamp"]:\n    if can_order(stock, o):\n        print(o, "주문 받았어요")\n    else:\n        print(o, "품절이에요")',
      'def grade(score):\n    if score >= 90:\n        return "A"\n    elif score >= 80:\n        return "B"\n    elif score >= 70:\n        return "C"\n    return "F"\n\nscores = [["kim", 92], ["lee", 78], ["park", 85], ["choi", 59]]\nfor name, score in scores:\n    print(f"{name:<5}{score:>3}  {grade(score)}")',
      'def discount_rate(total):\n    if total >= 20000:\n        return 10\n    elif total >= 10000:\n        return 5\n    return 0\n\ndef pay(total):\n    rate = discount_rate(total)\n    sale = total * rate // 100\n    return total - sale\n\nprint(pay(8000))\nprint(pay(15500))\nprint(pay(22000))'])

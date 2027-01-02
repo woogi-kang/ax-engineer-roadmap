@@ -3,12 +3,15 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
-import { library, homeOf, regionKo } from "@/lib/library";
-import { More, PageHead, SecHead } from "@/components/ui";
+import { library, homeOf } from "@/lib/library";
+import { CAUSE_SHOW, FAILS, FAIL_ORDER } from "@/lib/library-show";
+import { PageHead } from "@/components/ui";
+import { Fold, OrgTile } from "@/components/LibShow";
 import CopyText from "@/components/CopyText";
 import JsonLd from "@/components/JsonLd";
-import LibTiles from "@/components/LibTiles";
-import LibFilter from "@/components/LibFilter";
+import LibraryTabs from "@/components/LibraryTabs";
+import OpenHash from "@/components/OpenHash";
+import FailBoard from "./FailBoard";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
@@ -23,31 +26,18 @@ export const metadata: Metadata = pageMeta({
 
 export default async function FailuresPage() {
   const lib = library();
-  const F = lib.fails;
+  const F = FAIL_ORDER.map((id) => lib.fails.find((f) => f.id === id)!);
   const src = "research/ax-failure-cases.md";
-  const outs = [...new Set(F.flatMap((f) => f.outcome))].map((o) => ({ o, n: F.filter((f) => f.outcome.includes(o)).length })).sort((a, b) => b.n - a.n);
-  const max = Math.max(...lib.causes.map((c) => c.n));
-  const [often, rare] = [lib.causes.filter((c) => c.n > 1), lib.causes.filter((c) => c.n < 2)];
-  const causeKo = (c: string) => lib.causes.find((x) => x.code === c)?.ko ?? c;
+  const outs = [...new Set(F.flatMap((f) => f.outcome))].map((o) => ({ value: o, label: lib.outShort(o) }));
+  // 같은 건수는 짧은 이름을 적어 둔 순서대로 놓아요
+  const rank = Object.keys(CAUSE_SHOW);
+  const causes = [...lib.causes].sort((a, b) => b.n - a.n || rank.indexOf(a.code) - rank.indexOf(b.code));
   const patternsHtml = await renderRoadmapMd(src, lib.failMeta.patterns);
   const checklistMd = [
     "# 캡스톤 설계 점검표",
     "",
     ...lib.capstone.map((c, n) => `- [ ] ${n + 1}. ${c.q}${c.ids.length ? ` (${c.ids.join(", ")})` : ""}`),
   ].join("\n");
-
-  const bar = (c: (typeof lib.causes)[number]) => (
-    <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} data-filter-key="cause" data-filter-value={c.code}>
-      <span className="lb-bl">
-        {c.ko}
-        {c.mean && <small>{c.mean}</small>}
-      </span>
-      <span className="lb-track">
-        <i style={{ width: `${(c.n / max) * 100}%` }} />
-      </span>
-      <b>{c.n}개</b>
-    </a>
-  );
 
   return (
     <>
@@ -65,110 +55,80 @@ export default async function FailuresPage() {
           }),
         ]}
       />
-      <PageHead crumb={[["사례·자료", "/cases/"], ["실패·중단 사례"]]} title="실패·중단 사례" lede="AI를 도입했다가 멈추거나 되돌린 공개 기록이에요. 사례를 누르면 무슨 일이 있었고 무엇을 점검할지 볼 수 있어요." />
-      <LibTiles on="failures" />
-
-      <section className="lb-why">
-        <h2>왜 멈췄나</h2>
-        <p className="lb-note lb-lead">원인을 누르면 그 원인의 사례만 보여요. 한 사례에 원인이 여럿일 수 있어요.</p>
-        <div className="lb-bars lb-causes">{often.map(bar)}</div>
-        <More label={`한 번씩 나온 원인 ${rare.length}개`}>
-          <div className="lb-bars">{rare.map(bar)}</div>
-        </More>
-      </section>
-      <LibFilter
-        target="#fail-list"
-        search="조직, 업무 찾기"
-        unit="개"
-        groups={[
-          { key: "out", label: "결과", options: outs.map(({ o }) => ({ value: o, label: lib.outShort(o) })) },
-          { key: "home", label: "국내/해외", kind: "select", options: [{ value: "kr", label: "국내" }, { value: "abroad", label: "해외" }] },
-          { key: "cause", label: "원인", kind: "select", options: lib.causes.map((c) => ({ value: c.code, label: c.ko })) },
-        ]}
-      />
-      <ul className="rows" id="fail-list">
-        {F.map((f) => (
-          <li key={f.id} id={f.id} data-item="" data-out={f.outcome.join(" ")} data-home={homeOf(f.region)} data-cause={f.causes.join(" ")} data-q={`${f.id} ${f.org} ${f.domain} ${f.change}`}>
+      <OpenHash />
+      <PageHead title="실패 사례" lede="무엇 때문에 멈췄는지 보고, 같은 실수를 피해요." />
+      <LibraryTabs on="failures" />
+      <FailBoard
+        causes={causes.map((c) => ({ code: c.code, t: CAUSE_SHOW[c.code] ?? c.ko, n: c.n }))}
+        shown={causes.filter((c) => c.n > 1).length}
+        outs={outs}
+        items={F.map((f) => ({
+          id: f.id,
+          out: f.outcome,
+          home: homeOf(f.region),
+          causes: f.causes,
+          q: `${f.id} ${f.org} ${FAILS[f.id].org} ${f.domain} ${f.change} ${FAILS[f.id].w}`,
+          row: (
             <Link className="row" href={`/library/failures/${f.id}/`}>
+              <OrgTile id={f.id} org={FAILS[f.id].org} />
               <span className="tx">
-                <b>{f.org}</b>
-                <span>{f.domain}</span>
-                <small>
-                  {regionKo(f.region)} · {f.causes.slice(0, 2).map((c) => causeKo(c)).join(" · ")}
-                  {f.causes.length > 2 ? ` 외 ${f.causes.length - 2}개` : ""}
-                </small>
+                <b>{FAILS[f.id].org}</b>
+                <span>{FAILS[f.id].w}</span>
               </span>
-              <span className="meta">
-                {f.outcome.map((o) => (
-                  <span key={o} className={/중단|제재|금지/.test(lib.outShort(o)) ? "badge err" : "badge"}>
-                    {lib.outShort(o)}
-                  </span>
-                ))}
-              </span>
-              <ChevronRight className="go" aria-hidden="true" />
+              <span className="lb-v">{FAILS[f.id].out}</span>
+              <ChevronRight className="go lb-d" aria-hidden="true" />
             </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="lb-note">{lib.failMeta.checked}에 확인한 기록이에요.</p>
+          ),
+        }))}
+      />
 
-      <section className="sec">
-        <SecHead title="원인 더 알아보기" />
-        <More label="원인별 설명 보기">
+      <div className="lb-folds sec">
+        <Fold title={`원인 ${causes.length}개의 뜻`}>
           <dl className="lb-sum">
-            {lib.causes.map((c) => (
+            {causes.map((c) => (
               <div key={c.code}>
-                <dt>{c.ko}</dt>
+                <dt>{CAUSE_SHOW[c.code] ?? c.ko}</dt>
                 <dd>{c.mean}</dd>
               </div>
             ))}
           </dl>
-        </More>
-        <More label="세 가지 흐름이 반복돼요">
+        </Fold>
+        <Fold title="되풀이되는 세 가지 흐름">
           <div className="prose" dangerouslySetInnerHTML={{ __html: patternsHtml }} />
-        </More>
-      </section>
-
-      <section className="sec" id="캡스톤-설계에-쓰는-점검표">
-        <span id="capstone" />
-        <SecHead title="캡스톤 설계 점검표" right={<a href={ghBlob(`${src}#캡스톤-설계에-쓰는-점검표`)}>원문</a>} />
-        <p className="lb-note lb-lead">
-          캡스톤 업무를 고른 뒤 여덟 질문에 답해요. 답은{" "}
-          <Link className="lk" href="/library/templates/execution-contract/">
-            업무 실행 규칙
-          </Link>
-          과{" "}
-          <Link className="lk" href="/library/templates/experiment-card/">
-            실험 카드
-          </Link>
-          에 옮겨요. 질문 아래 이름은 근거가 된 사례예요.
-        </p>
-        <More label="여덟 질문 보기">
-        <div className="acts" style={{ marginBottom: "var(--sp-4)" }}>
-          <CopyText text={checklistMd} label="점검표 마크다운 복사" done="복사했어요" />
-        </div>
-        <ol className="rows lb-qs">
-          {lib.capstone.map((c, n) => (
-            <li key={n} className="row">
-              <span className="no">{String(n + 1).padStart(2, "0")}</span>
-              <span className="tx">
-                <span className="lb-q">{c.q}</span>
-                <span className="chips">
+        </Fold>
+        <Fold title="내 설계를 점검하는 여덟 질문">
+          <span id="캡스톤-설계에-쓰는-점검표" />
+          <span id="capstone" />
+          <p className="lb-p">
+            업무를 고른 뒤 여덟 질문에 답해요. 답은{" "}
+            <Link className="lk" href="/library/templates/execution-contract/">
+              업무 실행 규칙
+            </Link>
+            과{" "}
+            <Link className="lk" href="/library/templates/experiment-card/">
+              실험 카드
+            </Link>
+            에 옮겨요. 질문 아래 이름은 근거가 된 사례예요.
+          </p>
+          <CopyText text={checklistMd} label="점검표 복사" className="btn lb-b48" />
+          <ol className="lb-qs">
+            {lib.capstone.map((c, n) => (
+              <li key={n}>
+                <b>{c.q}</b>
+                <span>
                   {c.ids.map((id) => (
-                    <Link key={id} className="chip lb-id" href={`/library/failures/${id}/`}>
-                      {F.find((f) => f.id === id)?.org ?? id}
+                    <Link key={id} className="lk" href={`/library/failures/${id}/`}>
+                      {FAILS[id]?.org ?? id}
                     </Link>
                   ))}
                 </span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        </More>
-      </section>
-
+              </li>
+            ))}
+          </ol>
+        </Fold>
+      </div>
       <p className="lb-note">
-        이 레포가 조직을 조사하거나 원인을 독립적으로 판정하지 않았어요. 원인은 읽은 출처가 설명한 범위에서 붙였어요. 원본: <a className="lk" href={ghBlob(src)}>research/ax-failure-cases.md</a>
+        {lib.failMeta.checked}에 확인한 공개 기록이에요. 원인은 읽은 자료가 설명한 만큼만 붙였고, 저희가 따로 조사하지 않았어요. 상표는 각 회사의 것이에요(<Link className="lk" href="/legal/">이용 안내</Link>). 원문은 <a className="lk" href={ghBlob(src)}>실패 사례 문서</a>에 있어요.
       </p>
     </>
   );

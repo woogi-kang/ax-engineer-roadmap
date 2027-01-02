@@ -1,0 +1,2 @@
+$ uv run seed.py
+상품 4개, 고객 haneul과 관리자 boss, haneul의 주문 20건을 만들었어요

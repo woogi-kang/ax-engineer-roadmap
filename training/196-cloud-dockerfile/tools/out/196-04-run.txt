@@ -1,0 +1,4 @@
+$ curl -s http://localhost:8000/
+{"message":"우리 카페 API예요"}
+$ docker logs cafe
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

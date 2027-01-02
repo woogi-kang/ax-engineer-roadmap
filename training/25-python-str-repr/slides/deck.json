@@ -56,7 +56,7 @@
       "start": "r-cell"
     },
     "p4": {
-      "description": "붕어빵 여러 개 다루기",
+      "description": "상품 여러 개 다루기",
       "start": "l-for"
     },
     "p5": {

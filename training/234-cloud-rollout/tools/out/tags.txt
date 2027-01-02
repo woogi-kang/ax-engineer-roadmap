@@ -1,0 +1,5 @@
+$ docker build -t shop-rollout:v2 --build-arg VERSION=v2 app
+$ docker image ls shop-rollout
+IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
+shop-rollout:v1   78a0b1cb39a3        384MB         94.6MB   U    
+shop-rollout:v2   5d11efca96a8        384MB         94.6MB        

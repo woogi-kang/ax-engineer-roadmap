@@ -55,6 +55,10 @@
       "description": "상속",
       "start": "in-pass"
     },
+    "p4": {
+      "description": "복사와 상속 비교",
+      "start": "cmp-copy"
+    },
     "p5": {
       "description": "오류와 함정",
       "start": "t-nosuper"

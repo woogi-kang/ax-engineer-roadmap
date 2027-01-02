@@ -1,0 +1,203 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "232-llm-call-failures/tools/practice.py. 터미널 셀은 tools/demo.py가 연습용 서버에 실제로 보낸 결과예요. 파이썬 셀은 이 실습에 맞게 줄인 코드예요.",
+ "cells": [
+  {
+   "id": "rush",
+   "page": 3,
+   "part": "1 · 한꺼번에 보낸 300건",
+   "title": "300건을 한꺼번에 보내기",
+   "steps": [
+    {
+     "cmd": "uv run rush.py",
+     "out": [
+      "상태 코드마다 받은 응답: {429: 290, 200: 10}",
+      "Traceback (most recent call last):",
+      "  …",
+      "httpx2.HTTPStatusError: Client error '429 Too Many Requests' for url 'http://127.0.0.1:19200/v1/chat/completions'"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "300건 가운데 10건만 200을 받았고, 오류로 멈춰서 answers.json은 만들어지지 않았어요. 가운데 오류 줄은 줄였어요."
+    }
+   ]
+  },
+  {
+   "id": "errors",
+   "page": 6,
+   "part": "2 · 실패를 나누고 제한 시간 정하기",
+   "title": "오류마다 다른 상태 코드 보기",
+   "steps": [
+    {
+     "cmd": "uv run try_errors.py",
+     "out": [
+      "200 올바른 요청 · 답을 받았어요",
+      "400 빈 messages · messages가 비었어요",
+      "401 틀린 API 키 · API 키가 틀렸어요",
+      "404 없는 모델 · practice-modle 모델이 없어요",
+      "413 너무 큰 요청 · 요청이 100KB보다 커요",
+      "500 서버 오류 · 서버 안에서 오류가 났어요",
+      "529 몰린 서버 · 지금은 요청이 너무 많아요",
+      "429 금액을 다 쓴 키 · 남은 금액이 없어요 {'x-should-retry': 'false'}",
+      "429 한꺼번에 40건 · 한도를 넘었어요: 동시에 10건 {'retry-after': '1'}",
+      "429 긴 글 두 건 · 한도를 넘었어요: 토큰 1초에 3,000개 {'retry-after': '1'}"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "429가 세 줄이지만 이유가 달라요. 남은 금액이 없는 429는 기다려도 풀리지 않아요."
+    },
+    {
+     "cmd": "uv run try_timeout.py",
+     "out": [
+      "always-slow · read None초 · 전체 None초: 200, 10.2초 걸림",
+      "always-slow · read 3초 · 전체 None초: ReadTimeout, 3.0초 걸림",
+      "always-drip · read 3초 · 전체 None초: 200, 6.3초 걸림",
+      "always-drip · read 3초 · 전체 4초: TimeoutError, 4.0초 걸림"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "always-drip은 0.5초마다 조각을 보내서 read 3초에 걸리지 않아요."
+    }
+   ]
+  },
+  {
+   "id": "retry",
+   "page": 8,
+   "part": "2 · 실패를 나누고 제한 시간 정하기",
+   "title": "다시 보낼 오류만 고르기",
+   "chain": "retry",
+   "kind": "python",
+   "code": "def worth_retry(status, headers):\n    return status >= 400\n\n\nanswers = [\n    (400, {}),\n    (401, {}),\n    (429, {\"retry-after\": \"1\"}),\n    (429, {\"x-should-retry\": \"false\"}),\n    (529, {}),\n]\nfor status, headers in answers:\n    print(status, \"다시 보내기\" if worth_retry(status, headers) else \"멈추기\")",
+   "expect": [
+    "400 멈추기",
+    "401 멈추기",
+    "429 다시 보내기",
+    "429 멈추기",
+    "529 다시 보내기"
+   ],
+   "diff": "400과 401까지 다시 보내고 있어요. `x-should-retry`가 `false`면 멈추고, 408, 409, 429와 500 이상만 다시 보내게 고쳐요."
+  },
+  {
+   "id": "wait",
+   "page": 14,
+   "part": "3 · 간격을 늘려 다시 보내기",
+   "title": "몰리지 않게 기다리기",
+   "chain": "wait",
+   "kind": "python",
+   "code": "import random\nfrom collections import Counter\n\nrandom.seed(7)\n\n\ndef wait_time(n, after=0):\n    return after + 2 ** (n - 1)\n\n\n# 요청 100건이 두 번째 실패 뒤에 기다리는 시간을 0.1초 단위로 모아요\ntimes = Counter(round(wait_time(2, after=1), 1) for _ in range(100))\nprint(\"가장 많이 몰린 순간:\", max(times.values()), \"건\")\nprint(\"가장 빨리 보낸 요청:\", min(times), \"초 뒤\")",
+   "expect": [
+    "가장 많이 몰린 순간: 10 건",
+    "가장 빨리 보낸 요청: 1.0 초 뒤"
+   ],
+   "diff": "100건이 모두 3초 뒤에 다시 보내요. `after`는 그대로 두고 `random.uniform(0, 2 ** (n - 1))`을 더해요."
+  },
+  {
+   "id": "layers",
+   "page": 16,
+   "part": "3 · 간격을 늘려 다시 보내기",
+   "title": "겹친 재시도 세어 보기",
+   "steps": [
+    {
+     "cmd": "uv run try_layers.py",
+     "out": [
+      "리뷰 1건에 요청 12번, 마지막 상태 529"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "내 코드가 네 번, 그 안에서 SDK처럼 세 번씩 보냈어요."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "page": 22,
+   "part": "5 · 200을 확인하고 하나씩 저장하기",
+   "title": "잘린 답 먼저 골라내기",
+   "chain": "read",
+   "kind": "python",
+   "code": "import json\n\nLABELS = (\"좋음\", \"나쁨\", \"섞임\")\n\n\ndef read_answer(content, finish_reason):\n    try:\n        answer = json.loads(content)\n    except ValueError:\n        return \"확인 필요(모양이 틀림)\"\n    if answer[\"label\"] not in LABELS:\n        return \"확인 필요(모양이 틀림)\"\n    return answer[\"label\"]\n\n\nprint(read_answer('{\"label\": \"좋음\", \"reason\": \"포장이 꼼꼼해요\"}', \"stop\"))\nprint(read_answer('{\"label\": \"섞임\", \"reason\": \"월요일에 주문했는', \"length\"))\nprint(read_answer('{\"label\": \"보통\", \"reason\": \"그냥 그래요\"}', \"stop\"))",
+   "expect": [
+    "좋음",
+    "확인 필요(잘림)",
+    "확인 필요(모양이 틀림)"
+   ],
+   "diff": "잘린 답도 “모양이 틀림”으로 나와요. JSON을 읽기 전에 `finish_reason`이 `length`인지 확인하고 `확인 필요(잘림)`을 반환해요."
+  },
+  {
+   "id": "resume",
+   "page": 25,
+   "part": "5 · 200을 확인하고 하나씩 저장하기",
+   "title": "멈춘 작업 이어서 하기",
+   "steps": [
+    {
+     "cmd": "uv run classify.py",
+     "out": [
+      "전체 300건, 이미 끝난 0건, 보낼 300건",
+      "",
+      "멈췄어요. 저장한 결과 101건"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "7초 뒤에 Ctrl+C로 멈췄어요. 끝난 리뷰는 results.db에 남아 있어요."
+    },
+    {
+     "cmd": "uv run classify.py",
+     "out": [
+      "전체 300건, 이미 끝난 101건, 보낼 199건",
+      "15.0초, 받은 응답: {200: 202, 529: 7, 500: 9, 'ReadTimeout': 3}",
+      "저장하지 못한 리뷰 0건 []",
+      " 116건 완료 섞임",
+      "  96건 완료 좋음",
+      "  84건 완료 나쁨",
+      "   2건 확인 필요(거절)",
+      "   2건 확인 필요(모양이 틀림)"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "끝난 번호를 빼고 남은 리뷰만 보냈어요."
+    },
+    {
+     "cmd": "uv run classify.py",
+     "out": [
+      "전체 300건, 이미 끝난 300건, 보낼 0건",
+      "0.1초, 받은 응답: {}",
+      "저장하지 못한 리뷰 0건 []",
+      " 116건 완료 섞임",
+      "  96건 완료 좋음",
+      "  84건 완료 나쁨",
+      "   2건 확인 필요(거절)",
+      "   2건 확인 필요(모양이 틀림)"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "모두 끝나서 보낼 리뷰가 없어요."
+    }
+   ]
+  },
+  {
+   "id": "quota",
+   "page": 27,
+   "part": "6 · 고객별 하루 한도와 실무 기준",
+   "title": "동시에 온 문의 30건",
+   "steps": [
+    {
+     "cmd": "uv run try_quota.py",
+     "out": [
+      "확인한 뒤 나중에 더하기: 답 30건, 거절 0건, 쓴 토큰 5,520개",
+      "먼저 더하고 정산하기: 답 9건, 거절 21건, 쓴 토큰 1,656개"
+     ],
+     "cwd": "~/practice/review-job",
+     "note": "답을 받은 뒤에 더하면 30건이 모두 통과해요. 먼저 더하면 한도가 차는 순간부터 거절해요."
+    }
+   ]
+  },
+  {
+   "id": "settle",
+   "page": 29,
+   "part": "6 · 고객별 하루 한도와 실무 기준",
+   "title": "쓴 만큼만 남기기",
+   "chain": "settle",
+   "kind": "python",
+   "code": "LIMIT = 3000\nusage = 0\n\n\ndef reserve(need):\n    global usage\n    if usage + need > LIMIT:\n        return False\n    usage += need\n    return True\n\n\n# 문의 하나에 320토큰을 예상하고, 실제로는 184토큰을 써요\npassed = 0\nfor _ in range(30):\n    if reserve(320):\n        passed += 1\n        used = 184\n\nprint(\"답한 문의\", passed, \"건\")\nprint(\"쓴 토큰\", usage)",
+   "expect": [
+    "답한 문의 15 건",
+    "쓴 토큰 2760"
+   ],
+   "diff": "예상한 320토큰이 그대로 남아서 9건만 답했어요. 답을 받은 뒤 `usage`에 `used - 320`을 더해 실제로 쓴 양으로 바꿔요."
+  }
+ ]
+}

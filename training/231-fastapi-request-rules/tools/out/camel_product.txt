@@ -1,0 +1,2 @@
+$ curl localhost:8000/products/2
+{"id":2,"name":"볼펜","price":5000,"soldOut":true,"memo":"1월 8일 입고"}

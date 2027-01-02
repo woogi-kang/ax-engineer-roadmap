@@ -1,0 +1,6 @@
+$ aws s3 mb s3://club-files
+make_bucket: club-files
+$ aws s3 cp poster.txt s3://club-files/photos/poster.txt --no-progress
+upload: ./poster.txt to s3://club-files/photos/poster.txt
+$ aws s3 ls s3://club-files --recursive
+2026-12-28 04:40:04         27 photos/poster.txt

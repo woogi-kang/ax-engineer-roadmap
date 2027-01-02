@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimToolUsage from "@/components/sim/SimToolUsage";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function ToolUsageSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="고쳐서 늘어난 걸까요?"
-        lede="가상의 A조선에서 사내 AI 도구를 맡은 AX팀 담당자가 되어 보세요. 고친 도구와 고치지 않은 도구의 그래프를 견주고, 효과를 재는 방법을 직접 정해요." />
+      <SimHead slug="tool-usage" />
       <SimToolUsage />
     </div>
   );

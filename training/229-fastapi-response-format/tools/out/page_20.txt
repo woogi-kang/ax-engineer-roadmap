@@ -1,0 +1,2 @@
+$ curl "localhost:8000/orders" -H "Authorization: Bearer $BOSS" | uv run python -c "import json, sys; page = json.load(sys.stdin); print(len(page['items']), page['nextBefore'])"
+20 None

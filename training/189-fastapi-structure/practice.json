@@ -1,0 +1,203 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "189-fastapi-structure/tools/demo.py를 실제로 실행한 출력이에요(tools/out/res.json). 36쪽은 tools/polish.py의 출력이에요(tools/out/polish.json).",
+ "cells": [
+  {
+   "id": "base",
+   "page": 7,
+   "part": "나눌 구조와 확인 방법",
+   "title": "옮기기 전의 응답 받아 두기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/products",
+     "out": [
+      "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
+     ],
+     "cwd": "~/shop-api"
+    },
+    {
+     "cmd": "curl localhost:8000/products/9",
+     "out": [
+      "{\"detail\":\"9번 상품은 없어요\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "상품 함수에서 보낸 404예요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 2, \"qty\": 1}'",
+     "out": [
+      "{\"detail\":\"볼펜 상품은 품절이에요\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "주문 함수에서 보낸 400이에요. 테이블에는 아무것도 저장되지 않아요."
+    }
+   ]
+  },
+  {
+   "id": "uvadd",
+   "page": 19,
+   "part": "비밀번호를 .env로 옮기기",
+   "title": "pydantic-settings를 pyproject.toml에 추가하기",
+   "steps": [
+    {
+     "cmd": "uv add pydantic-settings",
+     "out": [
+      "Resolved 65 packages in 375ms",
+      "Checked 61 packages in 14ms"
+     ],
+     "cwd": "~/shop-api",
+     "note": "+로 시작하는 줄이 없으면 새로 설치한 패키지가 없는 거예요. fastapi[standard]와 함께 이미 설치돼 있었어요."
+    }
+   ]
+  },
+  {
+   "id": "override",
+   "page": 24,
+   "part": "비밀번호를 .env로 옮기기",
+   "title": "환경 변수와 .env의 우선순위 확인하기",
+   "steps": [
+    {
+     "cmd": "uv run python -c \"from settings import settings; print(settings.allow_origin)\"",
+     "out": [
+      "http://localhost:5173"
+     ],
+     "cwd": "~/shop-api",
+     "note": ".env에 적은 5173이 나와요. 같은 명령 앞에 환경 변수를 붙이면 무엇이 나올지 예상해 보세요."
+    },
+    {
+     "cmd": "ALLOW_ORIGIN=http://localhost:3000 uv run python -c \"from settings import settings; print(settings.allow_origin)\"",
+     "out": [
+      "http://localhost:3000"
+     ],
+     "cwd": "~/shop-api"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "page": 25,
+   "part": "비밀번호를 .env로 옮기기",
+   "title": ".gitignore에 .env를 추가하고 확인하기",
+   "steps": [
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M main.py",
+      " M pyproject.toml",
+      " M uv.lock",
+      "?? .env",
+      "?? .env.example",
+      "?? db.py",
+      "?? models.py",
+      "?? orders.py",
+      "?? products.py",
+      "?? settings.py"
+     ],
+     "cwd": "~/shop-api",
+     "note": "목록에 .env가 있어요. 다음 명령은 .gitignore에 .env 한 줄을 추가한 뒤에 실행한 결과예요."
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M .gitignore",
+      " M main.py",
+      " M pyproject.toml",
+      " M uv.lock",
+      "?? .env.example",
+      "?? db.py",
+      "?? models.py",
+      "?? orders.py",
+      "?? products.py",
+      "?? settings.py"
+     ],
+     "cwd": "~/shop-api"
+    }
+   ]
+  },
+  {
+   "id": "lee",
+   "page": 30,
+   "part": "실제 상황",
+   "title": "받은 레포에서 .env 만들기",
+   "steps": [
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".   .env.example   .gitignore    db.py     models.py   products.py   settings.py",
+      "..   .git   .python-version  main.py  orders.py   pyproject.toml   uv.lock"
+     ],
+     "cwd": "~/shop-api",
+     "note": ".env.example은 있지만 .env는 없어요."
+    },
+    {
+     "cmd": "cp .env.example .env",
+     "out": [],
+     "cwd": "~/shop-api",
+     "note": "다음 요청은 .env를 열어 비밀번호를 적고 서버를 켠 뒤에 보내요."
+    },
+    {
+     "cmd": "curl localhost:8000/products/1",
+     "out": [
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false}"
+     ],
+     "cwd": "~/shop-api"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "page": 32,
+   "part": "실제 상황",
+   "title": "지난 커밋에 남은 비밀번호 찾기",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "0ddcb2a refactor: 파일을 나누고 비밀번호를 .env로 옮기기",
+      "27a4191 feat: 상품과 주문 API"
+     ],
+     "cwd": "~/shop-api"
+    },
+    {
+     "cmd": "grep cafe1234 *.py",
+     "out": [],
+     "cwd": "~/shop-api",
+     "note": "아무것도 나오지 않아요. 지금 파이썬 파일에는 비밀번호가 없어요."
+    },
+    {
+     "cmd": "git show 27a4191 | grep cafe1234",
+     "out": [
+      "+DSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\""
+     ],
+     "cwd": "~/shop-api",
+     "note": "첫 커밋에는 비밀번호가 그대로 있어요."
+    }
+   ]
+  },
+  {
+   "id": "docs-only",
+   "page": 36,
+   "part": "실제 상황",
+   "title": "문서를 고친 뒤의 응답 확인하기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/products/2",
+     "out": [
+      "{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "description에 적은 대로 품절인 상품도 나와요."
+    },
+    {
+     "cmd": "curl localhost:8000/products/9",
+     "out": [
+      "{\"detail\":\"9번 상품은 없어요\"}"
+     ],
+     "cwd": "~/shop-api",
+     "note": "responses에 적은 예시와 같은 본문이에요. 이 응답은 함수 안의 raise로 보냈어요."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+15:09:39 [울림] 근무 시간에 확인 | PagesSlow /products | /products의 p95가 2.9초예요
+         할 일: runbook.md의 "화면이 느릴 때"
+15:09:39 [울림] 지금 확인 | OrdersFailing | 주문의 62.18%가 실패하고 있어요
+         할 일: runbook.md의 "주문이 실패할 때"
+15:09:39 [울림] 근무 시간에 확인 | PagesSlow /orders | /orders의 p95가 2.9초예요
+         할 일: runbook.md의 "화면이 느릴 때"
+15:10:59 [해결] 근무 시간에 확인 | PagesSlow /products
+15:10:59 [해결] 근무 시간에 확인 | PagesSlow /orders
+15:10:59 [해결] 지금 확인 | OrdersFailing

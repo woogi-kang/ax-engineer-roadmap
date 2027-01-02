@@ -1,11 +1,11 @@
 """Generates every slide of the deck "PostgreSQL에 저장하기" (FastAPI 8강) and slides/deck.json.
 
-Story: 7강 ended with a full menu CRUD kept in two Python lists. Saving main.py makes `fastapi dev` restart the server
-process, and the 유자차 just registered and its order are gone. The lists live only in that process's memory; 1강's
+Story: 7강 ended with a full product CRUD kept in two Python lists. Saving main.py makes `fastapi dev` restart the server
+process, and the 지우개 just registered and its order are gone. The lists live only in that process's memory; 1강's
 orders.json file is not a fix once many requests write at once. Docker와 데이터베이스 4강 gave the reason for a database.
 Part 1: the lost data. Part 2: the big picture (curl, FastAPI, psycopg, PostgreSQL) and one connection per request.
-Part 3: my-pg, cafe.sql (two tables, IDENTITY, REFERENCES), `uv add "psycopg[binary]"`, the DSN. Part 4: get_conn with
-`yield` and `conn=Depends(get_conn)`. Part 5: every route function turned into SQL (MENU_COLS with AS "soldOut", %s,
+Part 3: my-pg, shop.sql (two tables, IDENTITY, REFERENCES), `uv add "psycopg[binary]"`, the DSN. Part 4: get_conn with
+`yield` and `conn=Depends(get_conn)`. Part 5: every route function turned into SQL (PRODUCT_COLS with AS "soldOut", %s,
 RETURNING, fetchone/fetchall) and %s against an f-string. Part 6: one request = one with block = one transaction, and the
 foreign key error caught with 1강's try/except. Part 7: errors. Part 8: real situations. Then trouble and recap.
 
@@ -50,11 +50,9 @@ CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per ro
 CONN, DB = "#56657A", "#8C5A2B"                               # new in this deck: the psycopg connection, the database and SQL
 CW = "#F6F5F1"
 V = RES["versions"]
-REALN = (" 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10으로 서버를 켜고 curl 8.7.1로 실제로 보낸 결과예요."
-         " 데이터베이스는 postgres:18 컨테이너(PostgreSQL 18.6)예요. 경로는 /Users/haneul로 바꿔 적었어요.")
-REAL7 = " 출력은 7강 코드를 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3으로 켜고 curl 8.7.1로 실제로 보낸 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-UVN = " 출력은 uv 0.14.0으로 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.6)에서 docker exec으로 실제로 실행한 결과예요."
+# said once, on slide 3
+REALN = (" 강의에 나오는 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10, curl 8.7.1과 postgres:18 컨테이너(PostgreSQL 18.6)로"
+         " 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -62,6 +60,11 @@ exec(open(os.path.join(HERE, "base.py")).read())
 def tw(s, fs):
     """Rendered width of a JetBrains Mono string, measured in Chromium: ASCII 0.6 em, Hangul (Noto Sans KR) 0.92 em."""
     return sum(fs * (0.92 if '가' <= ch <= '힣' else 0.6) for ch in s)
+
+
+def twr(s, fs):
+    """Width when the browser rounds each letter to whole pixels (Linux, Windows): the wider of that and tw()."""
+    return sum(max(fs * k, round(fs * k)) for k in (0.92 if '가' <= ch <= '힣' else 0.6 for ch in s))
 
 
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\]8;;[^\x1b]*\x1b\\")
@@ -117,12 +120,12 @@ def wrap(rows, w, fs):
     room = w - 48 - 4
     out = []
     for k, t in rows:
-        pre = tw("$ ", fs) if k == "cmd" else 0
-        if tw(t, fs) + pre <= room:
+        pre = twr("$ ", fs) if k == "cmd" else 0
+        if twr(t, fs) + pre <= room:
             out.append((k, t)); continue
         cur, first = "", True
         for ch in t:
-            if tw(cur + ch, fs) + (pre if first else 0) > room:
+            if twr(cur + ch, fs) + (pre if first else 0) > room:
                 out.append((k if first else ("werr" if k == "err" else "wrap"), cur)); cur, first = "", False
             cur += ch
         out.append((k if first else ("werr" if k == "err" else "wrap"), cur))
@@ -130,6 +133,7 @@ def wrap(rows, w, fs):
 
 
 PSQLROW = re.compile(r"\s*\d+ \|")
+CARET = re.compile(r"\s*[~^]+\s*$")
 
 
 class Term:
@@ -139,6 +143,10 @@ class Term:
         self.x, self.top, self.w, self.lines, self.fs, self.lh = x, y, w, lines, fs, lh
         self.title, self.attrs, self.tid = title, attrs, tid
         self.h = int(52 + 16 + len(lines) * fs * lh + 18)
+
+    def wide(self, i):
+        """psql rows and lines with a ^ line below them were padded for a terminal where Hangul takes two cells."""
+        return bool(PSQLROW.match(self.lines[i][1])) or (i + 1 < len(self.lines) and bool(CARET.match(self.lines[i + 1][1])))
 
     def y(self, i):
         return self.top + 52 + 16 + i * self.fs * self.lh + self.fs * self.lh / 2
@@ -153,8 +161,8 @@ class Term:
         return self.x0(i) + self.tw(i, prefix)
 
     def tw(self, i, s):
-        """Width of s on line i. psql pads its rows for a terminal where Hangul takes two cells, so those rows use 1.2 em."""
-        return tw(s, self.fs) + (0.28 * self.fs * len(re.findall("[가-힣]", s)) if PSQLROW.match(self.lines[i][1]) else 0)
+        """Width of s on line i. Rows padded for two-cell Hangul (see wide) use 1.2 em."""
+        return tw(s, self.fs) + (0.28 * self.fs * len(re.findall("[가-힣]", s)) if self.wide(i) else 0)
 
     def find(self, needle, nth=0):
         return [k for k, (_, t) in enumerate(self.lines) if needle in t][nth]
@@ -190,10 +198,10 @@ class Term:
         idt = f' id="{self.tid}"' if self.tid else ""
         lh = self.fs * self.lh
         rows = []
-        for kind, text in self.lines:
+        for i, (kind, text) in enumerate(self.lines):
             pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "$&#160;") if kind == "cmd" else ""
             body = e(text).replace(" ", "&#160;")
-            if PSQLROW.match(text):
+            if self.wide(i):
                 body = re.sub("[가-힣]+", lambda m: f'<span style="letter-spacing:{0.28 * self.fs:.2f}px">{m.group(0)}</span>', body)
             if kind in BAR and "▕" in text:
                 a, b = text.split("▕", 1)
@@ -210,9 +218,9 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
-    while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
+    while fs > min_fs and max(twr(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
     if soft:
         rows = wrap(rows, w, fs)
@@ -243,7 +251,7 @@ def err_tail(lines, n):
     one gray line that says how many were left out."""
     k = max(i for i, l in enumerate(lines) if l.startswith("psycopg."))
     rest = len(lines) - k - n
-    return lines[k:k + n] + ([f"(아래 {rest}줄은 줄였어요)"] if rest > 0 else [])
+    return lines[k:k + n] + ([f"(아래 {rest}줄은 생략했어요)"] if rest > 0 else [])
 
 
 def tb(lines, tail):
@@ -251,7 +259,7 @@ def tb(lines, tail):
     if len(lines) <= tail + 3:
         return lines, 0
     cut = len(lines) - 3 - tail
-    return lines[:3] + [f"(중간 {cut}줄은 줄였어요)"] + lines[-tail:], cut
+    return lines[:3] + [f"(중간 {cut}줄은 생략했어요)"] + lines[-tail:], cut
 
 
 def S_(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, min_fs=16):
@@ -348,7 +356,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="main.py", lh=1.5):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang="PY", min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang="PY", min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

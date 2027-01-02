@@ -1,0 +1,4 @@
+$ aws ec2 delete-volume --volume-id vol-bf2b20d77b366546b
+$ aws ec2 release-address --allocation-id eipalloc-a8f8c654fd1ec645d
+$ aws ec2 terminate-instances --instance-ids i-27a279955bae13be0 --query 'TerminatingInstances[0].CurrentState.Name' --output text
+shutting-down

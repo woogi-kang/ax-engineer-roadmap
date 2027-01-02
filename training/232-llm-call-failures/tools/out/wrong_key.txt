@@ -1,0 +1,4 @@
+$ MODEL_KEY=wrong-key uv run classify.py
+전체 300건, 이미 끝난 0건, 보낼 300건
+0.5초, 받은 응답: {401: 8}
+저장하지 못한 리뷰 8건 [(1, '401 {"error":{"message":"API 키가 틀렸어요","type":"invalid_request_error","param":null,"code":"invalid_api_key"}}'), (2, '401 {"error":{"message":"API 키가 틀렸어요","type":"invalid_request_error","param":null,"code":"invalid_api_key"}}'), (3, '401 {"error":{"message":"API 키가 틀렸어요","type":"invalid_request_error","param":null,"code":"invalid_api_key"}}')]

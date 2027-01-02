@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "y1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "def price(base, extra=500):\n    return base + extra\nprint(price(4500), price(4500, 0))",
           "choices": [
             "`5000 5000`",
@@ -14,30 +14,30 @@
           ],
           "answer": 1,
           "notes": [
-            "0도 넣은 값이에요. 둘째 부르기에서는 기본값 500 대신 0을 써요.",
+            "0을 넣은 것도 값을 넣은 거예요. 두 번째 호출에서는 기본값 500 대신 0을 써요.",
             "",
-            "첫째 부르기에서는 `extra`를 뺐어요. 빼면 0이 아니라 기본값 500이 들어가요."
+            "첫 번째 호출에서는 `extra`를 생략했으니 기본값 500이 들어가요."
           ],
-          "explain": "첫째는 4500 + 500, 둘째는 4500 + 0이에요. 기본값은 그 칸을 뺐을 때만 써요.",
+          "explain": "첫 번째는 4500 + 500, 두 번째는 4500 + 0이에요. 기본값은 인자를 생략했을 때만 써요.",
           "page": 6,
           "verify": "py"
         },
         {
           "id": "y2",
-          "q": "아래 셀을 실행한 뒤, 다음 셀에서 `print(shop)`과 `print(guest)`를 하나씩 실행하면 어떻게 되나요?",
-          "code": "shop = \"우리 카페\"\ndef hello():\n    guest = \"kim\"\n    print(shop, guest)\nhello()",
+          "q": "아래 셀을 실행한 뒤, 다음 셀에서 `print(shop)`과 `print(user)`를 하나씩 실행하면 어떻게 되나요?",
+          "code": "shop = \"우리 문구\"\ndef hello():\n    user = \"kim\"\n    print(shop, user)\nhello()",
           "choices": [
-            "`shop`은 찍히고 `guest`에서 `NameError`가 나요",
-            "둘 다 찍혀요",
-            "`guest`는 찍히고 `shop`에서 `NameError`가 나요"
+            "`shop`은 출력되고 `user`에서 `NameError`가 나요",
+            "둘 다 출력돼요",
+            "`user`는 출력되고 `shop`에서 `NameError`가 나요"
           ],
           "answer": 0,
           "notes": [
             "",
-            "`guest`는 `hello()`를 부르는 동안만 있어요. 함수가 끝나면 사라져요.",
-            "서로 바뀌었어요. 함수 밖에서 만든 `shop`이 남고, 안에서 만든 `guest`가 사라져요."
+            "`user`는 `hello()`를 실행하는 동안만 있어요. 함수가 끝나면 사라져요.",
+            "반대예요. 함수 밖에서 만든 `shop`이 남고, 안에서 만든 `user`가 사라져요."
           ],
-          "explain": "`shop`은 함수 밖에서 만들어서 남아 있어요. `guest`는 함수 안에서 만들어서 밖에서 안 보여요.",
+          "explain": "`shop`은 함수 밖에서 만들어서 남아 있어요. `user`는 함수 안에서 만들어서 밖에서 쓸 수 없어요.",
           "page": 5
         }
       ]
@@ -47,43 +47,43 @@
       "questions": [
         {
           "id": "k1",
-          "q": "라떼 석 잔을 주문하려던 코드예요. 무엇이 찍히나요?",
-          "code": "def order(menu_name, size=\"M\", qty=1):\n    print(f\"{menu_name} {size} {qty}잔\")\norder(\"latte\", 3)",
+          "q": "스프링노트 세 권을 주문하려던 코드예요. 무엇이 출력되나요?",
+          "code": "def order(product_name, size=\"A5\", qty=1):\n    print(f\"{product_name} {size} {qty}개\")\norder(\"note\", 3)",
           "choices": [
-            "`latte M 3잔`",
+            "`note A5 3개`",
             "`TypeError`가 나요",
-            "`latte 3 1잔`"
+            "`note 3 1개`"
           ],
           "answer": 2,
           "notes": [
-            "이름 없이 넣은 값은 앞 칸부터 채워요. 3은 `qty`가 아니라 둘째 칸 `size`로 가요.",
-            "`size` 칸에는 숫자도 들어가요. 칸 수가 맞아서 오류 없이 잘못된 주문이 찍혀요.",
+            "이름 없이 넣은 값은 앞 매개변수부터 들어가요. 3은 `qty`가 아니라 두 번째 매개변수 `size`에 들어가요.",
+            "`size`에는 숫자도 들어갈 수 있고 인자 수도 맞아요. 그래서 오류 없이 잘못된 주문이 출력돼요.",
             ""
           ],
-          "explain": "잔 수만 바꾸려면 `order(\"latte\", qty=3)`처럼 칸 이름을 붙여요.",
+          "explain": "3은 이름 없이 적어서 두 번째 매개변수 `size`에 들어갔어요. 수량만 바꾸려면 `order(\"note\", qty=3)`처럼 매개변수 이름을 붙여요.",
           "page": 7,
           "verify": "py"
         },
         {
           "id": "k2",
-          "q": "`def order(menu_name, size=\"M\", qty=1):`로 만든 함수예요. 오류 없이 도는 줄은 무엇인가요?",
+          "q": "`def order(product_name, size=\"A5\", qty=1):`로 만든 함수예요. 오류 없이 실행되는 줄은 무엇인가요?",
           "choices": [
-            "`order(size=\"L\", \"tea\")`",
-            "`order(\"tea\", qty=2, size=\"L\")`",
-            "`order(\"tea\", menu_name=\"latte\")`"
+            "`order(size=\"A4\", \"memo\")`",
+            "`order(\"memo\", qty=2, size=\"A4\")`",
+            "`order(\"memo\", product_name=\"note\")`"
           ],
           "answer": 1,
           "notes": [
-            "이름 없는 값이 키워드 인자 뒤에 있어서 `SyntaxError`가 나요. `\"tea\"`를 앞으로 옮겨요.",
+            "이름 없는 값이 키워드 인자 뒤에 있어서 `SyntaxError`가 나요. `\"memo\"`를 앞으로 옮겨요.",
             "",
-            "`\"tea\"`가 이미 첫 칸 `menu_name`에 들어갔어요. 같은 칸에 두 번 넣어서 `TypeError`가 나요."
+            "`\"memo\"`가 이미 첫 번째 매개변수 `product_name`에 들어갔어요. 같은 매개변수에 값을 두 번 넣어서 `TypeError`가 나요."
           ],
           "explain": "이름 없는 값을 먼저 적고, 이름을 붙인 값은 순서를 바꿔 적어도 돼요.",
           "page": 9
         },
         {
           "id": "k3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "print(\"a\", \"b\", \"c\", sep=\"-\", end=\".\")",
           "choices": [
             "`a-b-c.`",
@@ -94,9 +94,9 @@
           "notes": [
             "",
             "`sep`은 값과 값 사이에만 들어가요. 마지막 값 뒤에는 `end`만 붙어요.",
-            "`sep`을 `\"-\"`로 바꿨으니 값 사이도 빈칸 대신 `-`로 이어져요."
+            "`sep`을 `\"-\"`로 바꿨으니 값 사이에는 빈칸 대신 `-`가 들어가요."
           ],
-          "explain": "`sep`은 값 사이, `end`는 맨 끝에 찍는 글자예요. 둘 다 기본값이 있어서 평소에는 빼고 써요.",
+          "explain": "`sep`은 값 사이에, `end`는 맨 끝에 출력하는 문자열이에요. 둘 다 기본값이 있어서 평소에는 생략해요.",
           "page": 10,
           "verify": "py"
         }
@@ -110,22 +110,22 @@
           "q": "Restart를 누른 다음 이 셀만 실행했어요. 어떻게 되나요?",
           "code": "def calc():\n    total = 9000\n    return total\ncalc()\nprint(total)",
           "choices": [
-            "`9000`이 찍혀요",
-            "`None`이 찍혀요",
+            "`9000`이 출력돼요",
+            "`None`이 출력돼요",
             "`NameError`가 나요"
           ],
           "answer": 2,
           "notes": [
-            "`return`이 값을 돌려줬지만 받아 담지 않았어요. 밖에는 `total`이 없어요.",
-            "`None`은 `return`이 없는 함수가 돌려주는 값이에요. 여기서는 `total`이라는 이름이 밖에 없어요.",
+            "`return`으로 값을 반환했지만 저장하지 않았어요. 밖에는 `total`이 없어요.",
+            "`None`은 `return`이 없는 함수가 반환하는 값이에요. 여기서는 `total`이라는 이름이 밖에 없어요.",
             ""
           ],
-          "explain": "`calc()`가 돌려준 9000은 담지 않아서 사라져요. `total = calc()`로 받아 담아야 밖에서 쓸 수 있어요.",
+          "explain": "`calc()`가 반환한 9000은 저장하지 않아서 사라져요. `total = calc()`로 저장해야 밖에서 쓸 수 있어요.",
           "page": 11
         },
         {
           "id": "l2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "def add(n):\n    total = 0\n    total += n\n    return total\nadd(3)\nprint(add(4))",
           "choices": [
             "`4`",
@@ -135,28 +135,28 @@
           "answer": 0,
           "notes": [
             "",
-            "앞에서 넣은 3이 남아 있다고 봤어요. `total`은 부를 때마다 0부터 다시 시작해요.",
-            "`add(3)`이 돌려준 값은 받지 않아서 사라졌어요. 찍은 것은 `add(4)`의 결과예요."
+            "첫 번째 호출에서 더한 3은 남아 있지 않아요. `total`은 호출할 때마다 0부터 다시 시작해요.",
+            "`add(3)`이 반환한 값은 저장하지 않아서 사라졌어요. 출력한 것은 `add(4)`의 결과예요."
           ],
-          "explain": "지역 변수는 부를 때마다 새로 생겨요. 둘째로 부를 때도 `total = 0`부터라 0 + 4예요.",
+          "explain": "지역 변수는 호출할 때마다 새로 생겨요. 두 번째 호출도 `total = 0`부터 실행하니 0 + 4예요.",
           "page": 13,
           "verify": "py"
         },
         {
           "id": "l3",
-          "q": "11쪽 셀을 실행했는데 `NameError` 대신 `밖: 15500`이 찍혔어요. 함수 안의 `total`은 9000이에요. 까닭은 무엇인가요?",
+          "q": "11쪽 셀을 실행했는데 `NameError` 대신 `밖: 15500`이 출력됐어요. 함수 안의 `total`은 9000이에요. 이유는 무엇인가요?",
           "choices": [
-            "함수 안의 `total`이 밖에서도 보인 거예요",
+            "함수 안의 `total`을 밖에서 읽은 거예요",
             "전에 실행한 셀의 `total`이 커널에 남아 있어요",
-            "`calc()`가 돌려준 값이 `total`에 담겼어요"
+            "`calc()`가 반환한 값이 `total`에 저장됐어요"
           ],
           "answer": 1,
           "notes": [
-            "안쪽 값이 보였다면 9000이 찍혔어야 해요. 15500은 다른 곳에서 만든 값이에요.",
+            "안쪽 값을 읽었다면 9000이 출력됐어야 해요. 15500은 다른 곳에서 만든 값이에요.",
             "",
-            "이 함수에는 `return`이 없고, 받아 담는 줄도 없어요."
+            "이 함수에는 `return`이 없고, 결과를 저장하는 줄도 없어요."
           ],
-          "explain": "커널은 실행한 셀의 변수를 계속 기억해요. Restart를 누르고 이 셀만 다시 실행하면 `NameError`가 나요.",
+          "explain": "실행한 셀에서 만든 변수는 Restart하기 전까지 커널에 남아 있어요. Restart를 누르고 이 셀만 다시 실행하면 `NameError`가 나요.",
           "page": 11
         }
       ]
@@ -166,7 +166,7 @@
       "questions": [
         {
           "id": "g1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "price = 4500\ndef sale():\n    price = 4000\n    return price - 500\nprint(sale(), price)",
           "choices": [
             "`3500 4000`",
@@ -176,7 +176,7 @@
           "answer": 2,
           "notes": [
             "안에서 넣은 4000은 새로 생긴 지역 변수에 들어갔어요. 밖의 `price`는 바뀌지 않아요.",
-            "`return`이 4000에서 500을 뺀 값을 돌려줘요.",
+            "`sale()`은 4000이 아닌 `price - 500`, 곧 3500을 반환해요.",
             ""
           ],
           "explain": "함수 안의 `price`는 4000, 밖의 `price`는 4500이에요. 이름만 같은 다른 변수예요.",
@@ -189,8 +189,8 @@
           "code": "count = 5\ndef show():\n    print(count)\n    count = 1\nshow()",
           "choices": [
             "`UnboundLocalError`가 나요",
-            "`5`가 찍혀요",
-            "`1`이 찍혀요"
+            "`5`가 출력돼요",
+            "`1`이 출력돼요"
           ],
           "answer": 0,
           "notes": [
@@ -203,7 +203,7 @@
         },
         {
           "id": "g3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "def visit(count):\n    return count + 1\ncount = 10\nvisit(count)\ncount = visit(count)\nprint(count)",
           "choices": [
             "`12`",
@@ -212,11 +212,11 @@
           ],
           "answer": 1,
           "notes": [
-            "첫째 `visit(count)`는 11을 돌려줬지만 받아 담지 않았어요. `count`는 10 그대로였어요.",
+            "첫 번째 `visit(count)`는 11을 반환했지만 저장하지 않았어요. `count`는 10 그대로였어요.",
             "",
-            "둘째 줄에서는 `count = visit(count)`로 받아 담아서 11이 됐어요."
+            "두 번째 호출은 `count = visit(count)`로 저장해서 11이 됐어요."
           ],
-          "explain": "돌려받은 값을 담은 줄만 `count`를 바꿔요. `count =`이 있는 줄을 보면 어디서 바뀌는지 알 수 있어요.",
+          "explain": "`count`는 반환한 값을 저장한 줄에서만 바뀌어요. 두 번째 호출에서 10에 1을 더한 11이 저장됐어요.",
           "page": 18,
           "verify": "py"
         }
@@ -227,10 +227,10 @@
       "questions": [
         {
           "id": "c1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def clear_all(xs):\n    xs.clear()\n    return len(xs)\ncart = [\"tea\", \"cake\"]\nn = clear_all(cart)\nprint(n, cart)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "def clear_all(xs):\n    xs.clear()\n    return len(xs)\ncart = [\"pen\", \"stamp\"]\nn = clear_all(cart)\nprint(n, cart)",
           "choices": [
-            "`0 ['tea', 'cake']`",
+            "`0 ['pen', 'stamp']`",
             "`0 []`",
             "`2 []`"
           ],
@@ -238,15 +238,15 @@
           "notes": [
             "`clear()`는 복사본이 아니라 받은 리스트를 비워요. 밖의 `cart`도 같은 리스트예요.",
             "",
-            "`len(xs)`는 비운 다음에 세어서 0이에요."
+            "`len(xs)`는 리스트를 비운 다음에 실행해서 0이에요."
           ],
-          "explain": "`xs`와 `cart`는 이름만 둘이고 리스트는 하나예요. 안에서 비우면 밖에서도 비어 있어요.",
+          "explain": "`xs`와 `cart`는 이름만 다르고 같은 리스트를 가리켜요. 안에서 비우면 밖에서도 비어 있어요.",
           "page": 19,
           "verify": "py"
         },
         {
           "id": "c2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "def change(n, xs):\n    n += 1\n    xs += [n]\na = 1\nb = [1]\nchange(a, b)\nprint(a, b)",
           "choices": [
             "`2 [1, 2]`",
@@ -255,8 +255,8 @@
           ],
           "answer": 2,
           "notes": [
-            "숫자의 `+=`는 안쪽 이름 `n`에 새 값을 넣어요. 밖의 `a`는 1 그대로예요.",
-            "리스트의 `+=`는 받은 리스트 뒤에 이어 붙여요. 밖의 `b`도 바뀌어요.",
+            "숫자의 `+=`는 안쪽 변수 `n`에 새 값을 저장해요. 밖의 `a`는 1 그대로예요.",
+            "리스트의 `+=`는 받은 리스트 뒤에 값을 추가해요. 밖의 `b`도 바뀌어요.",
             ""
           ],
           "explain": "같은 `+=`라도 숫자는 새 값을 만들고, 리스트는 받은 리스트를 고쳐요.",
@@ -265,8 +265,8 @@
         },
         {
           "id": "c3",
-          "q": "원본 `mine`은 그대로 두려던 코드예요. 무엇이 찍히나요?",
-          "code": "def with_tea(cart):\n    new_cart = cart\n    new_cart.append(\"tea\")\n    return new_cart\nmine = [\"cake\"]\nyours = with_tea(mine)\nprint(len(mine), len(yours))",
+          "q": "원본 `mine`은 그대로 두려던 코드예요. 무엇이 출력되나요?",
+          "code": "def with_pen(cart):\n    new_cart = cart\n    new_cart.append(\"pen\")\n    return new_cart\nmine = [\"stamp\"]\nyours = with_pen(mine)\nprint(len(mine), len(yours))",
           "choices": [
             "`2 2`",
             "`1 2`",
@@ -275,10 +275,10 @@
           "answer": 0,
           "notes": [
             "",
-            "`new_cart = cart`는 복사가 아니에요. 같은 리스트에 이름을 하나 더 붙였을 뿐이라 `mine`도 늘어요.",
+            "`new_cart = cart`는 복사가 아니에요. 두 이름이 같은 리스트를 가리켜서 `mine`도 늘어나요.",
             "`append`가 받은 리스트를 고쳤고, `yours`도 그 리스트예요."
           ],
-          "explain": "원본을 지키려면 `new_cart = cart.copy()`로 적어요. 그러면 `1 2`가 찍혀요.",
+          "explain": "원본을 지키려면 `new_cart = cart.copy()`로 적어요. 그러면 `1 2`가 출력돼요.",
           "page": 22,
           "verify": "py"
         }
@@ -289,8 +289,8 @@
       "questions": [
         {
           "id": "p1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def take_order(stock, name, qty=1):\n    if stock[name] < qty:\n        return False\n    stock[name] -= qty\n    return True\nstock = {\"tea\": 2}\nfirst = take_order(stock, \"tea\", 3)\nsecond = take_order(stock, \"tea\")\nprint(first, second, stock[\"tea\"])",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "def take_order(stock, name, qty=1):\n    if stock[name] < qty:\n        return False\n    stock[name] -= qty\n    return True\nstock = {\"pen\": 2}\nfirst = take_order(stock, \"pen\", 3)\nsecond = take_order(stock, \"pen\")\nprint(first, second, stock[\"pen\"])",
           "choices": [
             "`False True 1`",
             "`False True 2`",
@@ -299,8 +299,8 @@
           "answer": 0,
           "notes": [
             "",
-            "둘째 주문이 `qty`를 빼서 기본값 1개가 나갔어요. 받은 딕셔너리를 고쳐서 밖의 재고도 줄어요.",
-            "첫 주문은 `return False`로 먼저 끝나서 재고를 줄이지 않아요. 2개가 남아 있어서 둘째 주문은 돼요."
+            "두 번째 주문은 `qty`를 생략해서 기본값인 1개가 주문됐어요. 받은 딕셔너리를 고쳤으니 밖의 재고도 줄어요.",
+            "첫 번째 주문은 `return False`로 먼저 끝나서 재고를 줄이지 않아요. 2개가 남아 있어서 두 번째 주문은 처리돼요."
           ],
           "explain": "3개 주문은 재고 2개보다 많아서 False, 1개 주문은 True예요. 재고는 1개가 남아요.",
           "page": 23,
@@ -308,8 +308,8 @@
         },
         {
           "id": "p2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def pay(cart, menu, rate=0):\n    total = 0\n    for name, qty in cart.items():\n        total += menu[name] * qty\n    return total - total * rate // 100\nmenu = {\"tea\": 4000, \"cake\": 6000}\nprint(pay({\"tea\": 2, \"cake\": 1}, menu, rate=10))",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "def pay(cart, prices, rate=0):\n    total = 0\n    for name, qty in cart.items():\n        total += prices[name] * qty\n    return total - total * rate // 100\nprices = {\"pen\": 4000, \"stamp\": 6000}\nprint(pay({\"pen\": 2, \"stamp\": 1}, prices, rate=10))",
           "choices": [
             "`14000`",
             "`1400`",
@@ -317,8 +317,8 @@
           ],
           "answer": 2,
           "notes": [
-            "`rate=10`을 넣어서 10%를 깎아요. 14000은 `rate`를 빼고 불렀을 때 나와요.",
-            "1400은 할인한 금액이에요. `return` 줄이 합계에서 이 금액을 빼요.",
+            "`rate=10`을 넣어서 10%를 할인해요. 14000은 `rate`를 빼고 호출했을 때 나와요.",
+            "1400은 깎아 준 금액이에요. `return` 줄에서 합계 14000에서 1400을 뺀 값을 반환해요.",
             ""
           ],
           "explain": "합계는 4000 × 2 + 6000 = 14000이고, 10%인 1400을 빼서 12600이에요.",

@@ -1,0 +1,2 @@
+$ uv run try_layers.py
+리뷰 1건에 요청 12번, 마지막 상태 529

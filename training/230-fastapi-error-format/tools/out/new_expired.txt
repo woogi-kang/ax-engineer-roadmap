@@ -1,0 +1,11 @@
+$ curl -i localhost:8000/orders -H "Authorization: Bearer old" --json '{"productId": 1}'
+HTTP/1.1 401 Unauthorized
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+www-authenticate: Bearer
+content-length: 86
+content-type: application/json
+x-request-id: 1dfc6175
+vary: Origin
+
+{"code":"LOGIN_AGAIN","detail":"다시 로그인해 주세요","requestId":"1dfc6175"}

@@ -45,12 +45,12 @@ MCP Inspector는 Node.js의 `npx`로 실행해요(자바스크립트 과목에�
 
 ## 핵심 개념
 
-```
-cafe_server.py
- ├─ get_price(menu)          읽기만   ─▶ "라떼은(는) 4500원이에요."
- ├─ get_hours(day)           읽기만   ─▶ "오전 10시부터 오후 8시까지"
- ├─ place_order(menu, qty)   쓰기     ─▶ Order {order_id, menu, qty, total}  → orders.json에 저장
- └─ find_order(order_id)     읽기만   ─▶ Order 또는 ToolError("A9 주문이 없어요.")
+```mermaid
+flowchart LR
+    S["cafe_server.py"] --> A["get_price(menu)<br/>읽기만"] --> RA["#quot;라떼은(는) 4500원이에요.#quot;"]
+    S --> B["get_hours(day)<br/>읽기만"] --> RB["#quot;오전 10시부터 오후 8시까지#quot;"]
+    S --> C["place_order(menu, qty)<br/>쓰기"]:::hot --> RC["Order {order_id, menu, qty, total}<br/>orders.json에 저장"]
+    S --> D["find_order(order_id)<br/>읽기만"] --> RD["Order 또는<br/>ToolError(#quot;A9 주문이 없어요.#quot;)"]
 ```
 
 - **inputSchema**는 도구 인자의 모양이에요. 타입 힌트에서 만들어지고, 모델은 이것만 보고 인자를 채워요. `Literal`로 고를 값을, `Field`로 범위를 정하면 서버가 범위 밖 값을 실행 전에 막아요.

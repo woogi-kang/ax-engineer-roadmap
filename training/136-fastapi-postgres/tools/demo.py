@@ -1,16 +1,16 @@
 """Runs every command of FastAPI 8강 (PostgreSQL에 저장하기) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 7강 (s135 of 131's cafe-api-steps, uv.lock too).
+- The project starts in a scratch folder as ~/shop-api stands at the end of 7강 (s135 of 131's shop-api-steps, uv.lock too).
   `uv add "psycopg[binary]"` and 8강's main.py (s136) come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234, database shop_demo).
   psql lines really run as `docker exec -it <container> psql ...`; the container's name is written as my-pg.
-  Each scene loads ../cafe.sql first (it DROPS the tables menus and orders), so the rows and the ids are always the same.
+  Each scene loads ../shop.sql first (it DROPS the tables products and orders), so the rows and the ids are always the same.
 - The server is `uv run fastapi dev` in a pseudo terminal: fastapi-cli prints its level bar (▕) only on a terminal and falls
   back to "INFO:     ..." when its output is a file. curl and psql get a pseudo terminal too.
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432.
-- The cafe.sql download is served from a local copy (curl's progress table does not show the host).
+- The shop.sql download is served from a local copy (curl's progress table does not show the host).
 Usage: python3 tools/demo.py
-  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, UV_PYTHON, CAFE_REPO (a repo made by make_repo.sh)
+  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, UV_PYTHON, SHOP_REPO (a repo made by make_repo.sh)
 """
 import fcntl, json, os, pty, re, select, shutil, signal, struct, subprocess, tempfile, termios, threading, time
 
@@ -21,11 +21,11 @@ API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l136-"))
-PROJ = os.path.join(WORK, "cafe-api")
-GIT_SRC = os.environ.get("CAFE_REPO")
+PROJ = os.path.join(WORK, "shop-api")
+GIT_SRC = os.environ.get("SHOP_REPO")
 if not GIT_SRC:
     GIT_SRC = os.path.join(WORK, "steps")
-    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
+    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
 HOME_SHOW = "/Users/haneul"
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
 ENV.pop("UV_NATIVE_TLS", None)
@@ -39,7 +39,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}}
 
 def show(t):
     """Paths as a student on a Mac sees them."""
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = t.replace(os.path.expanduser("~"), HOME_SHOW)
     t = t.replace(f"docker exec -it {PG} ", "docker exec -it my-pg ")
@@ -95,7 +95,7 @@ def psql(sql_or_flags, shown=None):
 
 
 def load_sql():
-    r = subprocess.run(f"{PSQL} -q < '{os.path.join(CH, 'cafe.sql')}'", shell=True, env=ENV, capture_output=True, text=True)
+    r = subprocess.run(f"{PSQL} -q < '{os.path.join(CH, 'shop.sql')}'", shell=True, env=ENV, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
 
 
@@ -176,7 +176,7 @@ class Server:
 
 
 def scene(name, code, cmds, fresh=True, extra=None):
-    """Loads cafe.sql, writes main.py, starts the server, sends cmds. A cmd starting with 'psql:' runs psql instead."""
+    """Loads shop.sql, writes main.py, starts the server, sends cmds. A cmd starting with 'psql:' runs psql instead."""
     if fresh:
         load_sql()
     if extra:
@@ -206,12 +206,12 @@ def variant(base, *pairs):
 
 
 J = lambda d: "-H \"Content-Type: application/json\" -d '" + d + "'"
-YUJA = '{"name": "유자차", "price": 5200}'
+ERASER = '{"name": "지우개", "price": 5200}'
 
 
 def main():
     s135, s136 = git_show("s135:main.py"), git_show("s136:main.py")
-    RES["code"] = {"s135": s135, "s136": s136, "cafe_sql": open(os.path.join(CH, "cafe.sql")).read()}
+    RES["code"] = {"s135": s135, "s136": s136, "shop_sql": open(os.path.join(CH, "shop.sql")).read()}
 
     # ---- project as 7강 left it ----
     os.makedirs(PROJ)
@@ -229,131 +229,131 @@ def main():
     load_sql()
     srv = Server()
     rows = [{"start": srv.first}]
-    for c in ["curl -i -X POST localhost:8000/menus " + J(YUJA),
-              "curl -X POST localhost:8000/orders " + J('{"menuId": 5, "qty": 1}'),
-              "curl localhost:8000/menus"]:
+    for c in ["curl -i -X POST localhost:8000/products " + J(ERASER),
+              "curl -X POST localhost:8000/orders " + J('{"productId": 5, "qty": 1}'),
+              "curl localhost:8000/products"]:
         rows.append({"cmd": c, "out": sh(c), "server": srv.new_lines()})
     write_main(s135)            # saving main.py (same text) is enough for the reloader
     time.sleep(4)
     srv.started(2)
     rows.append({"cmd": "(main.py 저장)", "out": "", "server": srv.new_lines()})
-    for c in ["curl localhost:8000/menus", "curl localhost:8000/orders"]:
+    for c in ["curl localhost:8000/products", "curl localhost:8000/orders"]:
         rows.append({"cmd": c, "out": sh(c), "server": srv.new_lines()})
     rows.append({"stopped": srv.stop()})
     RES["scenes"]["why"] = rows
 
-    # ---- setup: psycopg, cafe.sql download and load, the two tables ----
+    # ---- setup: psycopg, shop.sql download and load, the two tables ----
     RES["scenes"]["uv_add"] = [{"cmd": 'uv add "psycopg[binary]"', "out": sh(f'{UV} add "psycopg[binary]"')},
                                {"cmd": "cat pyproject.toml", "out": sh("cat pyproject.toml")}]
     pub = os.path.join(WORK, "pub")
     os.makedirs(os.path.join(pub, "136-fastapi-postgres"))
-    shutil.copy(os.path.join(CH, "cafe.sql"), os.path.join(pub, "136-fastapi-postgres"))
+    shutil.copy(os.path.join(CH, "shop.sql"), os.path.join(pub, "136-fastapi-postgres"))
     files = Server(f"python3 -m http.server {API_PORT} --directory {pub}", pub)
-    dl = sh("curl -O http://localhost:8000/136-fastapi-postgres/cafe.sql")
+    dl = sh("curl -O http://localhost:8000/136-fastapi-postgres/shop.sql")
     files.stop()
-    subprocess.run(f"{PSQL} -q -c 'DROP TABLE IF EXISTS orders; DROP TABLE IF EXISTS menus;'", shell=True, env=ENV, capture_output=True)
-    first = sh(f"{PSQL} < cafe.sql")
-    again = sh(f"{PSQL} < cafe.sql")
+    subprocess.run(f"{PSQL} -q -c 'DROP TABLE IF EXISTS orders; DROP TABLE IF EXISTS products;'", shell=True, env=ENV, capture_output=True)
+    first = sh(f"{PSQL} < shop.sql")
+    again = sh(f"{PSQL} < shop.sql")
     RES["scenes"]["load"] = [
-        {"cmd": "curl -O https://axroadmap.com/decks/136-fastapi-postgres/cafe.sql", "out": dl},
+        {"cmd": "curl -O https://axroadmap.com/decks/136-fastapi-postgres/shop.sql", "out": dl},
         {"cmd": "ls", "out": sh("ls")},
-        {"cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql", "out": first},
-        {"cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql", "out": again, "note": "second run"},
-        psql('-c "SELECT * FROM menus"'),
+        {"cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql", "out": first},
+        {"cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql", "out": again, "note": "second run"},
+        psql('-c "SELECT * FROM products"'),
         psql('-c "\\d orders"'),
-        psql("-c 'SELECT id, sold_out AS soldOut FROM menus WHERE id = 2'"),
-        psql("-c 'SELECT id, sold_out AS \"soldOut\" FROM menus WHERE id = 2'"),
+        psql("-c 'SELECT id, sold_out AS soldOut FROM products WHERE id = 2'"),
+        psql("-c 'SELECT id, sold_out AS \"soldOut\" FROM products WHERE id = 2'"),
     ]
 
     # ---- the finished 8강 server ----
     scene("final", s136, [
-        "curl localhost:8000/menus",
-        "curl localhost:8000/menus/2",
-        "curl -i localhost:8000/menus/9",
-        'curl "localhost:8000/menus?maxPrice=5000"',
-        "curl -i -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X PUT localhost:8000/menus/5 " + J('{"name": "유자차", "price": 5500}'),
-        "curl -i -X PUT localhost:8000/menus/9 " + J('{"name": "유자차", "price": 5500}'),
-        "curl -i -X DELETE localhost:8000/menus/5",
-        "curl -i -X DELETE localhost:8000/menus/5",
-        "curl -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'),
-        "curl -i -X DELETE localhost:8000/menus/1",
+        "curl localhost:8000/products",
+        "curl localhost:8000/products/2",
+        "curl -i localhost:8000/products/9",
+        'curl "localhost:8000/products?maxPrice=5000"',
+        "curl -i -X POST localhost:8000/products " + J(ERASER),
+        "curl -X PUT localhost:8000/products/5 " + J('{"name": "지우개", "price": 5500}'),
+        "curl -i -X PUT localhost:8000/products/9 " + J('{"name": "지우개", "price": 5500}'),
+        "curl -i -X DELETE localhost:8000/products/5",
+        "curl -i -X DELETE localhost:8000/products/5",
+        "curl -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'),
+        "curl -i -X DELETE localhost:8000/products/1",
         "curl localhost:8000/orders",
     ])
 
     # yield vs return: the with block closes the connection as soon as get_conn returns
-    scene("return", variant(s136, ("        yield conn", "        return conn")), ["curl -i localhost:8000/menus"])
+    scene("return", variant(s136, ("        yield conn", "        return conn")), ["curl -i localhost:8000/products"])
 
     # sold_out AS soldOut without the double quotes
-    scene("noquote", variant(s136, ("""MENU_COLS = 'id, name, price, sold_out AS "soldOut"'""", "MENU_COLS = 'id, name, price, sold_out AS soldOut'")),
-          ["curl -i localhost:8000/menus"])
-    RES["scenes"]["noquote_psql"] = [psql("-c 'SELECT id, name, price, sold_out AS soldOut FROM menus WHERE id = 1'")]
+    scene("noquote", variant(s136, ("""PRODUCT_COLS = 'id, name, price, sold_out AS "soldOut"'""", "PRODUCT_COLS = 'id, name, price, sold_out AS soldOut'")),
+          ["curl -i localhost:8000/products"])
+    RES["scenes"]["noquote_psql"] = [psql("-c 'SELECT id, name, price, sold_out AS soldOut FROM products WHERE id = 1'")]
 
     # values pasted with an f-string versus %s
-    fstr = variant(s136, ('    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)',
-                          "    INSERT INTO menus (name, price, sold_out) VALUES ('{body.name}', {body.price}, {body.soldOut})"),
+    fstr = variant(s136, ('    INSERT INTO products (name, price, sold_out) VALUES (%s, %s, %s)',
+                          "    INSERT INTO products (name, price, sold_out) VALUES ('{body.name}', {body.price}, {body.soldOut})"),
                    ("    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()", "    return conn.execute(sql).fetchone()"))
     RES["code"]["fstring"] = fstr
-    QUOTE = '{"name": "유자\\u0027차", "price": 5200}'
-    scene("fstring", fstr, ["curl -i -X POST localhost:8000/menus " + J(YUJA), "curl -i -X POST localhost:8000/menus " + J(QUOTE)])
-    scene("percent", s136, ["curl -i -X POST localhost:8000/menus " + J(QUOTE), "psql:-c 'SELECT * FROM menus WHERE id = 5'"])
+    QUOTE = '{"name": "만년\\u0027필", "price": 5200}'
+    scene("fstring", fstr, ["curl -i -X POST localhost:8000/products " + J(ERASER), "curl -i -X POST localhost:8000/products " + J(QUOTE)])
+    scene("percent", s136, ["curl -i -X POST localhost:8000/products " + J(QUOTE), "psql:-c 'SELECT * FROM products WHERE id = 5'"])
 
     # one request = one with block = one transaction: an error after the INSERT leaves no row
-    txc = variant(s136, ("    return conn.execute(sql, (order.menuId, order.qty)).fetchone()",
-                         "    new = conn.execute(sql, (order.menuId, order.qty)).fetchone()\n    print(\"주문 들어옴:\", new[\"menu_id\"])\n    return new"))
+    txc = variant(s136, ("    return conn.execute(sql, (order.productId, order.qty)).fetchone()",
+                         "    new = conn.execute(sql, (order.productId, order.qty)).fetchone()\n    print(\"주문 들어옴:\", new[\"product_id\"])\n    return new"))
     RES["code"]["tx"] = txc
-    scene("tx", txc, ["curl -i -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'), "psql:-c 'SELECT * FROM orders'"])
-    scene("tx_fixed", s136, ["curl -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'), "psql:-c 'SELECT * FROM orders'"], fresh=False)
+    scene("tx", txc, ["curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'), "psql:-c 'SELECT * FROM orders'"])
+    scene("tx_fixed", s136, ["curl -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'), "psql:-c 'SELECT * FROM orders'"], fresh=False)
 
-    # deleting a menu that has an order, before try/except
+    # deleting a product that has an order, before try/except
     nofk = variant(s136, ("""    try:
-        row = conn.execute(sql, (menu_id,)).fetchone()
+        row = conn.execute(sql, (product_id,)).fetchone()
     except psycopg.errors.ForeignKeyViolation:
         raise HTTPException(
-            status_code=400, detail="주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요"
+            status_code=400, detail="주문이 있는 상품은 지울 수 없어요. 품절로 바꿔 주세요"
         )
-""", "    row = conn.execute(sql, (menu_id,)).fetchone()\n"))
+""", "    row = conn.execute(sql, (product_id,)).fetchone()\n"))
     RES["code"]["nofk"] = nofk
-    scene("fk500", nofk, ["curl -X POST localhost:8000/menus " + J(YUJA), "curl -i -X DELETE localhost:8000/menus/5", "curl -i -X DELETE localhost:8000/menus/5",
-                          "curl -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'), "curl -i -X DELETE localhost:8000/menus/1"])
-    scene("fk400", s136, ["curl -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'), "curl -i -X DELETE localhost:8000/menus/1",
-                          "curl -X PUT localhost:8000/menus/1 " + J('{"name": "아메리카노", "price": 4500, "soldOut": true}')])
+    scene("fk500", nofk, ["curl -X POST localhost:8000/products " + J(ERASER), "curl -i -X DELETE localhost:8000/products/5", "curl -i -X DELETE localhost:8000/products/5",
+                          "curl -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'), "curl -i -X DELETE localhost:8000/products/1"])
+    scene("fk400", s136, ["curl -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'), "curl -i -X DELETE localhost:8000/products/1",
+                          "curl -X PUT localhost:8000/products/1 " + J('{"name": "스프링노트", "price": 4500, "soldOut": true}')])
 
     # errors and traps
-    scene("e_port", variant(s136, ("port=5432", "port=5433")), ["curl -i localhost:8000/menus"])
-    scene("e_pw", variant(s136, ("password=cafe1234", "password=cafe")), ["curl -i localhost:8000/menus"])
-    drop = lambda: subprocess.run(f"{PSQL} -q -c 'DROP TABLE orders; DROP TABLE menus;'", shell=True, env=ENV, capture_output=True, check=True)
-    scene("e_table", s136, ["curl -i localhost:8000/menus", "psql:-c '\\dt'"], extra=drop)
+    scene("e_port", variant(s136, ("port=5432", "port=5433")), ["curl -i localhost:8000/products"])
+    scene("e_pw", variant(s136, ("password=cafe1234", "password=shop")), ["curl -i localhost:8000/products"])
+    drop = lambda: subprocess.run(f"{PSQL} -q -c 'DROP TABLE orders; DROP TABLE products;'", shell=True, env=ENV, capture_output=True, check=True)
+    scene("e_table", s136, ["curl -i localhost:8000/products", "psql:-c '\\dt'"], extra=drop)
 
     # real situations: the data outlives the server
     load_sql()
     write_main(s136)
     srv = Server()
     rows = [{"start": srv.first}]
-    for c in ["curl -X POST localhost:8000/menus " + J(YUJA), "curl -X POST localhost:8000/orders " + J('{"menuId": 5, "qty": 1}')]:
+    for c in ["curl -X POST localhost:8000/products " + J(ERASER), "curl -X POST localhost:8000/orders " + J('{"productId": 5, "qty": 1}')]:
         rows.append({"cmd": c, "out": sh(c), "server": srv.new_lines()})
     rows.append({"stopped": srv.stop()})
     srv = Server()
     rows.append({"start": srv.first})
-    for c in ["curl localhost:8000/menus", "curl localhost:8000/orders"]:
+    for c in ["curl localhost:8000/products", "curl localhost:8000/orders"]:
         rows.append({"cmd": c, "out": sh(c), "server": srv.new_lines()})
     rows.append({"stopped": srv.stop()})
-    rows.append(psql('-c "SELECT * FROM menus"'))
+    rows.append(psql('-c "SELECT * FROM products"'))
     rows.append(psql('-c "SELECT * FROM orders"'))
     RES["scenes"]["restart"] = rows
 
     # 2강's curl lines, sent to our server unchanged
     scene("lesson2", s136, [
-        "curl localhost:8000/menus/2",
-        "curl -i localhost:8000/menus/9",
-        'curl -i "localhost:8000/menus?maxPrice=abc"',
-        "curl -i -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'),
-        "curl -i -X POST localhost:8000/orders " + J('{"menuId": 2, "qty": 1}'),
-        "curl -i -X POST localhost:8000/orders " + J('{"menuId": 9, "qty": 2}'),
-        "curl -i -X POST localhost:8000/orders -d '{\"menuId\": 1, \"qty\": 2}'",
+        "curl localhost:8000/products/2",
+        "curl -i localhost:8000/products/9",
+        'curl -i "localhost:8000/products?maxPrice=abc"',
+        "curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'),
+        "curl -i -X POST localhost:8000/orders " + J('{"productId": 2, "qty": 1}'),
+        "curl -i -X POST localhost:8000/orders " + J('{"productId": 9, "qty": 2}'),
+        "curl -i -X POST localhost:8000/orders -d '{\"productId\": 1, \"qty\": 2}'",
     ])
 
-    load_sql()  # leave the database as cafe.sql makes it
+    load_sql()  # leave the database as shop.sql makes it
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(RES, open(os.path.join(HERE, "out", "res.json"), "w"), ensure_ascii=False, indent=1)
     shutil.rmtree(WORK, ignore_errors=True)

@@ -53,9 +53,13 @@ docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo;"
 
 곱셈이 덧셈보다 먼저인 것처럼, 괄호가 없으면 `AND`를 먼저 묶어요.
 
-```
-WHERE sport_id = 1 AND level = '초급' OR start_time < '09:00'
-      └──────── 먼저 묶임 ────────┘ OR 9시 전인 강좌 전부
+```mermaid
+flowchart LR
+    subgraph G["먼저 묶임"]
+        A["sport_id = 1"] --- B["AND"]:::hot --- C["level = '초급'"]
+    end
+    G --- O["OR"]
+    O --- D["start_time #lt; '09:00'<br/>9시 전인 강좌 전부"]
 ```
 
 "수영 강좌 중에 초급이거나 9시 전"을 원하면 `OR` 쪽을 괄호로 묶어요.

@@ -1,0 +1,92 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "느린 조회 찾아 고치기",
+  "order": [
+    "cover",
+    "toc",
+    "grown",
+    "where",
+    "crowd",
+    "slowlog",
+    "explain",
+    "fullscan",
+    "really",
+    "pkey",
+    "what",
+    "create",
+    "after",
+    "kitchen",
+    "done",
+    "plus",
+    "cost",
+    "choose",
+    "limit",
+    "offset",
+    "shift",
+    "before",
+    "code",
+    "use",
+    "newbie",
+    "two",
+    "which",
+    "loop",
+    "join",
+    "final",
+    "result",
+    "tests",
+    "steps",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "주문 100만 건에서 3초 걸린 목록",
+      "start": "grown"
+    },
+    "p2": {
+      "description": "EXPLAIN ANALYZE로 원인 찾기",
+      "start": "explain"
+    },
+    "p3": {
+      "description": "인덱스 만들기",
+      "start": "what"
+    },
+    "p4": {
+      "description": "인덱스를 쓰지 않는 조회",
+      "start": "kitchen"
+    },
+    "p5": {
+      "description": "목록을 스무 건씩 나눠 보내기",
+      "start": "limit"
+    },
+    "p6": {
+      "description": "SQL 101번을 1번으로 줄이기",
+      "start": "loop"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

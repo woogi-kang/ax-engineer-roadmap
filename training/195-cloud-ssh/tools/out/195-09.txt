@@ -1,0 +1,3 @@
+curl: (56) Recv failure: Connection reset by peer
+--- 터널을 연 터미널
+channel 1: open failed: administratively prohibited: open failed

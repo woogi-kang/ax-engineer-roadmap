@@ -1,0 +1,333 @@
+{
+  "classified_at": "2026-12-31",
+  "work_type_agreement": {
+    "same": 167,
+    "of": 177
+  },
+  "competencies": {
+    "python": {
+      "ko": "파이썬",
+      "en": "Python"
+    },
+    "frontend": {
+      "ko": "화면·JS/TS",
+      "en": "Frontend, JS/TS"
+    },
+    "backend": {
+      "ko": "백엔드·API",
+      "en": "Backend and APIs"
+    },
+    "sql": {
+      "ko": "DB·SQL",
+      "en": "Databases and SQL"
+    },
+    "llm": {
+      "ko": "LLM·RAG로 만들기",
+      "en": "Building with LLMs and RAG"
+    },
+    "agent": {
+      "ko": "에이전트 만들기",
+      "en": "Building agents"
+    },
+    "operations": {
+      "ko": "배포·운영 경험",
+      "en": "Deployment and operations experience"
+    },
+    "evaluation": {
+      "ko": "AI 결과 평가",
+      "en": "Evaluating AI output"
+    },
+    "monitoring": {
+      "ko": "모니터링·장애 대응",
+      "en": "Monitoring and incident response"
+    },
+    "cloud": {
+      "ko": "클라우드·컨테이너",
+      "en": "Cloud and containers"
+    },
+    "problem": {
+      "ko": "문제·요구사항 정의",
+      "en": "Defining problems and requirements"
+    },
+    "communication": {
+      "ko": "고객·비개발자 소통",
+      "en": "Communicating with customers and non-developers"
+    },
+    "ai-coding": {
+      "ko": "AI 코딩 도구",
+      "en": "AI coding tools"
+    },
+    "documentation": {
+      "ko": "문서로 정리",
+      "en": "Documentation"
+    },
+    "model": {
+      "ko": "모델 학습·딥러닝",
+      "en": "Model training and deep learning"
+    },
+    "security": {
+      "ko": "권한·보안",
+      "en": "Access control and security"
+    },
+    "integration": {
+      "ko": "업무 시스템 연동",
+      "en": "Business system integration"
+    },
+    "verification": {
+      "ko": "AI 결과 검증",
+      "en": "Checking AI-generated work"
+    }
+  },
+  "work_types": {
+    "customer": {
+      "ko": "고객 현장 개발",
+      "en": "Building AI apps with a customer"
+    },
+    "internal": {
+      "ko": "사내 업무 자동화",
+      "en": "Internal workflow automation"
+    },
+    "product": {
+      "ko": "AI 제품 개발",
+      "en": "AI product development"
+    },
+    "model": {
+      "ko": "모델 학습·연구",
+      "en": "Model training and research"
+    },
+    "infra": {
+      "ko": "설치·서빙·인프라",
+      "en": "Installation, serving and infrastructure"
+    },
+    "data": {
+      "ko": "데이터·검색 기반",
+      "en": "Data and search foundations"
+    },
+    "planning": {
+      "ko": "기획·컨설팅",
+      "en": "Planning and consulting"
+    }
+  },
+  "newcomer_gates": {
+    "open": {
+      "ko": "석사나 실무 경험 없이 지원 가능",
+      "en": "Open without a graduate degree or work experience"
+    },
+    "experience": {
+      "ko": "실무나 운영 경험 요구",
+      "en": "Asks for work or operations experience"
+    },
+    "degree": {
+      "ko": "석사나 논문 요구",
+      "en": "Asks for a master's degree or publications"
+    }
+  },
+  "postings": [
+    {"id": "J001", "read_at": "2026-10-26", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["ai-coding", "documentation"], "duties": []},
+    {"id": "J002", "read_at": "2026-10-26", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "operations", "communication", "security"], "duties": ["security", "integration"]},
+    {"id": "J003", "read_at": "2026-10-26", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "operations", "monitoring"], "duties": ["integration"]},
+    {"id": "J004", "read_at": "2026-10-26", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "llm", "agent", "operations", "cloud", "communication"], "duties": []},
+    {"id": "J005", "read_at": "2026-10-26", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "llm", "operations", "problem"], "duties": ["evaluation", "integration"]},
+    {"id": "J006", "read_at": "2026-10-26", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["operations"], "duties": ["evaluation", "integration"]},
+    {"id": "J007", "read_at": "2026-10-26", "closed": false, "role": "ax", "work": "planning", "newcomer": null, "required": ["llm", "problem"], "duties": []},
+    {"id": "J008", "read_at": "2026-10-26", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "operations", "monitoring", "ai-coding", "security", "verification"], "duties": ["monitoring", "integration"]},
+    {"id": "J009", "read_at": "2026-10-26", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "operations", "cloud", "problem", "communication"], "duties": ["monitoring", "integration"]},
+    {"id": "J010", "read_at": "2026-10-26", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "llm", "problem"], "duties": ["integration"]},
+    {"id": "J011", "read_at": "2026-10-26", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "llm", "agent", "ai-coding"], "duties": ["monitoring"]},
+    {"id": "J012", "read_at": "2026-10-26", "closed": true, "role": "ax", "work": "customer", "newcomer": null, "required": ["llm", "operations", "problem", "communication"], "duties": ["evaluation", "monitoring", "security"]},
+    {"id": "J016", "read_at": "2026-10-26", "closed": false, "role": "other", "work": "planning", "newcomer": null, "required": ["communication"], "duties": ["evaluation"]},
+    {"id": "J018", "read_at": "2026-10-26", "closed": false, "role": "other", "work": "internal", "newcomer": null, "required": ["backend", "agent"], "duties": []},
+    {"id": "J019", "read_at": "2026-10-26", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["llm", "operations", "communication"], "duties": ["evaluation"]},
+    {"id": "J023", "read_at": "2026-10-26", "closed": true, "role": "ax", "work": "planning", "newcomer": null, "required": ["problem", "communication", "ai-coding"], "duties": []},
+    {"id": "J024", "read_at": "2026-10-26", "closed": false, "role": "fde", "work": "customer", "newcomer": "open", "required": ["frontend", "backend", "sql", "communication"], "duties": ["evaluation", "integration"]},
+    {"id": "J028", "read_at": "2026-10-27", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["problem", "communication"], "duties": []},
+    {"id": "J029", "read_at": "2026-10-27", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation", "cloud", "model"], "duties": []},
+    {"id": "J030", "read_at": "2026-10-27", "closed": false, "role": "fde", "work": "model", "newcomer": null, "required": ["cloud", "problem", "model"], "duties": []},
+    {"id": "J031", "read_at": "2026-10-27", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "sql", "problem"], "duties": ["monitoring", "integration"]},
+    {"id": "J032", "read_at": "2026-10-27", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation", "monitoring", "cloud", "ai-coding"], "duties": ["integration"]},
+    {"id": "J033", "read_at": "2026-10-27", "closed": false, "role": "ax", "work": "model", "newcomer": null, "required": ["sql", "llm", "operations", "model"], "duties": []},
+    {"id": "J034", "read_at": "2026-10-27", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "sql", "llm", "operations", "communication"], "duties": ["integration"]},
+    {"id": "J035", "read_at": "2026-10-27", "closed": true, "role": "fde", "work": "infra", "newcomer": null, "required": ["communication", "security"], "duties": ["monitoring", "security"]},
+    {"id": "J036", "read_at": "2026-10-27", "closed": true, "role": "fde", "work": "customer", "newcomer": null, "required": ["python", "frontend", "backend", "llm"], "duties": ["monitoring"]},
+    {"id": "J037", "read_at": "2026-10-27", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": [], "duties": ["monitoring"]},
+    {"id": "J039", "read_at": "2026-10-27", "closed": false, "role": "ai-agent", "work": "customer", "newcomer": null, "required": ["python", "backend", "llm"], "duties": ["security"]},
+    {"id": "ashby:vessl-ai:56b28f0e-67cf-4571-8f5c-97cf2461f1f8", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": ["python", "monitoring", "communication"], "duties": ["monitoring"]},
+    {"id": "ashby:vessl-ai:e4684af4-2016-43aa-8ff9-05ce37fe7d36", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": ["python", "operations", "monitoring", "communication", "documentation"], "duties": ["monitoring"]},
+    {"id": "greenhouse:krafton:8862959002", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "infra", "newcomer": null, "required": ["backend", "sql", "operations", "monitoring", "integration"], "duties": ["monitoring", "security", "integration"]},
+    {"id": "lever:palantir:341d5cae-a473-4813-9a6c-0f67fcc1b253", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "open", "required": ["python", "frontend"], "duties": []},
+    {"id": "ninehire:yircLTJC", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "planning", "newcomer": null, "required": ["sql", "problem", "communication", "verification"], "duties": []},
+    {"id": "remember:318212", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "agent", "operations", "evaluation", "monitoring"], "duties": ["evaluation", "monitoring", "security"]},
+    {"id": "remember:346778", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "data", "newcomer": null, "required": ["python", "llm"], "duties": []},
+    {"id": "remember:350153", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "sql", "llm", "agent", "operations", "problem", "ai-coding"], "duties": ["security", "integration"]},
+    {"id": "remember:352661", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "customer", "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "operations", "problem", "ai-coding", "documentation"], "duties": []},
+    {"id": "remember:352662", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": null, "required": ["python", "sql", "llm", "documentation"], "duties": ["evaluation"]},
+    {"id": "remember:354387", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["python", "llm", "agent", "operations", "problem"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "remember:354951", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["llm", "agent", "problem", "communication", "ai-coding", "verification"], "duties": ["evaluation", "integration"]},
+    {"id": "remember:355820", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "agent", "operations", "evaluation", "problem", "communication"], "duties": ["evaluation", "monitoring", "security"]},
+    {"id": "remember:356398", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "operations", "cloud"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "remember:356436", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "sql", "operations", "monitoring", "cloud", "security", "integration"], "duties": ["monitoring", "security", "integration"]},
+    {"id": "remember:356438", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["python", "llm", "agent", "operations", "evaluation"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "remember:358990", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "infra", "newcomer": null, "required": ["python", "backend", "operations", "cloud", "model"], "duties": ["monitoring"]},
+    {"id": "remember:359935", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "llm", "agent", "operations"], "duties": []},
+    {"id": "rocketpunch:158883", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": null, "required": ["python", "sql"], "duties": ["evaluation", "monitoring"]},
+    {"id": "rocketpunch:159620", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "product", "newcomer": null, "required": ["frontend", "backend", "sql", "llm", "agent", "operations", "evaluation", "cloud", "problem", "ai-coding", "verification"], "duties": ["monitoring"]},
+    {"id": "saramin:55361440", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": null, "newcomer": null, "required": ["python", "backend", "llm", "agent"], "duties": null},
+    {"id": "saramin:55405037", "read_at": "2026-12-28", "closed": true, "role": "other", "work": null, "newcomer": "open", "required": ["backend", "evaluation", "problem", "model"], "duties": null},
+    {"id": "saramin:55407522", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": null, "newcomer": "open", "required": ["operations", "communication", "ai-coding"], "duties": null},
+    {"id": "saramin:55418966", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": null, "newcomer": null, "required": ["llm", "agent", "operations"], "duties": null},
+    {"id": "saramin:55438203", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": null, "newcomer": null, "required": ["python", "backend", "llm"], "duties": null},
+    {"id": "saramin:55451947", "read_at": "2026-12-28", "closed": false, "role": "other", "work": null, "newcomer": null, "required": ["python", "llm", "operations"], "duties": null},
+    {"id": "saramin:55480110", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": null, "newcomer": "degree", "required": ["python", "backend", "llm"], "duties": null},
+    {"id": "saramin:55484101", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": null, "newcomer": null, "required": ["frontend", "problem", "ai-coding", "documentation"], "duties": null},
+    {"id": "saramin:55503991", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": null, "newcomer": "open", "required": ["ai-coding", "verification"], "duties": null},
+    {"id": "saramin:55582510", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": null, "newcomer": null, "required": ["python", "communication"], "duties": null},
+    {"id": "saramin:55585895", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": null, "newcomer": "open", "required": ["python", "sql", "problem", "communication", "documentation"], "duties": null},
+    {"id": "saramin:55597615", "read_at": "2026-12-28", "closed": false, "role": "other", "work": null, "newcomer": "open", "required": ["python", "backend", "cloud"], "duties": null},
+    {"id": "saramin:55622470", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": null, "newcomer": "experience", "required": ["llm", "agent", "problem", "communication"], "duties": null},
+    {"id": "saramin:55626123", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": null, "newcomer": null, "required": ["problem"], "duties": null},
+    {"id": "saramin:55657223", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": null, "newcomer": null, "required": [], "duties": null},
+    {"id": "saramin:55670989", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": null, "newcomer": null, "required": ["frontend", "backend", "sql", "operations", "monitoring", "problem", "communication", "documentation"], "duties": null},
+    {"id": "saramin:55697862", "read_at": "2026-12-28", "closed": false, "role": "other", "work": null, "newcomer": "degree", "required": ["model"], "duties": null},
+    {"id": "saramin:55707506", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": null, "newcomer": "experience", "required": [], "duties": null},
+    {"id": "saramin:55719190", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": null, "newcomer": "open", "required": ["python", "llm", "agent"], "duties": null},
+    {"id": "saramin:55743500", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": null, "newcomer": null, "required": ["python", "frontend", "backend", "sql", "cloud", "problem", "communication", "integration"], "duties": null},
+    {"id": "saramin:55768342", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": null, "newcomer": null, "required": ["python", "llm", "agent", "operations", "problem", "communication"], "duties": null},
+    {"id": "saramin:55768817", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": null, "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "operations", "evaluation", "monitoring", "problem", "communication", "documentation", "integration"], "duties": null},
+    {"id": "saramin:55782485", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": null, "newcomer": "degree", "required": ["llm", "agent", "operations", "documentation"], "duties": null},
+    {"id": "saramin:55798943", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": null, "newcomer": "experience", "required": ["python", "sql", "operations", "problem", "ai-coding", "verification"], "duties": null},
+    {"id": "saramin:55833982", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": null, "newcomer": null, "required": ["backend", "llm", "agent", "operations", "problem", "communication"], "duties": null},
+    {"id": "saramin:55835431", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": null, "newcomer": "open", "required": ["python", "llm", "agent", "evaluation", "problem"], "duties": null},
+    {"id": "saramin:55866039", "read_at": "2026-12-28", "closed": false, "role": "other", "work": null, "newcomer": null, "required": ["llm", "evaluation", "model"], "duties": null},
+    {"id": "saramin:55867558", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": null, "newcomer": null, "required": ["python", "frontend", "backend", "sql", "llm", "agent", "operations", "integration"], "duties": null},
+    {"id": "saramin:55874026", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": null, "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "evaluation", "problem", "communication"], "duties": null},
+    {"id": "url:amazon.jobs/en-gb/jobs/10585972/forward-deployed-engineer-aws-forward-deployed-engineering", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["llm", "evaluation", "communication", "ai-coding"], "duties": ["evaluation", "monitoring", "security"]},
+    {"id": "url:nextgenai.kr/careers/ax-consultant--", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": "customer", "newcomer": "open", "required": ["problem", "communication"], "duties": []},
+    {"id": "url:skcareers.com/Recruit/Detail/R261939", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["python", "backend", "operations", "monitoring", "communication", "documentation", "integration"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "url:zighang.com/recruitment/92cf05b7-7098-41d1-9c30-db8523fb6b96", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "llm", "operations", "problem", "ai-coding", "verification"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:147279", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "model", "newcomer": null, "required": ["model"], "duties": []},
+    {"id": "wanted:255120", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "product", "newcomer": "degree", "required": ["python", "model"], "duties": []},
+    {"id": "wanted:255370", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["python", "operations", "cloud", "problem", "model"], "duties": []},
+    {"id": "wanted:267072", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["backend", "llm", "operations", "evaluation", "problem", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:289537", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["python", "frontend", "backend", "sql"], "duties": ["integration"]},
+    {"id": "wanted:290432", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "model", "newcomer": null, "required": ["python", "model"], "duties": []},
+    {"id": "wanted:304642", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["cloud", "model"], "duties": []},
+    {"id": "wanted:320993", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": "degree", "required": ["model"], "duties": []},
+    {"id": "wanted:322458", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "llm", "operations", "cloud"], "duties": ["integration"]},
+    {"id": "wanted:323919", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:327404", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "model", "newcomer": null, "required": ["model"], "duties": ["evaluation"]},
+    {"id": "wanted:335420", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "model", "newcomer": null, "required": ["python", "model"], "duties": []},
+    {"id": "wanted:343082", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": null, "required": ["python", "llm", "operations", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:345428", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "cloud", "problem"], "duties": ["monitoring"]},
+    {"id": "wanted:350785", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "documentation", "model"], "duties": []},
+    {"id": "wanted:351804", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "cloud", "ai-coding"], "duties": ["monitoring"]},
+    {"id": "wanted:355488", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["frontend", "backend", "llm", "operations", "evaluation", "problem", "communication", "integration"], "duties": ["integration"]},
+    {"id": "wanted:358729", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "operations", "monitoring", "model"], "duties": ["monitoring"]},
+    {"id": "wanted:360497", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "infra", "newcomer": null, "required": ["python", "model"], "duties": []},
+    {"id": "wanted:360752", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "agent", "problem", "communication", "ai-coding"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:363748", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "frontend", "backend", "operations"], "duties": ["integration"]},
+    {"id": "wanted:366609", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "operations"], "duties": []},
+    {"id": "wanted:368678", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "operations", "cloud", "ai-coding"], "duties": []},
+    {"id": "wanted:369421", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["python", "problem"], "duties": []},
+    {"id": "wanted:369737", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "open", "required": ["monitoring", "communication"], "duties": ["monitoring", "security", "integration"]},
+    {"id": "wanted:369739", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["llm", "agent", "evaluation", "communication"], "duties": ["monitoring", "security", "integration"]},
+    {"id": "wanted:369745", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation", "security"], "duties": ["evaluation", "security", "integration"]},
+    {"id": "wanted:371314", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "infra", "newcomer": null, "required": ["backend", "sql", "llm", "agent", "operations", "cloud", "ai-coding"], "duties": ["monitoring", "security"]},
+    {"id": "wanted:372076", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "operations", "evaluation"], "duties": ["monitoring"]},
+    {"id": "wanted:373300", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "frontend", "sql", "problem", "communication"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:373757", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "agent", "operations", "communication"], "duties": ["integration"]},
+    {"id": "wanted:376657", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "experience", "required": ["python", "frontend", "backend", "llm", "agent", "operations", "monitoring", "problem", "communication", "ai-coding"], "duties": ["evaluation", "monitoring", "integration"]},
+    {"id": "wanted:379871", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "agent", "operations", "evaluation", "monitoring", "problem"], "duties": []},
+    {"id": "wanted:379980", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "model", "newcomer": null, "required": ["agent", "ai-coding", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:381184", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": ["python", "operations", "cloud", "problem", "communication"], "duties": ["evaluation", "security", "integration"]},
+    {"id": "wanted:381904", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": "product", "newcomer": "experience", "required": ["python", "frontend", "backend", "llm", "operations", "evaluation", "verification"], "duties": ["evaluation", "security", "integration"]},
+    {"id": "wanted:382306", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "infra", "newcomer": null, "required": ["operations", "cloud"], "duties": ["integration"]},
+    {"id": "wanted:382476", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["evaluation", "problem", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:382500", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "sql", "evaluation", "problem", "documentation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:382685", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "llm", "evaluation", "ai-coding"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:383177", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "model", "newcomer": "open", "required": [], "duties": []},
+    {"id": "wanted:384510", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "product", "newcomer": "degree", "required": ["python", "backend", "sql", "llm", "agent", "operations", "monitoring"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:384653", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": "degree", "required": ["python"], "duties": ["evaluation", "security"]},
+    {"id": "wanted:385340", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "infra", "newcomer": null, "required": [], "duties": []},
+    {"id": "wanted:385554", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["evaluation", "model"], "duties": []},
+    {"id": "wanted:385555", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["agent", "integration"], "duties": ["integration"]},
+    {"id": "wanted:385556", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "model", "newcomer": null, "required": ["evaluation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:385904", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "sql", "llm", "agent", "evaluation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:386079", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "model", "newcomer": null, "required": ["python"], "duties": []},
+    {"id": "wanted:386145", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation", "problem", "communication"], "duties": ["evaluation"]},
+    {"id": "wanted:386876", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "llm", "agent", "operations", "evaluation", "cloud", "problem", "communication"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:387344", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "customer", "newcomer": null, "required": ["backend", "llm", "agent", "operations", "evaluation", "cloud", "documentation"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:387345", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "data", "newcomer": null, "required": ["sql", "llm"], "duties": ["evaluation"]},
+    {"id": "wanted:387368", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": null, "required": ["python", "backend", "operations", "monitoring", "problem"], "duties": []},
+    {"id": "wanted:390445", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "customer", "newcomer": "experience", "required": ["frontend", "backend", "operations", "security"], "duties": []},
+    {"id": "wanted:391393", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "llm", "agent", "operations", "evaluation", "problem"], "duties": ["evaluation"]},
+    {"id": "wanted:391678", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "infra", "newcomer": null, "required": ["backend", "operations", "monitoring", "problem"], "duties": ["monitoring"]},
+    {"id": "wanted:393009", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "product", "newcomer": "open", "required": ["python", "frontend", "backend", "sql"], "duties": []},
+    {"id": "wanted:394101", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "agent", "operations", "evaluation", "monitoring", "problem", "communication", "security"], "duties": ["evaluation"]},
+    {"id": "wanted:395198", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "sql", "llm", "operations", "evaluation", "cloud", "problem", "communication", "ai-coding"], "duties": ["evaluation", "monitoring", "security"]},
+    {"id": "wanted:395245", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "open", "required": ["python", "frontend", "sql", "problem", "communication"], "duties": ["evaluation", "integration"]},
+    {"id": "wanted:395534", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "model", "newcomer": "open", "required": ["problem"], "duties": ["evaluation"]},
+    {"id": "wanted:395717", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "operations", "problem", "communication", "ai-coding"], "duties": ["monitoring", "security", "integration"]},
+    {"id": "wanted:395871", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "operations", "problem", "communication", "ai-coding", "documentation", "integration"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:395989", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": "customer", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "operations", "monitoring", "problem", "integration"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "wanted:396077", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": "open", "required": ["backend"], "duties": ["monitoring", "security"]},
+    {"id": "wanted:396097", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "model", "newcomer": null, "required": ["python", "evaluation", "model"], "duties": []},
+    {"id": "wanted:396250", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "evaluation", "cloud", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:396528", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "planning", "newcomer": null, "required": ["python", "sql", "llm", "communication", "documentation"], "duties": []},
+    {"id": "wanted:396625", "read_at": "2026-12-28", "closed": true, "role": "ax", "work": "planning", "newcomer": null, "required": ["documentation"], "duties": []},
+    {"id": "wanted:396627", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["llm", "agent", "operations", "communication"], "duties": ["evaluation", "monitoring", "integration"]},
+    {"id": "wanted:396814", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "model", "newcomer": "open", "required": ["python", "evaluation", "problem", "communication", "model"], "duties": []},
+    {"id": "wanted:397081", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "evaluation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:397220", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "operations", "evaluation", "monitoring"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:397453", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "operations"], "duties": []},
+    {"id": "wanted:397541", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "planning", "newcomer": null, "required": ["python", "llm", "operations", "cloud"], "duties": ["evaluation", "monitoring", "security"]},
+    {"id": "wanted:397552", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "infra", "newcomer": null, "required": ["agent", "problem"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:397756", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "llm", "agent", "problem"], "duties": ["evaluation"]},
+    {"id": "wanted:397773", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": ["operations", "cloud", "documentation"], "duties": ["monitoring", "security"]},
+    {"id": "wanted:397790", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": ["python", "backend", "sql", "operations", "cloud", "documentation", "integration"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:398040", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["operations", "evaluation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:398121", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "data", "newcomer": null, "required": ["evaluation", "problem", "ai-coding", "verification"], "duties": ["evaluation"]},
+    {"id": "wanted:398343", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["evaluation", "problem", "communication", "ai-coding"], "duties": ["security"]},
+    {"id": "wanted:398344", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["operations", "problem", "ai-coding", "security"], "duties": ["evaluation"]},
+    {"id": "wanted:398462", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": null, "required": ["python", "backend", "sql", "llm", "agent", "operations", "evaluation", "cloud", "problem", "communication", "security"], "duties": ["evaluation", "monitoring", "integration"]},
+    {"id": "wanted:398466", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "infra", "newcomer": null, "required": ["python", "operations", "cloud", "model"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:398499", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "customer", "newcomer": null, "required": ["python", "backend", "sql", "llm", "documentation"], "duties": ["evaluation", "integration"]},
+    {"id": "wanted:398616", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "planning", "newcomer": "open", "required": ["problem", "communication", "verification"], "duties": []},
+    {"id": "wanted:398743", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "infra", "newcomer": null, "required": ["python", "cloud", "problem", "communication"], "duties": []},
+    {"id": "wanted:398940", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": "open", "required": ["problem", "communication", "ai-coding"], "duties": []},
+    {"id": "wanted:399298", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "frontend", "llm", "ai-coding"], "duties": ["evaluation", "security"]},
+    {"id": "wanted:399429", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["operations", "problem", "ai-coding"], "duties": []},
+    {"id": "wanted:399431", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "model", "newcomer": null, "required": ["python", "operations", "evaluation", "problem", "model"], "duties": []},
+    {"id": "wanted:399470", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "product", "newcomer": null, "required": ["python", "llm", "agent"], "duties": []},
+    {"id": "wanted:399532", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "customer", "newcomer": null, "required": ["frontend", "backend"], "duties": []},
+    {"id": "wanted:399678", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["frontend", "backend", "operations"], "duties": ["evaluation"]},
+    {"id": "wanted:400065", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["evaluation", "documentation", "model", "verification"], "duties": ["evaluation"]},
+    {"id": "wanted:400241", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "customer", "newcomer": null, "required": ["problem", "communication", "ai-coding"], "duties": ["integration"]},
+    {"id": "wanted:400308", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": "degree", "required": ["evaluation"], "duties": ["evaluation"]},
+    {"id": "wanted:400480", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["llm", "operations", "problem", "communication"], "duties": ["monitoring", "security", "integration"]},
+    {"id": "wanted:400841", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "agent", "operations", "evaluation"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "wanted:400894", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": "customer", "newcomer": null, "required": ["llm", "agent", "operations", "problem", "communication", "ai-coding"], "duties": ["integration"]},
+    {"id": "wanted:400940", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["evaluation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:401078", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": "open", "required": ["python", "backend", "llm"], "duties": ["evaluation", "security"]},
+    {"id": "wanted:401125", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "customer", "newcomer": null, "required": ["python", "llm", "agent", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:401276", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "internal", "newcomer": "experience", "required": ["llm", "operations", "communication"], "duties": ["evaluation", "integration"]},
+    {"id": "wanted:401329", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation", "monitoring", "problem", "communication", "ai-coding", "documentation", "verification"], "duties": ["evaluation", "monitoring"]},
+    {"id": "wanted:401343", "read_at": "2026-12-28", "closed": true, "role": "fde", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "sql", "operations", "problem", "communication", "ai-coding", "model", "integration"], "duties": ["monitoring", "integration"]},
+    {"id": "wanted:401350", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "internal", "newcomer": null, "required": ["frontend", "backend", "operations", "monitoring", "problem", "communication", "ai-coding", "documentation", "verification"], "duties": []},
+    {"id": "wanted:401492", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "internal", "newcomer": null, "required": ["python", "frontend", "backend", "llm", "agent", "operations", "problem", "communication", "integration"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "wanted:401943", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "model", "newcomer": null, "required": ["python", "operations", "model"], "duties": ["monitoring"]},
+    {"id": "wanted:402356", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "agent", "operations", "problem"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "wanted:402517", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": null, "required": ["llm", "agent", "operations", "evaluation", "communication"], "duties": ["evaluation", "integration"]},
+    {"id": "wanted:402590", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": "open", "required": ["python", "backend", "llm", "problem"], "duties": ["evaluation"]},
+    {"id": "wanted:402620", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "model", "newcomer": "open", "required": ["ai-coding", "model", "verification"], "duties": ["evaluation", "integration"]},
+    {"id": "wanted:402668", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": null, "required": ["python", "frontend", "sql", "operations", "cloud", "problem", "communication"], "duties": ["evaluation", "monitoring", "security", "integration"]},
+    {"id": "wanted:402678", "read_at": "2026-12-28", "closed": false, "role": "ai-agent", "work": "product", "newcomer": "open", "required": ["python", "frontend", "llm", "agent", "ai-coding", "verification"], "duties": ["evaluation"]},
+    {"id": "wanted:402803", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "planning", "newcomer": null, "required": ["llm", "cloud", "problem", "communication"], "duties": ["evaluation", "security", "integration"]},
+    {"id": "wanted:403161", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "internal", "newcomer": "open", "required": ["python", "frontend", "communication", "ai-coding", "documentation"], "duties": ["monitoring", "security"]},
+    {"id": "wanted:403239", "read_at": "2026-12-28", "closed": true, "role": "ai-agent", "work": "model", "newcomer": "open", "required": ["python", "agent", "evaluation", "model"], "duties": ["evaluation"]},
+    {"id": "wanted:403242", "read_at": "2026-12-28", "closed": true, "role": "other", "work": "model", "newcomer": "experience", "required": ["python", "evaluation", "communication"], "duties": ["evaluation"]},
+    {"id": "wanted:403447", "read_at": "2026-12-28", "closed": false, "role": "other", "work": "product", "newcomer": null, "required": ["python", "backend", "llm", "agent", "operations", "evaluation"], "duties": ["evaluation", "security"]},
+    {"id": "wanted:403482", "read_at": "2026-12-28", "closed": false, "role": "ax", "work": "planning", "newcomer": null, "required": ["operations", "problem", "communication"], "duties": ["integration"]},
+    {"id": "wanted:403940", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "experience", "required": ["cloud", "problem", "communication", "documentation"], "duties": ["security", "integration"]},
+    {"id": "wanted:404048", "read_at": "2026-12-28", "closed": false, "role": "fde", "work": "customer", "newcomer": "open", "required": ["python", "sql", "llm", "agent", "operations", "problem", "communication"], "duties": ["integration"]}
+  ]
+}

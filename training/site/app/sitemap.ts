@@ -1,130 +1,81 @@
 import type { MetadataRoute } from "next";
 import { advanced, lessons, projects } from "@/lib/ax";
-import { load } from "@/lib/content";
+import { problemCases } from "@/lib/cases";
+import { postHref, posts } from "@/lib/blog";
+import { load, news } from "@/lib/content";
+import { changedOn, changedSince, latest } from "@/lib/lastmod";
 import { library } from "@/lib/library";
 import { readRmJson, roadmap } from "@/lib/roadmap";
 import { absUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-function toDate(value?: string | null, fallback?: string): Date | undefined {
-  const raw = value || fallback;
-  if (!raw) return undefined;
-  const d = new Date(raw);
-  return Number.isNaN(d.getTime()) ? undefined : d;
-}
-
+// 구글은 priority와 changefreq를 읽지 않아서 적지 않아요.
+// lastmod는 실제로 바뀐 날을 아는 페이지에만 적어요. 틀린 날짜가 섞이면 sitemap의 날짜를 모두 믿지 않을 수 있어요.
 export default function sitemap(): MetadataRoute.Sitemap {
   const content = load();
   const rm = roadmap();
   const lib = library();
-  const siteDate = rm.date || content.updates[0]?.date || "2026-12-16";
 
   const entries: MetadataRoute.Sitemap = [];
-  const add = (
-    path: string,
-    opts: {
-      lastModified?: string | null;
-      changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"];
-      priority?: number;
-    } = {},
-  ) => {
-    entries.push({
-      url: absUrl(path),
-      lastModified: toDate(opts.lastModified, siteDate),
-      changeFrequency: opts.changeFrequency ?? "weekly",
-      priority: opts.priority ?? 0.7,
-    });
+  const add = (path: string, changed?: string | null) => {
+    entries.push({ url: absUrl(path), ...(changed ? { lastModified: changed } : {}) });
+    return changed;
   };
+  /** 목록 화면은 목록에 있는 글 가운데 가장 최근에 바뀐 날을 써요. */
+  const list = (path: string, items: Array<string | null | undefined>) => add(path, latest(...items));
 
-  // 핵심 허브 페이지
-  add("/", { changeFrequency: "daily", priority: 1.0 });
-  add("/roadmap/", { changeFrequency: "weekly", priority: 0.95 });
-  add("/ax/", { changeFrequency: "weekly", priority: 0.95 });
-  add("/lectures/", { changeFrequency: "weekly", priority: 0.95 });
-  add("/start/", { changeFrequency: "weekly", priority: 0.9 });
-  add("/tips/", { changeFrequency: "weekly", priority: 0.85 });
-  add("/cases/", { changeFrequency: "weekly", priority: 0.9 });
-  add("/glossary/", { changeFrequency: "weekly", priority: 0.9 });
-  add("/library/", { changeFrequency: "weekly", priority: 0.85 });
-  add("/library/public/", { lastModified: lib.pubMeta.updated, changeFrequency: "weekly", priority: 0.85 });
-  add("/library/failures/", { lastModified: lib.failMeta.checked, changeFrequency: "weekly", priority: 0.85 });
-  add("/library/templates/", { changeFrequency: "monthly", priority: 0.85 });
-  add("/library/jobs/", { changeFrequency: "weekly", priority: 0.9 });
-  add("/updates/", { lastModified: content.updates[0]?.date, changeFrequency: "weekly", priority: 0.75 });
-  add("/ax/lab/", { changeFrequency: "monthly", priority: 0.85 });
-  add("/ax/workbench/", { changeFrequency: "monthly", priority: 0.85 });
-  add("/legal/", { changeFrequency: "yearly", priority: 0.3 });
-
-  // 로드맵 주제
-  for (const t of rm.topics) {
-    add(`/roadmap/${t.slug}/`, { changeFrequency: "monthly", priority: 0.85 });
-  }
-
-  // AX 엔지니어링 강의와 실습 프로젝트
-  for (const l of lessons) {
-    add(`/ax/${l.slug}/`, { changeFrequency: "monthly", priority: 0.85 });
-  }
-  for (const p of projects) {
-    add(`/ax/projects/${p.slug}/`, { changeFrequency: "monthly", priority: 0.85 });
-  }
-
-  // 에이전트 심화 강의 (/tips/harness/ 자체는 noindex 리다이렉트이므로 제외)
-  for (const h of advanced) {
-    add(`/tips/harness/${h.slug}/`, { changeFrequency: "monthly", priority: 0.8 });
-  }
-
-  // 개발 기초 강의 & 번외 강의
-  for (const c of content.chapters) {
-    add(`/chapters/${c.dir}/`, {
-      lastModified: c.added,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    });
-  }
-  add("/lectures/projects/", { changeFrequency: "monthly", priority: 0.7 });
-  for (const p of content.projects) {
-    add(`/lectures/projects/${p.dir}/`, { changeFrequency: "monthly", priority: 0.7 });
-  }
-  for (const e of content.extras) {
-    add(`/extras/${e.dir}/`, { changeFrequency: "monthly", priority: 0.8 });
-  }
-
+  // 로드맵
+  const topics = rm.topics.map((t) => [`/roadmap/${t.slug}/`, changedOn(t.path)] as const);
+  // AX 엔지니어링 강의, 실습 프로젝트, 에이전트 심화(/tips/harness/는 /tips/로 옮겨서 빼요)
+  const ax = lessons.map((l) => [`/ax/${l.slug}/`, changedOn(`training/site/content/ax/${l.slug}.md`)] as const);
+  const harness = advanced.map((h) => [`/tips/harness/${h.slug}/`, changedOn(`training/site/content/harness/${h.slug}.md`)] as const);
+  // 개발 기초 강의, 번외 강의, 미니 프로젝트
+  const readme = (dir: string, added?: string | null) => changedSince(added, `training/${dir}/README.md`, `training/${dir}/quiz.json`);
+  const chapters = content.chapters.map((c) => [`/chapters/${c.dir}/`, readme(c.dir, c.added)] as const);
+  const extras = content.extras.map((e) => [`/extras/${e.dir}/`, readme(`extras/${e.dir}`)] as const);
+  const minis = content.projects.map((p) => [`/lectures/projects/${p.dir}/`, readme(`projects/${p.dir}`)] as const);
+  const problems = problemCases().map((c) => [`/lectures/cases/${c.dir}/`, readme(`cases/${c.dir}`)] as const);
   // 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿
-  for (const c of rm.cases) {
+  const cases = rm.cases.map((c) => {
     const meta = readRmJson<{ verified_at?: string }>(`case-studies/${c.id}/case.json`);
-    add(`/library/cases/${c.id}/`, {
-      lastModified: meta.verified_at,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    });
-  }
-  for (const p of lib.pub) {
-    add(`/library/public/${p.id}/`, {
-      lastModified: p.checked,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    });
-  }
-  for (const f of lib.fails) {
-    add(`/library/failures/${f.id}/`, {
-      lastModified: lib.failMeta.checked,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    });
-  }
-  for (const t of rm.templates) {
-    add(`/library/templates/${t.slug}/`, { changeFrequency: "monthly", priority: 0.75 });
-  }
+    return [`/library/cases/${c.id}/`, changedSince(meta.verified_at, c.path, `case-studies/${c.id}/case.json`)] as const;
+  });
+  const pub = lib.pub.map((p) => [`/library/public/${p.id}/`, p.checked] as const);
+  const fails = lib.fails.map((f) => [`/library/failures/${f.id}/`, lib.failMeta.checked] as const);
+  const templates = rm.templates.map((t) => [`/library/templates/${t.slug}/`, changedOn(t.path)] as const);
+  const updates = content.updates.map((u) => [`/updates/${u.dir}/`, changedSince(u.date, `training/updates/${u.dir}/README.md`)] as const);
+  const blog = posts().map((p) => [postHref(p), p.updated ?? p.date] as const);
 
-  // 소식(릴리스 노트)
-  for (const u of content.updates) {
-    add(`/updates/${u.dir}/`, {
-      lastModified: u.date,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    });
-  }
+  const dates = (rows: ReadonlyArray<readonly [string, string | null | undefined]>) => rows.map(([, d]) => d);
+  const dateOf = new Map<string, string | null | undefined>(chapters);
+  const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...problems, ...cases, ...pub, ...fails, ...templates, ...updates, ...blog];
+
+  add("/", news()[0]?.date);
+  list("/roadmap/", dates(topics));
+  list("/ax/", dates(ax));
+  list("/lectures/", dates(chapters));
+  // 과목 화면은 그 과목 강의 가운데 가장 최근에 바뀐 날을 써요
+  for (const s of content.stages) list(s.href, s.groups.flatMap((g) => g.chapters).map((c) => dateOf.get(`/chapters/${c.dir}/`)));
+  add("/start/");
+  add("/ax-engineer/", changedOn("training/site/app/ax-engineer/page.tsx"));
+  list("/tips/", [...dates(harness), ...dates(extras)]);
+  list("/cases/", [...dates(cases), ...dates(pub), ...dates(fails), ...dates(templates)]);
+  add("/glossary/");
+  list("/library/", dates(cases));
+  add("/library/public/", lib.pubMeta.updated);
+  add("/library/failures/", lib.failMeta.checked);
+  list("/library/templates/", dates(templates));
+  add("/library/jobs/", changedOn("research/hiring-signals.json", "research/hiring-additions.json"));
+  add("/updates/", news()[0]?.date);
+  list("/blog/", dates(blog));
+  list("/lectures/projects/", dates(minis));
+  list("/lectures/cases/", dates(problems));
+  add("/ax/lab/");
+  add("/ax/workbench/");
+  add("/legal/");
+  for (const p of projects) add(`/ax/projects/${p.slug}/`);
+  for (const [path, changed] of all) add(path, changed);
 
   return entries;
 }

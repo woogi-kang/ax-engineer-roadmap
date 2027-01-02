@@ -46,9 +46,15 @@
 
 ## 핵심 개념
 
-```
-ask.py ──messages(딕셔너리 리스트)──▶ ollama 패키지 ──HTTP──▶ Ollama 서버 (localhost:11434) ── qwen3:4b-instruct-2507-q4_K_M
-ask.py ◀──ChatResponse(답, 토큰 수, 시간)── ollama 패키지 ◀────────────
+```mermaid
+sequenceDiagram
+    participant A as ask.py
+    participant P as ollama 패키지
+    participant S as Ollama 서버 (localhost:11434)<br/>qwen3:4b-instruct-2507-q4_K_M
+    A->>P: messages (딕셔너리 리스트)
+    P->>S: HTTP
+    S-->>P: 답
+    P-->>A: ChatResponse (답, 토큰 수, 시간)
 ```
 
 - 1강의 `curl`과 같은 서버에 같은 내용을 보내요. 사람이 치던 요청을 프로그램이 만들 뿐이에요.

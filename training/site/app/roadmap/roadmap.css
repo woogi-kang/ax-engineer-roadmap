@@ -1,51 +1,41 @@
-/* 로드맵(/roadmap/): 내 상황 → 다섯 역 노선 → 고른 단계의 주제와 확인할 것 */
-.rm-goals { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.rm-goals button { min-height: 40px; padding: 0 var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-s); background: none; font-size: var(--fs-ui); font-weight: var(--fw-medium); cursor: pointer; }
-.rm-goals button:hover { border-color: var(--ink); }
-.rm-goals button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+/* 로드맵(/roadmap/): 내 상황 → 다섯 단계 → 고른 단계의 주제와 넘어가는 기준 */
+.rm-goals { margin: 0; }
 
-/* 노선. 건너뛰어도 되는 단계는 점선과 빈 역이에요 */
-.rm-route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: var(--sp-10); }
-.rm-route button { position: relative; display: grid; justify-items: start; align-content: start; gap: 2px; padding: 0 var(--sp-2) var(--sp-3) 0; border: 0; background: none; text-align: left; cursor: pointer; }
-.rm-route button:not(:last-child)::before { content: ""; position: absolute; left: 20px; right: -20px; top: 17px; height: 6px; background: var(--rt-1); }
-.rm-route .is-skip:not(:last-child)::before, .rm-route [data-next-skip]:not(:last-child)::before { background: repeating-linear-gradient(90deg, var(--line2) 0 6px, transparent 6px 12px); }
-.rm-node { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--sp-2); border: 6px solid var(--rt-1); border-radius: var(--r-full); background: var(--bg); font-weight: var(--fw-bold); line-height: 1; transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
-.rm-route .is-skip .rm-node { border-color: var(--line2); color: var(--mute); }
-.rm-route [aria-current] .rm-node { background: var(--rt-1); color: var(--bg); }
-.rm-route .is-skip[aria-current] .rm-node { background: var(--mute); border-color: var(--mute); }
-.rm-route b { font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
-.rm-route [aria-current] b { font-weight: var(--fw-bold); }
-.rm-route button:hover b { color: var(--ac); }
-.rm-route .is-skip b { color: var(--mute); }
-.rm-tag { font-size: var(--fs-sm); color: var(--rt-1); }
-.is-skip .rm-tag { color: var(--mute); }
+/* 다섯 단계를 한 줄로 이어요 */
+.rm-rail { position: relative; margin: 48px 0 31px; }
+.rm-route { position: relative; display: grid; grid-template-columns: repeat(5, 19.9%); min-height: 92px; }
+.rm-rail::before { content: ""; position: absolute; left: 10%; right: 10%; top: 27px; height: 2px; background: var(--line); }
+.rm-route button { position: relative; display: block; padding: 0; border: 0; background: none; text-align: center; cursor: pointer; }
+.rm-node { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 0 auto 10px; border: 2px solid var(--line); border-radius: var(--r-full); background: var(--bg); color: var(--mute); transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
+.rm-node svg { flex: none; width: 26px; height: 26px; stroke-width: 1.8; }
+.rm-route button:hover .rm-node { border-color: var(--ac); }
+.rm-route [aria-current] .rm-node { background: var(--pri); border-color: var(--pri); color: var(--pri-ink); }
+.rm-route b { display: block; font-size: var(--fs-lede); font-weight: var(--fw-medium); line-height: 1.35; color: var(--mute); }
+.rm-route [aria-current] b { font-weight: var(--fw-bold); color: var(--ink); }
 
-.rm-path { margin-top: var(--sp-5); color: var(--sub); }
-.rm-path ol { display: flex; flex-wrap: wrap; gap: var(--sp-1) 0; list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
-.rm-path li:not(:last-child)::after { content: "→"; margin-inline: var(--sp-3); color: var(--mute); }
-.rm-path a { color: var(--ac); font-weight: var(--fw-semibold); line-height: 32px; }
-.rm-path a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-.rm-detail { margin-top: var(--sp-6); padding-top: var(--sp-8); border-top: 1px solid var(--line2); --rt: var(--rt-1); }
-.rm-stage-panel { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-8) var(--sp-14); scroll-margin-top: calc(var(--top-h) + 260px); }
-.rm-stage-panel h3 { font-size: var(--fs-h2); font-weight: var(--fw-bold); }
-.rm-lede { margin: var(--sp-2) 0 var(--sp-4); color: var(--sub); max-width: var(--w-text); }
+.rm-stage-panel { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: var(--sp-8) 72px; align-items: start; scroll-margin-top: calc(var(--top-h) + var(--sp-8)); }
+.rm-stage-panel h2 { margin: 0; }
+.rm-lede { margin: 6px 0 16px; font-size: var(--fs-lede); line-height: 1.75; color: var(--sub); }
+.rm-main .rows { list-style: none; }
+.rm-main .ib b { font-size: var(--fs-lede); font-variant-numeric: tabular-nums; }
 .rm-main > .btn { margin-top: var(--sp-4); }
-.rm-exit h4 { font-size: var(--fs-body); }
-.rm-exit ul { margin: var(--sp-3) 0 var(--sp-5); padding: 0; list-style: none; font-size: var(--fs-ui); color: var(--sub); }
-.rm-exit li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); line-height: var(--lh-snug); }
-@media (prefers-reduced-motion: no-preference) {
-  .rm-stage-panel:not([hidden]) { animation: rm-in 180ms ease-out; }
-}
-@keyframes rm-in { from { opacity: 0; transform: translateX(8px); } }
-@media (max-width: 860px) {
-  .rm-stage-panel { grid-template-columns: minmax(0, 1fr); }
-  .rm-goals button { flex: 1 1 auto; min-height: 44px; }
+.rm-exit { padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-xl); }
+.rm-exit h3 { font-weight: var(--fw-bold); }
+.rm-exit ul { margin: 10px 0 14px; padding: 0; list-style: none; }
+.rm-exit li { display: flex; gap: 10px; padding: 6px 0; font-size: var(--fs-lede); line-height: 1.6; color: var(--sub); }
+.rm-exit li svg { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--ok); stroke-width: 2.4; }
+.rm-exit .btn { background: var(--ac-s); color: var(--ac); }
+.rm-exit .btn:hover { background: var(--ac-line); }
+@media (max-width: 1200px) { .rm-stage-panel { grid-template-columns: minmax(0, 1fr) 336px; gap: var(--sp-10); } }
+@media (max-width: 1000px) { .rm-stage-panel { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 640px) {
+  .rm-rail { margin: 36px 0 30px; }
+  .rm-route { min-height: 94px; }
+  .rm-rail::before { top: 21px; }
   .rm-route b { font-size: var(--fs-sm); }
-  .rm-node { width: 36px; height: 36px; border-width: 5px; }
-  .rm-route button:not(:last-child)::before { top: 15px; }
+  .rm-route b span { display: block; }
+  .rm-node { width: 44px; height: 44px; }
+  .rm-node svg { width: 22px; height: 22px; }
+  .rm-exit { padding: 18px; }
+  .rm-exit li { font-size: 1rem; }
 }
-
-.rm-pick { margin-block: var(--sp-4); }
-.rm-pick summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--ac); font-size: var(--fs-ui); font-weight: var(--fw-semibold); cursor: pointer; }
-.rm-pick[open] summary { margin-bottom: var(--sp-2); }

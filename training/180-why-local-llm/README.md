@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
+| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 31강 · 요청 모델에 규칙 적기](../231-fastapi-request-rules) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
 
 <!-- /curriculum:top -->
 
@@ -43,10 +43,17 @@
 
 ## 핵심 개념
 
-```
-챗봇 사이트   내 컴퓨터 ──질문──▶ 회사 서버의 모델 ──답──▶ 내 컴퓨터
-로컬 LLM      Ollama 라이브러리 ──모델 파일(한 번)──▶ 내 컴퓨터
-              내 컴퓨터 안에서 질문하고 답해요
+```mermaid
+flowchart TB
+    subgraph S["챗봇 사이트"]
+        direction LR
+        A["내 컴퓨터"] -->|"질문"| B["회사 서버의 모델"] -->|"답"| C["내 컴퓨터"]
+    end
+    subgraph L["로컬 LLM"]
+        direction LR
+        O["Ollama 라이브러리"] -->|"모델 파일 (한 번)"| P["내 컴퓨터<br/>안에서 질문하고 답해요"]:::hot
+    end
+    S ~~~ L
 ```
 
 - **LLM**은 글을 이어 쓰는 모델이에요. 답을 만드는 원리는 다음 과목인 LLM API와 프롬프팅 1강에서 봐요.
@@ -66,6 +73,10 @@
 | 요금과 기기값 중 무엇이 부담인가요? | 가끔 쓰면 요금 쪽이 가벼울 때가 많아요. 온종일 돌리면 기기값과 견줘요 |
 
 로컬이 공짜이거나 저절로 안전한 것은 아니에요. 기기값과 전기료가 들고, 기록 파일과 로그에 남은 고객 정보는 직접 챙겨야 해요.
+
+### 더 깊이 보기
+
+[로컬 LLM과 인프라](https://axroadmap.com/ax/local/) 글에서는 모델 크기와 GPU 메모리, 동시에 들어오는 요청 수로 회사 서버에 모델을 둘지 판단해요.
 
 ## 실습
 
@@ -270,6 +281,6 @@ node ../tools/export.js slides why-local-llm-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
+[← 이전: FastAPI 31강 · 요청 모델에 규칙 적기](../231-fastapi-request-rules) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
 
 <!-- /curriculum:nav -->

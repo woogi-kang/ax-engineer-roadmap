@@ -2,7 +2,7 @@
   min-width: 0;
   container-type: inline-size;
   line-height: 1.5;
-  font-size: 15px;
+  font-size: var(--fs-ui);
   font-variant-numeric: tabular-nums;
 }
 
@@ -19,16 +19,16 @@
 .capacity button {
   min-height: 44px;
   padding: 6px 10px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-s);
   background: var(--card);
   cursor: pointer;
 }
 
 .capacity button[aria-pressed="true"] {
-  border-color: var(--ac);
-  background: var(--ac);
-  color: var(--ac-ink);
+  border-color: var(--pri);
+  background: var(--pri);
+  color: var(--pri-ink);
   font-weight: 600;
 }
 
@@ -43,7 +43,7 @@
   width: 100%;
   min-height: 44px;
   margin: 0;
-  accent-color: var(--ac);
+  accent-color: var(--pri);
   cursor: pointer;
 }
 
@@ -51,14 +51,14 @@
   gap: 8px 18px;
   color: var(--sub);
   margin: 16px 0 20px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 .legend span::before {
   content: "";
   width: 11px;
   height: 11px;
-  background: var(--ac);
+  background: var(--pri);
 }
 
 .legend .kvKey::before, .kv { background: color-mix(in srgb, var(--ac) 45%, var(--card)); }
@@ -80,7 +80,7 @@
 
 .track > div { flex: none; }
 
-.weights { background: var(--ac); }
+.weights { background: var(--pri); }
 .marker {
   position: absolute;
   inset-block: 0;
@@ -95,7 +95,7 @@
 @container (max-width: 22rem) {
   .capacity { gap: 5px; width: 100%; }
   .capacity button { padding-inline: 4px; flex: 1; }
-  .values, .note { font-size: 14px; }
+  .values, .note { font-size: var(--fs-sm); }
   .legend { gap: 8px 12px; margin-top: 10px; }
   .legend span { gap: 6px; }
 }

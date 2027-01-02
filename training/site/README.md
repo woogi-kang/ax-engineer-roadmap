@@ -29,6 +29,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 
 저장소 루트에 로드맵과 강의 자료를 함께 체크아웃해요. 사이트의 작업 디렉터리는 `training/site`, 빌드 명령은 `npm run build`, 결과 폴더는 작업 디렉터리 기준 `out`이에요. Node.js 26을 사용하세요. Pages 환경에서는 Python으로 퀴즈 정답을 실행하는 단계만 건너뛰므로 병합 전 GitHub Actions의 `Validate training site` 결과를 확인하세요.
 
+Pages는 레포의 마지막 커밋만 받아요. `sitemap.xml`과 구조화 데이터의 수정일은 Git 기록에서 읽으므로 빌드를 시작할 때 `scripts/fetch-history.mjs`가 기록을 채워요. 파일 내용은 빼고 받아요. 기록을 받지 못하면 수정일을 비워 둔 채 빌드하고 경고를 남겨요.
+
 새 강의 표시는 `training/course-source.json`의 `published`에 기록한 최초 공개일을 기준으로 7일 동안 붙어요.
 
 슬라이드와 PDF는 모두 이 사이트의 `/decks/`에서 열려요. 미리보기와 운영 환경에 R2 바인딩 `COURSE_PDFS`를 설정하고 `functions/`도 함께 배포하세요. [강의 한 편을 만드는 법](../COURSE-WORKFLOW.md)에서 교안 제작부터 PDF 업로드와 운영 확인까지 순서대로 볼 수 있어요. 전환 전에는 미리보기에서 슬라이드 목차와 특정 쪽 링크, 플레이어 안팎의 PDF 버튼, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요.
@@ -46,44 +48,47 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
 | 직접 해 보기 장면 | `content/experiments/<폴더>.json`. React 장면의 단계별 값은 `scripts/record-react.mjs`가 실제 React로 돌려 `content/experiments/recorded/`에 써요 |
 | 아직 장면으로 옮기지 않은 강의의 예측 문제 | `content/experiments.json` |
+| 블로그 글 | `training/blog/<이름>/README.md` 하나가 글 하나예요. 양식은 `lib/blog-files.mjs`가 확인해요 |
 | 챕터 교안, 학습 목표, 구성(파트와 쪽) | 챕터 `README.md` (`lib/chapter.ts`) |
 | 슬라이드, PDF | 빌드할 때 HTML을 `public/decks/`로 복사해요. PDF는 `pdf-manifest.json`에 등록한 버전만 R2에서 불러와요. |
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
 | 챕터 실습 칸(바로 쳐 보기) | 챕터 폴더의 `practice.json` (`scripts/practice/`의 스크립트가 수업 출력에서 만들어요. 형식과 만드는 법은 `scripts/practice/README.md`) |
 | 로드맵 주제와 강의 챕터 잇기 | `content/roadmap-links.json` |
+| 로드맵 주제 화면의 짧은 글, 소식의 짧은 이름과 그림 | `content/topic-view.json`, `content/updates-view.json` |
 | 덱 표지 그림 | `assets/covers/` (`npm run covers -- 폴더`로 찍어요. 표지의 옛 강의 이름은 사이트 이름으로 바꿔 찍어요) |
 | 파트 첫 장 그림 | `assets/parts/<폴더>/<쪽>.jpg`, 꿀팁은 `assets/parts/extras/<폴더>/` (`node scripts/shoot-parts.mjs [폴더]`로 찍어요. 덱이나 README 구성 표를 고치면 다시 찍어요) |
 | 미니 프로젝트 그림 | `../projects/<이름>/img/` (`npm run figures -- 이름`으로 찍어요. 도해는 `scripts/project-figures/diagrams.mjs`, 예시 답안 화면은 `screens.mjs`에 있어요) |
-| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React, Next.js는 Simple Icons CC0) |
+| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, Ollama, MCP, LangChain은 Simple Icons CC0, 로고가 없는 과목의 그림은 Lucide ISC) |
 
 ## 주소
 
 | 주소 | 화면 | 영역 |
 | --- | --- | --- |
-| `/` | 교육 과정 세 가지, 실무 프로젝트 세 개, 로드맵과 소식 | 공통 |
+| `/` | 한 줄씩 실행해 보는 코드, 배우는 순서, 실무 과제 다섯 개, 소식 | 공통 |
 | `/start/`, `/glossary/` | 이 사이트가 누구를 위한 곳인지와 시작점, 용어 사전 | 공통 |
 | `/roadmap/`, `/roadmap/<주제>/` | 상황별 학습 경로 네 가지, 로드맵 5단계와 주제 | 로드맵 |
 | `/ax/`, `/ax/<주제>/`, `/ax/projects/<프로젝트>/`, `/ax/lab/` | 도해와 퀴즈가 있는 강의, 실무 프로젝트, 설계 실습 | AX 실무 |
-| `/lectures/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/`, `/tips/harness/<주제>/` | 개발 기초 목록과 강의, 실전 심화(번외 강의와 에이전트 심화 목록), 번외 강의, 에이전트 심화 강의. `/tips/harness/`는 `/tips/#harness`로 보내요 | 강의 |
+| `/lectures/`, `/lectures/<과목>/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/`, `/tips/harness/<주제>/` | 개발 기초 목록과 과목 소개(`content/course-intro.json`), 강의, 실전 심화(번외 강의와 에이전트 심화 목록), 번외 강의, 에이전트 심화 강의. `/tips/harness/`는 `/tips/#harness`로 보내요 | 강의 |
 | `/cases/` | 실무 프로젝트, 업무 사례와 양식을 한곳에서 보는 첫 화면 | 사례와 자료 |
 | `/library/`, `/library/cases/<id>/` | 업무 사례 목록과 상세 | 사례와 자료 |
 | `/library/public/`, `/library/failures/`, `/library/templates/`(+`<양식>/`) | 공개 사례, 실패·중단, 템플릿 | 사례와 자료 |
 | `/library/jobs/` | 채용 현황. 머리글 메뉴에만 두고 사례·자료 탭에는 넣지 않아요 | 채용 |
 | `/updates/`, `/updates/<폴더>/`, `/legal/` | 소식, 이 사이트에 대해 | 공통 |
+| `/blog/`, `/blog/<이름>/`, `/blog/feed.xml` | 강의에 넣지 않은 뉴스·팁·후기, 블로그 RSS | 공통 |
 | `/search.json` | 찾기 창 목록(`lib/search.ts`) | 공통 |
 
 ## 폴더
 
 | 폴더 | 내용 |
 | --- | --- |
-| `app/layout.tsx` | 상단 메뉴, 검색, 테마 전환, 목차, 바닥글 |
+| `app/layout.tsx` | 상단 메뉴, 검색, 휴대폰 메뉴, 바닥글 |
 | `app/navigation.css` | 화면 너비에 따른 메뉴와 강의 목차 배치 |
 | `app/tokens.css` | 색 토큰. 밝은 화면과 어두운 화면(`[data-theme="dark"]`) 두 벌 |
 | `app/globals.css` | 여러 화면이 같이 쓰는 모양(타일, 표지 카드, 펼쳐 보기, 거르기 버튼, 찾기 창) |
 | `components/ui.tsx` | `Ic`(lucide 아이콘 이름으로), `Ict`(아이콘 칸), `Logo`, `Cover`, `More`(펼쳐 보기), `Crumb`, `PageHead`, `SecHead`, `Diff` |
-| `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `SideNav`, `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(스크롤 교안과 실습), `LecCard`, `LibTiles` |
+| `components/` | `ReadingFrame`(강의 화면의 띠, 과목 목차, 제목, 이전·다음), `LessonToc`(이 글의 차례), `MobileMenu`, `Footer`(바닥글), `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(강의 탭), `LecCard`, `LibTiles` |
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
-| `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `project-figures/`(미니 프로젝트 그림), `check-markdown.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
+| `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `check-frames.mjs`(예전 틀로 남은 화면이 있으면 빌드 실패), `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `project-figures/`(미니 프로젝트 그림), `check-markdown.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
 | `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿을 탭으로 연결해요. 채용 현황은 머리글 메뉴에서 열어요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON, 직무 해설과 추가 공고), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
 
@@ -96,12 +101,21 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 - 작업 브랜치를 최신 main과 동기화한 뒤 변경 사항을 확인해요.
 - 아이콘은 뜻이 있는 자리(단계, 기술 영역, 자료 묶음, 업무 분야)에만 써요. 색은 강조 파랑과 도구 로고 고유색만 써요.
 - 숫자와 사례는 저장소에 있는 값만 써요. 지어낸 숫자, 점검 질문, 출력은 넣지 않아요. 사이트에는 옛 과정 이름을 쓰지 않아요.
-- `components/ChapterBody.tsx`는 슬라이드와 교안을 먼저 보여 줘요. 실습 파일과 예측 문제는 본문에서 열고, 코드 실습과 확인 문제는 데이터가 있는 강의에서 본문 아래에 표시해요.
+- `components/ChapterBody.tsx`는 교안을 먼저 보여 주고 슬라이드, 실습, 확인 문제는 탭으로 나눠요. 파이썬 과목은 실습 자리에서 전체 화면 "실습"을 열어요. 본문을 그림으로 다시 그린 강의는 `components/lesson/shows.tsx`에 있어요.
 - 올리기 전에 `npm run build`와 `npm run qa`가 문제 0건으로 끝나는지 보고, 고친 화면은 1440과 390 폭 스크린샷을 직접 열어 봐요(밝은 화면, 어두운 화면 모두).
+
+## 검색 결과에 보이는 값
+
+- 새 화면은 `lib/seo.ts`의 `pageMeta`로 제목, 설명, 대표 주소를 적어요. `metadata`에 `alternates`를 따로 적으면 RSS 연결이 빠져요.
+- 제목은 그 화면만의 말을 앞에 둬요. 길면 `fitTitle`이 사이트 이름부터 빼요. 강의 제목 앞의 과목 이름은 `lib/seo-text.ts`의 `lessonSubject`가 정해요.
+- 수정일은 `lib/lastmod.ts`가 Git 기록에서 읽어요. 얕게 받은 레포에서는 비워 두니 손으로 채우지 않아요.
+- 도입 시뮬레이션(`/ax/sim/`)은 학습자가 써 보기 전이라 noindex예요. 공개할 때 `scripts/check-seo.mjs`의 `SIMS`에서도 빼요.
+- 소유 확인 값은 배포 환경 변수 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`에 넣어요.
+- `scripts/check-seo.mjs`가 빌드 뒤에 제목과 설명의 중복, RSS 연결, 빵 부스러기, 날짜를 화면마다 확인해요.
 
 ## 확인 문제
 
-챕터 화면의 "확인 문제"는 챕터 폴더의 `quiz.json`에서 와요(`components/quiz/`). 파트마다 2~3문제를 두고, 틀리면 "다시 보기" 버튼이 위 슬라이드를 그 내용이 있는 쪽으로 열어요(`deck-go`). 고른 답은 화면에만 있고 저장하지 않아요.
+챕터 화면의 "확인 문제"는 챕터 폴더의 `quiz.json`에서 와요(`components/quiz/`). 파트마다 2~3문제를 두고, 틀리면 "다시 보기" 버튼이 슬라이드 탭을 그 내용이 있는 쪽으로 열어요(`deck-go`). 고른 답은 화면에만 있고 저장하지 않아요.
 
 ```json
 {

@@ -1,0 +1,8 @@
+$ aws cloudwatch set-alarm-state --alarm-name shop-failing --state-value ALARM --state-reason "알람 경로 시험"
+
+$ aws cloudwatch describe-alarms --query 'MetricAlarms[].[AlarmName,StateValue,StateReason]' --output table
+---------------------------------------------
+|              DescribeAlarms               |
++---------------+--------+------------------+
+|  shop-failing |  ALARM |  알람 경로 시험  |
++---------------+--------+------------------+

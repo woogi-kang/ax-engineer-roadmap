@@ -1,17 +1,17 @@
-"""강의에 나오는 파일이 단계마다 바뀌는 모양이에요. 슬라이드, 실습 칸, demo.py, examples/가 모두 이 파일의 코드를 써요.
+"""강의에 나오는 파일을 단계별로 모아 뒀어요. 슬라이드, 실습 셀, demo.py, examples/가 모두 이 파일의 코드를 써요.
 
-PRICE는 price.py, TEST는 test_price.py의 단계예요. REPORT는 파이썬 프로그래밍 18강에서 끝낸 report.py이고
+PRICE는 price.py, TEST는 test_price.py의 단계예요. REPORT는 파이썬 프로그래밍 18강에서 완성한 report.py이고
 (examples/start/report.py), TEAM은 동료가 고친 report.py예요(examples/teammate/report.py는 "both").
 
-    python3 tools/stages.py          파일 이름과 단계 이름을 모두 찍어요
+    python3 tools/stages.py          파일 이름과 단계 이름을 모두 출력해요
 """
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-REPORT = (ROOT / "175-python-cli" / "examples" / "cafe-report" / "report.py").read_text("utf-8")
-ORDERS = {n: (ROOT / "175-python-cli" / "examples" / "cafe-report" / n).read_text("utf-8") for n in ("mon.txt", "tue.txt")}
+REPORT = (ROOT / "175-python-cli" / "examples" / "shop-report" / "report.py").read_text("utf-8")
+ORDERS = {n: (ROOT / "175-python-cli" / "examples" / "shop-report" / n).read_text("utf-8") for n in ("mon.txt", "tue.txt")}
 
-# ---- price.py: 낼 돈을 돌려주는 함수
+# ---- price.py: 결제 금액을 반환하는 함수
 PRICE = {
     "bug": '''def pay(total):
     if total > 10000:
@@ -120,30 +120,30 @@ TEST = {
 }
 
 # ---- test_report.py
-TEST_REPORT = '''from report import at_least, read_orders, sales_by_menu
+TEST_REPORT = '''from report import at_least, read_orders, sales_by_product
 
 
-def test_same_menu_is_added_up():
-    orders = [("라떼", 5000, 1), ("모카", 5500, 1), ("라떼", 5000, 2)]
-    assert sales_by_menu(orders) == {"라떼": 15000, "모카": 5500}
+def test_same_product_is_added_up():
+    orders = [("볼펜", 5000, 1), ("필통", 5500, 1), ("볼펜", 5000, 2)]
+    assert sales_by_product(orders) == {"볼펜": 15000, "필통": 5500}
 
 
 def test_same_amount_stays():
-    assert at_least({"라떼": 5000, "모카": 5500}, 5500) == {"모카": 5500}
+    assert at_least({"볼펜": 5000, "필통": 5500}, 5500) == {"필통": 5500}
 
 
 def test_wrong_line_goes_to_bad():
-    orders, bad = read_orders(["라떼 5000 2\\n", "모카 5500 두잔\\n"])
-    assert orders == [("라떼", 5000, 2)]
-    assert bad == ["모카 5500 두잔"]
+    orders, bad = read_orders(["볼펜 5000 2\\n", "필통 5500 두개\\n"])
+    assert orders == [("볼펜", 5000, 2)]
+    assert bad == ["필통 5500 두개"]
 '''
-# 동료가 함수마다 주석을 달고 코드를 정리했어요. 정리하다가 두 줄이 달라졌어요
+# 동료가 함수마다 주석을 추가하고 코드를 정리했어요. 정리하면서 두 줄이 달라졌어요
 NOTES = {
-    "def read_orders(lines):": "# 한 줄을 (메뉴, 가격, 잔수)로 바꿔요. 틀린 줄은 bad에 모아요",
-    "def sales_by_menu(orders):": "# 메뉴마다 판 금액을 모두 더해요",
-    "def at_least(sales, minimum):": "# 기준 금액 이상 판 메뉴만 남겨요",
+    "def read_orders(lines):": "# 한 줄을 (상품, 가격, 수량)으로 바꿔요. 틀린 줄은 bad에 모아요",
+    "def sales_by_product(orders):": "# 상품마다 팔린 금액을 모두 더해요",
+    "def at_least(sales, minimum):": "# 기준 금액 이상 팔린 상품만 남겨요",
 }
-SUM_GOOD, SUM_BAD = "sales[menu] = sales.get(menu, 0) + price * qty", "sales[menu] = price * qty"
+SUM_GOOD, SUM_BAD = "sales[product] = sales.get(product, 0) + price * qty", "sales[product] = price * qty"
 MIN_GOOD, MIN_BAD = "if won >= minimum}", "if won > minimum}"
 NOTED = REPORT
 for line, note in NOTES.items():
@@ -160,7 +160,7 @@ TEAM = {
 EXAMPLES = {
     "start": {"report.py": REPORT, **ORDERS},
     "teammate": {"report.py": TEAM["both"]},
-    "cafe-report": {"price.py": PRICE["raise"], "test_price.py": TEST["raises"], "report.py": TEAM["ok"], "test_report.py": TEST_REPORT, **ORDERS},
+    "shop-report": {"price.py": PRICE["raise"], "test_price.py": TEST["raises"], "report.py": TEAM["ok"], "test_report.py": TEST_REPORT, **ORDERS},
 }
 
 if __name__ == "__main__":

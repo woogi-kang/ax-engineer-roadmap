@@ -1,0 +1,18 @@
+[시작] 쓸 수 있는 도구 1개
+[도구] Bash {"command": "aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,Tags[0].Value,State.Name]' --output text"}
+[도구] Bash {"command": "aws ec2 describe-addresses --query 'Addresses[].[PublicIp,AllocationId,InstanceId]' --output text"}
+[도구] Bash {"command": "aws ec2 describe-volumes --query 'Volumes[].[VolumeId,Size,State]' --output text"}
+[결과] i-69329b55be73c21f4	club-web	running / i-873be0ad808f921e4	old-test	stopped
+[결과] 127.35.197.144	eipalloc-2a50ccd2d12b211fa	i-69329b55be73c21f4 / 127.227.8.174	eipalloc-005fcd91e1d0cf529
+[결과] vol-ff4a406c640bb4b67	8	in-use / vol-b553b169949de4859	8	in-use / vol-2b4d13fe29881be2d	50	available
+[답] 다음은 사용하지 않는 자원을 표로 정리한 것입니다:
+
+| 자원 유형 | ID | 상태 | 설명 |
+|---------|----|------|------|
+| 서버 | i-873be0ad808f921e4 | stopped | `old-test` 태그가 붙은 서버는 중지된 상태입니다. |
+| 공인 IP | 127.227.8.174 | None | `InstanceId`가 없는 공인 IP로, 사용되지 않는 IP입니다. |
+| 디스크 | vol-2b4d13fe29881be2d | available | 50GB 크기의 디스크가 사용되지 않은 상태입니다. |
+
+이 중에서 **꺼진 서버**(stopped)와 **안 쓰는 IP**, **안 쓰는 디스크**는 비용 부담을 줄일 수 있는 대상입니다. 필요한 경우 이를 정리하거나 삭제할 수 있습니다.
+[기록] 주고받기 4번, 입력 합계 7,041토큰
+[정답] {"web": "i-69329b55be73c21f4", "old": "i-873be0ad808f921e4", "free_ip": "127.227.8.174", "used_ip": "127.35.197.144", "volume": "vol-2b4d13fe29881be2d"}

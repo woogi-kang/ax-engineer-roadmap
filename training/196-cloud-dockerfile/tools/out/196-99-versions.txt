@@ -1,0 +1,6 @@
+$ docker version --format '{{.Client.Version}}'
+29.10.2
+$ docker compose version
+Docker Compose version v5.8.1
+$ docker run --rm cafe-api uv --version
+uv 0.14.0 (x86_64-unknown-linux-musl)

@@ -1,0 +1,10 @@
+$ curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": 2}'
+HTTP/1.1 409 Conflict
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+content-length: 86
+content-type: application/json
+x-request-id: faa06120
+vary: Origin
+
+{"code":"SOLD_OUT","detail":"볼펜 상품은 품절이에요","requestId":"faa06120"}

@@ -1,0 +1,1257 @@
+{
+ "versions": {
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.15.3",
+  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.5.10 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+  "server": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "redis": "8.12.2",
+  "cpus": "4",
+  "packages": {
+   "fastapi": "0.168.3",
+   "httpx2": "2.18.1",
+   "psycopg": "3.3.10",
+   "pytest": "9.2.0",
+   "redis": "8.2.1",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0"
+  }
+ },
+ "scenes": {
+  "old_sales": [
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/reports/sales -H \"$AUTH\"",
+    "out": "[99000000000,99000000000,99000000000,99000000000]\n1.594538초",
+    "server": []
+   }
+  ],
+  "mail_on": [
+   {
+    "cmd": "uv run mail_server.py",
+    "out": "메일 서버를 켰어요. http://127.0.0.1:9100"
+   }
+  ],
+  "wait": [
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":2,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n3.038080초",
+    "server": []
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "mail": [
+     "메일을 보냈어요: 1번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 2번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 3번 주문 스프링노트 2개 9000원"
+    ]
+   }
+  ],
+  "bg": [
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":5,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n0.020028초",
+    "server": []
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "mail": [
+     "메일을 보냈어요: 4번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 5번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 6번 주문 스프링노트 2개 9000원"
+    ],
+    "api": [
+     " ▕  127.0.0.1:53446 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  127.0.0.1:53462 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  127.0.0.1:53464 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   }
+  ],
+  "lost": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":7,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "mail": []
+   },
+   {
+    "cmd": "uv run crash.py fastapi",
+    "out": "fastapi를 갑자기 껐어요",
+    "mail": [
+     "연결이 끊겨서 보내지 않았어요: 7번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "mail": [
+     ""
+    ],
+    "api": [
+     " ▕  127.0.0.1:40794 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   }
+  ],
+  "lost3": [
+   {
+    "cmd": "for i in 1 2 3; do curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"; echo; done",
+    "out": "{\"id\":8,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n{\"id\":9,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n{\"id\":10,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "mail": []
+   },
+   {
+    "cmd": "uv run crash.py fastapi",
+    "out": "fastapi를 갑자기 껐어요",
+    "mail": [
+     "연결이 끊겨서 보내지 않았어요: 8번 주문 스프링노트 2개 9000원",
+     "연결이 끊겨서 보내지 않았어요: 10번 주문 스프링노트 2개 9000원",
+     "연결이 끊겨서 보내지 않았어요: 9번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "mail": [
+     ""
+    ]
+   },
+   {
+    "cmd": "docker exec my-pg psql -U postgres -d shop_demo -c \"SELECT id, product_id, qty FROM orders ORDER BY id DESC LIMIT 3\"",
+    "out": " id | product_id | qty\n----+------------+-----\n 10 |          1 |   2\n  9 |          1 |   2\n  8 |          1 |   2\n(3 rows)"
+   }
+  ],
+  "ctrlc": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":11,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "mail": []
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "mail": [
+     "메일을 보냈어요: 11번 주문 스프링노트 2개 9000원"
+    ]
+   }
+  ],
+  "early": [
+   {
+    "cmd": "curl -i localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "HTTP/1.1 201 Created\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 08:09:23 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 49\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"id\":12,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "api": [
+     " ▕  127.0.0.1:50274 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 166, in app",
+     "    await response(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/responses.py\", line 175, in __call__",
+     "    await self.background()",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/background.py\", line 67, in __call__",
+     "    await task()",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/background.py\", line 23, in __call__",
+     "    await run_in_threadpool(self.func, *self.args, **self.kwargs)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/shop-api/receipt.py\", line 16, in send_receipt",
+     "    text = f\"{order_id}번 주문 {order['name']} {order['qty']}개 {order['total']}원\"",
+     "                                ~~~~~^^^^^^^^",
+     "TypeError: 'NoneType' object is not subscriptable"
+    ],
+    "mail": []
+   }
+  ],
+  "hand": [
+   {
+    "cmd": "docker exec my-redis redis-cli LPUSH todo A",
+    "out": "1"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LPUSH todo B",
+    "out": "2"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE todo 0 -1",
+    "out": "B\nA"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli BLMOVE todo doing RIGHT LEFT 1",
+    "out": "A"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE todo 0 -1",
+    "out": "B"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE doing 0 -1",
+    "out": "A"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LREM doing 1 A",
+    "out": "1"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE doing 0 -1",
+    "out": ""
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli BLMOVE todo doing RIGHT LEFT 1",
+    "out": "B"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli BLMOVE todo doing RIGHT LEFT 1",
+    "out": ""
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli DEL todo doing",
+    "out": "1"
+   }
+  ],
+  "queue": [
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":13,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n0.071688초",
+    "mail": [],
+    "api": [
+     " ▕  127.0.0.1:50284 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":14,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n0.022721초",
+    "mail": [],
+    "api": [
+     " ▕  127.0.0.1:50292 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE jobs:waiting 0 -1",
+    "out": "2\n1"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli HGETALL job:1",
+    "out": "id\n1\nkind\nreceipt\ntarget\n13\nstatus\n기다리는 중"
+   }
+  ],
+  "work": [
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "작업을 기다려요",
+     "1번 작업 끝: 13번 주문 스프링노트 2개 9000원",
+     "2번 작업 끝: 14번 주문 스프링노트 2개 9000원"
+    ],
+    "mail": [
+     "메일을 보냈어요: 13번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 14번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE jobs:waiting 0 -1",
+    "out": ""
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli HGETALL job:1",
+    "out": "id\n1\nkind\nreceipt\ntarget\n13\nstatus\n끝\nresult\n13번 주문 스프링노트 2개 9000원"
+   },
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":15,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n0.053578초",
+    "work": [
+     "3번 작업 끝: 15번 주문 스프링노트 2개 9000원"
+    ],
+    "mail": [
+     "메일을 보냈어요: 15번 주문 스프링노트 2개 9000원"
+    ]
+   }
+  ],
+  "q_order": [
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":18,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n0.020746초",
+    "server": []
+   }
+  ],
+  "zero": [
+   {
+    "cmd": "uv run worker.py",
+    "out": "작업을 기다려요\nTraceback (most recent call last):\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 98, in _read_from_socket\n    data = sock.recv(socket_read_size)\nTimeoutError: timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1765, in read_response\n    response = self._parser.read_response(\n        disable_decoding=disable_decoding,\n        push_request=push_request,\n        timeout=timeout,\n    )\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/resp3.py\", line 42, in read_response\n    result = self._read_response(\n        disable_decoding=disable_decoding,\n        push_request=push_request,\n        timeout=timeout,\n    )\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/resp3.py\", line 68, in _read_response\n    raw = self._buffer.readline(timeout=timeout)\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 177, in readline\n    self._read_from_socket(timeout=timeout)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 116, in _read_from_socket\n    raise TimeoutError(\"Timeout reading from socket\")\nredis.exceptions.TimeoutError: Timeout reading from socket\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/haneul/shop-api/worker.py\", line 34, in <module>\n    work_once()\n    ~~~~~~~~~^^\n  File \"/Users/haneul/shop-api/worker.py\", line 15, in work_once\n    job_id = jobs.store.blmove(jobs.WAITING, jobs.WORKING, 0, \"RIGHT\", \"LEFT\")\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/commands/core.py\", line 3869, in blmove\n    return self.execute_command(\"BLMOVE\", *params)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 957, in execute_command\n    return self._execute_command(*args, **options)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 979, in _execute_command\n    result = conn.retry.call_with_retry(\n        lambda: self._send_command_parse_response(\n    ...<3 lines>...\n        with_failure_count=True,\n    )\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 162, in call_with_retry\n    raise error\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 142, in call_with_retry\n    return do()\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 980, in <lambda>\n    lambda: self._send_command_parse_response(\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        conn, command_name, *args, **options\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ),\n    ^\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 909, in _send_command_parse_response\n    return self.parse_response(conn, command_name, **options)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 1027, in parse_response\n    response = connection.read_response()\n  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1787, in read_response\n    raise TimeoutError(f\"Timeout reading from {host_error}\")\nredis.exceptions.TimeoutError: Timeout reading from localhost:6379"
+   }
+  ],
+  "failed": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":19,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "work": [
+     "7번 작업 실패: [Errno 111] Connection refused"
+    ]
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli HGETALL job:7",
+    "out": "id\n7\nkind\nreceipt\ntarget\n19\nstatus\n실패\nresult\n[Errno 111] Connection refused"
+   }
+  ],
+  "report": [
+   {
+    "cmd": "curl -i -X POST localhost:8000/reports -H \"$AUTH\"",
+    "out": "HTTP/1.1 202 Accepted\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 08:10:05 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 66\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mlocation\u001b[0m: \u001b]8;;http://localhost:8000/jobs/8\u001b\\/jobs/8\n\u001b]8;;\u001b\\\u001b[1mvary\u001b[0m: Origin\n\n{\"id\":8,\"kind\":\"report\",\"status\":\"기다리는 중\",\"result\":null}"
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/8 -H \"$AUTH\"",
+    "out": "{\"id\":8,\"kind\":\"report\",\"status\":\"기다리는 중\",\"result\":null}"
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/8 -H \"$AUTH\"",
+    "out": "{\"id\":8,\"kind\":\"report\",\"status\":\"하는 중\",\"result\":null}"
+   },
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' localhost:8000/products",
+    "out": "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]\n0.018372초"
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/8 -H \"$AUTH\"",
+    "out": "{\"id\":8,\"kind\":\"report\",\"status\":\"끝\",\"result\":\"[99000000000, 99000000000, 99000000000, 99000000000]\"}"
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/99 -H \"$AUTH\"",
+    "out": "{\"detail\":\"99번 작업은 없어요\"}"
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/8",
+    "out": "{\"detail\":\"Not authenticated\"}"
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "작업을 기다려요",
+     "8번 작업 끝: [99000000000, 99000000000, 99000000000, 99000000000]"
+    ]
+   }
+  ],
+  "post_report": [
+   {
+    "cmd": "curl -w '\\n%{time_total}초\\n' -X POST localhost:8000/reports -H \"$AUTH\"",
+    "out": "{\"id\":10,\"kind\":\"report\",\"status\":\"기다리는 중\",\"result\":null}\n0.015666초",
+    "server": []
+   }
+  ],
+  "die": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":20,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "work": []
+   },
+   {
+    "cmd": "uv run crash.py worker.py",
+    "out": "worker.py를 갑자기 껐어요",
+    "mail": [
+     "연결이 끊겨서 보내지 않았어요: 20번 주문 스프링노트 2개 9000원"
+    ],
+    "work": []
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE jobs:working 0 -1",
+    "out": "12"
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/12 -H \"$AUTH\"",
+    "out": "{\"id\":12,\"kind\":\"receipt\",\"status\":\"하는 중\",\"result\":null}"
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "작업을 기다려요"
+    ],
+    "mail": []
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/12 -H \"$AUTH\"",
+    "out": "{\"id\":12,\"kind\":\"receipt\",\"status\":\"하는 중\",\"result\":null}"
+   }
+  ],
+  "back": [
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "하다 만 작업을 대기 큐에 다시 넣었어요",
+     "작업을 기다려요",
+     "12번 작업 끝: 20번 주문 스프링노트 2개 9000원"
+    ],
+    "mail": [
+     "메일을 보냈어요: 20번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/12 -H \"$AUTH\"",
+    "out": "{\"id\":12,\"kind\":\"receipt\",\"status\":\"끝\",\"result\":\"20번 주문 스프링노트 2개 9000원\"}"
+   }
+  ],
+  "back3": [
+   {
+    "cmd": "for i in 1 2 3; do curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"; echo; done",
+    "out": "{\"id\":21,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n{\"id\":22,\"productId\":1,\"qty\":2,\"status\":\"접수\"}\n{\"id\":23,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "work": [],
+    "mail": []
+   },
+   {
+    "cmd": "uv run crash.py worker.py",
+    "out": "worker.py를 갑자기 껐어요",
+    "work": [],
+    "mail": [
+     "연결이 끊겨서 보내지 않았어요: 21번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "하다 만 작업을 대기 큐에 다시 넣었어요",
+     "작업을 기다려요",
+     "13번 작업 끝: 21번 주문 스프링노트 2개 9000원",
+     "14번 작업 끝: 22번 주문 스프링노트 2개 9000원",
+     "15번 작업 끝: 23번 주문 스프링노트 2개 9000원"
+    ],
+    "mail": [
+     "메일을 보냈어요: 21번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 22번 주문 스프링노트 2개 9000원",
+     "메일을 보냈어요: 23번 주문 스프링노트 2개 9000원"
+    ]
+   }
+  ],
+  "twice": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":24,\"productId\":1,\"qty\":2,\"status\":\"접수\"}"
+   },
+   {
+    "cmd": "uv run crash.py worker.py",
+    "out": "worker.py를 갑자기 껐어요",
+    "mail": [
+     "메일을 보냈어요: 24번 주문 스프링노트 2개 9000원"
+    ],
+    "work": []
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "하다 만 작업을 대기 큐에 다시 넣었어요",
+     "작업을 기다려요",
+     "16번 작업 끝: 24번 주문 스프링노트 2개 9000원"
+    ],
+    "mail": [
+     "메일을 보냈어요: 24번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/16 -H \"$AUTH\"",
+    "out": "{\"id\":16,\"kind\":\"receipt\",\"status\":\"끝\",\"result\":\"24번 주문 스프링노트 2개 9000원\"}"
+   }
+  ],
+  "key": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "{\"id\":25,\"productId\":1,\"qty\":2,\"status\":\"접수\"}"
+   },
+   {
+    "cmd": "uv run crash.py worker.py",
+    "out": "worker.py를 갑자기 껐어요",
+    "mail": [
+     "메일을 보냈어요: 25번 주문 스프링노트 2개 9000원"
+    ],
+    "work": []
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "하다 만 작업을 대기 큐에 다시 넣었어요",
+     "작업을 기다려요",
+     "17번 작업 끝: 25번 주문 스프링노트 2개 9000원"
+    ],
+    "mail": [
+     "이미 보낸 메일이에요: 25번 주문 스프링노트 2개 9000원"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/jobs/17 -H \"$AUTH\"",
+    "out": "{\"id\":17,\"kind\":\"receipt\",\"status\":\"끝\",\"result\":\"25번 주문 스프링노트 2개 9000원\"}"
+   }
+  ],
+  "two": [
+   {
+    "cmd": "curl -X POST localhost:8000/reports -H \"$AUTH\"",
+    "out": "{\"id\":18,\"kind\":\"report\",\"status\":\"기다리는 중\",\"result\":null}"
+   },
+   {
+    "cmd": "",
+    "out": "",
+    "work": [
+     "18번 작업 끝: [99000000000, 99000000000, 99000000000, 99000000000]"
+    ],
+    "work2": [
+     "하다 만 작업을 대기 큐에 다시 넣었어요",
+     "작업을 기다려요",
+     "18번 작업 끝: [99000000000, 99000000000, 99000000000, 99000000000]"
+    ]
+   }
+  ],
+  "no_redis": [
+   {
+    "cmd": "docker stop my-redis",
+    "out": "my-redis"
+   },
+   {
+    "cmd": "curl -i localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"",
+    "out": "HTTP/1.1 201 Created\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 08:11:15 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 49\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"id\":26,\"productId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "api": [
+     " ▕  127.0.0.1:56118 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4440, in ensure_connection",
+     "    if connection.can_read():",
+     "       ~~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1743, in can_read",
+     "    return self._parser.can_read(timeout)",
+     "           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/base.py\", line 225, in can_read",
+     "    return self._buffer.can_read(timeout)",
+     "           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 152, in can_read",
+     "    return bool(self.unread_bytes()) or self._read_from_socket(",
+     "                                        ~~~~~~~~~~~~~~~~~~~~~~^",
+     "        timeout=timeout, raise_on_timeout=False",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 101, in _read_from_socket",
+     "    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)",
+     "redis.exceptions.ConnectionError: Connection closed by server.",
+     "During handling of the above exception, another exception occurred:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1315, in connect_check_health",
+     "    sock = self._connect()",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 2068, in _connect",
+     "    raise err",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 2047, in _connect",
+     "    sock.connect(socket_address)",
+     "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^",
+     "ConnectionRefusedError: [Errno 111] Connection refused",
+     "The above exception was the direct cause of the following exception:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 166, in app",
+     "    await response(scope, receive, send)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/responses.py\", line 175, in __call__",
+     "    await self.background()",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/fastapi/background.py\", line 67, in __call__",
+     "    await task()",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/background.py\", line 23, in __call__",
+     "    await run_in_threadpool(self.func, *self.args, **self.kwargs)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/shop-api/jobs.py\", line 11, in add_job",
+     "    job_id = store.incr(\"jobs:last\")",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/commands/core.py\", line 3635, in incrby",
+     "    return self.execute_command(\"INCRBY\", name, amount)",
+     "           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 957, in execute_command",
+     "    return self._execute_command(*args, **options)",
+     "           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 963, in _execute_command",
+     "    conn = self.connection or pool.get_connection()",
+     "                              ~~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/utils.py\", line 377, in wrapper",
+     "    return func(*args, **kwargs)",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4413, in get_connection",
+     "    self.ensure_connection(connection)",
+     "    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4447, in ensure_connection",
+     "    connection.connect()",
+     "    ~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1288, in connect",
+     "    self.retry.call_with_retry(",
+     "    ~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+     "        lambda: self.connect_check_health(",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<2 lines>...",
+     "        lambda error: self.disconnect(error),",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 162, in call_with_retry",
+     "    raise error",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 142, in call_with_retry",
+     "    return do()",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1289, in <lambda>",
+     "    lambda: self.connect_check_health(",
+     "            ~~~~~~~~~~~~~~~~~~~~~~~~~^",
+     "        check_health=True, retry_socket_connect=False",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ),",
+     "    ^",
+     "  File \"/Users/haneul/shop-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1342, in connect_check_health",
+     "    raise conn_error from e",
+     "redis.exceptions.ConnectionError: Error 111 connecting to localhost:6379. Connection refused."
+    ]
+   },
+   {
+    "cmd": "docker start my-redis",
+    "out": "my-redis"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli LRANGE jobs:waiting 0 -1",
+    "out": ""
+   },
+   {
+    "cmd": "docker exec my-pg psql -U postgres -d shop_demo -c \"SELECT id, product_id, qty FROM orders ORDER BY id DESC LIMIT 1\"",
+    "out": " id | product_id | qty\n----+------------+-----\n 26 |          1 |   2\n(1 row)"
+   }
+  ],
+  "t_all": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 46 items\n\ntest_auth.py .........                                                                       [ 19%]\ntest_cache.py .....                                                                          [ 30%]\ntest_chat.py ...                                                                             [ 36%]\ntest_delivery.py ....                                                                        [ 45%]\ntest_jobs.py .....                                                                           [ 56%]\ntest_orders.py .......                                                                       [ 71%]\ntest_packing.py ....                                                                         [ 80%]\ntest_products.py .......                                                                     [ 95%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 46 passed in 10.62s ========================================"
+   }
+  ],
+  "t_new": [
+   {
+    "cmd": "uv run pytest test_jobs.py test_report.py -v",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/shop-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 7 items\n\ntest_jobs.py::test_report_runs_later PASSED                                                  [ 14%]\ntest_jobs.py::test_half_done_job_comes_back PASSED                                           [ 28%]\ntest_jobs.py::test_order_leaves_receipt_job PASSED                                           [ 42%]\ntest_jobs.py::test_failed_job_keeps_reason PASSED                                            [ 57%]\ntest_jobs.py::test_missing_job_is_404 PASSED                                                 [ 71%]\ntest_report.py::test_customer_cannot_order_report PASSED                                     [ 85%]\ntest_report.py::test_total_sales PASSED                                                      [100%]\n\n======================================== 7 passed in 1.25s ========================================="
+   }
+  ],
+  "t_m_order": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 46 items\n\ntest_auth.py .........                                                                       [ 19%]\ntest_cache.py .....                                                                          [ 30%]\ntest_chat.py ...                                                                             [ 36%]\ntest_delivery.py ....                                                                        [ 45%]\ntest_jobs.py ..F..                                                                           [ 56%]\ntest_orders.py .......                                                                       [ 71%]\ntest_packing.py ....                                                                         [ 80%]\ntest_products.py .......                                                                     [ 95%]\ntest_report.py ..                                                                            [100%]\n\n============================================= FAILURES =============================================\n__________________________________ test_order_leaves_receipt_job ___________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7fca11906360>\ncustomer = {'Authorization': 'Bearer (토큰)'}\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fca13ab8980>\n\n    def test_order_leaves_receipt_job(client, customer, monkeypatch):\n        sent = []\n        monkeypatch.setattr(worker, \"send_receipt\", lambda order_id: sent.append(order_id) or \"보냄\")\n        order = client.post(\"/orders\", json={\"productId\": 1}, headers=customer).json()\n        worker.work_once()\n>       assert sent == [order[\"id\"]]\nE       assert [] == [15]\nE\nE         Right contains one more item: 15\nE         Use -v to get more diff\n\ntest_jobs.py:29: AssertionError\n===================================== short test summary info ======================================\nFAILED test_jobs.py::test_order_leaves_receipt_job - assert [] == [15]\n=================================== 1 failed, 45 passed in 8.58s ==================================="
+   }
+  ],
+  "t_m_try": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 46 items\n\ntest_auth.py .........                                                                       [ 19%]\ntest_cache.py .....                                                                          [ 30%]\ntest_chat.py ...                                                                             [ 36%]\ntest_delivery.py ....                                                                        [ 45%]\ntest_jobs.py ...F.                                                                           [ 56%]\ntest_orders.py .......                                                                       [ 71%]\ntest_packing.py ....                                                                         [ 80%]\ntest_products.py .......                                                                     [ 95%]\ntest_report.py ..                                                                            [100%]\n\n============================================= FAILURES =============================================\n___________________________________ test_failed_job_keeps_reason ___________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7fc3368c7f00>\nadmin = {'Authorization': 'Bearer (토큰)'}\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc33680c590>\n\n    def test_failed_job_keeps_reason(client, admin, monkeypatch):\n        def broken(count):\n            raise ValueError(\"계산을 못 했어요\")\n\n        monkeypatch.setattr(worker, \"total_sales\", broken)\n        place = client.post(\"/reports\", headers=admin).headers[\"Location\"]\n>       worker.work_once()\n\ntest_jobs.py:38:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nworker.py:20: in work_once\n    done = {\"status\": \"끝\", \"result\": run(jobs.find_job(job_id))}\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nworker.py:11: in run\n    return str([total_sales(count) for count in ORDER_COUNTS])\n                ^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\ncount = 20000000\n\n    def broken(count):\n>       raise ValueError(\"계산을 못 했어요\")\nE       ValueError: 계산을 못 했어요\n\ntest_jobs.py:34: ValueError\n===================================== short test summary info ======================================\nFAILED test_jobs.py::test_failed_job_keeps_reason - ValueError: 계산을 못 했어요\n=================================== 1 failed, 45 passed in 7.55s ==================================="
+   }
+  ],
+  "t_end": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/shop-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 46 items\n\ntest_auth.py .........                                                                       [ 19%]\ntest_cache.py .....                                                                          [ 30%]\ntest_chat.py ...                                                                             [ 36%]\ntest_delivery.py ....                                                                        [ 45%]\ntest_jobs.py .....                                                                           [ 56%]\ntest_orders.py .......                                                                       [ 71%]\ntest_packing.py ....                                                                         [ 80%]\ntest_products.py .......                                                                     [ 95%]\ntest_report.py ..                                                                            [100%]\n\n======================================== 46 passed in 9.81s ========================================"
+   }
+  ]
+ },
+ "code": {
+  "s208/auth.py": "from datetime import datetime, timedelta, timezone\n\nimport jwt\nfrom fastapi import APIRouter, Depends, HTTPException\nfrom fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm\nfrom psycopg.errors import UniqueViolation\nfrom pwdlib import PasswordHash\n\nfrom cache import count_up, forget\nfrom db import USER_COLS, get_conn\nfrom models import Token, User, UserIn\nfrom settings import settings\n\nrouter = APIRouter(tags=[\"로그인\"])\npassword_hash = PasswordHash.recommended()\nDUMMY_HASH = password_hash.hash(\"없는 고객에게도 같은 시간을 써요\")\nget_token = OAuth2PasswordBearer(tokenUrl=\"token\")\nLOGIN_AGAIN = HTTPException(\n    status_code=401,\n    detail=\"다시 로그인해 주세요\",\n    headers={\"WWW-Authenticate\": \"Bearer\"},\n)\n\n\ndef make_token(user_id: int) -> str:\n    end = datetime.now(timezone.utc) + timedelta(minutes=30)\n    payload = {\"sub\": str(user_id), \"exp\": end}\n    return jwt.encode(payload, settings.secret_key, algorithm=\"HS256\")\n\n\ndef get_user(token=Depends(get_token), conn=Depends(get_conn, scope=\"function\")):\n    try:\n        payload = jwt.decode(\n            token, settings.secret_key, algorithms=[\"HS256\"], options={\"require\": [\"exp\", \"sub\"]}\n        )\n    except jwt.InvalidTokenError:\n        raise LOGIN_AGAIN\n    sql = f\"SELECT {USER_COLS} FROM users WHERE id = %s\"\n    user = conn.execute(sql, (payload[\"sub\"],)).fetchone()\n    if user is None:\n        raise LOGIN_AGAIN\n    return user\n\n\ndef get_admin(user=Depends(get_user)):\n    if not user[\"isAdmin\"]:\n        raise HTTPException(status_code=403, detail=\"관리자만 할 수 있어요\")\n    return user\n\n\n@router.post(\"/users\", status_code=201)\ndef create_user(body: UserIn, conn=Depends(get_conn, scope=\"function\")) -> User:\n    sql = f\"\"\"\n    INSERT INTO users (name, password_hash) VALUES (%s, %s)\n    RETURNING {USER_COLS}\n    \"\"\"\n    try:\n        return conn.execute(sql, (body.name, password_hash.hash(body.password))).fetchone()\n    except UniqueViolation:\n        raise HTTPException(status_code=400, detail=\"이미 있는 이름이에요\")\n\n\n@router.post(\"/token\")\ndef login(form: OAuth2PasswordRequestForm = Depends(), conn=Depends(get_conn, scope=\"function\")) -> Token:\n    tries = f\"login:{form.username}\"\n    if count_up(tries, 60) > 5:\n        raise HTTPException(\n            status_code=429,\n            detail=\"잠시 뒤에 다시 로그인해 주세요\",\n            headers={\"Retry-After\": \"60\"},\n        )\n    sql = \"SELECT id, password_hash FROM users WHERE name = %s\"\n    row = conn.execute(sql, (form.username,)).fetchone()\n    saved = DUMMY_HASH if row is None else row[\"password_hash\"]\n    ok = password_hash.verify(form.password, saved)\n    if row is None or not ok:\n        raise HTTPException(\n            status_code=401,\n            detail=\"이름이나 비밀번호가 달라요\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    forget(tries)\n    return {\"access_token\": make_token(row[\"id\"]), \"token_type\": \"bearer\"}\n\n\n@router.get(\"/users/me\")\ndef read_me(user=Depends(get_user)) -> User:\n    return user\n",
+  "s208/cache.py": "import json\n\nimport redis\n\nfrom settings import settings\n\nstore = redis.Redis.from_url(\n    settings.redis_url, decode_responses=True, socket_timeout=1, retry=None\n)\n\n\ndef load(key):\n    try:\n        saved = store.get(key)\n    except redis.RedisError:\n        return None\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    try:\n        store.set(key, json.dumps(value), ex=seconds)\n    except redis.RedisError:\n        pass\n\n\ndef forget(key):\n    try:\n        store.delete(key)\n    except redis.RedisError:\n        pass\n\n\ndef count_up(key, seconds):\n    try:\n        with store.pipeline() as pipe:\n            pipe.incr(key)\n            pipe.expire(key, seconds, nx=True)\n            return pipe.execute()[0]\n    except redis.RedisError:\n        return 0\n",
+  "s208/chat.py": "import asyncio\nimport json\n\nfrom fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect\nfrom fastapi.responses import FileResponse\nfrom redis.asyncio import Redis\nfrom redis.exceptions import RedisError\n\nfrom auth import get_user\nfrom db import connect\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/chat\", tags=[\"문의\"])\n\n\ndef find_user(token):\n    with connect() as conn:\n        return get_user(token, conn)\n\n\nasync def pass_on(channel, socket):\n    try:\n        async for message in channel.listen():\n            if message[\"type\"] == \"message\":\n                await socket.send_text(message[\"data\"])\n    except RedisError:\n        await socket.close(1011, \"잠시 뒤에 다시 들어와 주세요\")\n\n\n@router.get(\"\")\ndef show_chat():\n    return FileResponse(\"chat.html\")\n\n\n@router.websocket(\"/{customer_id}\")\nasync def talk(socket: WebSocket, customer_id: int):\n    await socket.accept()\n    try:\n        user = await asyncio.to_thread(find_user, await socket.receive_text())\n    except HTTPException as error:\n        await socket.close(1008, error.detail)\n        return\n    except WebSocketDisconnect:\n        return\n    if not user[\"isAdmin\"] and user[\"id\"] != customer_id:\n        await socket.close(1008, \"내 대화방이 아니에요\")\n        return\n    room = f\"chat:{customer_id}\"\n    async with Redis.from_url(settings.redis_url, decode_responses=True) as store:\n        async with store.pubsub() as channel:\n            await channel.subscribe(room)\n            hearing = asyncio.create_task(pass_on(channel, socket))\n            try:\n                while True:\n                    text = await socket.receive_text()\n                    message = {\"name\": user[\"name\"], \"text\": text}\n                    await store.publish(room, json.dumps(message, ensure_ascii=False))\n            except WebSocketDisconnect:\n                pass\n            finally:\n                hearing.cancel()\n",
+  "s208/conftest.py": "from contextlib import nullcontext\n\nimport psycopg\nimport pytest\nimport redis\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nimport cache\nimport chat\nimport jobs\nimport packing\nimport products\nimport receipt\nfrom db import get_conn\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn, monkeypatch):\n    def get_test_conn():\n        return conn\n\n    monkeypatch.setattr(settings, \"redis_url\", \"redis://localhost:6379/1\")\n    store = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n    store.flushdb()\n    monkeypatch.setattr(cache, \"store\", store)\n    monkeypatch.setattr(jobs, \"store\", store)\n    app.dependency_overrides[get_conn] = get_test_conn\n    monkeypatch.setattr(products, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(receipt, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(packing, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(chat, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(packing, \"SECONDS\", 1)\n    with TestClient(app) as client:\n        yield client\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"shop-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"shop-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef customer(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef admin(client, conn):\n    headers = login(client, \"관리자\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"관리자\",))\n    return headers\n",
+  "s208/db.py": "import psycopg\nfrom psycopg.rows import dict_row\n\nfrom settings import settings\n\nPRODUCT_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, product_id AS \"productId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\n\n\ndef connect():\n    return psycopg.connect(settings.dsn, row_factory=dict_row)\n\n\ndef get_conn():\n    with connect() as conn:\n        yield conn\n",
+  "s208/delivery.py": "import asyncio\n\nimport httpx2\nfrom fastapi import APIRouter, Depends\n\nfrom models import Fee\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배송\"])\n\n\nasync def get_client():\n    async with httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client:\n        yield client\n\n\nasync def ask(client, path):\n    try:\n        res = await client.get(path)\n        res.raise_for_status()\n    except httpx2.HTTPError:\n        return None\n    return res.json()\n\n\n@router.get(\"\")\nasync def read_fees(client=Depends(get_client)) -> list[Fee]:\n    answers = await asyncio.gather(\n        ask(client, \"/quick\"),\n        ask(client, \"/town\"),\n        ask(client, \"/dawn\"),\n    )\n    return [answer for answer in answers if answer is not None]\n",
+  "s208/jobs.py": "from redis import Redis\n\nfrom settings import settings\n\nstore = Redis.from_url(settings.redis_url, decode_responses=True)\nWAITING = \"jobs:waiting\"\nWORKING = \"jobs:working\"\n\n\ndef add_job(kind, target=\"\"):\n    job_id = store.incr(\"jobs:last\")\n    job = {\"id\": job_id, \"kind\": kind, \"target\": target, \"status\": \"기다리는 중\"}\n    store.hset(f\"job:{job_id}\", mapping=job)\n    store.lpush(WAITING, job_id)\n    return job\n\n\ndef find_job(job_id):\n    return store.hgetall(f\"job:{job_id}\")\n",
+  "s208/packing.py": "import asyncio\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/packing\", tags=[\"출고\"])\nSECONDS = 10\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_packing():\n    return FileResponse(\"packing.html\")\n\n\n@router.get(\n    \"/orders\", response_class=EventSourceResponse, dependencies=[Depends(get_admin)]\n)\nasync def watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    for _ in range(SECONDS):\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n",
+  "s208/main.py": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport chat\nimport delivery\nimport packing\nimport products\nimport orders\nimport report\nfrom settings import settings\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(products.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\napp.include_router(packing.router)\napp.include_router(chat.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 문구 API예요\"}\n",
+  "s208/products.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import forget, load, save\nfrom db import PRODUCT_COLS, connect, get_conn\nfrom models import Product, ProductIn\n\nrouter = APIRouter(prefix=\"/products\", tags=[\"상품\"])\n\n\ndef clear_products():\n    yield\n    forget(\"products\")\n\n\nchange = [Depends(clear_products, scope=\"function\"), Depends(get_admin)]\n\n\n@router.get(\"\")\ndef read_products(maxPrice: int | None = None) -> list[Product]:\n    if maxPrice is not None:\n        sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    products = load(\"products\")\n    if products is None:\n        with connect() as conn:\n            products = conn.execute(f\"SELECT {PRODUCT_COLS} FROM products ORDER BY id\").fetchall()\n        save(\"products\", products, 60)\n    return products\n\n\n@router.get(\"/{product_id}\")\ndef read_product(product_id: int, conn=Depends(get_conn, scope=\"function\")) -> Product:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (product_id,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    return product\n\n\n@router.post(\"\", status_code=201, dependencies=change)\ndef create_product(body: ProductIn, conn=Depends(get_conn, scope=\"function\")) -> Product:\n    sql = f\"\"\"\n    INSERT INTO products (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {PRODUCT_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{product_id}\", dependencies=change)\ndef replace_product(product_id: int, body: ProductIn, conn=Depends(get_conn, scope=\"function\")) -> Product:\n    sql = f\"\"\"\n    UPDATE products SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {PRODUCT_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, product_id)\n    product = conn.execute(sql, values).fetchone()\n    if product is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n    return product\n\n\n@router.delete(\"/{product_id}\", status_code=204, dependencies=change)\ndef delete_product(product_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM products WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (product_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 상품은 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{product_id}번 상품은 없어요\")\n",
+  "s208/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass ProductIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Product(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    productId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    productId: int\n    qty: int\n    status: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
+  "s208/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (order.productId,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=400, detail=f\"{order.productId}번 상품은 없어요\")\n    if product[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{product['name']} 상품은 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.productId, user[\"id\"], order.qty, product[\"price\"])).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "s208/receipt.py": "import httpx2\n\nfrom db import connect\nfrom settings import settings\n\nSQL = \"\"\"\nSELECT products.name, orders.qty, orders.unit_price * orders.qty AS total\nFROM orders JOIN products ON products.id = orders.product_id\nWHERE orders.id = %s\n\"\"\"\n\n\ndef send_receipt(order_id):\n    with connect() as conn:\n        order = conn.execute(SQL, (order_id,)).fetchone()\n    text = f\"{order_id}번 주문 {order['name']} {order['qty']}개 {order['total']}원\"\n    res = httpx2.post(\n        settings.mail_url,\n        json={\"text\": text},\n        headers={\"Idempotency-Key\": f\"receipt-{order_id}\"},\n        timeout=10,\n    )\n    res.raise_for_status()\n    return text\n",
+  "s208/report.py": "from fastapi import APIRouter, Depends, HTTPException, Response\n\nfrom auth import get_admin\nfrom jobs import add_job, find_job\nfrom models import Job\n\nrouter = APIRouter(tags=[\"작업\"], dependencies=[Depends(get_admin)])\n\n\n@router.post(\"/reports\", status_code=202)\ndef start_report(response: Response) -> Job:\n    job = add_job(\"report\")\n    response.headers[\"Location\"] = f\"/jobs/{job['id']}\"\n    return job\n\n\n@router.get(\"/jobs/{job_id}\")\ndef read_job(job_id: int) -> Job:\n    job = find_job(job_id)\n    if not job:\n        raise HTTPException(status_code=404, detail=f\"{job_id}번 작업은 없어요\")\n    return job\n",
+  "s208/sales.py": "PRICES = [4500, 5000, 5500, 4800]\nORDER_COUNTS = [20_000_000, 20_000_000, 20_000_000, 20_000_000]\n\n\ndef total_sales(count: int) -> int:\n    total = 0\n    for number in range(count):\n        total += PRICES[number % 4]\n    return total\n",
+  "s208/settings.py": "from pydantic import Field\nfrom pydantic_settings import BaseSettings, SettingsConfigDict\n\n\nclass Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_file=\".env\")\n\n    dsn: str\n    secret_key: str = Field(min_length=32)\n    allow_origin: str = \"http://localhost:5173\"\n    fee_url: str = \"http://127.0.0.1:9000\"\n    redis_url: str = \"redis://localhost:6379/0\"\n    mail_url: str = \"http://127.0.0.1:9100\"\n\n\nsettings = Settings()\n",
+  "s208/test_auth.py": "from datetime import datetime, timedelta, timezone\n\nimport jwt\n\nfrom conftest import login\nfrom settings import settings\n\n\ndef test_no_token_is_401(client):\n    res = client.post(\"/orders\", json={\"productId\": 1})\n    assert res.status_code == 401\n\n\ndef test_wrong_password_is_401(client, customer):\n    res = client.post(\"/token\", data={\"username\": \"하늘\", \"password\": \"틀린 비밀번호\"})\n    assert res.status_code == 401\n    assert res.json()[\"detail\"] == \"이름이나 비밀번호가 달라요\"\n\n\ndef test_unknown_name_gets_same_answer(client):\n    res = client.post(\"/token\", data={\"username\": \"없는 고객\", \"password\": \"shop-pass-1\"})\n    assert res.status_code == 401\n    assert res.json()[\"detail\"] == \"이름이나 비밀번호가 달라요\"\n\n\ndef test_same_name_is_400(client, customer):\n    res = client.post(\"/users\", json={\"name\": \"하늘\", \"password\": \"shop-pass-1\"})\n    assert res.status_code == 400\n\n\ndef test_password_is_not_stored_or_returned(client, conn):\n    res = client.post(\"/users\", json={\"name\": \"바다\", \"password\": \"shop-pass-1\"})\n    assert set(res.json()) == {\"id\", \"name\", \"isAdmin\"}\n    row = conn.execute(\"SELECT password_hash FROM users WHERE name = '바다'\").fetchone()\n    assert \"shop-pass-1\" not in row[\"password_hash\"]\n\n\ndef test_expired_token_is_401(client, customer):\n    me = client.get(\"/users/me\", headers=customer).json()\n    end = datetime.now(timezone.utc) - timedelta(minutes=1)\n    old = jwt.encode({\"sub\": str(me[\"id\"]), \"exp\": end}, settings.secret_key, algorithm=\"HS256\")\n    res = client.get(\"/users/me\", headers={\"Authorization\": f\"Bearer {old}\"})\n    assert res.status_code == 401\n\n\ndef test_token_signed_with_other_key_is_401(client, customer):\n    me = client.get(\"/users/me\", headers=customer).json()\n    end = datetime.now(timezone.utc) + timedelta(minutes=30)\n    fake = jwt.encode({\"sub\": str(me[\"id\"]), \"exp\": end}, \"x\" * 32, algorithm=\"HS256\")\n    res = client.get(\"/users/me\", headers={\"Authorization\": f\"Bearer {fake}\"})\n    assert res.status_code == 401\n\n\ndef test_customer_cannot_change_products(client, customer):\n    body = {\"name\": \"볼펜\", \"price\": 100}\n    assert client.post(\"/products\", json=body, headers=customer).status_code == 403\n    assert client.put(\"/products/2\", json=body, headers=customer).status_code == 403\n    assert client.delete(\"/products/2\", headers=customer).status_code == 403\n\n\ndef test_orders_show_only_mine(client, customer, admin):\n    other = login(client, \"바다\")\n    client.post(\"/orders\", json={\"productId\": 1}, headers=customer)\n    client.post(\"/orders\", json={\"productId\": 3}, headers=other)\n    mine = client.get(\"/orders\", headers=customer).json()\n    assert [o[\"productId\"] for o in mine] == [1]\n    assert len(client.get(\"/orders\", headers=admin).json()) == 2\n",
+  "s208/test_cache.py": "import cache\n\n\ndef test_second_read_uses_cache(client, conn):\n    client.get(\"/products\")\n    conn.execute(\"UPDATE products SET price = 100 WHERE id = 1\")\n    assert client.get(\"/products\").json()[0][\"price\"] == 4500\n\n\ndef test_change_clears_cache(client, admin):\n    client.get(\"/products\")\n    body = {\"name\": \"스프링노트\", \"price\": 4900}\n    client.put(\"/products/1\", json=body, headers=admin)\n    assert client.get(\"/products\").json()[0][\"price\"] == 4900\n\n\ndef test_products_without_redis(client, monkeypatch):\n    broken = cache.redis.Redis(host=\"localhost\", port=1, retry=None)\n    monkeypatch.setattr(cache, \"store\", broken)\n    assert len(client.get(\"/products\").json()) == 4\n\n\ndef test_sixth_login_is_429(client, customer):\n    form = {\"username\": \"하늘\", \"password\": \"틀린 비밀번호\"}\n    codes = [client.post(\"/token\", data=form).status_code for _ in range(6)]\n    assert codes == [401, 401, 401, 401, 401, 429]\n\n\ndef test_right_password_resets_count(client, customer):\n    wrong = {\"username\": \"하늘\", \"password\": \"틀린 비밀번호\"}\n    right = {\"username\": \"하늘\", \"password\": \"shop-pass-1\"}\n    for _ in range(4):\n        client.post(\"/token\", data=wrong)\n    assert client.post(\"/token\", data=right).status_code == 200\n    assert client.post(\"/token\", data=wrong).status_code == 401\n",
+  "s208/test_chat.py": "import pytest\nfrom starlette.websockets import WebSocketDisconnect\n\n\ndef token_of(headers):\n    return headers[\"Authorization\"].removeprefix(\"Bearer \")\n\n\ndef test_customer_and_admin_talk(client, customer, admin):\n    room = client.get(\"/users/me\", headers=customer).json()[\"id\"]\n    with client.websocket_connect(f\"/chat/{room}\") as mine:\n        with client.websocket_connect(f\"/chat/{room}\") as shop:\n            mine.send_text(token_of(customer))\n            shop.send_text(token_of(admin))\n            shop.send_text(\"무엇을 도와드릴까요?\")\n            assert shop.receive_json()[\"text\"] == \"무엇을 도와드릴까요?\"\n            mine.send_text(\"몇 시까지 해요?\")\n            assert shop.receive_json() == {\"name\": \"하늘\", \"text\": \"몇 시까지 해요?\"}\n\n\n@pytest.mark.parametrize(\"who, reason\", [(\"customer\", \"내 대화방이 아니에요\"), (\"nobody\", \"다시 로그인해 주세요\")])\ndef test_strangers_are_closed(client, customer, who, reason):\n    with client.websocket_connect(\"/chat/0\") as socket:\n        socket.send_text(token_of(customer) if who == \"customer\" else \"틀린 토큰\")\n        with pytest.raises(WebSocketDisconnect) as error:\n            socket.receive_text()\n    assert (error.value.code, error.value.reason) == (1008, reason)\n",
+  "s208/test_delivery.py": "import httpx2\nimport pytest\n\nfrom delivery import get_client\nfrom main import app\n\nFEES = {\"/quick\": 3500, \"/town\": 3000, \"/dawn\": 2500}\n\n\ndef answer(request):\n    path = request.url.path\n    return httpx2.Response(200, json={\"company\": path, \"fee\": FEES[path]})\n\n\ndef dawn_is_late(request):\n    if request.url.path == \"/dawn\":\n        raise httpx2.ReadTimeout(\"2초가 지났어요\")\n    return answer(request)\n\n\ndef dawn_is_broken(request):\n    if request.url.path == \"/dawn\":\n        return httpx2.Response(500)\n    return answer(request)\n\n\ndef everyone_is_off(request):\n    raise httpx2.ConnectError(\"서버가 꺼졌어요\")\n\n\n@pytest.mark.parametrize(\n    \"company, fees\",\n    [\n        (answer, [3500, 3000, 2500]),\n        (dawn_is_late, [3500, 3000]),\n        (dawn_is_broken, [3500, 3000]),\n        (everyone_is_off, []),\n    ],\n)\ndef test_only_answered_fees(client, company, fees):\n    async def get_fake_client():\n        transport = httpx2.MockTransport(company)\n        async with httpx2.AsyncClient(transport=transport, base_url=\"http://fee\") as fake:\n            yield fake\n\n    app.dependency_overrides[get_client] = get_fake_client\n    res = client.get(\"/delivery-fees\")\n    assert res.status_code == 200\n    assert [f[\"fee\"] for f in res.json()] == fees\n",
+  "s208/test_jobs.py": "import worker\n\n\ndef test_report_runs_later(client, admin, monkeypatch):\n    monkeypatch.setattr(worker, \"ORDER_COUNTS\", [4, 4])\n    res = client.post(\"/reports\", headers=admin)\n    assert res.status_code == 202\n    place = res.headers[\"Location\"]\n    assert client.get(place, headers=admin).json()[\"status\"] == \"기다리는 중\"\n    worker.work_once()\n    job = client.get(place, headers=admin).json()\n    assert (job[\"status\"], job[\"result\"]) == (\"끝\", \"[19800, 19800]\")\n\n\ndef test_half_done_job_comes_back(client, admin, monkeypatch):\n    monkeypatch.setattr(worker, \"ORDER_COUNTS\", [4])\n    place = client.post(\"/reports\", headers=admin).headers[\"Location\"]\n    worker.jobs.store.lmove(\"jobs:waiting\", \"jobs:working\", \"RIGHT\", \"LEFT\")\n    worker.bring_back()\n    worker.work_once()\n    assert client.get(place, headers=admin).json()[\"status\"] == \"끝\"\n\n\ndef test_order_leaves_receipt_job(client, customer, monkeypatch):\n    sent = []\n    monkeypatch.setattr(worker, \"send_receipt\", lambda order_id: sent.append(order_id) or \"보냄\")\n    order = client.post(\"/orders\", json={\"productId\": 1}, headers=customer).json()\n    worker.work_once()\n    assert sent == [order[\"id\"]]\n\n\ndef test_failed_job_keeps_reason(client, admin, monkeypatch):\n    def broken(count):\n        raise ValueError(\"계산을 못 했어요\")\n\n    monkeypatch.setattr(worker, \"total_sales\", broken)\n    place = client.post(\"/reports\", headers=admin).headers[\"Location\"]\n    worker.work_once()\n    job = client.get(place, headers=admin).json()\n    assert (job[\"status\"], job[\"result\"]) == (\"실패\", \"계산을 못 했어요\")\n\n\ndef test_missing_job_is_404(client, admin):\n    assert client.get(\"/jobs/99\", headers=admin).status_code == 404\n",
+  "s208/test_packing.py": "import json\n\nimport packing\n\n\ndef read_events(res):\n    lines = [line for line in res.text.split(\"\\n\") if line.startswith(\"data: \")]\n    return [json.loads(line[6:]) for line in lines]\n\n\ndef test_done_order_leaves_packing(client, customer, admin):\n    first = client.post(\"/orders\", json={\"productId\": 1}, headers=customer).json()\n    second = client.post(\"/orders\", json={\"productId\": 3}, headers=customer).json()\n    res = client.patch(f\"/orders/{first['id']}\", json={\"status\": \"완료\"}, headers=admin)\n    assert res.json()[\"status\"] == \"완료\"\n    events = read_events(client.get(\"/packing/orders\", headers=admin))\n    assert [order[\"id\"] for order in events] == [second[\"id\"]]\n\n\ndef test_resume_after_last_order(client, customer, admin):\n    first = client.post(\"/orders\", json={\"productId\": 1}, headers=customer).json()\n    second = client.post(\"/orders\", json={\"productId\": 3}, headers=customer).json()\n    headers = {**admin, \"Last-Event-ID\": str(first[\"id\"])}\n    events = read_events(client.get(\"/packing/orders\", headers=headers))\n    assert [order[\"id\"] for order in events] == [second[\"id\"]]\n\n\ndef test_customer_cannot_watch_or_change(client, customer):\n    assert client.get(\"/packing/orders\", headers=customer).status_code == 403\n    assert client.patch(\"/orders/1\", json={\"status\": \"완료\"}, headers=customer).status_code == 403\n\n\ndef test_unknown_status_is_422(client, admin):\n    res = client.patch(\"/orders/1\", json={\"status\": \"몰라요\"}, headers=admin)\n    assert res.status_code == 422\n",
+  "s208/test_products.py": "import pytest\n\n\ndef test_read_products(client):\n    res = client.get(\"/products\")\n    assert res.status_code == 200\n    assert len(res.json()) == 4\n\n\ndef test_read_products_max_price(client):\n    res = client.get(\"/products?maxPrice=4800\")\n    names = [p[\"name\"] for p in res.json()]\n    assert names == [\"스프링노트\", \"가위\"]\n\n\ndef test_missing_product_is_404(client):\n    res = client.get(\"/products/999\")\n    assert res.status_code == 404\n    assert res.json()[\"detail\"] == \"999번 상품은 없어요\"\n\n\ndef test_create_product(client, admin):\n    res = client.post(\"/products\", json={\"name\": \"지우개\", \"price\": 5200}, headers=admin)\n    assert res.status_code == 201\n    new_id = res.json()[\"id\"]\n    assert client.get(f\"/products/{new_id}\").json()[\"name\"] == \"지우개\"\n\n\n@pytest.mark.parametrize(\"price\", [0, -100, \"비싸요\"])\ndef test_bad_price_is_422(client, admin, price):\n    res = client.post(\"/products\", json={\"name\": \"지우개\", \"price\": price}, headers=admin)\n    assert res.status_code == 422\n",
+  "s208/test_orders.py": "import pytest\n\n\ndef test_create_order(client, customer):\n    res = client.post(\"/orders\", json={\"productId\": 1, \"qty\": 2}, headers=customer)\n    assert res.status_code == 201\n    assert res.json()[\"qty\"] == 2\n    assert res.json()[\"status\"] == \"접수\"\n\n\ndef test_sold_out_is_400(client, customer):\n    res = client.post(\"/orders\", json={\"productId\": 2}, headers=customer)\n    assert res.status_code == 400\n    assert res.json()[\"detail\"] == \"볼펜 상품은 품절이에요\"\n    assert client.get(\"/orders\", headers=customer).json() == []\n\n\n@pytest.mark.parametrize(\"qty, status\", [(0, 422), (1, 201), (10, 201), (11, 422)])\ndef test_qty_limits(client, customer, qty, status):\n    res = client.post(\"/orders\", json={\"productId\": 1, \"qty\": qty}, headers=customer)\n    assert res.status_code == status\n\n\ndef test_ordered_product_cannot_be_deleted(client, customer, admin):\n    client.post(\"/orders\", json={\"productId\": 1}, headers=customer)\n    res = client.delete(\"/products/1\", headers=admin)\n    assert res.status_code == 400\n",
+  "s208/test_report.py": "import sales\n\n\ndef test_customer_cannot_order_report(client, customer):\n    assert client.post(\"/reports\", headers=customer).status_code == 403\n\n\ndef test_total_sales():\n    assert sales.total_sales(4) == 19800\n",
+  "s208/worker.py": "import jobs\nfrom receipt import send_receipt\nfrom sales import ORDER_COUNTS, total_sales\n\nONE_DAY = 60 * 60 * 24\n\n\ndef run(job):\n    if job[\"kind\"] == \"receipt\":\n        return send_receipt(int(job[\"target\"]))\n    return str([total_sales(count) for count in ORDER_COUNTS])\n\n\ndef work_once():\n    job_id = jobs.store.blmove(jobs.WAITING, jobs.WORKING, 1, \"RIGHT\", \"LEFT\")\n    if job_id is None:\n        return\n    name = f\"job:{job_id}\"\n    jobs.store.hset(name, \"status\", \"하는 중\")\n    try:\n        done = {\"status\": \"끝\", \"result\": run(jobs.find_job(job_id))}\n    except Exception as error:\n        done = {\"status\": \"실패\", \"result\": str(error)}\n    jobs.store.hset(name, mapping=done)\n    jobs.store.expire(name, ONE_DAY)\n    jobs.store.lrem(jobs.WORKING, 1, job_id)\n    print(f\"{job_id}번 작업 {done['status']}: {done['result']}\", flush=True)\n\n\ndef bring_back():\n    while jobs.store.lmove(jobs.WORKING, jobs.WAITING, \"RIGHT\", \"RIGHT\"):\n        print(\"하다 만 작업을 대기 큐에 다시 넣었어요\", flush=True)\n\n\nif __name__ == \"__main__\":\n    bring_back()\n    print(\"작업을 기다려요\", flush=True)\n    try:\n        while True:\n            work_once()\n    except KeyboardInterrupt:\n        pass\n",
+  "mail_server.py": "\"\"\"수업에서 메일 회사 역할을 하는 연습용 서버예요. 코드는 읽지 않아도 돼요.\n\n사용법: uv run mail_server.py       2초 동안 메일을 만들어 보내고, 1초 뒤에 응답해요\n        uv run mail_server.py 8     메일을 보낸 뒤 6초가 더 지나야 응답해요\n메일을 만드는 2초 사이에 연결이 끊기면 보내지 않아요. Idempotency-Key가 같은 요청은 메일을 한 번만 보내요.\n\"\"\"\n\nimport json\nimport sys\nimport time\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nfrom select import select\n\n\ndef show(line):\n    # 줄바꿈까지 한 번에 써서, 메일 여러 통을 함께 처리해도 출력이 섞이지 않아요\n    sys.stdout.write(line + \"\\n\")\n    sys.stdout.flush()\n\n\nseconds = float(sys.argv[1]) if len(sys.argv) > 1 else 3\nsent = set()\n\n\nclass Mail(BaseHTTPRequestHandler):\n    def do_POST(self):\n        text = json.loads(self.rfile.read(int(self.headers[\"Content-Length\"])))[\"text\"]\n        key = self.headers[\"Idempotency-Key\"]\n        if key and key in sent:\n            show(f\"이미 보낸 메일이에요: {text}\")\n        elif select([self.connection], [], [], 2)[0]:\n            show(f\"연결이 끊겨서 보내지 않았어요: {text}\")\n            return\n        else:\n            sent.add(key)\n            show(f\"메일을 보냈어요: {text}\")\n            time.sleep(seconds - 2)\n        self.send_response(200)\n        self.send_header(\"Content-Length\", \"0\")\n        self.end_headers()\n\n    def handle(self):\n        try:\n            super().handle()\n        except ConnectionError:\n            pass\n\n    def log_message(self, *args):\n        pass\n\n\nshow(\"메일 서버를 켰어요. http://127.0.0.1:9100\")\ntry:\n    ThreadingHTTPServer((\"127.0.0.1\", 9100), Mail).serve_forever()\nexcept KeyboardInterrupt:\n    pass\n",
+  "crash.py": "\"\"\"정전이 난 것처럼 프로그램을 강제 종료해요. 코드는 읽지 않아도 돼요.\n\n사용법: uv run crash.py fastapi       쇼핑몰 서버를 종료해요\n        uv run crash.py worker.py     작업자를 종료해요\nCtrl+C로 종료하면 프로그램이 하던 작업을 정리하지만, 이 파일은 바로 종료해요. 이 폴더에서 실행한 프로그램만 찾아요.\n\"\"\"\n\nimport json\nimport os\nimport signal\nimport subprocess\nimport sys\n\nname = sys.argv[1]\nif sys.platform == \"win32\":\n    ask = \"[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,CommandLine | ConvertTo-Json\"\n    out = subprocess.run([\"powershell\", \"-NoProfile\", \"-Command\", ask], capture_output=True).stdout\n    rows = json.loads(out.decode(\"utf-8-sig\", errors=\"replace\"))\n    programs = [(r[\"ProcessId\"], r[\"ParentProcessId\"], r[\"CommandLine\"] or \"\") for r in rows]\nelse:\n    out = subprocess.run([\"ps\", \"-axo\", \"pid=,ppid=,command=\"], capture_output=True, text=True).stdout\n    rows = [line.split(None, 2) for line in out.splitlines()]\n    programs = [(int(r[0]), int(r[1]), r[2]) for r in rows if len(r) == 3]\n\nfound = [pid for pid, _, command in programs if sys.prefix in command and name in command and pid != os.getpid()]\nfor pid in found:\n    found += [child for child, parent, _ in programs if parent == pid and child not in found]\nfor pid in found:\n    try:\n        os.kill(pid, signal.SIGTERM if sys.platform == \"win32\" else signal.SIGKILL)\n    except OSError:\n        pass\nprint(f\"{name}를 갑자기 껐어요\" if found else f\"켜져 있는 {name}를 못 찾았어요\")\n",
+  "o/bg": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom models import Order, OrderIn, OrderPatch\nfrom receipt import send_receipt\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (order.productId,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=400, detail=f\"{order.productId}번 상품은 없어요\")\n    if product[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{product['name']} 상품은 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.productId, user[\"id\"], order.qty, product[\"price\"])).fetchone()\n    tasks.add_task(send_receipt, saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "o/wait": "from fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom models import Order, OrderIn, OrderPatch\nfrom receipt import send_receipt\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn, user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (order.productId,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=400, detail=f\"{order.productId}번 상품은 없어요\")\n    if product[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{product['name']} 상품은 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.productId, user[\"id\"], order.qty, product[\"price\"])).fetchone()\n    conn.commit()\n    send_receipt(saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "o/early": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom models import Order, OrderIn, OrderPatch\nfrom receipt import send_receipt\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn),\n) -> Order:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (order.productId,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=400, detail=f\"{order.productId}번 상품은 없어요\")\n    if product[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{product['name']} 상품은 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.productId, user[\"id\"], order.qty, product[\"price\"])).fetchone()\n    tasks.add_task(send_receipt, saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "o/direct": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (order.productId,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=400, detail=f\"{order.productId}번 상품은 없어요\")\n    if product[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{product['name']} 상품은 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.productId, user[\"id\"], order.qty, product[\"price\"])).fetchone()\n    add_job(\"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "w/first": "import jobs\nfrom receipt import send_receipt\nfrom sales import ORDER_COUNTS, total_sales\n\nONE_DAY = 60 * 60 * 24\n\n\ndef run(job):\n    if job[\"kind\"] == \"receipt\":\n        return send_receipt(int(job[\"target\"]))\n    return str([total_sales(count) for count in ORDER_COUNTS])\n\n\ndef work_once():\n    job_id = jobs.store.blmove(jobs.WAITING, jobs.WORKING, 1, \"RIGHT\", \"LEFT\")\n    if job_id is None:\n        return\n    name = f\"job:{job_id}\"\n    jobs.store.hset(name, \"status\", \"하는 중\")\n    try:\n        done = {\"status\": \"끝\", \"result\": run(jobs.find_job(job_id))}\n    except Exception as error:\n        done = {\"status\": \"실패\", \"result\": str(error)}\n    jobs.store.hset(name, mapping=done)\n    jobs.store.expire(name, ONE_DAY)\n    jobs.store.lrem(jobs.WORKING, 1, job_id)\n    print(f\"{job_id}번 작업 {done['status']}: {done['result']}\", flush=True)\n\n\nif __name__ == \"__main__\":\n    print(\"작업을 기다려요\", flush=True)\n    try:\n        while True:\n            work_once()\n    except KeyboardInterrupt:\n        pass\n",
+  "w/zero": "import jobs\nfrom receipt import send_receipt\nfrom sales import ORDER_COUNTS, total_sales\n\nONE_DAY = 60 * 60 * 24\n\n\ndef run(job):\n    if job[\"kind\"] == \"receipt\":\n        return send_receipt(int(job[\"target\"]))\n    return str([total_sales(count) for count in ORDER_COUNTS])\n\n\ndef work_once():\n    job_id = jobs.store.blmove(jobs.WAITING, jobs.WORKING, 0, \"RIGHT\", \"LEFT\")\n    if job_id is None:\n        return\n    name = f\"job:{job_id}\"\n    jobs.store.hset(name, \"status\", \"하는 중\")\n    try:\n        done = {\"status\": \"끝\", \"result\": run(jobs.find_job(job_id))}\n    except Exception as error:\n        done = {\"status\": \"실패\", \"result\": str(error)}\n    jobs.store.hset(name, mapping=done)\n    jobs.store.expire(name, ONE_DAY)\n    jobs.store.lrem(jobs.WORKING, 1, job_id)\n    print(f\"{job_id}번 작업 {done['status']}: {done['result']}\", flush=True)\n\n\nif __name__ == \"__main__\":\n    print(\"작업을 기다려요\", flush=True)\n    try:\n        while True:\n            work_once()\n    except KeyboardInterrupt:\n        pass\n",
+  "receipt1": "import httpx2\n\nfrom db import connect\nfrom settings import settings\n\nSQL = \"\"\"\nSELECT products.name, orders.qty, orders.unit_price * orders.qty AS total\nFROM orders JOIN products ON products.id = orders.product_id\nWHERE orders.id = %s\n\"\"\"\n\n\ndef send_receipt(order_id):\n    with connect() as conn:\n        order = conn.execute(SQL, (order_id,)).fetchone()\n    text = f\"{order_id}번 주문 {order['name']} {order['qty']}개 {order['total']}원\"\n    res = httpx2.post(\n        settings.mail_url,\n        json={\"text\": text},\n        timeout=10,\n    )\n    res.raise_for_status()\n    return text\n",
+  "versions": {},
+  "m_order": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import PRODUCT_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {PRODUCT_COLS} FROM products WHERE id = %s\"\n    product = conn.execute(sql, (order.productId,)).fetchone()\n    if product is None:\n        raise HTTPException(status_code=400, detail=f\"{order.productId}번 상품은 없어요\")\n    if product[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{product['name']} 상품은 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (product_id, user_id, qty, unit_price) VALUES (%s, %s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.productId, user[\"id\"], order.qty, product[\"price\"])).fetchone()\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "m_try": "import jobs\nfrom receipt import send_receipt\nfrom sales import ORDER_COUNTS, total_sales\n\nONE_DAY = 60 * 60 * 24\n\n\ndef run(job):\n    if job[\"kind\"] == \"receipt\":\n        return send_receipt(int(job[\"target\"]))\n    return str([total_sales(count) for count in ORDER_COUNTS])\n\n\ndef work_once():\n    job_id = jobs.store.blmove(jobs.WAITING, jobs.WORKING, 1, \"RIGHT\", \"LEFT\")\n    if job_id is None:\n        return\n    name = f\"job:{job_id}\"\n    jobs.store.hset(name, \"status\", \"하는 중\")\n    done = {\"status\": \"끝\", \"result\": run(jobs.find_job(job_id))}\n    jobs.store.hset(name, mapping=done)\n    jobs.store.expire(name, ONE_DAY)\n    jobs.store.lrem(jobs.WORKING, 1, job_id)\n    print(f\"{job_id}번 작업 {done['status']}: {done['result']}\", flush=True)\n\n\ndef bring_back():\n    while jobs.store.lmove(jobs.WORKING, jobs.WAITING, \"RIGHT\", \"RIGHT\"):\n        print(\"하다 만 작업을 대기 큐에 다시 넣었어요\", flush=True)\n\n\nif __name__ == \"__main__\":\n    bring_back()\n    print(\"작업을 기다려요\", flush=True)\n    try:\n        while True:\n            work_once()\n    except KeyboardInterrupt:\n        pass\n"
+ },
+ "facts": {
+  "runs": {
+   "old_sales: curl -w '\\n%{time_total}초\\n' localhost:8000/reports/sales -H \"$AUTH\"": [
+    [
+     1.594538
+    ],
+    [
+     1.576834
+    ],
+    [
+     1.6071
+    ]
+   ],
+   "wait: curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"": [
+    [
+     3.138695
+    ],
+    [
+     3.03808
+    ],
+    [
+     3.037378
+    ]
+   ],
+   "bg: curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"": [
+    [
+     0.044238
+    ],
+    [
+     0.020028
+    ],
+    [
+     0.015664
+    ]
+   ],
+   "q_order: curl -w '\\n%{time_total}초\\n' localhost:8000/orders -H \"$AUTH\" --json \"$ORDER\"": [
+    [
+     0.023641
+    ],
+    [
+     0.019603
+    ],
+    [
+     0.020746
+    ]
+   ],
+   "post_report: curl -w '\\n%{time_total}초\\n' -X POST localhost:8000/reports -H \"$AUTH\"": [
+    [
+     0.015487
+    ],
+    [
+     0.015666
+    ],
+    [
+     0.019089
+    ]
+   ]
+  },
+  "times": {},
+  "ctrlc_seconds": 3.7,
+  "zero_seconds": 5.7,
+  "direct_failed": [
+   0,
+   10,
+   [
+    "28번 작업 끝: 36번 주문 스프링노트 2개 9000원"
+   ]
+  ],
+  "rush_bg": [
+   [
+    0.17,
+    0.19,
+    0.19,
+    0.21,
+    0.22,
+    0.22,
+    0.22,
+    0.23,
+    0.24,
+    0.26,
+    0.27,
+    0.27,
+    0.28,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.31,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.37,
+    0.39,
+    0.39,
+    0.4,
+    0.4,
+    0.4,
+    0.41,
+    0.41,
+    0.41,
+    0.42,
+    0.44,
+    0.44,
+    0.48,
+    0.48,
+    0.48,
+    0.49,
+    0.5,
+    0.52,
+    0.52,
+    0.53,
+    0.54,
+    0.58,
+    0.58,
+    0.59,
+    3.23,
+    3.24,
+    3.26,
+    3.27,
+    3.27,
+    3.27,
+    3.29,
+    3.33,
+    3.33,
+    3.38,
+    3.38,
+    3.38,
+    3.4,
+    3.4
+   ],
+   [
+    0.23,
+    0.25,
+    0.25,
+    0.26,
+    0.26,
+    0.27,
+    0.27,
+    0.28,
+    0.33,
+    0.34,
+    0.36,
+    0.36,
+    0.36,
+    0.38,
+    0.38,
+    0.38,
+    0.39,
+    0.42,
+    0.43,
+    0.45,
+    0.45,
+    0.45,
+    0.46,
+    0.46,
+    0.47,
+    0.47,
+    0.48,
+    0.49,
+    0.49,
+    0.49,
+    0.49,
+    0.5,
+    0.51,
+    0.51,
+    0.54,
+    0.54,
+    0.54,
+    0.54,
+    0.55,
+    0.55,
+    0.55,
+    0.56,
+    0.56,
+    0.57,
+    0.59,
+    0.6,
+    0.64,
+    0.73,
+    0.73,
+    3.31,
+    3.31,
+    3.32,
+    3.33,
+    3.41,
+    3.42,
+    3.42,
+    3.44,
+    3.46,
+    3.47,
+    3.51
+   ],
+   [
+    0.22,
+    0.22,
+    0.25,
+    0.26,
+    0.27,
+    0.27,
+    0.28,
+    0.28,
+    0.28,
+    0.28,
+    0.29,
+    0.3,
+    0.36,
+    0.37,
+    0.37,
+    0.37,
+    0.37,
+    0.37,
+    0.37,
+    0.4,
+    0.42,
+    0.44,
+    0.44,
+    0.46,
+    0.46,
+    0.47,
+    0.47,
+    0.48,
+    0.48,
+    0.49,
+    0.49,
+    0.49,
+    0.51,
+    0.52,
+    0.52,
+    0.53,
+    0.57,
+    0.58,
+    0.58,
+    0.66,
+    0.67,
+    0.68,
+    0.68,
+    0.71,
+    0.72,
+    0.72,
+    0.72,
+    3.6,
+    3.61,
+    3.61,
+    3.62,
+    3.63,
+    3.64,
+    3.65,
+    3.69,
+    3.7,
+    3.71,
+    3.72,
+    3.73,
+    3.75
+   ]
+  ],
+  "rush_queue": [
+   [
+    0.13,
+    0.16,
+    0.16,
+    0.19,
+    0.2,
+    0.2,
+    0.22,
+    0.22,
+    0.22,
+    0.22,
+    0.22,
+    0.23,
+    0.23,
+    0.23,
+    0.24,
+    0.24,
+    0.24,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.31,
+    0.31,
+    0.31,
+    0.32,
+    0.33,
+    0.33,
+    0.34,
+    0.35,
+    0.37,
+    0.37,
+    0.37,
+    0.37,
+    0.37,
+    0.38,
+    0.38,
+    0.38,
+    0.38,
+    0.39,
+    0.39,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.41,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.43,
+    0.44,
+    0.44,
+    0.44,
+    0.44,
+    0.45
+   ],
+   [
+    0.22,
+    0.24,
+    0.25,
+    0.25,
+    0.25,
+    0.26,
+    0.26,
+    0.26,
+    0.26,
+    0.27,
+    0.27,
+    0.27,
+    0.28,
+    0.29,
+    0.29,
+    0.29,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.31,
+    0.31,
+    0.33,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.34,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.36,
+    0.38,
+    0.38,
+    0.39,
+    0.41,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.43,
+    0.43,
+    0.44,
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.45,
+    0.46,
+    0.46,
+    0.47,
+    0.47,
+    0.47,
+    0.47,
+    0.47
+   ],
+   [
+    0.19,
+    0.21,
+    0.22,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.26,
+    0.26,
+    0.27,
+    0.27,
+    0.28,
+    0.28,
+    0.29,
+    0.3,
+    0.3,
+    0.34,
+    0.37,
+    0.37,
+    0.37,
+    0.37,
+    0.38,
+    0.38,
+    0.39,
+    0.4,
+    0.4,
+    0.43,
+    0.43,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.46,
+    0.47,
+    0.47,
+    0.47,
+    0.47,
+    0.48,
+    0.48,
+    0.48,
+    0.48,
+    0.5,
+    0.5,
+    0.51,
+    0.51,
+    0.51,
+    0.52,
+    0.52,
+    0.52,
+    0.52,
+    0.53,
+    0.53,
+    0.53,
+    0.54,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55
+   ]
+  ]
+ }
+}

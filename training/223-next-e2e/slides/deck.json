@@ -1,0 +1,87 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T04:00:00Z"
+  },
+  "lists": "js",
+  "title": "E2E 테스트",
+  "order": [
+    "cover",
+    "toc",
+    "broke",
+    "green",
+    "twofiles",
+    "big",
+    "install",
+    "config",
+    "first",
+    "run",
+    "timeline",
+    "path1",
+    "path2",
+    "strict",
+    "hiddenpage",
+    "visible",
+    "second",
+    "mine",
+    "reset",
+    "parallel",
+    "empty",
+    "owner",
+    "notice",
+    "server",
+    "caught",
+    "trace",
+    "faults",
+    "howmany",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "빌드는 되는데",
+      "start": "broke"
+    },
+    "p2": {
+      "description": "브라우저를 여는 테스트",
+      "start": "install"
+    },
+    "p3": {
+      "description": "손님 한 명의 길",
+      "start": "path1"
+    },
+    "p4": {
+      "description": "테스트끼리 안 섞이게",
+      "start": "second"
+    },
+    "p5": {
+      "description": "손님이 가는 다른 길",
+      "start": "empty"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "caught"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

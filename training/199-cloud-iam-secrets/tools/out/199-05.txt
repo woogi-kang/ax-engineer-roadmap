@@ -1,0 +1,8 @@
+$ aws s3 rm s3://club-files/2027-form.csv
+delete failed: s3://club-files/2027-form.csv An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied
+$ aws s3 ls s3://club-private
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied
+$ aws iam list-users
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListUsers operation: User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: iam:ListUsers

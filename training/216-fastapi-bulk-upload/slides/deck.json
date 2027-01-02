@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T08:00:00Z"
+  },
+  "lists": "js",
+  "title": "여러 장을 나눠 처리하기",
+  "order": [
+    "cover",
+    "toc",
+    "list",
+    "toobig",
+    "onebad",
+    "each",
+    "choose",
+    "wait",
+    "three",
+    "threads",
+    "sendall",
+    "lanes",
+    "howmany",
+    "page",
+    "retry",
+    "handoff",
+    "status",
+    "accept",
+    "shrink",
+    "workline",
+    "workers",
+    "shared",
+    "own",
+    "twice",
+    "sum",
+    "docs",
+    "direct",
+    "caps",
+    "tests",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "한 요청에 여러 장 보내기",
+      "start": "list"
+    },
+    "p2": {
+      "description": "시간이 오래 걸리는 부분 찾기",
+      "start": "wait"
+    },
+    "p3": {
+      "description": "브라우저에서 네 장씩 보내기",
+      "start": "sendall"
+    },
+    "p4": {
+      "description": "크기 줄이기를 작업자에게 맡기기",
+      "start": "handoff"
+    },
+    "p5": {
+      "description": "작업자 여러 개 실행하기",
+      "start": "workers"
+    },
+    "p6": {
+      "description": "다른 기능에 적용하기",
+      "start": "sum"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

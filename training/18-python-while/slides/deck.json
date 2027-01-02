@@ -65,11 +65,11 @@
       "start": "b-break"
     },
     "p5": {
-      "description": "쌓기와 겹친 반복",
+      "description": "합계와 중첩 반복",
       "start": "a-sum"
     },
     "p6": {
-      "description": "함정과 실습",
+      "description": "자주 하는 실수와 실습",
       "start": "t-remove"
     },
     "trouble": {

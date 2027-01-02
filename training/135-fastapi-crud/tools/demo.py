@@ -1,9 +1,9 @@
-"""Runs every request of deck 135 (FastAPI 7강, 메뉴 CRUD와 REST) for real and saves tools/out/res.json.
+"""Runs every request of deck 135 (FastAPI 7강, 상품 CRUD와 REST) for real and saves tools/out/res.json.
 
-- The project is made the way 3강 made it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`, in a scratch
+- The project is made the way 3강 made it: `uv init --no-package shop-api`, `uv add "fastapi[standard]"`, in a scratch
   folder (WORK). Outputs show that folder as /Users/haneul (the home path every deck shows).
-- main.py starts as ../start/main.py (cafe-api tag s134) and ends as code/end.py (tag s135). The steps in between
-  (len(menus) + 1, prints, a 204 that tries to return a body) are made from end.py below and checked with asserts.
+- main.py starts as ../start/main.py (shop-api tag s134) and ends as code/end.py (tag s135). The steps in between
+  (len(products) + 1, prints, a 204 that tries to return a body) are made from end.py below and checked with asserts.
 - The server is `uv run fastapi dev` (auto reload on). A scene writes main.py the way saving in VS Code does, and the
   server log shows the reload. Ctrl+C is SIGINT to the server's process group, like a terminal does.
 - Port 8000 is shared with other jobs: run this whole script inside `flock /tmp/cafe-8000.lock`.
@@ -13,7 +13,7 @@ import fcntl, json, os, pty, re, shutil, signal, socket, struct, subprocess, ter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get("WORK", "/tmp/l135demo")
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOWN = "/Users/haneul"
 UV = os.environ.get("UV", "/usr/local/bin/uv")
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color", "COLUMNS": "100"}
@@ -31,30 +31,30 @@ def cut(src, start, end_marker):
     return src[:i] + src[j:]
 
 
-NEXT_DEF = "def next_menu_id() -> int:\n"
-# 3~5파트: the menu number comes from len(menus) + 1, like the orders of 5강
-LENID = cut(END, NEXT_DEF, '@app.get("/")\n').replace("new[\"id\"] = next_menu_id()", "new[\"id\"] = len(menus) + 1")
-STAGE_PUT = cut(LENID, '@app.delete("/menus/{menu_id}", status_code=204)\n', '@app.get("/orders")\n')
-STAGE_POST = cut(STAGE_PUT, '@app.put("/menus/{menu_id}")\n', '@app.get("/orders")\n')
-assert "next_menu_id" not in LENID and "len(menus) + 1" in LENID
+NEXT_DEF = "def next_product_id() -> int:\n"
+# 3~5파트: the product number comes from len(products) + 1, like the orders of 5강
+LENID = cut(END, NEXT_DEF, '@app.get("/")\n').replace("new[\"id\"] = next_product_id()", "new[\"id\"] = len(products) + 1")
+STAGE_PUT = cut(LENID, '@app.delete("/products/{product_id}", status_code=204)\n', '@app.get("/orders")\n')
+STAGE_POST = cut(STAGE_PUT, '@app.put("/products/{product_id}")\n', '@app.get("/orders")\n')
+assert "next_product_id" not in LENID and "len(products) + 1" in LENID
 assert "@app.put" in STAGE_PUT and "@app.delete" not in STAGE_PUT
-assert "@app.put" not in STAGE_POST and "class MenuIn" in STAGE_POST
+assert "@app.put" not in STAGE_POST and "class ProductIn" in STAGE_POST
 # 3파트: print what the route gets
 PEEK = STAGE_POST.replace(
-    '    new = body.model_dump()\n    new["id"] = len(menus) + 1\n',
-    '    print("body:", body)\n    new = body.model_dump()\n    print("dict:", new)\n    new["id"] = len(menus) + 1\n    print("id 붙인 뒤:", new)\n')
+    '    new = body.model_dump()\n    new["id"] = len(products) + 1\n',
+    '    print("body:", body)\n    new = body.model_dump()\n    print("dict:", new)\n    new["id"] = len(products) + 1\n    print("id 붙인 뒤:", new)\n')
 NODUMP = STAGE_POST.replace("    new = body.model_dump()\n", "    new = body\n")
 assert PEEK != STAGE_POST and NODUMP != STAGE_POST
-# 1파트: the owner's three wishes, done by hand in main.py
-WHY_EDIT = START.replace('    {"id": 2, "name": "라떼", "price": 5000, "soldOut": True},\n',
-                         '    {"id": 2, "name": "라떼", "price": 5000, "soldOut": False},\n') \
-    .replace('    {"id": 4, "name": "녹차", "price": 4800, "soldOut": False},\n',
-             '    {"id": 5, "name": "유자차", "price": 5200, "soldOut": False},\n')
-assert WHY_EDIT.count("유자차") == 1 and "녹차" not in WHY_EDIT
+# 1파트: the admin's three wishes, done by hand in main.py
+WHY_EDIT = START.replace('    {"id": 2, "name": "볼펜", "price": 5000, "soldOut": True},\n',
+                         '    {"id": 2, "name": "볼펜", "price": 5000, "soldOut": False},\n') \
+    .replace('    {"id": 4, "name": "가위", "price": 4800, "soldOut": False},\n',
+             '    {"id": 5, "name": "지우개", "price": 5200, "soldOut": False},\n')
+assert WHY_EDIT.count("지우개") == 1 and "가위" not in WHY_EDIT
 # 6파트: a 204 route that tries to send a body back
-E204A = END.replace("    menus.remove(menu)\n", '    menus.remove(menu)\n    return {"message": f"{menu_id}번 메뉴를 내렸어요"}\n')
-E204B = END.replace("def delete_menu(menu_id: int):", "def delete_menu(menu_id: int) -> Menu:") \
-    .replace("    menus.remove(menu)\n", "    menus.remove(menu)\n    return menu\n")
+E204A = END.replace("    products.remove(product)\n", '    products.remove(product)\n    return {"message": f"{product_id}번 상품을 내렸어요"}\n')
+E204B = END.replace("def delete_product(product_id: int):", "def delete_product(product_id: int) -> Product:") \
+    .replace("    products.remove(product)\n", "    products.remove(product)\n    return product\n")
 assert E204A != END and E204B != END
 RES["code"] = {"start": START, "end": END, "lenid": LENID, "stage_put": STAGE_PUT, "stage_post": STAGE_POST, "peek": PEEK,
                "nodump": NODUMP, "why_edit": WHY_EDIT, "e204a": E204A, "e204b": E204B}
@@ -163,9 +163,9 @@ def req(srv, cmd):
 
 
 J = lambda d: "-H \"Content-Type: application/json\" -d '" + d + "'"
-YUJA = '{"name": "유자차", "price": 5200}'
-JAMONG = '{"name": "자몽에이드", "price": 5500}'
-LATTE = '{"name": "라떼", "price": 5000, "soldOut": false}'
+ERASER = '{"name": "지우개", "price": 5200}'
+JAMONG = '{"name": "마스킹테이프", "price": 5500}'
+PEN = '{"name": "볼펜", "price": 5000, "soldOut": false}'
 
 
 def scene(name, code, steps):
@@ -189,7 +189,7 @@ def scene(name, code, steps):
 def main():
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(WORK)
-    init = subprocess.run([UV, "init", "--no-package", "cafe-api"], cwd=WORK, env=ENV, capture_output=True, text=True)
+    init = subprocess.run([UV, "init", "--no-package", "shop-api"], cwd=WORK, env=ENV, capture_output=True, text=True)
     add = subprocess.run([UV, "add", "fastapi[standard]"], cwd=PROJ, env=ENV, capture_output=True, text=True)
     assert add.returncode == 0, add.stderr
     pv = lambda pkg: subprocess.run([UV, "run", "python", "-c", f"import importlib.metadata as m; print(m.version('{pkg}'))"],
@@ -199,51 +199,51 @@ def main():
                        "curl": sh("curl --version").splitlines()[0]}
     print(RES["versions"])
 
-    # 1파트: the owner wants three changes; done by editing main.py and saving
+    # 1파트: the admin wants three changes; done by editing main.py and saving
     scene("why", START, [
-        "curl localhost:8000/menus",
-        ("save", WHY_EDIT, "메뉴 리스트를 손으로 고쳐서 저장"),
-        "curl localhost:8000/menus",
+        "curl localhost:8000/products",
+        ("save", WHY_EDIT, "상품 리스트를 손으로 고쳐서 저장"),
+        "curl localhost:8000/products",
     ])
-    # 3파트: POST with len(menus) + 1, prints in the route, then an id sent by the client
+    # 3파트: POST with len(products) + 1, prints in the route, then an id sent by the client
     scene("peek", PEEK, [
-        "curl -i -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X POST localhost:8000/menus " + J('{"id": 99, "name": "자몽에이드", "price": 5500}'),
-        "curl localhost:8000/menus",
+        "curl -i -X POST localhost:8000/products " + J(ERASER),
+        "curl -X POST localhost:8000/products " + J('{"id": 99, "name": "마스킹테이프", "price": 5500}'),
+        "curl localhost:8000/products",
     ])
     scene("post", STAGE_POST, [
-        "curl -i -X POST localhost:8000/menus " + J(YUJA),
-        "curl localhost:8000/menus",
-        "curl localhost:8000/menus/5",
+        "curl -i -X POST localhost:8000/products " + J(ERASER),
+        "curl localhost:8000/products",
+        "curl localhost:8000/products/5",
     ])
     scene("nodump", NODUMP, [
-        "curl -i -X POST localhost:8000/menus " + J(YUJA),
+        "curl -i -X POST localhost:8000/products " + J(ERASER),
     ])
     # 4파트: PUT
     scene("put", STAGE_PUT, [
-        "curl localhost:8000/menus/2",
-        "curl -i -X PUT localhost:8000/menus/2 " + J(LATTE),
-        "curl localhost:8000/menus/2",
-        "curl -i -X PUT localhost:8000/menus/2 " + J('{"soldOut": false}'),
-        "curl -i -X PATCH localhost:8000/menus/2 " + J('{"soldOut": false}'),
+        "curl localhost:8000/products/2",
+        "curl -i -X PUT localhost:8000/products/2 " + J(PEN),
+        "curl localhost:8000/products/2",
+        "curl -i -X PUT localhost:8000/products/2 " + J('{"soldOut": false}'),
+        "curl -i -X PATCH localhost:8000/products/2 " + J('{"soldOut": false}'),
     ])
-    # 5파트: DELETE, then the number clash of len(menus) + 1, then next_menu_id
+    # 5파트: DELETE, then the number clash of len(products) + 1, then next_product_id
     scene("delete", LENID, [
-        "curl -i -X DELETE localhost:8000/menus/4",
-        "curl -i -X DELETE localhost:8000/menus/4",
-        "curl localhost:8000/menus",
+        "curl -i -X DELETE localhost:8000/products/4",
+        "curl -i -X DELETE localhost:8000/products/4",
+        "curl localhost:8000/products",
     ])
     scene("dup", LENID, [
-        "curl -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X DELETE localhost:8000/menus/4",
-        "curl -X POST localhost:8000/menus " + J(JAMONG),
-        "curl localhost:8000/menus",
-        "curl localhost:8000/menus/5",
-        ("save", END, "next_menu_id로 고쳐서 저장"),
-        "curl -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X DELETE localhost:8000/menus/4",
-        "curl -X POST localhost:8000/menus " + J(JAMONG),
-        "curl localhost:8000/menus",
+        "curl -X POST localhost:8000/products " + J(ERASER),
+        "curl -X DELETE localhost:8000/products/4",
+        "curl -X POST localhost:8000/products " + J(JAMONG),
+        "curl localhost:8000/products",
+        "curl localhost:8000/products/5",
+        ("save", END, "next_product_id로 고쳐서 저장"),
+        "curl -X POST localhost:8000/products " + J(ERASER),
+        "curl -X DELETE localhost:8000/products/4",
+        "curl -X POST localhost:8000/products " + J(JAMONG),
+        "curl localhost:8000/products",
     ])
     # /docs: the address table FastAPI keeps
     srv = Server(END)
@@ -251,36 +251,36 @@ def main():
     srv.stop()
     # 6파트: errors and traps
     scene("errors", END, [
-        "curl -i -X POST localhost:8000/menus " + J('{"name": "유자차", "price": 0}'),
-        "curl -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X POST localhost:8000/menus " + J(YUJA),
-        "curl localhost:8000/menus",
-        "curl -i -X PUT localhost:8000/menus/9 " + J(LATTE),
-        "curl -i -X DELETE localhost:8000/menus/9",
-        "curl -i -X DELETE localhost:8000/menus",
-        "curl -i localhost:8000/menus/4",
+        "curl -i -X POST localhost:8000/products " + J('{"name": "지우개", "price": 0}'),
+        "curl -X POST localhost:8000/products " + J(ERASER),
+        "curl -X POST localhost:8000/products " + J(ERASER),
+        "curl localhost:8000/products",
+        "curl -i -X PUT localhost:8000/products/9 " + J(PEN),
+        "curl -i -X DELETE localhost:8000/products/9",
+        "curl -i -X DELETE localhost:8000/products",
+        "curl -i localhost:8000/products/4",
     ])
     scene("e204", END, [
         ("save", E204A, "return으로 안내 글을 돌려주게 고쳐서 저장"),
-        "curl -i -X DELETE localhost:8000/menus/4",
-        "curl localhost:8000/menus",
-        ("save", E204B, "-> Menu를 붙이고 return menu로 고쳐서 저장", "AssertionError"),
+        "curl -i -X DELETE localhost:8000/products/4",
+        "curl localhost:8000/products",
+        ("save", E204B, "-> Product를 붙이고 return product로 고쳐서 저장", "AssertionError"),
         ("save", END, "되돌려 저장"),
     ])
-    # 7파트: the owner's day, then the server restarts
+    # 7파트: the admin's day, then the server restarts
     scene("admin", END, [
-        "curl -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X PUT localhost:8000/menus/2 " + J(LATTE),
-        "curl -i -X DELETE localhost:8000/menus/4",
-        "curl localhost:8000/menus",
-        "curl -X POST localhost:8000/orders " + J('{"menuId": 2, "qty": 1}'),
-        "curl -X POST localhost:8000/orders " + J('{"menuId": 4, "qty": 1}'),
+        "curl -X POST localhost:8000/products " + J(ERASER),
+        "curl -X PUT localhost:8000/products/2 " + J(PEN),
+        "curl -i -X DELETE localhost:8000/products/4",
+        "curl localhost:8000/products",
+        "curl -X POST localhost:8000/orders " + J('{"productId": 2, "qty": 1}'),
+        "curl -X POST localhost:8000/orders " + J('{"productId": 4, "qty": 1}'),
         ("save", END, "main.py를 다시 저장"),
-        "curl localhost:8000/menus",
-        "curl -X POST localhost:8000/menus " + J(YUJA),
-        "curl -X PUT localhost:8000/menus/2 " + J(LATTE),
+        "curl localhost:8000/products",
+        "curl -X POST localhost:8000/products " + J(ERASER),
+        "curl -X PUT localhost:8000/products/2 " + J(PEN),
         ("restart",),
-        "curl localhost:8000/menus",
+        "curl localhost:8000/products",
     ])
 
     json.dump(RES, open(os.path.join(HERE, "out", "res.json"), "w"), ensure_ascii=False, indent=1)

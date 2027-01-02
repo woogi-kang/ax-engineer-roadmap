@@ -1,0 +1,11 @@
+$ curl -i -w '\n%{time_total}초\n' localhost:8000/products/1
+HTTP/1.1 500 Internal Server Error
+date: Wed, 30 Dec 2026 05:41:30 GMT
+server: uvicorn
+content-length: 71
+content-type: application/json
+x-request-id: d19f32b1
+vary: Origin
+
+{"detail":"잠시 뒤에 다시 해 주세요. 문의 번호 d19f32b1"}
+5.022126초

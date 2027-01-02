@@ -1,0 +1,42 @@
+import jobs
+from receipt import send_receipt
+from sales import ORDER_COUNTS, total_sales
+
+ONE_DAY = 60 * 60 * 24
+
+
+def run(job):
+    if job["kind"] == "receipt":
+        return send_receipt(int(job["target"]))
+    return str([total_sales(count) for count in ORDER_COUNTS])
+
+
+def work_once():
+    job_id = jobs.store.blmove(jobs.WAITING, jobs.WORKING, 1, "RIGHT", "LEFT")
+    if job_id is None:
+        return
+    name = f"job:{job_id}"
+    jobs.store.hset(name, "status", "하는 중")
+    try:
+        done = {"status": "끝", "result": run(jobs.find_job(job_id))}
+    except Exception as error:
+        done = {"status": "실패", "result": str(error)}
+    jobs.store.hset(name, mapping=done)
+    jobs.store.expire(name, ONE_DAY)
+    jobs.store.lrem(jobs.WORKING, 1, job_id)
+    print(f"{job_id}번 작업 {done['status']}: {done['result']}", flush=True)
+
+
+def bring_back():
+    while jobs.store.lmove(jobs.WORKING, jobs.WAITING, "RIGHT", "RIGHT"):
+        print("하다 만 작업을 대기 큐에 다시 넣었어요", flush=True)
+
+
+if __name__ == "__main__":
+    bring_back()
+    print("작업을 기다려요", flush=True)
+    try:
+        while True:
+            work_once()
+    except KeyboardInterrupt:
+        pass

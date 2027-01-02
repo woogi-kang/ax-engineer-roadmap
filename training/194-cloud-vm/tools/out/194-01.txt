@@ -1,0 +1,4 @@
+$ cat ~/.aws/config
+[profile lab]
+region = ap-northeast-2
+endpoint_url = http://localhost:5055

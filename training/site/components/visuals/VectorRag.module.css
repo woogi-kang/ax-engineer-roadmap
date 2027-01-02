@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -14,20 +14,20 @@
   cursor: pointer;
   background: var(--card);
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
 }
-.buttons button:hover { border-color: var(--ac); }
-.buttons button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.buttons button:hover { border-color: var(--pri); }
+.buttons button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); color: var(--ink); }
 
 .map { display: block; width: 100%; max-width: 560px; height: auto; margin: 18px auto 0; }
-.frame { fill: var(--card); stroke: var(--line2); }
+.frame { fill: var(--card); stroke: var(--line); }
 .linkOk { stroke: var(--ac); stroke-width: 1.5; }
 .linkCut { stroke: var(--err); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.dot circle { fill: var(--line2); }
+.dot circle { fill: var(--line); }
 .dot text { font-size: 11px; fill: var(--mute); }
 .dot[data-state="kept"] circle { fill: var(--ac); }
 .dot[data-state="kept"] text { fill: var(--ink); font-weight: 650; }
@@ -43,12 +43,12 @@
   align-items: baseline;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
-.list li[data-kept="true"] { border-color: var(--ac); background: var(--ac-s); }
+.list li[data-kept="true"] { border-color: var(--pri); background: var(--ac-s); }
 .list li[data-kept="false"] .tag { color: var(--err); }
 .rank { color: var(--sub); font-variant-numeric: tabular-nums; }
 .tag { color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -65,7 +65,7 @@
 .outcome[data-ok="true"] strong { color: var(--ok); }
 .outcome p { margin: 6px 0 0; color: var(--sub); }
 
-.foot { display: block; margin-top: 12px; color: var(--sub); font-size: 13px; }
+.foot { display: block; margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
 
 @media (prefers-reduced-motion: no-preference) {
   .buttons button, .list li { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
@@ -76,5 +76,5 @@
   .dot text, .query text { font-size: 15px; }
   .list li { grid-template-columns: 18px 1fr; }
   .tag { grid-column: 2; white-space: normal; }
-  .outcome { padding: 12px; font-size: 14px; }
+  .outcome { padding: 12px; font-size: var(--fs-sm); }
 }

@@ -47,11 +47,11 @@
 
 ## 핵심 개념
 
-```
-입력칸에 "라"   →  MenuFilter (브라우저)  →  router.replace("/menu?q=라")
-                                                  │ 주소가 바뀌면
-주소 /menu?q=라  →  app/menu/page.tsx (서버)  →  await searchParams  →  filter · sort  →  HTML
-                                                  │ 새로 고침, 새 탭, 친구에게 보낸 주소도 같은 길
+```mermaid
+flowchart TB
+    I["입력칸에 #quot;라#quot;"] --> M["MenuFilter (브라우저)<br/>router.replace(#quot;/menu?q=라#quot;)"] -->|"주소가 바뀌면"| U["주소 /menu?q=라"]:::hot
+    N["새로 고침, 새 탭,<br/>친구에게 보낸 주소"] -->|"같은 길"| U
+    U --> P["app/menu/page.tsx (서버)<br/>await searchParams,<br/>filter, sort"] --> H["HTML"]
 ```
 
 - 상태를 주소에 두면 주소 한 줄이 화면을 다시 만드는 데 필요한 것을 다 들고 있어요. 새로 고침, 새 탭, 친구에게 보내기가 모두 같은 결과를 내요.

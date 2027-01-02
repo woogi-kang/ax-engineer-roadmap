@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimFakeRuling from "@/components/sim/SimFakeRuling";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function FakeRulingSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="그런 판결은 없습니다"
-        lede="가상 기관 온새시의 처분 담당자가 되어 보세요. AI가 쓴 결정문의 판결과 조문을 직접 확인하고, 앞으로 쓸 확인 절차를 정해요." />
+      <SimHead slug="fake-ruling" />
       <SimFakeRuling />
     </div>
   );

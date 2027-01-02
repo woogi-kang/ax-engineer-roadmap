@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/184-model-types/model-types-slides.html) · [PDF 받기](https://axroadmap.com/decks/184-model-types/model-types-slides.pdf) | [LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) | [로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델](../185-decision-models) |
+| [브라우저로 열기](https://axroadmap.com/decks/184-model-types/model-types-slides.html) · [PDF 받기](https://axroadmap.com/decks/184-model-types/model-types-slides.pdf) | [LLM API와 프롬프팅 7강 · 모델 호출이 실패할 때](../232-llm-call-failures) | [로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델](../185-decision-models) |
 
 <!-- /curriculum:top -->
 
@@ -46,9 +46,11 @@
 
 ## 핵심 개념
 
-```
-사진 + 부탁 ──▶ 사진을 받는 모델 ──▶ 정해진 모양의 값 ──▶ 코드로 검산 ─┬─ 같음 ──▶ 저장
-                                                                      └─ 다름 ──▶ 사람이 확인
+```mermaid
+flowchart LR
+    P["사진 + 부탁"] --> M["사진을 받는<br/>모델"] -->|"정해진<br/>모양의 값"| C["코드로 검산"]:::hot
+    C -->|"같음"| S["저장"]
+    C -->|"다름"| H["사람이 확인"]
 ```
 
 - **멀티모달** 모델은 글, 사진, 소리 가운데 둘 이상을 함께 받는 모델이에요.
@@ -309,6 +311,6 @@ node ../tools/export.js slides model-types-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) · [커리큘럼](../README.md) · [다음: 로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델 →](../185-decision-models)
+[← 이전: LLM API와 프롬프팅 7강 · 모델 호출이 실패할 때](../232-llm-call-failures) · [커리큘럼](../README.md) · [다음: 로컬 모델 골라 쓰기 2강 · 고르기만 하는 decision 모델 →](../185-decision-models)
 
 <!-- /curriculum:nav -->

@@ -1,0 +1,18 @@
+<section id="contract" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">1. 들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">앱이 지킬 약속은 세 가지예요</h2>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:229px;width:84px;height:84px;border-radius:50%;background:#1F8A4C;color:#FFFFFF;font-size:45px;font-weight:900;line-height:84px;text-align:center">1</p>
+<p data-build-in="rise order 1" style="position:absolute;left:220px;top:219px;white-space:nowrap;font-size:52px;font-weight:900;line-height:1.35;color:#1D2330">0.0.0.0에서 들어요</p>
+<p data-build-in="rise order 1" style="position:absolute;left:220px;top:301px;font-size:36px;color:#4A5262;white-space:nowrap">127.0.0.1은 컨테이너 안에서만 들려요. 5강의 fastapi run이 해 줘요</p>
+<p data-build-in="fade order 1" style="position:absolute;left:1390px;top:227px;width:434px;text-align:right;font-size:36px;font-weight:900;color:#1F8A4C">5강에서 했어요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:444px;width:84px;height:84px;border-radius:50%;background:#1F8A4C;color:#FFFFFF;font-size:45px;font-weight:900;line-height:84px;text-align:center">2</p>
+<p data-build-in="rise order 2" style="position:absolute;left:220px;top:434px;white-space:nowrap;font-size:52px;font-weight:900;line-height:1.35;color:#1D2330">정해 준 포트로 들어요</p>
+<p data-build-in="rise order 2" style="position:absolute;left:220px;top:516px;font-size:36px;color:#4A5262;white-space:nowrap">Cloud Run은 PORT로 알려 줘요. ECS는 80번이고, 다르면 적어 줘요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1390px;top:442px;width:434px;text-align:right;font-size:36px;font-weight:900;color:#1F8A4C">5강에서 했어요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:659px;width:84px;height:84px;border-radius:50%;background:#A33131;color:#FFFFFF;font-size:45px;font-weight:900;line-height:84px;text-align:center">3</p>
+<p data-build-in="rise order 3" style="position:absolute;left:220px;top:649px;white-space:nowrap;font-size:52px;font-weight:900;line-height:1.35;color:#1D2330">서버 안에 아무것도 남기지 않아요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:220px;top:731px;font-size:36px;color:#4A5262;white-space:nowrap">서버는 언제든 꺼지고, 여러 대로 늘어요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1390px;top:657px;width:434px;text-align:right;font-size:36px;font-weight:900;color:#A33131">오늘 해요</p>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF6FA;border:2px solid #A9D7E6"><p style="flex:none;font-size:24px;font-weight:900;color:#0F7C86;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">클라우드가 서버를 마음대로 켜고 끌 수 있어야 대신 늘려 줄 수 있어요</p></div>
+<aside>대신 맡아 주는 만큼 앱도 약속을 지켜야 해요. 첫째, 0.0.0.0에서 들어야 해요. 127.0.0.1에서 들으면 컨테이너 밖에서는 안 들려요. 둘째, 정해 준 포트로 들어야 해요. Cloud Run은 PORT라는 환경 변수로 번호를 알려 주고, ECS는 80번으로 보내니 다르면 적어 줘요. 이 두 가지는 5강에서 fastapi run과 PORT로 이미 고쳤어요. 오늘 볼 것은 셋째예요. 서버 안에 아무것도 남기지 않아요. 서버는 언제든 꺼지고 여러 대로 늘기 때문이에요. 말로 들으면 당연해 보이는데, 코드에서는 놓치기 쉬워요. 직접 봐요.</aside>
+</section>

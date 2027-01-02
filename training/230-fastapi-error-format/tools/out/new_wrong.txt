@@ -1,0 +1,11 @@
+$ curl -i localhost:8000/token -d "username=haneul" -d "password=wrong-pass"
+HTTP/1.1 401 Unauthorized
+date: Thu, 31 Dec 2026 02:39:49 GMT
+server: uvicorn
+www-authenticate: Bearer
+content-length: 95
+content-type: application/json
+x-request-id: 7739a618
+vary: Origin
+
+{"code":"WRONG_LOGIN","detail":"이름이나 비밀번호가 달라요","requestId":"7739a618"}

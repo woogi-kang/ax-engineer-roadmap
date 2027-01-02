@@ -1,4 +1,4 @@
-"""Runs each scene of scenes.py in a fresh copy of the uv project at ROOT/cafe-orders and saves the outputs.
+"""Runs each scene of scenes.py in a fresh copy of the uv project at ROOT/shop-orders and saves the outputs.
 Usage (from demo.sh): python3 -I run_scenes.py ROOT OUT.json"""
 import json, os, shutil, subprocess, sys
 
@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scenes import SCENES  # noqa: E402
 
 root, out_path = sys.argv[1], sys.argv[2]
-base, proj = os.path.join(root, "base"), os.path.join(root, "cafe-orders")
+base, proj = os.path.join(root, "base"), os.path.join(root, "shop-orders")
 out = {}
 for name, sc in SCENES.items():
     shutil.rmtree(proj, ignore_errors=True)

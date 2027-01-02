@@ -50,7 +50,7 @@
       "start": "cover"
     },
     "p1": {
-      "description": "왜 본문으로 받나요",
+      "description": "본문으로 받는 이유",
       "start": "why"
     },
     "p2": {

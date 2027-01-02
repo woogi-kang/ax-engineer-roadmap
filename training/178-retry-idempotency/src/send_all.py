@@ -8,7 +8,7 @@ DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234
 
 
 def keep(key, order, reason, tries):
-    """끝까지 안 된 주문을 dead_letter 표에 남겨요. 같은 키가 이미 있으면 이유와 횟수만 고쳐요."""
+    """201을 받지 못한 주문을 dead_letter 테이블에 남겨요. 같은 키가 이미 있으면 이유와 횟수만 고쳐요."""
     with psycopg.connect(DSN) as conn:
         conn.execute(
             """
@@ -25,7 +25,7 @@ if __name__ == "__main__":
     with open("orders.json", encoding="utf-8") as f:
         orders = json.load(f)
     for row in orders:
-        order = {"menuId": row["menuId"], "qty": row["qty"]}
+        order = {"productId": row["productId"], "qty": row["qty"]}
         print(row["key"], order)
         status, text, tries = send(row["key"], order)
         if status != 201:

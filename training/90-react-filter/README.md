@@ -47,12 +47,13 @@
 
 ## 핵심 개념
 
-```
-menus (원본 8개, 고치지 않아요)
-  └─ filter ← keyword, category, hideSold (state)
-       └─ shown (그릴 때마다 계산)
-            ├─ shown.length  → 개수
-            └─ shown.map     → MenuCard
+```mermaid
+flowchart LR
+    M["menus<br/>원본 8개,<br/>고치지 않아요"] --> F["filter"]:::hot
+    K["state<br/>keyword, category,<br/>hideSold"] --> F
+    F --> S["shown<br/>그릴 때마다 계산"]
+    S -->|"shown.length"| N["개수"]
+    S -->|"shown.map"| C["MenuCard"]
 ```
 
 - 원본 목록은 하나만 두고, 보여 줄 때 `filter`로 걸러요. 복사본을 만들면 한 곳만 고쳤을 때 어긋나요.

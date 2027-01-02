@@ -1,0 +1,2 @@
+{"step":"login","asked":["POST /token","GET /orders"],"state":"주문 20건","lines":20,"last":"1번 · 스프링노트 1개 · 접수","more":true}
+{"step":"more","asked":["GET /orders?before=1"],"state":"더 볼 주문이 없어요","lines":20,"last":"1번 · 스프링노트 1개 · 접수","more":false}

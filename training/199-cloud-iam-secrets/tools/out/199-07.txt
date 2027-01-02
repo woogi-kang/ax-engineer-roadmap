@@ -1,0 +1,4 @@
+$ aws secretsmanager get-secret-value --secret-id club/db-password
+
+aws: [ERROR]: An error occurred (403) when calling the GetSecretValue operation: <?xml version="1.0" encoding="utf-8"?>
+<ErrorResponse><Errors><Error><Code>AccessDenied</Code><Message>User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: secretsmanager:GetSecretValue</Message><Type>Sender</Type></Error></Errors></ErrorResponse>

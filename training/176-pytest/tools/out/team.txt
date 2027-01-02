@@ -1,33 +1,33 @@
 $ uv run pytest -q
 ......FF.                                                                [100%]
 =================================== FAILURES ===================================
-__________________________ test_same_menu_is_added_up __________________________
+________________________ test_same_product_is_added_up _________________________
 
-    def test_same_menu_is_added_up():
-        orders = [("라떼", 5000, 1), ("모카", 5500, 1), ("라떼", 5000, 2)]
->       assert sales_by_menu(orders) == {"라떼": 15000, "모카": 5500}
-E       AssertionError: assert {'라떼': 10000, '모카': 5500} == {'라떼': 15000, '모카': 5500}
+    def test_same_product_is_added_up():
+        orders = [("볼펜", 5000, 1), ("필통", 5500, 1), ("볼펜", 5000, 2)]
+>       assert sales_by_product(orders) == {"볼펜": 15000, "필통": 5500}
+E       AssertionError: assert {'볼펜': 10000, '필통': 5500} == {'볼펜': 15000, '필통': 5500}
 E         
 E         Omitting 1 identical items, use -vv to show
 E         Differing items:
-E         {'라떼': 10000} != {'라떼': 15000}
+E         {'볼펜': 10000} != {'볼펜': 15000}
 E         Use -v to get more diff
 
 test_report.py:6: AssertionError
 ____________________________ test_same_amount_stays ____________________________
 
     def test_same_amount_stays():
->       assert at_least({"라떼": 5000, "모카": 5500}, 5500) == {"모카": 5500}
-E       AssertionError: assert {} == {'모카': 5500}
+>       assert at_least({"볼펜": 5000, "필통": 5500}, 5500) == {"필통": 5500}
+E       AssertionError: assert {} == {'필통': 5500}
 E         
 E         Right contains 1 more item:
-E         {'모카': 5500}
+E         {'필통': 5500}
 E         Use -v to get more diff
 
 test_report.py:10: AssertionError
 =========================== short test summary info ============================
-FAILED test_report.py::test_same_menu_is_added_up - AssertionError: assert {'라떼': 10000, '모카': 5500} == {'라떼': 15000, '모...
-FAILED test_report.py::test_same_amount_stays - AssertionError: assert {} == {'모카': 5500}
+FAILED test_report.py::test_same_product_is_added_up - AssertionError: assert {'볼펜': 10000, '필통': 5500} == {'볼펜': 15000, '필...
+FAILED test_report.py::test_same_amount_stays - AssertionError: assert {} == {'필통': 5500}
 2 failed, 7 passed in 0.01s
 $ echo $?
 1

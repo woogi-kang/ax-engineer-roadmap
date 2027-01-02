@@ -1,0 +1,196 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "225-fastapi-load-test/tools/practice.py. 터미널 셀은 tools/demo.py를 Linux에서 실행한 출력이에요. 파이썬 셀 두 개는 이 실습에 맞게 줄여 쓴 코드예요.",
+ "cells": [
+  {
+   "id": "loadpy",
+   "page": 5,
+   "part": "낮 12시에만 느린 상품 목록",
+   "title": "상품 목록 하나만 쉬지 않고 요청하기",
+   "steps": [
+    {
+     "cmd": "uv run load.py 50 1500 /products",
+     "out": [
+      "받은 응답    200 1500번",
+      "걸린 시간    2.2초, 1초에 678번",
+      "가운데 고객  72ms",
+      "느린 5%      79ms부터"
+     ],
+     "cwd": "~/shop-api",
+     "note": "모두 200이고 빨라요. 로그인하는 고객이 없어서 상품 목록이 느려지지 않아요."
+    }
+   ]
+  },
+  {
+   "id": "env",
+   "page": 7,
+   "part": "고객의 행동을 코드로 적기",
+   "title": "테스트용 설정 파일 만들기",
+   "steps": [
+    {
+     "cmd": "sed 's/shop_demo/shop_e2e/; /REDIS_URL/d' .env > .env.load\necho 'REDIS_URL=redis://localhost:6379/2' >> .env.load",
+     "out": [],
+     "cwd": "~/shop-api",
+     "note": ".env에서 데이터베이스 이름과 Redis 번호만 바꾼 파일이에요."
+    },
+    {
+     "cmd": "sed 's/password=.*\"/password=…\"/' .env.load | grep -v SECRET",
+     "out": [
+      "DSN=\"host=localhost port=5432 dbname=shop_e2e user=postgres password=…\"",
+      "ALLOW_ORIGIN=http://localhost:5173",
+      "REDIS_URL=redis://localhost:6379/2"
+     ],
+     "cwd": "~/shop-api",
+     "note": "만든 파일을 비밀번호만 가리고 출력했어요."
+    }
+   ]
+  },
+  {
+   "id": "alone",
+   "page": 18,
+   "part": "상품 목록이 느려지는 원인 고치기",
+   "title": "아무도 없을 때 응답 시간 재기",
+   "steps": [
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초\\n\" localhost:8000/products",
+     "out": [
+      "0.001846초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "상품 목록이에요."
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w \"%{time_total}초\\n\" localhost:8000/token -d \"username=haneul\" -d \"password=shop-pass-1\"",
+     "out": [
+      "0.042769초"
+     ],
+     "cwd": "~/shop-api",
+     "note": "로그인이에요. 비밀번호를 해시하느라 상품 목록보다 오래 걸려요."
+    }
+   ]
+  },
+  {
+   "id": "p95",
+   "page": 15,
+   "part": "결과 읽고 통과 기준 정하기",
+   "title": "느린 5% 직접 구하기",
+   "kind": "python",
+   "code": "# 고객 20명이 상품 목록을 기다린 시간 (ms)\ntimes = [3, 4, 2, 3, 900, 3, 5, 2, 3, 4, 3, 1400, 2, 3, 3, 4, 2, 3, 5, 3]\n\n\ndef percentile(times, percent):\n    ordered = times\n    return ordered[len(ordered) * percent // 100 - 1]\n\n\nprint(\"평균\", sum(times) // len(times))\nprint(\"50%\", percentile(times, 50))\nprint(\"95%\", percentile(times, 95))\n",
+   "expect": [
+    "평균 117",
+    "50% 3",
+    "95% 900"
+   ],
+   "diff": "값을 정렬하지 않고 19번째를 골라서 `95%`가 5로 나와요. `ordered`를 빠른 순서로 정렬해서 고쳐요."
+  },
+  {
+   "id": "before",
+   "page": 17,
+   "part": "결과 읽고 통과 기준 정하기",
+   "title": "고객 50명을 한꺼번에 보내기",
+   "steps": [
+    {
+     "cmd": "uv run locust --headless -u 50 -r 50 -t 15s --only-summary",
+     "out": [
+      "상품 목록 느린 5% 1000ms, 실패 0.0%",
+      "Type  Name        # reqs  # fails     Med",
+      "GET   /products      182        0       3",
+      "POST  /token          50        0    2000",
+      "",
+      "Type  Name           50%     90%     95%    100%",
+      "GET   /products        3     370    1000    1600",
+      "POST  /token        2000    2100    2100    2189"
+     ],
+     "cwd": "~/shop-api",
+     "note": "고치기 전이에요. 상품 목록 줄에서 50% 열과 95% 열을 비교해 봐요. Locust가 줄 앞에 붙이는 시각과 컴퓨터 이름, 표의 일부 열은 뺐어요."
+    },
+    {
+     "cmd": "echo $?",
+     "out": [
+      "1"
+     ],
+     "cwd": "~/shop-api",
+     "note": "0이면 기준을 통과한 것이고, 1이면 기준을 넘었거나 실패한 요청이 있는 거예요."
+    }
+   ]
+  },
+  {
+   "id": "turns",
+   "page": 21,
+   "part": "상품 목록이 느려지는 원인 고치기",
+   "title": "로그인이 쓰는 자리 제한하기",
+   "kind": "python",
+   "code": "TURNS = 10  # 연결을 쓸 수 있는 자리 수\nLOGIN_MS = 45  # 로그인 하나가 비밀번호를 해시하는 시간\n\n\ndef product_wait(logins):\n    holding = min(logins, TURNS)  # 로그인이 차지한 자리\n    if holding < TURNS:\n        return 0  # 빈자리가 있으면 바로 실행돼요\n    return logins // TURNS * LOGIN_MS  # 앞의 로그인이 모두 끝날 때까지 기다려요\n\n\nfor logins in (1, 50, 200):\n    print(f\"로그인 {logins}명일 때 상품 목록이 기다리는 시간 {product_wait(logins)}ms\")\n",
+   "expect": [
+    "로그인 1명일 때 상품 목록이 기다리는 시간 0ms",
+    "로그인 50명일 때 상품 목록이 기다리는 시간 0ms",
+    "로그인 200명일 때 상품 목록이 기다리는 시간 0ms"
+   ],
+   "diff": "로그인이 연결 자리 10개를 모두 차지해서 상품 목록이 기다려요. `LOGIN_TURNS = 2`를 만들고, `holding`이 그보다 커지지 않게 `min`에 넣어요. 원리만 보려고 간단하게 만든 계산이라 실제 시간과는 달라요."
+  },
+  {
+   "id": "after",
+   "page": 23,
+   "part": "상품 목록이 느려지는 원인 고치기",
+   "title": "고친 뒤 같은 조건으로 보내기",
+   "steps": [
+    {
+     "cmd": "uv run locust --headless -u 50 -r 50 -t 15s --only-summary",
+     "out": [
+      "상품 목록 느린 5% 6ms, 실패 0.0%",
+      "Type  Name        # reqs  # fails     Med",
+      "GET   /products      196        0       3",
+      "POST  /token          50        0    1900",
+      "",
+      "Type  Name           50%     90%     95%    100%",
+      "GET   /products        3       5       6       8",
+      "POST  /token        1900    1900    1900    1900"
+     ],
+     "cwd": "~/shop-api",
+     "note": "로그인 시간은 거의 그대로이고 상품 목록만 빨라졌어요. Locust가 줄 앞에 붙이는 시각과 컴퓨터 이름, 표의 일부 열은 뺐어요."
+    },
+    {
+     "cmd": "echo $?",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/shop-api",
+     "note": "0이면 기준을 통과한 것이고, 1이면 기준을 넘었거나 실패한 요청이 있는 거예요."
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "page": 26,
+   "part": "부하 테스트의 네 종류",
+   "title": "0ms로 통과한 테스트",
+   "steps": [
+    {
+     "cmd": "uv run locust --headless -u 200 -r 200 -t 8s --only-summary",
+     "out": [
+      "상품 목록 느린 5% 0ms, 실패 0.0%",
+      "Type  Name        # reqs  # fails     Med",
+      "GET   /products        0        0       0",
+      "POST  /token           5        0    6200",
+      "POST  /users         187        0    4100",
+      "",
+      "Type  Name           50%     90%     95%    100%",
+      "POST  /token        6200    6450    6450    6450",
+      "POST  /users        4100    7200    7600    7900"
+     ],
+     "cwd": "~/shop-api",
+     "note": "상품 목록의 요청 수가 0이에요. 200명이 모두 가입과 로그인을 기다리느라 상품 목록은 한 번도 요청하지 못했어요. Locust가 줄 앞에 붙이는 시각과 컴퓨터 이름, 표의 일부 열은 뺐어요."
+    },
+    {
+     "cmd": "echo $?",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/shop-api",
+     "note": "0이면 기준을 통과한 것이고, 1이면 기준을 넘었거나 실패한 요청이 있는 거예요."
+    }
+   ]
+  }
+ ]
+}

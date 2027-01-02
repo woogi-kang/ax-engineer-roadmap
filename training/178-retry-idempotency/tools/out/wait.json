@@ -4,8 +4,8 @@
   "a": [
    "shop_demo=# BEGIN;",
    "BEGIN",
-   "shop_demo=*# INSERT INTO cafe_order",
-   "shop_demo-*#   (idem_key, menu_id, qty)",
+   "shop_demo=*# INSERT INTO shop_order",
+   "shop_demo-*#   (idem_key, product_id, qty)",
    "shop_demo-*# VALUES ('k-5', 1, 2)",
    "shop_demo-*# ON CONFLICT (idem_key)",
    "shop_demo-*# DO NOTHING;",
@@ -14,8 +14,8 @@
    "COMMIT"
   ],
   "b": [
-   "shop_demo=# INSERT INTO cafe_order",
-   "shop_demo-#   (idem_key, menu_id, qty)",
+   "shop_demo=# INSERT INTO shop_order",
+   "shop_demo-#   (idem_key, product_id, qty)",
    "shop_demo-# VALUES ('k-5', 1, 2)",
    "shop_demo-# ON CONFLICT (idem_key)",
    "shop_demo-# DO NOTHING;",
@@ -27,8 +27,8 @@
   "a": [
    "shop_demo=# BEGIN;",
    "BEGIN",
-   "shop_demo=*# INSERT INTO cafe_order",
-   "shop_demo-*#   (idem_key, menu_id, qty)",
+   "shop_demo=*# INSERT INTO shop_order",
+   "shop_demo-*#   (idem_key, product_id, qty)",
    "shop_demo-*# VALUES ('k-6', 1, 2)",
    "shop_demo-*# ON CONFLICT (idem_key)",
    "shop_demo-*# DO NOTHING;",
@@ -37,8 +37,8 @@
    "ROLLBACK"
   ],
   "b": [
-   "shop_demo=# INSERT INTO cafe_order",
-   "shop_demo-#   (idem_key, menu_id, qty)",
+   "shop_demo=# INSERT INTO shop_order",
+   "shop_demo-#   (idem_key, product_id, qty)",
    "shop_demo-# VALUES ('k-6', 1, 2)",
    "shop_demo-# ON CONFLICT (idem_key)",
    "shop_demo-# DO NOTHING;",

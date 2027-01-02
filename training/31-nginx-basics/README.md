@@ -58,9 +58,15 @@ Windows Git Bash에서는 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`�
 
 ### 리버스 프록시
 
-```
-브라우저 ──localhost/menu/──▶ nginx (80번) ──▶ menu 앱
-         ◀───── 답을 그대로 ─────         ◀── 답
+```mermaid
+sequenceDiagram
+    participant B as 브라우저
+    participant N as nginx (80번)
+    participant M as menu 앱
+    B->>N: localhost/menu/
+    N->>M: 요청을 대신 보내기
+    M-->>N: 답
+    N-->>B: 답을 그대로
 ```
 
 nginx는 직접 답하지 않고 뒤의 menu 앱에 요청을 대신 보내고, 받은 답을 브라우저에 그대로 건네요. 프록시(proxy)는 대신해 주는 사람이라는 뜻이에요. 서버 앞에서 대신 받아 주니 리버스(거꾸로) 프록시라고 불러요.

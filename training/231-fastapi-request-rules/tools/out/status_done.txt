@@ -1,0 +1,2 @@
+$ curl -G localhost:8000/orders -H "Authorization: Bearer $TOKEN" -d "limit=5" --data-urlencode "status=완료"
+{"items":[{"id":3,"productId":1,"qty":1,"status":"완료","productName":"스프링노트"}],"nextBefore":null}

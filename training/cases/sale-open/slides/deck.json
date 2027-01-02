@@ -1,0 +1,67 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2027-01-02T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "10시에 할인 판매를 시작하자 상품 화면까지 느려졌어요",
+  "order": [
+    "cover",
+    "toc",
+    "shop",
+    "measure",
+    "screen",
+    "guess",
+    "workers",
+    "slowlog",
+    "why",
+    "one",
+    "spread",
+    "result",
+    "design",
+    "sample",
+    "mine"
+  ],
+  "sections": {
+    "p1": {
+      "description": "상황 · 10분",
+      "start": "shop"
+    },
+    "p2": {
+      "description": "증상 · 15분",
+      "start": "measure"
+    },
+    "p3": {
+      "description": "추측 · 15분",
+      "start": "guess"
+    },
+    "p4": {
+      "description": "원인 · 15분",
+      "start": "slowlog"
+    },
+    "p5": {
+      "description": "고치기 · 20분",
+      "start": "one"
+    },
+    "p6": {
+      "description": "다시 만든다면 · 15분",
+      "start": "design"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,219 @@
+$ uv run pytest
+======================================= test session starts ========================================
+platform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/haneul/practice/shop-format
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 72 items
+
+test_auth.py ........F                                                                       [ 12%]
+test_cache.py .....                                                                          [ 19%]
+test_chat.py ...                                                                             [ 23%]
+test_codes.py ...F.                                                                          [ 30%]
+test_delivery.py ....                                                                        [ 36%]
+test_health.py ..                                                                            [ 38%]
+test_jobs.py .....                                                                           [ 45%]
+test_order_pages.py FF....F                                                                  [ 55%]
+test_orders.py .F.....                                                                       [ 65%]
+test_packing.py ....                                                                         [ 70%]
+test_patch.py ............                                                                   [ 87%]
+test_products.py .......                                                                     [ 97%]
+test_report.py ..                                                                            [100%]
+
+============================================= FAILURES =============================================
+____________________________________ test_orders_show_only_mine ____________________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3f396f7130>
+customer = {'Authorization': 'Bearer …'}
+admin = {'Authorization': 'Bearer …'}
+
+    def test_orders_show_only_mine(client, customer, admin):
+        other = login(client, "바다")
+        client.post("/orders", json={"productId": 1}, headers=customer)
+        client.post("/orders", json={"productId": 3}, headers=other)
+        mine = client.get("/orders", headers=customer).json()
+>       assert [o["productId"] for o in mine] == [1]
+                ^^^^^^^^^^^^^^
+E       TypeError: string indices must be integers, not 'str'
+
+test_auth.py:66: TypeError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-31 11:39:43,780 INFO 2eb2b4ec testclient POST /users 201 65ms
+2026-12-31 11:39:43,858 INFO e357c231 testclient POST /token 200 75ms
+2026-12-31 11:39:43,920 INFO bee99b88 testclient POST /users 201 59ms
+2026-12-31 11:39:43,985 INFO 8b9e4bc9 testclient POST /token 200 62ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 2eb2b4ec testclient POST /users 201 65ms
+INFO     shop:logs.py:22 e357c231 testclient POST /token 200 75ms
+INFO     shop:logs.py:22 bee99b88 testclient POST /users 201 59ms
+INFO     shop:logs.py:22 8b9e4bc9 testclient POST /token 200 62ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-31 11:39:44,047 INFO 72ec64bd testclient POST /users 201 59ms
+2026-12-31 11:39:44,113 INFO 99673497 testclient POST /token 200 63ms
+2026-12-31 11:39:44,118 INFO 1db79115 testclient POST /orders 201 4ms
+2026-12-31 11:39:44,124 INFO 061c1f42 testclient POST /orders 201 2ms
+2026-12-31 11:39:44,129 INFO c6b9946b testclient GET /orders 200 3ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 72ec64bd testclient POST /users 201 59ms
+INFO     shop:logs.py:22 99673497 testclient POST /token 200 63ms
+INFO     shop:logs.py:22 1db79115 testclient POST /orders 201 4ms
+INFO     shop:logs.py:22 061c1f42 testclient POST /orders 201 2ms
+INFO     shop:logs.py:22 c6b9946b testclient GET /orders 200 3ms
+___________________________________ test_old_address_keeps_order ___________________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3f39685d00>
+customer = {'Authorization': 'Bearer …'}
+
+    def test_old_address_keeps_order(client, customer):
+        res = client.post("/order", json={"productId": 1}, headers=customer)
+        assert res.status_code == 201
+>       assert len(client.get("/orders", headers=customer).json()) == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len({'items': [{'id': 58, 'productId': 1, 'qty': 1, 'status': '접수', ...}], 'nextBefore': None})
+E        +    where {'items': [{'id': 58, 'productId': 1, 'qty': 1, 'status': '접수', ...}], 'nextBefore': None} = json()
+E        +      where json = <Response [200 OK]>.json
+E        +        where <Response [200 OK]> = get('/orders', headers={'Authorization': 'Bearer …'})
+E        +          where get = <starlette.testclient.TestClient object at 0x7f3f39685d00>.get
+
+test_codes.py:38: AssertionError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-31 11:39:46,757 INFO 65fea2cc testclient POST /users 201 58ms
+2026-12-31 11:39:46,819 INFO 1b294e07 testclient POST /token 200 59ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 65fea2cc testclient POST /users 201 58ms
+INFO     shop:logs.py:22 1b294e07 testclient POST /token 200 59ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-31 11:39:46,823 INFO bfd67503 testclient POST /order 308 2ms
+2026-12-31 11:39:46,828 INFO b664cdd0 testclient POST /orders 201 4ms
+2026-12-31 11:39:46,833 INFO e870e672 testclient GET /orders 200 2ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 bfd67503 testclient POST /order 308 2ms
+INFO     shop:logs.py:22 b664cdd0 testclient POST /orders 201 4ms
+INFO     shop:logs.py:22 e870e672 testclient GET /orders 200 2ms
+_______________________________ test_newest_first_with_product_name ________________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3f396f6be0>
+customer = {'Authorization': 'Bearer …'}
+
+    def test_newest_first_with_product_name(client, customer):
+        first, last = order(client, customer, 1), order(client, customer, 3)
+        lines = client.get("/orders", headers=customer).json()
+>       assert [line["id"] for line in lines] == [last, first]
+                ^^^^^^^^^^
+E       TypeError: string indices must be integers, not 'str'
+
+test_order_pages.py:11: TypeError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-31 11:39:47,816 INFO d3dc50d9 testclient POST /users 201 59ms
+2026-12-31 11:39:47,889 INFO 717142b2 testclient POST /token 200 70ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 d3dc50d9 testclient POST /users 201 59ms
+INFO     shop:logs.py:22 717142b2 testclient POST /token 200 70ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-31 11:39:47,895 INFO 8560fc7f testclient POST /orders 201 4ms
+2026-12-31 11:39:47,900 INFO 879261a5 testclient POST /orders 201 2ms
+2026-12-31 11:39:47,905 INFO 13f37ba6 testclient GET /orders 200 2ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 8560fc7f testclient POST /orders 201 4ms
+INFO     shop:logs.py:22 879261a5 testclient POST /orders 201 2ms
+INFO     shop:logs.py:22 13f37ba6 testclient GET /orders 200 2ms
+__________________________________ test_read_the_rest_with_before __________________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3f39622140>
+customer = {'Authorization': 'Bearer …'}
+
+    def test_read_the_rest_with_before(client, customer):
+        ids = [order(client, customer) for _ in range(3)]
+        page = client.get("/orders?limit=2", headers=customer).json()
+>       assert [line["id"] for line in page] == [ids[2], ids[1]]
+                ^^^^^^^^^^
+E       TypeError: string indices must be integers, not 'str'
+
+test_order_pages.py:18: TypeError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-31 11:39:47,990 INFO ed050402 testclient POST /users 201 62ms
+2026-12-31 11:39:48,054 INFO 91e2c56d testclient POST /token 200 62ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 ed050402 testclient POST /users 201 62ms
+INFO     shop:logs.py:22 91e2c56d testclient POST /token 200 62ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-31 11:39:48,060 INFO cc2b88b1 testclient POST /orders 201 4ms
+2026-12-31 11:39:48,065 INFO fe51d25e testclient POST /orders 201 2ms
+2026-12-31 11:39:48,070 INFO 746d3328 testclient POST /orders 201 2ms
+2026-12-31 11:39:48,078 INFO bb502938 testclient GET /orders 200 5ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 cc2b88b1 testclient POST /orders 201 4ms
+INFO     shop:logs.py:22 fe51d25e testclient POST /orders 201 2ms
+INFO     shop:logs.py:22 746d3328 testclient POST /orders 201 2ms
+INFO     shop:logs.py:22 bb502938 testclient GET /orders 200 5ms
+__________________________________ test_pages_hold_only_my_orders __________________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3f39801040>
+customer = {'Authorization': 'Bearer …'}
+admin = {'Authorization': 'Bearer …'}
+
+    def test_pages_hold_only_my_orders(client, customer, admin):
+        order(client, admin)
+        mine = order(client, customer)
+        order(client, admin)
+        lines = client.get("/orders?limit=100", headers=customer).json()
+>       assert [line["id"] for line in lines] == [mine]
+                ^^^^^^^^^^
+E       TypeError: string indices must be integers, not 'str'
+
+test_order_pages.py:33: TypeError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-31 11:39:48,802 INFO c3d7f6ab testclient POST /users 201 59ms
+2026-12-31 11:39:48,865 INFO 26b382ab testclient POST /token 200 62ms
+2026-12-31 11:39:48,928 INFO b2485bd2 testclient POST /users 201 61ms
+2026-12-31 11:39:48,992 INFO 35876ccb testclient POST /token 200 61ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 c3d7f6ab testclient POST /users 201 59ms
+INFO     shop:logs.py:22 26b382ab testclient POST /token 200 62ms
+INFO     shop:logs.py:22 b2485bd2 testclient POST /users 201 61ms
+INFO     shop:logs.py:22 35876ccb testclient POST /token 200 61ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-31 11:39:48,998 INFO 409a8fa0 testclient POST /orders 201 3ms
+2026-12-31 11:39:49,004 INFO 233290f1 testclient POST /orders 201 3ms
+2026-12-31 11:39:49,009 INFO 7e0a5599 testclient POST /orders 201 2ms
+2026-12-31 11:39:49,015 INFO 4dc35159 testclient GET /orders 200 3ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 409a8fa0 testclient POST /orders 201 3ms
+INFO     shop:logs.py:22 233290f1 testclient POST /orders 201 3ms
+INFO     shop:logs.py:22 7e0a5599 testclient POST /orders 201 2ms
+INFO     shop:logs.py:22 4dc35159 testclient GET /orders 200 3ms
+_______________________________________ test_sold_out_is_409 _______________________________________
+
+client = <starlette.testclient.TestClient object at 0x7f3f39685bf0>
+customer = {'Authorization': 'Bearer …'}
+
+    def test_sold_out_is_409(client, customer):
+        res = client.post("/orders", json={"productId": 2}, headers=customer)
+        assert res.status_code == 409
+        assert res.json()["detail"] == "볼펜 상품은 품절이에요"
+>       assert client.get("/orders", headers=customer).json() == []
+E       AssertionError: assert {'items': [],...Before': None} == []
+E         
+E         Use -v to get more diff
+
+test_orders.py:15: AssertionError
+-------------------------------------- Captured stderr setup ---------------------------------------
+2026-12-31 11:39:49,253 INFO 391e269c testclient POST /users 201 60ms
+2026-12-31 11:39:49,320 INFO 65fbf0b5 testclient POST /token 200 65ms
+---------------------------------------- Captured log setup ----------------------------------------
+INFO     shop:logs.py:22 391e269c testclient POST /users 201 60ms
+INFO     shop:logs.py:22 65fbf0b5 testclient POST /token 200 65ms
+--------------------------------------- Captured stderr call ---------------------------------------
+2026-12-31 11:39:49,325 INFO 34a01e01 testclient POST /orders 409 3ms
+2026-12-31 11:39:49,330 INFO 57ecbf00 testclient GET /orders 200 2ms
+---------------------------------------- Captured log call -----------------------------------------
+INFO     shop:logs.py:22 34a01e01 testclient POST /orders 409 3ms
+INFO     shop:logs.py:22 57ecbf00 testclient GET /orders 200 2ms
+===================================== short test summary info ======================================
+FAILED test_auth.py::test_orders_show_only_mine - TypeError: string indices must be integers, not...
+FAILED test_codes.py::test_old_address_keeps_order - AssertionError: assert 2 == 1
+FAILED test_order_pages.py::test_newest_first_with_product_name - TypeError: string indices must ...
+FAILED test_order_pages.py::test_read_the_rest_with_before - TypeError: string indices must be in...
+FAILED test_order_pages.py::test_pages_hold_only_my_orders - TypeError: string indices must be in...
+FAILED test_orders.py::test_sold_out_is_409 - AssertionError: assert {'items': [],...Before': Non...
+================================== 6 failed, 66 passed in 13.16s ===================================

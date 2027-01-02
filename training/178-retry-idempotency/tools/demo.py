@@ -1,12 +1,12 @@
-"""슬라이드와 해설에 나오는 출력을 실제로 실행해서 tools/out/에 남겨요.
+"""슬라이드와 실습에 나오는 출력을 실제로 실행해서 tools/out/에 저장해요.
 
     python3 tools/demo.py 작업폴더 포트
 
-- 작업 폴더는 비어 있거나 없어야 해요. 그 안에 uv(PATH)로 retry-lab을 만들고 start/와 src/의 파일로 장면을 차례대로 돌려요.
-- 포트에는 이 스크립트만 쓰는 PostgreSQL이 켜져 있고 shop_demo 데이터베이스가 있어야 해요. 파일 속 port=5432를 이 포트로 바꿔 돌려요.
-  psql은 환경 변수 PSQL로 정해요(없으면 PATH의 psql). 수강생은 같은 문장을 my-pg 컨테이너의 psql에서 쳐요.
-- 가짜 터미널(pty)에서 돌려 화면에 나온 순서 그대로 담아요. 작업 폴더의 경로는 /Users/haneul로, 새 가상 환경의 파이썬 자리는 짧게 줄여 적어요.
-- 걸린 시간, 기다린 시간, 키(uuid)는 돌릴 때마다 달라요. 남긴 값은 실제로 나온 값이에요.
+- 작업 폴더는 비어 있거나 없어야 해요. 그 안에 uv(PATH)로 retry-lab을 만들고 start/와 src/의 파일을 차례대로 실행해요.
+- 포트에는 이 스크립트만 쓰는 PostgreSQL이 켜져 있고 shop_demo 데이터베이스가 있어야 해요. 파일 속 port=5432를 이 포트로 바꿔 실행해요.
+  psql은 환경 변수 PSQL로 정해요(없으면 PATH의 psql). 수강생은 같은 문장을 my-pg 컨테이너의 psql에서 실행해요.
+- 가짜 터미널(pty)에서 실행해 화면에 나온 순서 그대로 저장해요. 작업 폴더의 경로는 /Users/haneul로 바꾸고, 새 가상 환경의 파이썬 경로는 짧게 줄여 적어요.
+- 걸린 시간, 기다린 시간, 키(uuid)는 실행할 때마다 달라요. 저장한 값은 실제로 나온 값이에요.
 """
 import json
 import os
@@ -107,7 +107,7 @@ class Server:
         self.log = self.t.read("켰어요")
 
     def stop(self, wait=0.0):
-        """wait초 뒤에 Ctrl+C로 끄고 지금까지 나온 화면을 돌려줘요."""
+        """wait초 뒤에 Ctrl+C로 끄고 지금까지 나온 화면을 반환해요."""
         time.sleep(wait)
         self.log += self.t.read(quiet=0.5)  # Ctrl+C는 아직 안 읽은 화면을 버려서 먼저 읽어요
         self.t.send("\x03")
@@ -126,7 +126,7 @@ class Psql:
         self.type("\\set QUIET off")
 
     def type(self, sql, wait=True):
-        """문장을 한 줄씩 치고, 다음 프롬프트가 나올 때까지의 화면을 돌려줘요."""
+        """문장을 한 줄씩 입력하고, 다음 프롬프트가 나올 때까지의 화면을 반환해요."""
         *front, last = sql.split("\n")
         seen = self.prompt
         for line in front:
@@ -169,36 +169,36 @@ def put(folder, *names):
 
 
 POST = "curl{} localhost:8000/orders{} --json '{}'"
-ONE = '{"menuId": 1, "qty": 2}'
+ONE = '{"productId": 1, "qty": 2}'
 KEY = """ -H 'Idempotency-Key: "lab-1"'"""
 
 # ---------- 준비 ----------
 save("setup", sh(["uv init --no-package retry-lab"], ROOT) + "\n$ cd retry-lab\n" + sh(['uv add "psycopg[binary]"']))
 put(START, *[f.name for f in START.iterdir()])
 db = Psql()
-db.run("DROP TABLE IF EXISTS cafe_order, dead_letter;")
-save("table", db.run("CREATE TABLE cafe_order (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    menu_id INTEGER NOT NULL,\n    qty INTEGER NOT NULL CHECK (qty > 0)\n);"))
+db.run("DROP TABLE IF EXISTS shop_order, dead_letter;")
+save("table", db.run("CREATE TABLE shop_order (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    product_id INTEGER NOT NULL,\n    qty INTEGER NOT NULL CHECK (qty > 0)\n);"))
 
-# ---------- 1. 응답만 잃어버린 주문 ----------
+# ---------- 1. 응답이 오지 않은 주문 ----------
 s = Server("slow 1")
 save("lost", sh([POST.format(" --max-time 1", "", ONE)] * 2))
 save("lost-srv", s.stop(3))
-save("lost-db", db.run("SELECT * FROM cafe_order;"))
+save("lost-db", db.run("SELECT * FROM shop_order;"))
 
 # ---------- 2. ON CONFLICT ----------
-save("alter", db.run("TRUNCATE cafe_order RESTART IDENTITY;", "ALTER TABLE cafe_order ADD COLUMN idem_key TEXT NOT NULL UNIQUE;"))
-INS = "INSERT INTO cafe_order (idem_key, menu_id, qty)\nVALUES ('{}', 1, 2)"
+save("alter", db.run("TRUNCATE shop_order RESTART IDENTITY;", "ALTER TABLE shop_order ADD COLUMN idem_key TEXT NOT NULL UNIQUE;"))
+INS = "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('{}', 1, 2)"
 save("dup", db.run(INS.format("k-1") + ";", INS.format("k-1") + ";"))
 NOTHING = "\nON CONFLICT (idem_key) DO NOTHING"
 save("nothing", db.run(INS.format("k-1") + NOTHING + ";", INS.format("k-2") + NOTHING + ";"))
 save("returning", db.run(INS.format("k-2") + NOTHING + "\nRETURNING id;", INS.format("k-3") + NOTHING + "\nRETURNING id;"))
-save("gap", db.run("SELECT * FROM cafe_order ORDER BY id;"))
-save("target", db.run(INS.format("k-4") + "\nON CONFLICT (menu_id) DO NOTHING;"))
+save("gap", db.run("SELECT * FROM shop_order ORDER BY id;"))
+save("target", db.run(INS.format("k-4") + "\nON CONFLICT (product_id) DO NOTHING;"))
 
 db2 = Psql()
 waits = []
 for name, last in (("k-5", "COMMIT;"), ("k-6", "ROLLBACK;")):
-    q = f"INSERT INTO cafe_order\n  (idem_key, menu_id, qty)\nVALUES ('{name}', 1, 2)\nON CONFLICT (idem_key)\nDO NOTHING;"
+    q = f"INSERT INTO shop_order\n  (idem_key, product_id, qty)\nVALUES ('{name}', 1, 2)\nON CONFLICT (idem_key)\nDO NOTHING;"
     a = [db.type("BEGIN;"), db.type(q)]
     db2.type(q, wait=False)
     before = db2.t.read(quiet=1.5)
@@ -211,41 +211,41 @@ db2.quit()
 print("===== wait\n" + json.dumps(waits, ensure_ascii=False, indent=1))
 
 # ---------- 3. 멱등 키 ----------
-db.run("TRUNCATE cafe_order RESTART IDENTITY;")
+db.run("TRUNCATE shop_order RESTART IDENTITY;")
 s = Server()
-save("oldsave", sh([POST.format("", KEY, ONE)]))  # 표에는 키가 꼭 있어야 하는데 save.py는 아직 키를 안 넣어요
+save("oldsave", sh([POST.format("", KEY, ONE)]))  # 테이블에는 키가 꼭 있어야 하는데 save.py는 아직 키를 넣지 않아요
 save("oldsave-srv", s.stop())
 put(SRC, "save.py")
-db.run("TRUNCATE cafe_order RESTART IDENTITY;")
+db.run("TRUNCATE shop_order RESTART IDENTITY;")
 s = Server("slow 2")
 save("three", sh([POST.format(" --max-time 1", KEY, ONE)] * 3))
-save("three-db", db.run("SELECT * FROM cafe_order;"))
-save("differ", sh([POST.format(" -i", KEY, '{"menuId": 1, "qty": 5}'), POST.format(" -i", "", ONE)]))
+save("three-db", db.run("SELECT * FROM shop_order;"))
+save("differ", sh([POST.format(" -i", KEY, '{"productId": 1, "qty": 5}'), POST.format(" -i", "", ONE)]))
 save("three-srv", s.stop(3))
 s = Server()
 save("burst", sh(["uv run burst.py"]))
 s.stop()
-save("burst-db", db.run("SELECT count(*) FROM cafe_order WHERE idem_key = 'burst-1';"))
+save("burst-db", db.run("SELECT count(*) FROM shop_order WHERE idem_key = 'burst-1';"))
 
-# 견주기: 저장하는 방법 세 가지에 열 번을 동시에 보내기를 다섯 번씩 해 봐요. 앞의 둘은 할 때마다 결과가 달라요
+# 비교: 저장하는 방법 세 가지에 열 번을 동시에 보내는 일을 다섯 번씩 해요. 앞의 둘은 실행할 때마다 결과가 달라요
 check = {}
-DROP, ADD = "ALTER TABLE cafe_order DROP CONSTRAINT cafe_order_idem_key_key;", "ALTER TABLE cafe_order ADD UNIQUE (idem_key);"
+DROP, ADD = "ALTER TABLE shop_order DROP CONSTRAINT shop_order_idem_key_key;", "ALTER TABLE shop_order ADD UNIQUE (idem_key);"
 for label, folder, name, sql in (("nounique", STAGES, "check_save.py", DROP), ("unique", STAGES, "check_save.py", ADD), ("conflict", SRC, "save.py", "SELECT 1;")):
     (PROJ / "save.py").write_text((folder / name).read_text(encoding="utf-8"), encoding="utf-8")
-    db.run("TRUNCATE cafe_order RESTART IDENTITY;", sql)
+    db.run("TRUNCATE shop_order RESTART IDENTITY;", sql)
     check[label] = []
     for _ in range(5):
-        db.run("TRUNCATE cafe_order RESTART IDENTITY;")
+        db.run("TRUNCATE shop_order RESTART IDENTITY;")
         s = Server()
         text = sh(["uv run burst.py"])
         log = s.stop()
-        count = db.run("SELECT count(*) FROM cafe_order;")
+        count = db.run("SELECT count(*) FROM shop_order;")
         check[label].append({"burst": text.split("\n"), "log": log.split("\n"), "rows": int(re.search(r"^ +(\d+)$", count, re.M)[1])})
     print(label, [c["rows"] for c in check[label]], [c["burst"][1:] for c in check[label]])
 (OUT / "check.json").write_text(json.dumps(check, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-# ---------- 4. 기다렸다 다시 하기 ----------
-db.run("TRUNCATE cafe_order RESTART IDENTITY;")
+# ---------- 4. 기다렸다 다시 보내기 ----------
+db.run("TRUNCATE shop_order RESTART IDENTITY;")
 put(SRC, "send_order.py")
 full = (PROJ / "send_order.py").read_text(encoding="utf-8")
 head = full[:full.index("def worth_retry")]
@@ -257,28 +257,28 @@ save("post-off", sh(["uv run send_order.py"]))
 (PROJ / "send_order.py").write_text(full, encoding="utf-8")
 put(START, "send_order.py")
 s = Server("busy 2")
-save("once", sh(["uv run send_order.py"]))  # 해설 5단계: 받은 파일은 한 번만 보내요
+save("once", sh(["uv run send_order.py"]))  # 실습 5번: 받은 파일은 한 번만 보내요
 s.stop()
 put(SRC, "send_order.py")
 s = Server("busy 2")
 save("busy", sh(["uv run send_order.py"]))
 save("busy-srv", s.stop())
 save("off", sh(["uv run send_order.py"]))
-(PROJ / "send_order.py").write_text(full.replace('{"menuId": 1, "qty": 2}', '{"menuId": 9, "qty": 2}'), encoding="utf-8")
+(PROJ / "send_order.py").write_text(full.replace('{"productId": 1, "qty": 2}', '{"productId": 9, "qty": 2}'), encoding="utf-8")
 s = Server()
 save("bad", sh(["uv run send_order.py"]))
 s.stop()
 (PROJ / "send_order.py").write_text(full, encoding="utf-8")
 (PROJ / "newkey.py").write_text((STAGES / "newkey.py").read_text(encoding="utf-8"), encoding="utf-8")
-db.run("TRUNCATE cafe_order RESTART IDENTITY;")
+db.run("TRUNCATE shop_order RESTART IDENTITY;")
 s = Server("slow 1")
 save("newkey", sh(["uv run newkey.py"]))
 s.stop(2)
-save("newkey-db", db.run("SELECT * FROM cafe_order;"))
+save("newkey-db", db.run("SELECT * FROM shop_order;"))
 (PROJ / "newkey.py").unlink()
 
-# ---------- 5. 끝까지 안 된 주문 ----------
-db.run("TRUNCATE cafe_order RESTART IDENTITY;")
+# ---------- 5. 실패한 주문 모아 두기 ----------
+db.run("TRUNCATE shop_order RESTART IDENTITY;")
 save("dead-table", db.run("CREATE TABLE dead_letter (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    idem_key TEXT NOT NULL UNIQUE,\n    body TEXT NOT NULL,\n    reason TEXT NOT NULL,\n    tries INTEGER NOT NULL,\n    resent_at TIMESTAMPTZ\n);"))
 UP = ("INSERT INTO dead_letter (idem_key, body, reason, tries)\nVALUES ('t-1', '{}', '503', 4)\nON CONFLICT (idem_key) DO UPDATE\n"
       "SET reason = excluded.reason, tries = dead_letter.tries + excluded.tries\nRETURNING id, reason, tries;")
@@ -287,16 +287,16 @@ db.run("TRUNCATE dead_letter RESTART IDENTITY;")
 put(SRC, "send_all.py", "resend.py")
 s = Server("slow 4")
 save("all", sh(["uv run send_all.py"]))
-save("all-db", db.run("SELECT id, idem_key, body, reason, tries FROM dead_letter;", "SELECT * FROM cafe_order;"))
+save("all-db", db.run("SELECT id, idem_key, body, reason, tries FROM dead_letter;", "SELECT * FROM shop_order;"))
 save("all-srv", s.stop(3))
 s = Server()
 save("resend1", sh(["uv run resend.py"]))
 save("resend1-db", db.run("SELECT id, idem_key, reason, tries, resent_at IS NOT NULL AS done FROM dead_letter ORDER BY id;"))
-save("fix", db.run("UPDATE dead_letter\nSET body = '{\"menuId\": 4, \"qty\": 1}', idem_key = 'k1-0002-2'\nWHERE id = 2 RETURNING idem_key, body;"))
+save("fix", db.run("UPDATE dead_letter\nSET body = '{\"productId\": 4, \"qty\": 1}', idem_key = 'k1-0002-2'\nWHERE id = 2 RETURNING idem_key, body;"))
 save("resend2", sh(["uv run resend.py"] * 2))
-save("final-db", db.run("SELECT * FROM cafe_order ORDER BY id;"))
-save("again", sh(["uv run send_all.py"]))  # 해설 7단계: 그대로 한 번 더 돌리면
-save("again-db", db.run("SELECT count(*) FROM cafe_order;", "SELECT id, idem_key, tries FROM dead_letter ORDER BY id;"))
+save("final-db", db.run("SELECT * FROM shop_order ORDER BY id;"))
+save("again", sh(["uv run send_all.py"]))  # 실습 7번: 그대로 한 번 더 실행하면
+save("again-db", db.run("SELECT count(*) FROM shop_order;", "SELECT id, idem_key, tries FROM dead_letter ORDER BY id;"))
 s.stop()
 save("versions", sh(["uv --version", "uv run python -V", "curl --version | head -1"]) + "\n" + db.run("SHOW server_version;"))
 db.quit()

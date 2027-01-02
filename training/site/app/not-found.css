@@ -1,0 +1,10 @@
+/* 없는 주소(404) */
+.nf { max-width: var(--w-read); }
+.nf-pic { display: block; max-width: 100%; margin-bottom: 10px; fill: none; stroke: var(--mute); stroke-width: 3; stroke-linecap: round; }
+.nf-pic circle { fill: var(--bg); }
+.nf-pic .cut { stroke: var(--line); stroke-dasharray: 4 8; }
+.nf-pic .here { fill: var(--ac-s); stroke: var(--pri); }
+.nf-pic text { fill: var(--ac); stroke: none; font-size: var(--fs-step); font-weight: var(--fw-bold); text-anchor: middle; }
+.nf-pic.narrow { display: none; }
+@media (max-width: 640px) { .nf-pic.wide { display: none; } .nf-pic.narrow { display: block; } }
+.nf-find { width: 100%; margin-bottom: var(--sp-6); font: inherit; color: var(--mute); text-align: left; cursor: text; }

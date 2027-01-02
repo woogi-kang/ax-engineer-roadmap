@@ -49,16 +49,26 @@
 
 ## 핵심 개념
 
-```
-미리 해 두기                                          질문이 올 때마다
-조각 18개 ──embed──▶ 벡터 18개 ──INSERT──▶ chunks 표       질문 ──embed──▶ 질문 벡터
-                                            │                            │
-                                            └──── ORDER BY embedding <=> 질문 벡터 LIMIT 3
+```mermaid
+flowchart TB
+    subgraph P["미리 해 두기"]
+        direction LR
+        A["조각 18개"] -->|"embed"| B["벡터 18개"] -->|"INSERT"| T[("chunks 표")]
+    end
+    subgraph Q["질문이 올 때마다"]
+        direction LR
+        U["질문"] -->|"embed"| W["질문 벡터"] --> O["ORDER BY embedding<br/>#lt;=#gt; 질문 벡터<br/>LIMIT 3"]:::hot
+    end
+    P -->|"chunks 표에서"| Q
 ```
 
 - **pgvector**는 PostgreSQL에 벡터 칸(`vector(차원)`)과 거리 연산자를 더하는 확장이에요. 벡터 전용 데이터베이스를 따로 두지 않고, 원래 쓰던 PostgreSQL 표에 꼬리표와 벡터를 같이 둬요.
 - **거리 연산자**: `<=>`는 코사인 거리(1에서 코사인 유사도를 뺀 값), `<->`는 두 점 사이의 직선 거리예요. 둘 다 작을수록 가까워요. 2강의 코사인 유사도는 클수록 가까웠으니 방향이 반대예요.
 - **인덱스**는 책 뒤의 찾아보기예요. 줄이 몇만 개가 되면 하나하나 다 재는 대신 HNSW 인덱스로 가까운 후보만 빠르게 훑어요. 대신 아주 가끔 진짜 1등을 놓칠 수 있어요(근사 검색).
+
+### 더 깊이 보기
+
+[벡터 RAG와 벡터 DB 고르기](https://axroadmap.com/ax/vector-rag/) 글에서는 권한 필터와 근사 인덱스를 함께 쓸 때 생기는 문제와 저장소를 고르는 기준을 다뤄요.
 
 ## 실습
 
@@ -347,7 +357,6 @@ node ../tools/export.js slides pgvector-slides.pdf
 - pgvector 이미지는 공식 이미지가 아니라 pgvector 개발진이 올린 이미지예요. training/CLAUDE.md에 예외로 적어요(31강의 `traefik/whoami`와 같은 방식).
 - 임베딩 모델 문서는 검색 질문 앞에 지시 문장을 붙이라고 권하지만, 이 과목은 2강부터 질문을 그대로 넣어요. 6강에서 결과를 비교할 때 한 번 보여 줄 수 있어요.
 - 데이터 관리(백업, 마이그레이션), IVFFlat 인덱스, `halfvec`, 여러 조건으로 거르기(6강), FastAPI에 붙이기는 4강에서 다루지 않아요.
-- "현업에서는" 링크: /ax/vector-rag
 
 </details>
 

@@ -1,57 +1,51 @@
 /* 확인 문제 (components/quiz). 한 문제씩 푸는 카드 하나. 색은 tokens.css 변수만 써요. */
-.quiz-lede { margin: -6px 0 16px; color: var(--sub); font-size: var(--fs-body); }
-.qz { max-width: var(--w-text); }
+.quiz-lede { margin: 0 0 20px; color: var(--sub); font-size: var(--fs-body); }
+.qz { max-width: var(--rd-w, var(--w-read)); }
 .qz-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .qz-prog { flex: 1; height: 6px; border-radius: var(--r-full); background: var(--line); overflow: hidden; }
-.qz-prog i { display: block; height: 100%; background: var(--ac); border-radius: inherit; transition: width 0.2s; }
+.qz-prog i { display: block; height: 100%; background: var(--pri); border-radius: inherit; transition: width 0.2s; }
 .qz-count { flex: none; font-size: var(--fs-sm); color: var(--sub); font-variant-numeric: tabular-nums; }
 .qz-count small { color: var(--mute); font-size: inherit; }
-.qz-jump select { height: 32px; max-width: 14em; padding: 0 8px; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-sm); }
+.qz-jump select { height: 40px; max-width: 14em; padding: 0 8px; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-sm); }
 
-.qz-card { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); padding: 20px 22px; outline: none; }
+.qz-card { outline: none; }
 .qz-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 0 0 8px; font-size: var(--fs-xs); color: var(--mute); }
-.qz-pg { all: unset; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--r-s); color: var(--ac); font-size: var(--fs-xs); font-weight: var(--fw-semibold); cursor: pointer; }
+.qz-pg { all: unset; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: var(--r-s); color: var(--ac); font-size: var(--fs-xs); font-weight: var(--fw-semibold); cursor: pointer; }
 .qz-pg svg { width: 13px; height: 13px; }
 .qz-pg:hover { background: var(--ac-s); }
 .qz-pg:focus-visible { outline: 2px solid var(--ac); }
-.qz-ask { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: 1.55; overflow-wrap: anywhere; }
-.qz-code { margin: 14px 0 0; padding: 14px 16px; background: var(--ide-bg); color: var(--syn-fg); border: 1px solid var(--ide-line); border-radius: var(--r-m); overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; }
+.qz-ask { margin: 0 0 14px; font-size: var(--fs-group); font-weight: var(--fw-semibold); line-height: 1.5; overflow-wrap: anywhere; }
+/* 코드와 짧은 보기는 나란히 놓아요 */
+.qz-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+.qz-code { box-sizing: border-box; margin: 0; padding: 18px 20px; background: var(--ide-bg); color: var(--syn-fg); border-radius: var(--r-l); overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-body); line-height: 1.9; }
 .qz-code code { background: none; border: none; padding: 0; font-size: inherit; white-space: pre; color: inherit; }
 
-.qz-choices { display: grid; gap: 6px; margin: 16px 0 0; }
-.qz-choices.short { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.qz-c { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 42px; padding: 7px 12px 7px 8px; text-align: left; border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-ui); line-height: 1.5; cursor: pointer; }
+.qz-choices { display: grid; align-content: start; gap: 8px; }
+.qz-c { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 48px; padding: 9px 18px; text-align: left; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-lede); font-weight: var(--fw-medium); line-height: 1.5; cursor: pointer; }
 .qz-c:not([aria-disabled="true"]):hover { border-color: var(--ac); background: var(--ac-s); }
 .qz-c:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 .qz-c[aria-disabled="true"] { cursor: default; }
-.qz-k { flex: none; width: 24px; height: 24px; border-radius: var(--r-s); background: var(--hover); display: grid; place-items: center; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--sub); font-family: var(--font-mono); }
-.qz-k svg { width: 15px; height: 15px; }
-.qz-t { min-width: 0; overflow-wrap: anywhere; }
-.qz-t code { font-size: 0.9em; }
-.qz-c.ok { border-color: var(--ok); background: var(--ok-s); }
-.qz-c.ok .qz-k { background: var(--ok); color: var(--bg); }
-.qz-c.no { border-color: var(--err); background: var(--err-s); }
-.qz-c.no .qz-k { background: var(--err); color: var(--bg); }
-.qz-c.dim { opacity: 0.55; }
+.qz-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.qz-t code { font-size: 1em; background: none; padding: 0; }
+.qz-r { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ok); }
+.qz-r svg { width: 20px; height: 20px; stroke-width: 2.4; }
+.qz-c.ok { padding: 8px 17px; border: 2px solid var(--ok); background: var(--ok-s); font-weight: var(--fw-semibold); }
+.qz-c.no { padding: 8px 17px; border: 2px solid var(--err); background: var(--err-s); }
+.qz-c.no .qz-r { color: var(--err); }
 
 .qz-tip { margin: 10px 0 0; font-size: var(--fs-xs); color: var(--mute); }
-.qz-fb { margin: 14px 0 0; padding: 12px 14px; border-left: 3px solid; border-radius: var(--r-s); background: var(--hover); }
-.qz-fb.ok { border-color: var(--ok); }
-.qz-fb.no { border-color: var(--err); }
-.qz-fb > b { font-size: var(--fs-ui); }
-.qz-fb.ok > b { color: var(--ok); }
-.qz-fb.no > b { color: var(--err); }
-.qz-fb .qz-why { color: var(--ink); }
+.qz-fb { margin: 16px 0 0; }
 .qz-why > span:first-child { margin-right: 4px; font-weight: var(--fw-semibold); }
-.qz-fb p { margin: 4px 0 0; color: var(--sub); font-size: var(--fs-ui); line-height: 1.65; overflow-wrap: anywhere; }
+.qz-fb p { margin: 0; color: var(--sub); font-size: var(--fs-read); line-height: var(--lh-read); overflow-wrap: anywhere; }
+.qz-fb .qz-why { color: var(--ink); }
 
 .qz-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; }
-.qz-nav button { display: inline-flex; gap: 6px; align-items: center; height: 38px; padding: 0 14px; border-radius: var(--r-m); border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: inherit; font-size: var(--fs-ui); font-weight: var(--fw-semibold); cursor: pointer; }
+.qz-nav button { display: inline-flex; gap: 6px; align-items: center; height: 44px; padding: 0 18px; border-radius: var(--r-m); border: 0; white-space: nowrap; background: var(--surface-subtle); color: var(--ink); font: inherit; font-size: var(--fs-ui); font-weight: var(--fw-semibold); cursor: pointer; }
 .qz-nav button svg { width: 16px; height: 16px; }
-.qz-nav button.pri { background: var(--ac); border-color: var(--ac); color: var(--ac-ink); }
+.qz-nav button.pri { background: var(--pri); color: var(--pri-ink); }
 .qz-nav button:disabled { opacity: 0.4; cursor: default; }
 .qz-nav button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
-.qz-nav .qz-back { margin-right: auto; border-color: transparent; background: none; color: var(--sub); padding: 0 8px; }
+.qz-nav .qz-back { margin-right: auto; background: none; color: var(--sub); padding: 0 8px; }
 
 .qz-score { margin: 0; font-size: var(--fs-h3); }
 .qz-sub { margin: 6px 0 0; color: var(--sub); font-size: var(--fs-ui); }
@@ -59,10 +53,8 @@
 .qz-wrong li { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
 .qz-wq { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+@media (min-width: 641px) { .qz-body.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); } }
 @media (max-width: 640px) {
-  .qz-card { padding: 16px 14px; }
-  .qz-ask { font-size: var(--fs-body); }
-  .qz-choices.short { grid-template-columns: minmax(0, 1fr); }
   .qz-tip { display: none; }
   .qz-jump select { max-width: 9em; }
   .qz-wq { white-space: normal; }

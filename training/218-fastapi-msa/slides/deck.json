@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T12:00:00Z"
+  },
+  "lists": "js",
+  "title": "서버를 나눌지 정하기",
+  "order": [
+    "cover",
+    "toc",
+    "crash",
+    "one",
+    "solved",
+    "ways",
+    "def",
+    "rules",
+    "mono",
+    "tree",
+    "photoapi",
+    "move",
+    "menu",
+    "who",
+    "nginx",
+    "join",
+    "each",
+    "once",
+    "off",
+    "safe",
+    "orphan",
+    "both",
+    "apart",
+    "cause",
+    "deploy",
+    "cafeoff",
+    "paths",
+    "ledger",
+    "when",
+    "stairs",
+    "real",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "사진 업로드로 함께 멈춘 상품 목록",
+      "start": "crash"
+    },
+    "p2": {
+      "description": "MSA의 뜻과 규칙",
+      "start": "def"
+    },
+    "p3": {
+      "description": "사진 서버 분리하기",
+      "start": "photoapi"
+    },
+    "p4": {
+      "description": "나빠진 점 측정하기",
+      "start": "join"
+    },
+    "p5": {
+      "description": "좋아진 점 측정하기",
+      "start": "apart"
+    },
+    "p6": {
+      "description": "서버를 나눌지 판단하기",
+      "start": "ledger"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
