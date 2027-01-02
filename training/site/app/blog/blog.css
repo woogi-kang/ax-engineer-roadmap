@@ -81,6 +81,7 @@
 .bp-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 14px 0 28px; font-size: var(--fs-note); line-height: 1.5; color: var(--mute); }
 .bp-meta b { display: inline-flex; gap: 10px; align-items: center; font-weight: var(--fw-semibold); color: var(--ac); }
 .bp-meta svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.bp-meta a { display: inline-flex; align-items: center; min-height: 28px; }
 .bp-meta a:hover { color: var(--ac); }
 
 /* 분류마다 꼭 적는 것 */

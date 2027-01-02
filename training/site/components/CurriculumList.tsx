@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ChevronRight, Flag, Plug, Search, X } from "lucide-react";
+import { ChevronRight, Flag, Plug, Search, Wrench, X } from "lucide-react";
 import { LEVELS } from "@/lib/meta";
 import { useLectureFilter } from "@/app/lectures/LectureFilter";
 import type { Area, Chapter, Extra, Stage } from "@/lib/content";
 import { matchesChapter, matchesExtra, subjects } from "@/lib/catalog";
 import { CourseRow, Mark } from "./CourseParts";
 
-type Props = { areas: Area[]; extras: Extra[]; projects: number };
+type Props = { areas: Area[]; extras: Extra[]; projects: number; cases: number };
 
 // 화면은 세 가지예요. 과목 고르기(all), 번외 강의(#extras), 찾은 결과(results). 과목 하나는 app/lectures/[course]/에 따로 있어요.
 // 강의 줄은 모두 HTML에 넣어 두고 지금 화면에 맞는 것만 보여요.
@@ -35,7 +35,7 @@ function useHash() {
   return [hash, setHash] as const;
 }
 
-export default function CurriculumList({ areas, extras, projects }: Props) {
+export default function CurriculumList({ areas, extras, projects, cases }: Props) {
   const { subject, level, search, on, apply, reset } = useLectureFilter();
   const [hash, setHash] = useHash();
   const input = useRef<HTMLInputElement>(null);
@@ -125,6 +125,7 @@ export default function CurriculumList({ areas, extras, projects }: Props) {
           <h2>과목이 끝나면</h2>
           <ul className="rows">
             <li><Link className="row" href="/lectures/projects/"><Flag className="lead" aria-hidden /><span className="tx"><b>미니 프로젝트 {projects}개</b><span>배운 것을 한 번에 써 봐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
+            <li><Link className="row" href="/lectures/cases/"><Wrench className="lead" aria-hidden /><span className="tx"><b>문제 해결 사례 {cases}편</b><span>실무에서 생기는 성능 문제를 재현하고 고쳐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
             <li><a className="row" href="#extras"><Plug className="lead" aria-hidden /><span className="tx"><b>번외 강의 {extras.length}개</b><span>개발 환경 준비, React 원리처럼 곁들여 보는 강의예요</span></span><ChevronRight className="go" aria-hidden /></a></li>
           </ul>
         </section>

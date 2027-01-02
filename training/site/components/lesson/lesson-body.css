@@ -108,11 +108,14 @@
   .lb-quiz .qz-body:not(.pair) .qz-t code { font-size: var(--fs-body); }
   .lesson-intro-b { padding: 0 var(--sp-4) var(--sp-4); }
 }
+/* 좁은 휴대폰에서는 점을 줄여서 묶음 세 칸이 화면 안에 들어오게 해요 */
+@media (max-width: 380px) { .lb-groups { --dot: 22px; --gap: 4px; column-gap: 8px; } }
 
 /* SQL 1강 */
 .lesson-show > p:first-child { margin: 36px 0 18px; }
 .lesson-show .lb-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-bottom: 28px; }
 .lb-mini { display: flex; justify-content: center; padding: 12px 0; border-radius: var(--r-l); background: var(--surface-subtle); }
+.lb-mini svg { max-width: 100%; height: auto; }
 .lb-mini rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.4; }
 .lb-mini .in { fill: var(--ok-s); stroke: var(--ok); }
 .lb-mini .on { fill: var(--ac-s); stroke: var(--ac); }
